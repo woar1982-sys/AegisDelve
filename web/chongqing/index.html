@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>众水汇成一江 · 嘉陵江与长江汇流</title>
+<link rel="canonical" href="https://aegisdelve.com/chongqing/">
+<meta name="description" content="重庆两江水系：嘉陵江自秦岭南下，在合川接纳涪江、渠江，于朝天门汇入长江；长江再纳乌江、穿三峡东去。可旋转三维流域沙盘与逐节点解说。">
+<style>
+:root{--bg:#edf0e8;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--line:#d5dfd5;--teal:#007d7b;--aqua:#399fa3;--orange:#b85d31;--gold:#e5ae58;--gold-d:#a9761f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db9b38;outline-offset:3px}
+a{color:var(--teal)}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px;transition:.15s}
+button:hover{background:#e7f1e9;border-color:#98b7aa}
+button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{padding:24px 32px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f6f8f1,var(--bg))}
+.headerMain{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}
+h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:33px;letter-spacing:2px;line-height:1.28;margin:8px 0 4px;font-weight:650}
+.headNote{max-width:238px;text-align:right;font-size:12px;color:var(--muted);line-height:1.75;border-left:1px solid var(--line);padding-left:18px;flex-shrink:0}
+.headNote b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px;letter-spacing:.5px}
+.headNote a{display:inline-block;margin-top:7px;font-size:12px;text-decoration:none;border-bottom:1px solid var(--teal);padding-bottom:1px}
+.introGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:16px;max-width:1560px}
+.introLead{display:block;padding:0 4px}
+.introLead .kicker{display:block;font-size:13px;letter-spacing:2px;color:var(--teal);font-weight:700;margin-bottom:9px}
+.introLead p{margin:0;color:#405e59;font-size:13.5px;line-height:1.9;max-width:660px}
+.app{display:flex;flex-direction:column;gap:16px;padding:20px 24px 28px;max-width:1800px;margin:auto}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px}
+h2{font-size:15px;line-height:1.4;margin:0 0 13px;font-weight:650;letter-spacing:.3px}
+.stepno{font-size:11px;letter-spacing:1px;color:var(--teal);margin-right:7px;font-weight:700}
+.hint{font-size:12px;color:var(--muted);margin:11px 0 0;line-height:1.7}
+.presets{display:flex;gap:5px}
+.presets button{flex:1;padding:7px 4px;font-size:12px}
+.tourbar{margin-top:12px;display:flex;gap:6px}
+.tourbar button{flex:1;font-size:12px;padding:8px 4px}
+.progress{height:5px;background:#e2e9e1;border-radius:99px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s}
+.tourstate{font-size:12px;color:var(--muted);margin-top:7px;display:flex;justify-content:space-between}
+.tourstate b{color:var(--ink);font-weight:600}
+.toggle{display:flex;align-items:center;gap:9px;font-size:12.5px;margin:9px 0;color:var(--ink);cursor:pointer}
+.toggle input{accent-color:var(--teal);width:15px;height:15px;margin:0}
+.selectlabel{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+select{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:12.5px}
+.infoName{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:21px;font-weight:650;letter-spacing:1px;margin:2px 0 2px}
+.infoSub{display:inline-block;font-size:11px;letter-spacing:1px;color:var(--teal);background:#e8f2ef;border:1px solid #c9e0d9;border-radius:99px;padding:2px 9px;margin-bottom:10px}
+.infoSub.merge{color:var(--gold-d);background:#fbf1dc;border-color:#ecd6a8}
+.infoSub.split{color:var(--orange);background:#f9ede4;border-color:#eccdb6}
+.infoDesc{font-size:12.8px;line-height:1.85;color:#334f4b;margin:0}
+.infoRoute{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+.infoRoute b{color:var(--ink);font-weight:600}
+.toolbar{display:flex;justify-content:flex-start;align-items:center;gap:14px;flex-wrap:wrap}
+.toolbarLeft,.toolbarRight{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.toolbarLeft{margin-left:auto;flex-wrap:nowrap}
+.toolbar .help{font-size:12px;color:var(--muted);margin-right:6px}
+.backlink{font-size:12px;text-decoration:none;color:var(--teal);border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px}
+.backlink:hover{background:#e7f1e9}
+.tourCard{flex:0 1 430px;min-width:0;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.tourCard h2{margin:0;font-size:13.5px}
+.tourInner{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.tourInner .presets{flex:0 0 210px}
+.tourInner .tourbar{flex:0 0 186px;margin:0}
+.tourCard .hint{margin:0;font-size:11.5px;line-height:1.55}
+.toolbarRight{flex-direction:row;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.viewBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 14px}
+.viewBar h2{margin:0;white-space:nowrap;font-size:13.5px}
+.viewBar .presets{flex:0 0 auto}
+.viewSwitches{display:flex;gap:0 14px;flex-wrap:wrap}
+.viewSwitches .toggle{margin:0}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 30% 0%,#f2f6ec 0%,#dfe9e1 55%,#cfded8 100%);height:clamp(560px,82vh,900px);touch-action:none;cursor:grab}
+.stage:focus{outline:none}
+.stage:focus-visible{outline:3px solid #db9b38;outline-offset:-3px}
+.stageLegend{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:rgba(250,251,246,.88);border:1px solid #d3e0d6;border-radius:8px;padding:5px 11px;font-size:10.5px;color:#4d6b64;white-space:nowrap;pointer-events:none}
+.stageLegend span{display:inline-flex;align-items:center;gap:5px}
+.stageLegend i{width:13px;height:5px;border-radius:9px;display:inline-block}
+.fsExit{position:absolute;right:14px;bottom:12px;z-index:6;display:none;font-size:12px;padding:7px 13px;box-shadow:0 2px 8px rgba(24,62,59,.14)}
+body.fs-on .fsExit{display:inline-block}
+.stage:fullscreen,.stage:-webkit-full-screen{width:100vw;height:100vh;border:0;border-radius:0}
+body.pseudo-fs{overflow:hidden}
+body.pseudo-fs .stage{position:fixed;inset:0;z-index:2147482000;width:100vw;height:100vh;border:0;border-radius:0}
+main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.journeyCard{padding:16px 18px}
+.journeyInfo{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.jiKicker{font-size:11px;letter-spacing:1.5px;color:var(--teal);font-weight:700;margin-bottom:8px}
+.jiLeft{border-right:1px dashed var(--line);padding-right:20px}
+.jiLeft .selectlabel{margin-top:12px}
+.jiRight{min-width:0}
+.jiRight .infoDesc{font-size:13px;line-height:1.9}
+.jiRight .infoRoute{margin-top:12px}
+.jiRegion{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0 0 8px}
+.journeyProgress{display:flex;align-items:center;gap:14px;margin:14px 0 10px}
+.journeyProgress .progress{flex:1;margin:0}
+.journeyProgress .tourstate{margin:0;white-space:nowrap;gap:12px}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block;width:100%;height:100%}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;white-space:nowrap;font-size:11.5px;letter-spacing:.4px;padding:3px 9px;border-radius:99px;background:rgba(250,251,246,.94);border:1px solid #c9d9cf;color:#1c4b47;box-shadow:0 1px 4px rgba(24,62,59,.09);transition:.15s;user-select:none}
+.lab:hover{border-color:var(--teal);transform:translate(-50%,-50%) scale(1.06)}
+.lab.on{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 9px rgba(0,125,123,.3)}
+.lab.merge{background:#fff5e2;border-color:#e6c67f;color:#8a6014}
+.lab.merge.on{background:var(--gold-d);color:#fff;border-color:var(--gold-d)}
+.lab.split{background:#f9eee6;border-color:#e6c3aa;color:#8f4a22}
+.lab.split.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.lab .mini{font-size:9.5px;opacity:.72;margin-left:5px;letter-spacing:0}
+.lab .reg{font-size:9px;color:#77938b;font-weight:500;letter-spacing:0;margin-right:4px}
+.lab.on .reg{color:rgba(255,255,255,.82)}
+.lab.merge .reg{color:#a7803c}
+.lab.split .reg{color:#a2663f}
+.riverLabels{position:absolute;inset:0;pointer-events:none}
+.rlab{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;white-space:nowrap;font-size:10.5px;letter-spacing:.6px;padding:2px 8px;border-radius:4px;background:rgba(250,251,246,.92);border:1px solid rgba(120,160,150,.42);color:#1c4b47;user-select:none;transition:.15s}
+.rlab::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rd,#399fa3);margin-right:5px;vertical-align:1px}
+.rlab:hover{background:#fff;border-color:var(--teal)}
+.rlab.on{background:#e2f1ec;border-color:var(--teal)}
+.rlab.main{--rd:#0b6f73}
+.rlab.inner{--rd:#399fa3}
+.rlab.feed{--rd:#7fb6ae;color:#3c6b65}
+.rlab.gold{--rd:#c98a2e;color:#8a6014;border-color:#e6c67f;background:#fffaf0}
+.rlab.out{--rd:#8fa39c;color:#5b6b65;border-style:dashed}
+.stageFoot{position:absolute;left:14px;bottom:12px;font-size:11.5px;color:#4d6b64;background:rgba(250,251,246,.82);border:1px solid #d3e0d6;border-radius:8px;padding:5px 10px;pointer-events:none}
+.compass{position:absolute;right:14px;top:12px;font-size:11px;color:#4d6b64;background:rgba(250,251,246,.82);border:1px solid #d3e0d6;border-radius:8px;padding:5px 10px;pointer-events:none;letter-spacing:1px}
+.compass.limit{color:#8a5a12;background:#fdf4df;border-color:#e2c68a;font-weight:650;letter-spacing:0}
+.errbox{position:absolute;inset:auto 14px 14px 14px;background:#fff3ee;border:1px solid #e9b9a2;color:#8a3b1c;padding:10px 12px;border-radius:8px;font-size:12px}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.sectionHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sectionHead b{font-size:14.5px;letter-spacing:.4px}
+.sectionHead span{font-size:11.5px;color:var(--muted)}
+.timeline{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.tlNode{flex:0 0 auto;min-width:104px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 10px;position:relative}
+.tlNode .n{font-size:9.5px;letter-spacing:1px;color:var(--muted)}
+.tlNode .t{font-size:12.5px;font-weight:650;margin-top:3px;white-space:nowrap}
+.tlNode .s{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.tlNode.key{background:#f2f8f4;border-color:#b9d5c8}
+.tlNode.gold{background:#fff7e6;border-color:#e6c67f}
+.tlNode.small{background:#f4f6f2;border-style:dashed;color:var(--muted)}
+.tlNode.on{background:#e3f1ea;border-color:var(--teal);box-shadow:0 0 0 2px rgba(0,125,123,.18)}
+.tlNode.on .t{color:#005e5c}
+.tlArrow{flex:0 0 24px;display:grid;place-items:center;color:#9fb4aa;font-size:15px}
+.branchRow{display:flex;gap:9px;align-items:center;overflow-x:auto;margin-top:9px;padding-bottom:6px}
+.branchRow .tag{flex:0 0 auto;font-size:11px;color:var(--muted);border:1px dashed #b9c9bd;border-radius:99px;padding:4px 10px}
+.branchRow .tag b{color:var(--ink);font-weight:600}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.miniCard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.miniCard .no{font-size:10px;letter-spacing:1.5px;color:var(--teal);font-weight:700}
+.miniCard h4{font-size:13.5px;margin:7px 0 8px;font-weight:650;line-height:1.45}
+.miniCard p{font-size:12.2px;color:#465e59;line-height:1.8;margin:0}
+.miniCard p em{font-style:normal;color:var(--orange);font-weight:600}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:12.5px;color:#465e59}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:13px}
+details p{line-height:1.85;margin:11px 0 0}
+details ul{margin:10px 0 0;padding-left:19px;line-height:1.9}
+details a{text-decoration:none;border-bottom:1px solid #b9d5c8}
+footer{border-top:1px solid var(--line);padding:20px 32px 30px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+/* 中等宽度下逐段收起说明文字，避免与底部居中的图例相撞 */
+@media(max-width:1200px){.stageFoot .footTail{display:none}.introGrid{grid-template-columns:1fr}.toolbarLeft{margin-left:0}.toolbarRight{flex-direction:row;align-items:center;justify-content:flex-start;min-width:0}.tourCard{flex:1 1 100%;order:0}.viewBar{gap:8px 14px}}
+@media(max-width:960px){.stageFoot .footMid{display:none}}
+@media(max-width:1000px){.cards3{grid-template-columns:1fr}.journeyInfo{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:700px){header{padding:18px 16px 16px}.headerMain{flex-direction:column;gap:10px}h1{font-size:26px}.headNote{max-width:none;text-align:left;border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.introGrid{gap:12px;margin-top:12px}.introLead .kicker{font-size:12.5px}.app{padding:14px 12px 22px;gap:12px}.stage{height:520px}.toolbar .help{display:none}.toolbarLeft{flex-wrap:wrap}.tourCard{min-width:100%;padding:12px}.tourInner{flex-wrap:wrap}.tourInner .presets,.tourInner .tourbar{flex:1 1 100%}.viewBar{padding:10px 12px}.viewSwitches{gap:0 10px}.stageLegend{left:12px;top:46px;bottom:auto;transform:none;flex-wrap:wrap;gap:6px 10px;max-width:calc(100% - 24px);white-space:normal;font-size:9.5px}.journeyInfo{grid-template-columns:1fr;gap:12px}.jiLeft{border-right:0;border-bottom:1px dashed var(--line);padding:0 0 12px}.journeyProgress{flex-wrap:wrap;gap:8px}footer{padding:16px 18px 24px}.lab{font-size:10.5px;padding:2px 7px;text-align:center;line-height:1.25}.lab .mini{display:none}.lab .reg{display:block;font-size:8px;margin:0;line-height:1.2}.rlab{font-size:9.5px;padding:1px 5px;letter-spacing:0}.rlab::before{width:4px;height:4px;margin-right:3px}}
+</style></head><body>
+<header>
+  <div class="headerMain">
+    <div>
+      <div class="eyebrow">水利工程 · 兴趣 / CHONGQING RIVERS</div>
+      <h1>众水汇成一江</h1>
+    </div>
+    <div class="headNote"><b>嘉陵江与长江汇流 · 可旋转三维沙盘</b>完全离线 · 可旋转 · 可逐节点追踪<br>水系与高程均为教学示意，不作地图使用<br><a href="../index.html">← 作品目录</a></div>
+  </div>
+  <div class="introGrid">
+    <div class="introLead"><span class="kicker">从秦岭到朝天门</span><p>嘉陵江自秦岭南下，在合川接纳涪江与渠江，穿过小三峡、绕过磁器口，最后在朝天门汇入长江。这一件顺着水往下走——看一条支流怎样一层层汇成一条大江。转动沙盘，跟着一滴水走完这一趟。</p></div>
+    <div class="introLead"><span class="kicker">一层层汇成大江</span><p>岷江、沱江在宜宾汇入长江，长江自西南入渝；嘉陵江在朝天门汇入，乌江在涪陵汇入，长江一路纳众水，过夔门、穿三峡，东去大海。与上一个沙盘的「分了又合」相反，这里看的是「合了又合」。</p></div>
+  </div>
+</header>
+
+<div class="app">
+  <div class="toolbar">
+    <section class="card tourCard">
+      <h2><span class="stepno">01</span>追踪一滴水</h2>
+      <div class="tourInner">
+        <div class="presets"><button data-route="south" class="active">长江线</button><button data-route="north">嘉陵江线</button></div>
+        <div class="tourbar"><button id="tourPlay">▶ 开始导览</button><button id="tourReset">重置</button></div>
+      </div>
+      <p class="hint">导览沿河逐站点亮解说；也可点沙盘地名或下方时间轴任一站。</p>
+    </section>
+
+    <div class="toolbarLeft"><button id="pause">Ⅱ 暂停水流</button><button id="resetView">重置视角</button><button id="fsToggle" aria-pressed="false" title="把沙盘放大到整个屏幕，Esc 可退出">⛶ 全屏查看</button></div>
+    <div class="toolbarRight"><span class="help">两江汇一城，众水向东去</span><a class="backlink" href="../index.html">← 作品目录</a></div>
+  </div>
+
+  <section class="card viewBar">
+    <h2><span class="stepno">02</span>换个角度看</h2>
+    <div class="presets"><button data-view="iso" class="active">斜视</button><button data-view="top">俯视</button><button data-view="along">沿江</button></div>
+    <div class="viewSwitches">
+      <label class="toggle"><input id="swFlow" type="checkbox" checked>显示水流粒子</label>
+      <label class="toggle"><input id="swLabel" type="checkbox" checked>显示地名标签（节点）</label>
+      <label class="toggle"><input id="swRNames" type="checkbox" checked>显示河流名称（河段）</label>
+      <label class="toggle"><input id="swGrid" type="checkbox" checked>显示地形网格与高程</label>
+      <label class="toggle"><input id="swOut" type="checkbox" checked>显示图外来水与出图去向</label>
+    </div>
+  </section>
+
+  <div class="stage" id="stage" tabindex="0" aria-label="嘉陵江与长江汇流三维流域沙盘，可拖动旋转">
+    <canvas id="cv"></canvas>
+    <div class="labels" id="labels"></div>
+    <div class="riverLabels" id="riverLabels"></div>
+    <div class="compass" id="compass">俯角 38° · 西高东低 北高南低 ↓</div>
+    <div class="stageLegend">
+      <span><i style="background:#0b6f73"></i>长江干流</span>
+      <span><i style="background:#399fa3"></i>嘉陵江水系</span>
+      <span><i style="background:#c98a2e"></i>汇合后长江</span>
+      <span><i style="background:#8fa39c"></i>支流与出图去向</span>
+    </div>
+    <div class="stageFoot">拖动旋转 · 俯角 30°–85°<span class="footMid"> · 点地名看解说</span><span class="footTail"> · ← → 切换节点｜示意，非实测地图</span></div>
+    <button id="fsExit" class="fsExit">⤢ 退出全屏</button>
+  </div>
+
+  <section class="section journeyCard">
+    <div class="sectionHead"><b>顺着水走一遍 · 汇流时间轴</b><span>点任一站 → 沙盘同步高亮并显示解说 · 左右可横向滚动</span></div>
+    <div class="journeyInfo">
+      <div class="jiLeft">
+        <div class="jiKicker">03 当前节点</div>
+        <div class="infoName" id="infoName">朝天门</div>
+        <div><span class="infoSub" id="infoSub">两江汇流</span></div>
+        <p class="jiRegion" id="infoRegion"></p>
+        <label class="selectlabel" for="nodePick">全部节点速览</label>
+        <select id="nodePick"></select>
+      </div>
+      <div class="jiRight">
+        <p class="infoDesc" id="infoDesc"></p>
+        <div class="infoRoute" id="infoRoute"></div>
+      </div>
+    </div>
+    <div class="journeyProgress">
+      <div class="progress"><i id="tourBar"></i></div>
+      <div class="tourstate"><span id="tourStep">未开始</span><b id="tourName">点击「开始导览」</b></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="branchRow" id="branchRow"></div>
+  </section>
+
+  <main>
+
+    <section class="section">
+      <div class="sectionHead"><b>三处最容易问的问题</b><span>依据央视网、重庆市两江新区官网、光明网及公开水系资料整理</span></div>
+      <div class="cards3">
+        <div class="miniCard"><div class="no">Q1 · 朝天门为什么「清浊分明」</div><h4>两江水色不同</h4><p>嘉陵江自北来，水色碧绿；长江自西南来，水色褐黄。夏汛时两股水在朝天门沙嘴相撞、旋涡滚滚，青黄相接却不易立刻混匀，俗称<em>「夹马水」</em>，近年也叫「鸳鸯锅」。这是含沙量与流速差异造成的视觉现象，不是两条江各自继续并行。</p></div>
+        <div class="miniCard"><div class="no">Q2 · 嘉陵江的水从哪来</div><h4>合川先汇成扇形</h4><p>嘉陵江发源秦岭，东源在<em>陕西凤县</em>，于略阳合西汉水，经广元昭化纳白龙江，南流过阆中、南充，到<em>重庆合川</em>左纳渠江、右纳涪江，构成巨大的扇形向心河网；再经北碚小三峡、磁器口，在朝天门注入长江。全长约 1119 公里，流域面积近 16 万平方公里，是长江支流中流域面积最大的一条。</p></div>
+        <div class="miniCard"><div class="no">Q3 · 汇合之后往哪去</div><h4>纳乌江，穿三峡</h4><p>两江汇合后仍称<em>长江</em>，东北流过寸滩、长寿，在<em>涪陵</em>接纳南岸最大支流乌江，经丰都、忠县、万州折向东，至奉节夔门进入瞿塘峡，再过巫峡、西陵峡，于湖北宜昌出三峡，奔向东海。长江重庆段约 691 公里，是长江上游生态屏障的最后一道关口。</p></div>
+      </div>
+    </section>
+
+    <details><summary>三处容易被简图画错的地方</summary>
+      <p><b>① 合川是「三江汇流」，不是嘉陵江单独南下。</b>涪江发源岷山、渠江发源米仓山，两水在合川附近几乎同时汇入嘉陵江，形成扇形向心河网。只画一条嘉陵江，会漏掉这个案例最关键的「一层层汇」。</p>
+      <p><b>② 乌江不在朝天门，在涪陵。</b>朝天门汇的是嘉陵江；乌江在下游约百公里的涪陵城东汇入长江，且属于<em>南岸</em>支流。两处汇流常被混为一谈，沙盘上它们分别落在汇合点与三峡段之间。</p>
+      <p><b>③ 汇合后仍是长江，不是改名的另一条江。</b>岷江案例里内江分出后会多次改名，重庆案例里相反：无论纳入嘉陵江还是乌江，干流始终叫长江，一路到东海。三峡的顺序是<em>瞿塘峡（奉节）→ 巫峡（巫山）→ 西陵峡（湖北宜昌）</em>，不要倒过来。</p>
+    </details>
+
+    <details><summary>模型怎么画？哪些地方做了简化？</summary>
+      <p>这是一张原创建模的教学沙盘：用三维正交投影绘制地形、高程、河道与城市，可拖动旋转视角。河道的平面走向参照公开水系资料做了大幅简化与拉直，高程按「西北高、东南低」线性夸张，山脉、城廓、河宽、粒子速度与密度均为示意，不代表真实距离、流量、水位或流速，也不是地图或工程图。</p>
+      <p>页面不包含实时水文数据、三峡水库调度、支渠体系与河床演变。嘉陵江上游（陕西、甘肃、四川段）与长江宜宾以上只做方向性示意，未逐条画出所有一级支流；名称采用现代通行的行政区划与官方表述。</p>
+      <p>技术：纯 HTML + CSS + 原生 Canvas 2D 手写三维投影，无外部脚本、字体、贴图或联网请求，离线直接打开本文件即可运行。</p>
+    </details>
+
+    <details><summary>参考资料</summary>
+      <ul>
+        <li><a href="https://news.cctv.com/2020/08/20/ARTI4EoLEJSdSdUWmUtJ6hqS200820.shtml" target="_blank" rel="noopener noreferrer">央视网：重庆烈日当空为何还会出现大洪水（岷江、沱江汇入长江；涪江、渠江于合川汇入嘉陵江；朝天门汇合）</a></li>
+        <li><a href="https://www.cctv.com/travel/20031110/101830.shtml" target="_blank" rel="noopener noreferrer">央视网 · 重庆朝天门：嘉陵江全长 1119 千米、清浊分明的「夹马水」</a></li>
+        <li><a href="https://www.liangjiang.gov.cn/mixmedia/a/202604/24/WS69eb36d6e4b0adfdc817e4c5.html" target="_blank" rel="noopener noreferrer">重庆两江新区《大江奔涌 美丽共荣》：长江入渝第一站江津中坝岛、重庆段 691 公里</a></li>
+        <li><a href="http://mp.weixin.qq.com/s?__biz=MzIyNjA3MTQxNQ==&mid=2649344819&idx=1&sn=fd5ad0c4ae16eb8272f7695df1decdff" target="_blank" rel="noopener noreferrer">《长江入渝：千里奔赴，只为与你相遇》：合川三江汇流、嘉陵江小三峡、磁器口、乌江涪陵汇入、夔门与三峡顺序</a></li>
+        <li><a href="https://baike.sogou.com/v63635084.htm" target="_blank" rel="noopener noreferrer">嘉陵江航道渠化工程（词条）：源流、白龙江、涪江渠江合川汇入、流域面积为长江支流之最</a></li>
+        <li><a href="https://baike.sogou.com/v14145.htm" target="_blank" rel="noopener noreferrer">长江（川江水系）：宜宾至宜昌流向、涪陵纳乌江、万州折东、瞿塘峡—巫峡—西陵峡</a></li>
+        <li><a href="https://news.gmw.cn/2024-01/03/content_37067298.htm" target="_blank" rel="noopener noreferrer">光明网《烟火人间 · 朝天门》：两江交汇、浑黄与碧绿、长江上游第一码头</a></li>
+      </ul>
+      <p>以上资料用于核对名称、汇流关系与先后顺序；沙盘的几何形状与视觉参数均为原创示意，并非由上述资料中的测绘数据生成。外部链接需要联网。</p>
+    </details>
+  </main>
+</div>
+
+<footer><span>嘉陵江与长江汇流　｜　看懂一城两江，才看懂众水东去　｜　离线互动教学 · 2026</span><span><a href="../index.html">← 作品目录</a></span></footer>
+<a id="backhome" href="../index.html" title="返回作品目录" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;color:#183e3b;background:rgba(250,251,246,.90);border:1px solid #d5dfd5;box-shadow:none">← 目录</a>
+
+<script>
+'use strict';
+/* ---------------- 数据：河段 ---------------- */
+var RIVERS = [
+  {id:'cj_head',  name:'长江 · 宜宾方向', kind:'out',  w:2.0, tip:'← 宜宾方向', pts:[[-18,-4],[-17.5,-1],[-17,3]]},
+  {id:'cj_up',    name:'长江 · 上游',     kind:'main', w:2.6, pts:[[-17,3],[-13,2.8],[-9,2],[-5,1.2],[-1,.2],[2,-1]]},
+  {id:'jl_up',    name:'嘉陵江 · 上游',   kind:'inner',w:1.8, pts:[[-3,-23],[-3,-19],[-3,-15]]},
+  {id:'bailong',  name:'白龙江',          kind:'feed', w:.8,  pts:[[-11,-23],[-8,-21],[-5,-19.6],[-3,-19]]},
+  {id:'fujiang',  name:'涪江',            kind:'feed', w:1.0, pts:[[-15,-21],[-11,-18],[-7,-16],[-3,-15]]},
+  {id:'qujiang',  name:'渠江',            kind:'feed', w:1.0, pts:[[9,-21],[7,-18],[4,-16],[-3,-15]]},
+  {id:'jl_mid',   name:'嘉陵江 · 下游',   kind:'inner',w:2.1, pts:[[-3,-15],[-2,-12],[-1,-9],[0,-6],[1,-3],[2,-1]]},
+  {id:'cj_merge', name:'长江 · 汇流后',   kind:'gold', w:2.7, pts:[[2,-1],[5,1],[7,4],[9,6.5],[10,8]]},
+  {id:'wujiang',  name:'乌江',            kind:'feed', w:1.4, pts:[[17,16],[15,13],[12.5,10],[10,8]]},
+  {id:'cj_gorge', name:'长江 · 三峡段',   kind:'main', w:2.8, pts:[[10,8],[11,12],[10,16],[8,19],[5,23]]},
+  {id:'cj_tail',  name:'长江 · 出三峡',   kind:'out',  w:2.0, tip:'→ 东海', pts:[[5,23],[4,25.5]]}
+];
+var COLORS = {main:'#0b6f73',inner:'#399fa3',gold:'#c98a2e',out:'#8fa39c',feed:'#7fb9b4'};
+
+/* ---------------- 数据：节点 ---------------- */
+var NODES = [
+  {id:'jiangjin',   name:'江津 · 中坝岛', sub:'长江入渝第一站', x:-13, z:2.8, river:'cj_up',    type:'normal', show:1, prev:'宜宾 → 泸州', next:'重庆主城', desc:'长江自宜宾接纳岷江、泸州接纳沱江后折向东北，在重庆江津区石蟆镇中坝岛入境。长江重庆段约 691 公里，从这里开始。沙盘左侧这一条就是干流本身。'},
+  {id:'bailong_n',  name:'白龙江',       sub:'嘉陵江上游最大支流', x:-7, z:-20.5, river:'bailong', type:'normal', show:0, prev:'甘肃 · 陇南', next:'广元昭化', desc:'白龙江自甘肃南下，在四川广元昭化汇入嘉陵江，是嘉陵江上游最大的支流。此处只作方向性示意，未展开甘肃、陕西境内的源流细节。'},
+  {id:'guangyuan',  name:'广元 · 昭化',  sub:'嘉陵江入川', x:-3, z:-19, river:'jl_up', type:'normal', show:0, prev:'陕西凤县 / 略阳', next:'阆中 → 南充', desc:'嘉陵江东源起自陕西凤县，西源称西汉水，于陕西略阳合流后入川，在广元昭化纳白龙江，自此水量渐增，南流穿越川中丘陵。'},
+  {id:'fujiang_n',  name:'涪江',         sub:'源自岷山', x:-9, z:-17.5, river:'fujiang', type:'normal', show:1, prev:'岷山 → 绵阳 → 遂宁', next:'合川', desc:'涪江发源四川岷山主峰，长约 700 公里，经绵阳、遂宁东南流，在合川汇入嘉陵江。它与渠江一西一东，共同构成合川的向心河网。'},
+  {id:'qujiang_n',  name:'渠江',         sub:'源自米仓山', x:6, z:-17.5, river:'qujiang', type:'normal', show:1, prev:'米仓山 → 达州 → 广安', next:'合川', desc:'渠江发源川陕边界米仓山南麓，长约 676 公里，经达州、广安西南流，在合川汇入嘉陵江。合川因三江交汇得名，也是钓鱼城所在。'},
+  {id:'hechuan',    name:'合川 · 三江汇流', sub:'第一次汇流', x:-3, z:-15, river:'jl_mid', type:'merge', show:1, prev:'嘉陵江 + 涪江 + 渠江', next:'北碚 → 朝天门', desc:'重庆合川区。嘉陵江自北南下，在此左纳渠江、右纳涪江，三条水量相当的水汇成一股，形成典型的扇形向心河网。这是本案例的第一层「合」；只画一条嘉陵江，就会漏掉它。'},
+  {id:'nanchong',   name:'南充',         sub:'嘉陵江中游', x:-2.4,z:-11, river:'jl_mid', type:'normal', show:0, prev:'阆中 / 广元', next:'合川', desc:'嘉陵江中游河床平缓、河曲发育，经阆中、南充一路南流，广元以下可通航。沙盘把这一段拉直了，实际河道远比示意曲折。'},
+  {id:'beibei',     name:'北碚 · 小三峡', sub:'沥鼻 / 温塘 / 观音', x:0, z:-6, river:'jl_mid', type:'normal', show:1, prev:'合川', next:'磁器口 → 朝天门', desc:'重庆北碚区。嘉陵江受云雾山、缙云山、中梁山三条背斜山脉制约，相继切出沥鼻峡、温塘峡、观音峡，合称「嘉陵江小三峡」，与东边 150 公里外的长江三峡遥相呼应。'},
+  {id:'ciqikou',    name:'磁器口',       sub:'九曲十八沱', x:1, z:-3, river:'jl_mid', type:'normal', show:1, prev:'北碚小三峡', next:'朝天门', desc:'重庆沙坪坝区。嘉陵江出小三峡后在平行岭谷间自由摆动，形成约 60 公里的深切河曲，曲率很大，是老川江航道的险段。磁器口曾是嘉陵江中上游重要的水陆码头。'},
+  {id:'chaotianmen',name:'朝天门',       sub:'两江汇流', x:2, z:-1, river:'cj_merge', type:'merge', show:1, prev:'长江 + 嘉陵江', next:'寸滩 → 涪陵', desc:'重庆渝中区渝中半岛东南尖端，海拔约 160 米，是市区最低处。嘉陵江自西北来，在此注入自西南来的长江；夏汛时碧绿与褐黄相击，形成「夹马水」。汇合后干流仍称长江，嘉陵江的名字到此为止。'},
+  {id:'cuntan',     name:'寸滩',         sub:'长江水文站', x:5, z:1, river:'cj_merge', type:'normal', show:0, prev:'朝天门', next:'长寿 → 涪陵', desc:'重庆江北区。长江寸滩水文站是长江上游重要的控制站，2020 年「长江 5 号洪水」在此出现 191.62 米洪峰水位。两江来水叠加时，重庆主城的高水位会持续偏长。'},
+  {id:'changshou',  name:'长寿',         sub:'河道折向东南', x:7, z:4, river:'cj_merge', type:'normal', show:0, prev:'寸滩', next:'涪陵', desc:'长江出主城后进入平行岭谷，先后穿过猫儿峡、铜锣峡、黄草峡，在长寿境内折向东南，到涪陵蔺市复又转向东北。河道方向的变化在示意图中被大幅简化了。'},
+  {id:'fuling',     name:'涪陵 · 乌江汇入', sub:'第二次汇流', x:10, z:8, river:'cj_gorge', type:'merge', show:1, prev:'长江 + 乌江', next:'万州 → 三峡', desc:'重庆涪陵区城东。乌江横贯贵州中部、东北部，经重庆酉阳、彭水、武隆，在涪陵汇入长江，是长江上游南岸最大的支流。乌江青绿、长江浑黄，汇口同样可见清浊相接。注意这一处不是朝天门。'},
+  {id:'wujiang_n',  name:'乌江',         sub:'南岸最大支流', x:14, z:12, river:'wujiang', type:'normal', show:1, prev:'贵州 → 龚滩 → 武隆', next:'涪陵', desc:'乌江古称延江、黔江，流域呈羽状分布，喀斯特地貌发育，是全国十大水电基地之一。重庆段以「乌江画廊」著称，龚滩古镇、武隆天生三桥都在这一线。'},
+  {id:'wanzhou',    name:'万州',         sub:'长江折向东', x:11, z:12, river:'cj_gorge', type:'normal', show:1, prev:'涪陵 → 丰都 → 忠县', next:'奉节 · 夔门', desc:'重庆万州区。川江过万州后改向东流直至宜昌。杜甫「众水会涪万，瞿塘争一门」写的正是涪陵、万州一带众水汇集、争赴夔门的气势。'},
+  {id:'fengjie',    name:'奉节 · 夔门',  sub:'瞿塘峡起点', x:10, z:16, river:'cj_gorge', type:'normal', show:1, prev:'万州 → 云阳', next:'瞿塘峡 → 巫峡', desc:'重庆奉节县。赤甲山、白盐山夹江对峙形成夔门，长江由此进入三峡第一峡瞿塘峡——三峡中最短最窄的一段，约 8 公里，最窄处江面仅约 50 米。白帝城就在峡口。'},
+  {id:'wushan',     name:'巫山 · 巫峡',  sub:'长江出渝', x:8, z:19, river:'cj_gorge', type:'normal', show:1, prev:'瞿塘峡', next:'西陵峡 → 宜昌', desc:'重庆巫山县。巫峡西起巫山大宁河、东至湖北巴东官渡口，长约 47 公里。长江在巫山县培石乡告别重庆，进入湖北；大宁河上的「小三峡」也在这一带汇入。'},
+  {id:'yichang',    name:'宜昌 · 出三峡', sub:'奔向东海', x:5, z:23, river:'cj_gorge', type:'normal', show:1, prev:'巫峡 → 西陵峡', next:'长江中游 → 东海', desc:'湖北宜昌。长江过西陵峡南津关后出三峡，江面展宽，进入长江中游平原，经荆州、武汉、湖口一路东去。源自秦岭与青藏高原的众水，至此合成一条大江奔向大海。'}
+];
+var NODEMAP = {}; NODES.forEach(function(n){NODEMAP[n.id]=n;});
+/* 节点所属「市 · 区县」：图示标签用简写，解说里给全称与沿革 */
+var REG = {
+  jiangjin:'重庆·江津', bailong_n:'甘肃·陇南', guangyuan:'四川·广元', fujiang_n:'四川·遂宁',
+  qujiang_n:'四川·广安', hechuan:'重庆·合川', nanchong:'四川·南充', beibei:'重庆·北碚',
+  ciqikou:'重庆·沙坪坝', chaotianmen:'重庆·渝中', cuntan:'重庆·江北', changshou:'重庆·长寿',
+  fuling:'重庆·涪陵', wujiang_n:'重庆·武隆', wanzhou:'重庆·万州', fengjie:'重庆·奉节',
+  wushan:'重庆·巫山', yichang:'湖北·宜昌'
+};
+var REGFULL = {
+  jiangjin:'重庆市江津区 · 石蟆镇中坝岛（长江入渝第一站）',
+  bailong_n:'甘肃省陇南市 → 四川省广元市昭化区（汇入嘉陵江）',
+  guangyuan:'四川省广元市 · 昭化区（嘉陵江纳白龙江处）',
+  fujiang_n:'四川省岷山 → 绵阳市 → 遂宁市 → 重庆市合川区',
+  qujiang_n:'川陕交界米仓山 → 四川省达州市、广安市 → 重庆市合川区',
+  hechuan:'重庆市合川区 · 嘉陵江、涪江、渠江三江汇流处',
+  nanchong:'四川省南充市 · 嘉陵江中游',
+  beibei:'重庆市北碚区 · 嘉陵江小三峡（沥鼻峡、温塘峡、观音峡）',
+  ciqikou:'重庆市沙坪坝区 · 磁器口古镇',
+  chaotianmen:'重庆市渝中区 · 朝天门（渝中半岛东南尖端，长江与嘉陵江交汇处）',
+  cuntan:'重庆市江北区 · 寸滩水文站',
+  changshou:'重庆市长寿区 · 长江折向东南',
+  fuling:'重庆市涪陵区城东 · 乌江汇入长江处',
+  wujiang_n:'贵州省 → 重庆市酉阳、彭水、武隆 → 涪陵区',
+  wanzhou:'重庆市万州区 · 长江折向东流',
+  fengjie:'重庆市奉节县 · 白帝城 / 夔门（瞿塘峡西口）',
+  wushan:'重庆市巫山县 · 巫峡 / 长江出渝处',
+  yichang:'湖北省宜昌市 · 西陵峡南津关（出三峡）'
+};
+NODES.forEach(function(n){n.reg=REG[n.id]||'重庆·渝中';n.full=REGFULL[n.id]||'';});
+/* 河段名称标签：t 为沿河道的比例位置，off 为屏幕像素偏移，cls 对应图例色系 */
+var RIVERLABELS = [
+  {id:'cj_up',    text:'长江 · 上游',   t:.42, off:[0,-16],  cls:'main',  node:'jiangjin'},
+  {id:'jl_up',    text:'嘉陵江',       t:.48, off:[20,0],   cls:'inner', node:'guangyuan'},
+  {id:'bailong',  text:'白龙江',       t:.52, off:[-16,-12],cls:'feed',  node:'bailong_n'},
+  {id:'fujiang',  text:'涪江',         t:.5,  off:[0,-14],  cls:'feed',  node:'fujiang_n'},
+  {id:'qujiang',  text:'渠江',         t:.5,  off:[0,-14],  cls:'feed',  node:'qujiang_n'},
+  {id:'jl_mid',   text:'嘉陵江 · 下游', t:.28, off:[30,-14], cls:'inner', node:'beibei'},
+  {id:'cj_merge', text:'长江 · 汇流后', t:.4,  off:[0,-18],  offN:[26,-16],cls:'gold', node:'chaotianmen'},
+  {id:'wujiang',  text:'乌江',         t:.42, off:[16,14],  cls:'feed',  node:'wujiang_n'},
+  {id:'cj_gorge', text:'长江 · 三峡段', t:.8,  off:[-28,6],  cls:'main',  node:'fengjie'},
+  {id:'cj_head',  text:'← 宜宾方向',   t:.5,  off:[-2,-14], cls:'out',   node:'jiangjin'},
+  {id:'cj_tail',  text:'→ 东海',       t:.6,  off:[0,-14],  cls:'out',   node:'yichang'}
+];
+var RIVERBYID={}; RIVERS.forEach(function(r){RIVERBYID[r.id]=r;});
+var ROUTES = {
+  south:['jiangjin','chaotianmen','cuntan','changshou','fuling','wanzhou','fengjie','wushan','yichang'],
+  north:['guangyuan','fujiang_n','qujiang_n','hechuan','nanchong','beibei','ciqikou','chaotianmen','fuling','wanzhou','fengjie','wushan','yichang']
+};
+var TOUR_TEXT = {
+  jiangjin:'长江自江津入渝', guangyuan:'嘉陵江自秦岭南下', fujiang_n:'西来：涪江', qujiang_n:'东来：渠江',
+  hechuan:'合川，三江汇成一股', nanchong:'过南充，河道渐宽', beibei:'北碚，嘉陵江小三峡',
+  ciqikou:'磁器口，九曲十八沱', chaotianmen:'朝天门，两江汇流', cuntan:'寸滩，合流后的长江',
+  changshou:'长寿，河道折向东南', fuling:'涪陵，乌江自南岸汇入', wanzhou:'万州，长江折向东',
+  fengjie:'奉节夔门，入瞿塘峡', wushan:'巫山巫峡，长江出渝', yichang:'宜昌出三峡，奔向东海'
+};
+
+/* ---------------- 视点与状态 ---------------- */
+/* 俯角下限 30°：再低整张水系会被压成一条窄带，河名与地名挤在一起无法辨认。
+   俯角上限 85°：接近纯俯视即可，再高看不出立体感。 */
+var PITCH_MIN = 30*Math.PI/180, PITCH_MAX = 85*Math.PI/180;
+var PITCH_MIN_DEG = Math.round(PITCH_MIN*180/Math.PI), PITCH_MAX_DEG = Math.round(PITCH_MAX*180/Math.PI);
+var V = {yaw:-0.46, pitch:0.66, zoom:1};
+var VIEWS = {iso:{yaw:-0.46,pitch:0.66,zoom:1}, top:{yaw:0,pitch:1.36,zoom:1}, along:{yaw:-1.05,pitch:PITCH_MIN,zoom:1}};
+/* 当前视角下全部河道的投影包围盒，用来保证默认视角完整显示全图 */
+var BASE = {cx:0,cy:0,w:35,h:24};
+var state = {paused:false,time:0,flow:true,labels:true,rnames:true,grid:true,out:true,route:'south',focus:null,sel:'chaotianmen',pulse:null};
+var tour = {playing:false,idx:0,t:0};
+var W=0,H=0,S=1,DPR=1;
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
+var labelsBox=document.getElementById('labels');
+var riverLabelsBox=document.getElementById('riverLabels');
+
+function ground(x,z){ return 3.4 - 0.055*(z+20) - 0.012*(x+10); }
+function proj(x,y,z){
+  var cy=Math.cos(V.yaw), sy=Math.sin(V.yaw);
+  var x1=x*cy-z*sy, z1=x*sy+z*cy;
+  var cp=Math.cos(V.pitch), sp=Math.sin(V.pitch);
+  var y2=y*cp-z1*sp, z2=y*sp+z1*cp;
+  return {x:W/2+(x1-BASE.cx)*S, y:H/2-(y2-BASE.cy)*S, d:z2};
+}
+/* 四周留出标签与浮标的余量，按当前视角的包围盒自适应缩放 */
+function fitScale(){
+  var padX=W<620?34:70, padY=W<620?38:56;
+  S=Math.min(Math.max(60,W-2*padX)/BASE.w, Math.max(60,H-2*padY)/BASE.h)*V.zoom;
+}
+function resize(){
+  var r=stage.getBoundingClientRect();
+  W=r.width; H=r.height; DPR=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  fitScale();
+  // 断点切换会改变标签字号，缓存尺寸需要重新测量
+  [...labelsBox.children].concat([...riverLabelsBox.children]).forEach(function(el){el._lw=0;});
+}
+function catmull(pts,n){
+  n=n||7; var out=[];
+  for(var i=0;i<pts.length-1;i++){
+    var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    for(var j=0;j<n;j++){
+      var t=j/n,t2=t*t,t3=t2*t;
+      out.push([
+        .5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+        .5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)
+      ]);
+    }
+  }
+  out.push(pts[pts.length-1]); return out;
+}
+RIVERS.forEach(function(r){
+  r.s=catmull(r.pts); r.acc=[0];
+  for(var i=1;i<r.s.length;i++) r.acc.push(r.acc[i-1]+Math.hypot(r.s[i][0]-r.s[i-1][0],r.s[i][1]-r.s[i-1][1]));
+  r.len=r.acc[r.acc.length-1]||1;
+});
+/* 按视角算出全部河道投影后的包围盒：默认视角据此把整张图装进画布 */
+function fitBox(yaw,pitch){
+  var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  function add(x,y,z){
+    var x1=x*cy-z*sy, z1=x*sy+z*cy, y2=y*cp-z1*sp;
+    if(x1<minX)minX=x1; if(x1>maxX)maxX=x1;
+    if(y2<minY)minY=y2; if(y2>maxY)maxY=y2;
+  }
+  RIVERS.forEach(function(r){r.s.forEach(function(p){add(p[0],ground(p[0],p[1])+.12,p[1]);});});
+  // 山体、城廓的最高点也计入，避免俯视时被裁掉
+  [[-12.8,-18.8,1.15,1.9],[-10.9,-19.6,1.0,1.55],[-12.9,-16.9,.95,1.45],[-11.7,-16.3,.8,1.15],[-12.4,-20.2,.85,1.3]].forEach(function(h){
+    add(h[0],ground(h[0],h[1])+h[3],h[1]);
+    add(h[0]-h[2],ground(h[0],h[1]),h[1]+h[2]*.5);
+    add(h[0]+h[2],ground(h[0],h[1]),h[1]+h[2]*.5);
+  });
+  add(3.5,ground(3.5,1.5)+.9,1.5);
+  return {cx:(minX+maxX)/2,cy:(minY+maxY)/2,w:Math.max(1,maxX-minX),h:Math.max(1,maxY-minY)};
+}
+/* 转动视角后重算包围盒：水系始终完整居中，低角度不再被压成一条窄带 */
+function refit(){ BASE=fitBox(V.yaw,V.pitch); fitScale(); }
+var compassEl=document.getElementById('compass');
+function updateCompass(){
+  var deg=Math.round(V.pitch*180/Math.PI), atMin=V.pitch<=PITCH_MIN+.001;
+  compassEl.classList.toggle('limit',atMin);
+  compassEl.textContent=atMin?('已到最低俯角 '+PITCH_MIN_DEG+'° · 防止文字堆叠'):('俯角 '+deg+'° · 西高东低 北高南低 ↓');
+}
+function applyView(v){
+  V.yaw=v.yaw;V.pitch=v.pitch;V.zoom=v.zoom;
+  refit();
+  resize();draw();updateCompass();
+}
+function pointAt(r,t){
+  var target=t*r.len, lo=0, hi=r.acc.length-1;
+  while(lo<hi-1){var m=(lo+hi)>>1; if(r.acc[m]<target)lo=m; else hi=m;}
+  var a=r.s[lo],b=r.s[Math.min(hi,r.s.length-1)];
+  var seg=r.acc[hi]-r.acc[lo]||1, f=(target-r.acc[lo])/seg;
+  return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f];
+}
+function ribbon(r,w){
+  var L=[],R=[];
+  for(var i=0;i<r.s.length;i++){
+    var a=r.s[Math.max(0,i-1)],b=r.s[Math.min(r.s.length-1,i+1)];
+    var dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;
+    var nx=-dz/l,nz=dx/l,p=r.s[i];
+    L.push([p[0]+nx*w/2,p[1]+nz*w/2]); R.push([p[0]-nx*w/2,p[1]-nz*w/2]);
+  }
+  return L.concat(R.reverse());
+}
+function polyScreen(pts,dy){
+  ctx.beginPath();
+  for(var i=0;i<pts.length;i++){
+    var p=proj(pts[i][0],ground(pts[i][0],pts[i][1])+dy,pts[i][1]);
+    if(i)ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);
+  }
+  ctx.closePath();
+}
+
+/* ---------------- 绘制 ---------------- */
+function drawGrid(){
+  if(!state.grid)return;
+  ctx.lineWidth=1;
+  for(var x=-18;x<=18;x+=3){
+    var a=proj(x,ground(x,-22),-22),b=proj(x,ground(x,24),24);
+    ctx.strokeStyle='rgba(90,125,110,.13)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }
+  for(var z=-22;z<=24;z+=3){
+    var c=proj(-18,ground(-18,z),z),d=proj(18,ground(18,z),z);
+    ctx.strokeStyle=(z%9===0)?'rgba(60,110,95,.22)':'rgba(90,125,110,.13)';
+    ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.stroke();
+  }
+  // 高程箭头
+  var g1=proj(-16,ground(-16,-19)+.15,-19),g2=proj(-13,ground(-13,7)+.15,7);
+  ctx.strokeStyle='rgba(24,62,59,.28)';ctx.lineWidth=1.3;ctx.setLineDash([4,5]);
+  ctx.beginPath();ctx.moveTo(g1.x,g1.y);ctx.lineTo(g2.x,g2.y);ctx.stroke();ctx.setLineDash([]);
+}
+function drawMountains(){
+  var hills=[[-12.8,-18.8,1.15,1.9],[-10.9,-19.6,1.0,1.55],[-12.9,-16.9,.95,1.45],[-11.7,-16.3,.8,1.15],[-12.4,-20.2,.85,1.3]];
+  hills.forEach(function(h){
+    var base=ground(h[0],h[1]), top=proj(h[0],base+h[3],h[1]);
+    var l=proj(h[0]-h[2],base,h[1]+h[2]*.5), r=proj(h[0]+h[2],base,h[1]+h[2]*.5), f=proj(h[0],base,h[1]+h[2]);
+    ctx.fillStyle='rgba(126,152,128,.58)';ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(top.x,top.y);ctx.lineTo(r.x,r.y);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(96,126,106,.48)';ctx.beginPath();ctx.moveTo(top.x,top.y);ctx.lineTo(r.x,r.y);ctx.lineTo(f.x,f.y);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(64,96,76,.28)';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(top.x,top.y);ctx.lineTo(r.x,r.y);ctx.stroke();
+  });
+}
+function drawCity(){
+  var cx=3.5,cz=1.5,hw=2.2,hh=2.8,h=.85;
+  var base=ground(cx,cz);
+  var corners=[[cx-hw,cz-hh],[cx+hw,cz-hh],[cx+hw,cz+hh],[cx-hw,cz+hh]];
+  var b=corners.map(function(p){return proj(p[0],base,p[1]);});
+  var t=corners.map(function(p){return proj(p[0],base+h,p[1]);});
+  // sides
+  [[0,1],[1,2],[2,3],[3,0]].forEach(function(e){
+    ctx.fillStyle='rgba(190,166,120,.30)';
+    ctx.beginPath();ctx.moveTo(b[e[0]].x,b[e[0]].y);ctx.lineTo(b[e[1]].x,b[e[1]].y);ctx.lineTo(t[e[1]].x,t[e[1]].y);ctx.lineTo(t[e[0]].x,t[e[0]].y);ctx.closePath();ctx.fill();
+  });
+  ctx.fillStyle='rgba(226,208,166,.62)';ctx.beginPath();
+  t.forEach(function(p,i){if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);});ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(150,118,62,.55)';ctx.lineWidth=1.1;ctx.stroke();
+  var c=proj(cx,base+h+.02,cz);
+  ctx.fillStyle='rgba(102,78,35,.9)';ctx.font='600 12px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='center';
+  ctx.fillText('重庆 · 两江四岸',c.x,c.y);ctx.textAlign='left';
+}
+function centerPath(r,dy){
+  ctx.beginPath();
+  r.s.forEach(function(p,i){var q=proj(p[0],ground(p[0],p[1])+dy,p[1]);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});
+}
+function drawRiver(r){
+  if(r.kind==='out'&&!state.out)return;
+  var isFocus=state.focus===r.id;
+  // 图外来水 / 出图去向只画虚线，避免被读成本图内的河段
+  if(r.kind==='out'){
+    centerPath(r,.09);
+    ctx.strokeStyle='rgba(88,118,102,.9)';ctx.lineWidth=1.8;ctx.setLineDash([5,6]);ctx.stroke();ctx.setLineDash([]);
+    var e=r.s[r.s.length-1],q=proj(e[0],ground(e[0],e[1])+.1,e[1]);
+    ctx.fillStyle='rgba(74,102,88,.95)';ctx.font='600 10.5px -apple-system,"PingFang SC",sans-serif';
+    ctx.textAlign='right';ctx.fillText(r.tip||'← 上游来水',q.x-3,q.y-8);ctx.textAlign='left';
+    return;
+  }
+  // 河床
+  polyScreen(ribbon(r,r.w+.5),.012);
+  ctx.fillStyle='rgba(48,80,72,.44)';ctx.fill();
+  // 水面
+  var pts=ribbon(r,r.w);
+  polyScreen(pts,.055);
+  var ps=pts.map(function(p){return proj(p[0],ground(p[0],p[1])+.055,p[1]);});
+  var minY=1e9,maxY=-1e9;ps.forEach(function(p){minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
+  var g=ctx.createLinearGradient(0,minY,0,maxY||minY+1);
+  if(r.kind==='gold'){g.addColorStop(0,'#e2b96b');g.addColorStop(1,'#a4762c');}
+  else if(r.kind==='main'){g.addColorStop(0,'#1b8e90');g.addColorStop(1,'#075f66');}
+  else if(r.kind==='feed'){g.addColorStop(0,'#95cec8');g.addColorStop(1,'#5aa9a6');}
+  else{g.addColorStop(0,'#63bbba');g.addColorStop(1,'#1b8288');}
+  ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(10,64,66,.52)';ctx.lineWidth=.9;polyScreen(pts,.058);ctx.stroke();
+  centerPath(r,.075);
+  ctx.strokeStyle='rgba(232,255,252,.38)';ctx.lineWidth=Math.max(.8,r.w*S*.11);ctx.stroke();
+  // 当前节点所在河段：一道暖色流线，其余河道保持完整可读
+  if(isFocus){
+    centerPath(r,.1);
+    ctx.strokeStyle='rgba(255,238,188,.9)';ctx.lineWidth=Math.max(1.5,r.w*S*.2);ctx.stroke();
+  }
+}
+function drawParticles(r){
+  if(!state.flow||r.kind==='out')return;
+  var boost=state.focus===r.id?1.6:1;
+  var n=Math.max(5,Math.min(46,Math.round(r.len*2.1*boost)));
+  var speed=(r.kind==='main'?.052:r.kind==='gold'?.048:.043);
+  for(var i=0;i<n;i++){
+    var t=((i/n+state.time*speed)%1+1)%1;
+    var p=pointAt(r,t), q=proj(p[0],ground(p[0],p[1])+.1,p[1]);
+    var rad=(r.kind==='out'?1.3:1.7)*Math.min(1.3,V.zoom+.25);
+    ctx.fillStyle=(r.kind==='gold')?'rgba(255,238,198,.9)':'rgba(226,255,252,.9)';
+    ctx.beginPath();ctx.arc(q.x,q.y,rad,0,Math.PI*2);ctx.fill();
+    var p2=pointAt(r,Math.max(0,t-.012)), q2=proj(p2[0],ground(p2[0],p2[1])+.1,p2[1]);
+    ctx.strokeStyle=(r.kind==='gold')?'rgba(255,230,170,.35)':'rgba(210,250,248,.35)';
+    ctx.lineWidth=rad*.9;ctx.beginPath();ctx.moveTo(q2.x,q2.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+  }
+}
+var nodeScreen={};
+function drawNodes(){
+  nodeScreen={};
+  NODES.forEach(function(n){
+    if((n.type==='out')&&!state.out)return;
+    var y=ground(n.x,n.z)+.12, p=proj(n.x,y,n.z);
+    nodeScreen[n.id]=p;
+    var sel=state.sel===n.id;
+    if(n.type==='merge'||n.type==='split'){
+      var halo=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,21);
+      halo.addColorStop(0,n.type==='merge'?'rgba(229,174,88,.30)':'rgba(184,93,49,.22)');
+      halo.addColorStop(1,'rgba(229,174,88,0)');
+      ctx.fillStyle=halo;ctx.beginPath();ctx.arc(p.x,p.y,21,0,Math.PI*2);ctx.fill();
+    }
+    if(n.type==='merge'){
+      ctx.strokeStyle='#a9761f';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(p.x,p.y,sel?9:6.5,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle='rgba(255,240,205,.95)';ctx.beginPath();ctx.arc(p.x,p.y,sel?4:3,0,Math.PI*2);ctx.fill();
+    }else if(n.type==='split'){
+      ctx.fillStyle='#b85d31';ctx.beginPath();
+      ctx.moveTo(p.x,p.y-(sel?7:5));ctx.lineTo(p.x+(sel?7:5),p.y);ctx.lineTo(p.x,p.y+(sel?7:5));ctx.lineTo(p.x-(sel?7:5),p.y);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,Math.PI*2);ctx.fill();
+    }else if(n.type==='out'){
+      ctx.fillStyle='#8fa39c';ctx.beginPath();ctx.arc(p.x,p.y,sel?5:3.2,0,Math.PI*2);ctx.fill();
+    }else{
+      ctx.fillStyle=sel?'#007d7b':'rgba(255,255,255,.95)';ctx.strokeStyle='#007d7b';ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.arc(p.x,p.y,sel?5.5:3.6,0,Math.PI*2);ctx.fill();ctx.stroke();
+    }
+    if(sel){
+      ctx.strokeStyle='rgba(0,125,123,.35)';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(p.x,p.y,14,0,Math.PI*2);ctx.stroke();
+    }
+    // 点时间轴后的一圈扩散提示，让「图上相应显示」一眼可见
+    if(state.pulse&&state.pulse.id===n.id){
+      var age=(performance.now()-state.pulse.t)/1000;
+      if(age<1.6){
+        ctx.strokeStyle='rgba(184,93,49,'+(.85*(1-age/1.6)).toFixed(3)+')';ctx.lineWidth=2.4;
+        ctx.beginPath();ctx.arc(p.x,p.y,13+age*26,0,Math.PI*2);ctx.stroke();
+      }
+    }
+  });
+}
+var LABOFFN={jiangjin:[30,4],yichang:[-18,-14]};
+var LABOFF={jiangjin:[16,-10],fujiang_n:[-12,-6],qujiang_n:[10,-6],hechuan:[-10,-5],beibei:[-26,-10],ciqikou:[-18,10],chaotianmen:[26,-14],fuling:[24,8],wujiang_n:[20,12],wanzhou:[26,-6],fengjie:[-24,-8],wushan:[24,6],yichang:[-4,16]};
+function positionLabels(){
+  [...labelsBox.children].forEach(function(el){
+    var n=NODEMAP[el.dataset.id], p=nodeScreen[n.id], o=(W<620&&LABOFFN[n.id])?LABOFFN[n.id]:(LABOFF[n.id]||[0,0]);
+    if(!p||!state.labels||(n.type==='out'&&!state.out)){el.style.display='none';return;}
+    el.style.display='block';el.style.left=(p.x+o[0])+'px';el.style.top=(p.y-17+o[1])+'px';
+  });
+}
+function positionRiverLabels(){
+  [...riverLabelsBox.children].forEach(function(el){
+    var d=RIVERLABELS[+el.dataset.ri], r=RIVERBYID[d.id];
+    var narrow=W<620;
+    if(!state.rnames||(r.kind==='out'&&!state.out)||(narrow&&d.cls==='out')){el.style.display='none';return;}
+    var p=pointAt(r,d.t), q=proj(p[0],ground(p[0],p[1])+.09,p[1]), off=(narrow&&d.offN)?d.offN:d.off;
+    el.style.display='block';
+    el.style.left=(q.x+off[0])+'px';
+    el.style.top=(q.y+off[1])+'px';
+    el.classList.toggle('on',state.focus===d.id);
+  });
+}
+/* 标签避让：节点地名贴着节点不动，河段名做小幅位移，保证任意视角下不重叠、不出界 */
+function relaxLabels(){
+  var items=[],seq=0;
+  function collect(box,drift){
+    [...box.children].forEach(function(el){
+      if(el.style.display==='none')return;
+      if(!el._lw){el._lw=el.offsetWidth;el._lh=el.offsetHeight;}
+      var x=parseFloat(el.style.left)||W/2, y=parseFloat(el.style.top)||H/2;
+      // 节点地名只允许小幅让位，河段名可以自由挪开
+      items.push({el:el,x:x,y:y,x0:x,y0:y,w:el._lw,h:el._lh,s:seq++,drift:drift});
+    });
+  }
+  collect(labelsBox,W<620?42:32);collect(riverLabelsBox,1e4);
+  for(var pass=0;pass<90;pass++){
+    var moved=false;
+    items.forEach(function(m){
+      var vx=0,vy=0;
+      items.forEach(function(o){
+        if(o===m)return;
+        var needX=(m.w+o.w)/2+6-Math.abs(m.x-o.x), needY=(m.h+o.h)/2+5-Math.abs(m.y-o.y);
+        if(needX>0&&needY>0){
+          var dirY=m.y!==o.y?(m.y<o.y?-1:1):(m.s<o.s?-1:1);
+          var dirX=m.x!==o.x?(m.x<o.x?-1:1):(m.s<o.s?-1:1);
+          if(needY<=needX)vy+=dirY*Math.min(needY,16);
+          else vx+=dirX*Math.min(needX,16);
+        }
+      });
+      if(vx||vy){
+        m.x+=vx*.72;m.y+=vy*.72;moved=true;
+        m.x=Math.max(m.x0-m.drift,Math.min(m.x0+m.drift,m.x));
+        m.y=Math.max(m.y0-m.drift,Math.min(m.y0+m.drift,m.y));
+        m.x=Math.max(m.w/2+3,Math.min(W-m.w/2-3,m.x));
+        m.y=Math.max(m.h/2+3,Math.min(H-m.h/2-3,m.y));
+      }
+    });
+    if(!moved)break;
+  }
+  items.forEach(function(m){m.el.style.left=m.x+'px';m.el.style.top=m.y+'px';});
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  drawGrid();drawMountains();drawCity();
+  var order=['cj_head','cj_tail','bailong','fujiang','qujiang','wujiang','jl_up','jl_mid','cj_up','cj_merge','cj_gorge'];
+  var byId={};RIVERS.forEach(function(r){byId[r.id]=r;});
+  order.forEach(function(id){if(byId[id])drawRiver(byId[id]);});
+  order.forEach(function(id){if(byId[id])drawParticles(byId[id]);});
+  drawNodes();positionLabels();positionRiverLabels();relaxLabels();
+}
+
+/* ---------------- 信息卡与时间轴 ---------------- */
+function syncTimeline(id){
+  document.querySelectorAll('.tlNode').forEach(function(el){el.classList.toggle('on',el.dataset.node===id);});
+}
+function syncTourAt(id){
+  var list=ROUTES[state.route],i=list.indexOf(id);
+  var step=document.getElementById('tourStep'),name=document.getElementById('tourName'),bar=document.getElementById('tourBar');
+  if(i>=0){
+    tour.idx=i;tour.t=0;
+    step.textContent=(i+1)+' / '+list.length;
+    name.textContent=TOUR_TEXT[id]||NODEMAP[id].name;
+    bar.style.width=((i+1)/list.length*100)+'%';
+  }else{
+    step.textContent='自由查看';name.textContent=NODEMAP[id].name;bar.style.width='0%';
+  }
+}
+function jumpToNode(id){
+  selectNode(id);
+  syncTourAt(id);
+  stage.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectNode(id,silent){
+  var n=NODEMAP[id];if(!n)return;
+  state.sel=id;state.focus=n.river;
+  positionRiverLabels();
+  document.getElementById('infoName').textContent=n.name;
+  var sub=document.getElementById('infoSub');
+  sub.textContent=n.sub;sub.className='infoSub'+(n.type==='merge'?' merge':n.type==='split'?' split':'');
+  document.getElementById('infoRegion').textContent=n.full?('所在地：'+n.full):'';
+  document.getElementById('infoDesc').textContent=n.desc;
+  document.getElementById('infoRoute').innerHTML='<b>上一站</b> '+n.prev+' <span style="color:#b0c0b8">→</span> <b>下一站</b> '+n.next;
+  document.getElementById('nodePick').value=id;
+  [...labelsBox.children].forEach(function(el){el.classList.toggle('on',el.dataset.id===id);});
+  syncTimeline(id);
+  state.pulse={id:id,t:performance.now()};
+  draw();
+  if(!silent&&tour.playing){tour.playing=false;syncTourButtons();}
+}
+function buildUI(){
+  var sel=document.getElementById('nodePick');
+  NODES.forEach(function(n){var o=document.createElement('option');o.value=n.id;o.textContent=n.name;sel.appendChild(o);});
+  sel.addEventListener('change',function(){selectNode(this.value);});
+  NODES.filter(function(n){return n.show;}).forEach(function(n){
+    var d=document.createElement('div');
+    d.className='lab'+(n.type==='merge'?' merge':n.type==='split'?' split':'');
+    d.dataset.id=n.id;d.innerHTML='<span class="reg">'+n.reg+'</span>'+n.name;
+    d.addEventListener('click',function(e){e.stopPropagation();selectNode(n.id);});
+    labelsBox.appendChild(d);
+  });
+  RIVERLABELS.forEach(function(d,i){
+    var el=document.createElement('div');
+    el.className='rlab '+d.cls;el.dataset.ri=i;el.textContent=d.text;
+    el.title='查看「'+d.text+'」这一段的解说';
+    el.addEventListener('click',function(e){e.stopPropagation();selectNode(d.node);});
+    riverLabelsBox.appendChild(el);
+  });
+  // 时间轴
+  var tl=document.getElementById('timeline');
+  var main=['jiangjin','hechuan','beibei','chaotianmen','fuling','wanzhou','fengjie','wushan','yichang'];
+  var subs={jiangjin:'长江入渝 · 江津',hechuan:'嘉陵江 + 涪江 + 渠江',beibei:'嘉陵江小三峡',chaotianmen:'嘉陵江汇入长江',fuling:'乌江自南岸汇入',wanzhou:'折向东流',fengjie:'夔门 · 瞿塘峡',wushan:'巫峡 · 出渝',yichang:'出三峡 → 东海'};
+  main.forEach(function(id,i){
+    var n=NODEMAP[id];
+    if(i){var a=document.createElement('div');a.className='tlArrow';a.textContent='→';tl.appendChild(a);}
+    var d=document.createElement('div');
+    d.className='tlNode'+(n.type==='merge'?' gold':n.type==='split'?' key':'');
+    d.dataset.node=id;
+    d.innerHTML='<div class="n">'+String(i+1).padStart(2,'0')+'</div><div class="t">'+n.name+'</div><div class="s">'+subs[id]+'</div>';
+    d.style.cursor='pointer';d.title=n.reg+' · 在沙盘中高亮这一站并查看解说';
+    d.addEventListener('click',function(){jumpToNode(id);});
+    tl.appendChild(d);
+  });
+  var br=document.getElementById('branchRow');
+  [['长江线','宜宾 → 江津 → 朝天门 → 涪陵 → 三峡'],['嘉陵江线','秦岭 → 广元 → 合川 → 北碚 → 朝天门'],['南岸支流','乌江在涪陵汇入，不在朝天门'],['出图去向','宜昌出三峡 → 长江中游 → 东海']].forEach(function(x){
+    var s=document.createElement('span');s.className='tag';s.innerHTML='<b>'+x[0]+'</b> · '+x[1];br.appendChild(s);
+  });
+}
+function syncTourButtons(){
+  document.getElementById('tourPlay').textContent=tour.playing?'Ⅱ 暂停导览':'▶ 开始导览';
+  document.getElementById('tourPlay').classList.toggle('active',tour.playing);
+}
+function resetTour(msg){
+  tour.playing=false;tour.idx=0;tour.t=0;syncTourButtons();
+  document.getElementById('tourStep').textContent='未开始';
+  document.getElementById('tourName').textContent=msg||'点击「开始导览」';
+  document.getElementById('tourBar').style.width='0%';
+  selectNode('chaotianmen',true);state.focus=null;
+}
+function tourGo(i){
+  var list=ROUTES[state.route];i=Math.max(0,Math.min(list.length-1,i));
+  tour.idx=i;var id=list[i];selectNode(id,true);
+  document.getElementById('tourStep').textContent=(i+1)+' / '+list.length;
+  document.getElementById('tourName').textContent=TOUR_TEXT[id]||NODEMAP[id].name;
+  document.getElementById('tourBar').style.width=((i+1)/list.length*100)+'%';
+  if(i===list.length-1){tour.playing=false;syncTourButtons();}
+}
+
+/* ---------------- 交互 ---------------- */
+var pointers=new Map(),dragged=false;
+stage.addEventListener('pointerdown',function(e){
+  stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);dragged=false;stage.focus({preventScroll:true});
+});
+stage.addEventListener('pointermove',function(e){
+  if(!pointers.has(e.pointerId))return;
+  var old=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(Math.abs(e.clientX-old[0])+Math.abs(e.clientY-old[1])>2)dragged=true;
+  // 已取消缩放：双指操作不响应，避免误触；单指只做旋转
+  if(pointers.size!==1)return;
+  var dx=e.clientX-old[0];
+  if(dx)V.yaw-=dx*.007;
+  // 俯角限位：往下拖到 PITCH_MIN 就停住，不再进入文字堆叠的近水平视角
+  var np=Math.max(PITCH_MIN,Math.min(PITCH_MAX,V.pitch+(e.clientY-old[1])*.005));
+  var pitchChanged=np!==V.pitch;
+  V.pitch=np;
+  // 角度变化后重算包围盒，画面连续自适应，始终完整居中（手动缩放已取消）
+  if(dx||pitchChanged)refit();
+  updateCompass();
+});
+['pointerup','pointercancel'].forEach(function(t){stage.addEventListener(t,function(e){pointers.delete(e.pointerId);});});
+// 滚轮 / 触控板双指不再缩放，交还页面滚动；全屏按钮里可看完整沙盘
+stage.addEventListener('click',function(e){
+  if(dragged)return;
+  var r=stage.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,best=null,bd=15;
+  Object.keys(nodeScreen).forEach(function(id){
+    var d=Math.hypot(nodeScreen[id].x-mx,nodeScreen[id].y-my);
+    if(d<bd){bd=d;best=id;}
+  });
+  if(best){selectNode(best);return;}
+  // 命中河段
+  var hit=null,hd=13;
+  RIVERS.forEach(function(rv){
+    if(rv.kind==='out'&&!state.out)return;
+    rv.s.forEach(function(p){
+      var q=proj(p[0],ground(p[0],p[1])+.08,p[1]),d=Math.hypot(q.x-mx,q.y-my);
+      if(d<hd){hd=d;hit=rv.id;}
+    });
+  });
+  if(hit){state.focus=hit;var n=NODES.filter(function(x){return x.river===hit&&x.show;})[0]||NODES.filter(function(x){return x.river===hit;})[0];if(n)selectNode(n.id);}
+});
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-view]').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
+  applyView(VIEWS[b.dataset.view]);
+});});
+document.querySelectorAll('[data-route]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-route]').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
+  state.route=b.dataset.route;
+  resetTour(b.dataset.route==='south'?'长江线 · 自江津顺流而下':'嘉陵江线 · 自合川南下朝天门');
+});});
+[['swFlow','flow'],['swLabel','labels'],['swRNames','rnames'],['swGrid','grid'],['swOut','out']].forEach(function(p){
+  document.getElementById(p[0]).addEventListener('change',function(){state[p[1]]=this.checked;draw();});
+});
+document.getElementById('pause').addEventListener('click',function(){
+  state.paused=!state.paused;this.textContent=state.paused?'▶ 继续水流':'Ⅱ 暂停水流';this.classList.toggle('active',state.paused);
+});
+document.getElementById('resetView').addEventListener('click',function(){
+  applyView(VIEWS.iso);
+  document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('active',x.dataset.view==='iso');});
+  state.focus=null;selectNode('chaotianmen');
+});
+document.getElementById('tourPlay').addEventListener('click',function(){
+  if(tour.playing){tour.playing=false;syncTourButtons();return;}
+  var list=ROUTES[state.route];
+  if(tour.idx>=list.length-1){tour.idx=0;tour.t=0;}
+  tour.playing=true;tour.t=0;tourGo(tour.idx);syncTourButtons();
+});
+document.getElementById('tourReset').addEventListener('click',function(){resetTour();});
+window.addEventListener('keydown',function(e){
+  if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  var list=ROUTES[state.route],i=list.indexOf(state.sel);
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    tour.playing=false;syncTourButtons();
+    var j=Math.max(0,Math.min(list.length-1,i+(e.key==='ArrowRight'?1:-1)));
+    tour.idx=j;tourGo(j);e.preventDefault();
+  }
+});
+window.addEventListener('resize',resize);
+
+/* ---------------- 全屏 / 退出全屏 ---------------- */
+var fsBtn=document.getElementById('fsToggle'), fsExit=document.getElementById('fsExit');
+var pseudoFull=false;
+function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function isFull(){return !!fsElement()||pseudoFull;}
+function syncFs(){
+  var on=isFull();
+  fsBtn.textContent=on?'⤢ 退出全屏':'⛶ 全屏查看';
+  fsBtn.classList.toggle('active',on);
+  fsBtn.setAttribute('aria-pressed',String(on));
+  fsBtn.title=on?'退出全屏（也可按 Esc）':'把沙盘放大到整个屏幕，Esc 可退出';
+  document.body.classList.toggle('fs-on',on);
+  document.body.classList.toggle('pseudo-fs',pseudoFull);
+  var bh=document.getElementById('backhome');if(bh)bh.style.display=on?'none':'';
+  // 等全屏布局完成后按新尺寸重算一次
+  requestAnimationFrame(function(){resize();draw();});
+  setTimeout(function(){resize();draw();},140);
+}
+function enterFull(){
+  var req=stage.requestFullscreen||stage.webkitRequestFullscreen||stage.webkitRequestFullScreen;
+  if(req){
+    try{
+      var p=req.call(stage);
+      if(p&&typeof p.catch==='function')p.catch(function(){pseudoFull=true;syncFs();});
+      // 少数浏览器不发 fullscreenchange，做一次兜底同步
+      setTimeout(function(){if(isFull())syncFs();},180);
+      return;
+    }catch(err){}
+  }
+  // iOS Safari 等不支持普通元素原生全屏时，退化为铺满视口的 CSS 全屏
+  pseudoFull=true;syncFs();
+}
+function exitFull(){
+  var el=fsElement();
+  if(el){
+    var ex=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen;
+    if(ex){try{var p=ex.call(document);if(p&&typeof p.catch==='function')p.catch(function(){});}catch(err){}}
+  }
+  pseudoFull=false;syncFs();
+}
+fsBtn.addEventListener('click',function(){isFull()?exitFull():enterFull();});
+fsExit.addEventListener('click',function(e){e.stopPropagation();exitFull();});
+window.addEventListener('keydown',function(e){if(e.key==='Escape'&&pseudoFull)exitFull();});
+['fullscreenchange','webkitfullscreenchange'].forEach(function(t){document.addEventListener(t,function(){
+  if(!fsElement())pseudoFull=false;
+  syncFs();
+});});
+
+/* ---------------- 主循环 ---------------- */
+var last=performance.now();
+function frame(now){
+  var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  if(!state.paused)state.time+=dt;
+  if(tour.playing){
+    tour.t+=dt;
+    if(tour.t>2.3){tour.t=0;tourGo(tour.idx+1);}
+  }
+  draw();requestAnimationFrame(frame);
+}
+try{
+  buildUI();refit();resize();resetTour();updateCompass();requestAnimationFrame(frame);
+}catch(err){
+  var d=document.createElement('div');d.className='errbox';d.textContent='画面启动失败：'+err.message;stage.appendChild(d);console.error(err);
+}
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# WorkBuddy 会话产物
+.wbapp_*.genie
+.workbuddy/
+
+# Node
+node_modules/
+package-lock.json.bak
+
+# 构建产物（works/ 内的离线 zip 与备份保留，属站点资产）
+__pycache__/
+.venv/

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "envId": "elegant-barnacle-d9esfvk591a0081",
+  "functionRoot": ".",
+  "functions": [
+    {
+      "name": "publish",
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "timeout": 15,
+      "memorySize": 256,
+      "description": "Aegis Delve 首页内容发布接口",
+      "envVariables": {
+        "COS_BUCKET": "c466-static-elegant-barnacle-d9esfvk591a0081-1381631985",
+        "COS_REGION": "ap-shanghai",
+        "CONTENT_KEY": "content.json",
+        "DRAFT_KEY": "_draft/kP4mWq7zX2-draft.json",
+        "EDIT_PASS": "aegis2026"
+      },
+      "type": "HTTP",
+      "public": true,
+      "gatewayPath": "/publish",
+      "installDependency": false
+    }
+  ]
+}
