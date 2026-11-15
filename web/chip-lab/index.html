@@ -1,0 +1,619 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沙子的百层天梯 · 从一粒沙到一颗 CPU</title><meta name="description" content="跟随一片晶圆游览晶圆厂：从石英砂到汽车级 28nm 芯片，18 个站点、3 圈印刷循环，每一步看清晶圆发生了什么变化。"><link rel="canonical" href="https://aegisdelve.com/chip-lab/"><style>
+:root{--bg:#edf0e8;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--line:#d5dfd5;--teal:#007d7b;--rust:#ba643b;--gold:#dfab57;--act1:#6b8f8d;--act2:#ba643b;--act3:#a08b2f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+button,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:7px 13px}button:hover{background:#e5efe5}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{padding:26px 32px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}
+h1{font-family:Georgia,serif;font-size:30px;margin:6px 0 6px;line-height:1.3}
+.sub{color:var(--muted);font-size:13px;max-width:760px}
+.homebtn{white-space:nowrap;text-decoration:none;color:var(--teal);border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:white;font-size:13px}
+.homebtn:hover{background:#e5efe5}
+.layout{max-width:1700px;margin:auto;padding:18px 24px 26px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px}
+.stage{position:relative}
+canvas#park{width:100%;display:block;border-radius:13px;border:1px solid var(--line);background:linear-gradient(#eef2ea,#e3e9dd);touch-action:none}
+.intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fafbf6e0;border-radius:13px;z-index:5}
+.intro .in{max-width:430px;padding:26px 30px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #183e3b22}
+.intro h2{font-family:Georgia,serif;font-size:20px;margin:0 0 10px}
+.intro p{font-size:13px;color:var(--muted);margin:6px 0}
+.intro .keys{font-size:12px;color:var(--teal)}
+aside{display:flex;flex-direction:column;gap:14px}
+.actTag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;color:white}
+.stTitle{font-family:Georgia,serif;font-size:21px;margin:8px 0 2px;line-height:1.35}
+.stEn{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.stDesc{font-size:13.5px;margin:10px 0 4px}
+.nums{margin:10px 0 0;display:grid;gap:7px}
+.nums .n{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;border-top:1px dashed var(--line);padding-top:6px}
+.nums .n b{font-variant-numeric:tabular-nums;color:var(--rust)}
+.secCap{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.secCap b{color:var(--teal)}
+canvas#sect{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#f2f4ee}
+.legend{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:9px}
+.legend .dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+.controls{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 16px;display:grid;grid-template-columns:auto auto auto 1fr auto auto;gap:10px;align-items:center;max-width:1700px;margin-left:auto;margin-right:auto}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}}
+#bar{position:relative;height:20px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:#e8ece4;display:flex}
+#bar .seg{height:100%;border-right:1px solid #ffffff88}
+#bar .head{position:absolute;top:0;bottom:0;width:3px;background:var(--rust);box-shadow:0 0 6px #ba643b88}
+.tlabel{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink)}
+footer{max-width:1700px;margin:0 auto;padding:0 24px 30px;font-size:11.5px;color:var(--muted)}
+footer a{color:var(--teal)}
+.hint{font-size:11px;color:var(--muted);margin-top:8px}
+</style></head><body>
+<header>
+  <div>
+    <div class="eyebrow">AEGIS DELVE · 三维交互学习笔记</div>
+    <h1>沙子的百层天梯 · 从一粒沙到一颗 CPU</h1>
+    <div class="sub">造芯片不是雕刻，是印刷——在同一片硅上，把同样的六七道工序重复大约六十层。跟紧这辆小车：它载着的货物会在每一站发生变化，右侧的晶圆剖面会逐层长出一颗汽车级 28nm 芯片。</div>
+  </div>
+  <a class="homebtn" href="/">← 返回学习笔记</a>
+</header>
+<div class="layout">
+  <div>
+    <div class="stage">
+      <canvas id="park"></canvas>
+      <div class="intro" id="intro">
+        <div class="in">
+          <h2>欢迎来到晶圆厂</h2>
+          <p>一辆运输小车正载着原料，准备走完从石英砂到封装出厂的全程——<b>3 幕 · 18 个站点 · 中间还要围着印刷车间跑 3 圈</b>。</p>
+          <p>每一站小车都会停下，货舱里的晶圆肉眼可见地变化；右侧「晶圆剖面」会同步逐层生长。</p>
+          <p class="keys">空格 播放/暂停 · ← → 上一站/下一站 · 点击任意建筑直接跳转</p>
+          <p style="margin-top:14px"><button class="primary" id="startBtn">开始巡游</button></p>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="primary" id="play">▶ 播放</button>
+      <button id="prev" title="上一站">⏮ 上一站</button>
+      <button id="next" title="下一站">下一站 ⏭</button>
+      <div id="bar" title="拖动跳转"><div class="head" id="head"></div></div>
+      <span class="tlabel" id="tlabel">00:00</span>
+      <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <button id="reset" title="回到起点">↺</button>
+    </div>
+    <p class="hint">提示：小车首次经过每站会停留读文案的时间；加速或拖进度条可跳过。中环跑 3 圈代表真实约 60 层的重复印刷——第 1 圈造晶体管，第 2 圈打接触孔，第 3 圈铺第一层金属。</p>
+  </div>
+  <aside>
+    <div class="card" id="infoCard">
+      <span class="actTag" id="actTag">第一幕</span>
+      <div class="stTitle" id="stTitle">一切的起点</div>
+      <div class="stEn" id="stEn">QUARTZ SAND</div>
+      <div class="stDesc" id="stDesc">准备好了吗？</div>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="card">
+      <div class="secCap"><span>晶圆剖面 <b id="secLap">· 待入场</b></span><span id="secNote"></span></div>
+      <canvas id="sect"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+  </aside>
+</div>
+<footer>参考与致谢：Branch Education《How are Microchips Made?》· Silicon Run 系列 · 英飞凌《From Sand to Chip》· Virtual Fab。文中数字为行业典型值，仅作教学示意；工艺顺序以教科书为准（Doering &amp; Nishi《Handbook of Semiconductor Manufacturing Technology》）。</footer>
+<script>
+"use strict";
+/* ================= 基础 ================= */
+const TAU=Math.PI*2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+function $(id){return document.getElementById(id)}
+const cvs=$('park'), ctx=cvs.getContext('2d');
+const scv=$('sect'), sctx=scv.getContext('2d');
+let DPR=Math.min(2,window.devicePixelRatio||1);
+
+/* ================= 站点数据 =================
+   act: 0 厂外炼料 / 1 印刷车间(循环) / 2 封测出厂
+   cargo: 小车离开本站时货舱里装的东西（渲染用）
+*/
+const ST=[
+{id:'sand',act:0,name:'石英砂矿',en:'QUARTZ SAND',gx:2,gy:2,dwell:8,anim:'dune',cargo:'sand',
+ title:'一切的起点：一把沙子',
+ desc:'芯片的原料普通得让人失望——石英砂，主要成分二氧化硅。但不是随便抓一把都行：杂质必须足够少，因为之后要把它提纯到「十亿个原子里只许混进一个杂质」。',
+ nums:[['地壳中硅的含量','约 26%'],['原料成本占芯片价格','不到 1%'],['本站货物','一斗石英砂']]},
+{id:'furnace',act:0,name:'电弧炉',en:'ARC FURNACE',gx:6,gy:2,dwell:8,anim:'smoke',cargo:'lump',
+ title:'2000°C，把氧抢回来',
+ desc:'把砂子和焦炭一起扔进电弧炉，加热到约 2000°C。碳对氧的吸引力比硅强，硬生生把氧抢走、变成气体逃掉。炉底流出来的，是纯度约 98% 的冶金级硅。',
+ nums:[['炉温','约 2000°C'],['产出纯度','98%（冶金级）'],['距离目标','还差 7 个 9']]},
+{id:'purify',act:0,name:'西门子法提纯',en:'SIEMENS PROCESS',gx:10,gy:2,dwell:9,anim:'bubble',cargo:'rods',
+ title:'变成气体，才好洗澡',
+ desc:'固体难提纯，就先让它变成气体：硅与氯化氢反应生成三氯氢硅，反复精馏除杂，再送入钟罩炉——氢气把硅从气体里还原出来，像霜一样一层层长在发热棒上，成为 9N 电子级多晶硅。',
+ nums:[['目标纯度','99.9999999%（9N）'],['类比','两个泳池里混进一滴墨'],['产物','多晶硅棒']]},
+{id:'cz',act:0,name:'直拉法单晶炉',en:'CZOCHRALSKI PULLER',gx:14,gy:2,dwell:9,anim:'crystal',cargo:'ingot',
+ title:'一根完美排列的原子柱',
+ desc:'多晶硅是无数小晶粒朝向各异的聚集体，芯片不收。把它熔成 1420°C 的硅液，浸入一颗籽晶，边旋转边以每小时几厘米的速度上拉——硅原子照着籽晶的排列逐个「对齐入座」。拉上一两天，得到一整根两米长、内部原子排布完全一致的单晶硅锭。',
+ nums:[['熔点','1420°C'],['拉晶时长','1–2 天'],['晶锭直径','300mm（12 英寸）']]},
+{id:'saw',act:0,name:'金刚石线锯',en:'WIRE SAWING',gx:18,gy:2,dwell:7,anim:'wire',cargo:'discs',
+ title:'切香肠：两米变两百片',
+ desc:'镀着金刚石颗粒的细线来回拉过晶锭，像切香肠一样把它切成两百多片薄圆片。每片厚度不到 1mm，比 A4 纸厚不了多少——切完还得留点余量，防止运输时碎掉。',
+ nums:[['晶圆厚度','约 0.775mm'],['一次切出','200+ 片'],['切口损耗','约占晶锭 1/3']]},
+{id:'polish',act:0,name:'研磨抛光',en:'POLISHING / CMP',gx:22,gy:2,dwell:7,anim:'sparkle',cargo:'mirror',
+ title:'磨到「足球场上只有一枚硬币高」',
+ desc:'切片后的表面坑坑洼洼，先用磨料粗磨，再用抛光液和软垫精抛。成品晶圆光可鉴人——如果把它放大到一座足球场那么大，最高的凸起也只有一枚硬币的厚度。因为接下来要用光作画，表面必须绝对平整。',
+ nums:[['平整度','纳米级'],['放大检验','足球场 vs 硬币'],['合格率要求','> 99.9%']]},
+{id:'gate',act:0,name:'洁净室入口',en:'CLEANROOM / FOUP',gx:24,gy:4.6,dwell:9,anim:'airlock',cargo:'foup0',
+ title:'进厂：人不是主角，尘埃才是',
+ desc:'从这里开始，一切发生在比手术室干净得多的空气里。晶圆装进密封的 FOUP 晶圆盒，由头顶的天车在机器间搬运——因为一颗直径 0.5μm 的尘埃落在晶圆上，就像一块巨石砸断一整条街区。工人穿白色无尘服，不是保护自己，是保护芯片。',
+ nums:[['1 级洁净室','28 升空气 ≤1 颗尘埃'],['手术室对比','每升 1000–10000 颗'],['运输单元','FOUP · 每盒 25 片']]}
+];
+/* 环上 7 站： lap 文案按圈覆盖 */
+const RING=[
+{id:'oxid',act:1,name:'氧化炉',en:'OXIDATION',dwell:7,anim:'glowtube',cargo:'foup1',
+ lap:{1:'高温长出第一层「保鲜膜」',2:'再长一层层间绝缘',3:'绝缘层继续叠'},
+ desc1:'晶圆送入约 1000°C 的高温炉，表面硅原子与氧气反应，自己长出一层致密的二氧化硅——它是绝缘层，也是后续所有图形的画布。这层膜不是「贴」上去的，是从硅里长出来的，所以特别致密。',
+ desc2:'这一层晶体管已经完成，现在要在上面再长一层二氧化硅作层间介质，把下层结构埋起来、抹平。',
+ desc3:'同样的事再做一次。造芯片就是这种重复：长膜、印花、刻开、填平，一层压一层。'},
+{id:'coat',act:1,name:'涂胶机',en:'SPIN COATING',dwell:6,anim:'spin',cargo:'foup1',
+ lap:{1:'甩上一层感光「胶卷」',2:'新的画布，新的胶',3:'最后一圈的胶'},
+ desc1:'晶圆在转盘上高速旋转，液态光刻胶从中心滴下，被离心力甩成一层均匀的感光薄膜——相当于给晶圆装上一卷「胶卷」，等会儿要用光在上面曝光成像。',
+ desc2:'旋涂是全自动的：滴胶、甩匀、软烘蒸掉溶剂，几十秒完成一层。',
+ desc3:'又一层光刻胶。到这一步，动作早已重复到像呼吸一样。'},
+{id:'litho',act:1,name:'光刻机',en:'PHOTOLITHOGRAPHY',dwell:10,anim:'beam',cargo:'foup1',
+ lap:{1:'用光作画：电路的底片',2:'第二张底片，第二次曝光',3:'第三次曝光'},
+ desc1:'全厂最贵、最精密的一步。设计好的电路图案刻在掩膜版上，像一张底片；光刻机把光透过掩膜投影到光刻胶上，图案被 4 倍缩小印上去。见光的光刻胶发生化学变化，电路图就此「晒」进胶层。28nm 芯片用 193nm 深紫外浸没式光刻即可，还用不上极紫外光刻机。',
+ desc2:'换一张掩膜版，再曝光一次。一台光刻机上亿元，一天要这样晒几千片晶圆。',
+ desc3:'第三次曝光。每印一层就要过一次光刻机——这正是芯片厂里光刻机永远排队的原因。'},
+{id:'develop',act:1,name:'显影机',en:'DEVELOP',dwell:5,anim:'spray',cargo:'foup1',
+ lap:{1:'冲洗出图案',2:'图案再次现形',3:'最后一层图案'},
+ desc1:'显影液喷淋晶圆：被光照过的光刻胶变成可溶，被冲走；没见光的部分留在原地。于是掩膜上的图案在胶层上显形——像照片冲洗，只不过「底片」是电路。',
+ desc2:'同样的冲洗，同样的图案现形。显影只揭掉胶，还碰不到下面的硅。',
+ desc3:'图案第三次显形。真正的雕刻交给下一站。'},
+{id:'etch',act:1,name:'等离子刻蚀',en:'DRY ETCH',dwell:7,anim:'plasma',cargo:'foup1',
+ lap:{1:'把图案刻进材料里',2:'刻出接触孔',3:'刻出金属沟槽'},
+ desc1:'显影后的胶只是模板，还得把图案真正刻进材料。等离子体轰击晶圆，发生化学反应，把没被光刻胶保护的部分打掉——这一步决定电路的线条能不能刻得又细又直。',
+ desc2:'这次刻蚀在绝缘层上开出一个个细小的接触孔，让上层金属能碰到下层的晶体管。',
+ desc3:'这次刻出的是横向的沟槽，一会儿填铜作导线用。'},
+{id:'implant',act:1,name:'离子注入',en:'ION IMPLANTATION',dwell:7,anim:'ionbeam',cargo:'foup1',
+ lap:{1:'掺入杂质，硅才会导电',2:'本层无需注入 · 快速通过',3:'本层无需注入 · 快速通过',
+  d2:'纯硅导电性太差，需要在特定区域掺入硼（P 型）或磷（N 型）改变导电性。但这一层是纯绝缘布线层，不需要掺杂——小车直接通过，去下一站。',
+  d3:'布线层同样不需要掺杂。真正的「掺杂」集中在第 1 圈的晶体管层，那一次注入决定了每个晶体管的开关特性。'},
+ desc1:'一束高能离子（硼或磷）像机关枪一样打进晶圆暴露的区域，在硅里「埋」进杂质原子，改变局部导电性——晶体管的源极、漏极就是这样形成的。随后快速退火，让晶格修复、杂质归位。',
+ nums1:[['离子能量','数万至数十万电子伏'],['掺杂深度','几十纳米'],['注入后','快速退火（约 1000°C）']]},
+{id:'deposit',act:1,name:'薄膜沉积',en:'DEPOSITION / STRIP',dwell:6,anim:'shower',cargo:'foup1',
+ lap:{1:'盖上新的薄膜，一层完成',2:'填孔、盖膜，第 2 层完成',3:'第 3 层完成 · 准备出环'},
+ desc1:'化学气相沉积（CVD）让气体在晶圆表面反应，均匀地「下雪」成一薄层新材料；随后化学液剥掉残余光刻胶。到这里，一个完整层循环结束——下一圈从氧化炉重新开始。',
+ desc2:'这一圈沉积把接触孔填上导电 plug，再盖平整流层。晶圆剖面里，下层晶体管已经被埋进绝缘层，只露出几个「触点」。',
+ desc3:'印刷车间的大门就在前方。晶圆上的晶体管已经全部就位，接下来该铺「公路」了。'}
+];
+const EXIT={id:'exit',gx:14,gy:6.4};
+const ST2=[
+{id:'copper',act:2,name:'铜互连 · 大马士革',en:'COPPER DAMASCENE',gx:14,gy:15,dwell:9,anim:'bath',cargo:'copper',
+ title:'铺公路：几十层铜导线',
+ desc:'晶圆上的晶体管再神通广大，不连起来就是孤岛。先刻好沟槽，电镀让铜原子填满每一道槽，再用 CMP 抛平——反反复复十几层，亿万个晶体管被这张立体公路网连成一颗处理器。铜取代铝，就是因为电阻更低、跑得更快。',
+ nums:[['金属布线层','10–15 层'],['为什么用铜','电阻更低'],['线宽','远细于蜘蛛丝']]},
+{id:'probe',act:2,name:'晶圆探针测试',en:'WAFER PROBE (CP)',gx:10.5,gy:15,dwell:8,anim:'probe',cargo:'map',
+ title:'亿万考生的第一场大考',
+ desc:'探针台用几十根细针同时压在每颗芯片的焊盘上逐颗电测：坏的直接在晶圆图上打墨点标记。一片晶圆上几百颗芯片，总有几颗生来带缺陷——这一步把废品在切割前就挑出来，省下封装的钱。',
+ nums:[['一片 300mm 晶圆','可切约 230 颗 CPU'],['测试项','数百个参数'],['良率','芯片厂的生命线']]},
+{id:'dice',act:2,name:'切割',en:'DICING',gx:7.5,gy:15,dwell:6,anim:'sawcut',cargo:'dies',
+ title:'一整圆，碎成一格一格',
+ desc:'贴上蓝膜，用金刚石刀或激光沿着划片槽走一遍，晶圆被切成一颗颗独立的裸片（Die）。至此「晶圆」这个形态完成了使命，接下来的主角是一颗颗指甲盖都嫌大的小方块。',
+ nums:[['单颗裸片','约 10–20mm 见方'],['厚度','不到 1mm'],['良品','探针测试已标记']]},
+{id:'package',act:2,name:'封装',en:'PACKAGING',gx:4.5,gy:15,dwell:9,anim:'bond',cargo:'chips',
+ title:'穿上盔甲，长出手脚',
+ desc:'裸片娇贵又没法直接用：贴到基板上，用极细的金线（或倒装焊锡球）把芯片焊盘连到外面，再塑料封装、长出引脚。它从此有了外壳散热、有了能焊上电路板的手脚——从「裸片」变成了「芯片」。',
+ nums:[['键合线直径','约 15–30μm，比头发细得多'],['封装形式','引线键合 / 倒装焊'],['车规要求','AEC-Q100 认证']]},
+{id:'ft',act:2,name:'终测与分选',en:'FINAL TEST / BINNING',gx:1.5,gy:15,dwell:9,anim:'bin',cargo:'boxed',
+ title:'高温高压的最后一关',
+ desc:'出厂前最后一轮全参数测试，还要做老化试验：在高温高压下运行一段时间，提前淘汰寿命短的那批。同一片晶圆上体质好的和一般的被分选装箱——你买的 i5 和 i7，可能就产自同一片晶圆，只是体质不同。',
+ nums:[['老化测试','高温高压加速寿命'],['分选','按频率/功耗分级'],['历程','全程约 3 个月 · 1000+ 道工序']]}
+];
+const ACTN=['第一幕 · 从沙子到晶圆','印刷车间 · 一层一层印','第三幕 · 从晶圆到 CPU'];
+
+/* ================= 路线与巡访序列 ================= */
+const RING_R=3.1, RCX=14, RCY=9.6;
+RING.forEach((s,i)=>{const a=-Math.PI/2+i*TAU/RING.length;s.gx=RCX+RING_R*Math.cos(a);s.gy=RCY+RING_R*Math.sin(a);});
+const VISITS=[]; // {st, lap, t0, t1, travel0}
+function ringEntry(){return RING[0]}
+function buildRoute(){
+  const chain1=ST.map(s=>s), gate=ST[ST.length-1];
+  const order=[];
+  chain1.forEach(s=>order.push({st:s,lap:0}));
+  for(let lap=1;lap<=3;lap++)RING.forEach(s=>order.push({st:s,lap}));
+  ST2.forEach(s=>order.push({st:s,lap:0}));
+  let t=0,prev=null;
+  order.forEach(v=>{
+    const p=pointOf(v.st);
+    const d=prev?Math.hypot(p[0]-prev[0],p[1]-prev[1]):2.5;
+    const travel=d*0.55+0.6;
+    let dwell=v.st.dwell;
+    if(v.lap>=2){ // 第二三圈默认短停
+      const ld=v.st.lap&&v.st.lap[('dwell'+v.lap)]||v.st.dwell;
+      dwell=(v.st.id==='implant')?3:(v.st.dwell-2);
+    }
+    v.travel0=t; v.t0=t+travel; v.t1=t+travel+dwell;
+    v.prev=prev; v.pos=p; t=v.t1; prev=p;
+    VISITS.push(v);
+  });
+  TOTAL=t;
+}
+function pointOf(st){return [st.gx,st.gy]}
+let TOTAL=0;
+buildRoute();
+
+/* ================= 等距渲染 ================= */
+const TW=34,TH=17, BZ=18; // tile 半宽/半高/建筑抬高基准
+function iso(x,y){return [(x-y)*TW,(x+y)*TH]}
+let view={s:1,ox:0,oy:0};
+function computeView(){
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  const all=ST.concat(RING,ST2);
+  all.forEach(s=>{const p=iso(s.gx,s.gy);minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);});
+  const w=cvs.clientWidth,h=cvs.clientHeight,pad=70;
+  view.s=Math.min((w-pad*2)/(maxX-minX),(h-pad*2-60)/(maxY-minY));
+  view.ox=w/2-(minX+maxX)/2*view.s;
+  view.oy=(h-30)/2-(minY+maxY)/2*view.s+30;
+}
+function P(gx,gy){const p=iso(gx,gy);return [p[0]*view.s+view.ox,p[1]*view.s+view.oy]}
+function resize(){
+  const w=cvs.parentElement.clientWidth,h=Math.max(430,Math.min(620,Math.round(w*0.56)));
+  cvs.style.height=h+'px';cvs.width=w*DPR;cvs.height=h*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  const sw=scv.clientWidth||300;scv.width=sw*DPR;scv.height=210*DPR;scv.style.height='210px';sctx.setTransform(DPR,0,0,DPR,0,0);
+  computeView();
+}
+window.addEventListener('resize',resize);
+
+/* ---- 小图形库 ---- */
+function isoBox(cx,cy,w,d,hgt,cTop,cL,cR){ // 中心网格坐标, 尺寸(格), 高(px*view)
+  const x=cx-w/2,y=cy-d/2;
+  const A=P(x,y),B=P(x+w,y),C=P(x+w,y+d),D=P(x,y+d);
+  const z=hgt*view.s;
+  ctx.fillStyle=cR;ctx.beginPath();ctx.moveTo(B[0],B[1]);ctx.lineTo(C[0],C[1]);ctx.lineTo(C[0],C[1]-z);ctx.lineTo(B[0],B[1]-z);ctx.closePath();ctx.fill();
+  ctx.fillStyle=cL;ctx.beginPath();ctx.moveTo(D[0],D[1]);ctx.lineTo(C[0],C[1]);ctx.lineTo(C[0],C[1]-z);ctx.lineTo(D[0],D[1]-z);ctx.closePath();ctx.fill();
+  ctx.fillStyle=cTop;ctx.beginPath();ctx.moveTo(A[0],A[1]-z);ctx.lineTo(B[0],B[1]-z);ctx.lineTo(C[0],C[1]-z);ctx.lineTo(D[0],D[1]-z);ctx.closePath();ctx.fill();
+  return {top:z,A,B,C,D};
+}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=clamp(Math.round(r*f),0,255);g=clamp(Math.round(g*f),0,255);b=clamp(Math.round(b*f),0,255);return `rgb(${r},${g},${b})`}
+function label(sx,sy,txt,active,sub){
+  ctx.font=(active?'bold ':'')+'12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+  const w=ctx.measureText(txt).width+16;
+  ctx.fillStyle=active?'#183e3b':'#fafbf6e6';
+  ctx.strokeStyle=active?'#ba643b':'#d5dfd5';ctx.lineWidth=active?2:1;
+  const yy=sy-(sub?34:22),h=20;
+  roundRect(sx-w/2,yy-h,w,h,9);ctx.fill();ctx.stroke();
+  ctx.fillStyle=active?'#fafbf6':'#647770';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(txt,sx,yy-h/2+1);
+  if(sub){ctx.font='10px sans-serif';ctx.fillStyle='#ba643b';ctx.fillText(sub,sx,yy-h-8)}
+  ctx.textAlign='left';
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+/* ---- 建筑装饰动画（时间 time 秒）---- */
+function decor(s,px,py,active,time){
+  const t=time;ctx.save();
+  switch(s.anim){
+    case 'dune':{ctx.fillStyle='#d9c9a3';for(let i=0;i<7;i++){const a=i*2.4;ctx.beginPath();ctx.arc(px+Math.cos(a)*22*view.s,py-2+Math.sin(a)*9*view.s,3.5*view.s,0,TAU);ctx.fill()}break}
+    case 'smoke':{for(let i=0;i<4;i++){const ph=(t*0.35+i*0.25)%1;ctx.fillStyle=`rgba(120,120,118,${0.35*(1-ph)})`;ctx.beginPath();ctx.arc(px+8*view.s+Math.sin(t+i)*3,py-30*view.s-ph*36*view.s,(3+ph*5)*view.s,0,TAU);ctx.fill()}ctx.fillStyle='#ff8a3d';ctx.fillRect(px+5*view.s,py-14*view.s,4*view.s,8*view.s);break}
+    case 'bubble':{ctx.fillStyle='#9ec9e2';for(let i=0;i<3;i++){const ph=(t*0.8+i*0.33)%1;ctx.beginPath();ctx.arc(px+(i-1)*10*view.s,py-8*view.s-ph*18*view.s,2*view.s,0,TAU);ctx.fill()}break}
+    case 'crystal':{const h=(0.5+0.5*Math.sin(t*0.5))*22+8;ctx.fillStyle='#c9d4dd';ctx.fillRect(px-2.5*view.s,py-h*view.s,5*view.s,h*view.s);ctx.fillStyle='#eef3f7';ctx.fillRect(px-2.5*view.s,py-h*view.s,2*view.s,h*view.s);break}
+    case 'wire':{ctx.strokeStyle='#8fa8a4';ctx.lineWidth=1;for(let i=0;i<5;i++){const xx=px+(i-2)*4*view.s;ctx.beginPath();ctx.moveTo(xx,py-16*view.s);ctx.lineTo(xx,py);ctx.stroke()}break}
+    case 'sparkle':{for(let i=0;i<3;i++){const ph=(t+i*0.7)%1.5;ctx.fillStyle=`rgba(255,255,255,${Math.max(0,0.9-ph*0.6)})`;const a=ph*2.5+i;ctx.beginPath();ctx.arc(px+Math.cos(a)*10*view.s,py-6*view.s+Math.sin(a)*4*view.s,1.6*view.s,0,TAU);ctx.fill()}break}
+    case 'airlock':{ctx.fillStyle='#e8e8e8';ctx.beginPath();ctx.arc(px+14*view.s,py-6*view.s,4*view.s,0,TAU);ctx.fill();ctx.fillStyle='#183e3b';ctx.beginPath();ctx.arc(px+14*view.s,py-9*view.s,1.6*view.s,0,TAU);ctx.fill();break}
+    case 'glowtube':{ctx.fillStyle=`rgba(255,140,60,${0.5+0.3*Math.sin(t*3)})`;ctx.fillRect(px-8*view.s,py-10*view.s,16*view.s,4*view.s);break}
+    case 'spin':{ctx.strokeStyle='#dfab57';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,py-8*view.s,6*view.s,t*4,t*4+2.2);ctx.stroke();break}
+    case 'beam':{const fl=0.55+0.35*Math.sin(t*7);ctx.fillStyle=`rgba(122,90,248,${fl*0.55})`;ctx.beginPath();ctx.moveTo(px-4*view.s,py-26*view.s);ctx.lineTo(px+4*view.s,py-26*view.s);ctx.lineTo(px+13*view.s,py);ctx.lineTo(px-13*view.s,py);ctx.closePath();ctx.fill();ctx.fillStyle='#7a5af8';ctx.beginPath();ctx.arc(px,py-27*view.s,3*view.s,0,TAU);ctx.fill();break}
+    case 'spray':{ctx.fillStyle='#7db4c9';for(let i=0;i<5;i++){const ph=(t*1.6+i*0.2)%1;ctx.beginPath();ctx.arc(px+(i-2)*5*view.s,py-22*view.s+ph*18*view.s,1.4*view.s,0,TAU);ctx.fill()}break}
+    case 'plasma':{const fl=0.5+0.4*Math.sin(t*6);ctx.fillStyle=`rgba(214,79,201,${fl*0.6})`;ctx.beginPath();ctx.arc(px,py-9*view.s,8*view.s,0,TAU);ctx.fill();break}
+    case 'ionbeam':{ctx.strokeStyle='#dfab57';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.lineDashOffset=-t*30;ctx.beginPath();ctx.moveTo(px-24*view.s,py-14*view.s);ctx.lineTo(px,py-8*view.s);ctx.stroke();ctx.setLineDash([]);if(Math.random()<0.3){ctx.fillStyle='#dfab57';ctx.beginPath();ctx.arc(px+(Math.random()-0.5)*8*view.s,py-8*view.s,1.2*view.s,0,TAU);ctx.fill()}break}
+    case 'shower':{ctx.fillStyle='#9ec9e2';for(let i=0;i<6;i++){const ph=(t*1.4+i*0.17)%1;ctx.beginPath();ctx.arc(px+(i-2.5)*4.5*view.s,py-24*view.s+ph*20*view.s,1.2*view.s,0,TAU);ctx.fill()}break}
+    case 'bath':{ctx.fillStyle='#c87f4f';for(let i=0;i<4;i++){const ph=(t*0.9+i*0.25)%1;ctx.beginPath();ctx.arc(px+(i-1.5)*6*view.s,py-6*view.s-ph*14*view.s,1.6*view.s,0,TAU);ctx.fill()}break}
+    case 'probe':{ctx.strokeStyle='#183e3b';ctx.lineWidth=1;const dip=Math.sin(t*3)>0?2:0;ctx.beginPath();ctx.moveTo(px,py-20*view.s);ctx.lineTo(px,py-8*view.s+dip);ctx.stroke();break}
+    case 'sawcut':{ctx.strokeStyle='#183e3b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px-12*view.s+(Math.sin(t*2)*8)*view.s,py-4*view.s);ctx.lineTo(px-6*view.s+(Math.sin(t*2)*8)*view.s,py-4*view.s);ctx.stroke();break}
+    case 'bond':{ctx.strokeStyle='#dfab57';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px-8*view.s,py-2);ctx.quadraticCurveTo(px-4*view.s,py-14*view.s,px+6*view.s,py-2);ctx.stroke();break}
+    case 'bin':{for(let i=0;i<4;i++){ctx.fillStyle=['#7fbf7f','#dfab57','#7fbf7f','#c9574f'][i];ctx.fillRect(px+(i-2)*8*view.s,py-8*view.s,6*view.s,5*view.s)}break}
+  }
+  ctx.restore();
+}
+/* ---- 货舱图标 ---- */
+function cargoIcon(kind,cx,cy,t){
+  ctx.save();ctx.translate(cx,cy);
+  const disc=()=>{ctx.fillStyle='#b9c4c9';ctx.beginPath();ctx.ellipse(0,0,7,3.2,0,0,TAU);ctx.fill();ctx.fillStyle='#dfe7ea';ctx.beginPath();ctx.ellipse(0,-1.2,7,3.2,0,0,TAU);ctx.fill()};
+  switch(kind){
+    case 'sand':ctx.fillStyle='#c9b184';ctx.beginPath();ctx.moveTo(-8,3);ctx.quadraticCurveTo(0,-8,8,3);ctx.closePath();ctx.fill();break;
+    case 'lump':ctx.fillStyle='#7d8489';ctx.beginPath();ctx.moveTo(-7,3);ctx.quadraticCurveTo(0,-6,7,3);ctx.closePath();ctx.fill();ctx.fillStyle='#ff8a3d';ctx.fillRect(-2,-2,4,4);break;
+    case 'rods':ctx.fillStyle='#c9d4dd';for(let i=-1;i<2;i++)ctx.fillRect(i*4-1.2,-6,2.4,10);break;
+    case 'ingot':ctx.fillStyle='#c9d4dd';ctx.fillRect(-3,-8,6,12);ctx.fillStyle='#eef3f7';ctx.fillRect(-3,-8,2,12);break;
+    case 'discs':disc();ctx.beginPath();ctx.ellipse(0,-3.4,7,3.2,0,0,TAU);ctx.fillStyle='#aab6bc';ctx.fill();ctx.fillStyle='#dfe7ea';ctx.beginPath();ctx.ellipse(0,-4.4,7,3.2,0,0,TAU);ctx.fill();break;
+    case 'mirror':disc();ctx.strokeStyle='#ffffffcc';ctx.beginPath();ctx.moveTo(-4,-2);ctx.lineTo(1,-2.8);ctx.stroke();break;
+    case 'foup0':case 'foup1':case 'foup2':case 'foup3':
+      ctx.fillStyle='#3d4a48';roundRect(-8,-8,16,12,2);ctx.fill();
+      if(kind!=='foup0'){disc();const laps=parseInt(kind.slice(4))||0;ctx.strokeStyle='#7a5af8';ctx.lineWidth=1;for(let i=0;i<laps;i++){ctx.beginPath();ctx.ellipse(0,-1.2,6-i*1.8,2.6-i*0.8,0,0,TAU);ctx.stroke()}}
+      break;
+    case 'copper':disc();ctx.strokeStyle='#c87f4f';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-5,-2);ctx.lineTo(5,-2);ctx.moveTo(-3,-3.4);ctx.lineTo(-3,0);ctx.moveTo(3,-3.4);ctx.lineTo(3,0);ctx.stroke();break;
+    case 'map':disc();for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){ctx.fillStyle=(i===1&&j===0)?'#c9574f':'#7fbf7f';ctx.fillRect(i*3-1.1,-2.6+j*2,2,1.6)}break;
+    case 'dies':ctx.fillStyle='#aab6bc';ctx.fillRect(-7,-2,5,5);ctx.fillRect(-1,-4,5,5);ctx.fillRect(3,-1,5,5);break;
+    case 'chips':ctx.fillStyle='#2e3736';ctx.fillRect(-8,-3,7,7);ctx.fillRect(1,-5,7,7);ctx.fillStyle='#dfab57';ctx.fillRect(-6,-1,3,3);break;
+    case 'boxed':ctx.fillStyle='#2e3736';roundRect(-9,-6,18,10,1.5);ctx.fill();ctx.fillStyle='#dfab57';ctx.font='bold 7px sans-serif';ctx.textAlign='center';ctx.fillText('CPU',0,1);break;
+  }
+  ctx.restore();
+}
+
+/* ---- 主绘制 ---- */
+let hitBoxes=[];
+function draw(time){
+  ctx.clearRect(0,0,cvs.clientWidth,cvs.clientHeight);
+  // 地面网格
+  ctx.strokeStyle='#d5dfd5';ctx.lineWidth=1;
+  const gmax=26,g2=17;
+  for(let i=0;i<=gmax;i+=2){const a=P(i,0),b=P(i,g2);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+  for(let j=0;j<=g2;j+=2){const a=P(0,j),b=P(gmax,j);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+  // 道路
+  const route=routePoints();
+  ctx.strokeStyle='#c8b98f';ctx.lineWidth=9*view.s;ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=0.55;
+  ctx.beginPath();route.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.stroke();
+  ctx.globalAlpha=1;ctx.strokeStyle='#b3a375';ctx.lineWidth=1;ctx.setLineDash([5,7]);
+  ctx.beginPath();route.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.stroke();ctx.setLineDash([]);
+  // 建筑排序绘制
+  hitBoxes=[];
+  const all=[];
+  ST.forEach(s=>all.push(s));RING.forEach(s=>all.push(s));ST2.forEach(s=>all.push(s));
+  all.sort((a,b)=>(a.gx+a.gy)-(b.gx+b.gy));
+  const cur=currentVisit();
+  all.forEach(s=>{
+    const [sx,sy]=P(s.gx,s.gy);
+    const active=cur&&cur.st.id===s.id;
+    const base=s.act===0?'#8fb0ae':s.act===1?'#c98b66':'#bfa964';
+    const b=isoBox(s.gx,s.gy,2.1,2.1,s.id==='cz'||s.id==='litho'?46:30,shade(base,1.18),shade(base,0.92),shade(base,0.72));
+    // 门
+    ctx.fillStyle='#5c6f6c';ctx.fillRect(sx-5*view.s,sy-9*view.s,10*view.s,9*view.s);
+    decor(s,sx,sy,active,time);
+    if(active){ctx.strokeStyle='#ba643b';ctx.lineWidth=2.5;ctx.globalAlpha=0.6+0.4*Math.sin(time*4);roundRect(b.A[0]-12*view.s,b.A[1]-b.top-12*view.s,(2.1*TW*1.4)*view.s, b.top+34*view.s,10);ctx.stroke();ctx.globalAlpha=1}
+    // 招牌
+    let sub=null;
+    if(s.act===1&&cur&&cur.st.id===s.id&&cur.lap>0)sub='第 '+cur.lap+' 层';
+    if(s.act===1){const r=ringNumberOf(s);label(sx,sy-0,r!==null?('⭿ '+(r+1)+'. '+s.name):s.name,!!active,sub)}
+    else{const n=ST.indexOf(s)>=0?ST.indexOf(s):ST2.indexOf(s)+ST.length+RING.length;label(sx,sy,s.name,!!active,sub)}
+    hitBoxes.push({s,x0:sx-46,x1:sx+46,y0:sy-b.top-34,y1:sy+8});
+  });
+  // 小车
+  drawCart(time);
+  // 标题角注
+  ctx.font='11px sans-serif';ctx.fillStyle='#647770';
+  ctx.fillText('等距示意 · 比例与布局均作了教学化压缩',14,cvs.clientHeight-14);
+}
+function ringNumberOf(s){return RING.indexOf(s)}
+function drawCart(time){
+  const cur=currentVisit();
+  const pos=cartPos();
+  const [sx,sy]=P(pos[0],pos[1]);
+  const bob=Math.sin(time*6)*1.2;
+  ctx.save();ctx.translate(sx,sy-6*view.s+bob);
+  // 阴影
+  ctx.fillStyle='rgba(24,62,59,0.18)';ctx.beginPath();ctx.ellipse(0,7*view.s,14*view.s,5*view.s,0,0,TAU);ctx.fill();
+  // 车体
+  ctx.fillStyle='#dfab57';roundRect(-13*view.s,-6*view.s,26*view.s,10*view.s,3);ctx.fill();
+  ctx.fillStyle='#b3893f';ctx.fillRect(-13*view.s,2*view.s,26*view.s,3*view.s);
+  ctx.fillStyle='#2e3736';[-8,0,8].forEach(o=>{ctx.beginPath();ctx.arc(o*view.s,7*view.s,3.2*view.s,0,TAU);ctx.fill()});
+  // 货物
+  let cargoKey='sand';
+  if(cur){
+    if(cur.st.act===1){cargoKey='foup'+cur.lap}
+    else{const idx=VISITS.indexOf(cur);cargoKey=idx===0?'sand':(VISITS[idx-1].st.cargo)}
+  }
+  cargoIcon(cargoKey,0,-12*view.s,time);
+  ctx.restore();
+}
+function routePoints(){
+  const pts=[[1.2,2]];
+  ST.forEach(s=>pts.push([s.gx,s.gy]));
+  RING.forEach(s=>pts.push([s.gx,s.gy]));
+  RING.forEach(s=>pts.push([s.gx,s.gy]));
+  RING.forEach(s=>pts.push([s.gx,s.gy]));
+  ST2.forEach(s=>pts.push([s.gx,s.gy]));
+  pts.push([0.6,15]);
+  return pts;
+}
+function cartPos(){
+  const cur=currentVisit();
+  if(!cur)return VISITS[0].pos;
+  const seg=clamp((simT-cur.travel0)/(cur.t0-cur.travel0),0,1);
+  const from=cur.prev||[1.2,cur.st.gy];
+  return [lerp(from[0],cur.pos[0],ease(seg)),lerp(from[1],cur.pos[1],ease(seg))];
+}
+function ease(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+
+/* ================= 时间轴 ================= */
+let simT=0,playing=false,speed=1,last=0;
+function currentVisit(){for(const v of VISITS){if(simT<v.t1)return v}return null}
+function fmt(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function buildBar(){
+  const bar=$('bar');bar.querySelectorAll('.seg').forEach(e=>e.remove());
+  VISITS.forEach((v,i)=>{
+    const seg=document.createElement('div');seg.className='seg';
+    seg.style.width=(v.t1-(i?VISITS[i-1].t1:0))/TOTAL*100+'%';
+    seg.style.background=v.st.act===0?'#6b8f8d':v.st.act===1?'#ba643b':'#a08b2f';
+    seg.style.opacity=v.st.act===1?0.55+0.15*(v.lap||1):0.8;
+    bar.insertBefore(seg,$('head'));
+  });
+}
+function updateHead(){
+  $('head').style.left=clamp(simT/TOTAL*100,0,100)+'%';
+  $('tlabel').textContent=fmt(simT)+' / '+fmt(TOTAL);
+}
+
+/* ================= 信息面板 ================= */
+function actName(a){return ACTN[a]}
+function visitText(v){
+  const s=v.st;
+  if(s.lap&&v.lap>0){
+    const title=s.lap[v.lap]||s.name;
+    const descKey='desc'+v.lap;
+    let desc=s[descKey];
+    if(s.id==='implant'&&v.lap>=2)desc=s.lap['d'+v.lap];
+    return {title:s.name+' · '+title,desc:desc||s.desc1,nums:s['nums1']&&(v.lap===1?s.nums1:null)};
+  }
+  return {title:s.title||s.name,desc:s.desc,nums:s.nums};
+}
+let lastInfoKey='';
+function updateInfo(){
+  const v=currentVisit()||VISITS[VISITS.length-1];
+  const s=v.st,txt=visitText(v);
+  const key=s.id+'|'+v.lap;
+  if(key!==lastInfoKey){
+    lastInfoKey=key;
+    const tag=$('actTag');
+    tag.textContent=actName(s.act)+(s.act===1?(' · 第 '+v.lap+' 层'):'');
+    tag.style.background=s.act===0?'var(--act1)':s.act===1?'var(--act2)':'var(--act3)';
+    $('stTitle').textContent=txt.title;
+    $('stEn').textContent=s.en;
+    $('stDesc').textContent=txt.desc;
+    const ns=$('nums');ns.innerHTML='';
+    (txt.nums||s.nums||[]).forEach(n=>{const d=document.createElement('div');d.className='n';d.innerHTML='<span>'+n[0]+'</span><b>'+n[1]+'</b>';ns.appendChild(d)});
+  }
+  drawSection(v);
+}
+/* ================= 晶圆剖面 ================= */
+const CS={SUB:'#b9c4c9',OX:'#9ec9e2',PR:'#e8c95c',POLY:'#c98b66',N:'#7fbf7f',P:'#d68fb0',ILD:'#c5d6e2',CU:'#c87f4f',VIA:'#c87f4f'};
+function legendSet(items){
+  const lg=$('legend');lg.innerHTML='';
+  items.forEach(it=>{const sp=document.createElement('span');sp.innerHTML='<i class="dot" style="background:'+it[1]+'"></i>'+it[0];lg.appendChild(sp)});
+}
+function secHeader(lapText,note){$('secLap').textContent=lapText;$('secNote').textContent=note||''}
+function drawSection(v){
+  const W=scv.clientWidth,H=210;
+  sctx.clearRect(0,0,W,H);
+  const s=v.st,i=VISITS.indexOf(v);
+  let lapNote=v.lap>0?('第 '+v.lap+' 层 / 真实约 60 层'):'';
+  legendSet([['硅衬底',CS.SUB],['二氧化硅',CS.OX],['光刻胶',CS.PR],['多晶硅栅',CS.POLY],['掺杂区',CS.N],['层间介质',CS.ILD],['铜导线',CS.CU]]);
+  const baseY=H-34,subH=22;
+  const rect=(x,y,w,h,c,tag)=>{sctx.fillStyle=c;sctx.fillRect(x,y,w,h);if(tag){sctx.font='9px sans-serif';sctx.fillStyle='#183e3b';sctx.fillText(tag,x+3,y-3)}};
+  // 默认画衬底
+  rect(24,baseY,W-48,subH,CS.SUB,'硅衬底 Si');
+  const stackTop=()=>baseY;
+  function stripes(y,h,cols,gap){ // 图案化条带
+    const x0=24,x1=W-24,n=6,step=(x1-x0)/n;
+    for(let k=0;k<n;k++){if(cols[k%cols.length]!==null){sctx.fillStyle=cols[k%cols.length];sctx.fillRect(x0+k*step+gap/2,y,step-gap,h)}}
+    return {x0,step,n};
+  }
+  const idxOf=id=>VISITS.indexOf(VISITS.find(x=>x.st.id===id&&x.lap===v.lap));
+  // —— 第一幕物料形态 ——
+  if(i<6){secHeader('· 原料形态','尚未成为晶圆');
+    const cx=W/2;let cap='';
+    if(i<=0){sctx.fillStyle='#c9b184';sctx.beginPath();sctx.moveTo(cx-60,baseY+subH);sctx.quadraticCurveTo(cx,baseY-58,cx+60,baseY+subH);sctx.closePath();sctx.fill();for(let k=0;k<26;k++){sctx.fillStyle='#b09c6f';sctx.beginPath();sctx.arc(cx+(Math.random()*100-50),baseY+subH-Math.random()*26,1.4,0,TAU);sctx.fill()}cap='石英砂颗粒 SiO₂'}
+    else if(i<=1){sctx.fillStyle='#7d8489';sctx.beginPath();sctx.moveTo(cx-52,baseY+subH);sctx.quadraticCurveTo(cx,baseY-40,cx+52,baseY+subH);sctx.closePath();sctx.fill();cap='冶金级硅 · 纯度 98%'}
+    else if(i<=2){sctx.fillStyle='#c9d4dd';for(let k=-2;k<3;k++)sctx.fillRect(cx+k*16-3,baseY-52,6,52+subH);cap='9N 多晶硅棒'}
+    else if(i<=3){sctx.fillStyle='#c9d4dd';sctx.beginPath();sctx.ellipse(cx,baseY+4,66,18,0,0,TAU);sctx.fill();sctx.fillStyle='#eef3f7';sctx.fillRect(cx-66,baseY-34,132,38);sctx.beginPath();sctx.ellipse(cx,baseY-34,66,18,0,0,TAU);sctx.fill();cap='300mm 单晶硅锭'}
+    else{for(let k=0;k<4;k++){sctx.fillStyle=k%2?'#dfe7ea':'#b9c4c9';sctx.beginPath();sctx.ellipse(cx,baseY-k*13,58,12,0,0,TAU);sctx.fill()}cap=k=>{};cap='薄晶圆片堆'}
+    sctx.font='11px sans-serif';sctx.fillStyle='#647770';sctx.textAlign='center';sctx.fillText(cap,W/2,H-8);sctx.textAlign='left';return;
+  }
+  let note='';
+  if(s.id==='gate'){secHeader('· 裸晶圆','准备入场');note='镜面级平整';}
+  else if(s.act===1){
+    const L=v.lap;
+    let oxide=false,pr=false,prPattern=false,prStripes=false,etched=false,doped=false,poly=false,ild=false,plug=false,m1=false;
+    const order=['oxid','coat','litho','develop','etch','implant','deposit'];
+    const step=order.indexOf(s.id);
+    if(L===1){oxide=true;if(step>=1)pr=true;if(step>=2)prPattern=true;if(step>=3)prStripes=true;if(step>=4){etched=true;pr=true}if(step>=5)doped=true;if(step>=6){poly=true;pr=false} }
+    else if(L===2){ild=true;pr=true;if(step>=2)prPattern=true;if(step>=3)prStripes=true;if(step>=4){etched=true;plug=false}if(step>=6){plug=true;pr=false}poly=true;doped=true;oxide=true}
+    else{ild=true;poly=true;doped=true;plug=true;m1=false;pr=true;if(step>=2)prPattern=true;if(step>=3)prStripes=true;if(step>=4)etched=true;if(step>=6){m1=true;pr=false}}
+    // 绘制
+    let y=baseY;
+    const drawOx=(h)=>{rect(24,y-h,W-48,h,CS.OX);y-=h};
+    const drawPoly=()=>{rect(24,y-7,W-48,7,CS.POLY,'多晶硅栅');y-=7};
+    const drawIld=(h)=>{rect(24,y-h,W-48,h,CS.ILD,'层间介质');y-=h};
+    if(L===1){
+      if(step>=4){ // 已被图案化刻蚀的氧化层
+        stripes(y-10,10,[CS.OX,null],3);y-=10;
+        sctx.font='9px sans-serif';sctx.fillStyle='#183e3b';sctx.fillText('SiO₂（已刻出开口）',28,y-2);
+      } else drawOx(10);
+      if(step>=6){drawPoly();rect(24,y-8,W-48,8,CS.SUB);y-=8;sctx.fillStyle=CS.OX;rect(24,y-8,W-48,8,CS.OX,'栅氧化层');y-=8;
+        // 掺杂区
+        sctx.fillStyle=CS.N;[[40,0],[0,0]].forEach(()=>{});sctx.fillRect(34,y-0,26,10);sctx.fillRect(W-60,y,26,10);sctx.fillStyle=CS.P;sctx.fillRect(W/2-14,y,28,10);
+        y-=0;}
+      if(pr){if(step>=3&&step<6){stripes(y-9,9,[CS.PR,null],2)}else{rect(24,y-9,W-48,9,CS.PR,'光刻胶')}y-=9;}
+      if(step===2){stripes(y-9,9,['#e8c95c','#b39b3f'],2)}
+    }else if(L===2){
+      drawOx(8);drawPoly();rect(24,y-6,W-48,6,CS.SUB);drawOx(6);
+      sctx.fillStyle=CS.N;sctx.fillRect(34,y,26,8);sctx.fillRect(W-60,y,26,8);
+      drawIld(16);
+      if(step>=4&&step<6){stripes(y-10,10,[CS.ILD,null],3)}
+      if(step>=6){sctx.fillStyle=CS.VIA;sctx.fillRect(W/2-30,y-10,10,10);sctx.fillRect(W/2+20,y-10,10,10)}
+      if(pr&&step<6){if(step>=3){stripes(y-8,8,[CS.PR,null],2)}else rect(24,y-8,W-48,8,CS.PR);y-=8}
+    }else{
+      drawOx(8);drawPoly();rect(24,y-6,W-48,6,CS.SUB);drawOx(6);
+      sctx.fillStyle=CS.N;sctx.fillRect(34,y,26,8);sctx.fillRect(W-60,y,26,8);
+      drawIld(14);
+      sctx.fillStyle=CS.VIA;sctx.fillRect(W/2-30,y-10,10,10);sctx.fillRect(W/2+20,y-10,10,10);y-=14;
+      if(step>=4&&step<6){stripes(y-9,9,[CS.ILD,null],4)}
+      if(step>=6){sctx.fillStyle=CS.CU;rect(24,y-9,W-48,9,CS.CU,'金属 M1');y-=9}
+      else if(pr){if(step>=3){stripes(y-8,8,[CS.PR,null],3)}else{rect(24,y-8,W-48,8,CS.PR)}y-=8}
+    }
+    note='累计 '+L+' 层（示意 3 圈 = 真实约 60 圈）';
+    secHeader('· 第 '+L+' 层印刷',order[step]&&RING[step]?RING[step].name:'');
+  }
+  else if(s.id==='copper'){secHeader('· 铜互连',lapNote);note='又叠了 10+ 层金属';
+    rect(24,baseY-58,W-48,10,CS.CU,'M3');rect(24,baseY-40,W-48,10,CS.CU,'M2');rect(24,baseY-22,W-48,8,CS.CU,'M1');
+    sctx.fillStyle=CS.ILD;sctx.fillRect(24,baseY-48,W-48,8);sctx.fillRect(24,baseY-30,W-48,8);
+    rect(24,baseY-6,W-48,6,CS.OX);sctx.fillStyle=CS.N;sctx.fillRect(34,baseY,26,10);sctx.fillRect(W-60,baseY,26,10);
+  }
+  else if(s.id==='probe'){secHeader('· 晶圆电测','逐颗标记良品');note='坏 die 打墨点';
+    for(let r=0;r<5;r++)for(let c=0;c<9;c++){const bad=(r*7+c*3)%11===0;sctx.fillStyle=bad?'#c9574f':(r+c)%2?'#dfe7ea':'#cfd8d4';sctx.fillRect(30+c*26,44+r*22,22,18)}
+    sctx.font='11px sans-serif';sctx.fillStyle='#647770';sctx.fillText('绿=良品 · 红=缺陷 die（示意约 1/10，实际良率取决于工艺）',30,164);
+  }
+  else if(s.id==='dice'){secHeader('· 切割后','晶圆完成使命');note='独立裸片';
+    for(let r=0;r<2;r++)for(let c=0;c<5;c++){sctx.fillStyle='#aab6bc';sctx.fillRect(40+c*48,90+r*36,40,28);sctx.fillStyle='#7d8489';sctx.fillRect(46+c*48,96+r*36,28,16)}
+  }
+  else if(s.id==='package'){secHeader('· 封装','裸片 → 芯片');note='长出手脚';
+    sctx.fillStyle='#2e3736';roundRect(90,66,120,74,8);sctx.fill();
+    sctx.fillStyle='#aab6bc';sctx.fillRect(120,86,60,34);
+    sctx.strokeStyle='#dfab57';sctx.lineWidth=1.5;for(let k=0;k<5;k++){sctx.beginPath();sctx.moveTo(110+k*20,140);sctx.quadraticCurveTo(115+k*20,110,120+k*20,96);sctx.stroke()}
+    for(let k=0;k<8;k++){sctx.fillStyle='#c9c9c9';sctx.fillRect(96+k*14,140,8,26);sctx.fillRect(96+k*14,40,8,26)}
+    sctx.font='10px sans-serif';sctx.fillStyle='#9aa8a4';sctx.fillText('塑封壳',96,62);
+  }
+  else{secHeader('· 分选装箱',lapNote);note='按体质分级';
+    for(let k=0;k<3;k++){sctx.fillStyle=['#7fbf7f','#dfab57','#c9574f'][k];roundRect(34+k*86,96,72,44,6);sctx.fill();
+      sctx.fillStyle='#2e3736';sctx.fillRect(52+k*86,104,36,22);
+      sctx.font='10px sans-serif';sctx.fillStyle='#183e3b';sctx.textAlign='center';sctx.fillText(['高频档','标准档','淘汰'][k],70+k*86,158);sctx.textAlign='left'}
+  }
+  if(note){sctx.font='11px sans-serif';sctx.fillStyle='#647770';sctx.textAlign='center';sctx.fillText(note,W/2,H-8);sctx.textAlign='left'}
+}
+
+/* ================= 交互 ================= */
+function setPlaying(p){
+  playing=p;
+  $('play').textContent=p?'⏸ 暂停':'▶ 播放';
+  if(p)$('intro').style.display='none';
+}
+$('play').onclick=()=>{if(simT>=TOTAL){simT=0}setPlaying(!playing)};
+$('startBtn').onclick=()=>{$('intro').style.display='none';setPlaying(true)};
+$('prev').onclick=()=>{const v=currentVisit();const i=v?VISITS.indexOf(v):VISITS.length-1;
+  const target=(v&&simT-v.t0>1.2)?i:Math.max(0,i-1);
+  simT=VISITS[target].travel0+0.01;lastInfoKey=''};
+$('next').onclick=()=>{const v=currentVisit();if(!v){simT=0;lastInfoKey='';return}
+  const i=VISITS.indexOf(v);if(i<VISITS.length-1){simT=VISITS[i+1].travel0+0.01;lastInfoKey=''}};
+$('reset').onclick=()=>{simT=0;lastInfoKey='';setPlaying(false)};
+$('speed').onchange=e=>{speed=parseFloat(e.target.value)};
+/* 进度条拖动 */
+let dragging=false;
+function seekTo(clientX){
+  const r=$('bar').getBoundingClientRect();
+  simT=clamp((clientX-r.left)/r.width,0,0.9999)*TOTAL;lastInfoKey='';
+}
+$('bar').addEventListener('pointerdown',e=>{dragging=true;seekTo(e.clientX);setPlaying(false)});
+window.addEventListener('pointermove',e=>{if(dragging)seekTo(e.clientX)});
+window.addEventListener('pointerup',()=>dragging=false);
+/* 点击建筑跳转 */
+cvs.addEventListener('click',e=>{
+  const r=cvs.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;
+  const hit=hitBoxes.find(b=>mx>=b.x0&&mx<=b.x1&&my>=b.y0&&my<=b.y1);
+  if(!hit)return;
+  let target=VISITS.find(v=>v.st.id===hit.s.id&&(v.lap===0||simT<v.t0));
+  if(!target)target=VISITS.find(v=>v.st.id===hit.s.id);
+  if(target){simT=target.travel0+0.01;lastInfoKey='';setPlaying(true)}
+});
+/* 键盘 */
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();$('play').click()}
+  else if(e.code==='ArrowRight')$('next').click();
+  else if(e.code==='ArrowLeft')$('prev').click();
+});
+
+/* ================= 主循环 ================= */
+function loop(ts){
+  const dt=Math.min(0.1,(ts-last)/1000);last=ts;
+  if(playing){simT+=dt*speed;if(simT>=TOTAL){simT=TOTAL;setPlaying(false)}}
+  draw(ts/1000);
+  updateHead();updateInfo();
+  requestAnimationFrame(loop);
+}
+resize();buildBar();updateInfo();updateHead();
+requestAnimationFrame(ts=>{last=ts;requestAnimationFrame(loop)});
+</script></body></html>
