@@ -286,7 +286,7 @@
   }
   .beian-icon{width:13px;height:auto;vertical-align:-2px;margin-right:5px}
 
-  /* ===== 折叠区块（引言 / 缘起） ===== */
+  /* ===== 折叠区块（引言 / 缘起 / 交流） ===== */
   .fold-sec{position:relative}
   .fold-toggle{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;
     padding:0;margin:0 0 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:left;user-select:none}
@@ -296,6 +296,16 @@
   .fold-sec.collapsed .fold-caret{transform:rotate(-90deg)}
   .fold-sec.collapsed .fold-body{display:none}
   .fold-toggle:hover .fold-txt{color:var(--teal)}
+  /* 折叠状态标签：普通访客看到"点击展开"，编辑态显示默认状态选择 */
+  .fold-state{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:11px;font-weight:400}
+  .fold-state .fs-label{color:var(--dim)}
+  .fold-state .fs-badge{color:var(--teal);background:var(--tealbg);border-radius:999px;padding:1px 8px}
+  .fold-state select{
+    font:11px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:2px 6px;cursor:pointer;
+  }
+  .fold-state select:focus{outline:2px solid var(--teal);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -989,6 +999,98 @@ var AegisOrder=(function(){
 </script>
 
 <script>
+/* ===== 折叠引擎：引言 / 缘起 / 交流（默认状态可配置） ===== */
+var AegisFold=(function(){
+  var KEY='__fold', LS='aegisdelve.fold.v1';
+  var ITEMS=[
+    {id:'preface', label:'引言 · PREFACE'},
+    {id:'about',   label:'缘起 · ABOUT'},
+    {id:'feedback',label:'交流 · FEEDBACK'}
+  ];
+  var DEF={preface:false,about:false,feedback:false}; /* false=默认展开 true=默认折叠 */
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  function normalize(o){
+    var r=clone(DEF),k;
+    if(o&&typeof o==='object'){
+      for(k in r){if(r.hasOwnProperty(k)&&typeof o[k]==='boolean')r[k]=o[k];}
+    }
+    return r;
+  }
+  var state=clone(DEF);
+  function ensure(){
+    ITEMS.forEach(function(it){
+      var sec=document.getElementById(it.id);
+      if(!sec||sec.querySelector('.fold-toggle'))return;
+      var body=document.createElement('div');body.className='fold-body';
+      while(sec.firstChild)body.appendChild(sec.firstChild);
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='fold-toggle';
+      btn.setAttribute('aria-expanded','true');
+      btn.innerHTML='<span class="fold-txt"><span class="fold-caret">▾</span>'+it.label+'</span>'+
+                    '<span class="fold-state"></span>';
+      sec.classList.add('fold-sec');
+      sec.appendChild(btn);sec.appendChild(body);
+      btn.addEventListener('click',function(e){
+        if(e.target&&e.target.closest&&e.target.closest('.fold-state'))return; /* 点控件不切换 */
+        var col=sec.classList.toggle('collapsed');
+        btn.setAttribute('aria-expanded',String(!col));
+      });
+    });
+    paintStateLabels();
+  }
+  function paintStateLabels(){
+    ITEMS.forEach(function(it){
+      var sec=document.getElementById(it.id);if(!sec)return;
+      var btn=sec.querySelector('.fold-toggle'),box=btn&&btn.querySelector('.fold-state');
+      if(!box)return;
+      var editing=document.body.classList.contains('editing');
+      var collapsed=sec.classList.contains('collapsed');
+      var badge=state[it.id]?'默认折叠':'默认展开';
+      box.innerHTML='<span class="fs-label">'+(editing?badge:(collapsed?'已折叠':'点击折叠 / 展开'))+'</span>'+
+        '<span class="fs-badge">'+(editing?'':'默认'+badge.slice(2))+'</span>'+
+        (editing?'<select data-fold="'+it.id+'" aria-label="默认状态">'+
+          '<option value="open"'+(state[it.id]?'':' selected')+'>默认展开</option>'+
+          '<option value="fold"'+(state[it.id]?' selected':'')+'>默认折叠</option></select>':'');
+      if(editing){
+        var sel=box.querySelector('select');
+        sel.addEventListener('change',function(){
+          set(it.id,sel.value==='fold');
+          if(typeof window.AegisFoldOnChange==='function')window.AegisFoldOnChange(it.id,sel.value==='fold');
+        });
+      }
+    });
+  }
+  function apply(o){
+    state=normalize(o);
+    ensure();
+    ITEMS.forEach(function(it){
+      var sec=document.getElementById(it.id);if(!sec)return;
+      var btn=sec.querySelector('.fold-toggle');
+      sec.classList.toggle('collapsed',!!state[it.id]);
+      if(btn)btn.setAttribute('aria-expanded',String(!state[it.id]));
+    });
+    paintStateLabels();
+  }
+  function set(id,val){
+    if(!state.hasOwnProperty(id))return;
+    state[id]=!!val;
+    var sec=document.getElementById(id);if(!sec)return;
+    sec.classList.toggle('collapsed',!!val);
+    var btn=sec.querySelector('.fold-toggle');
+    if(btn)btn.setAttribute('aria-expanded',String(!val));
+    paintStateLabels();
+    try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}
+  }
+  function serialize(){return JSON.stringify(state);}
+  function load(s){try{return normalize(JSON.parse(s));}catch(e){return clone(DEF);}}
+  function read(){return clone(state);}
+  ensure();
+  return {KEY:KEY,DEF:clone(DEF),apply:apply,set:set,serialize:serialize,load:load,normalize:normalize,read:read,
+          refreshLabels:paintStateLabels};
+})();
+</script>
+
+<script>
 /* ===== 首页内容编辑器（云端直发版） ===== */
 (function(){
   var API='https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish';
@@ -1010,10 +1112,11 @@ var AegisOrder=(function(){
   function fnv(s){var h=0x811c9dc5,i;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ('00000000'+h.toString(16)).slice(-8);}
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function byKey(k){return document.querySelector('[data-edit="'+k+'"]');}
-  function snap(){var m={},i,k;for(i=0;i<nodes.length;i++){k=nodes[i].getAttribute('data-edit');m[k]=nodes[i].innerHTML;}m[AegisOrder.KEY]=AegisOrder.serialize();return m;}
+  function snap(){var m={},i,k;for(i=0;i<nodes.length;i++){k=nodes[i].getAttribute('data-edit');m[k]=nodes[i].innerHTML;}m[AegisOrder.KEY]=AegisOrder.serialize();m[AegisFold.KEY]=AegisFold.serialize();return m;}
   function paint(m){
-    for(var k in m){if(!m.hasOwnProperty(k))continue;if(k===AegisOrder.KEY)continue;var el=byKey(k);if(el&&typeof m[k]==='string')el.innerHTML=m[k];}
+    for(var k in m){if(!m.hasOwnProperty(k))continue;if(k===AegisOrder.KEY||k===AegisFold.KEY)continue;var el=byKey(k);if(el&&typeof m[k]==='string')el.innerHTML=m[k];}
     if(typeof m[AegisOrder.KEY]==='string')AegisOrder.apply(AegisOrder.load(m[AegisOrder.KEY]));
+    if(typeof m[AegisFold.KEY]==='string')AegisFold.apply(AegisFold.load(m[AegisFold.KEY]));
   }
   function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
   function lsSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -1040,6 +1143,11 @@ var AegisOrder=(function(){
     var localOrder=null;
     try{localOrder=localStorage.getItem('aegisdelve.order.v1');}catch(e){}
     baked[AegisOrder.KEY]=localOrder||JSON.stringify(AegisOrder.DEF);
+  }
+  if(typeof baked[AegisFold.KEY]!=='string'){
+    var localFold=null;
+    try{localFold=localStorage.getItem('aegisdelve.fold.v1');}catch(e){}
+    baked[AegisFold.KEY]=localFold||JSON.stringify(AegisFold.DEF);
   }
   paint(baked);
   var ORIG=snap();
@@ -1072,18 +1180,25 @@ var AegisOrder=(function(){
     },800);
   }
 
+  /* 折叠默认状态变更回调（由 AegisFold 的下拉框触发） */
+  window.AegisFoldOnChange=function(id,val){
+    if(!editing)return;
+    dirty=true;stat('未发布');autosave();
+    toast('默认状态已改 · 记得「保存并发布」');
+  };
+
   /* ---------- 进入 / 退出 ---------- */
   function enter(){
     editing=true;dirty=false;body.classList.add('editing');
     for(var i=0;i<nodes.length;i++)nodes[i].setAttribute('contenteditable','true');
-    buildSortCtls();
+    buildSortCtls();AegisFold.refreshLabels();
     stat(draftT>remoteV?'有未发布的改动':'可以改了');
-    toast('点文字修改 · 用 ↑↓ 调顺序 · 改完按「保存并发布」');
+    toast('点文字修改 · ↑↓ 调顺序 · 下拉改折叠默认 · 改完「保存并发布」');
   }
   function exit(){
     editing=false;body.classList.remove('editing');
     for(var i=0;i<nodes.length;i++)nodes[i].removeAttribute('contenteditable');
-    clearSortCtls();
+    clearSortCtls();AegisFold.refreshLabels();
     toast('已退出编辑模式');
   }
 
@@ -1236,9 +1351,9 @@ var AegisOrder=(function(){
     var c=lsGet(K_CACHE);
     if(c&&c.data&&String(c.ver)===VER){paint(c.data);remoteV=c.v||0;stat('已回到线上版本');toast('已回到线上已发布的版本');}
     else{paint(baked);stat('已回到初始内容');toast('已回到页面初始内容');}
-    var cur=AegisOrder.serialize();
-    try{localStorage.setItem('aegisdelve.order.v1',cur);}catch(e){}
-    if(editing)buildSortCtls();
+    try{localStorage.setItem('aegisdelve.order.v1',AegisOrder.serialize());}catch(e){}
+    try{localStorage.setItem('aegisdelve.fold.v1',AegisFold.serialize());}catch(e){}
+    if(editing){buildSortCtls();AegisFold.refreshLabels();}
     dirty=false;
   }
 
@@ -1342,30 +1457,6 @@ var AegisOrder=(function(){
 })();
 </script>
 
-<script>
-/* ===== 引言/缘起折叠 ===== */
-(function(){
-  function bind(id,label){
-    var sec=document.getElementById(id);
-    if(!sec||sec.querySelector('.fold-toggle'))return;
-    var body=document.createElement('div');
-    body.className='fold-body';
-    while(sec.firstChild)body.appendChild(sec.firstChild);
-    var btn=document.createElement('button');
-    btn.type='button';btn.className='fold-toggle';
-    btn.setAttribute('aria-expanded','true');
-    btn.innerHTML='<span class="fold-txt"><span class="fold-caret">▾</span>'+label+'</span>'+
-                  '<span class="fold-hint">点击折叠 / 展开</span>';
-    sec.classList.add('fold-sec');
-    sec.appendChild(btn);sec.appendChild(body);
-    btn.addEventListener('click',function(){
-      var col=sec.classList.toggle('collapsed');
-      btn.setAttribute('aria-expanded',String(!col));
-    });
-  }
-  bind('preface','引言 · PREFACE');
-  bind('about','缘起 · ABOUT');
-})();
-</script>
+
 </body>
 </html>
