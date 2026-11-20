@@ -211,7 +211,7 @@
     .trail .side{margin-left:0;width:100%}
   }
 
-  /* ===== v2 档案索引布局 ===== */
+  /* ===== 档案索引布局（唯一版式） ===== */
   .wrap{max-width:1280px}
   .hero{padding:56px 0 20px;text-align:left}
   .hero h1{font-size:clamp(28px,4.1vw,42px)}
@@ -266,13 +266,6 @@
     .work-cover{height:auto;aspect-ratio:300 / 220}
     .cat-band .en{display:none}
   }
-  /* 版式对照切换条 */
-  .layout-switch{display:flex;align-items:stretch;flex-wrap:wrap;margin:0 0 22px;border:1px solid var(--line);border-radius:2px;background:#fbfcf9;overflow:hidden}
-  .layout-switch .ls-label{font:10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:var(--dim);padding:11px 14px;border-right:1px solid var(--line);display:flex;align-items:center;background:#f4f7f2}
-  .layout-switch a{font-size:12px;color:var(--muted);text-decoration:none;padding:11px 14px;border-right:1px solid var(--line)}
-  .layout-switch a:last-child{border-right:0}
-  .layout-switch a:hover{background:#eef3ed;color:var(--teal)}
-  .layout-switch a.on{background:var(--teal);color:#fff;font-weight:600}
   .beian-icon{width:13px;height:auto;vertical-align:-2px;margin-right:5px}
 
   /* ===== 折叠区块（引言 / 缘起） ===== */
@@ -308,16 +301,6 @@
     <p data-edit="hero.lead">这里陈列我的学习专业、从事过的工作与长年放不下的兴趣——每一个主题都被做成可交互的实验台。动手摆弄一遍，比看十遍文字更接近理解。非经营性 · 无广告 · 无需注册。</p>
   </div>
 
-  <nav class="layout-switch" aria-label="版式对照">
-    <span class="ls-label">LAYOUT / 版式对照</span>
-    <a href="/" class="on">档案索引</a>
-    <a href="/v-magazine/">杂志目录</a>
-    <a href="/v-tracks/">横向分轨</a>
-    <a href="/v-dense/">极密索引</a>
-    <a href="/v-gallery/">跨页画册</a>
-    <a href="/v-chronicle/">年鉴叙事</a>
-    <a href="/classic/">原版归档</a>
-  </nav>
   <section id="preface">
     <div class="preface" data-edit="preface.body">
       <p>从机械出发，一路走到供应链。</p>
