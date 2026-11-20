@@ -210,6 +210,70 @@
     .work-body{padding:18px 20px 18px}
     .trail .side{margin-left:0;width:100%}
   }
+
+  /* ===== v2 档案索引布局 ===== */
+  .wrap{max-width:1280px}
+  .hero{padding:56px 0 20px;text-align:left}
+  .hero h1{font-size:clamp(28px,4.1vw,42px)}
+  .hero p{max-width:780px;margin-left:0}
+  #works{padding-top:20px}
+  #works h2{margin-bottom:0}
+  .index-layout{display:grid;grid-template-columns:198px minmax(0,1fr);gap:34px;padding:30px 0 8px;align-items:start}
+  .rail{position:sticky;top:18px;align-self:start}
+  .rail-head{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--dim);padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .rail .chips{display:flex;flex-direction:column;gap:1px;margin:0}
+  .rail .chip{display:flex;align-items:baseline;gap:8px;width:100%;padding:9px 10px;border-left:2px solid transparent;font-size:13.5px;color:var(--muted);cursor:pointer;transition:background-color .16s,color .16s,border-color .16s;user-select:none}
+  .rail .chip i{margin-left:auto;font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#a9b6ad;font-style:normal}
+  .rail .chip:hover{background:#eef3ed;color:var(--teal)}
+  .rail .chip.on{background:var(--paper);border-left-color:var(--teal);color:var(--teal);font-weight:600}
+  .rail .chip.on i{color:var(--teal)}
+  .rail-foot{margin-top:18px;padding:13px 10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.8;color:var(--dim)}
+  .rail-foot b{display:block;font:600 10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
+  .cat-band{display:flex;align-items:baseline;gap:12px;margin:4px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .cat-band:not(:first-child){margin-top:34px}
+  .cat-band .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.06em}
+  .cat-band .zh{font-size:16px;font-weight:600;letter-spacing:.14em}
+  .cat-band .en{font:10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:var(--dim)}
+  .cat-band .num{margin-left:auto;font:10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .work{display:block;border:1px solid var(--line);border-radius:2px;background:var(--paper);transition:border-color .18s,background-color .18s}
+  .work:hover{transform:none;box-shadow:none;border-color:#9fc4bb;background:#fdfefb}
+  .work-cover{width:100%;height:auto;aspect-ratio:300 / 220;min-height:0}
+  .work-cover svg{width:100%;height:100%;display:block}
+  .cat{position:absolute;right:8px;top:8px;font-size:10.5px;border-radius:0;padding:2px 7px}
+  .work-body{padding:13px 15px 14px}
+  .work-meta{font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#a3b0a7;margin-bottom:5px}
+  .work h3{font-size:16.5px;line-height:1.45;margin:0 0 6px}
+  .work .lead{font-size:12.5px;line-height:1.7;color:#5b7269;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .work .story{display:none}
+  body.editing .work .story{display:block;margin-top:10px;font-size:13px;-webkit-line-clamp:unset;overflow:visible}
+  .work-foot{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+  .work .seed{font-size:11px}
+  .work .go{font-size:12px}
+  @media(max-width:1060px){
+    .index-layout{grid-template-columns:1fr;gap:18px}
+    .rail{position:static}
+    .rail .chips{flex-direction:row;flex-wrap:wrap;gap:4px}
+    .rail .chip{border-left:0;border-bottom:2px solid transparent;width:auto;padding:7px 12px}
+    .rail .chip.on{border-bottom-color:var(--teal)}
+    .rail .chip i{margin-left:6px}
+    .rail-foot{display:none}
+    .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
+    .grid3{grid-template-columns:1fr}
+    .hero{padding:38px 0 12px}
+    .work-cover{height:auto;aspect-ratio:300 / 220}
+    .cat-band .en{display:none}
+  }
+  /* 版式对照切换条 */
+  .layout-switch{display:flex;align-items:stretch;flex-wrap:wrap;margin:0 0 22px;border:1px solid var(--line);border-radius:2px;background:#fbfcf9;overflow:hidden}
+  .layout-switch .ls-label{font:10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:var(--dim);padding:11px 14px;border-right:1px solid var(--line);display:flex;align-items:center;background:#f4f7f2}
+  .layout-switch a{font-size:12px;color:var(--muted);text-decoration:none;padding:11px 14px;border-right:1px solid var(--line)}
+  .layout-switch a:last-child{border-right:0}
+  .layout-switch a:hover{background:#eef3ed;color:var(--teal)}
+  .layout-switch a.on{background:var(--teal);color:#fff;font-weight:600}
+  .beian-icon{width:13px;height:auto;vertical-align:-2px;margin-right:5px}
 </style>
 </head>
 <body>
@@ -231,16 +295,18 @@
   <div class="hero">
     <h1 data-edit="hero.title">把钻研的东西，做成可以动手的<em>实验台</em></h1>
     <p data-edit="hero.lead">这里陈列我的学习专业、从事过的工作与长年放不下的兴趣——每一个主题都被做成可交互的实验台。动手摆弄一遍，比看十遍文字更接近理解。非经营性 · 无广告 · 无需注册。</p>
-    <div class="chips" id="chips">
-      <span class="chip on" data-f="all">全部</span>
-      <span class="chip" data-f="mech">机械设计</span>
-      <span class="chip" data-f="aero">航天</span>
-      <span class="chip" data-f="mat">金属材料</span>
-      <span class="chip" data-f="water">水利工程</span>
-      <span class="chip" data-f="chip">半导体</span>
-    </div>
   </div>
 
+  <nav class="layout-switch" aria-label="版式对照">
+    <span class="ls-label">LAYOUT / 版式对照</span>
+    <a href="/" class="on">档案索引</a>
+    <a href="/v-magazine/">杂志目录</a>
+    <a href="/v-tracks/">横向分轨</a>
+    <a href="/v-dense/">极密索引</a>
+    <a href="/v-gallery/">跨页画册</a>
+    <a href="/v-chronicle/">年鉴叙事</a>
+    <a href="/classic/">原版归档</a>
+  </nav>
   <section id="preface">
     <div class="preface" data-edit="preface.body">
       <p>从机械出发，一路走到供应链。</p>
@@ -251,10 +317,24 @@
   </section>
 
   <section id="works">
-    <h2>作品 · LABS</h2>
-    <div class="works" id="cards">
-
-      <a class="work" data-cat="aero" href="/starship/">
+    <h2>作品 · INDEX　/　按类别归档的九座实验台</h2>
+    <div class="index-layout" id="cards">
+      <aside class="rail">
+        <div class="rail-head">INDEX — 快速导览</div>
+        <div class="chips" id="chips">
+        <span class="chip on" data-f="all">全部目录 <i>09</i></span>
+        <span class="chip" data-f="aero">航天 <i>01</i></span>
+        <span class="chip" data-f="mech">机械设计 <i>03</i></span>
+        <span class="chip" data-f="water">水利工程 <i>03</i></span>
+        <span class="chip" data-f="mat">金属材料 <i>01</i></span>
+        <span class="chip" data-f="chip">半导体 <i>01</i></span>
+        </div>
+        <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
+      </aside>
+      <div class="catalog">
+        <div class="cat-band" id="cat-aero"><span class="no">01</span><span class="zh">航天</span><span class="en">AEROSPACE</span><span class="num">01 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="aero" href="/starship/">
         <div class="work-cover" style="background:#04121f">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="星舰发射与塔架捕获示意">
             <defs>
@@ -290,8 +370,10 @@
           <div class="work-foot"><span class="seed" data-edit="w1.seed">源于 · 一个凌晨的发射直播</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="mech" href="/bolt-lab/">
+        </div>
+        <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">05 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="mech" href="/bolt-lab/">
         <div class="work-cover" style="background:#e8ece5">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="螺栓预紧力与法兰连接示意">
             <rect width="300" height="220" fill="#e8ece5"/>
@@ -322,8 +404,157 @@
           <div class="work-foot"><span class="seed" data-edit="w2.seed">源于 · 装配线上的第一课</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="water" href="/dujiangyan/">
+          <a class="work" data-cat="mech" href="/tensile-lab/">
+        <div class="work-cover" style="background:#eef1ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="拉伸试样与应力应变曲线示意">
+            <rect width="300" height="220" fill="#eef1ea"/>
+            <g stroke="#cdd8cb" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="24" y1="70" x2="276" y2="70"/><line x1="24" y1="118" x2="276" y2="118"/><line x1="24" y1="166" x2="276" y2="166"/>
+            </g>
+            <path d="M40 92 L118 92 L134 92 L166 92 L182 92 L260 92 L260 128 L182 128 L166 128 L134 128 L118 128 L40 128 Z" fill="#c4cec3" stroke="#8fa08d" stroke-width="1.2"/>
+            <path d="M134 92 Q150 110 134 128 M166 92 Q150 110 166 128" fill="none" stroke="#cb7136" stroke-width="1.4"/>
+            <line x1="26" y1="110" x2="8" y2="110" stroke="#a34e3e" stroke-width="1.6" marker-end="url(#tl-arw)"/>
+            <line x1="274" y1="110" x2="292" y2="110" stroke="#a34e3e" stroke-width="1.6" marker-end="url(#tl-arw)"/>
+            <defs><marker id="tl-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#a34e3e" stroke-width="1.6"/></marker></defs>
+            <g transform="translate(24 120) scale(1 0.36)" fill="none" stroke="#15715c" stroke-width="2">
+              <path d="M0 170 L24 60 L44 66 L96 40 L150 30 L196 46"/>
+            </g>
+            <g fill="#15715c"><circle cx="68" cy="128" r="2.6"/><circle cx="120" cy="122" r="2.6"/></g>
+            <text x="20" y="204" font-size="9.5" fill="#708278" letter-spacing="1">σ–ε · YIELD · NECKING</text>
+          </svg>
+          <span class="cat" data-edit="w8.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">材料力学 · 专业</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w8.meta">No.08 · Mechanics</div>
+          <h3 data-edit="w8.title">材料的极限 · 拉伸试验虚拟实验台</h3>
+          <p class="lead" data-edit="w8.lead">选材料、换尺寸、加载直到拉断——应力—应变曲线上的屈服点与颈缩，一路看到晶格里的那一步滑移。</p>
+          <p class="story" data-edit="w8.story">材料力学课上第一次拉试样，记住的不是数字，是那根曲线：先直着往上，忽然走平，再爬到最高点，然后转头向下，直到"啪"地一声断开。后来才明白，那条走平的线是屈服，是金属内部成片的位错开始滑动。这一次把试验台搬进浏览器——参数可以拨，曲线跟着长，断口和晶格也一起动。看得见曲线，还想得见晶格里那一步。</p>
+          <div class="work-foot"><span class="seed" data-edit="w8.seed">源于 · 材料力学课上的那根曲线</span><span class="go">进入实验室 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="mech" href="/mechanics-basics/">
+        <div class="work-cover">
+          <svg viewBox="0 0 300 220" role="img" aria-label="力学基础图鉴封面：机构简图与公式">
+            <rect width="300" height="220" fill="#f2f7f3"/>
+            <g fill="none" stroke="#c9dcd0" stroke-width="1">
+              <path d="M0 40H300M0 80H300M0 120H300M0 160H300M40 0V220M100 0V220M160 0V220M220 0V220M280 0V220"/>
+            </g>
+            <circle cx="96" cy="88" r="34" fill="none" stroke="#15715c" stroke-width="2.5"/>
+            <circle cx="96" cy="88" r="7" fill="#fff" stroke="#15715c" stroke-width="2"/>
+            <path d="M96 88L168 60" stroke="#cb7136" stroke-width="4" stroke-linecap="round"/>
+            <rect x="158" y="48" width="52" height="24" rx="3" fill="#dfeae2" stroke="#15715c" stroke-width="2"/>
+            <path d="M210 60H276" stroke="#15715c" stroke-width="2"/>
+            <path d="M96 88L60 128L150 128" fill="none" stroke="#8271a1" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <circle cx="60" cy="128" r="4" fill="#8271a1"/><circle cx="150" cy="128" r="4" fill="#8271a1"/>
+            <text x="22" y="176" font-size="15" font-family="serif" fill="#243b33">σ = F / A</text>
+            <text x="176" y="176" font-size="15" font-family="serif" fill="#243b33">ΣM = 0</text>
+            <text x="22" y="200" font-size="9.5" fill="#708278" letter-spacing="1">MECHANICS · ATLAS · 01/02/03</text>
+          </svg>
+          <span class="cat" data-edit="w9.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">理论与材料力学 · 基础</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w9.meta">No.09 · Fundamentals</div>
+          <h3 data-edit="w9.title">力与材料的语言 · 力学基础图鉴</h3>
+          <p class="lead" data-edit="w9.lead">从支座约束到十个机构动图，从分门别类的公式到输入即算的计算器，再到八个经典实验——把两门力学课摊在同一张桌面上。</p>
+          <p class="story" data-edit="w9.story">学力学的时候，最难忘的不是公式本身，而是第一次看懂机构怎么会动、梁为什么会弯、压杆为什么会突然失稳。公式是语言，图是直觉，实验是证据。这一页把常见构件、参数化动图、随手可用的计算器和经典实验放在一起：想查一个公式，拨一个机构，看一个实验，都是同一套坐标系里的事。</p>
+          <div class="work-foot"><span class="seed" data-edit="w9.seed">源于 · 那门课的温度计与胡克定律</span><span class="go">进入图鉴 →</span></div>
+        </div>
+      </a>
+<a class="work" data-cat="mech" href="/ev-motor/">
+        <div class="work-cover" style="background:#eef1ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="电动汽车剖面示意：半透明车身内前后两台驱动电机">
+            <rect width="300" height="220" fill="#eef1ea"/>
+            <g stroke="#d6ded4" stroke-width="1" stroke-dasharray="3 5"><line x1="0" y1="150" x2="300" y2="150"/></g>
+            <path d="M40 148 L40 120 Q44 106 62 103 L86 98 Q104 74 140 72 L190 72 Q222 74 236 98 L262 108 Q276 113 276 128 L276 148 Z" fill="#dfe8e0" stroke="#b6c6ba" stroke-width="1.4" opacity="0.85"/>
+            <path d="M92 98 Q108 80 140 79 L184 79 Q210 81 222 99 Z" fill="#eef3ef" stroke="#b6c6ba" stroke-width="1.1"/>
+            <circle cx="86" cy="148" r="21" fill="#4a5a52" stroke="#2f3d36" stroke-width="2"/><circle cx="86" cy="148" r="9" fill="#c9d4cc" stroke="#2f3d36" stroke-width="1.5"/>
+            <circle cx="232" cy="148" r="21" fill="#4a5a52" stroke="#2f3d36" stroke-width="2"/><circle cx="232" cy="148" r="9" fill="#c9d4cc" stroke="#2f3d36" stroke-width="1.5"/>
+            <circle cx="86" cy="148" r="14" fill="none" stroke="#15715c" stroke-width="4" stroke-dasharray="22 8"/>
+            <circle cx="232" cy="148" r="14" fill="none" stroke="#8271a1" stroke-width="4" stroke-dasharray="22 8"/>
+            <rect x="150" y="132" width="34" height="14" rx="3" fill="#cb7136" opacity="0.75"/>
+            <line x1="118" y1="139" x2="150" y2="139" stroke="#cb7136" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="184" y1="139" x2="216" y2="139" stroke="#cb7136" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="86" y="60" font-size="10" fill="#15715c" text-anchor="middle" font-weight="700">PMSM</text>
+            <text x="232" y="60" font-size="10" fill="#8271a1" text-anchor="middle" font-weight="700">IM</text>
+            <text x="20" y="205" font-size="9.5" fill="#708278" letter-spacing="1">FRONT / REAR · DRIVE COMBOS</text>
+          </svg>
+          <span class="cat" data-edit="w10.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">电驱技术 · 对比</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w10.meta">No.10 · E-Drive</div>
+          <h3 data-edit="w10.title">永磁同步 vs 感应异步 · 电动汽车驱动电机对比</h3>
+          <p class="lead" data-edit="w10.lead">钻进半透明车身，看前后两台电机怎么把电变成轮上的扭矩——两种路线、五类动力组合，各配哪些车。</p>
+          <p class="story" data-edit="w10.story">一台电动车的前后轴上，可以装两台完全不同的电机。永磁同步转子是钕铁硼，低速有力、效率高；感应异步靠鼠笼导条感应生磁，无稀土、高速区间从容。这一页用可拖拽的三维整车把两种电机摆在前后轴上，用剖面图和特性曲线讲清原理，再列举双永磁、前异步后永磁等五类动力组合的在售代表车型。看得见转子，也分得清永磁与感应。</p>
+          <div class="work-foot"><span class="seed" data-edit="w10.seed">源于 · 一个"这两台电机有啥不一样"的追问</span><span class="go">进入对比 →</span></div>
+        </div>
+      </a>
+<a class="work" data-cat="mech" href="/motor-production/">
+        <div class="work-cover" style="background:#eef1ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四条电机产线俯视示意：定子线与总装线为绿色可共线，两条转子线为橙紫必须分开">
+            <rect width="300" height="220" fill="#eef1ea"/>
+            <g stroke="#dfe6dd" stroke-width="1"><path d="M0 40H300M0 80H300M0 120H300M0 160H300M0 200H300M40 0V220M100 0V220M160 0V220M220 0V220M280 0V220"/></g>
+            <rect x="18" y="46" width="264" height="24" rx="4" fill="#dcefe4" stroke="#15715c" stroke-width="1.2"/>
+            <rect x="18" y="88" width="264" height="24" rx="4" fill="#f6e9dc" stroke="#cb7136" stroke-width="1.2"/>
+            <rect x="18" y="130" width="264" height="24" rx="4" fill="#efeaf5" stroke="#8271a1" stroke-width="1.2"/>
+            <rect x="18" y="172" width="264" height="24" rx="4" fill="#d7e6dd" stroke="#0b4e3e" stroke-width="1.4"/>
+            <g fill="#15715c"><rect x="52" y="50" width="14" height="16" rx="2"/><rect x="132" y="50" width="14" height="16" rx="2"/><rect x="212" y="50" width="14" height="16" rx="2"/></g>
+            <g fill="#cb7136"><rect x="72" y="92" width="16" height="16" rx="2"/><rect x="152" y="92" width="16" height="16" rx="2"/></g>
+            <g fill="#8271a1"><rect x="92" y="134" width="16" height="16" rx="2"/><rect x="172" y="134" width="16" height="16" rx="2"/></g>
+            <g fill="#0b4e3e"><rect x="112" y="176" width="16" height="16" rx="2"/><rect x="212" y="176" width="16" height="16" rx="2"/></g>
+            <line x1="300" y1="76" x2="300" y2="76" stroke="none"/>
+            <text x="20" y="38" font-size="9.5" fill="#15715c" font-weight="700">定子线 · 可共线</text>
+            <text x="20" y="82" font-size="9.5" fill="#cb7136" font-weight="700">PMSM 转子 · 插磁钢＋充磁</text>
+            <text x="20" y="124" font-size="9.5" fill="#8271a1" font-weight="700">IM 转子 · 铸铝/铜条</text>
+            <text x="20" y="166" font-size="9.5" fill="#0b4e3e" font-weight="700">总装线 · 可共线</text>
+            <text x="20" y="214" font-size="9" fill="#708278" letter-spacing="1">STATOR SHARED / ROTOR SPLIT / ASSEMBLY SHARED</text>
+          </svg>
+          <span class="cat" data-edit="w11.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">电驱技术 · 制造</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w11.meta">No.11 · E-Drive Mfg</div>
+          <h3 data-edit="w11.title">两条产线，看懂电机怎么造出来</h3>
+          <p class="lead" data-edit="w11.lead">永磁同步与感应异步，到底混线生产还是分开？答案藏在工序里——定子、总装可共用，转子必须分流。</p>
+          <p class="story" data-edit="w11.story">把两条电机产线搬进浏览器：可旋转的真三维车间里，绿色定子线与总装线是两类电机共用的，橙色与紫色两条转子线则被隔离带分开——一边插钕铁硼磁钢、整体充磁，脉冲电流上万安培、周边要求无磁；一边高温铸铝成型鼠笼转子，熔铝约 660℃。点开工位看工序讲解，拖动产量与换型次数看共线还是分线的建议。分开还是共线，拆到工序这一层才看得清。</p>
+          <div class="work-foot"><span class="seed" data-edit="w11.seed">源于 · "这两种电机能不能一条线造出来"的疑问</span><span class="go">进入产线 →</span></div>
+        </div>
+      </a>
+<a class="work" data-cat="mech" href="/supply-chain/">
+        <div class="work-cover" style="background:#f4f7f2">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="五本书串成供应链主线：复杂度、成本、库存、计划、供应商到人，图示节点可点进原文">
+            <rect width="300" height="220" fill="#f4f7f2"/>
+            <g font-family="sans-serif">
+              <rect x="18" y="30" width="264" height="40" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+              <text x="150" y="47" font-size="10" fill="#042c53" text-anchor="middle" font-weight="700">复杂度 → 成本 → 回报 → 库存交付 → 算法 → 人</text>
+              <text x="150" y="62" font-size="8.5" fill="#185fa5" text-anchor="middle">五本书串成的一条主线</text>
+              <rect x="18" y="82" width="124" height="52" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+              <text x="80" y="101" font-size="9.5" fill="#042c53" text-anchor="middle" font-weight="700">蓝皮书 · 框架</text>
+              <text x="80" y="117" font-size="8" fill="#185fa5" text-anchor="middle">前端防杂 后端减重 中间治乱</text>
+              <rect x="158" y="82" width="124" height="52" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+              <text x="220" y="101" font-size="9.5" fill="#04342c" text-anchor="middle" font-weight="700">红/绿皮书 · 支柱</text>
+              <text x="220" y="117" font-size="8" fill="#0f6e56" text-anchor="middle">供应商管理 · 计划七分</text>
+              <rect x="18" y="146" width="124" height="52" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+              <text x="80" y="165" font-size="9.5" fill="#412402" text-anchor="middle" font-weight="700">预测与库存 · 技术</text>
+              <text x="80" y="181" font-size="8" fill="#854f0b" text-anchor="middle">模型择优 新品三决策点</text>
+              <rect x="158" y="146" width="124" height="52" rx="6" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/>
+              <text x="220" y="165" font-size="9.5" fill="#2c2c2a" text-anchor="middle" font-weight="700">黄皮书 · 人</text>
+              <text x="220" y="181" font-size="8" fill="#5f5e5a" text-anchor="middle">专家三部曲 三阶段</text>
+              <text x="150" y="213" font-size="8" fill="#708278" text-anchor="middle" letter-spacing="1">点击图示节点 · 跳进原文对应位置</text>
+            </g>
+          </svg>
+          <span class="cat" data-edit="w12.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">供应链管理 · 专业</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w12.meta">No.12 · Supply Chain</div>
+          <h3 data-edit="w12.title">五本书，一张图看懂供应链管理</h3>
+          <p class="lead" data-edit="w12.lead">把刘宝红五本书的关键结论、误区与做法整理成五张可点进原文的图示，从复杂度到成本、从计划到人的成长，一文串成主线。</p>
+          <p class="story" data-edit="w12.story">这不是书摘，是一张能动手的地图。总览图把五本书串成一条主线——复杂度决定成本、资产结构决定回报、计划决定库存和交付、算法决定计划精度、采购与供应商是执行载体，而这一切都要靠人做出来。五张专题图各自讲透一个主题：企业视角的防杂/减重/治乱、供应商管理的三大误区与五步流程、计划的七分管理与三道防线、预测与库存的三分技术、人的专家之路。点任一节点就跳进原文对应段落，原文一字未改，还支持在线编辑——读到哪里、改到哪里，都在一个页面里。</p>
+          <div class="work-foot"><span class="seed" data-edit="w12.seed">源于 · 一份读了又读的五本书梳理笔记</span><span class="go">进入梳理 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-water"><span class="no">03</span><span class="zh">水利工程</span><span class="en">HYDRAULICS</span><span class="num">03 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="water" href="/dujiangyan/">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="都江堰鱼嘴分水、飞沙堰排沙、宝瓶口引流示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -353,8 +584,7 @@
           <div class="work-foot"><span class="seed" data-edit="w3.seed">源于 · 一次对"无坝引水"的好奇</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="water" href="/minjiang/">
+          <a class="work" data-cat="water" href="/minjiang/">
         <div class="work-cover" style="background:#e9f0ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="岷江在鱼嘴分流、内江绕城后在江口镇汇回正流示意">
             <rect width="300" height="220" fill="#e9f0ea"/>
@@ -384,8 +614,7 @@
           <div class="work-foot"><span class="seed" data-edit="w5.seed">源于 · 一个没答完的问题「分开之后呢」</span><span class="go">进入沙盘 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="water" href="/chongqing/">
+          <a class="work" data-cat="water" href="/chongqing/">
         <div class="work-cover" style="background:#e9f0ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="嘉陵江自北南下、长江自西东流，在朝天门汇合后纳乌江东去示意">
             <rect width="300" height="220" fill="#e9f0ea"/>
@@ -415,8 +644,10 @@
           <div class="work-foot"><span class="seed" data-edit="w6.seed">源于 · 一个反过来问的问题「那汇呢」</span><span class="go">进入沙盘 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="mat" href="/steel-lab/">
+        </div>
+        <div class="cat-band" id="cat-mat"><span class="no">04</span><span class="zh">金属材料</span><span class="en">MATERIALS</span><span class="num">01 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="mat" href="/steel-lab/">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="钢的退火、淬火、回火三种热处理与显微组织示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -465,8 +696,10 @@
           <div class="work-foot"><span class="seed" data-edit="w4.seed">源于 · 材料力学课上的一句话</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="chip" href="/chip-lab/">
+        </div>
+        <div class="cat-band" id="cat-chip"><span class="no">05</span><span class="zh">半导体</span><span class="en">SEMICONDUCTOR</span><span class="num">01 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="chip" href="/chip-lab/">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="从石英砂到晶圆再到芯片的等距晶圆厂巡游示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -512,7 +745,8 @@
           <div class="work-foot"><span class="seed" data-edit="w7.seed">源于 · 一句"造芯片不是雕刻，是印刷"</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
+        </div>
+      </div>
     </div>
   </section>
 
@@ -578,7 +812,8 @@
       <span data-edit="footer.copy">© 2026 Aegis Delve · 个人非经营性学习展示</span>
       <span id="icp">
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2026070103号-1</a>
-        <!-- 公安联网备案号：审核通过后在此追加（官方图标 + 链接至 beian.gov.cn 备案详情） -->
+                ·
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=51015602002437" rel="noreferrer" target="_blank"><img src="beian-icon.png" alt="" class="beian-icon">川公网安备51015602002437号</a>
       </span>
       <a class="ed-link" id="edOpen" style="margin-left:auto" title="输入密码后可直接修改页面文字">✎ 编辑内容</a>
     </div>
@@ -624,16 +859,13 @@
 <script>
 (function(){
   var chips=document.querySelectorAll('#chips .chip');
-  var cards=document.querySelectorAll('#cards .work');
   chips.forEach(function(c){
     c.addEventListener('click',function(){
       chips.forEach(function(x){x.classList.remove('on')});
       c.classList.add('on');
       var f=c.getAttribute('data-f');
-      cards.forEach(function(card){
-        var show=(f==='all')||(card.getAttribute('data-cat')===f);
-        card.classList.toggle('hide',!show);
-      });
+      var t=f==='all'?document.getElementById('works'):document.getElementById('cat-'+f);
+      if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
 })();

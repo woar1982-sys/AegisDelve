@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starship Economics Lab · 星舰经济性实验室</title>
+<link rel="canonical" href="https://aegisdelve.com/starship/economics/">
+<meta name="description" content="星舰入轨成本拆解：从航天飞机的 5.4 万美元/公斤，到猎鹰 9 的 2900 美元，再到星舰的目标 100 美元以下——成本结构、燃料账本、复用经济学与交互计算器。">
+<style>
+:root{
+  color-scheme:dark;
+  --cyan:#67e9ff;--amber:#ffba66;--muted:#86a1b7;
+  --bg:#030914;--panel:#07121f;--line:#213449;--line2:#2b4258;
+  --ink:#e5f1fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+a{color:var(--cyan)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line2);background:#0c1b2c;border-radius:7px;padding:7px 12px}
+button:hover{border-color:var(--cyan);background:#132b3d}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:9;height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#07121fe8;backdrop-filter:blur(8px)}
+h1{font-size:20px;font-weight:650;letter-spacing:1px;margin:0}
+h1 span{font-size:11px;color:var(--muted);letter-spacing:2px;margin-left:15px}
+.head-right{display:flex;align-items:center;gap:12px}
+.badge{font-size:11px;color:var(--amber);border:1px solid #745332;padding:6px 9px;border-radius:20px}
+.head-right a{font-size:12px;padding:7px 10px;border:1px solid var(--line2);background:#0c1b2c;border-radius:7px;text-decoration:none;color:var(--ink)}
+.head-right a:hover{border-color:var(--cyan);background:#132b3d}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* ---------- hero ---------- */
+.hero{padding:78px 0 46px;position:relative;overflow:hidden}
+.hero .stars{position:absolute;inset:0;pointer-events:none;opacity:.7}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#91aec5}
+.hero h2{font-size:clamp(28px,4.5vw,44px);letter-spacing:1px;line-height:1.3;margin:14px 0 10px;font-weight:600;max-width:820px}
+.hero h2 em{font-style:normal;color:var(--cyan)}
+.hero p.lede{color:var(--muted);max-width:760px;margin:0 0 34px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;position:relative}
+.kpi{border:1px solid var(--line);background:linear-gradient(160deg,#0c1e31,#07111d);border-radius:12px;padding:18px 20px}
+.kpi b{display:block;font:26px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan)}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi .amber{color:var(--amber)}
+
+/* ---------- sections ---------- */
+section{padding:64px 0;border-top:1px solid #14273a}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--cyan)}
+section>h3{font-size:26px;font-weight:600;letter-spacing:1px;margin:10px 0 8px}
+section>p.intro{color:var(--muted);max-width:820px;margin:0 0 30px}
+.note{font-size:12px;color:#5f7890;margin-top:14px}
+
+/* ---------- bar chart ---------- */
+.chart{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:26px 24px 18px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 74px;align-items:center;gap:12px;margin:7px 0}
+.bar-row .name{font-size:12.5px;color:#b9cfdd;text-align:right;line-height:1.3}
+.bar-row .name small{display:block;font-size:10px;color:#5f7890}
+.bar-row .track{position:relative;height:15px;background:#0b1a2a;border-radius:3px;overflow:visible}
+.bar-row .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;min-width:2px}
+.bar-row .val{font:12px ui-monospace,Menlo,monospace;color:#cfe4f2}
+.bar-row .val small{color:#5f7890;font-size:10px}
+.grp{grid-column:1/-1;font-size:10px;letter-spacing:2px;color:#5f7890;margin:14px 0 2px;border-top:1px dashed #1b3346;padding-top:12px}
+.f-t{background:linear-gradient(90deg,#31465c,#4d688a)}
+.f-cur{background:linear-gradient(90deg,#745332,#a97f4f)}
+.f-f9{background:linear-gradient(90deg,#8a6420,#ffba66)}
+.f-ss{background:linear-gradient(90deg,#0e6f88,#67e9ff)}
+.f-ss2{background:linear-gradient(90deg,#0a5568,#31c4e0)}
+
+/* ---------- stage cards ---------- */
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.stage{border:1px solid var(--line);border-radius:14px;background:linear-gradient(170deg,#0b1c2f,#060f1a);padding:24px;position:relative;overflow:hidden}
+.stage.hot{border-color:rgba(103,233,255,.5);box-shadow:0 0 40px rgba(103,233,255,.07) inset}
+.stage .tag{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.stage h4{font-size:19px;margin:6px 0 4px;font-weight:600}
+.stage .price{font:34px/1.1 ui-monospace,Menlo,monospace;color:var(--cyan);margin:14px 0 2px}
+.stage .per{font-size:12px;color:var(--muted)}
+.stage ul{margin:16px 0 0;padding-left:18px;font-size:13.5px;color:#b9cfdd}
+.stage ul li{margin:5px 0}
+.stage ul li b{color:var(--ink)}
+
+/* ---------- cost stack ---------- */
+.stack{display:flex;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line2);margin:26px 0 10px}
+.stack>div{display:flex;align-items:center;justify-content:center;font-size:12px;color:#04121f;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend2{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted);margin-bottom:30px}
+.legend2 i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.sw-prop{background:#67e9ff}.sw-ops{background:#ffba66}.sw-ref{background:#9d8cff}.sw-am{background:#3d5a75}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.calc .left{padding:26px;border-right:1px solid var(--line)}
+.calc .right{padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(170deg,#0b1c2f,#060f1a)}
+.ctrl{margin:16px 0}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;color:#b9cfdd;margin-bottom:7px}
+.ctrl label output{font:13px ui-monospace,Menlo,monospace;color:var(--cyan)}
+.ctrl input[type=range]{width:100%;accent-color:#67e9ff;background:#0b1a2a;border-radius:4px;height:6px;-webkit-appearance:none;appearance:none}
+.ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);border:2px solid #04121f;cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0 14px}
+.presets button{font-size:12px;padding:6px 11px}
+.presets button.on{border-color:var(--cyan);color:var(--cyan);background:#0e2a3a}
+.big{font:clamp(40px,6vw,64px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan)}
+.big small{font-size:18px;color:var(--muted)}
+.sub{font-size:12.5px;color:var(--muted);margin-top:10px}
+.gauge{width:100%;max-width:340px;margin:22px auto 0;height:44px;position:relative}
+.gauge .rail{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:linear-gradient(90deg,#0e6f88,#ffba66)}
+.gauge .tick{position:absolute;top:26px;font:9.5px ui-monospace,monospace;color:#5f7890;transform:translateX(-50%)}
+.gauge .dot{position:absolute;top:14px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--cyan);transform:translateX(-50%);transition:left .25s}
+.calc .verdict{font-size:13px;color:#b9cfdd;margin-top:16px;min-height:38px}
+
+/* ---------- ledger cards ---------- */
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.led{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px}
+.led h4{margin:0 0 4px;font-size:17px;font-weight:600}
+.led .eyebrow{color:var(--amber)}
+.led table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+.led td{padding:7px 0;border-top:1px solid #14273a;color:#b9cfdd}
+.led td:last-child{text-align:right;font-family:ui-monospace,Menlo,monospace;color:var(--ink)}
+.led .sum td{color:var(--cyan);font-weight:700;border-top:1px solid var(--line2)}
+.led p{font-size:13px;color:var(--muted);margin:12px 0 0}
+
+/* ---------- milestone ---------- */
+.f15{border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#0c1e31,#060f1a);padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px}
+.f15 h4{grid-column:1/-1;margin:0;font-size:18px}
+.f15 .item{font-size:13.5px;color:#b9cfdd;padding:8px 0;border-top:1px dashed #1b3346}
+.f15 .item b{color:var(--ink);display:block;font-size:12px;letter-spacing:1px;color:var(--cyan)}
+.f15 .full{grid-column:1/-1}
+@media(max-width:760px){.f15{grid-template-columns:1fr}.calc{grid-template-columns:1fr}.calc .left{border-right:none;border-bottom:1px solid var(--line)}}
+
+/* ---------- ripple ---------- */
+.ripple{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.rp{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}
+.rp b{color:var(--amber);font-size:14px}
+.rp p{font-size:13.5px;color:#b9cfdd;margin:8px 0 0}
+
+/* ---------- sources ---------- */
+.srcs{font-size:12.5px;color:#7c94aa;column-count:2;column-gap:36px}
+@media(max-width:700px){.srcs{column-count:1}}
+.srcs p{margin:0 0 10px;break-inside:avoid}
+footer{border-top:1px solid var(--line);padding:34px 0 120px;color:#5f7890;font-size:12px}
+.backbar{position:fixed;left:14px;bottom:14px;z-index:50;display:flex;gap:10px}
+.backbar a{display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font-size:12.5px;text-decoration:none;color:#9fd8e8;background:rgba(4,18,31,.8);border:1px solid rgba(103,233,255,.38)}
+.backbar a:hover{border-color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>星舰经济性实验室<span>STARSHIP ECONOMICS LAB</span></h1>
+  <div class="head-right">
+    <span class="badge">2026-11 · Flight 15 后更新</span>
+    <a href="../">← 返回任务实验室</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <svg class="stars" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="6%" cy="18%" r="1.1" fill="#3f6180"/><circle cx="14%" cy="62%" r=".9" fill="#2f4c66"/>
+    <circle cx="27%" cy="30%" r="1.2" fill="#3f6180"/><circle cx="41%" cy="12%" r=".8" fill="#2f4c66"/>
+    <circle cx="58%" cy="44%" r="1.1" fill="#3f6180"/><circle cx="72%" cy="20%" r=".9" fill="#2f4c66"/>
+    <circle cx="86%" cy="58%" r="1.1" fill="#3f6180"/><circle cx="94%" cy="26%" r=".8" fill="#2f4c66"/>
+    <circle cx="50%" cy="78%" r=".9" fill="#2f4c66"/><circle cx="8%" cy="86%" r=".9" fill="#3f6180"/>
+  </svg>
+  <div class="eyebrow">ECONOMICS / 把入轨变成运费</div>
+  <h2>从 <em>54,500 美元</em>/公斤，到 <em>100 美元</em>以下——<br>一场持续 45 年的成本坍缩</h2>
+  <p class="lede">火箭行业几十年的瓶颈不是"能不能上天"，而是"上天的价格"。2026 年 11 月 14 日，Flight 15 的星舰被塔架机械臂接住——两级全复用的最后一块拼图落位。这一页把这件事背后的账本摊开：每一代火箭凭什么贵、星舰凭什么便宜、钱到底花在哪。</p>
+  <div class="kpis">
+    <div class="kpi"><b class="amber">$54,500</b><span>航天飞机 · 每公斤入轨（2018 美元）</span></div>
+    <div class="kpi"><b class="amber">≈$2,900</b><span>猎鹰 9 复用 · 商业报价折算</span></div>
+    <div class="kpi"><b>≈$600</b><span>星舰 V3 当前 · 已签约商业报价</span></div>
+    <div class="kpi"><b>&lt;$100</b><span>马斯克目标 · 完全复用+本地推进剂</span></div>
+    <div class="kpi"><b class="amber">22.5 h</b><span>Flight 15 · 首次从轨道返回并被捕获</span></div>
+  </div>
+</div>
+
+<!-- ============ 01 历史曲线 ============ -->
+<section id="history">
+  <div class="kicker">01 / SIX DECADES OF DESCENT</div>
+  <h3>每公斤入轨成本：火箭谱系一览</h3>
+  <p class="intro">对数刻度横条图——每一格代表十倍差距。你会看到两个断层：2010 年代猎鹰 9 用"一级复用"砍掉一个数量级；星舰若跑通"两级全复用"，将再砍一个数量级以上。</p>
+  <div class="chart" id="chart"></div>
+  <p class="note">美元基准不一（CSIS 为 2021 财年美元、NASA Jones 2018 为当年美元），均为 dedicated 发射折算，未含拼车折扣。土星五号与航天飞机按全计划成本摊销。数字为公开估算，各家口径存在差异。</p>
+</section>
+
+<!-- ============ 02 三级台阶 ============ -->
+<section id="tiers">
+  <div class="kicker">02 / THREE STEPS</div>
+  <h3>猎鹰 9 → 星舰现在 → 星舰成熟</h3>
+  <p class="intro">同一家公司、同一套供应链，三种成本结构。差距不来自"造得更省"，而来自复用深度：猎鹰 9 只回收一级（二级每次丢弃），星舰的目标是两级都回来。</p>
+  <div class="stages">
+    <div class="stage">
+      <div class="tag">STEP 1 · 运营中</div>
+      <h4>猎鹰 9（一级复用）</h4>
+      <div class="price">≈$2,900<span style="font-size:14px;color:var(--muted)"> /kg</span></div>
+      <div class="per">$67–74M / 次 · 商业报价</div>
+      <ul>
+        <li>二级<b>每次丢弃</b>——约 $10M+ 随箭入海，是最大成本项</li>
+        <li>一级已复用 <b>30+ 次</b>，2025 年 165 次发射只用了不到 20 枚一级</li>
+        <li>复用后内部边际成本约 <b>$1,500–2,700/kg</b>，报价留有厚利</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="tag">STEP 2 · 正在验证</div>
+      <h4>星舰 V3（当前）</h4>
+      <div class="price">≈$600<span style="font-size:14px;color:var(--muted)"> /kg</span></div>
+      <div class="per">$90M / 次 · 已签约商业报价（Starlab 合同，SEC 披露）</div>
+      <ul>
+        <li>实验阶段单次硬成本估算 <b>$82–98M</b>，内部边际成本 $30–50M</li>
+        <li>可复用构型载荷 <b>100–150t</b>，是一次性模式（约 200t）折算的关键</li>
+        <li>对内（Starlink）转移价估 <b>$15–25M/次</b>，即 $200–500/kg</li>
+      </ul>
+    </div>
+    <div class="stage hot">
+      <div class="tag">STEP 3 · 目标区</div>
+      <h4>星舰（完全复用成熟态）</h4>
+      <div class="price">$100–200<span style="font-size:14px;color:var(--muted)"> /kg</span></div>
+      <div class="per">$10–20M / 次 · 边际成本 ≈ 燃料 + 运营 + 翻修</div>
+      <ul>
+        <li>马斯克（2026-07）：<b>"远低于 $100/kg"</b>——前提是立即完全复用 + 本地生产甲烷/液氧</li>
+        <li>分析师预测：约 10 次复用时 <b>$169–200/kg（~2029）</b>，更高频次后 $89–105/kg（~2031）</li>
+        <li>远期推演：边际 <b>$2–3M/次</b>，规模化上百次复用、年产百发</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 成本分解 ============ -->
+<section id="anatomy">
+  <div class="kicker">03 / WHERE THE MONEY GOES</div>
+  <h3>成熟态一次发射的钱花在哪</h3>
+  <p class="intro">完全复用后，"硬件"从每次全额计费变成跨多次飞行摊销，单次成本只剩四块：推进剂、地面运营、翻修检测、硬件折旧。结构反过来——燃料占比反而最大，因为其他都被摊薄了。</p>
+  <div class="stack" id="stack">
+    <div style="flex:38;background:#67e9ff">推进剂 ~40%</div>
+    <div style="flex:27;background:#ffba66">地面运营 ~28%</div>
+    <div style="flex:21;background:#9d8cff">翻修检测 ~21%</div>
+    <div style="flex:14;background:#3d5a75;color:#cfe4f2">硬件折旧 ~11%</div>
+  </div>
+  <div class="legend2">
+    <span><i class="sw-prop"></i>推进剂</span>
+    <span><i class="sw-ops"></i>地面运营 / 测控 / 场坪</span>
+    <span><i class="sw-ref"></i>翻修与检测（热防护瓦为主）</span>
+    <span><i class="sw-am"></i>硬件折旧摊销</span>
+  </div>
+  <p class="note">以成熟期 $10–20M/次、约 10–20 次复用为情景的示意占比（估算，非官方披露）。对比：猎鹰 9 的成本大头是每次都丢的二级 + 新整流罩；航天飞机则是 2 万余片热瓦的人工翻检与固体助推器翻新。</p>
+
+  <div class="calc" id="calc" style="margin-top:34px">
+    <div class="left">
+      <div class="kicker" style="margin-bottom:2px">INTERACTIVE / 复用计算器</div>
+      <p style="font-size:13px;color:var(--muted);margin:8px 0 0">拨动四个旋钮，看每公斤成本怎么被"复用次数"压下来——这就是整个行业的底层逻辑。</p>
+      <div class="presets" id="presets"></div>
+      <div class="ctrl"><label>硬件资产造价 <output id="oHw"></output></label><input id="rHw" type="range" min="20" max="200" step="5"></div>
+      <div class="ctrl"><label>单枚复用次数 <output id="oRe"></output></label><input id="rRe" type="range" min="1" max="50" step="1"></div>
+      <div class="ctrl"><label>单次运营+翻修 <output id="oOp"></output></label><input id="rOp" type="range" min="1" max="120" step="1"></div>
+      <div class="ctrl"><label>入轨载荷 <output id="oPl"></output></label><input id="rPl" type="range" min="10" max="200" step="5"></div>
+      <p class="note" style="margin-top:6px">每公斤成本 =（硬件造价 ÷ 复用次数 + 单次运营翻修）÷ 载荷。数字均为教学情景，非官方参数。</p>
+    </div>
+    <div class="right">
+      <div class="sub">每公斤入轨成本</div>
+      <div class="big"><span id="outKg">—</span><small> $/kg</small></div>
+      <div class="sub" id="outPer">—</div>
+      <div class="gauge">
+        <div class="rail"></div>
+        <div class="dot" id="gDot" style="left:50%"></div>
+        <div class="tick" style="left:2%">$54,500<br>航天飞机</div>
+        <div class="tick" style="left:33%">$2,900<br>猎鹰9</div>
+        <div class="tick" style="left:62%">$600<br>星舰当前</div>
+        <div class="tick" style="left:97%">$67<br>远期</div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 燃料与材料 ============ -->
+<section id="ledger">
+  <div class="kicker">04 / PROPULANT &amp; MATERIALS</div>
+  <h3>燃料账本与材料账本</h3>
+  <p class="intro">星舰每次加注约 4,500–5,600 吨甲烷+液氧。它是唯一"像给船加油一样给火箭加油"的入轨系统——燃料费在传统火箭眼里是零头，却成了星舰成熟态的最大单项。</p>
+  <div class="ledger">
+    <div class="led">
+      <div class="eyebrow">PROPULANT</div>
+      <h4>一发燃料 ≈ $100–200 万</h4>
+      <table>
+        <tr><td>液氧（约 78%，≈3,500 t）</td><td>≈$0.2/kg · ~$70 万</td></tr>
+        <tr><td>液态甲烷（约 22%，≈1,000 t）</td><td>≈$0.5/kg · ~$55 万</td></tr>
+        <tr class="sum"><td>合计（工业级价，近似）</td><td>~$125 万 / 发</td></tr>
+      </table>
+      <p>马斯克的长远玩法是在星基地本地化生产，目标压到 <b>~$100/吨</b>，单发推进剂约 $50 万。粗略类比：一发燃料费 ≈ 七八个宽体客机跨太平洋航班的燃油——对一枚 120 米的火箭来说，"油钱"出奇地便宜。</p>
+    </div>
+    <div class="led">
+      <div class="eyebrow">MATERIALS</div>
+      <h4>不锈钢 vs 碳纤维</h4>
+      <table>
+        <tr><td>301 不锈钢（箭体主材）</td><td>≈$3/kg</td></tr>
+        <tr><td>碳纤维复合材料（原候选）</td><td>≈$130+/kg</td></tr>
+        <tr><td>Raptor 发动机（33+6 台）</td><td>目标 ~$25 万/台</td></tr>
+        <tr class="sum"><td>两级干重合计</td><td>≈350–400 t</td></tr>
+      </table>
+      <p>2019 年马斯克转向不锈钢：更便宜、低温下强度反而升高、耐再入高温、免涂覆。发动机是硬件成本大头，Raptor 从早期每台上百万美元一路向几十万美元压——量产规模是唯一杠杆。</p>
+    </div>
+    <div class="led">
+      <div class="eyebrow">AMPLIFICATION</div>
+      <h4>复用是乘法，不是减法</h4>
+      <table>
+        <tr><td>硬件摊销（$50M ÷ 15 次）</td><td>≈$3.3M / 发</td></tr>
+        <tr><td>热防护瓦翻修（目标）</td><td>小时级检修</td></tr>
+        <tr><td>周转目标（远期）</td><td>&lt;24 h / 发</td></tr>
+        <tr class="sum"><td>摊销+运营合计（成熟态）</td><td>$10–20M / 发</td></tr>
+      </table>
+      <p>传统火箭每一发都要重新付一次"造火箭的钱"；复用火箭把这笔钱除以复用次数。复用 10 次就是降一个数量级——这正是猎鹰 9 已经验证过、星舰要两级一起复制的故事。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 Flight 15 ============ -->
+<section id="f15">
+  <div class="kicker">05 / FLIGHT 15 · 2026-11-13/14</div>
+  <h3>为什么这次捕获是分水岭</h3>
+  <p class="intro">此前星舰已经入轨、已经部署卫星，但每一次飞船都"有去无回"。Flight 15 让一艘从轨道回来的飞船被机械臂接住——成本模型里"飞船必须每次重造"这一项，第一次被证明可以划掉。</p>
+  <div class="f15">
+    <h4>Ship 42「Don't Panic」· 第 15 次试飞</h4>
+    <div class="item"><b>入轨</b>275 km 近地轨道，绕地约 14 圈，任务全程 22.5 小时</div>
+    <div class="item"><b>载荷</b>部署 26 颗 Starlink V3，全部建立联系并开始升轨</div>
+    <div class="item"><b>再入</b>单台发动机离轨点火，超 25 倍音速再入，防热瓦经受全考验</div>
+    <div class="item"><b>捕获</b>2026-11-14，塔架双臂首次接住从轨道返回的星舰</div>
+    <div class="item full"><b>未竟事项</b>助推器因燃料偏低 + 制导问题自动中止塔架捕获，改海上溅落（Raptor V3.2 性能一致性整改中）。下一步：Shotwell 称最早 2027 年初复飞整船；马斯克目标 2027 上半年进入每周飞行。</div>
+    <div class="item full"><b>经济含义</b>助推器复用已由前三次捕获与两次复飞验证；本次补上"飞船回收"后，两级全复用的完整闭环只剩"翻修后复飞"一步。SpaceX 对外签约价 $90M/次，而内部目标边际成本是它的 1/6——中间的差额，就是未来几年的利润池和降价空间。</div>
+  </div>
+</section>
+
+<!-- ============ 06 连锁反应 ============ -->
+<section id="ripple">
+  <div class="kicker">06 / THE REPRICING</div>
+  <h3>当运费坍缩，谁被重新定价</h3>
+  <p class="intro">集装箱化把跨洋运输成本压掉 90% 以上，重塑了全球贸易；入轨成本再降一个数量级，会以同样的方式重写太空经济的资产负债表。</p>
+  <div class="ripple">
+    <div class="rp"><b>Starlink V3 · 只有星舰装得下</b><p>单星下行约 1 Tbps（V2 Mini 的 10 倍）。每次 26 颗，40 次发射即超 1,000 颗/年——星座扩张速度从此等于发射节奏。V3 也是 Direct-to-Cell 直连手机的前提。</p></div>
+    <div class="rp"><b>太空数据中心 · Starmind</b><p>搭载 AI 芯片的计算卫星：原型 250 kW，下一代 400 kW；SEC 文件提到 100 GW 年度算力的长期目标，对应约 28.5 万亿美元市场。只有 $100–200/kg 的运费，这种"电厂级"载荷才运得上去。</p></div>
+    <div class="rp"><b>对手集体重定价</b><p>Vulcan 报价 $110M（≈$4,000/kg），New Glenn 价格下限估 $1,000–2,000/kg，Neutron 目标"低于 $1,000/kg"，阿丽亚娜 6 与长征系列 $4,000–10,000/kg——没有人能正面跟上 $200/kg。</p></div>
+    <div class="rp"><b>发射不再是瓶颈</b><p>9 米整流罩、50 吨单载荷：卫星可以造得更大更便宜，空间站、在轨服务、探月构型的经济测算全部重写。"发射预算"从立项大头，变成一行小字。</p></div>
+  </div>
+</section>
+
+<!-- ============ 07 来源 ============ -->
+<section id="sources">
+  <div class="kicker">07 / SOURCES</div>
+  <h3>数据来源与口径说明</h3>
+  <div class="srcs">
+    <p>· <a href="https://www.spacex.com/launches/starship-flight-15" target="_blank" rel="noopener">SpaceX 官方 · Flight 15 任务报告</a>（2026-11）：入轨、26 颗 V3、首次飞船捕获、助推器中止细节</p>
+    <p>· Voyager Space 10-K / Starlab 商业发射合同：星舰 <b>$90M/次</b> 对外报价（约 150t LEO，折 ≈$600/kg）</p>
+    <p>· 马斯克 X（2026-07-29）："立即完全复用 + 本地 CH4/LO2 生产" ⇒ 远低于 $100/kg</p>
+    <p>· CSIS Aerospace Security Project 发射成本数据集；NASA Harry Jones (2018) 航天飞机 ≈$1.5B/发、$54,500/kg</p>
+    <p>· 《星舰 V3 发射成本分析报告》（未来天玑，2026-07，基于 IFT-12）：推进剂 5,200–5,650t、$0.9–2.5M/发；内部边际成本 $30–50M → 成熟期 $10–20M</p>
+    <p>· 分析师综合（basenor 等）：~2029 年 $169–200/kg（10 次复用）、~2031 年 $89–105/kg</p>
+    <p>· 猎鹰 9：商业报价 $67–74M/次；复用后内部边际成本约 $1,500–2,700/kg；2025 年 165 次发射、一级复用 30+ 次</p>
+    <p>· 竞品报价：Vulcan $110M、阿丽亚娜 6 ~$7,500/kg、New Glenn / Neutron 为公开目标价</p>
+    <p>· Starlink V3 性能与 Starmind / 100GW 目标：SpaceX 发布与 SEC 披露转述（2026）</p>
+    <p>· 页面主题参考：小红书科普文《星舰每公斤入轨成本从 2900 美元降到 200 美元以下》（2026-11-14）</p>
+  </div>
+  <p class="note" style="margin-top:22px">口径提醒：报告价≠成本价、内部边际成本≠对外报价、一次性载荷≠复用载荷。本页所有"估算/目标"数字均非 SpaceX 官方披露，仅用于教学推演。</p>
+</section>
+
+<footer>
+  <div class="wrap" style="padding:0">
+    星舰经济性实验室 · AegisDelve 作品集 · 数据截至 2026-11-15（Flight 15 之后） · 教学性估算，非投资或工程依据
+  </div>
+</footer>
+
+</div>
+
+<div class="backbar">
+  <a href="../">← 星舰任务实验室</a>
+  <a href="../../">← 作品目录</a>
+</div>
+
+<script>
+/* ---------- 01 bar chart ---------- */
+const DATA=[
+  {g:'政府时代 · 一次性为主 / COST-PLUS ERA'},
+  {n:'航天飞机',s:'1981–2011 · 部分复用',v:54500,c:'f-t'},
+  {n:'SLS Block 1',s:'NASA · 在役',v:26000,c:'f-t'},
+  {n:'土星五号',s:'1967 · 已退役',v:11400,c:'f-t'},
+  {n:'一次性火箭均值',s:'1970–2000',v:18500,c:'f-t'},
+  {n:'德尔塔4重型',s:'已退役 2024',v:14000,c:'f-t'},
+  {n:'宇宙神5',s:'在役（尾单）',v:13000,c:'f-t'},
+  {n:'阿丽亚娜5',s:'已退役 2023',v:10000,c:'f-t'},
+  {n:'阿丽亚娜6',s:'在役',v:7500,c:'f-t'},
+  {g:'早期商业 · 复用革命'},
+  {n:'猎鹰9（复用报价）',s:'≈$67–74M / 22.8t',v:2900,c:'f-f9'},
+  {n:'猎鹰重型（复用）',s:'三核心回收',v:1500,c:'f-f9'},
+  {g:'星舰 · 目标区'},
+  {n:'星舰 V3 当前报价',s:'$90M / 150t · 已签约',v:600,c:'f-cur'},
+  {n:'星舰中期（10次复用）',s:'~2029 估算',v:170,c:'f-ss2'},
+  {n:'星舰远期（马斯克目标）',s:'完全复用+本地推进剂',v:67,c:'f-ss'},
+];
+const MAX=60000;
+const chart=document.getElementById('chart');
+let html='';
+for(const d of DATA){
+  if(d.g){html+=`<div class="grp">${d.g}</div>`;continue}
+  const w=Math.max(1.2,Math.log10(d.v)/Math.log10(MAX)*100);
+  html+=`<div class="bar-row"><div class="name">${d.n}<small>${d.s}</small></div><div class="track"><div class="fill ${d.c}" style="width:${w}%"></div></div><div class="val">$${d.v.toLocaleString()}<small> /kg</small></div></div>`;
+}
+chart.innerHTML=html;
+
+/* ---------- 03 calculator ---------- */
+const PRESETS=[
+  {n:'猎鹰9 · 报价',hw:0,re:1,op:67,pl:22.8},
+  {n:'星舰 · 当前报价',hw:0,re:1,op:90,pl:150},
+  {n:'星舰 · 中期（10次复用）',hw:80,re:10,op:12,pl:150},
+  {n:'星舰 · 远期（马斯克目标）',hw:60,re:30,op:8,pl:150},
+];
+const BENCH=[{v:54500,t:'航天飞机'},{v:2900,t:'猎鹰9'},{v:600,t:'星舰当前'},{v:67,t:'远期'}];
+const $=id=>document.getElementById(id);
+const rHw=$('rHw'),rRe=$('rRe'),rOp=$('rOp'),rPl=$('rPl');
+function fmt(n){return n>=1000?Math.round(n).toLocaleString():n>=100?Math.round(n):n>=10?n.toFixed(0):n.toFixed(1)}
+function calc(){
+  const hw=+rHw.value,re=+rRe.value,op=+rOp.value,pl=+rPl.value;
+  $('oHw').textContent='$'+hw+'M';$('oRe').textContent=re+' 次';
+  $('oOp').textContent='$'+op+'M';$('oPl').textContent=pl+' t';
+  const per=hw/re+op;
+  const kg=per*1e6/(pl*1000);
+  $('outKg').textContent=kg>=1000?Math.round(kg).toLocaleString():kg>=100?Math.round(kg):kg>=10?Math.round(kg):kg.toFixed(1);
+  $('outPer').textContent='单次总成本 ≈ $'+(per>=100?Math.round(per):per.toFixed(1))+'M';
+  // gauge position (log scale between 30 and 60000)
+  const pos=Math.min(99.5,Math.max(0.5,(Math.log10(kg)-Math.log10(30))/(Math.log10(60000)-Math.log10(30))*100));
+  $('gDot').style.left=pos+'%';
+  let vs='';
+  if(kg>5000)vs='这是政府时代的价格区间——一次性火箭的世界。';
+  else if(kg>1500)vs='介于猎鹰 9 报价与传统火箭之间：一级复用带来的降本幅度大致如此。';
+  else if(kg>700)vs='猎鹰 9 的区间。二级每次丢弃决定了这个下限。';
+  else if(kg>220)vs='星舰当前报价区：载荷大 + 摊销开始起作用。';
+  else if(kg>95)vs='中期目标区（$100–200/kg）：约 10 次复用 + 快速周转即可到达。';
+  else vs='马斯克目标区（< $100/kg）：完全复用 + 本地推进剂生产同时成立时的世界。';
+  const f=kg>0?Math.round(54500/kg):0;
+  $('verdict').textContent=vs+' 相比航天飞机便宜 '+f.toLocaleString()+' 倍。';
+}
+function setP(p,btn){
+  rHw.value=p.hw;rRe.value=p.re;rOp.value=p.op;rPl.value=p.pl;
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');calc();
+}
+const pbox=$('presets');
+PRESETS.forEach((p,i)=>{
+  const b=document.createElement('button');b.textContent=p.n;
+  b.onclick=()=>setP(p,b);pbox.appendChild(b);
+  if(i===2)setTimeout(()=>setP(p,b),0);
+});
+[rHw,rRe,rOp,rPl].forEach(r=>r.addEventListener('input',()=>{document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));calc()}));
+</script>
+</body>
+</html>

@@ -9,6 +9,9 @@
 node_modules/
 package-lock.json.bak
 
+# 临时备份目录（事故恢复时生成，非站点内容）
+web.bak-*/
+
 # 构建产物（works/ 内的离线 zip 与备份保留，属站点资产）
 __pycache__/
 .venv/

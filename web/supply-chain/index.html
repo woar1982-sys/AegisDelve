@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>供应链管理 · 刘宝红五本书核心梳理 — Aegis Delve</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--pink:#993556;--pinkbg:#fbEAF0;--gray:#5f5e5a;--graybg:#f1efe8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+.ed-link{font-size:13px;color:var(--teal);border:1px solid #b7ddd6;background:var(--tealbg);padding:5px 13px;border-radius:999px;cursor:pointer;user-select:none;white-space:nowrap}
+main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);max-width:780px}
+.hero .src{font-size:12.5px;color:var(--dim);margin-top:12px}
+.hero .src a{color:var(--teal)}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+/* SVG 图示 */
+.mapsvg{width:100%;height:auto;display:block}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.nd{cursor:pointer}
+.nd .card{transition:stroke-width .15s,filter .15s}
+.nd:hover .card{stroke-width:2}
+.nd:hover .t{text-decoration:underline}
+.nd:focus{outline:none}
+.nd:focus .card{stroke-width:2}
+.flow-lbl{fill:var(--muted);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* 专题图折叠 */
+details.map{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+details.map>summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;align-items:center;gap:12px;user-select:none}
+details.map>summary::-webkit-details-marker{display:none}
+details.map[open]>summary{border-bottom:1px solid var(--line)}
+.sum-tag{font-size:12px;color:#fff;background:var(--teal);border-radius:6px;padding:2px 8px;font-weight:500;min-width:24px;text-align:center}
+.sum-t{font-size:16px;font-weight:500}
+.sum-s{font-size:12.5px;color:var(--dim);margin-left:auto}
+.chev{margin-left:8px;color:var(--dim);transition:transform .2s}
+details.map[open] .chev{transform:rotate(90deg)}
+.map-body{padding:14px 18px 18px}
+/* 原文 */
+.note{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 30px 30px}
+.md h1,.md h2,.md h3,.md h4{font-weight:500;line-height:1.4;scroll-margin-top:70px}
+.md h1{font-size:27px;margin:28px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--teal)}
+.md h2{font-size:22px;margin:32px 0 12px;padding-left:12px;border-left:4px solid var(--teal)}
+.md h3{font-size:18px;margin:24px 0 8px;color:var(--teal)}
+.md h4{font-size:16px;margin:18px 0 6px}
+.md p{margin:10px 0;font-size:15px;color:#26423f}
+.md ul,.md ol{margin:8px 0 8px 4px;padding-left:24px}
+.md li{margin:5px 0;font-size:15px;color:#26423f}
+.md li::marker{color:var(--teal)}
+.md blockquote{margin:14px 0;padding:8px 14px;background:var(--tealbg);border-left:3px solid var(--teal);border-radius:6px;color:var(--muted);font-size:13.5px}
+.md hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md mark{background:#fff3bf;color:inherit;padding:0 2px;border-radius:2px}
+.md code{background:var(--graybg);padding:1px 5px;border-radius:4px;font-size:13px}
+.md a{color:var(--teal)}
+.anchor{display:block;height:0;scroll-margin-top:76px}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,100%{background:transparent}20%{background:#fff3bf;border-radius:4px}}
+.flash-inline{animation:fl2 1.6s ease}
+@keyframes fl2{0%,100%{background:transparent}25%{background:#fff3bf;border-radius:4px;box-shadow:0 0 0 6px #fff3bf}}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+/* 编辑模式 */
+body.editing .ed-only{display:flex!important}
+.ed-only{display:none}
+.ed-bar{max-width:1080px;margin:0 auto;padding:10px 20px;background:#fff8e1;border-bottom:1px solid #f0dfa0;gap:10px;align-items:center;position:sticky;top:57px;z-index:29;flex-wrap:wrap}
+.ed-bar .st{font-size:13px;color:#7a5b12}
+.ed-bar .st b{color:#5a4207}
+.ed-bar button,.ed-bar .btn{font-size:13px;border:1px solid #d9c274;background:#fff;border-radius:8px;padding:5px 13px;cursor:pointer;color:#5a4207}
+.ed-bar button:hover{background:#fff5cf}
+.ed-bar button.pri{background:#5a4207;color:#fff;border-color:#5a4207}
+.ed-bar button:disabled{opacity:.5;cursor:default}
+.ed-bar .spacer{margin-left:auto}
+.edit-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edit-wrap textarea{width:100%;min-height:70vh;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:16px;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12.5px;line-height:1.6;background:#fff;color:#223;tab-size:2}
+.edit-label{font-size:12px;color:var(--dim);margin-bottom:6px}
+.edit-preview{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 20px 20px;max-height:70vh;overflow:auto}
+@media(max-width:820px){.edit-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.note{padding:6px 16px 22px}.hd nav a{display:none}}
+/* 弹窗/提示 */
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:420px;box-shadow:0 10px 40px rgba(20,60,55,.16)}
+dialog h3{margin:0 0 8px;font-weight:500;font-size:19px}
+dialog p{color:var(--muted);font-size:13px;margin:0 0 16px}
+dialog input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+dialog .err{color:#b3261e;font-size:12.5px;min-height:18px;margin-top:6px}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+dialog button{padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+dialog button.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+#edToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#183e3b;color:#fff;padding:10px 20px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#edToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="/">作品集</a>
+      <a href="#overview">总览</a>
+      <a href="#maps">图示</a>
+      <a href="#note">原文</a>
+      <span class="ed-link" id="edOpen" title="输入密码后可在线编辑整篇笔记">✎ 编辑笔记</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">供应链 · 案例梳理</div>
+    <h1>刘宝红供应链<em>五本书</em>核心梳理</h1>
+    <p class="sub">把五本书的关键结论、误区与做法整理成可交互的图示，逐节点跳进原文；原文保持一字不改，并支持在线编辑。</p>
+    <p class="src">原文来自资料库笔记 · <a id="srcLink" href="https://www.workbuddy.cn/space/d/ReVtDkCzlK65eRLWOjSIQN" target="_blank" rel="noopener">在资料库打开原文 ↗</a></p>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="sec-h"><h2>总览 · 五本书串成一条线</h2><span class="hint">点任意色块 / 节点，跳到原文对应章节</span></div>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1000 250" role="img" aria-label="五本书主线总览：复杂度决定成本、资产结构决定回报、计划决定库存和交付、算法决定计划精度、采购和供应商管理是执行载体、靠人做出来">
+        <text x="20" y="26" font-size="13" font-weight="500" fill="#183e3b">一条主线</text>
+        <g font-size="12.5" fill="#26423f">
+          <rect x="20" y="40" width="140" height="46" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text x="90" y="60" text-anchor="middle">复杂度</text><text x="90" y="77" text-anchor="middle" font-size="11" fill="#647770">决定</text>
+          <rect x="186" y="40" width="140" height="46" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text x="256" y="60" text-anchor="middle">成本</text><text x="256" y="77" text-anchor="middle" font-size="11" fill="#647770">资产结构决定</text>
+          <rect x="352" y="40" width="140" height="46" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text x="422" y="60" text-anchor="middle">回报</text><text x="422" y="77" text-anchor="middle" font-size="11" fill="#647770">计划决定</text>
+          <rect x="518" y="40" width="140" height="46" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text x="588" y="60" text-anchor="middle">库存和交付</text><text x="588" y="77" text-anchor="middle" font-size="11" fill="#647770">算法决定精度</text>
+          <rect x="684" y="40" width="140" height="46" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text x="754" y="60" text-anchor="middle">执行载体</text><text x="754" y="77" text-anchor="middle" font-size="11" fill="#647770">采购与供应商</text>
+          <rect x="850" y="40" width="130" height="46" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text x="915" y="60" text-anchor="middle">人</text><text x="915" y="77" text-anchor="middle" font-size="11" fill="#647770">一切靠人做出</text>
+        </g>
+        <g stroke="#185fa5" stroke-width="1.4" fill="none">
+          <path d="M162 63 L184 63"/><path d="M328 63 L350 63"/><path d="M494 63 L516 63"/><path d="M660 63 L682 63"/><path d="M826 63 L848 63"/>
+        </g>
+        <g stroke="#185fa5" stroke-width="1.4" fill="none">
+          <path d="M178 58 L184 63 L178 68"/><path d="M344 58 L350 63 L344 68"/><path d="M510 58 L516 63 L510 68"/><path d="M676 58 L682 63 L676 68"/><path d="M842 58 L848 63 L842 68"/>
+        </g>
+        <text x="20" y="124" font-size="13" font-weight="500" fill="#183e3b">五本书的分工</text>
+        <g class="nd" data-jump="blk-I8Zxf9QNk0as04OxTEE8YO" tabindex="0" role="link">
+          <rect class="card" x="20" y="138" width="184" height="92" rx="11" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+          <text class="t" x="36" y="164" font-size="15" font-weight="500" fill="#042c53">蓝皮书 · 框架</text>
+          <text x="36" y="187" font-size="12" fill="#185fa5">企业视角的总框架</text>
+          <text x="36" y="207" font-size="12" fill="#185fa5">前端防杂 / 后端减重 / 中间治乱</text>
+          <text x="36" y="223" font-size="11" fill="#647770">复杂度 → 资产 → 库存 → 计划</text>
+        </g>
+        <g class="nd" data-jump="blk-EAlJsRM5EiouyKRW93Lrcy" tabindex="0" role="link">
+          <rect class="card" x="220" y="138" width="184" height="92" rx="11" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+          <text class="t" x="236" y="164" font-size="15" font-weight="500" fill="#04342c">红皮书 · 支柱</text>
+          <text x="236" y="187" font-size="12" fill="#0f6e56">职能视角，供应商与采购</text>
+          <text x="236" y="207" font-size="12" fill="#0f6e56">三大误区 → 五步流程</text>
+          <text x="236" y="223" font-size="11" fill="#647770">降本三台阶 / 大采购五阶段</text>
+        </g>
+        <g class="nd" data-jump="blk-1odcn4JH6J3SE3NKS7tqDa" tabindex="0" role="link">
+          <rect class="card" x="420" y="138" width="184" height="92" rx="11" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+          <text class="t" x="436" y="164" font-size="15" font-weight="500" fill="#04342c">绿皮书 · 支柱</text>
+          <text x="436" y="187" font-size="12" fill="#0f6e56">计划的七分管理</text>
+          <text x="436" y="207" font-size="12" fill="#0f6e56">三道防线 · 95% / 5%</text>
+          <text x="436" y="223" font-size="11" fill="#647770">从数据开始，由判断结束</text>
+        </g>
+        <g class="nd" data-jump="blk-EXvFiCEEeBSwNZL1QFBDEP" tabindex="0" role="link">
+          <rect class="card" x="620" y="138" width="184" height="92" rx="11" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+          <text class="t" x="636" y="164" font-size="15" font-weight="500" fill="#412402">预测与库存 · 技术</text>
+          <text x="636" y="187" font-size="12" fill="#854f0b">计划的三分技术补充</text>
+          <text x="636" y="207" font-size="12" fill="#854f0b">模型择优 · 新品三决策点</text>
+          <text x="636" y="223" font-size="11" fill="#647770">库存四分类 + 药方</text>
+        </g>
+        <g class="nd" data-jump="blk-y9Q0WZpm8O0SIxeKhT2AdK" tabindex="0" role="link">
+          <rect class="card" x="820" y="138" width="160" height="92" rx="11" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/>
+          <text class="t" x="836" y="164" font-size="15" font-weight="500" fill="#2c2c2a">黄皮书 · 人</text>
+          <text x="836" y="187" font-size="12" fill="#5f5e5a">唯一讲人的书</text>
+          <text x="836" y="207" font-size="12" fill="#5f5e5a">专家三部曲</text>
+          <text x="836" y="223" font-size="11" fill="#647770">三个阶段 / 路径选择</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#e6f1fb;border:1px solid #185fa5"></i>框架</span>
+        <span><i style="background:#e1f5ee;border:1px solid #0f6e56"></i>支柱</span>
+        <span><i style="background:#faeeda;border:1px solid #854f0b"></i>技术补充</span>
+        <span><i style="background:#f1efe8;border:1px solid #5f5e5a"></i>人的成长</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="maps">
+    <div class="sec-h"><h2>五张专题图示</h2><span class="hint">各自独立、可折叠；点任一节点跳进原文</span></div>
+
+    <details class="map" open>
+      <summary><span class="sum-tag" style="background:#0f6e56">A</span><span class="sum-t">企业视角的三个方向</span><span class="sum-s">蓝皮书 · 先控复杂度，再谈外包与计划</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 250" role="img" aria-label="企业三方向：前端防杂、后端减重、中间治乱">
+          <g class="nd" data-jump="blk-J5ZvYoSBTgPtdZAhbbubxc" tabindex="0" role="link"><rect class="card" x="20" y="20" width="306" height="200" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text class="t" x="40" y="52" font-size="16" font-weight="500" fill="#042c53">前端防杂</text><text x="40" y="80" font-size="12.5" fill="#185fa5">复杂度三级跳：产品 → 组织 → 流程</text><text x="40" y="103" font-size="12.5" fill="#185fa5">客户不愿付钱的 = 坏复杂度</text><text x="40" y="126" font-size="12.5" fill="#185fa5">落点：标准化 / 模块化 / 系列化</text><text x="40" y="149" font-size="12.5" fill="#185fa5">开发端供应链早期介入选型</text><text x="40" y="172" font-size="12.5" fill="#185fa5">退出端试错后果断精简止损</text><text x="40" y="200" font-size="11" fill="#647770">模块化是战略投入，从平台开始</text></g>
+          <g class="nd" data-jump="blk-ULatRBl1ono2poGI7rh3UJ" tabindex="0" role="link"><rect class="card" x="347" y="20" width="306" height="200" rx="12" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/><text class="t" x="367" y="52" font-size="16" font-weight="500" fill="#04342c">后端减重</text><text x="367" y="80" font-size="12.5" fill="#0f6e56">资产轻重真正决定因素：管理能力</text><text x="367" y="103" font-size="12.5" fill="#0f6e56">能力越低，资产越重</text><text x="367" y="126" font-size="12.5" fill="#0f6e56">外包的隐益：需求波动互相抵消</text><text x="367" y="149" font-size="12.5" fill="#0f6e56">三条件：方法论 / 班子 / 风暴</text><text x="367" y="172" font-size="12.5" fill="#0f6e56">先立战略，不算完再做</text><text x="367" y="200" font-size="11" fill="#647770">必答：外包了自己干什么？</text></g>
+          <g class="nd" data-jump="blk-geCr5SnYsdw4xNwlbu8h0Q" tabindex="0" role="link"><rect class="card" x="674" y="20" width="306" height="200" rx="12" fill="#faeeda" stroke="#854f0b" stroke-width="1"/><text class="t" x="694" y="52" font-size="16" font-weight="500" fill="#412402">中间治乱</text><text x="694" y="80" font-size="12.5" fill="#854f0b">库存降不下来 = 唯一责任人问题</text><text x="694" y="103" font-size="12.5" fill="#854f0b">三道防线是资源分配，非保险</text><text x="694" y="126" font-size="12.5" fill="#854f0b">95% 前两道，5% 靠催货加急</text><text x="694" y="149" font-size="12.5" fill="#854f0b">七分管理不到位 → 呆滞高</text><text x="694" y="172" font-size="12.5" fill="#854f0b">三分技术不到位 → 周转慢</text><text x="694" y="200" font-size="11" fill="#647770">从数据开始精益求精，由判断结束避免大错</text></g>
+        </svg>
+      </div>
+    </details>
+
+    <details class="map">
+      <summary><span class="sum-tag" style="background:#0f6e56">B</span><span class="sum-t">供应商管理：从误区到五步流程</span><span class="sum-s">红皮书 · 为什么供应商很多，却一直在找新供应商</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 300" role="img" aria-label="供应商管理：三大误区、五步流程、降本三台阶、大采购五阶段">
+          <text x="20" y="24" class="flow-lbl">三大误区</text>
+          <g class="nd" data-jump="blk-GbqJEm2YT0MHpshzFEK7jS" tabindex="0" role="link"><rect class="card" x="20" y="34" width="300" height="86" rx="10" fill="#fbeaf0" stroke="#993556" stroke-width="1"/><text class="t" x="36" y="58" font-size="14" font-weight="500" fill="#4b1528">汇成同一症状</text><text x="36" y="79" font-size="12" fill="#993556">多权分立·公共草地 / 数量泛滥</text><text x="36" y="99" font-size="12" fill="#993556">有选择没管理 → 一直找新供应商</text></g>
+          <text x="350" y="24" class="flow-lbl">五步流程（先选择，后管理；先督促，后帮助）</text>
+          <g class="nd" data-jump="blk-mxqJFsDCKjbxK4ES6IgMtJ" tabindex="0" role="link"><rect class="card" x="350" y="34" width="630" height="86" rx="10" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/><text class="t" x="368" y="58" font-size="14" font-weight="500" fill="#04342c">分类 → 评估 → 选择 → 绩效管理 → 集成</text><text x="368" y="79" font-size="12" fill="#0f6e56">分类：摸家底 / 差异化 / 合理化；也是跨职能沟通工具</text><text x="368" y="99" font-size="12" fill="#0f6e56">绩效 QCDSTAP 七类指标；集成 = 早期介入设计、VMI、JIT</text></g>
+          <text x="20" y="158" class="flow-lbl">降本三个台阶（设计决定七八成成本）</text>
+          <g class="nd" data-jump="blk-ndCvsHApSBIgkhjoL1fsDw" tabindex="0" role="link"><rect class="card" x="20" y="168" width="470" height="112" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="1"/><text class="t" x="36" y="194" font-size="14" font-weight="500" fill="#412402">谈判降价 ≈10%　流程优化 ≈20%　设计优化 ≈70-80%</text><text x="36" y="218" font-size="12" fill="#854f0b">供应商早期介入不是锦上添花</text><text x="36" y="240" font-size="12" fill="#854f0b">破法：专门新品寻源人员 + 早期开发费用约定</text><text x="36" y="262" font-size="11" fill="#647770">最低价中标下，优质供应商拿不到生意</text></g>
+          <text x="520" y="158" class="flow-lbl">大采购五阶段</text>
+          <g class="nd" data-jump="blk-4Xori3RBDJbNH3VebSo81b" tabindex="0" role="link"><rect class="card" x="520" y="168" width="460" height="112" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text class="t" x="538" y="194" font-size="14" font-weight="500" fill="#042c53">确保供料 → 最低价 → 总成本 → 管理需求 → 全面增值</text><text x="538" y="218" font-size="12" fill="#185fa5">前两级是小采购；看资源花在哪个阶段</text><text x="538" y="240" font-size="12" fill="#185fa5">战略／执行分离，商务／质量分离</text><text x="538" y="262" font-size="11" fill="#647770">谁选择，谁管理；集中采购是匹配不是趋势</text></g>
+        </svg>
+      </div>
+    </details>
+
+    <details class="map">
+      <summary><span class="sum-tag" style="background:#0f6e56">C</span><span class="sum-t">计划：七分管理与三道防线</span><span class="sum-s">绿皮书 · 所有的预测都是错的，但错多错少不一样</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 250" role="img" aria-label="计划七分管理：三道防线、需求预测、库存计划、供应链执行">
+          <g class="nd" data-jump="blk-pW0H78tN3NE9QfPjXvf2BB" tabindex="0" role="link"><rect class="card" x="20" y="20" width="300" height="200" rx="12" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/><text class="t" x="38" y="50" font-size="15" font-weight="500" fill="#04342c">三道防线 · 资源分配</text><text x="38" y="78" font-size="12.5" fill="#0f6e56">① 整合跨职能智慧，争取首发命中</text><text x="38" y="104" font-size="12.5" fill="#0f6e56">② 安全库存平衡投资与服务</text><text x="38" y="130" font-size="12.5" fill="#0f6e56">③ 催货加急（仅 5%）</text><text x="38" y="156" font-size="12.5" fill="#0f6e56">加急成日常，说明前两道失守</text><text x="38" y="186" font-size="11" fill="#647770">95% 靠计划，5% 靠催货</text></g>
+          <g class="nd" data-jump="blk-SZR9sldKmEmjjwYac3a3hZ" tabindex="0" role="link"><rect class="card" x="342" y="20" width="300" height="200" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text class="t" x="360" y="50" font-size="15" font-weight="500" fill="#042c53">需求预测</text><text x="360" y="78" font-size="12.5" fill="#185fa5">从数据开始，由判断结束</text><text x="360" y="104" font-size="12.5" fill="#185fa5">销售没有数字；预测注定跨职能</text><text x="360" y="130" font-size="12.5" fill="#185fa5">误区：从判断开始、由判断结束</text><text x="360" y="156" font-size="12.5" fill="#185fa5">工具 S&OP = 同一个计划</text><text x="360" y="186" font-size="11" fill="#647770">需求计划别向销售汇报</text></g>
+          <g class="nd" data-jump="blk-DGv5oKUV71ovQzlXgXB7JR" tabindex="0" role="link"><rect class="card" x="664" y="20" width="316" height="200" rx="12" fill="#faeeda" stroke="#854f0b" stroke-width="1"/><text class="t" x="682" y="50" font-size="15" font-weight="500" fill="#412402">库存计划</text><text x="682" y="78" font-size="12.5" fill="#854f0b">安全库存 = 标准差 × 安全系数</text><text x="682" y="104" font-size="12.5" fill="#854f0b">标准差是补货周期内的变动性</text><text x="682" y="130" font-size="12.5" fill="#854f0b">四块：周转 / 安全 / 过剩 / 风险</text><text x="682" y="156" font-size="12.5" fill="#854f0b">价值在差异化，不在一刀切</text><text x="682" y="186" font-size="11" fill="#647770">呆滞成本占电子单位成本 20-30%</text></g>
+        </svg>
+      </div>
+    </details>
+
+    <details class="map">
+      <summary><span class="sum-tag" style="background:#993556">D</span><span class="sum-t">预测与库存：三分技术</span><span class="sum-s">需求预测和库存计划 · 前提是有数据、有历史、可重复</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 250" role="img" aria-label="三分技术：预测模型择优、新品三决策点、库存计划三章">
+          <g class="nd" data-jump="blk-aZB1BWcXG9A0gbd4DqxzXf" tabindex="0" role="link"><rect class="card" x="20" y="20" width="306" height="200" rx="12" fill="#fbeaf0" stroke="#993556" stroke-width="1"/><text class="t" x="38" y="50" font-size="15" font-weight="500" fill="#4b1528">预测模型 · 择优更重要</text><text x="38" y="78" font-size="12.5" fill="#993556">移动平均 / 简单指数平滑</text><text x="38" y="104" font-size="12.5" fill="#993556">同产品同时跑两版，13 周 MSE 择优</text><text x="38" y="130" font-size="12.5" fill="#993556">择优必须滚动，不能一次定终身</text><text x="38" y="156" font-size="12.5" fill="#993556">警惕系统性偏差：残差均值 ≠ 0</text><text x="38" y="186" font-size="11" fill="#647770">别忘了跟幼稚预测比</text></g>
+          <g class="nd" data-jump="blk-AvjUy3iez7BqwDknkQirB0" tabindex="0" role="link"><rect class="card" x="347" y="20" width="306" height="200" rx="12" fill="#faeeda" stroke="#854f0b" stroke-width="1"/><text class="t" x="365" y="50" font-size="15" font-weight="500" fill="#412402">新品预测 · 避免大错特错</text><text x="365" y="78" font-size="12.5" fill="#854f0b">目标不是算准，是不出灾难</text><text x="365" y="104" font-size="12.5" fill="#854f0b">按供应周期切片，设三个决策点</text><text x="365" y="130" font-size="12.5" fill="#854f0b">每段结束更新一次预测</text><text x="365" y="156" font-size="12.5" fill="#854f0b">快时尚：关键点是上新第 1 天</text><text x="365" y="186" font-size="11" fill="#647770">滚动计划必须由流程驱动</text></g>
+          <g class="nd" data-jump="blk-YWCp42nlwAoLWSOXarHjSa" tabindex="0" role="link"><rect class="card" x="674" y="20" width="306" height="200" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text class="t" x="692" y="50" font-size="15" font-weight="500" fill="#042c53">库存三章 · 三种场景</text><text x="692" y="78" font-size="12.5" fill="#185fa5">安全库存 / 再订货点 / 长尾产品</text><text x="692" y="104" font-size="12.5" fill="#185fa5">VMI 水位：Min 安全库存</text><text x="692" y="130" font-size="12.5" fill="#185fa5">平均需求 ≥10 正态，&lt;10 泊松</text><text x="692" y="156" font-size="12.5" fill="#185fa5">按需求频率与稳定性分类更有用</text><text x="692" y="186" font-size="11" fill="#647770">长尾困境一半技术一半决心</text></g>
+        </svg>
+      </div>
+    </details>
+
+    <details class="map">
+      <summary><span class="sum-tag" style="background:#5f5e5a">E</span><span class="sum-t">人的成长：专家之路</span><span class="sum-s">黄皮书 · 前面四本讲事怎么干，这本讲人怎么长起来</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 250" role="img" aria-label="人的成长：专家三部曲、三个阶段、经历与知识、路径选择">
+          <g class="nd" data-jump="blk-5GRVMr9347MmNZpYDk9OzT" tabindex="0" role="link"><rect class="card" x="20" y="20" width="234" height="200" rx="12" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/><text class="t" x="38" y="50" font-size="15" font-weight="500" fill="#2c2c2a">专家三部曲</text><text x="38" y="80" font-size="12.5" fill="#5f5e5a">① 系统学过，学到最好</text><text x="38" y="106" font-size="12.5" fill="#5f5e5a">② 系统做过，做到最好</text><text x="38" y="132" font-size="12.5" fill="#5f5e5a">③ 系统总结，形而下→形而上</text><text x="38" y="162" font-size="12" fill="#5f5e5a">刀口在第三步</text><text x="38" y="190" font-size="11" fill="#88938a">匠人知其然，专家知其所以然</text></g>
+          <g class="nd" data-jump="blk-e21dD22bnf08pnBcIViebQ" tabindex="0" role="link"><rect class="card" x="272" y="20" width="234" height="200" rx="12" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/><text class="t" x="290" y="50" font-size="15" font-weight="500" fill="#2c2c2a">三个阶段</text><text x="290" y="80" font-size="12.5" fill="#5f5e5a">① 无知→有知（能不能够）</text><text x="290" y="106" font-size="12.5" fill="#5f5e5a">② 平台期（愿不愿意）</text><text x="290" y="132" font-size="12.5" fill="#5f5e5a">③ 有知→有知（范式转移）</text><text x="290" y="162" font-size="12" fill="#5f5e5a">平台期是绝大多数人的真问题</text><text x="290" y="190" font-size="11" fill="#88938a">出路：成为领袖，或成为专家</text></g>
+          <g class="nd" data-jump="blk-Sier3anQYpB1WLw7lDunzE" tabindex="0" role="link"><rect class="card" x="524" y="20" width="222" height="200" rx="12" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/><text class="t" x="542" y="50" font-size="15" font-weight="500" fill="#2c2c2a">经历与知识</text><text x="542" y="80" font-size="12.5" fill="#5f5e5a">学历与经历不可互相替代</text><text x="542" y="106" font-size="12.5" fill="#5f5e5a">别被"经验"唬住</text><text x="542" y="132" font-size="12.5" fill="#5f5e5a">先有经历，知识才能内化</text><text x="542" y="162" font-size="12" fill="#5f5e5a">一万小时：9999 小时在熬</text><text x="542" y="190" font-size="11" fill="#88938a">熬的时候在思考</text></g>
+          <g class="nd" data-jump="blk-tINku6V5jN90BrnpsIBSjB" tabindex="0" role="link"><rect class="card" x="764" y="20" width="216" height="200" rx="12" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/><text class="t" x="782" y="50" font-size="15" font-weight="500" fill="#2c2c2a">路径选择</text><text x="782" y="80" font-size="12.5" fill="#5f5e5a">两点之间曲线最短</text><text x="782" y="106" font-size="12.5" fill="#5f5e5a">早期可跳，每处挖深</text><text x="782" y="132" font-size="12.5" fill="#5f5e5a">后期必须收，专注专才</text><text x="782" y="162" font-size="12" fill="#5f5e5a">绝大多数据在专才处成就</text><text x="782" y="190" font-size="11" fill="#88938a">学真本事别去最完善的公司</text></g>
+        </svg>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" id="note">
+    <div class="sec-h"><h2>笔记原文</h2><span class="hint">全文照搬 · 一字未改 · 支持在线编辑</span><a class="back-top" id="backTop">回到顶部 ↑</a></div>
+    <div class="note"><article class="md" id="mdNote"></article></div>
+  </section>
+</main>
+
+<footer>Aegis Delve · 供应链管理案例 · 原文来源于得到大脑笔记，图示为基于原文逻辑的可视化整理</footer>
+
+<dialog id="edDlg">
+  <h3>进入编辑模式</h3>
+  <p>输入编辑密码后，可在下方直接修改 Markdown 源码，右侧实时预览。保存后对所有访客生效。</p>
+  <input type="password" id="edPass" placeholder="编辑密码" autocomplete="current-password">
+  <div class="err" id="edErr"></div>
+  <div class="row"><button id="edCancel">取消</button><button class="pri" id="edOk">确定</button></div>
+</dialog>
+<div id="edToast"></div>
+
+<script id="sc-src" type="text/plain">---
+
+<!--blk:TAjlnfGin87EvoGaFAczqQ-->
+> title: "刘宝红供应链五本书核心梳理：关键结论、误区与做法"\<br>author: "Get达人"\<br>date: "2026-11-19"
+
+<!--blk:h3IxiRlATPsHIUlqleTK7G-->
+# 刘宝红供应链五本书核心梳理
+
+<!--blk:mkTQDE0im2RIp4gngQZgAh-->
+## 这份文档怎么用
+
+<!--blk:NLRYJ3BaJ0noY95tvkpQwJ-->
+五本书不是按顺序读完的，是分工不同的：
+
+<!--blk:sKgjEeC0a9WHZzUGdWUVLj-->
+- 蓝皮书《供应链管理：高成本、高库存、重资产的解决方案》——总框架，企业视角
+<!--blk:mNf1rUITsBqogm60frHWaG-->
+- 红皮书《采购与供应链管理：一个实践者的角度》——职能视角，讲供应商和采购
+<!--blk:kIJLLL2TunHqVC0FL8rJKt-->
+- 绿皮书《供应链的三道防线》——讲计划的“七分管理”
+<!--blk:yzjiu0FwaHDxZYlTwrYPvj-->
+- 《需求预测和库存计划》——讲计划的“三分技术”
+<!--blk:SpQGRQrm7bvk8dDLdFfe2O-->
+- 黄皮书《供应链管理：实践者的专家之路》——讲人的职业成长
+<!--blk:dNIXMfAG3JuTzLWq2XsM6c-->
+刘宝红自己给的建议：想对供应链有整体了解，从红皮书第一部分开始。
+
+<!--blk:6wR0Dtl3swANE4iCtQApvO-->
+一句话串起来：复杂度决定成本 → 资产结构决定回报 → 计划决定库存和交付 → 算法决定计划精度 → 采购和供应商管理是执行载体 → 而这一切都要靠人做出来。
+
+---
+
+<!--blk:I8Zxf9QNk0as04OxTEE8YO-->
+## 一、蓝皮书：企业视角的总框架
+
+<!--blk:y5HzDe2zb7sYA4klreid2z-->
+### 全书要回答的问题
+
+<!--blk:PAmowYGgrQyzVJXXnllO60-->
+生意越做越多，钱越赚越少；账面上赚了，实际都赚进了库存和产能里。
+
+<!--blk:Mb0955Vzbb6MPdoU05ioKp-->
+三个方向：前端防杂、后端减重、中间治乱。
+
+<!--blk:zJBwFkGVDSwxajHLcdt8cK-->
+### 关键结论
+
+<!--blk:qXtMTBd32BXiz5wRwq1klZ-->
+==增长会留下两个后遗症。== 一个在资产上，一个在库存上。企业由“小”变“胖”，规模效益不增反减。两个自查迹象：营收涨利润不涨、利润来自卖地或剥离子公司；计划天天在追具体订单交付。
+
+<!--blk:eIUgkqoC4boGB39DlVFErc-->
+最关键的立论：==订单层面普遍存在的问题，没法通过订单层面的努力解决，必须抬到更高层面。== 所以战术上的忙，指向的都是战略上的病。
+
+<!--blk:J5ZvYoSBTgPtdZAhbbubxc-->
+### 前端防杂
+
+<!--blk:9SZbCWpMHfGMHkZNcnKGEj-->
+==复杂度不是市场给的，是企业在增长中自己造出来的。==
+
+<!--blk:kxZXDDtDPW8UEq8jldNFEl-->
+产品复杂度 → 组织复杂度 → 流程复杂度，这叫复杂度控制的“三级跳”，必须从产品开始降。因为复杂产品需要复杂组织支撑，组织复杂了流程就简不了。
+
+<!--blk:Pok42WXYGy7N7lnawgnZib-->
+误区原文：增速放缓的企业，第一反应往往是推出更多产品。有个案例企业研发部一度上百个新项目同时推进，而营收每年只有几亿元，结果全成了半路货。
+
+<!--blk:MzwJFOoGRC8uM8I4BcCnCH-->
+判断标准：客户不愿付钱的复杂度，是坏复杂度。
+
+<!--blk:arHLRRjh1XZXWPfNcAKI09-->
+复杂度的根子在战略：求大求全还是走精品路线。背后是三星与苹果的分野。
+
+<!--blk:38r9U6vxFrlnItfubE2HhY-->
+落点有三个：产品端标准化模块化系列化；开发端供应链早期介入设计选型；退出端试错后要决绝，不成功的产品尽快精简止损。
+
+<!--blk:JRQwnV9VAKHRq9NEE0X0X4-->
+模块化不只是技术活，是战略投入，只有成为公司战略才驱动得动资源。落地从平台开始——平台是最大的模块，比如汽车底座，用户最不关注，所以最容易模块化。
+
+<!--blk:ULatRBl1ono2poGI7rh3UJ-->
+### 后端减重
+
+<!--blk:99CXoeSJe1mKgShPebrVMf-->
+==资产轻重的真正决定因素，是管理能力。== 同一行业内轻资产企业回报率普遍更高，但轻重本身无好坏——台积电、富士康资产很重，竞争力都很强。
+
+<!--blk:g7vjxW3A2F0VMY6sFL5FhG-->
+中国企业普遍偏重的三个原因：品牌溢价不足，没有盈利空间外包；管理能力不够，没法有效选好管好供应商；股东话语权弱。
+
+<!--blk:t2SDvdLU811QpphR0W2YVO-->
+一句话：能力越低，资产就越重。
+
+<!--blk:FgNDqUgII6LOGQbzeMoxUQ-->
+外包有个容易被忽略的好处：供应商的客户多元，需求波动能互相抵消，总需求更平稳。
+
+<!--blk:L7wI2cMS3d4fXI80CfT6sW-->
+外包的硬前提：外包后对供应商依赖度更高，采购和供应商管理就成了企业的核心能力。
+
+<!--blk:90jQhpfkerdOO4foj03Te9-->
+外包要三个条件同时具备才推得动：有完整方法论、有组织班子执行、有“完美的风暴”逼着下决心。
+
+<!--blk:Gx4xGf0EgtXvxJvyH2Fvt9-->
+最容易犯的错：只算显性成本。能力互补型外包有大量隐性成本——排程难、换线频繁、管理资源分散，且自制前没法客观量化。所以策略不是算完再做，而是先立战略：不是我们擅长的、不符合制造战略的，即便短期有产能也不自己做。
+
+<!--blk:RL9gSiZRtKmVFaIrsxiAC9-->
+还有一问必须回答：外包了自己干什么？什么都做，注定什么都做不好。
+
+<!--blk:geCr5SnYsdw4xNwlbu8h0Q-->
+### 中间治乱
+
+<!--blk:Z6Dl96Cdg3yZQzvPY9UPmS-->
+==库存降不下来，是唯一责任人问题。== 人人负责就是人人不负责。
+
+<!--blk:CeWpMDiswZC5GMYDQE3vro-->
+失败模式：用“搞运动”的方式降库存，越降越多，成了打不死的妖怪。
+
+<!--blk:kzguwgkNlEFmi7032nrAFb-->
+为什么库存比成本难降：成本可以靠行政命令，但不许出差能降差旅，你见哪个老总一怒之下把库存降下来了？库存问题大都是需求端造成的，没法简单转移。
+
+<!--blk:gdaJN5EcYp5xLybogyLObO-->
+反过来：能降库存的举措，往往也能降成本。
+
+<!--blk:dzpGa29ciHfNT1Tdr8rXfN-->
+最有效的一招：让销售对最终库存负责。
+
+<!--blk:fhTc93gXg23dE4EkbUxybY-->
+三道防线是资源分配，不是三道保险：按目标设计，95% 的需求由第一、二道防线满足，5% 由第三道（催货加急）满足。如果加急是日常，说明前两道基本失守。
+
+<!--blk:BiARam01vzDIQjUXHZhn8y-->
+治乱要回答三个问题：没有计划怎么办、如何避免大错特错、如何做到精益求精。
+
+<!--blk:M23ucB1Dl3BGu5rKc7RiZO-->
+对应关系：七分管理不到位 → 大错特错 → 呆滞库存高；三分技术不到位 → 做不到精益求精 → 周转慢。
+
+<!--blk:cNDwq7QtYKlhpenvNosG8O-->
+方法论一句话：从数据开始是做到精益求精，由判断结束是避免大错特错。
+
+<!--blk:HVtjGCoyTgqKfgBqUeKImF-->
+### 读的时候留意
+
+<!--blk:idoq8qgrfgDvAkRvN97hz1-->
+书里有明显的时代烙印，大量引用 2014 年前后的数据，对个别公司的判词已经过时。结论框架是稳的，具体评价要重看。
+
+<!--blk:4LYwBnoyvTS1cFqVdOz1Hh-->
+三个方向有先后：必须先控复杂度，再谈外包和计划，反了白费力气。
+
+---
+
+<!--blk:EAlJsRM5EiouyKRW93Lrcy-->
+## 二、红皮书：职能视角
+
+<!--blk:UckdCdZdZZEcT479EmUdR4-->
+### 全书要回答的问题
+
+<!--blk:Q5ugZNhB7Wt1A5pmfkaYqR-->
+为什么供应商很多，却一直在找新供应商。
+
+<!--blk:ifJKLCa9UVfpcxpakJF3Bp-->
+### 全局观
+
+<!--blk:7RBWdJ3WUSXDmC4nkLDoAT-->
+供应链不是一个职能，是多个职能的组合。职能之间协作度不够，还是形不成供应链。抓手是“强相关的横向指标”。
+
+<!--blk:zEolwsgy2pNbJcAVrAGdRI-->
+三条理由：计划加三大执行职能，任一环单独最优都没意义；单一指标会让兄弟职能互坑（采购要快、物流要省，采购加急运费由物流背）；上下级协作高、兄弟职能挖坑，是考核结构问题不是人品问题。
+
+<!--blk:yXGEGyqtaA320vgOkRR747-->
+误区叫孔雀效应：用单一指标做单向选择，指标立刻失真。企业版表现是把跨职能小组做成实际的委员会，成了掰手腕的场所。
+
+<!--blk:CXDaOKyIZUa0o0Q1IJQYtJ-->
+做法两步：用绩效考核串联意愿，用信息系统串联能力。最直接的一招是让采购和物流汇报给同一个供应链总监。
+
+<!--blk:7DSykJmSRRPyt51gOkuIbs-->
+牛鞭效应：需求层层传递、变动层层放大。短缺时的过激反应会自己放大一轮。作者亲历 2006 年金属短缺，铝锭交期从 13 周变 18 周，大家各加订一份，变成 26 周。
+
+<!--blk:dMXXARZmULdw97lzlKVFJr-->
+结构的解只有两个口子：需求端整合需求，供应端整合供应商。两个口子都收不起来，成本就做不下来。
+
+<!--blk:GbqJEm2YT0MHpshzFEK7jS-->
+### 供应商管理三大误区
+
+<!--blk:6ydeDXFT0sKBhjLiDrKrPa-->
+三个不同的误区，最后汇成同一个症状：供应商很多了，却一直在找新供应商。
+
+<!--blk:H2b1VYZt0F4YiLx51HEldJ-->
+- 误区一：多权分立，供应商成了“公共草地”（哈丁的公共草地悲剧）
+<!--blk:KclBlTlkEoq0lSKybl9HQT-->
+- 误区二：供应商数量泛滥，失去供应商层面的优化
+<!--blk:qJZ1JxWfWhamJVEbcPdXnV-->
+- 误区三：有选择，没管理
+<!--blk:XHBxoX8tmYCBubxGIUVARr-->
+误区三最关键的一句：次优化的选择，辅以后续管理也能成功；最优化的选择，离开后续管理也会失败。
+
+<!--blk:UBbXxip5nLE9L739qFmnB1-->
+一个反常识推论：有供应商绩效管理，绩效不一定好；但没有，绩效注定不好。
+
+<!--blk:mxqJFsDCKjbxK4ES6IgMtJ-->
+### 五步流程
+
+<!--blk:jka889VhpFfpaZMKKGRw56-->
+选好和管好是两件事。铁律：先选择，后管理；先督促，后帮助。
+
+<!--blk:kVaCJmLV5IXozW9V0TmTKw-->
+1. 分类——分门别类，区别对待
+<!--blk:GpEWpOyuofNBjwLV8VjvBT-->
+1. 评估——评判好坏
+<!--blk:zX3xKCxk7gx8r0SMgxDMB3-->
+1. 选择——兼顾今天和明天，制定合格供应商清单
+<!--blk:flb97end4WRGt8YzFFgOYO-->
+1. 绩效管理——七大类指标 QCDSTAP：质量、成本、交付、服务、技术、资产、员工与流程
+<!--blk:QlspVGkajnWTzkdAuYFu0K-->
+1. 集成——关键供应商早期介入设计，做 VMI、JIT
+<!--blk:I92gyWdhBmaJS9ENwV1fxL-->
+分类要做三件事：摸家底（多少采购额、多少供应商、钱花哪了）、差异化（资源投到回报最高处）、合理化（太多的整合，太少的开发）。
+
+<!--blk:icPPRie7nidKj4jhDHxmEH-->
+不同类别的原则不一样：战略供应商讲战略看长远谋双赢；优选供应商避免导入太多竞争；淘汰供应商以被动淘汰为主，尽量别主动淘汰，否则资源耗尽，新产品开发时选不好供应商，吃二遍苦。
+
+<!--blk:h4fLlorO9vtrjH4wpQoLXP-->
+分类还有第二个作用：跨职能沟通工具。哪些能用、哪些不许参加新产品开发，一次说清。
+
+<!--blk:ndCvsHApSBIgkhjoL1fsDw-->
+### 降本三个台阶
+
+<!--blk:gY1kcDRLLUWHGlJFfLjbzl-->
+- 谈判降价：影响成本约 10%
+<!--blk:OSEctiqvKkG6NcWSqsZVpe-->
+- 流程优化：约 20%
+<!--blk:6kLYlTxiAFnIIqODMqWw4y-->
+- 设计优化：百分之七八十的成本由设计阶段决定
+<!--blk:SASFHVmrDFGv0C36RrO1q5-->
+所以供应商早期介入不是锦上添花。为什么企业普遍做不到：采购天天忙量产；采购能力不足，介入不增加价值；最低价中标下优质供应商拿不到生意，下次不愿来。
+
+<!--blk:xeP2gROxBf1CTvUO9dBKJr-->
+破法：细分出专门的新品寻源人员；早期开发费用约定好，拿到生意折进报价，拿不到付约定费用。
+
+<!--blk:4Xori3RBDJbNH3VebSo81b-->
+### 大采购
+
+<!--blk:YK65UcQlxCgNqxW05ohNqL-->
+五个阶段：确保供料 → 最低价 → 总成本 → 管理需求 → 全面增值。前两级是典型的小采购。
+
+<!--blk:mCTzrkPnyMBB0fN6DZj4JR-->
+判断自己是哪级：看资源花在哪个阶段的事上。
+
+<!--blk:wMokI6aXNlwMHduIUrRIrA-->
+组织上三块分：战略采购（商务）、供应商工程师（质量和工艺）、执行采购（订单操作）。要两个分离：战略与执行分离、商务与质量分离，再用考核串起来达到 1+1＞2。
+
+<!--blk:DxixhVNbUp4dl5jMHGiI1K-->
+一条容易忽略的原则：不但要有选择有管理，还要“谁选择，谁管理”——选择者得对整体绩效负责。
+
+<!--blk:GEp87nCPNWp14lhKwZylW5-->
+集中采购不是趋势，是匹配。混合采购在多个方面绩效最差。收口子得自上而下驱动，牺牲局部利益换全局利益。
+
+---
+
+<!--blk:1odcn4JH6J3SE3NKS7tqDa-->
+## 三、绿皮书：计划的七分管理
+
+<!--blk:pW0H78tN3NE9QfPjXvf2BB-->
+### 全书逻辑
+
+<!--blk:C3r5KWQtkW6ctwZc75aLuB-->
+所有的预测都是错的，但错多错少不一样。
+
+<!--blk:QaIqKKD1WWxy7vpQ8ISJAk-->
+95% 靠计划，5% 靠催货。比例反了就说明出问题。
+
+<!--blk:1WnaMlQAbowVHRAFONuXnl-->
+三道防线：
+
+<!--blk:7ZGCd4F7WicCbBSpcIOsGZ-->
+1. 第一道：整合跨职能智慧，制定准确度最高的错误预测，争取首发命中
+<!--blk:7aEd1KQV0qPOVyhz0gTNZH-->
+1. 第二道：没命中，用科学合理的安全库存平衡库存投资与服务水平
+<!--blk:ZvfY7MxvN6guBPPhYcsjfi-->
+1. 第三道：前两道不够，靠执行弥补，也就是催货加急
+<!--blk:SZR9sldKmEmjjwYac3a3hZ-->
+### 需求预测
+
+<!--blk:J33mmQ5T53YjRG3TZzENvR-->
+方法论一句话：从数据开始，由判断结束。
+
+<!--blk:9MQsyIm1DaE9LL5c5MC1L6-->
+这句话最实用的地方是它是一份诊断清单：预测不准，先问是缺数据还是缺判断？缺数据的话，是数据不足还是分析不够？
+
+<!--blk:whV1YMfVTy3KoGzfNhhOeV-->
+两种业务状态目标不同：需求稳定的争取精益求精；不确定性大的争取避免大错特错。
+
+<!--blk:Z2Wgecb3uJjwguQCfVbSak-->
+这一节最反直觉的一条：销售没有数字。有的公司说自己也遵循这个原则，不过是销售提需求、计划做调整——这看上去一样，其实是由错误的人在做正确的事。
+
+<!--blk:pOUdnsu65YHRaLoxlDFjfY-->
+原理：企业大了，有数据的职能往往没判断，有判断的职能往往没数据。所以预测注定是跨职能行为。凡跨职能行为由单一职能做，注定次优化。
+
+<!--blk:oGFQHzNdKPUhLAMjQb8QFJ-->
+反过来也一样错：让计划做判断，多半是拍脑袋刷存在感。副作用更糟——销售知道无论提什么都会被调，就不在数据上下功夫了。
+
+<!--blk:SPUXbneNbA95UPpKTybn26-->
+最常见误区：从判断开始，由判断结束。凭经验拍脑袋设天数量，一刀切，结果高的高低低，短缺与过剩共存。
+
+<!--blk:fBmRLPp8o4NLI7Vyg5IYVp-->
+落地工具 S\&OP，作用是“同一个计划”。没有它是：销售念佛经，计划念圣经，采购念道德经。
+
+<!--blk:NFxHZrx6gpHm7tLc41mE9M-->
+运行逻辑：需求计划变成限制性预测，各职能按同一个计划行动。谈不拢就提请 CEO 拍板，一经拍板形成约束。
+
+<!--blk:eIubtXUWdRYquGidtQRXTB-->
+一个坑：需求计划如果向销售汇报，容易被边缘化成辅助功能。
+
+<!--blk:DGv5oKUV71ovQzlXgXB7JR-->
+### 库存计划
+
+<!--blk:K2qMzfToufLf1UJpvWQH4O-->
+安全库存 = 需求的标准差 × 安全系数。
+
+<!--blk:0akFJNEO6Z6giHorNBeGV6-->
+最容易错的细节：标准差指的是补货周期内的变动性，不是按天按周算出来的那个。
+
+<!--blk:qgBLeFeHTfMa6xA1lDNzqx-->
+三步：量化需求不确定性（围绕预测误差求标准差）→ 量化服务水平（注意供应链常用有货率混淆视听，有货率高于服务水平）→ 套公式。
+
+<!--blk:HHJumPePfkxcL9kH4dEDdD-->
+真正的价值在差异化。同样 92% 服务水平，有的产品放 1.4 周够，有的要 4.8 周。一刀切按同样天数，对前者太低对后者太高。
+
+<!--blk:BY5OTqhCl8fZel6rT88iFt-->
+库存要拆四块看：周转库存、安全库存、过剩库存、风险库存。
+
+<!--blk:934Ee0UnnmAo9Lv2d8k5EC-->
+药方一一对应：
+
+<!--blk:mM9Z76TlvmTW1RjyOU6QWO-->
+- 周转库存 → 缩短周转周期
+<!--blk:dqU7siMPjQoLYPNVm7Tp5R-->
+- 安全库存 → 降低不确定性
+<!--blk:sKrZsSA1o7R68co2zbm4aP-->
+- 多余库存 → 改变组织行为
+<!--blk:7d5ftzPqLAozXU6wmrhNif-->
+一个必须记住的数：呆滞成本对电子产品约占单位成本 20%～30%，快时尚更高。
+
+<!--blk:6TOAa7t7U5u2aNl7jC6nn5-->
+绩效要单列呆滞库存。库存问题是两个：整体太高、呆滞太多，混在一起看不清。
+
+<!--blk:sGClnJUX4FcjZLAPa5SA1c-->
+为什么搞运动必然失败：库存大都是需求端造成的，没法转移。而且所有的短缺最后都以过剩结束，短缺时过激反应就是给自己制造后续过剩。
+
+<!--blk:HLdxQ4nTVXjO9EPyMQoDKp-->
+### 供应链执行
+
+<!--blk:ugzklWytJxAi6vQFuC3svr-->
+催货本身没错，区别只是催多催少、怎么催。
+
+<!--blk:HXTsi5p2gNSo051OQmxe9U-->
+书里锋利的观察：有人抱怨大半时间都在催货，其实这些人最喜欢催货，因为催货最容易——你是客户，要催总能催动；供应商也早被催成精，习惯性在交期里留余地。
+
+<!--blk:KApsB8s5NqpFFAlvMWfUid-->
+更狠的：催货带来的成就感，掩盖了在计划上不作为的负罪感。
+
+<!--blk:e64Ugo77K8my5usXbMhhas-->
+要警惕“执行导向”的企业，盛行救火文化。而且很多管理者正是救火英雄出身，因为救火容易冒尖被提拔，天然不重视流程和 IT。
+
+<!--blk:yrq7fEn65sxz67N4dXl5SN-->
+正确姿势不是消灭催货，是正视它、按紧急程度做差异化流程。
+
+<!--blk:aQAtdrQmfwpx8XwQTlagNS-->
+催货离不开供应商，因为增值活动约 70% 在供应商处。
+
+<!--blk:IhIcFVM6AKVtvczOCHEm4I-->
+从根上减少催货：预测通过系统直发供应商，避免人工层层调整。
+
+<!--blk:IhGwuqa7AZYCyNgPec5lhh-->
+对“实时同频”要有警惕：想实时同频，往往是因为在救火。计划越薄弱，对执行速度和信息实时性要求越高。
+
+---
+
+<!--blk:EXvFiCEEeBSwNZL1QFBDEP-->
+## 四、需求预测和库存计划：三分技术
+
+<!--blk:Xn9HGdnq07EtwlpEEtBv6c-->
+### 定位
+
+<!--blk:QAOxeR9NV2qlaSapwVmsPS-->
+绿皮书管七分管理，这本管三分技术：基于数据做出靠谱的基准预测，设定合理的安全库存和再订货点。
+
+<!--blk:jVGRerXQPW9pepR3a2BDxt-->
+前提很重要：需求历史存在且可重复。前提不成立，后面全白搭。
+
+<!--blk:aZB1BWcXG9A0gbd4DqxzXf-->
+### 预测模型
+
+<!--blk:5Ks73iE5Dye1CjWovpdvUp-->
+预测模型重要，模型的择优更重要。
+
+<!--blk:eXxoKDb6H6qHhubgbKHV6T-->
+两种基本方法：移动平均法、简单指数平滑法。
+
+<!--blk:xbXn6A1EOFhqKpGUmKn6WA-->
+择优怎么落地：同一产品同时跑两版，维持最近 13 周，按均方误差选最优。
+
+<!--blk:qHfdXxVpuIhkm5IciuUCJW-->
+反常识结论：同一产品在不同店铺的最佳方法可能不同；同一店铺不同时段也可能不同。所以择优必须滚动，不能一次定终身。
+
+<!--blk:HW9kz3yDFFoVB8AHtTMAJ1-->
+平滑系数也不是拍脑袋：用 Solver 以均方误差最小求解，能得上 α=0.09 这类最优值。
+
+<!--blk:cpY6sKXHnJNfjUTPVW3Zmn-->
+只按准确度选模型是错的。一个更准确但有系统性偏差的模型，比一个不那么准确但没有系统性偏差的更糟——后者偏差互相抵消有自纠能力，前者偏差单向累积，容易酿成大错特错。
+
+<!--blk:GsRfMbssH14ErKYGOXXysc-->
+怎么测系统性偏差：看残差平均值是否为 0、是否呈现明显模式。13 周偏差指数超出 ±6 就算有偏差。
+
+<!--blk:DiVMIYLOu913DwX9uzx4JJ-->
+九步清单里最后一步特别实用：不要忘了跟幼稚预测比。幼稚预测就是拿上次需求当下次预测。任何方法都该优于它，否则费这劲干什么。
+
+<!--blk:AvjUy3iez7BqwDknkQirB0-->
+### 新品预测
+
+<!--blk:Rs5pGfUr2IU6spPNV3SSLA-->
+目标不是算准，是避免大错特错。要完美预测不容易，要避免灾难却并不难。
+
+<!--blk:Kn2XKlmub9wSodMvOkQzxf-->
+办法是设三个决策点，不是一次算准：按供应周期切片，每段结束时更新。案例是 3 个月周期切三段——长周期面料 1 个月、半成品深加工 1 个月、成品加工 1 个月，对应三次更新预测。
+
+<!--blk:Ij2BNi2m5PQnSDHRI3JQ88-->
+快时尚女装案例：生命周期几个月，上新前 3 周促销，第 4 周回落后逐步下跌。所以关键第一个点是上新第 1 天，因为首日销量跟首周、整个上新期、首月销量强相关。
+
+<!--blk:tUj9iS781ioy2DbnuZkYlJ-->
+但滚动计划必须有流程驱动，不能靠自觉。没有正式流程，调整时间、频次、幅度都充满随意性。
+
+<!--blk:4AIcaOja2GMHgp0VRBQu8e-->
+组织上该由计划人员主导新品计划和导入期。
+
+<!--blk:YWCp42nlwAoLWSOXarHjSa-->
+### 库存计划三章
+
+<!--blk:3EyoE1I4t1s2H00z17KRPE-->
+安全库存（第 9 章）、再订货点和 VMI（第 10 章）、长尾产品（第 11 章）三章并列，是三种场景不是三个步骤。
+
+<!--blk:sf9sXcM05JqbycVWCDuXyw-->
+再订货点法：简单好用，适合补货周期短、需求无趋势无季节性的场景。两个天生缺陷：没法有效传递需求预测，也没法传递时间维度。
+
+<!--blk:U9dRzsSfW2oFYRAbvKjBxD-->
+升级方案：拆成安全库存 + 需求预测两道防线，数量维度和时间维度都能设了。
+
+<!--blk:46w2uJgzriKGonhYnfjPWI-->
+VMI 水位：Min 就是安全库存，通过计算误差设定，是 VMI 最根本也最难的部分；Max = ROP + ROQ。
+
+<!--blk:AIVEQmM1G3TfqC5r3pD84j-->
+VMI 的价值不只库存：消除信息不对称、减少双方博弈，简化三流，降低交易成本和总库存。
+
+<!--blk:07tSOyoO2L57VHuVTe8vgk-->
+长尾产品换逻辑：按需求频率和稳定性分短尾、中尾、长尾三类。短尾选模型基于历史；长尾两条路——用泊松分布模拟，或用简单法则（成本、生命周期、需求频率）决定备什么备多少。
+
+<!--blk:6RCxLeZlWdgCfzfwGj0qPc-->
+泊松分布的可操作边界：补货周期内平均需求大于等于 10 用正态分布，小于 10 用泊松。作者自己说这只是实践者的经验值。
+
+<!--blk:Z6BgTIwy3GFDO3SfMxx1Bx-->
+长尾困境一半技术一半决心。从 B 点到 C 点（低库存高服务水平）需要实质性能力提升，从 A 点到 B 点不需要多少技巧，需要的是决心——怎么理性对待高值慢动的产品，它们才是高库存的罪魁祸首。
+
+<!--blk:1HNCosKM8ATpWeJ3uBIkji-->
+顺手批评一个常见做法：一提到产品分类就想到 ABC 分类法。从计划角度看，按需求频率和稳定性分类比按营收分类更有用，因为决定计划难度的不是金额，是可预测性。
+
+---
+
+<!--blk:y9Q0WZpm8O0SIxeKhT2AdK-->
+## 五、黄皮书：人的成长
+
+<!--blk:p2NJdmPlQ7LNeZEq8ppMOC-->
+### 定位
+
+<!--blk:EjAsnWwptbzp7dv8QyUEel-->
+五本里唯一不研究供应链、只研究人的书。前面四本讲事怎么干，这本讲人怎么长起来。
+
+<!--blk:5GRVMr9347MmNZpYDk9OzT-->
+### 专家三部曲
+
+<!--blk:CtStwTwVn3dphC4bzJLX0F-->
+1. 系统学过，而且学到最好
+<!--blk:cYVLmOuMdjBIfLA2NsVRGH-->
+1. 系统做过，而且做到最好
+<!--blk:jW5RhJOKlYahA58UILoYkd-->
+1. 系统提高、总结过，从形而下上升到形而上，再由理论指导实践
+<!--blk:78ihJoaaAsJtMsOGkSldfZ-->
+刀口在第三步。学过你八成能满足，做过你八成干过很多年，关键是是否思考过总结过。
+
+<!--blk:87ZuwNDOOyCPNJwVfgvBCN-->
+学而不思则罔，做而不思也是。有的人干了一二十年，一直停留在低水平，还是发挥不了大作用。
+
+<!--blk:cOyZ6wsMWZHhCJLuvAz1Qq-->
+专家和匠人的分界线：只会干活是知其然不知其所以然，顶多算匠人；能从日常工作的形而下上升到流程、系统、组织层面的形而上，才算专家。
+
+<!--blk:ng8CNQhj9mFUmg3imn6tlm-->
+自查标准：你解决问题靠“我见过，以前这么处理”，还是靠“我知道这套机制为什么这样转，所以能推出该怎么办”？
+
+<!--blk:e21dD22bnf08pnBcIViebQ-->
+### 三个阶段
+
+<!--blk:uPo3KUbmkpyqQvXyoi7DBZ-->
+- 第一阶段：从无知到有知。生手变熟手，解决“能不能够”
+<!--blk:RCn1BtOLi51k1224IuOKwO-->
+- 第二阶段：平台期。知道怎么干但推不动改变，解决“愿不愿意”
+<!--blk:z44M7utWdurJW6EVeOTJxd-->
+- 第三阶段：从有知到有知。发现“原来我们知道的都是错的”，这是范式转移
+<!--blk:LXHBDDY7PPjGTkyvvmGjyG-->
+平台期是绝大多数人的真问题。跨不过去的分两种：一种保持积极心态快乐工作，对贡献有激情对回报有信心；另一种消极懈怠牢骚不断，得了职业倦怠症。
+
+<!--blk:d90IquY4JDNXADU6aLsRoA-->
+书里对成因的判断很硬：表面看是晋升机会有限，实际上是个人选择问题——你没法唤醒一个装睡的人。企业越大越完善，这种人越多，共性是目光里透出的漠不关心。
+
+<!--blk:pDVSKXD3KfpREWpu3fpf3G-->
+出路两条：成为领袖，或成为专家。至少得有一个。共同点是从个人成功上升到团体成功。
+
+<!--blk:OyfPcaUxCfwbNh92GOdKnj-->
+供应链人特别需要领导力：供应链要协调不同职能、不同实体，本身就是个领导力职位。推动不了改变，领导力缺乏是一大原因。
+
+<!--blk:Sier3anQYpB1WLw7lDunzE-->
+### 经历与知识
+
+<!--blk:B4wlD8OBS7pt9P57g8Mtys-->
+学历替代不了经历，经历也替代不了学历。
+
+<!--blk:FwaQWfBWLnb0D63t3NQC5Q-->
+看别人干与自己亲手干是天壤之别。
+
+<!--blk:pcJHYI9FNb8VrEjWQe3LLn-->
+反过来也成立，而且更狠：不要给“经验”唬住。有人动不动拿十几二十年经历说事，反过来想想，如果经验真那么厉害，为什么一二十年都在做同样一件事？
+
+<!--blk:bEouMprdjkaZhF0PQyAT2D-->
+两个极端：年轻时认为知识可以替代经历，年老时认为经验可以替代知识。
+
+<!--blk:nYqfayTIPzNN4W3ycvEkoD-->
+外来知识的真正作用是帮你把经验通用化。知识没法替代经历，但有了一定经历后，知识更容易内化，帮你从术向道转变。
+
+<!--blk:7cwVf5aAuzsNo8A8U4ZGRI-->
+所以顺序很重要：先有经历，知识才能内化。这解释了为什么有人读很多书还是没长进——还没到能吸收的阶段。
+
+<!--blk:aWnp6ouWFbjRpczJB9Psgv-->
+一万小时的真相：做出成果只需 1 小时，其余 9999 小时都在熬。每天 8 小时一年近 3000 小时，三四年就成专家。没有捷径，但也并不玄，关键是熬的时候在思考。
+
+<!--blk:tINku6V5jN90BrnpsIBSjB-->
+### 路径选择
+
+<!--blk:Tj2FlJfi4ocrn3u7RRI0Tm-->
+两点之间曲线最短：直奔通才往往成万金油，因为没打好基础，哪边都发展不好。绝大多数人是在专才方向取得最大成就。
+
+<!--blk:JXJKoOhJwrUdvNTSmzYhTb-->
+但生涯早期跳跃式发展不见得差：不担心跨度太大，该担心的是每个点上挖得不深。
+
+<!--blk:JivJEBrshJRyxz7oBV1A0y-->
+两条看似矛盾，其实分阶段：早期可以跳，每处要挖深；后期必须收，专注做专才。
+
+<!--blk:vtVmnmOPrdbEwUDAEEKJ9Y-->
+想学真本事别去最完善的公司：在成熟巨无霸里只看到成功的东西，你可以照猫画虎，但理解是静态的，没经历过从差到好的过程、没见过失败，成功概率大打折扣。
+
+---
+
+<!--blk:M2la10NU3DwweM5sdfblAR-->
+## 五本连成的一条线
+
+<!--blk:5HpTLDIp4noEufmeLp7pPG-->
+复杂度决定成本 → 资产结构决定回报 → 计划决定库存和交付 → 算法决定计划的精度 → 采购和供应商管理是执行载体 → 而这一切都要靠人做出来。
+
+<!--blk:U6vSF4QZ1Y6iDY9643kALW-->
+蓝皮书是骨架，红皮书和绿皮书是两条主腿，第五本是绿皮书的技术补充，黄皮书落回人。
+
+<!--blk:mCk6fBjc6MdjB65dZDm3ad-->
+## 五本共同的边界
+
+<!--blk:Pzkyt1m7j9L69YMozZcVAN-->
+- 都不是教科书，目标是给实践者看案例和判断，概念在几本书里重复出现
+<!--blk:7wO3RI2oLWTeBPUn5dQd0h-->
+- 案例以硅谷高科技和大型制造为主，中小企业照搬会水土不服
+<!--blk:1HQQzDK9tbJR89Ohdh53XV-->
+- 方法都建立在有数据、有历史、有可重复性的前提上，项目型业务和全新市场适用性打折
+</script>
+<script>
+(function(){
+  'use strict';
+  var KEY='supplychain.md', API='https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish';
+  var VER='1.1', K_DRAFT='aegisdelve.sc.draft.v1', K_CACHE='aegisdelve.sc.cache.v1', K_PASS='aegisdelve.sc.pass.v1';
+  var SALT='aegisdelve::sc', HASH='';
+  var srcEl=document.getElementById('sc-src'), noteEl=document.getElementById('mdNote');
+  var baked=srcEl.textContent;
+
+  /* ---------- 轻量 Markdown 渲染器 ---------- */
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function inline(t){
+    t=esc(t);
+    t=t.replace(/&lt;br&gt;/g,'<br>');
+    t=t.replace(/==([^=]+)==/g,'<mark>$1</mark>');
+    t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
+    t=t.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return t;
+  }
+  function render(md){
+    var lines=md.replace(/\r\n?/g,'\n').split('\n'), out=[], i=0, pending=null, list=null;
+    function closeList(){if(list){out.push('</'+list+'>');list=null;}}
+    function anchorHtml(id){return '<span class="anchor" id="blk-'+id+'"></span>';}
+    while(i<lines.length){
+      var ln=lines[i];
+      var am=ln.match(/^\s*<!--blk:([^>]+)-->\s*$/);
+      if(am){pending=am[1];i++;continue;}
+      if(/^\s*$/.test(ln)){closeList();i++;continue;}
+      var hm=ln.match(/^(#{1,4})\s+(.*)$/);
+      if(hm){closeList();var n=hm[1].length;out.push((pending?anchorHtml(pending):'')+'<h'+n+'>'+inline(hm[2])+'</h'+n+'>');pending=null;i++;continue;}
+      if(/^\s*---\s*$/.test(ln)){closeList();out.push((pending?anchorHtml(pending):'')+'<hr>');pending=null;i++;continue;}
+      var bm=ln.match(/^\s*-\s+(.*)$/);
+      if(bm){if(list!=='ul'){closeList();out.push('<ul>');list='ul';}
+        out.push('<li'+(pending?' id="blk-'+pending+'"':'')+'>'+inline(bm[1])+'</li>');pending=null;i++;continue;}
+      var om=ln.match(/^\s*\d+\.\s+(.*)$/);
+      if(om){if(list!=='ol'){closeList();out.push('<ol>');list='ol';}
+        out.push('<li'+(pending?' id="blk-'+pending+'"':'')+'>'+inline(om[1])+'</li>');pending=null;i++;continue;}
+      var qm=ln.match(/^\s*&?gt;|^\s*>\s?(.*)$/);
+      if(qm){closeList();var q=(qm[2]||'');out.push((pending?anchorHtml(pending):'')+'<blockquote>'+inline(q)+'</blockquote>');pending=null;i++;continue;}
+      closeList();
+      out.push((pending?anchorHtml(pending):'')+'<p>'+inline(ln)+'</p>');pending=null;i++;
+    }
+    closeList();
+    return out.join('\n');
+  }
+  function paint(md){noteEl.innerHTML=render(md);}
+
+  /* ---------- 图示节点跳转 ---------- */
+  function jump(id){
+    var t=document.getElementById('blk-'+id);
+    if(!t)return;
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    var target=t.classList&&t.classList.contains('anchor')?t.nextElementSibling:t;
+    if(target){target.classList.remove('flash','flash-inline');void target.offsetWidth;target.classList.add(target.tagName==='LI'?'flash-inline':'flash');}
+  }
+  document.querySelectorAll('.nd').forEach(function(g){
+    g.addEventListener('click',function(){var j=g.getAttribute('data-jump');if(j)jump(j);});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var j=g.getAttribute('data-jump');if(j)jump(j);}});
+  });
+  document.getElementById('backTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  // 带 hash 直达
+  if(location.hash&&/^#blk-/.test(location.hash)){setTimeout(function(){jump(location.hash.slice(5));},300);}
+
+  /* ---------- 编辑器 ---------- */
+  var editing=false, ta=null, preview=null, PASS='', dirty=false, tt=null, remoteV=0, draftT=0;
+  var body=document.body, statEl=document.getElementById('edStat'), toastEl=document.getElementById('edToast');
+  var dlg=document.getElementById('edDlg'), passInp=document.getElementById('edPass'), errEl=document.getElementById('edErr');
+  var btnSave=document.getElementById('edSave');
+  function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+  function lsSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function stat(t){if(statEl)statEl.textContent=t;}
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show');},3000);}
+  function api(b,tries){tries=tries||0;return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();}).catch(function(e){if(tries<1)return new Promise(function(r){setTimeout(r,1200);}).then(function(){return api(b,1);});throw e;});}
+
+  var current=baked;
+  var cache=lsGet(K_CACHE), draft=lsGet(K_DRAFT);
+  if(cache&&typeof cache.md==='string'){current=cache.md;remoteV=cache.v||0;}
+  if(draft&&typeof draft.md==='string'&&(draft.t||0)>remoteV){current=draft.md;draftT=draft.t||0;}
+  paint(current);
+
+  // 拉云端独立字段（只取 supplychain.md，不覆盖其它字段）
+  api({action:'read'}).then(function(j){
+    if(!j||!j.ok||!j.content||!j.content.data)return;
+    var md=j.content.data[KEY];
+    if(typeof md!=='string')return;
+    var v=j.content.v||0;
+    if(v<=draftT||v<=remoteV||editing)return;
+    current=md;remoteV=v;paint(current);
+    lsSet(K_CACHE,{md:md,v:v});
+  }).catch(function(){});
+
+  function autoDraft(){
+    if(!editing)return;
+    clearTimeout(autoDraft.t);
+    autoDraft.t=setTimeout(function(){
+      draftT=Date.now();
+      lsSet(K_DRAFT,{md:ta.value,t:draftT});
+      stat('有未发布的改动');
+    },700);
+  }
+  function buildBar(){
+    var bar=document.createElement('div');bar.className='ed-bar ed-only';bar.id='edBar';
+    bar.innerHTML='<span class="st">编辑中 · <b id="edStat">未发布</b></span>'+
+      '<button class="pri" id="edSave">保存并发布</button><button id="edDraft">暂存草稿</button>'+
+      '<button id="edReset">撤销改动</button><button id="edExport">导出 Markdown</button>'+
+      '<span class="spacer"></span><button id="edExit">退出编辑</button>';
+    document.body.insertBefore(bar,document.querySelector('main'));
+    statEl=document.getElementById('edStat');btnSave=document.getElementById('edSave');
+    document.getElementById('edSave').addEventListener('click',publish);
+    document.getElementById('edDraft').addEventListener('click',draftSave);
+    document.getElementById('edReset').addEventListener('click',resetEd);
+    document.getElementById('edExport').addEventListener('click',exportMd);
+    document.getElementById('edExit').addEventListener('click',exitEd);
+  }
+  function enter(){
+    editing=true;body.classList.add('editing');
+    if(!document.getElementById('edBar'))buildBar();
+    stat('可以改了');
+    document.querySelector('#note .sec-h .hint').textContent='左侧改 Markdown，右侧实时预览';
+    var wrap=document.createElement('div');wrap.className='edit-wrap';
+    var left=document.createElement('div');
+    left.innerHTML='<div class="edit-label">Markdown 源码</div>';
+    ta=document.createElement('textarea');ta.value=current;ta.spellcheck=false;left.appendChild(ta);
+    var right=document.createElement('div');
+    right.innerHTML='<div class="edit-label">实时预览</div>';
+    preview=document.createElement('div');preview.className='edit-preview';preview.innerHTML='<article class="md" id="mdPreview"></article>';
+    right.appendChild(preview);
+    wrap.appendChild(left);wrap.appendChild(right);
+    noteEl.parentNode.insertBefore(wrap,noteEl);
+    noteEl.style.display='none';
+    ta.addEventListener('input',function(){
+      dirty=true;stat('未发布');autoDraft();
+      document.getElementById('mdPreview').innerHTML=render(ta.value);
+    });
+    document.getElementById('mdPreview').innerHTML=render(current);
+    toast('可直接修改左侧 Markdown · 右侧实时预览 · 改完按「保存并发布」');
+    restoreDraft();
+  }
+  function exitEd(){
+    if(dirty&&!confirm('还有改动未发布，确定退出吗？（已自动暂存在本机）'))return;
+    editing=false;body.classList.remove('editing');
+    var wrap=document.querySelector('.edit-wrap');if(wrap)wrap.remove();
+    noteEl.style.display='';paint(current);
+    document.querySelector('#note .sec-h .hint').textContent='全文照搬 · 一字未改 · 支持在线编辑';
+  }
+  function fullData(){
+    return api({action:'read'}).then(function(j){
+      var doc=(j&&j.content)||{};
+      var data=doc.data||{};
+      data[KEY]=ta.value;
+      return {data:data,ver:doc.ver||VER};
+    });
+  }
+  function publish(){
+    if(!ta)return;btnSave.disabled=true;stat('正在发布…');
+    fullData().then(function(p){
+      return api({action:'save',pass:PASS,ver:p.ver,data:p.data});
+    }).then(function(j){
+      if(!j||!j.ok)throw new Error((j&&j.error)||'服务端拒绝');
+      dirty=false;draftT=j.v||Date.now();remoteV=draftT;
+      current=ta.value;
+      lsSet(K_DRAFT,{md:current,t:draftT});lsSet(K_CACHE,{md:current,v:remoteV});
+      stat('已上线');toast('已发布 · 所有访客刷新即可看到');
+    }).catch(function(e){stat('未发布');toast('发布失败：'+(e.message||'网络异常'));})
+      .then(function(){btnSave.disabled=false;});
+  }
+  function draftSave(){
+    fullData().then(function(p){return api({action:'draft',pass:PASS,ver:p.ver,data:p.data});})
+      .then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'服务端拒绝');
+        draftT=j.v||Date.now();lsSet(K_DRAFT,{md:ta.value,t:draftT});stat('已暂存');toast('已暂存草稿 · 访客看不到');})
+      .catch(function(e){toast('暂存失败：'+(e.message||'网络异常'));});
+  }
+  function restoreDraft(){
+    api({action:'read-draft',pass:PASS}).then(function(j){
+      if(!j||!j.ok||!j.content||!j.content.data)return;
+      var md=j.content.data[KEY];if(typeof md!=='string')return;
+      var v=j.content.v||0;if(v<=draftT||v<=remoteV)return;
+      ta.value=md;document.getElementById('mdPreview').innerHTML=render(md);draftT=v;stat('已恢复暂存草稿');
+      toast('已恢复上次暂存的草稿 · 确认后按「保存并发布」');
+    }).catch(function(){});
+  }
+  function resetEd(){
+    lsSet(K_DRAFT,null);draftT=0;
+    var c=lsGet(K_CACHE);
+    var md=c&&typeof c.md==='string'?c.md:baked;
+    ta.value=md;document.getElementById('mdPreview').innerHTML=render(md);dirty=false;stat('已回到线上版本');
+  }
+  function exportMd(){
+    var blob=new Blob([ta.value],{type:'text/markdown;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='liubaohong-supplychain.md';
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);
+  }
+  function openDlg(){passInp.value='';errEl.textContent='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(function(){passInp.focus();},60);}
+  function tryPass(){
+    var v=passInp.value;if(!v){errEl.textContent='请输入密码';return;}
+    errEl.textContent='校验中…';
+    api({action:'auth',pass:v}).then(function(j){
+      if(j&&j.ok){PASS=v;try{localStorage.setItem(K_PASS,v);}catch(e){};dlg.close();enter();}
+      else errEl.textContent=(j&&j.error)||'密码不正确';
+    }).catch(function(){errEl.textContent='连不上发布服务，请检查网络';});
+  }
+  document.getElementById('edOpen').addEventListener('click',function(e){e.preventDefault();openDlg();});
+  document.getElementById('edCancel').addEventListener('click',function(){dlg.close();});
+  document.getElementById('edOk').addEventListener('click',tryPass);
+  passInp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tryPass();}});
+})();
+</script>
+</body>
+</html>

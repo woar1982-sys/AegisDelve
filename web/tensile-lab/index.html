@@ -1,0 +1,351 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>材料的极限 · 拉伸试验虚拟实验台</title><link rel="canonical" href="https://aegisdelve.com/tensile-lab/"><style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--orange:#cb7136;--purple:#8271a1;--red:#a34e3e;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--font)}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:8px 12px;min-height:37px}button:hover{background:var(--light)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}button.primary:hover{background:var(--teal-dark)}button.ghost{background:transparent;border-color:var(--line);color:#526c5c}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c98a;outline-offset:2px}a{color:var(--teal)}
+.app-header{max-width:1700px;margin:auto;padding:22px 26px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}h1{font-family:serif;font-size:30px;line-height:1.3;margin:6px 0 5px}.sub{color:var(--muted);font-size:12.5px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--teal);background:var(--light)}
+nav.tabs{max-width:1700px;margin:auto;padding:0 26px;display:flex;gap:6px;border-bottom:1px solid var(--line)}nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 16px;min-height:0}nav.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+main{max-width:1700px;margin:auto;padding:18px 26px 40px}.tab-panel{display:none}.tab-panel.active{display:block}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px}.side,.stage{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.panel h2{font-size:15px;margin:0 0 11px}.panel h2 .num{font-size:11px;color:var(--teal);letter-spacing:1px;margin-right:7px}h3{font-size:13px;margin:0 0 7px}.hint{color:var(--muted);font-size:11.5px}.notice{background:#fbf4e8;border:1px solid #eddfc4;color:#715a2e;border-radius:8px;padding:9px 11px;font-size:11.5px}label{display:block;font-size:12px;margin-top:11px}label:first-child{margin-top:0}select,input[type=number]{width:100%;border:1px solid #d1ddd5;border-radius:7px;background:#fbfcfa;color:var(--ink);padding:8px 10px;min-height:37px}input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0}.rangehead{display:flex;justify-content:space-between;gap:8px}.rangehead output{font-variant-numeric:tabular-nums;font-weight:650}.limits{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.tight{gap:5px}
+.seg{display:flex;gap:4px;background:#f2f6f2;border:1px solid var(--line);border-radius:8px;padding:3px}.seg button{border:0;background:transparent;padding:6px 9px;min-height:0;font-size:12px;border-radius:6px;color:var(--muted)}.seg button.active{background:#fff;color:var(--teal);font-weight:600;border:1px solid var(--line)}
+.lead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.readout{background:#f7faf6;border:1px solid var(--line);border-radius:9px;padding:9px 11px}.readout .k{font-size:10.5px;color:var(--muted)}.readout .v{font-size:19px;font-variant-numeric:tabular-nums;font-weight:650;margin-top:2px}.readout .u{font-size:10px;color:var(--muted);font-weight:400}#specimen{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px;background:#fbfcfa}
+canvas{display:block;width:100%}#chart{height:360px}#mesh-canvas,#atom-canvas{height:290px}#quiz-chart{height:370px}.chart-note{margin-top:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lattice-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px}.metric .k{font-size:11px;color:var(--muted)}.metric .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:3px}.metric .u{font-size:10.5px;color:var(--muted)}.metric .d{font-size:10.5px;color:var(--muted);margin-top:4px}
+.playback{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.playback input[type=range]{flex:1;min-width:140px}.step-buttons{display:flex;gap:5px;flex-wrap:wrap}.step-buttons button{font-size:11px;padding:5px 9px;min-height:0}
+.quizwrap{max-width:1000px;margin:auto;display:flex;flex-direction:column;gap:14px}.quizhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.feedback{border-radius:8px;padding:11px 13px;font-size:12.5px;margin-top:10px}.feedback.ok{background:var(--light);border:1px solid #bfe0cd;color:var(--teal-dark)}.feedback.no{background:#fdf0ec;border:1px solid #f0cabc;color:#8c422f}.feedback.info{background:#f3f6fa;border:1px solid #d7e2ee;color:#3d5873}
+details.panel{margin-top:14px}details summary{cursor:pointer;font-weight:600;color:var(--teal)}details[open] summary{margin-bottom:11px}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8f5;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12px}ul{margin:8px 0;padding-left:20px}li{margin:5px 0}#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#243b33;color:#fff;padding:9px 16px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:99}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font:12.5px/1 var(--font);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--line)}
+footer{max-width:1700px;margin:auto;padding:0 26px 70px;color:var(--muted);font-size:11px}
+@media(max-width:1180px){.layout{grid-template-columns:255px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.readouts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.app-header{align-items:flex-start;flex-direction:column}h1{font-size:25px}.readouts{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="app-header"><div><div class="eyebrow">MATERIAL MECHANICS / LAB</div><h1>材料的极限 · 拉伸试验虚拟实验台</h1><div class="sub">从试样变形到应力—应变曲线，再看到晶格里的那一步滑移</div></div><div style="text-align:right"><span class="badge">定性教学模型 · 非工程判据</span><div class="sub" style="margin-top:7px">全部计算在本地浏览器完成 · 可离线运行</div></div></header>
+<nav class="tabs"><button class="active" data-tab="lab">实验台</button><button data-tab="quiz">小测 · 找关键点</button><button data-tab="model">模型与边界</button></nav>
+<main>
+<section class="tab-panel active" id="tab-lab"><div class="layout">
+<aside class="side">
+<section class="panel"><h2><span class="num">01</span>选一块材料</h2><label>材料预设<select id="material"></select></label><p class="hint" id="mat-note"></p><div class="notice" id="mat-bound"></div></section>
+<section class="panel"><h2><span class="num">02</span>试件与尺寸</h2><div class="seg" id="shape-seg"><button data-shape="round" class="active">圆棒</button><button data-shape="flat">板状</button></div><div id="dim-round"><label>直径 d<input id="d" type="number" min="3" max="30" step="0.5" value="10"></label></div><div id="dim-flat" hidden><div class="grid2"><label>宽度 b<input id="b" type="number" min="3" max="40" step="0.5" value="12"></label><label>厚度 t<input id="t" type="number" min="1" max="12" step="0.5" value="4"></label></div></div><label>标距 L₀<div class="rangehead"><span>比例试样参考 L₀ ≈ 5d 或 5.65√A₀</span></div><input id="L0" type="number" min="10" max="200" step="1" value="50"></label><p class="hint" id="area-note"></p></section>
+<section class="panel"><h2><span class="num">03</span>加载与显示</h2><div class="seg" id="mode-seg"><button data-mode="manual" class="active">手动拖动</button><button data-mode="auto">自动加载</button></div><label>加载应变 ε<div class="rangehead"><span>当前应变</span><output id="out-eps">0.0%</output></div><input id="scrub" type="range" min="0" max="1000" value="0"><div class="limits"><span>0</span><span id="limit-eps">断裂应变</span></div></label><label>形变显示倍率<div class="rangehead"><span>仅放大视觉变形</span><output id="out-mag">×6</output></div><input id="mag" type="range" min="1" max="12" step="1" value="6"></label><div class="row" style="margin-top:11px"><button class="primary" id="play">▶ 开始加载</button><button id="reset">↺ 复位</button></div><div class="step-buttons" style="margin-top:8px" id="jumps"></div></section>
+<section class="panel"><h2>读一读这张图</h2><p class="hint">弹性段斜率是刚度；屈服点之后变形不再完全恢复；最高点是抗拉强度，也是颈缩起点；工程应力在颈缩段下降，不代表材料真的变弱。点曲线或拖动滑块，四个视图会一起定位。</p></section>
+</aside>
+<div class="stage">
+<section class="panel"><div class="lead"><div><h2><span class="num">04</span>试样与试验机</h2><div class="sub" id="phase-label">未加载</div></div><div class="seg" id="stress-seg"><button data-stress="eng" class="active">工程应力</button><button data-stress="true">真实应力</button></div></div><div class="readouts"><div class="readout"><div class="k">载荷 F</div><div class="v" id="ro-F">0.00<span class="u"> kN</span></div></div><div class="readout"><div class="k">延伸 ΔL</div><div class="v" id="ro-dL">0.00<span class="u"> mm</span></div></div><div class="readout"><div class="k" id="k-s">工程应力 σe</div><div class="v" id="ro-s">0.0<span class="u"> MPa</span></div></div><div class="readout"><div class="k" id="k-e">工程应变 εe</div><div class="v" id="ro-e">0.0<span class="u"> %</span></div></div></div><svg id="specimen" viewBox="0 0 900 250" role="img" aria-label="拉伸试样加载过程示意"><defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e9e2"/><stop offset="0.5" stop-color="#c4cec3"/><stop offset="1" stop-color="#dce4da"/></linearGradient><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#a34e3e" stroke-width="1.6"/></marker></defs><g id="specimen-dyn"></g></svg><div class="legend"><span><i style="background:#c4cec3"></i>试样 / 夹持段</span><span><i style="background:#a34e3e"></i>载荷方向</span><span id="specimen-note"></span></div></section>
+<section class="panel"><h2><span class="num">05</span>应力—应变曲线</h2><canvas id="chart" aria-label="应力应变曲线"></canvas><div class="legend" id="chart-legend" style="margin-top:2px"><span id="legend-guide"><i style="background:#cb7136"></i>教材示意（理想化）</span><span><i style="background:#15715c"></i>实际拟合曲线</span><span><i style="background:#a34e3e"></i>当前加载点</span></div><div class="row" style="margin-top:9px"><div class="seg" id="curve-mode"><button data-curve="eng" class="active">工程 σe–εe</button><button data-curve="true">真实 σt–εt</button></div><div class="seg" id="guide-seg"><button data-guide="on" class="active">叠加教材示意</button><button data-guide="off">仅实际曲线</button></div><button class="ghost" id="export-csv">导出曲线 CSV</button><span class="hint" id="chart-hint"></span></div><p class="hint chart-note" id="chart-note"></p></section>
+<section class="panel"><div class="lattice-head"><h2 style="margin:0"><span class="num">06</span>微观视图 · 位移与滑移</h2><div class="seg" id="lattice-seg"><button data-view="mesh" class="active">有限元式网格</button><button data-view="atom">原子晶格</button></div></div><div class="grid2"><div><h3 id="mesh-title">连续介质网格 · 位移场示意</h3><canvas id="mesh-canvas" aria-label="网格位移场示意"></canvas><div class="legend"><span><i style="background:#e1f5ee"></i>小位移</span><span><i style="background:#cb7136"></i>中</span><span><i style="background:#a34e3e"></i>大位移 / 颈缩集中</span></div></div><div><h3 id="atom-title">晶格 · 位错滑移示意</h3><canvas id="atom-canvas" aria-label="晶格滑移示意"></canvas><div class="legend"><span><i style="background:#15715c" id="atom-dot"></i><span id="atom-type">BCC</span></span><span id="atom-hint">弹性：原子间距均匀变化</span></div></div></div><p class="hint" style="margin-top:9px" id="lattice-note"></p></section>
+<div class="metrics" id="metrics"></div>
+</div></div></section>
+<section class="tab-panel" id="tab-quiz"><div class="quizwrap"><section class="panel"><div class="quizhead"><div><div class="eyebrow">QUICK CHECK</div><h2 style="margin:4px 0 0">在曲线上点出关键点</h2><p class="hint" style="margin:3px 0 0">题目固定使用 Q235 低碳钢的工程应力曲线。用鼠标或手指点击曲线的对应位置。</p></div><div style="text-align:right"><div class="badge" id="quiz-score">得分 0 / 3</div><div class="hint" id="quiz-progress" style="margin-top:5px"></div></div></div><canvas id="quiz-chart" aria-label="关键点小测曲线"></canvas><div id="quiz-feedback" class="feedback info">读题后，在曲线上点击你认为的位置。</div><div class="row" style="margin-top:12px"><button class="primary" id="quiz-next">下一题 →</button><button id="quiz-skip">跳过并讲解</button><button id="quiz-restart">重新开始</button></div></section><section class="panel"><h2>为什么是这些点</h2><p class="hint">屈服点标记永久变形的开始；颈缩起点对应工程应力的最大值（抗拉强度）；断裂点是试样失去承载的位置。工程应力用初始截面积 A₀，所以颈缩后曲线下降；真实应力用瞬时截面积，仍然继续上升。</p></section></div></section>
+<section class="tab-panel" id="tab-model"><div class="quizwrap"><section class="panel"><h2>模型在算什么</h2><p>这是一套<strong>分段拟合的教学本构</strong>，用教科书典型值构造曲线，不是材料的实测数据，也不是有限元求解或分子动力学计算。</p><ul><li>弹性段：<span class="formula">σ = E·ε</span>，比例极限后进入屈服。</li><li>屈服平台（Q235）：上屈服 → 下屈服 → 吕德斯平台，平台段应力近似不变而应变增加。</li><li>强化段：按幂律形状从屈服强度上升到抗拉强度 <span class="formula">σb</span>。</li><li>颈缩段：工程应力按下降曲线至断裂，<span class="formula">σe = F/A₀</span>；真实应力用 <span class="formula">σt = σe(1+εe)</span>、<span class="formula">εt = ln(1+εe)</span> 换算，颈缩后的真应力为估算。</li><li>两条曲线：<strong>教材示意</strong>（橙色虚线）按教科书典型画法理想化——弹性画成直线、屈服平台拉平拉长、强化与颈缩平滑衔接，并标出四个阶段，用来建立概念；<strong>实际拟合</strong>（绿色实线）保留上/下屈服跌落、幂律强化与颈缩下降，贴近试验记录的样子。两者用同一材料的典型值与同一坐标轴，只差在理想化程度，可点「叠加教材示意 / 仅实际曲线」对照。</li><li>载荷与延伸：<span class="formula">F = σ·A₀</span>，<span class="formula">ΔL = ε·L₀</span>。改变尺寸会改变 F 与 ΔL，<strong>不会改变 σ–ε 曲线</strong>——这是材料属性与构件响应的区别。</li></ul></section>
+<section class="panel"><h2>边界与未建模项</h2><div class="notice">本作品为定性教学演示。数值为典型值，不能用于选材、验收、工艺判定或结构设计。</div><ul><li>未建模：应变率与温度效应、各向异性、包辛格效应、残余应力、真实断口三维形貌、夹头与试样端部效应。</li><li>屈服判据：铝合金与纯铜采用 0.2% 条件屈服强度，属于教学近似；灰铸铁为脆性材料，几乎无塑性段，断口按平齐处理。</li><li>网格视图是几何位移的可视化：用连续位移场拉伸网格并按位移量着色，不是有限元求解，不输出应力云图数值。</li><li>原子视图是示意：弹性阶段均匀改变间距，屈服后用一条滑移面上的台阶表示位错运动；原子数、晶格取向、位错密度都不对应真实尺度。</li><li>韧性（曲线下面积）按工程应力曲线数值积分，是教学估算值，不是标准试验报告值。</li></ul></section>
+<section class="panel"><h2>资料来源与延伸阅读</h2><ul><li><a href="https://www.sy.uestc.edu.cn/cn/article/pdf/preview/10.12179/1672-4550.20260198.pdf" target="_blank" rel="noreferrer">《实验科学与技术》· GenAI 赋能材料基本变形虚拟实验教学设计</a>：材料/截面/标距可调、四阶段曲线与断口对比。</li><li><a href="https://icourseware.icourse163.org/assets/demos/material-tensile.html" target="_blank" rel="noreferrer">中国大学 MOOC · 万能试验机拉伸实验</a>：曲线关键点判读互动。</li><li><a href="https://www.mechsimulator.com/tools/utm-testing/" target="_blank" rel="noreferrer">MechSimulator · UTM Testing Simulator</a>：结果指标与韧/脆对比的组织方式。</li><li><a href="https://novasolver.jp/zh/tools/tensile-test.html" target="_blank" rel="noreferrer">NovaSolver · 拉伸试验模拟器</a>：工程/真实应力转换与 Hollomon 幂律说明。</li><li><a href="https://novasolver.jp/zh/tools/crystal-deformation.html" target="_blank" rel="noreferrer">NovaSolver · 晶格变形模拟器</a>：弹簧—质点模型演示弹性变形到位错滑移。</li><li><a href="https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?courseId=240629590&knowledgeId=814838233" target="_blank" rel="noreferrer">材料科学基础 · 单晶体的塑性变形</a>：滑移、滑移系与刃位错的教学图示。</li></ul><p class="hint">资料链接需联网打开；本页实验、图表与动画全部离线运行。图示为教学重绘，不是资料中的实验曲线。</p></section></div></section>
+</main><footer>拉伸试验虚拟实验台 · v1.1 · 2026　/　看得见曲线，也想得见晶格里那一步</footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a><div id="toast" aria-live="polite"></div>
+<script>
+'use strict';
+function tensileLab(){
+/* ---------- 基础工具 ---------- */
+var $=function(id){return document.getElementById(id)},
+    clamp=function(v,a,b){return Math.max(a,Math.min(b,v))},
+    fmt=function(v,d){if(d===undefined)d=1;return isFinite(v)?Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'};
+
+/* ---------- 材料数据（教科书典型值，教学用） ---------- */
+var MATERIALS={
+  q235:{name:'Q235 低碳钢',short:'Q235',E:200000,ys:235,uts:400,A:26,Z:55,nu:0.30,lattice:'BCC',plateau:true,lueders:0.020,eu:0.18,color:'#15715c',frac:0.62,note:'典型塑性材料：明显屈服平台，断前大幅缩颈，断口呈杯锥状。',bound:'屈服平台长度、上下屈服差为教学设定，不是该牌号保证值。'},
+  steel45:{name:'45 钢',short:'45钢',E:210000,ys:355,uts:600,A:16,Z:40,nu:0.30,lattice:'BCC',plateau:false,eu:0.12,color:'#b4662f',frac:0.55,note:'中碳钢：屈服后强化段明显，塑性与断面收缩率低于低碳钢。',bound:'不同热处理状态差别很大；此处取正火态典型教学值。'},
+  al6061:{name:'6061-T6 铝合金',short:'铝合金',E:69000,ys:276,uts:310,A:12,Z:25,nu:0.33,lattice:'FCC',plateau:false,eu:0.09,color:'#7a6aa0',frac:0.70,note:'无明显屈服平台，工程上采用 0.2% 条件屈服强度 σ₀.₂。',bound:'未模拟包辛格效应与各向异性；σ₀.₂ 位置为教学近似。'},
+  cu:{name:'T2 纯铜（退火）',short:'纯铜',E:110000,ys:70,uts:220,A:45,Z:70,nu:0.34,lattice:'FCC',plateau:false,eu:0.28,color:'#a96b3e',frac:0.60,note:'延展性极好：断裂应变大，颈缩过程长，断面收缩显著。',bound:'退火态典型值；冷加工态的强度与塑性明显不同。'},
+  iron:{name:'HT200 灰铸铁',short:'灰铸铁',E:110000,ys:null,uts:200,A:0.5,Z:0.5,nu:0.25,lattice:'BCC',brittle:true,eu:0.005,color:'#8a8f96',frac:1,note:'脆性材料：几乎无塑性段，曲线短而陡，断口接近平齐。',bound:'抗拉强度受壁厚与缺陷影响大，不预测断裂位置或强度离散性。'}
+};
+var NECK_N={q235:0.35,steel45:0.28,al6061:0.15,cu:0.35,iron:0};
+var state={material:'q235',shape:'round',d:10,b:12,t:4,L0:50,mag:6,mode:'manual',eps:0,playing:false,curve:'eng',view:'mesh',guide:true,quiz:{i:0,score:0,answered:false}};
+var epoch=0,toastTimer=0,mainX=null,quizX=null;
+
+function toast(msg){var el=$('toast');el.textContent=msg;el.className='show';clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.className=''},2300)}
+function safe(fn){return function(){try{fn.apply(this,arguments)}catch(err){state.playing=false;epoch++;console.error(err);toast('发生错误：'+(err&&err.message||err))}}}
+function dmat(){var m=MATERIALS[state.material],ef=m.A/100,ee=(m.brittle?m.uts:m.ys)/m.E;return Object.assign({},m,{ee:ee,ef:ef,eu:m.brittle?ef:Math.min(m.eu,ef*0.94),epEnd:m.plateau?m.ys*1.05/m.E+0.0015+m.lueders:ee,eeUpper:m.plateau?m.ys*1.05/m.E:ee,neckN:NECK_N[state.material]||0.3})}
+function stressEng(d,e){
+  if(e<=0)return 0;
+  if(e>=d.ef)return d.uts*d.frac;
+  if(d.brittle){var t=clamp(e/d.ef,0,1);return d.uts*(1-Math.pow(1-t,2.2))}
+  var elim=d.plateau?d.eeUpper:d.ee;
+  if(e<=elim)return d.E*e;
+  if(d.plateau){
+    var drop=d.eeUpper+0.0015;
+    if(e<=drop){var p=clamp((e-d.eeUpper)/(drop-d.eeUpper),0,1);return d.ys*1.05+(d.ys-d.ys*1.05)*p}
+    if(e<=d.epEnd)return d.ys;
+    if(e<=d.eu){var p2=clamp((e-d.epEnd)/(d.eu-d.epEnd),0,1);return d.ys+(d.uts-d.ys)*Math.pow(p2,0.62)}
+  }else if(e<=d.eu){var p3=clamp((e-d.ee)/(d.eu-d.ee),0,1);return d.ys+(d.uts-d.ys)*Math.pow(p3,0.62)}
+  var t2=clamp((e-d.eu)/(d.ef-d.eu),0,1);
+  return d.uts*(1-(1-d.frac)*Math.pow(t2,1.7));
+}
+function stressTrue(d,e,s){var et=Math.log(1+e);if(e<=d.eu||d.brittle)return s*(1+e);var etu=Math.log(1+d.eu);return d.uts*(1+d.eu)*Math.pow(et/etu,d.neckN)}
+/* ---------- 教材示意曲线：教科书典型形状，理想化、平台明显、阶段分明 ---------- */
+function textbookPEnd(d){var ey=d.plateau?d.ys/d.E:0;return d.plateau?Math.min(ey+0.06+Math.min(0.03,d.lueders*1.5),d.eu*0.42):ey}
+function textbookStress(d,e){
+  if(e<=0)return 0;
+  if(d.brittle){var tb=clamp(e/d.ef,0,1);return d.uts*Math.pow(tb,0.78)}
+  var ey=d.ys/d.E,pe=textbookPEnd(d);
+  if(e<=ey)return d.E*e;
+  if(e<=d.eu){
+    var p=d.plateau?(e<=pe?0:clamp((e-pe)/(d.eu-pe),0,1)):clamp((e-ey)/(d.eu-ey),0,1);
+    return d.ys+(d.uts-d.ys)*Math.pow(p,d.plateau?0.85:0.62);
+  }
+  var t1=clamp((e-d.eu)/(d.ef-d.eu),0,1);
+  return d.uts*(1-(1-d.frac*0.92)*Math.pow(t1,1.25));
+}
+function textbookSegments(d){
+  var ey=d.ys/d.E,pe=textbookPEnd(d);
+  if(d.brittle)return[{name:'弹性至脆断',a:0,b:d.ef}];
+  if(!d.plateau)return[{name:'弹性',a:0,b:ey},{name:'弹塑性强化',a:ey,b:d.eu},{name:'颈缩',a:d.eu,b:d.ef}];
+  return[{name:'弹性',a:0,b:ey},{name:'屈服平台',a:ey,b:pe},{name:'强化',a:pe,b:d.eu},{name:'颈缩',a:d.eu,b:d.ef}];
+}
+function area0(){return state.shape==='round'?Math.PI*state.d*state.d/4:state.b*state.t}
+function stateAt(e){
+  var d=dmat(),s=stressEng(d,e),A0=area0(),neck=e<=d.eu?0:clamp((e-d.eu)/(d.ef-d.eu),0,1),phase='未加载';
+  if(e>0&&e<=d.eeUpper)phase='弹性阶段';else if(d.plateau&&e<=d.epEnd)phase='屈服阶段 · 吕德斯平台';else if(e<=d.eu)phase=d.brittle?'弹性至脆断':'强化阶段';else if(e<d.ef)phase='颈缩阶段';else if(e>=d.ef)phase='断裂';
+  return{d:d,s:s,st:stressTrue(d,e,s),e:e,A0:A0,F:s*A0,dL:e*state.L0,neck:neck,plastic:clamp((e-d.ee)/(d.ef-d.ee),0,1),phase:phase};
+}
+function curvePoints(d,mode,n){var out=[];for(var i=0;i<=n;i++){var e=d.ef*i/n,s=stressEng(d,e);out.push({e:e,s:mode==='true'?stressTrue(d,e,s):s})}return out}
+function keyPoints(d,mode){
+  var cv=function(e,s){return mode==='true'?{e:Math.log(1+e),s:stressTrue(d,e,s)}:{e:e,s:s}},out=[];
+  if(d.plateau)out.push(Object.assign(cv(d.eeUpper,d.ys*1.05),{label:'上屈服',dy:-16}));
+  out.push(Object.assign(cv(d.plateau?d.eeUpper+0.0015:d.ee,d.ys),{label:d.brittle?'脆断强度':d.plateau?'下屈服 σs':'σ₀.₂ 条件屈服',dy:d.plateau?20:-16}));
+  out.push(Object.assign(cv(d.eu,d.uts),{label:'σb · 颈缩起点',dy:-16}));
+  out.push(Object.assign(cv(d.ef,d.uts*d.frac),{label:'断裂点',dy:20}));
+  return out;
+}
+function prep(canvas){
+  var r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),
+      w=Math.max(280,Math.round(r.width||canvas.clientWidth||600)),h=Math.max(180,Math.round(r.height||canvas.clientHeight||300));
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  var ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  return{ctx:ctx,w:w,h:h};
+}
+/* ---------- 曲线绘制 ---------- */
+function drawCurve(canvas,opt){
+  opt=opt||{};var d=dmat(),mode=opt.mode||'eng',P=prep(canvas),ctx=P.ctx,w=P.w,h=P.h,
+      pts=curvePoints(mode==='true'?d:d,mode,240),L=62,R=22,T=26,B=46,
+      eMax=(mode==='true'?Math.log(1+d.ef):d.ef)*1.06,
+      yMax=Math.max.apply(null,pts.map(function(p){return p.s}))*1.14||100;
+  var X=function(e){return L+(w-R-L)*clamp(e/eMax,0,1)},Y=function(s){return h-B-(h-B-T)*clamp(s/yMax,0,1)};
+  ctx.font='12px '+getComputedStyle(document.body).fontFamily;ctx.lineWidth=1;ctx.strokeStyle='#e6ede5';ctx.fillStyle='#708278';
+  for(var i=0;i<=5;i++){var yy=T+(h-B-T)*i/5,ss=yMax*(1-i/5);ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(w-R,yy);ctx.stroke();ctx.textAlign='right';ctx.fillText(fmt(ss,0),L-9,yy+4)}
+  for(var j=0;j<=5;j++){var xx=L+(w-R-L)*j/5,vv=eMax*j/5*100;ctx.textAlign='center';ctx.fillText(fmt(vv,vv<1?1:0)+'%',xx,h-B+18)}
+  ctx.textAlign='left';ctx.fillStyle='#526c61';ctx.fillText(mode==='true'?'真实应力 σt / MPa':'工程应力 σe / MPa',L,15);
+  ctx.textAlign='right';ctx.fillText(mode==='true'?'真实应变 εt / %':'工程应变 εe / %',w-R,h-6);
+  ctx.beginPath();ctx.moveTo(X(0),Y(0));for(var k=0;k<pts.length;k++)ctx.lineTo(X(pts[k].e),Y(pts[k].s));ctx.lineTo(X(pts[pts.length-1].e),Y(0));ctx.closePath();ctx.fillStyle='rgba(21,113,92,.07)';ctx.fill();
+  if(state.guide&&!opt.noGuide){
+    var gpts=[],gi,ge,gs;
+    for(gi=0;gi<=240;gi++){ge=d.ef*gi/240;gs=textbookStress(d,ge);gpts.push({e:mode==='true'?Math.log(1+ge):ge,s:mode==='true'?gs*(1+ge):gs})}
+    ctx.strokeStyle='#cb7136';ctx.lineWidth=2.3;ctx.setLineDash([7,4]);ctx.lineJoin='round';
+    ctx.beginPath();gpts.forEach(function(p,i){i?ctx.lineTo(X(p.e),Y(p.s)):ctx.moveTo(X(p.e),Y(p.s))});ctx.stroke();ctx.setLineDash([]);ctx.lineJoin='miter';
+    ctx.font='10.5px '+getComputedStyle(document.body).fontFamily;
+    textbookSegments(d).forEach(function(seg){
+      var mid=(seg.a+seg.b)/2,ex=mode==='true'?Math.log(1+mid):mid,px=X(ex),es=textbookStress(d,mid),py=Y(mode==='true'?es*(1+mid):es),ly=Math.max(T+13,py-15);
+      ctx.strokeStyle='#d9b18c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py-3);ctx.lineTo(px,ly+4);ctx.stroke();
+      ctx.fillStyle='#a86a34';ctx.textAlign='left';ctx.fillText(seg.name,px+4,ly);
+    });
+  }
+  ctx.setLineDash([5,5]);ctx.strokeStyle='#c3d2c5';ctx.lineWidth=1.4;ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(X(p.e),Y(p.s)):ctx.moveTo(X(p.e),Y(p.s))});ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#15715c';ctx.lineWidth=2.6;ctx.beginPath();var first=true;
+  for(var q=0;q<pts.length;q++){if(pts[q].e>state.eps+0.000001)break;if(first){ctx.moveTo(X(pts[q].e),Y(pts[q].s));first=false}else ctx.lineTo(X(pts[q].e),Y(pts[q].s))}
+  if(first)ctx.moveTo(X(0),Y(0));var ce=clamp(state.eps,0,d.ef),cs=stressEng(d,ce);ctx.lineTo(X(mode==='true'?Math.log(1+ce):ce),Y(mode==='true'?stressTrue(d,ce,cs):cs));ctx.stroke();
+  if(!opt.noCurrent){
+    var curE=mode==='true'?Math.log(1+state.eps):state.eps,cy=mode==='true'?stressTrue(d,state.eps,stressEng(d,state.eps)):stressEng(d,state.eps);
+    ctx.strokeStyle='#a34e3e';ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(curE),T);ctx.lineTo(X(curE),h-B);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(X(curE),Y(cy),6,0,Math.PI*2);ctx.fillStyle='#cb7136';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  }
+  if(opt.markerE!==undefined&&opt.markerE!==null){var mE=mode==='true'?Math.log(1+opt.markerE):opt.markerE,mS=stressEng(d,opt.markerE);if(mode==='true')mS=stressTrue(d,opt.markerE,mS);ctx.beginPath();ctx.arc(X(mE),Y(mS),11,0,Math.PI*2);ctx.strokeStyle='#8271a1';ctx.lineWidth=2;ctx.stroke()}
+  if(!opt.noKeys){keyPoints(d,mode).forEach(function(k,i){var kx=X(k.e),ky=Y(k.s);ctx.beginPath();ctx.arc(kx,ky,4.5,0,Math.PI*2);ctx.fillStyle=i===0&&d.plateau?'#8271a1':'#15715c';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#345d4b';ctx.textAlign=kx>w-155?'right':'left';ctx.fillText(k.label,kx+(kx>w-155?-8:8),clamp(ky+k.dy,T+11,h-B-6))})}
+  canvas.setAttribute('aria-label',(mode==='true'?'真实':'工程')+'应力应变曲线，当前应变'+fmt(state.eps*100,2)+'%，当前应力'+fmt(stressEng(d,state.eps),1)+'兆帕');
+  return function(clientX){var r=canvas.getBoundingClientRect(),px=clientX-r.left,frac=clamp((px-L)/(w-R-L),0,1),ev=frac*eMax;return mode==='true'?Math.expm1(ev):ev};
+}
+/* ---------- 试样视图 ---------- */
+function renderSpecimen(){
+  var st=stateAt(state.eps),d=st.d,vis=Math.min(state.eps*state.mag,0.9),cx=450,span=240*(1+vis),xL=cx-span/2,xR=cx+span/2,h0=11*(1-0.28*vis),broken=state.eps>=d.ef&&state.eps>0;
+  var half=function(u){return h0*(1-0.72*st.neck*Math.exp(-Math.pow(u/0.32,2)))};
+  var outline=function(x1,x2){var N=32,top=[],bot=[];for(var i=0;i<=N;i++){var u=-1+2*i/N,x=x1+(x2-x1)*i/N,hh=half(u);top.push(x.toFixed(1)+' '+(125-hh).toFixed(1));bot.push(x.toFixed(1)+' '+(125+hh).toFixed(1))}return'M'+top.join(' L')+' L'+bot.reverse().join(' L')+' Z'};
+  var html='<text x="20" y="22" font-size="12" fill="#708278">试验机夹头</text><text x="778" y="22" font-size="12" fill="#708278">试验机夹头</text>';
+  html+='<rect x="60" y="82" width="112" height="86" rx="5" fill="#d9e1d8" stroke="#aebdad"/><rect x="728" y="82" width="112" height="86" rx="5" fill="#d9e1d8" stroke="#aebdad"/>';
+  html+='<path d="M172 114 L'+(xL-8).toFixed(1)+' 114 L'+(xL-8).toFixed(1)+' 136 L172 136 Z" fill="url(#metal)" stroke="#9fb09d"/>';
+  html+='<path d="M'+(xR+8).toFixed(1)+' 114 L728 114 L728 136 L'+(xR+8).toFixed(1)+' 136 Z" fill="url(#metal)" stroke="#9fb09d"/>';
+  if(broken){var gap=34;html+='<path d="'+outline(xL-8,cx-gap/2)+'" fill="url(#metal)" stroke="#7f9680" stroke-width="1.2"/><path d="'+outline(cx+gap/2,xR+8)+'" fill="url(#metal)" stroke="#7f9680" stroke-width="1.2"/>';
+    if(!d.brittle){html+='<path d="M'+(cx-gap/2).toFixed(1)+' 125 q 10 -8 0 -16 M'+(cx-gap/2).toFixed(1)+' 125 q 10 8 0 16 M'+(cx+gap/2).toFixed(1)+' 125 q -10 -8 0 -16 M'+(cx+gap/2).toFixed(1)+' 125 q -10 8 0 16" fill="none" stroke="#a34e3e" stroke-width="1.1"/>'}}
+  else html+='<path d="'+outline(xL-8,xR+8)+'" fill="url(#metal)" stroke="#7f9680" stroke-width="1.2"/>';
+  html+='<line x1="'+xL.toFixed(1)+'" y1="96" x2="'+xL.toFixed(1)+'" y2="154" stroke="#8271a1" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="'+xR.toFixed(1)+'" y1="96" x2="'+xR.toFixed(1)+'" y2="154" stroke="#8271a1" stroke-width="1.2" stroke-dasharray="3 3"/>';
+  var magLabel=state.eps>0?Math.round(vis/state.eps):state.mag;
+  html+='<text x="'+cx+'" y="166" text-anchor="middle" font-size="12" fill="#8271a1">标距 L₀ = '+state.L0+' mm · 视觉放大 ×'+magLabel+'</text>';
+  html+='<line x1="56" y1="125" x2="12" y2="125" stroke="#a34e3e" stroke-width="2" marker-end="url(#arw)"/><line x1="844" y1="125" x2="888" y2="125" stroke="#a34e3e" stroke-width="2" marker-end="url(#arw)"/>';
+  html+='<text x="20" y="210" font-size="12" fill="#526c61">F = '+fmt(st.F/1000,2)+' kN　ΔL = '+fmt(st.dL,2)+' mm　当前截面积≈'+fmt(st.A0/(1+state.eps)*(1-0.72*st.neck),1)+' mm²</text>';
+  html+='<text x="20" y="230" font-size="12" fill="'+(st.neck>0.4?'#a34e3e':'#15715c')+'">'+st.phase+(broken?(d.brittle?' · 平齐断口':' · 杯锥状断口'):'')+'</text>';
+  $('specimen-dyn').innerHTML=html;
+  $('specimen').setAttribute('aria-label','试样加载示意：'+st.phase+'，载荷'+fmt(st.F/1000,2)+'千牛');
+  $('specimen-note').textContent=broken?(d.brittle?'断口接近平齐':'断口杯锥状，颈缩明显'):'紫色虚线为标距两端';
+}
+/* ---------- 网格位移场 ---------- */
+function colorFor(t){var a,b;if(t<=0.55){a=[0,[225,245,238]];b=[0.55,[203,113,54]]}else{a=[0.55,[203,113,54]];b=[1,[163,78,62]]}var p=clamp((t-a[0])/(b[0]-a[0]),0,1);return'rgb('+a[1].map(function(v,i){return Math.round(v+(b[1][i]-v)*p)}).join(',')+')'}
+function drawMesh(){
+  var P=prep($('mesh-canvas')),ctx=P.ctx,w=P.w,h=P.h,d=dmat(),st=stateAt(state.eps),
+      cols=15,rows=8,padX=22,padY=20,cw=(w-2*padX)/(cols-1),ch=(h-2*padY)/(rows-1),
+      vis=Math.min(state.eps*state.mag*0.42,1.15),nodes=[];
+  for(var r=0;r<rows;r++){nodes[r]=[];for(var c=0;c<cols;c++){
+    var u=(c/(cols-1)-0.5)*2,nl=st.neck*Math.exp(-Math.pow(u/0.38,2)),local=vis*(1+1.9*nl);
+    nodes[r][c]={x:w/2+(padX+c*cw-w/2)*(1+0.55*local),y:h/2+(padY+r*ch-h/2)*(1-0.5*d.nu*vis-0.6*nl),u:u};
+  }}
+  for(var rr=0;rr<rows-1;rr++)for(var cc=0;cc<cols-1;cc++){
+    var a=nodes[rr][cc],b2=nodes[rr][cc+1],e=nodes[rr+1][cc+1],f=nodes[rr+1][cc],u2=((cc+0.5)/(cols-1)-0.5)*2;
+    var t=clamp(vis*(1+2.2*st.neck*Math.exp(-Math.pow(u2/0.38,2))),0,1.6)/1.6;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b2.x,b2.y);ctx.lineTo(e.x,e.y);ctx.lineTo(f.x,f.y);ctx.closePath();
+    ctx.fillStyle=colorFor(t);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=0.6;ctx.stroke();
+  }
+  ctx.strokeStyle='#0b4e3e';ctx.lineWidth=1;
+  for(var r2=1;r2<rows-1;r2+=2)for(var c2=2;c2<cols-1;c2+=3){
+    var n=nodes[r2][c2],ox=w/2+(padX+c2*cw-w/2),oy=h/2+(padY+r2*ch-h/2);
+    if(Math.abs(n.x-ox)+Math.abs(n.y-oy)>1.5){ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(n.x,n.y);ctx.stroke()}
+  }
+  ctx.font='11px system-ui';ctx.fillStyle='#708278';ctx.textAlign='left';ctx.fillText('位移放大显示 · 颜色 = 位移量',8,12);
+  ctx.textAlign='right';ctx.fillText(st.neck>0.3?'颈缩区位移集中':'均匀变形',w-8,12);
+}
+/* ---------- 原子晶格滑移 ---------- */
+function drawAtom(){
+  var P=prep($('atom-canvas')),ctx=P.ctx,w=P.w,h=P.h,d=dmat(),st=stateAt(state.eps),
+      cols=12,rows=7,gaX=(w-64)/(cols-1),gaY=(h-70)/(rows-1),cx=w/2,cy=h/2,
+      vis=Math.min(state.eps*state.mag*0.5,1.0),slip=d.brittle?0:st.plastic*gaX*1.15,
+      crack=d.brittle?st.plastic:0,half=Math.floor(rows/2);
+  function pos(r,c){var bx=cx+(c-(cols-1)/2)*gaX,by=cy+(r-(rows-1)/2)*gaY;
+    bx=cx+(bx-cx)*(1+0.5*vis);by=cy+(by-cy)*(1-0.35*d.nu*vis);
+    if(!d.brittle&&r<half)bx+=slip;
+    if(d.brittle)by+=(r<half?-1:1)*crack*gaY*1.7;
+    return{x:bx,y:by}}
+  ctx.lineWidth=1;ctx.strokeStyle='rgba(21,113,92,.22)';
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var p=pos(r,c);
+    if(c<cols-1){var q=pos(r,c+1);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+    if(r<rows-1){var q2=pos(r+1,c);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q2.x,q2.y);ctx.stroke()}}
+  for(var r2=0;r2<rows;r2++)for(var c2=0;c2<cols;c2++){var pp=pos(r2,c2),core=(r2===half||r2===half-1)&&Math.abs(c2-(cols-1)/2)<2;
+    ctx.beginPath();ctx.arc(pp.x,pp.y,core?5.2:4,0,Math.PI*2);ctx.fillStyle=core?'#cb7136':(d.lattice==='BCC'?'#15715c':'#7a6aa0');ctx.fill();
+    if(d.lattice==='BCC'&&c2%2===0&&r2%2===0){ctx.beginPath();ctx.arc(pp.x+gaX*0.25,pp.y+gaY*0.25,2,0,Math.PI*2);ctx.fillStyle='#15715c';ctx.fill()}}
+  if(!d.brittle&&st.plastic>0.04){var dx=cx-(cols-1)/2*gaX+st.plastic*(cols-1)*gaX,dy=h/2+(half-(rows-1)/2)*gaY;
+    ctx.beginPath();ctx.moveTo(dx,dy-8);ctx.lineTo(dx+8,dy);ctx.lineTo(dx,dy+8);ctx.lineTo(dx-8,dy);ctx.closePath();ctx.fillStyle='#8271a1';ctx.fill();
+    ctx.fillStyle='#8271a1';ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('位错',dx-13,dy-13)}
+  ctx.font='11px system-ui';ctx.fillStyle='#708278';ctx.textAlign='left';ctx.fillText(d.lattice+' · '+(d.brittle?'脆断沿晶面打开':st.plastic>0.06?'滑移面出现台阶':'弹性：间距均匀变化'),8,12);
+  ctx.textAlign='right';ctx.fillText('示意，非 MD 计算',w-8,12);
+}
+/* ---------- 读数与指标 ---------- */
+function renderReadouts(){
+  var st=stateAt(state.eps),isTrue=state.curve==='true';
+  $('ro-F').innerHTML=fmt(st.F/1000,2)+'<span class="u"> kN</span>';
+  $('ro-dL').innerHTML=fmt(st.dL,2)+'<span class="u"> mm</span>';
+  $('ro-s').innerHTML=fmt(isTrue?st.st:st.s,1)+'<span class="u"> MPa</span>';
+  $('ro-e').innerHTML=fmt((isTrue?Math.log(1+state.eps):state.eps)*100,2)+'<span class="u"> %</span>';
+  $('k-s').textContent=isTrue?'真实应力 σt':'工程应力 σe';
+  $('k-e').textContent=isTrue?'真实应变 εt':'工程应变 εe';
+  $('phase-label').textContent=st.phase;
+}
+function renderMetrics(){
+  var d=dmat(),pts=curvePoints(d,'eng',200),tough=0;
+  for(var i=1;i<pts.length;i++)tough+=(pts[i].s+pts[i-1].s)/2*(pts[i].e-pts[i-1].e);
+  var resil=d.ys?0.5*d.ys*d.ee:0.5*d.uts*(d.ee/2),yieldLabel=d.brittle?'无明显屈服':d.plateau?'下屈服 σs':'σ₀.₂ 条件屈服';
+  var items=[
+    {k:'弹性模量 E',v:fmt(d.E/1000,0),u:'GPa',d:'曲线初始斜率'},
+    {k:yieldLabel,v:fmt(d.ys||d.uts,0),u:'MPa',d:d.brittle?'以抗拉强度为准':'屈服起点'},
+    {k:'抗拉强度 σb',v:fmt(d.uts,0),u:'MPa',d:'工程应力最高点'},
+    {k:'断后伸长率 A',v:fmt(d.A,1),u:'%',d:'教学值'},
+    {k:'断面收缩率 Z',v:fmt(d.Z,1),u:'%',d:'教学值'},
+    {k:'韧性（估算）',v:fmt(tough,1),u:'MJ/m³',d:'曲线下面积'},
+    {k:'弹性能（估算）',v:fmt(resil,3),u:'MJ/m³',d:'屈服前面积'},
+    {k:'断裂载荷',v:fmt(d.uts*d.frac*area0()/1000,2),u:'kN',d:'按当前尺寸'}
+  ];
+  $('metrics').innerHTML=items.map(function(it){return'<div class="metric"><div class="k">'+it.k+'</div><div class="v">'+it.v+'<span class="u"> '+it.u+'</span></div><div class="d">'+it.d+'</div></div>'}).join('');
+}
+function renderJumps(){
+  var d=dmat(),jumps=[{t:'弹性末',e:d.eeUpper},{t:d.plateau?'屈服':'σ₀.₂',e:d.plateau?d.eeUpper+0.0015:d.ee},{t:'σb',e:d.eu},{t:'断裂',e:d.ef}];
+  $('jumps').innerHTML=jumps.map(function(j,i){return'<button data-jump="'+i+'">'+j.t+'</button>'}).join('');
+  $('jumps')._data=jumps;
+}
+/* ---------- 统一渲染出口 ---------- */
+function renderAll(){
+  var d=dmat();
+  $('mat-note').textContent=d.note;$('mat-bound').textContent=d.bound;
+  $('area-note').textContent=(state.shape==='round'?'A₀ = πd²/4 = ':'A₀ = b×t = ')+fmt(area0(),2)+' mm² · 尺寸只影响 F 与 ΔL，不改变 σ–ε 曲线';
+  $('limit-eps').textContent='断裂 εf = '+fmt(d.ef*100,1)+'%';
+  $('out-eps').textContent=fmt(state.eps*100,2)+'%';$('out-mag').textContent='×'+state.mag;
+  $('scrub').value=Math.round(state.eps/d.ef*1000);
+  $('atom-type').textContent=d.lattice;$('atom-dot').style.background=d.color;
+  $('atom-hint').textContent=d.brittle?'脆断：晶面直接打开':stateAt(state.eps).plastic>0.06?'塑性：滑移台阶形成':'弹性：间距均匀变化';
+  $('lattice-note').textContent='网格视图把连续位移场画成网格变形并按位移量着色，用来看懂「哪里变形大、颈缩如何集中」；原子视图用一条滑移面上的台阶表示位错运动。两者都是教学示意：前者不是有限元求解，后者不是分子动力学计算，均不对应真实尺度。';
+  renderSpecimen();mainX=drawCurve($('chart'),{mode:state.curve});drawMesh();drawAtom();renderReadouts();renderMetrics();renderJumps();
+  $('legend-guide').hidden=!state.guide;
+  $('chart-note').textContent=(state.curve==='true'?'真实应力 σt = σe(1+εe)、εt = ln(1+εe)；颈缩后的真实应力为估算，曲线不再下降。工程与真实曲线的岔开点就是颈缩起点。':'工程应力 σe = F/A₀，用初始截面积；颈缩后虽然局部在强化，工程应力仍下降。点曲线任意位置可回看该时刻的试样与晶格状态。')+(state.guide?'　橙色虚线是教材示意曲线：弹性画成直线、屈服平台拉平拉长、强化与颈缩理想化，便于新人读懂四个阶段；绿色实线是分段拟合的实际曲线。两条线对应同一材料、同一坐标轴，差别只在理想化程度。':'');
+  $('chart-hint').textContent='点曲线或拖动均可定位';
+}
+/* ---------- 播放联动 ---------- */
+function pause(){state.playing=false;epoch++;$('play').textContent='▶ 开始加载'}
+function setEps(e){state.eps=clamp(e,0,dmat().ef);renderAll()}
+function animateTo(target){
+  var start=state.eps,ep=++epoch,dur=Math.max(1800,Math.min(9000,Math.abs(target-start)*26000)),first=null,elapsed=0;
+  function tick(t){
+    if(ep!==epoch||!state.playing)return;
+    if(first===null)first=t;
+    elapsed=Math.max(0,t-first);
+    var p=clamp(elapsed/dur,0,1);state.eps=start+(target-start)*p;renderAll();
+    if(p<1)requestAnimationFrame(tick);else{pause();toast('试验结束 · 已到'+(dmat().brittle?'断裂':'颈缩断裂'))}
+  }
+  requestAnimationFrame(tick);
+}
+/* ---------- 小测 ---------- */
+var QUIZ=[
+  {q:'点出「屈服点」：应力基本不再上升、应变明显增加的位置',target:function(d){return d.eeUpper+0.0015},tol:function(d){return d.ef*0.055},explain:'Q235 的弹性段到 ε≈0.12% 结束，随后出现上屈服到下屈服的跌落与吕德斯平台。屈服之后卸载，试样不会回到原长。'},
+  {q:'点出「颈缩起点 / 抗拉强度 σb」：工程应力的最高点',target:function(d){return d.eu},tol:function(d){return d.ef*0.06},explain:'最高点对应抗拉强度 σb，也是均匀变形的终点。从这里开始局部截面迅速减小，工程应力（用初始 A₀）开始下降，但真实应力仍在上升。'},
+  {q:'点出「断裂点」：曲线终止的位置',target:function(d){return d.ef},tol:function(d){return d.ef*0.06},explain:'断裂点对应断后伸长率 A≈26%。低碳钢断前经历明显缩颈，断口呈杯锥状；此处是教学曲线的终点，不是实测散布值。'}
+];
+function quizFeedback(cls,text){var el=$('quiz-feedback');el.className='feedback '+cls;el.innerHTML=text}
+function renderQuiz(){
+  var q=QUIZ[state.quiz.i];
+  $('quiz-progress').textContent='第 '+(state.quiz.i+1)+' / '+QUIZ.length+' 题';
+  $('quiz-score').textContent='得分 '+state.quiz.score+' / '+QUIZ.length;
+  quizFeedback('info','<b>'+q.q+'</b><br><span class="hint">在曲线上点击你认为的位置。</span>');
+  quizX=drawCurve($('quiz-chart'),{mode:'eng',noKeys:true,noCurrent:true,noGuide:true,markerE:null});
+}
+function quizAnswer(clientX){
+  if(state.quiz.answered)return;
+  var q=QUIZ[state.quiz.i],d=dmat(),e=clamp(quizX(clientX),0,d.ef),target=q.target(d),diff=Math.abs(e-target);
+  state.quiz.answered=true;
+  if(diff<=q.tol(d)){state.quiz.score++;quizFeedback('ok','<b>答对了。</b>你点在下应变 '+(e*100).toFixed(1)+'% 附近，目标约 '+(target*100).toFixed(1)+'%。<br>'+q.explain)}
+  else quizFeedback('no','<b>再看一下。</b>你点在 '+(e*100).toFixed(1)+'%，目标在 '+(target*100).toFixed(1)+'% 附近。<br>'+q.explain);
+  quizX=drawCurve($('quiz-chart'),{mode:'eng',noKeys:true,noCurrent:true,noGuide:true,markerE:target});
+  $('quiz-score').textContent='得分 '+state.quiz.score+' / '+QUIZ.length;
+}
+/* ---------- 事件绑定 ---------- */
+function setSeg(group,attr,value){Array.prototype.forEach.call($(group).querySelectorAll('button'),function(b){b.classList.toggle('active',b.getAttribute(attr)===value)})}
+function bind(){
+  $('material').innerHTML=Object.keys(MATERIALS).map(function(k){return'<option value="'+k+'">'+MATERIALS[k].name+'</option>'}).join('');
+  $('material').addEventListener('change',safe(function(){state.material=this.value;state.eps=0;pause();renderAll();toast('已切换材料，试验复位')}));
+  $('shape-seg').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(!b)return;state.shape=b.dataset.shape;setSeg('shape-seg','data-shape',state.shape);$('dim-round').hidden=state.shape!=='round';$('dim-flat').hidden=state.shape!=='flat';renderAll()}));
+  ['d','b','t','L0'].forEach(function(id){$(id).addEventListener('change',safe(function(){state[id]=clamp(Number(this.value)||state[id],Number(this.min||0),Number(this.max||999));this.value=state[id];renderAll()}))});
+  $('mode-seg').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(!b)return;state.mode=b.dataset.mode;setSeg('mode-seg','data-mode',state.mode);if(state.mode==='auto'&&!state.playing){state.playing=true;$('play').textContent='Ⅱ 暂停';animateTo(dmat().ef)}else if(state.mode==='manual')pause()}));
+  $('scrub').addEventListener('input',safe(function(){pause();setEps(this.value/1000*dmat().ef)}));
+  $('mag').addEventListener('input',safe(function(){state.mag=Number(this.value);renderAll()}));
+  $('play').addEventListener('click',safe(function(){if(state.playing)pause();else{state.playing=true;this.textContent='Ⅱ 暂停';var target=state.eps>=dmat().ef-1e-9?dmat().ef:(state.eps>0?dmat().ef:dmat().ef);if(state.eps>=dmat().ef-1e-9)setEps(0);animateTo(dmat().ef)}}));
+  $('reset').addEventListener('click',safe(function(){pause();setEps(0);toast('已复位')}));
+  $('jumps').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(!b)return;pause();setEps($('jumps')._data[Number(b.dataset.jump)].e)}));
+  function syncCurve(v){state.curve=v;setSeg('stress-seg','data-stress',v);setSeg('curve-mode','data-curve',v);renderAll()}
+  $('stress-seg').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(b)syncCurve(b.dataset.stress)}));
+  $('curve-mode').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(b)syncCurve(b.dataset.curve)}));
+  $('guide-seg').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(!b)return;state.guide=b.dataset.guide==='on';setSeg('guide-seg','data-guide',b.dataset.guide);renderAll()}));
+  $('lattice-seg').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(!b)return;state.view=b.dataset.view;setSeg('lattice-seg','data-view',state.view);renderAll()}));
+  $('chart').addEventListener('pointerdown',safe(function(e){pause();var move=function(ev){setEps(mainX(ev.clientX))},up=function(){window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up)};move(e);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up)}));
+  $('export-csv').addEventListener('click',safe(function(){var d=dmat(),pts=curvePoints(d,'eng',200),rows=['工程应变%,工程应力MPa,真实应变%,真实应力MPa,教材示意应力MPa'].concat(pts.map(function(p){return[(p.e*100).toFixed(4),p.s.toFixed(2),(Math.log(1+p.e)*100).toFixed(4),stressTrue(d,p.e,p.s).toFixed(2),textbookStress(d,p.e).toFixed(2)].join(',')})),blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='拉伸曲线_'+d.short+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);toast('曲线 CSV 已导出')}));
+  Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'),function(x){x.classList.toggle('active',x===b)});Array.prototype.forEach.call(document.querySelectorAll('.tab-panel'),function(p){p.classList.toggle('active',p.id==='tab-'+b.dataset.tab)});if(b.dataset.tab==='quiz')renderQuiz();if(b.dataset.tab==='lab')renderAll()})});
+  $('quiz-chart').addEventListener('click',safe(function(e){quizAnswer(e.clientX)}));
+  $('quiz-next').addEventListener('click',safe(function(){if(!state.quiz.answered){toast('请先点一个位置，或跳过讲解');return}state.quiz.i++;if(state.quiz.i>=QUIZ.length){state.quiz.i=0;state.quiz.score=0;renderQuiz();quizFeedback('info','<b>三组已完成。</b>得分已重置，可再来一轮。');return}state.quiz.answered=false;renderQuiz()}));
+  $('quiz-skip').addEventListener('click',safe(function(){var q=QUIZ[state.quiz.i],d=dmat();state.quiz.answered=true;quizFeedback('info','<b>讲解：</b>'+q.explain+'<br>目标位置约在应变 '+(q.target(d)*100).toFixed(1)+'%。');quizX=drawCurve($('quiz-chart'),{mode:'eng',noKeys:true,noCurrent:true,noGuide:true,markerE:q.target(d)})}));
+  $('quiz-restart').addEventListener('click',safe(function(){state.quiz={i:0,score:0,answered:false};renderQuiz()}));
+}
+/* ---------- 启动 ---------- */
+bind();renderAll();
+return window.TensileLab={state:state,getState:function(){return stateAt(state.eps)},MATERIALS:MATERIALS,stressEng:stressEng,stressTrue:stressTrue,render:renderAll};
+}
+document.addEventListener('DOMContentLoaded',tensileLab);
+</script></body></html>

@@ -1,0 +1,563 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>力与材料的语言 · 力学基础图鉴</title><link rel="canonical" href="https://aegisdelve.com/mechanics-basics/"><style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--orange:#cb7136;--purple:#8271a1;--red:#a34e3e;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--font)}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 11px;min-height:35px}button:hover{background:var(--light)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}button.primary:hover{background:var(--teal-dark)}button.ghost{background:transparent;border-color:var(--line);color:#526c5c}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0c98a;outline-offset:2px}a{color:var(--teal)}
+.app-header{max-width:1700px;margin:auto;padding:22px 26px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}h1{font-family:serif;font-size:30px;line-height:1.3;margin:6px 0 5px}.sub{color:var(--muted);font-size:12.5px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--teal);background:var(--light)}
+nav.tabs{max-width:1700px;margin:auto;padding:0 26px;display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 16px;min-height:0}nav.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+main{max-width:1700px;margin:auto;padding:18px 26px 40px}.tab-panel{display:none}.tab-panel.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.panel h2{font-size:15px;margin:0 0 11px}.panel h2 .num{font-size:11px;color:var(--teal);letter-spacing:1px;margin-right:7px}h3{font-size:13px;margin:0 0 7px}.hint{color:var(--muted);font-size:11.5px}.notice{background:#fbf4e8;border:1px solid #eddfc4;color:#715a2e;border-radius:8px;padding:9px 11px;font-size:11.5px}label{display:block;font-size:12px;margin-top:9px}label:first-child{margin-top:0}select,input[type=number]{border:1px solid #d1ddd5;border-radius:7px;background:#fbfcfa;color:var(--ink);padding:6px 9px;min-height:34px;width:100%}input[type=range]{width:100%;accent-color:var(--teal);margin:7px 0}.rangehead{display:flex;justify-content:space-between;gap:8px}.rangehead output{font-variant-numeric:tabular-nums;font-weight:650}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:4px;background:#f2f6f2;border:1px solid var(--line);border-radius:8px;padding:3px;flex-wrap:wrap}.seg button{border:0;background:transparent;padding:5px 9px;min-height:0;font-size:12px;border-radius:6px;color:var(--muted)}.seg button.active{background:#fff;color:var(--teal);font-weight:600;border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.layoutdemo{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px}.demo-list{max-height:620px;overflow:auto;display:flex;flex-direction:column;gap:5px}.demo-list button{text-align:left;font-size:12px;padding:8px 11px}.demo-list button.active{background:var(--light);border-color:#a9d2bd;color:var(--teal-dark);font-weight:600}
+.demo-stage canvas{width:100%;height:360px;display:block;border:1px solid var(--line);border-radius:9px;background:#fbfcfa}.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}.readout{background:#f7faf6;border:1px solid var(--line);border-radius:9px;padding:8px 10px}.readout .k{font-size:10.5px;color:var(--muted)}.readout .v{font-size:17px;font-variant-numeric:tabular-nums;font-weight:650;margin-top:2px}.readout .u{font-size:10px;color:var(--muted);font-weight:400}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8f5;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12px}
+.formula-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfdfb;display:flex;flex-direction:column;gap:5px}.formula-card .t{font-size:13px;font-weight:600}.formula-card .f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--teal-dark);background:var(--light);border-radius:6px;padding:6px 8px}.formula-card .n{font-size:11px;color:var(--muted)}
+/* 计算器样式见下方 .calc-pair 工作台 */
+/* 公式 + 计算器工作台：一类一组，公式在上计算器在下 */
+.fgroup{border-top:1px dashed var(--line);padding-top:15px;margin-top:17px}.fgroup:first-of-type{border-top:0;padding-top:0;margin-top:0}.fgroup-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}.fgroup-head h3{margin:0;font-size:14px;color:var(--teal-dark)}.fgroup-head .cnt{font-size:11px;color:var(--muted)}
+.calc-pair{border:1px solid var(--line);border-radius:10px;background:#fcfdfb;overflow:hidden;margin-top:10px}.calc-pair .fmla{background:var(--light);border-bottom:1px solid var(--line);padding:9px 12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.calc-pair .fmla .ft{font-size:12.5px;font-weight:650}.calc-pair .fmla .ff{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--teal-dark)}
+.calc-pair .pbody{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:0}.calc-pair .pin{background:#f7faf6;border-right:1px solid var(--line);padding:11px 13px}.calc-pair .pin label{font-size:11.5px}.calc-pair .pout{padding:11px 13px}.calc-pair .pout .big{font-size:23px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--teal-dark);margin:4px 0}.calc-pair .pout .unit{font-size:12px;color:var(--muted);font-weight:400}.calc-pair .pout .steps{font-size:11.5px;color:var(--muted);line-height:1.75}.calc-pair .pout .fnote{font-size:11px;color:var(--muted);margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+@media(max-width:900px){.calc-pair .pbody{grid-template-columns:1fr}.calc-pair .pin{border-right:0;border-bottom:1px solid var(--line)}}
+.exp-card{border:1px solid var(--line);border-radius:11px;padding:0;overflow:hidden;background:#fff;display:flex;flex-direction:column}.exp-card svg{width:100%;height:150px;display:block;background:#fbfcfa;border-bottom:1px solid var(--line)}.exp-card .body{padding:12px}.exp-card h3{margin:0 0 5px;font-size:14px}.exp-card .purpose{font-size:11.5px;color:var(--muted);min-height:56px}.exp-card .role{font-size:11.5px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.ref-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:#fcfdfb;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s,transform .15s}.ref-card:hover{border-color:#a9d2bd;background:#f5fbf6;transform:translateY(-2px)}.ref-card .ref-main{display:flex;flex-direction:column;gap:5px;flex:1;text-decoration:none;color:inherit}.ref-card .ref-main:focus-visible{outline:3px solid #f0c98a;outline-offset:3px;border-radius:6px}.ref-card.wide{grid-column:1/-1;background:#f6fbf7;border-color:#cfe6d6}.ref-card .rx{font-size:11px;margin-top:7px;padding-top:8px;border-top:1px dashed var(--line);display:flex;gap:14px;flex-wrap:wrap}.ref-card .rx a{font-weight:600}.ref-card .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ref-card .rt{font-size:13.5px;font-weight:650;color:var(--teal-dark)}.ref-card .rk{font-size:10px;color:var(--teal);background:var(--light);border:1px solid #d3e8da;border-radius:20px;padding:2px 8px;white-space:nowrap}.ref-card .rd{font-size:11.5px;color:var(--muted);line-height:1.65;flex:1}.ref-card .ru{font-size:10.5px;color:#8aa095;font-variant-numeric:tabular-nums;word-break:break-all;margin-top:2px}.ref-card .ru b{color:var(--teal);font-weight:600}.ref-card .go{font-size:11px;color:var(--teal);font-weight:600}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#243b33;color:#fff;padding:9px 16px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:99}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font:12.5px/1 var(--font);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--line)}
+/* 动图区 · GB/T 4460 绘图规则速查 */
+.std-quick{margin-top:11px;border:1px solid var(--line);border-radius:9px;background:#fcfdfb;padding:0 12px}
+.std-quick summary{cursor:pointer;padding:9px 0;font-size:12px;font-weight:650;color:var(--teal-dark);list-style:none}
+.std-quick summary::-webkit-details-marker{display:none}
+.std-quick summary::before{content:'▾ ';color:var(--teal)}
+.std-quick:not([open]) summary::before{content:'▸ '}
+.std-quick .qbody{padding:0 0 11px}
+.std-quick .qstate{font-size:11px;color:var(--muted);margin:0 0 9px;line-height:1.7}
+.std-quick .qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.std-quick .qi{display:flex;gap:7px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.std-quick .qi b{color:var(--ink);font-weight:600}
+.std-quick .qm{display:block;width:9px;height:9px;border-radius:2px;flex:none;margin-top:5px;background:var(--teal)}
+.std-quick .ql{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11px;display:flex;gap:14px;flex-wrap:wrap}
+footer{max-width:1700px;margin:auto;padding:0 26px 70px;color:var(--muted);font-size:11px}
+@media(max-width:1180px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.calc-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.layoutdemo,.grid2,.grid3,.grid4{grid-template-columns:1fr}.app-header{align-items:flex-start;flex-direction:column}h1{font-size:25px}.demo-list{max-height:220px}}
+/* 窄屏：画布按 16:9 等比收缩，配合脚本内的设计坐标系，图形完整不裁切 */
+@media(max-width:640px){.demo-stage canvas{height:56.25vw;min-height:200px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.std-quick .qgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="app-header"><div><div class="eyebrow">THEORY &amp; MATERIAL MECHANICS / ATLAS</div><h1>力与材料的语言 · 力学基础图鉴</h1><div class="sub">常见构件、机构动图、常用公式计算器与材料力学经典实验</div></div><div style="text-align:right"><span class="badge">定性教学示意 · 非工程依据</span><div class="sub" style="margin-top:7px">全部计算与动画在本地浏览器完成 · 可离线运行</div></div></header>
+<nav class="tabs"><button class="active" data-tab="theory">理论力学 · 构件与动图</button><button data-tab="formula">公式与计算器</button><button data-tab="refs">参考资源</button><button data-tab="experiment">经典实验图鉴</button></nav>
+<main>
+<section class="tab-panel active" id="tab-theory">
+  <div class="layoutdemo">
+    <div class="panel"><h2><span class="num">01</span>构件与机构</h2><p class="hint" style="margin:0 0 9px">按解析方程驱动的参数化动图。点选一个，右侧播放并给出实时读数。</p><div class="demo-list" id="demo-list"></div><div class="notice" style="margin-top:10px">全部 10 幅运动简图按 <a href="https://std.samr.gov.cn/gb/search/gbDetailed?mode=p&amp;id=tXKXKyOkC%2BI%3D" target="_blank" rel="noopener noreferrer">GB/T 4460-2013《机械制图 机构运动简图用图形符号》</a> 绘制：剖面线＝机架，空心圆＝转动副 R，双线＝移动副 P 导路，弧箭头＝原动件转向。构件与运动副均已编号，画法规则逐条列在右侧「绘图标准速查」。尺寸为教学比例，未按真实构件标定。</div></div>
+    <div class="panel demo-stage"><div class="lead"><div><h2 id="demo-title" style="margin:0">—</h2><div class="sub" id="demo-sub"></div></div><div class="row"><button class="primary" id="demo-play">▶ 播放</button><button id="demo-reset">↺ 复位</button></div></div><canvas id="demo-canvas" aria-label="机构运动简图"></canvas><div class="legend" style="margin-top:9px"><span><i style="background:repeating-linear-gradient(45deg,#b9c9bd,#b9c9bd 2px,#fbfcfa 2px,#fbfcfa 4px)"></i>机架 0（剖面线）</span><span><i style="background:#fff;border:2px solid #5f7168;border-radius:50%"></i>转动副 R（空心圆）</span><span><i style="background:#8fa79a;height:4px;border-radius:1px"></i>移动副 P（双线导路）</span><span><i style="background:#cb7136"></i>原动件 / 转向</span><span>1·2·3 构件编号　A·B·C 运动副编号</span></div>
+<details class="std-quick" id="std-quick" open><summary>绘图标准速查 · GB/T 4460-2013（国家标准 · 现行）</summary><div class="qbody">
+<p class="qstate">《机械制图 机构运动简图用图形符号》Mechanical drawings—Graphical symbols for kinematic diagrams　｜　2013-12-17 发布、2014-10-01 实施，2025-12-08 复审结论「继续有效」，全部代替 GB/T 4460-1984；非等效采用 ISO 3952-4:1997。本页 10 幅动图按该标准的符号体系重绘。</p>
+<div class="qgrid">
+<div class="qi"><i class="qm"></i><span><b>机架 0</b>：45° 剖面线填充，与运动构件区分；与机架固连的固定件同样画剖面线。</span></div>
+<div class="qi"><i class="qm"></i><span><b>转动副 R</b>：白底空心圆；与机架相连处画三角支座加短横线，不能用实心点代替。</span></div>
+<div class="qi"><i class="qm"></i><span><b>移动副 P</b>：必须画出双线导路及剖面线，滑块／滑枕夹在导路之间；斜线不能代替导路。</span></div>
+<div class="qi"><i class="qm"></i><span><b>运动构件</b>：用杆线或双线直槽表示，槽内滑块画小方块；不按实物外形、不按真实比例。</span></div>
+<div class="qi"><i class="qm"></i><span><b>原动件与编号</b>：弧箭头标转向；构件编号 1·2·3、运动副编号 A·B·C，便于列自由度方程。</span></div>
+<div class="qi"><i class="qm"></i><span><b>齿轮高副</b>：画节圆与轮齿，固定轮加剖面线；简图只表达构件与运动副的连接关系。</span></div>
+</div>
+<div class="ql"><a href="https://std.samr.gov.cn/gb/search/gbDetailed?mode=p&amp;id=tXKXKyOkC%2BI%3D" target="_blank" rel="noopener noreferrer">全国标准信息公共服务平台 · 标准状态 ↗</a><a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3C2791AC58074767E7D7432CB32611A9" target="_blank" rel="noopener noreferrer">国家标准全文公开系统 · 该标准条目 ↗</a><a href="https://cssn.net.cn/cssn/productDetail/2f7acd940e108edb2d64d8ee19003810" target="_blank" rel="noopener noreferrer">中国标准服务网 · 备用查询 ↗</a></div>
+</div></details>
+<div class="readouts" id="demo-readouts"></div><label id="demo-param-wrap" hidden><div class="rangehead"><span id="demo-param-label">参数</span><output id="demo-param-out"></output></div><input id="demo-param" type="range" min="0" max="100" value="50" hidden></label><p class="hint" id="demo-note" style="margin-top:9px"></p></div>
+  </div>
+  <section class="panel" style="margin-top:14px"><h2>常见构件与约束 · 示意图</h2><div class="grid4" id="support-grid"></div><p class="hint" style="margin-top:9px">约束反力的方向由"约束限制了哪个方向的运动"决定；图中箭头为教学示意，指向可假设，实际方向由平衡方程确定。</p></section>
+</section>
+<section class="tab-panel" id="tab-formula">
+  <section class="panel"><div class="lead"><div><h2><span class="num">02</span>公式与计算器工作台</h2><div class="hint">按静力学 / 运动学 / 动力学 / 材料力学分组：每组先列常用公式与适用条件，紧接着是对应计算器——看清公式，改参数直接出结果。</div></div><div class="seg" id="formula-seg"></div></div><div id="fgroups" style="margin-top:14px"></div><p class="hint" style="margin-top:12px">统一采用 N–mm–MPa 单位体系（1 MPa = 1 N/mm²）；弹性模量 E 输入 MPa。结果为教学计算，不替代规范验算。</p></section>
+</section>
+<section class="tab-panel" id="tab-refs">
+  <section class="panel"><h2><span class="num">03</span>参考资源 · 现成资料直达</h2><p class="hint" style="margin:0">以下是本页制作过程中筛选的高质量外部资源，点击卡片在新标签打开。置顶的 GB/T 4460-2013 是本页绘图符号的直接依据；其余为学习延伸。本站内容均为自绘示意，引用不代表与其有合作关系。</p><div id="ref-grid" class="grid2" style="margin-top:14px"></div></section>
+</section>
+<section class="tab-panel" id="tab-experiment">
+  <section class="panel"><h2><span class="num">04</span>材料力学经典实验</h2><p class="hint" style="margin:0">每张卡片给出加载示意、实验目的、典型现象与工程作用。拉伸实验可直接进入已上线的完整虚拟实验台。</p></section>
+  <div class="grid4" id="exp-grid" style="margin-top:14px"></div>
+  <section class="panel" style="margin-top:14px"><h2>资料来源与边界</h2><ul><li>机构运动简图的图形符号依据<a href="https://std.samr.gov.cn/gb/search/gbDetailed?mode=p&amp;id=tXKXKyOkC%2BI%3D" target="_blank" rel="noopener noreferrer">GB/T 4460-2013《机械制图 机构运动简图用图形符号》</a>（现行，2025-12-08 复审继续有效，全部代替 GB/T 4460-1984）；剖面线机架、空心圆转动副、双线移动副导路、转向弧箭头与构件编号均按该标准绘制，动图下方「绘图标准速查」逐条对照。官方平台偶有维护，备用查询见<a href="https://cssn.net.cn/cssn/productDetail/2f7acd940e108edb2d64d8ee19003810" target="_blank" rel="noopener noreferrer">中国标准服务网</a>。</li><li>理论力学术语与约束分类：超星《工程力学-静力学》课程资料；机构选型参考<a href="https://mechanics-animation-site.xyz/" target="_blank" rel="noopener noreferrer">力拔·理力创见</a>与<a href="https://web.tnu.edu.tw/me/study/moodle/tutor/mech/ani/index.html" target="_blank" rel="noopener noreferrer">台南大学机构学动画目录</a>。</li><li>物理仿真思路参考<a href="https://www.myphysicslab.com/" target="_blank" rel="noopener noreferrer">myPhysicsLab</a>；实验项目与目的参考同济大学力学实验中心、武汉大学力学实验教学中心、烟台大学工程力学虚拟仿真中心、信阳师范大学《材料力学实验》教学大纲。</li><li>计算器组织方式参考<a href="https://elysiatools.com/zh/tags/mechanics-of-materials" target="_blank" rel="noopener noreferrer">Elysia Tools</a>、Chenguangwu 工程计算工具与<a href="https://novasolver.jp/en/tools/statics-2d.html" target="_blank" rel="noopener noreferrer">NovaSolver 静力学求解器</a>。更多可点击资源见顶部「参考资源」标签。</li></ul><div class="notice">所有示意图为矢量重绘的教学简化图，不直接引用网络图片；公式与数值只用于建立概念，不能用于选材、验收或结构设计。</div></section>
+</section>
+</main><footer>力学基础图鉴 · v1.6 · 2026　/　按 GB/T 4460-2013 运动简图符号绘制 · 把公式、机构与实验放在同一张桌面上</footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a><div id="toast" aria-live="polite"></div>
+<script>
+'use strict';
+function mechanicsBasics(){
+var $=function(id){return document.getElementById(id)},clamp=function(v,a,b){return Math.max(a,Math.min(b,v))},PI=Math.PI;
+function fmt(v,d){if(d===undefined)d=2;return isFinite(v)?Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'}
+function toast(m){var e=$('toast');e.textContent=m;e.className='show';clearTimeout(toast.timer);toast.timer=setTimeout(function(){e.className=''},2100)}
+function safe(fn){return function(){try{return fn.apply(this,arguments)}catch(err){console.error(err);toast('发生错误：'+(err&&err.message||err))}}}
+
+/* ================= 构件与约束示意 ================= */
+var SUPPORTS=[
+ {t:'柔索约束',d:'只能受拉，反力沿绳索方向',s:'<path d="M20 20L20 78M90 20L90 78" stroke="#8fa79a" stroke-width="2"/><circle cx="55" cy="46" r="15" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M20 22Q38 26 43 38M90 22Q72 26 67 38" fill="none" stroke="#a34e3e" stroke-width="2"/><path d="M55 46L55 74" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><text x="63" y="68" font-size="11" fill="#a34e3e">T</text>'},
+ {t:'光滑面约束',d:'反力垂直于接触面',s:'<path d="M14 76L100 76" stroke="#8fa79a" stroke-width="2"/><rect x="42" y="34" width="30" height="40" rx="3" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M57 74L57 50" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><text x="63" y="56" font-size="11" fill="#a34e3e">N</text>'},
+ {t:'固定铰支座',d:'两个正交反力分量',s:'<path d="M14 78L100 78M20 78L26 66L94 66L100 78" fill="none" stroke="#8fa79a" stroke-width="2"/><circle cx="57" cy="52" r="13" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M57 52L57 30M57 52L79 52" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><text x="61" y="34" font-size="11" fill="#a34e3e">Fy</text><text x="80" y="48" font-size="11" fill="#a34e3e">Fx</text>'},
+ {t:'可动铰支座',d:'反力垂直于支承面',s:'<path d="M14 80L100 80" stroke="#8fa79a" stroke-width="2"/><circle cx="43" cy="70" r="4" fill="#fff" stroke="#15715c"/><circle cx="71" cy="70" r="4" fill="#fff" stroke="#15715c"/><rect x="33" y="52" width="48" height="10" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M57 52L57 30" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><text x="61" y="36" font-size="11" fill="#a34e3e">N</text>'},
+ {t:'固定端约束',d:'两个反力分量 + 约束力偶',s:'<path d="M22 18V82" stroke="#8fa79a" stroke-width="5"/><rect x="24" y="42" width="64" height="16" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M88 50L88 26M88 50L112 50" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><path d="M40 70A18 18 0 1 0 68 70" fill="none" stroke="#8271a1" stroke-width="2" marker-end="url(#ar)"/><text x="70" y="32" font-size="11" fill="#a34e3e">Fy,Fx</text><text x="26" y="88" font-size="11" fill="#8271a1">M</text>'},
+ {t:'球铰约束',d:'空间三个正交反力分量',s:'<circle cx="57" cy="52" r="16" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M57 52L57 24M57 52L85 52M57 52L36 72" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><text x="61" y="28" font-size="11" fill="#a34e3e">Fz</text><text x="86" y="50" font-size="11" fill="#a34e3e">Fx</text><text x="18" y="78" font-size="11" fill="#a34e3e">Fy</text>'},
+ {t:'向心轴承',d:'垂直于轴线的两个分量',s:'<circle cx="57" cy="50" r="21" fill="none" stroke="#8fa79a" stroke-width="3"/><circle cx="57" cy="50" r="11" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M57 50L57 22M57 50L85 50" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><text x="61" y="26" font-size="11" fill="#a34e3e">Fy</text><text x="86" y="48" font-size="11" fill="#a34e3e">Fz</text>'},
+ {t:'二力杆',d:'受力沿两端连线，等值反向',s:'<circle cx="24" cy="52" r="5" fill="#fff" stroke="#15715c" stroke-width="2"/><circle cx="96" cy="52" r="5" fill="#fff" stroke="#15715c" stroke-width="2"/><path d="M29 52L91 52" stroke="#15715c" stroke-width="4"/><path d="M29 42L29 62M91 42L91 62" stroke="#cb7136" stroke-width="2.5" marker-end="url(#ar)"/><text x="34" y="36" font-size="11" fill="#a34e3e">N</text><text x="80" y="36" font-size="11" fill="#a34e3e">N</text>'}
+];
+function renderSupports(){
+  $('support-grid').innerHTML=SUPPORTS.map(function(s){return'<div class="formula-card"><div class="t">'+s.t+'</div><svg viewBox="0 0 115 92" role="img" aria-label="'+s.t+'示意图"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#a34e3e" stroke-width="1.5"/></marker></defs>'+s.s+'</svg><div class="n">'+s.d+'</div></div>'}).join('');
+}
+
+/* ================= 机构动图 ================= */
+/* 设计坐标系：所有动图按 640×360 的固定坐标绘制，prep 做一次等比缩放并居中。
+   这样布局常量（半径、杆长、偏移）与画面尺寸解耦，窄屏只会整体缩小、不会右侧裁切；
+   draw(c,o) 从 c.w/c.h 读取设计尺寸，而 c 是原生 2D context（本身无 w/h），必须由 prep 显式挂上。 */
+var DW=640,DH=360,ctx=null;
+function prep(canvas){var r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(240,Math.round(r.width||canvas.clientWidth||DW)),h=Math.max(160,Math.round(r.height||canvas.clientHeight||DH));if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}ctx=canvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);var s=Math.min(w/DW,h/DH);ctx.setTransform(dpr*s,0,0,dpr*s,dpr*(w-DW*s)/2,dpr*(h-DH*s)/2);ctx.w=DW;ctx.h=DH;return{ctx:ctx,w:DW,h:DH,scale:s}}
+var DEMOS=[
+ {id:'slider',t:'曲柄滑块机构',s:'对心曲柄滑块 · 3R+1P · 4 构件',p:'连杆长度比 λ=r/l',pMin:15,pMax:60,pVal:30,pUnit:'%',note:'构件：0 机架、1 曲柄 O₁A、2 连杆 AB、3 滑块；运动副：O₁/A/B 为转动副 R，滑块—机架为移动副 P。固定连杆长 l=180mm，曲柄 r=λl，滑块位移 x=r·cosθ+√(l²−r²sin²θ)。剖面线是机架、空心圆是转动副、双线是移动副导路；导轨让滑块不再悬空。',
+  read:function(o){return[{k:'曲柄角 θ',v:fmt(o.th*180/PI,1),u:'°'},{k:'滑块位移 x',v:fmt(o.x,1),u:'mm'},{k:'滑块速度 v',v:fmt(o.v,1),u:'mm/s'},{k:'连杆摆角 β',v:fmt(o.beta*180/PI,1),u:'°'}]},
+  draw:function(c,o){
+    var x0=170,y0=180,lPx=Math.min(170,(DW-x0-56)/(1+o.lam)),rPx=lPx*o.lam,s=lPx/180;
+    var A={x:x0+rPx*Math.cos(o.th),y:y0-rPx*Math.sin(o.th)},B={x:x0+s*o.x,y:y0};
+    guide(c,x0+56,y0,614,y0,32,1);             /* 机架 0：水平移动副导路（双线 + 剖面线） */
+    dash(c,x0-26,y0,614,y0,AUX,1,[7,5]);        /* 对心轴线 */
+    circ(c,x0,y0,rPx,AUX,1);                    /* 曲柄销轨迹 */
+    groundPin(c,x0,y0,0,1);                     /* 固定铰链支座 O₁ */
+    line(c,x0,y0,A.x,A.y,LINK,4);               /* 构件 1 曲柄 */
+    line(c,A.x,A.y,B.x,B.y,LINK,4);             /* 构件 2 连杆 */
+    block(c,B.x,B.y,44,28,LINK);                /* 构件 3 滑块 */
+    joint(c,x0,y0,6);joint(c,A.x,A.y,6);joint(c,B.x,B.y,6);
+    turnArrow(c,x0,y0,Math.min(34,rPx*0.62),0.5,-1.25,LINK2);
+    tag(c,x0-30,y0-10,'O₁');tag(c,A.x+9,A.y-8,'A');tag(c,B.x-4,B.y-22,'B');
+    tag(c,(x0+A.x)/2-4,(y0+A.y)/2-9,'1');tag(c,(A.x+B.x)/2-4,(A.y+B.y)/2-9,'2');
+    tag(c,B.x-4,B.y+34,'3');tag(c,540,y0+34,'R / P');
+  }},
+ {id:'rocker',t:'曲柄摇杆机构',s:'铰链四杆 · 4R · 4 构件',p:'摇杆长度',pMin:70,pMax:150,pVal:110,pUnit:'mm',note:'构件：0 机架 AD、1 曲柄 AB、2 连杆 BC、3 摇杆 CD；四个运动副 A/B/C/D 全是转动副 R，A、D 画固定铰支座。满足 Grashof 条件时曲柄可整周回转、摇杆往复摆动，行程速比 K 由极位几何扫描派生。',
+  read:function(o){return[{k:'曲柄角 θ',v:fmt(o.th*180/PI,1),u:'°'},{k:'摇杆角 φ',v:fmt(o.phi*180/PI,1),u:'°'},{k:'摇杆角速度',v:fmt(o.w2,2),u:'rad/s'},{k:'行程速比 K',v:fmt(o.K,2),u:''}]},
+  draw:function(c,o){
+    var g=rockerGeom(o.th,o.rock),A=g.A,D=g.D,B=g.B,C=g.C;
+    railH(c,A.x-26,D.x+26,A.y,-1,10);          /* 机架 0：AD 连线 + 剖面线 */
+    groundPin(c,A.x,A.y,0,-1);groundPin(c,D.x,D.y,0,-1);
+    circ(c,A.x,A.y,g.r,AUX,1);
+    line(c,A.x,A.y,B.x,B.y,LINK,4);             /* 1 曲柄 */
+    line(c,B.x,B.y,C.x,C.y,LINK2,4);            /* 2 连杆 */
+    line(c,C.x,C.y,D.x,D.y,LINK,4);             /* 3 摇杆 */
+    joint(c,A.x,A.y,6);joint(c,B.x,B.y,6);joint(c,C.x,C.y,6);joint(c,D.x,D.y,6);
+    turnArrow(c,A.x,A.y,30,3.4,2.4,LINK2);
+    tag(c,A.x-12,A.y-32,'A');tag(c,D.x-4,D.y-32,'D');
+    tag(c,B.x+9,B.y-7,'B');tag(c,C.x+9,C.y+4,'C');
+    tag(c,(A.x+B.x)/2+12,(A.y+B.y)/2+10,'1');tag(c,(B.x+C.x)/2+14,(B.y+C.y)/2,'2');
+    tag(c,(C.x+D.x)/2-4,(C.y+D.y)/2+16,'3');tag(c,D.x+28,A.y-10,'0 · R×4');
+  }},
+ {id:'shaper',t:'牛头刨床急回机构',s:'摆动导杆六杆 · 5R+2P · 6 构件',p:'曲柄转速',pMin:20,pMax:120,pVal:60,pUnit:'r/min',note:'',
+  read:function(o){return[{k:'曲柄角 θ',v:fmt(o.th*180/PI,1),u:'°'},{k:'滑枕位移',v:fmt(o.x,1),u:'mm'},{k:'滑枕速度 v',v:fmt(o.v,1),u:'mm/s'},{k:'曲柄转速',v:fmt(o.rpm,0),u:'r/min'}]},
+  draw:function(c,o){
+    var g=o.sg||shaperGeom(o.th),O1=g.O1,O2=g.O2,A=g.A,B=g.B,C=g.C;
+    guide(c,246,g.yRam,614,g.yRam,32,-1);      /* 机架 0：滑枕水平导路 */
+    c.fillStyle='#f2f7f2';c.fillRect(250,210,310,26);c.strokeStyle=FRAME;c.lineWidth=2;c.strokeRect(250,210,310,26);
+    for(var hx=254;hx<556;hx+=11)line(c,hx,234,hx+8,212,HATCH,1);  /* 工件（固定件）剖面线 */
+    groundPin(c,O1.x,O1.y,-1,0,0.8);groundPin(c,O2.x,O2.y,0,1,0.85);
+    circ(c,O1.x,O1.y,g.r,AUX,1);
+    slot(c,O2.x+g.ux*10,O2.y+g.uy*10,O2.x+g.ux*(g.L3+14),O2.y+g.uy*(g.L3+14),11);
+    rotBlock(c,A.x,A.y,30,20,Math.atan2(g.uy,g.ux),LINK2);   /* 2 槽内滑块 */
+    line(c,O1.x,O1.y,A.x,A.y,LINK,4);          /* 1 曲柄 */
+    line(c,B.x,B.y,C.x,C.y,LINK2,4);           /* 4 连杆 */
+    block(c,C.x,C.y,70,28,LINK);               /* 5 滑枕 */
+    line(c,C.x-34,g.yRam+16,C.x-34,208,LINK2,4);              /* 刨刀，刀尖贴合工件上表面 */
+    line(c,C.x-48,210,C.x-28,210,LINK2,4);
+    joint(c,O1.x,O1.y,6);joint(c,A.x,A.y,5);joint(c,O2.x,O2.y,6);
+    joint(c,B.x,B.y,5);joint(c,C.x,C.y,6);
+    var tv=clamp(g.r*o.omega/2.2,10,52);
+    arrow(c,A.x,A.y,A.x-tv*Math.sin(o.th),A.y-tv*Math.cos(o.th),'#1d9e75');
+    var pv=clamp(Math.abs(o.v)/5,6,58),ps=o.v>=0?1:-1,py=g.yRam-34;
+    arrow(c,C.x,py,C.x+ps*pv,py,RED);
+    turnArrow(c,O1.x,O1.y,30,0.5,-1.25,LINK2);
+    tag(c,O1.x-42,O1.y-22,'O₁');tag(c,O2.x-30,O2.y+4,'O₂');
+    tag(c,A.x+20,A.y-18,'A');tag(c,B.x-30,B.y-12,'B');tag(c,C.x-4,C.y-22,'C');
+    tag(c,A.x+24,A.y+26,'2');tag(c,(B.x+C.x)/2-4,B.y-12,'4');
+    tag(c,C.x-4,C.y+34,'5');tag(c,500,252,'工件');tag(c,540,g.yRam-18,'P');
+  }},
+ {id:'scotch',t:'苏格兰轭机构',s:'旋转变直线 · 2R+2P · 4 构件',p:'曲柄半径',pMin:30,pMax:80,pVal:55,pUnit:'mm',note:'构件：0 机架、1 曲柄 O₁A、2 销（槽内滑块）、3 轭架；运动副：O₁(R)、A(R)、销—轭槽(P)、轭架—机架(P)。竖直槽是运动构件，画双线但不画剖面线；上下两条带剖面线的长线才是机架导路。轭架位移 x=R·cosθ，严格简谐。',
+  read:function(o){return[{k:'曲柄角 θ',v:fmt(o.th*180/PI,1),u:'°'},{k:'轭架位移 x',v:fmt(o.x,1),u:'mm'},{k:'速度 v',v:fmt(o.v,1),u:'mm/s'},{k:'加速度 a',v:fmt(o.a,1),u:'mm/s²'}]},
+  draw:function(c,o){
+    var cx=225,cy=180,R=o.R,px=cx+R*Math.cos(o.th),py=cy-R*Math.sin(o.th);
+    railH(c,58,614,cy-108,-1,10);railH(c,58,614,cy+108,1,10);  /* 机架 0：水平导路 */
+    groundPin(c,cx,cy,0,1,0.7);
+    circ(c,cx,cy,R,AUX,1);
+    line(c,cx,cy,px,py,LINK,4);                 /* 1 曲柄 */
+    line(c,px-42,cy-100,px+42,cy-100,LINK,4);  /* 3 轭架上横梁 */
+    line(c,px-42,cy+100,px+42,cy+100,LINK,4);  /* 3 轭架下横梁 */
+    line(c,px+42,cy-100,px+42,cy+100,LINK,4);  /* 3 轭架右梁 */
+    slot(c,px,cy-100,px,cy+100,10);             /* 竖直槽（运动构件） */
+    rotBlock(c,px,py,20,16,PI/2,LINK2);         /* 2 槽内滑块 */
+    line(c,px+42,cy,592,cy,LINK2,4);            /* 输出推杆 */
+    joint(c,cx,cy,6);joint(c,px,py,5);
+    turnArrow(c,cx,cy,Math.min(34,R*0.6),0.5,-1.25,LINK2);
+    tag(c,cx-30,cy-10,'O₁');tag(c,px+12,py-8,'A');
+    tag(c,px+46,cy-104,'3');tag(c,px+16,cy-8,'2');tag(c,(cx+px)/2-4,(cy+py)/2-9,'1');
+    tag(c,540,cy+120,'P');tag(c,540,cy-116,'P');
+  }},
+ {id:'ellipse',t:'椭圆规 · 瞬心法',s:'十字导轨 · 2R+2P · 4 构件',p:'描点距',pMin:20,pMax:90,pVal:60,pUnit:'mm',note:'构件：0 机架（十字导轨）、1 刚杆 AB、2 水平滑块 A、3 竖直滑块 B；A/B 为 R 副，两滑块与机架为 P 副。杆上一点 M 的轨迹是精确椭圆；速度瞬心 P 在两导轨法线交点，读数 |PM| 即 M 到瞬心的距离。',
+  read:function(o){return[{k:'杆转角 θ',v:fmt(o.th*180/PI,1),u:'°'},{k:'M 点 x',v:fmt(o.x,1),u:'mm'},{k:'M 点 y',v:fmt(o.y,1),u:'mm'},{k:'M 到瞬心 |PM|',v:fmt(o.ic,1),u:'mm'}]},
+  draw:function(c,o){
+    var ox=320,oy=210,L=120,A={x:ox+L*Math.cos(o.th),y:oy},B={x:ox,y:oy-L*Math.sin(o.th)},e=o.ext/L;
+    var M={x:ox+e*L*Math.cos(o.th),y:oy-(1-e)*L*Math.sin(o.th)},P={x:A.x,y:B.y};
+    railH(c,128,512,oy,1,10);railV(c,20,262,ox,-1,10);   /* 机架 0：十字导轨 */
+    line(c,A.x,A.y,B.x,B.y,LINK,4);            /* 1 刚杆 */
+    block(c,A.x,A.y,26,22,LINK2);              /* 2 水平滑块 */
+    block(c,B.x,B.y,22,26,LINK2);              /* 3 竖直滑块 */
+    var pts=[];for(var i=0;i<=72;i++){var t=i/72*2*PI;pts.push([ox+e*L*Math.cos(t),oy-(1-e)*L*Math.sin(t)])}
+    c.beginPath();pts.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])});c.strokeStyle='#c9d8cc';c.lineWidth=1.2;c.stroke();
+    dash(c,P.x,P.y,A.x,A.y,AUX,1,[5,4]);dash(c,P.x,P.y,B.x,B.y,AUX,1,[5,4]);
+    dash(c,P.x,P.y,M.x,M.y,PUR,1.5,[5,3]);
+    joint(c,A.x,A.y,5);joint(c,B.x,B.y,5);joint(c,P.x,P.y,6,RED);dot(c,M.x,M.y,7,PUR);
+    tag(c,A.x+8,A.y-12,'A');tag(c,B.x-20,B.y-12,'B');tag(c,P.x+9,P.y-9,'P 瞬心');tag(c,M.x+9,M.y+4,'M');
+    tag(c,(A.x+B.x)/2-4,(A.y+B.y)/2-9,'1');tag(c,A.x+10,A.y+16,'2');tag(c,B.x+14,B.y+4,'3');
+  }},
+ {id:'gear',t:'行星齿轮系',s:'2K-H 周转轮系 · R 副 + 2 高副',p:'齿圈齿数',pMin:40,pMax:80,pVal:52,pUnit:'齿',note:'构件：1 太阳轮（固定，z₁=20）、2 行星轮、3 内齿圈（主动/输入）、H 行星架；1—2 与 3—2 为齿轮高副，2—H、H—机架为 R 副。同心条件 z₃=z₁+2z₂ 决定各轮半径，齿形按实际齿数绘制且随各自角速度转动。太阳轮固定、齿圈输入、行星架输出时 i₃H=ω₃/ωH=1+z₁/z₃，行星轮相对架的自转 ω₂−ωH=ωH·z₁/z₂。',
+  read:function(o){return[{k:'行星架角',v:fmt(o.th*180/PI,1),u:'°'},{k:'自转（相对架）',v:fmt(o.spin*180/PI,1),u:'°'},{k:'传动比 i₃H',v:fmt(o.i,2),u:''},{k:'齿数 z₁/z₂/z₃',v:o.z1+'/'+o.z2+'/'+o.z3,u:''}]},
+  draw:function(c,o){
+    var cx=320,cy=180,R=116,z1=o.z1,z2=o.z2,z3=o.z3,rs=R*z1/z3,Rp=(R-rs)/2,d=rs+Rp;
+    var P={x:cx+d*Math.cos(o.th),y:cy+d*Math.sin(o.th)};
+    circ(c,cx,cy,R+16,'#8a8f96',2);circ(c,cx,cy,R,'#6f7a72',2);
+    innerTeeth(c,cx,cy,R,z3,7,'#8a8f96',o.th*o.i);   /* 3 内齿圈（主动，ω₃=i₃H·ωH） */
+    circ(c,cx,cy,rs,LINK2,2);outerTeeth(c,cx,cy,rs,z1,5,0,LINK2);   /* 1 太阳轮（固定） */
+    circ(c,P.x,P.y,Rp,LINK,2);outerTeeth(c,P.x,P.y,Rp,z2,5,o.th+o.spin,LINK); /* 2 行星轮：绝对相位 ω₂t */
+    line(c,cx,cy,P.x,P.y,PUR,3);                     /* H 行星架 */
+    hatchCircle(c,cx,cy,rs-3,9);                     /* 1 太阳轮固定：轮内 45° 剖面线 */
+    line(c,cx-13,cy,cx+13,cy,FRAME,2);line(c,cx,cy-13,cx,cy+13,FRAME,2);
+    joint(c,cx,cy,6);joint(c,P.x,P.y,5,PUR);
+    turnArrow(c,cx,cy,R+30,-0.15,-0.95,LINK2);
+    tag(c,cx-24,cy+34,'1 固定');tag(c,P.x-8,P.y+4,'2');
+    tag(c,cx-90,cy-R-24,'3 主动 · z₃='+z3);tag(c,(cx+P.x)/2-8,(cy+P.y)/2-8,'H');
+  }},
+ {id:'cam',t:'凸轮推杆机构',s:'偏心圆凸轮 · 1R+1P+1 高副',p:'偏心距',pMin:8,pMax:40,pVal:24,pUnit:'mm',note:'构件：0 机架（转轴支座 + 推杆导套）、1 偏心圆凸轮、2 平底推杆；O₁ 为 R 副、推杆与导套为 P 副、凸轮与平底为高副。圆心 C 绕 O₁ 以 e 公转，平底始终与轮廓最高点接触，故升程 h=e(1−cosθ)、推杆速度 v=eω·sinθ。',
+  read:function(o){return[{k:'凸轮角 θ',v:fmt(o.th*180/PI,1),u:'°'},{k:'推杆升程 h',v:fmt(o.h,1),u:'mm'},{k:'推杆速度 v',v:fmt(o.v,1),u:'mm/s'},{k:'偏心距 e',v:fmt(o.e,0),u:'mm'}]},
+  draw:function(c,o){
+    var cx=264,cy=214,R=52,C={x:cx+o.e*Math.sin(o.th),y:cy+o.e*Math.cos(o.th)},top=C.y-R;
+    railV(c,44,98,cx-18,-1,9);railV(c,44,98,cx+18,1,9);   /* 机架 0：推杆导套（P 副） */
+    line(c,cx-18,44,cx+18,44,FRAME,2);line(c,cx-18,98,cx+18,98,FRAME,2);
+    c.fillStyle='#f2f7f2';c.fillRect(cx-9,36,18,top-36);c.strokeStyle=LINK;c.lineWidth=2;c.strokeRect(cx-9,36,18,top-36); /* 2 推杆 */
+    c.fillStyle='#e3efe6';c.fillRect(cx-56,top,112,7);c.strokeStyle=LINK;c.lineWidth=2;c.strokeRect(cx-56,top,112,7);        /* 平底：宽度覆盖最大偏心 e=40 的接触点 */
+    circ(c,C.x,C.y,R,LINK,3);                    /* 1 凸轮轮廓 */
+    dash(c,cx,cy,C.x,C.y,LINK2,1.5,[5,3]);dash(c,C.x,C.y,C.x,top,AUX,1,[5,3]);
+    line(c,cx-11,cy+13,cx+11,cy+13,FRAME,2);
+    for(var i=-9;i<=9;i+=6)line(c,cx+i,cy+13,cx+i+5,cy+20,HATCH,1);  /* O₁ 机架符号 */
+    joint(c,cx,cy,7);dot(c,C.x,top,5,LINK2);
+    turnArrow(c,cx,cy,R+16,0.35,-1.1,LINK2);
+    tag(c,cx-30,cy-10,'O₁');tag(c,C.x+9,C.y-8,'C');tag(c,C.x+9,top-8,'接触点');
+    tag(c,cx-72,top-14,'2');tag(c,cx-20,C.y+R+18,'1');tag(c,cx+26,66,'P');
+  }},
+ {id:'coriolis',t:'科氏加速度',s:'动系定轴转动 · 1R+1P',p:'滑块径向速度',pMin:10,pMax:60,pVal:35,pUnit:'mm/s',note:'构件：0 机架（转轴固定铰）、1 带径向直槽的转盘、2 槽内滑块；转盘—机架为 R 副、滑块—转盘为 P 副。槽随盘转动，剖面线只出现在中心固定支座上。牵连速度 v_e 沿切向、相对速度 v_r 沿径向，科氏加速度 a_C=2ω×v_r 与 v_e 同向（逆时针转动时）。',
+  read:function(o){return[{k:'转盘角 ω',v:fmt(o.omega,2),u:'rad/s'},{k:'相对速度 vr',v:fmt(o.vr,1),u:'mm/s'},{k:'科氏加速度 aC',v:fmt(2*o.omega*o.vr,1),u:'mm/s²'},{k:'滑块半径 r',v:fmt(o.r,1),u:'mm'}]},
+  draw:function(c,o){
+    var cx=310,cy=180,R=132,rr=o.r/130*(R-18),u={x:Math.cos(o.th),y:Math.sin(o.th)},t={x:-u.y,y:u.x};
+    var P={x:cx+rr*u.x,y:cy+rr*u.y};
+    circ(c,cx,cy,R,FRAME,2);circ(c,cx,cy,R+8,AUX,1);   /* 1 转盘 */
+    groundPin(c,cx,cy,-1,0,0.7);
+    slot(c,cx+u.x*14,cy+u.y*14,cx+u.x*R,cy+u.y*R,10);  /* 径向直槽（运动构件） */
+    rotBlock(c,P.x,P.y,24,18,Math.atan2(u.y,u.x),LINK2); /* 2 滑块 */
+    arrow(c,P.x,P.y,P.x+50*u.x,P.y+50*u.y,'#1d9e75');   /* v_r */
+    arrow(c,P.x,P.y-12,P.x+42*t.x,P.y-12+42*t.y,RED);   /* v_e */
+    arrow(c,P.x,P.y+14,P.x+62*t.x,P.y+14+62*t.y,PUR);   /* a_C */
+    joint(c,cx,cy,7);
+    turnArrow(c,cx,cy,R+24,-0.15,-1.05,LINK2);
+    tag(c,P.x+52*u.x-6,P.y+52*u.y-6,'vᵣ');tag(c,P.x+42*t.x-4,P.y+42*t.y-22,'vₑ');
+    tag(c,P.x+62*t.x+4,P.y+62*t.y+18,'a_C');tag(c,cx-34,cy-10,'O 固定');
+    tag(c,cx+52,cy-52,'1');tag(c,P.x-6,P.y+4,'2');
+  }},
+ {id:'spring',t:'弹簧振子',s:'单自由度系统 · 1P · k / c / m',p:'阻尼比 ζ',pMin:0,pMax:120,pVal:30,pUnit:'%',note:'构件：0 机架（固定墙 + 水平导路）、m 质量块沿导路作 P 副移动；k 弹簧与 c 阻尼器并联接在固定墙上。虚线 O 为平衡位置，紫色箭头为位移 x。初位移释放：ζ<1 欠阻尼振荡，ζ=1 临界阻尼最快回稳，ζ>1 按双曲解单调衰减、不振荡。',
+  read:function(o){return[{k:'固有频率 ωn',v:fmt(o.wn,2),u:'rad/s'},{k:'阻尼比 ζ',v:fmt(o.zeta,2),u:''},{k:'当前位移 x',v:fmt(o.x,1),u:'mm'},{k:'当前速度 v',v:fmt(o.v,1),u:'mm/s'}]},
+  draw:function(c,o){
+    var cy=176,x0=76,eqX=350,px=eqX+o.x*2.0,dy=cy-62;
+    railV(c,cy-80,cy+22,x0,-1,9);railH(c,x0,600,cy+22,1,9);  /* 机架 0：固定墙 + 导路（质量块底边贴合） */
+    line(c,x0,dy,x0+36,dy,LINK2,2);                            /* c 阻尼器：缸筒固定在墙上 */
+    line(c,x0+36,dy-11,x0+100,dy-11,LINK2,2);line(c,x0+36,dy-11,x0+36,dy+11,LINK2,2);line(c,x0+36,dy+11,x0+100,dy+11,LINK2,2);
+    line(c,x0+68,dy-8,x0+68,dy+8,LINK2,2);                    /* 活塞 */
+    line(c,x0+68,dy,px,dy,LINK2,2);                            /* 活塞杆连质量块 */
+    line(c,px,dy,px,cy-22,LINK2,2);
+    var n=14,x1=x0,x2=px-24;c.beginPath();c.moveTo(x1,cy);
+    for(var i=1;i<n;i++){var xx=x1+(x2-x1)*i/n;c.lineTo(xx,cy+(i%2?17:-17))}
+    c.lineTo(x2,cy);c.strokeStyle=LINK;c.lineWidth=2;c.stroke();        /* k 弹簧 */
+    block(c,px,cy,48,44,LINK);                                           /* m 质量块 */
+    dash(c,eqX,cy-50,eqX,cy+22,AUX,1,[4,4]);
+    arrow(c,eqX,cy-44,px,cy-44,PUR);
+    tag(c,x0+8,cy-70,'c');tag(c,(x0+x2)/2,cy-30,'k');tag(c,px-5,cy+5,'m');
+    tag(c,eqX-4,cy-56,'O');tag(c,(eqX+px)/2-4,cy-50,'x');tag(c,540,cy+52,'P');
+  }},
+ {id:'collision',t:'对心碰撞 · 恢复系数',s:'光滑面约束 · 对心正碰撞 n–n',p:'恢复系数 e',pMin:0,pMax:100,pVal:60,pUnit:'%',note:'两球 1、2 放在带剖面线的光滑水平支承面（机架 0）上，球心连线 n–n 为碰撞法线，点划线表示对心轴线。碰前 v₁、碰后 v₁′/v₂′ 用箭头标出；动量守恒 v₁′=[(m₁−e·m₂)v₁]/(m₁+m₂)，e=1 完全弹性、e=0 完全塑性。',
+  read:function(o){return[{k:'恢复系数 e',v:fmt(o.ee,2),u:''},{k:'球1 碰后 v₁′',v:fmt(o.v1,1),u:'mm/s'},{k:'球2 碰后 v₂′',v:fmt(o.v2,1),u:'mm/s'},{k:'动能损失',v:fmt(o.loss,1),u:'%'}]},
+  draw:function(c,o){
+    var y=176,r=26,g=y+r,x2=440,xc=x2-2*r,start=120,ph=o.ph,x1=start,xp=x2;
+    if(ph<0.5){x1=start+(xc-start)*ph/0.5}else{var k=(ph-0.5)/0.5;x1=xc+k*o.v1*0.45;xp=x2+k*o.v2*0.45}
+    railH(c,40,600,g,1,9);                     /* 机架 0：光滑支承面 */
+    dash(c,40,y,600,y,AUX,1,[9,4]);            /* 对心轴线 n–n */
+    circ(c,x1,y,r,LINK,3);circ(c,xp,y,r,LINK2,3);
+    joint(c,x1,y,4,LINK);joint(c,xp,y,4,LINK2);
+    arrow(c,x1+30,y-42,x1+30+50,y-42,'#1d9e75');
+    if(ph>0.5){arrow(c,x1+30,y-64,x1+30+o.v1/2,y-64,'#1d9e75');arrow(c,xp+30,y-42,xp+30+o.v2/2,y-42,RED)}
+    tag(c,x1-4,y+4,'1');tag(c,xp-4,y+4,'2');
+    tag(c,x1+30,y-48,ph>0.5?'v₁′':'v₁');if(ph>0.5)tag(c,xp+30,y-48,'v₂′');
+    tag(c,48,y-12,'n–n');tag(c,540,g+20,'机架 0');
+  }}
+];
+/* ============ 机构运动简图绘制原语（GB/T 4460 风格符号） ============
+   机架 = 带 45° 剖面线；转动副 R = 白底空心圆；移动副 P = 双线导路 + 一侧剖面线；
+   固定铰链 = 三角支座 + 剖面线；运动构件上的直槽 = 双线封口、不画剖面线。 */
+var FRAME='#8fa79a',HATCH='#b9c9bd',LINK='#15715c',LINK2='#cb7136',AUX='#dbe5dd',PUR='#8271a1',RED='#a34e3e',JOINT='#5f7168';
+function line(c,x1,y1,x2,y2,col,w){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function dot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=col;c.fill()}
+function circ(c,x,y,r,col,w){if(r<=0||!isFinite(r))return;c.beginPath();c.arc(x,y,r,0,2*PI);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function arrow(c,x1,y1,x2,y2,col){line(c,x1,y1,x2,y2,col,2);var a=Math.atan2(y2-y1,x2-x1),h=8;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-0.5),y2-h*Math.sin(a-0.5));c.lineTo(x2-h*Math.cos(a+0.5),y2-h*Math.sin(a+0.5));c.closePath();c.fillStyle=col;c.fill()}
+function dash(c,x1,y1,x2,y2,col,w,pat){if(c.setLineDash)c.setLineDash(pat||[5,4]);line(c,x1,y1,x2,y2,col,w||1);if(c.setLineDash)c.setLineDash([])}
+function joint(c,x,y,r,col){r=r||5;c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle='#fff';c.fill();c.strokeStyle=col||JOINT;c.lineWidth=2;c.stroke()}
+function block(c,x,y,w,h,col){c.fillStyle='#f2f7f2';c.fillRect(x-w/2,y-h/2,w,h);c.strokeStyle=col||LINK;c.lineWidth=2;c.strokeRect(x-w/2,y-h/2,w,h)}
+function rotBlock(c,x,y,w,h,ang,col){var co=Math.cos(ang),si=Math.sin(ang),p=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];c.beginPath();p.forEach(function(q,i){var X=x+q[0]*co-q[1]*si,Y=y+q[0]*si+q[1]*co;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.closePath();c.fillStyle='#f2f7f2';c.fill();c.strokeStyle=col||LINK;c.lineWidth=2;c.stroke()}
+function tag(c,x,y,s,col){c.font='600 11px system-ui,-apple-system,sans-serif';c.fillStyle=col||'#526c5c';c.fillText(s,x,y)}
+function railH(c,x1,x2,y,side,step){step=step||9;side=side||1;line(c,x1,y,x2,y,FRAME,2);for(var x=x1;x<x2-2;x+=step)line(c,x,y,Math.min(x+7,x2),y+7*side,HATCH,1)}
+function railV(c,y1,y2,x,side,step){step=step||9;side=side||1;line(c,x,y1,x,y2,FRAME,2);for(var y=y1;y<y2-2;y+=step)line(c,x,y,x+7*side,Math.min(y+7,y2),HATCH,1)}
+function guide(c,x1,y1,x2,y2,gap,side){var dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/L,ny=dx/L,a=gap/2,sg=side||1;line(c,x1+nx*a,y1+ny*a,x2+nx*a,y2+ny*a,FRAME,2);line(c,x1-nx*a,y1-ny*a,x2-nx*a,y2-ny*a,FRAME,2);for(var s=0;s<L-2;s+=9){var t=s/L,ex=x1+dx*t+nx*sg*a,ey=y1+dy*t+ny*sg*a;line(c,ex,ey,ex+nx*sg*7+dx/L*5,ey+ny*sg*7+dy/L*5,HATCH,1)}}
+function slot(c,x1,y1,x2,y2,half){var dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/L,ny=dx/L;line(c,x1+nx*half,y1+ny*half,x2+nx*half,y2+ny*half,LINK,2);line(c,x1-nx*half,y1-ny*half,x2-nx*half,y2-ny*half,LINK,2);line(c,x1+nx*half,y1+ny*half,x1-nx*half,y1-ny*half,LINK,2);line(c,x2+nx*half,y2+ny*half,x2-nx*half,y2-ny*half,LINK,2)}
+function groundPin(c,x,y,ux,uy,k){k=k||1;var px=-uy,py=ux,s=13*k,t=17*k,bx=x+ux*t,by=y+uy*t;line(c,x,y,bx+px*s,by+py*s,FRAME,2);line(c,x,y,bx-px*s,by-py*s,FRAME,2);line(c,bx+px*(s+5*k),by+py*(s+5*k),bx-px*(s+5*k),by-py*(s+5*k),FRAME,2);for(var i=-s;i<=s;i+=6*k){var qx=bx+px*i,qy=by+py*i;line(c,qx,qy,qx+ux*7*k+px*4*k,qy+uy*7*k+py*4*k,HATCH,1)}}
+function turnArrow(c,cx,cy,r,a0,a1,col){col=col||LINK2;var n=16,sg=a1>a0?1:-1;c.beginPath();for(var i=0;i<=n;i++){var a=a0+(a1-a0)*i/n,X=cx+r*Math.cos(a),Y=cy+r*Math.sin(a);i?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle=col;c.lineWidth=2;c.stroke();var b=a1-(a1-a0)/n;arrow(c,cx+r*Math.cos(b),cy+r*Math.sin(b),cx+r*Math.cos(a1)+sg*0.01,cy+r*Math.sin(a1),col)}
+function innerTeeth(c,cx,cy,R,n,len,col,spin){spin=spin||0;for(var i=0;i<n;i++){var a=spin+i/n*2*PI;line(c,cx+R*Math.cos(a),cy+R*Math.sin(a),cx+(R-len)*Math.cos(a),cy+(R-len)*Math.sin(a),col,1.5)}}
+function outerTeeth(c,cx,cy,r,n,len,spin,col){for(var i=0;i<n;i++){var a=spin+i/n*2*PI;line(c,cx+r*Math.cos(a),cy+r*Math.sin(a),cx+(r+len)*Math.cos(a),cy+(r+len)*Math.sin(a),col,1.5)}}
+/* 固定回转件：圆内 45° 剖面线（与机架固连的齿轮/轮盘） */
+function hatchCircle(c,cx,cy,r,step){step=step||8;for(var d=-r*1.42;d<r*1.42;d+=step){var disc=2*r*r-d*d;if(disc<=0)continue;var q=Math.sqrt(disc)/2,u1=d/2-q,u2=d/2+q;line(c,cx+u1,cy+d-u1,cx+u2,cy+d-u2,HATCH,1)}}
+/* 曲柄摇杆四杆机构：A 曲柄中心，B 曲柄销，C 连杆—摇杆铰，D 摇杆固定铰。
+   固定曲柄 r=52mm、连杆 BC=118mm、机架 AD=120mm，摇杆 CD 由参数控制（70~150mm）。
+   该尺寸在参数全范围满足 Grashof 条件，曲柄可整周回转且三角形始终有解。 */
+function rockerGeom(th,rock){
+  var A={x:DW*0.40,y:DH*0.46},D={x:A.x+120,y:A.y},r=52,L2=118,L=rock;
+  var B={x:A.x+r*Math.cos(th),y:A.y-r*Math.sin(th)};
+  var dx=D.x-B.x,dy=D.y-B.y,dd=Math.sqrt(dx*dx+dy*dy);
+  var t=Math.acos(clamp((L2*L2+dd*dd-L*L)/(2*L2*dd),-1,1));
+  var ang=Math.atan2(dy,dx),C={x:B.x+L2*Math.cos(ang+t),y:B.y+L2*Math.sin(ang+t)};
+  var phi=Math.atan2(C.y-D.y,C.x-D.x);if(phi<0)phi+=2*PI;
+  return{A:A,D:D,r:r,B:B,C:C,phi:phi};
+}
+function rockerK(rock){
+  var n=240,imax=0,imin=0,hi=-Infinity,lo=Infinity;
+  for(var i=0;i<n;i++){var p=rockerGeom(i/n*2*PI,rock).phi;if(p>hi){hi=p;imax=i}if(p<lo){lo=p;imin=i}}
+  var d=Math.abs(imax-imin)/n*2*PI,work=Math.max(d,2*PI-d);
+  return work/(2*PI-work);
+}
+/* 牛头刨床摆动导杆六杆机构（教材标准拓扑）：
+   机架 0 上有曲柄固定铰 O₁、导杆固定铰 O₂ 与滑枕水平导路；
+   曲柄 1(O₁A) → 滑块 2 在摆动导杆 3(O₂B，带直槽) 内滑动 →
+   连杆 4(BC) → 滑枕 5 沿水平导路往复。共 6 构件、5 个 R 副 + 2 个 P 副，F=3×5−2×7=1。 */
+function shaperGeom(th){
+  var O1={x:190,y:150},O2={x:190,y:278},r=46,L3=196,L4=150,yRam=96;
+  var A={x:O1.x+r*Math.cos(th),y:O1.y-r*Math.sin(th)};
+  var vx=A.x-O2.x,vy=A.y-O2.y,L=Math.sqrt(vx*vx+vy*vy),ux=vx/L,uy=vy/L;
+  var B={x:O2.x+ux*L3,y:O2.y+uy*L3};
+  var dy=yRam-B.y,q=Math.max(1,L4*L4-dy*dy),C={x:B.x+Math.sqrt(q),y:yRam};
+  return{O1:O1,O2:O2,r:r,A:A,B:B,C:C,L3:L3,L4:L4,ux:ux,uy:uy,yRam:yRam};
+}
+/* 急回特性：扫描一周找滑枕两极限位置对应的曲柄角，K=工作行程角/回程角，
+   与教材 K=(180°+θ)/(180°−θ) 等价，θ 为极位夹角。 */
+function shaperK(){
+  var n=360,imax=0,imin=0,hi=-Infinity,lo=Infinity;
+  for(var i=0;i<n;i++){var x=shaperGeom(i/n*2*PI).C.x;if(x>hi){hi=x;imax=i}if(x<lo){lo=x;imin=i}}
+  var d=Math.abs(imax-imin)/n*2*PI,work=Math.max(d,2*PI-d);
+  return{K:work/(2*PI-work),theta:(work-PI)*180/PI};
+}
+var demo={idx:0,th:0,playing:false,raf:0,last:0,param:30};
+function demoObj(){return DEMOS[demo.idx]}
+/* 动画角速度：牛头刨床的「曲柄转速」参数真实驱动播放快慢（按比例缩放便于观察） */
+function demoRate(){return demoObj().id==='shaper'?demo.param/60*2*PI*0.25:1.6}
+function demoCompute(d){
+  var th=demo.th,lam=d.id==='slider'?demo.param/100:0.3,omega=demoRate();
+  var o={th:th,lam:lam,rock:d.id==='rocker'?demo.param:110,rpm:d.id==='shaper'?demo.param:60,R:d.id==='scotch'?demo.param:55,ext:d.id==='ellipse'?demo.param:60,z3:d.id==='gear'?demo.param:52,e:d.id==='cam'?demo.param:24,vr:d.id==='coriolis'?demo.param:35,zeta:(d.id==='spring'?demo.param:30)/100,ee:(d.id==='collision'?demo.param:60)/100,omega:omega,t:0.5};
+  if(d.id==='slider'){var l=180,r=l*lam,q=Math.sqrt(l*l-r*r*Math.sin(th)*Math.sin(th));o.x=r*Math.cos(th)+q;o.v=-r*omega*Math.sin(th)-r*r*omega*Math.sin(2*th)/(2*q);o.beta=Math.asin(clamp(lam*Math.sin(th),-1,1))}
+  if(d.id==='rocker'){var g=rockerGeom(th,o.rock),g1=rockerGeom(th+0.01,o.rock),g2=rockerGeom(th-0.01,o.rock);o.phi=g.phi;o.w2=(g1.phi-g2.phi)/0.02*omega;o.K=rockerK(o.rock)}
+  if(d.id==='shaper'){var s=shaperGeom(th),s1=shaperGeom(th+0.002),s2=shaperGeom(th-0.002),sk=shaperK();o.sg=s;o.x=s.C.x;o.v=(s1.C.x-s2.C.x)/0.004*omega;o.K=sk.K;o.thetaP=sk.theta;o.geomNote='标准拓扑：机架 0 · 曲柄 1 · 槽内滑块 2 · 带直槽摆动导杆 3 · 连杆 4 · 滑枕 5，5R+2P 共 7 个低副，自由度 F=3×5−2×7=1。急回特性由导杆极位几何派生：极位夹角 θ='+fmt(sk.theta,1)+'°，行程速比 K=(180°+θ)/(180°−θ)='+fmt(sk.K,2)+'。转速参数同时驱动播放速度与两个速度矢量。'}
+  if(d.id==='scotch'){o.x=o.R*Math.cos(th);o.v=-o.R*omega*Math.sin(th);o.a=-o.R*omega*omega*Math.cos(th)}
+  if(d.id==='ellipse'){var ee=o.ext/120;o.x=ee*120*Math.cos(th);o.y=-(1-ee)*120*Math.sin(th);o.ic=120*Math.sqrt(Math.pow((1-ee)*Math.cos(th),2)+Math.pow(ee*Math.sin(th),2))}
+  if(d.id==='gear'){o.z1=20;o.z2=(o.z3-o.z1)/2;o.spin=th*o.z1/o.z2;o.i=1+o.z1/o.z3}
+  if(d.id==='cam'){o.h=o.e*(1-Math.cos(th));o.v=o.e*omega*Math.sin(th)}
+  if(d.id==='coriolis'){o.r=30+((demo.th*o.vr/omega)%100)}
+  if(d.id==='spring'){
+    o.wn=2;var z=o.zeta,A=80,wn=o.wn,tm=demo.th*0.6;
+    var disp=function(t){
+      if(z<0.999){var wd=wn*Math.sqrt(1-z*z);return A*Math.exp(-z*wn*t)*(Math.cos(wd*t)+z/Math.sqrt(1-z*z)*Math.sin(wd*t))}
+      if(z<=1.001){return A*(1+wn*t)*Math.exp(-wn*t)}
+      var q=wn*Math.sqrt(z*z-1),r1=-z*wn+q,r2=-z*wn-q;return A*(r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r2-r1)
+    };
+    o.x=disp(tm);o.v=(disp(tm+0.002)-disp(tm-0.002))/0.004;o.wd=z<1?wn*Math.sqrt(1-z*z):0
+  }
+  if(d.id==='collision'){var m1=1,m2=1,v0=100;o.v1=(m1-o.ee*m2)*v0/(m1+m2);o.v2=(1+o.ee)*m1*v0/(m1+m2);o.loss=(1-o.ee*o.ee)*50;o.ph=(demo.th%(2*PI))/(2*PI)}
+  return o;
+}
+function renderDemo(){
+  var d=demoObj(),p=prep($('demo-canvas')),o=demoCompute(d);
+  $('demo-title').textContent=d.t;$('demo-sub').textContent=d.s;$('demo-note').textContent=typeof d.note==='function'?d.note(o):(d.note||o.geomNote||'');
+  d.draw(p.ctx,o);
+  $('demo-readouts').innerHTML=d.read(o).map(function(r){return'<div class="readout"><div class="k">'+r.k+'</div><div class="v">'+r.v+'<span class="u"> '+r.u+'</span></div></div>'}).join('');
+  $('demo-param-wrap').hidden=false;$('demo-param').hidden=false;$('demo-param-label').textContent=d.p;$('demo-param-out').textContent=demo.param+' '+d.pUnit;
+  $('demo-param').min=d.pMin;$('demo-param').max=d.pMax;$('demo-param').value=demo.param;
+}
+function playDemo(on){demo.playing=on;$('demo-play').textContent=on?'Ⅱ 暂停':'▶ 播放';if(on){demo.last=0;var tick=function(ts){if(!demo.playing)return;if(demo.last)demo.th+=(ts-demo.last)/1000*demoRate();demo.last=ts;renderDemo();demo.raf=requestAnimationFrame(tick)};demo.raf=requestAnimationFrame(tick)}else cancelAnimationFrame(demo.raf)}
+
+/* ================= 公式手册 ================= */
+var FORMULAS={
+ '静力学':[
+  {t:'平面汇交力系平衡',f:'ΣFx = 0，ΣFy = 0',n:'各力投影代数和为零；取矩方程对汇交点自动满足'},
+  {t:'平面任意力系平衡',f:'ΣFx = 0，ΣFy = 0，ΣMₒ = 0',n:'三个独立方程；矩心可任选以减少未知量'},
+  {t:'力矩与力偶',f:'Mₒ = F·d；力偶矩 M = F·d',n:'力矩与矩心有关，力偶矩与矩心无关'},
+  {t:'滑动摩擦',f:'Fₛ ≤ μₛFɴ；Fₖ = μₖFɴ',n:'静摩擦力是被动力，只有临界时才取等号'},
+  {t:'重心（均质组合体）',f:'x̄ = Σ(Aᵢxᵢ)/ΣAᵢ',n:'对称形体的重心在对称轴或对称中心上'}
+ ],
+ '运动学':[
+  {t:'点的速度与加速度',f:'v = dr/dt，a = dv/dt',n:'矢量法；直角坐标下分别对每个分量求导'},
+  {t:'自然坐标加速度',f:'aₙ = v²/ρ，aₜ = dv/dt',n:'法向加速度指向曲率中心，与切向加速度正交'},
+  {t:'定轴转动',f:'v = ωr，aₜ = αr，aₙ = ω²r',n:'ω、α 为刚体整体的角量，与半径无关'},
+  {t:'速度合成定理',f:'vₐ = vₑ + vᵣ',n:'绝对 = 牵连 + 相对；三点均为矢量'},
+  {t:'加速度合成定理',f:'aₐ = aₑ + aᵣ + a_C，a_C = 2ω×vᵣ',n:'科氏加速度仅在牵连运动为转动且相对速度非零时出现'},
+  {t:'平面运动基点法',f:'v_B = v_A + ω×r_AB',n:'瞬心法适用于求速度，不能直接用于加速度'}
+ ],
+ '动力学':[
+  {t:'质点动力学基本方程',f:'ΣF = m·a',n:'仅适用于惯性参考系'},
+  {t:'动量定理与冲量',f:'∫ΣF dt = mv₂ − mv₁',n:'合外力冲量等于动量变化，与路径无关'},
+  {t:'动能定理',f:'ΣW = ½mv₂² − ½mv₁²',n:'约束力不做功时可直接用机械能守恒'},
+  {t:'刚体定轴转动方程',f:'ΣMₒ = Jₒ·α',n:'Jₒ 为对转轴的转动惯量'},
+  {t:'达朗贝尔原理',f:'ΣF + (−ma) = 0',n:'引入惯性力后按静力学方法列平衡方程'},
+  {t:'弹簧振动',f:'ωₙ = √(k/m)，T = 2π√(m/k)',n:'无阻尼单自由度；阻尼比 ζ = c/(2√(km))'}
+ ],
+ '材料力学':[
+  {t:'轴向拉压',f:'σ = N/A；Δl = NL/(EA)',n:'σ 为名义应力，拉伸与压缩在弹性段对称'},
+  {t:'圆轴扭转',f:'τ = Tρ/Iₚ；φ = TL/(GIₚ)',n:'Iₚ = πd⁴/32（实心）；刚度校核用 φ'},
+  {t:'弯曲正应力',f:'σ = My/I_z；σ_max = M/W_z',n:'平截面假定；最大应力在距中性轴最远处'},
+  {t:'弯曲切应力',f:'τ = VS*/(I_z·b)',n:'矩形截面最大切应力为平均值的 1.5 倍'},
+  {t:'平面应力主应力',f:'σ₁,₃ = (σx+σy)/2 ± √[((σx−σy)/2)²+τ²]',n:'第三强度理论 σᵣ₃ = σ₁−σ₃；第四为 von Mises'},
+  {t:'压杆稳定（欧拉）',f:'F_cr = π²EI_min/(μL)²',n:'仅适用于大柔度杆；μ 由端部约束决定'}
+ ]
+};
+/* 公式渲染并入下方工作台 */
+
+/* ================= 计算器 ================= */
+var CALCS=[
+ {id:'support',g:'静力学',t:'简支梁支座反力',ins:[['跨度 L','L',4000,'mm'],['集中力 P','P',20,'kN'],['载荷位置 a','a',1500,'mm']],calc:function(v){var b=v.L-v.a;return[{k:'左支座反力 R_A',v:v.P*b/v.L,u:'kN'},{k:'右支座反力 R_B',v:v.P*v.a/v.L,u:'kN'},{k:'最大弯矩 M_max',v:v.P*v.a*b/v.L,u:'kN·mm'},{k:'最大剪力',v:Math.max(v.P*b/v.L,v.P*v.a/v.L),u:'kN'}]},note:'R_A = P·b/L，R_B = P·a/L。集中力作用点处弯矩达到最大。'},
+ {id:'inertia',g:'材料力学',t:'矩形截面惯性矩',ins:[['宽度 b','b',100,'mm'],['高度 h','h',200,'mm']],calc:function(v){return[{k:'惯性矩 I_z',v:v.b*v.h*v.h*v.h/12,u:'mm⁴'},{k:'抗弯截面系数 W_z',v:v.b*v.h*v.h/6,u:'mm³'},{k:'截面面积 A',v:v.b*v.h,u:'mm²'},{k:'惯性半径 i_z',v:Math.sqrt(v.h*v.h/12),u:'mm'}]},note:'I_z = bh³/12，W_z = bh²/6。高度对惯性矩是三次方影响——这就是为什么梁要"立着放"。'},
+ {id:'axial',g:'材料力学',t:'轴向拉压应力与变形',ins:[['轴力 N','N',50,'kN'],['截面积 A','A',1000,'mm²'],['杆长 L','L',2000,'mm'],['弹性模量 E','E',200000,'MPa']],calc:function(v){var s=v.N*1000/v.A;return[{k:'正应力 σ',v:s,u:'MPa'},{k:'伸长量 Δl',v:s/v.E*v.L,u:'mm'},{k:'应变 ε',v:s/v.E,u:''},{k:'刚度 EA/L',v:v.E*v.A/v.L/1000,u:'kN/mm'}]},note:'σ=N/A，Δl=NL/(EA)。1 MPa = 1 N/mm²，注意 kN 要乘 1000 换成 N。'},
+ {id:'torsion',g:'材料力学',t:'圆轴扭转强度与刚度',ins:[['扭矩 T','T',1.5,'kN·m'],['轴径 d','d',60,'mm'],['轴长 L','L',1500,'mm'],['切变模量 G','G',80000,'MPa']],calc:function(v){var Ip=PI*Math.pow(v.d,4)/32,T=v.T*1e6;return[{k:'极惯性矩 I_p',v:Ip,u:'mm⁴'},{k:'最大切应力 τ_max',v:T*v.d/2/Ip,u:'MPa'},{k:'扭转角 φ',v:T*v.L/(v.G*Ip)*180/PI,u:'°'},{k:'扭转截面系数 W_t',v:Ip/(v.d/2),u:'mm³'}]},note:'实心圆轴 I_p=πd⁴/32，τ_max=T/W_t，φ=TL/(GI_p)。'},
+ {id:'bending',g:'材料力学',t:'弯曲正应力',ins:[['弯矩 M','M',20,'kN·m'],['截面宽度 b','b',120,'mm'],['截面高度 h','h',200,'mm']],calc:function(v){var W=v.b*v.h*v.h/6,M=v.M*1e6;return[{k:'抗弯截面系数 W_z',v:W,u:'mm³'},{k:'最大正应力 σ_max',v:M/W,u:'MPa'},{k:'惯性矩 I_z',v:v.b*Math.pow(v.h,3)/12,u:'mm⁴'},{k:'每增 10% 高度的应力降',v:(1-1/1.1/1.1)*100,u:'%'}]},note:'σ_max=M/W_z。同样面积下，把梁立起来能显著提高 W_z 并降低应力。'},
+ {id:'deflect',g:'材料力学',t:'简支梁跨中挠度',ins:[['跨度 L','L',6000,'mm'],['均布载荷 q','q',20,'N/mm'],['弹性模量 E','E',200000,'MPa'],['惯性矩 I','I',8e7,'mm⁴']],calc:function(v){return[{k:'最大挠度 δ_max',v:5*v.q*Math.pow(v.L,4)/(384*v.E*v.I),u:'mm'},{k:'挠跨比 L/δ',v:v.L/(5*v.q*Math.pow(v.L,4)/(384*v.E*v.I)),u:''},{k:'最大弯矩 M_max',v:v.q*v.L*v.L/8/1e6,u:'kN·m'},{k:'最大剪力 V_max',v:v.q*v.L/2/1000,u:'kN'}]},note:'简支梁均布载荷：δ=5qL⁴/(384EI)。工程常以 L/250 或 L/400 作为挠度限值。'},
+ {id:'principal',g:'材料力学',t:'平面应力主应力',ins:[['正应力 σx','sx',120,'MPa'],['正应力 σy','sy',-40,'MPa'],['切应力 τxy','t',60,'MPa']],calc:function(v){var m=(v.sx+v.sy)/2,r=Math.sqrt(Math.pow((v.sx-v.sy)/2,2)+v.t*v.t),s1=m+r,s3=m-r;return[{k:'主应力 σ₁',v:s1,u:'MPa'},{k:'主应力 σ₃',v:s3,u:'MPa'},{k:'最大切应力 τ_max',v:r,u:'MPa'},{k:'第三强度理论 σᵣ₃',v:s1-s3,u:'MPa'}]},note:'σ₁,₃=(σx+σy)/2±√[((σx−σy)/2)²+τ²]；σᵣ₃=σ₁−σ₃ 为 Tresca 相当应力。'},
+ {id:'buckling',g:'材料力学',t:'欧拉临界力',ins:[['弹性模量 E','E',200000,'MPa'],['惯性矩 I','I',2e6,'mm⁴'],['截面积 A','A',2000,'mm²'],['杆长 L','L',3000,'mm'],['约束系数 μ','mu',1,'']],calc:function(v){var P=PI*PI*v.E*v.I/Math.pow(v.mu*v.L,2);return[{k:'临界力 F_cr',v:P/1000,u:'kN'},{k:'临界应力 σ_cr',v:P/v.A,u:'MPa'},{k:'计算长度 μL',v:v.mu*v.L,u:'mm'},{k:'安全系数 n（F=50kN）',v:P/50000,u:''}]},note:'两端铰支 μ=1；一端固定一端自由 μ=2；两端固定 μ=0.5；一端固定一端铰支 μ≈0.7。 σ_cr 需另除以面积，此处以输入 I 对应的等截面估算。'},
+ {id:'friction',g:'静力学',t:'斜面摩擦临界角',ins:[['斜面倾角 θ','th',30,'°'],['静摩擦系数 μs','mu',0.4,'']],calc:function(v){var th=v.th*PI/180;return[{k:'下滑临界角 arctan(μ)',v:Math.atan(v.mu)*180/PI,u:'°'},{k:'下滑力分量 mg·sinθ',v:Math.sin(th),u:'×mg'},{k:'最大静摩擦 μ·mg·cosθ',v:v.mu*Math.cos(th),u:'×mg'},{k:'是否下滑',v:Math.sin(th)>v.mu*Math.cos(th)?'是':'否',u:''}]},note:'物块开始下滑的条件是 tanθ > μs。θ 增大到临界角后，静摩擦达到极限。'},
+ {id:'projectile',g:'运动学',t:'斜抛运动射程',ins:[['初速度 v₀','v',30,'m/s'],['发射角 θ','th',45,'°'],['重力加速度 g','g',9.81,'m/s²']],calc:function(v){var th=v.th*PI/180,R=v.v*v.v*Math.sin(2*th)/v.g,H=v.v*v.v*Math.sin(th)*Math.sin(th)/(2*v.g);return[{k:'水平射程 R',v:R,u:'m'},{k:'最大高度 H',v:H,u:'m'},{k:'飞行时间 T',v:2*v.v*Math.sin(th)/v.g,u:'s'},{k:'45° 最大射程',v:v.v*v.v/v.g,u:'m'}]},note:'忽略空气阻力时，45° 发射角射程最大；互余的两个角度射程相同。'},
+ {id:'collisioncal',g:'动力学',t:'对心碰撞',ins:[['质量 m₁','m1',2,'kg'],['质量 m₂','m2',1,'kg'],['初速 v₁','v1',10,'m/s'],['初速 v₂','v2',0,'m/s'],['恢复系数 e','e',0.8,'']],calc:function(v){var v1=(v.m1*v.v1+v.m2*v.v2-v.m2*v.e*(v.v1-v.v2))/(v.m1+v.m2),v2=v1+v.e*(v.v1-v.v2),Ek0=0.5*v.m1*v.v1*v.v1+0.5*v.m2*v.v2*v.v2,Ek1=0.5*v.m1*v1*v1+0.5*v.m2*v2*v2;return[{k:'碰后速度 v₁′',v:v1,u:'m/s'},{k:'碰后速度 v₂′',v:v2,u:'m/s'},{k:'动能损失',v:Ek0-Ek1,u:'J'},{k:'动量校验',v:v.m1*v1+v.m2*v2,u:'kg·m/s'}]},note:'e=1 完全弹性（动能守恒），e=0 完全塑性（碰后共速）。动量始终守恒。'},
+ {id:'pendulum',g:'动力学',t:'单摆与弹簧周期',ins:[['摆长 L','L',1,'m'],['重力加速度 g','g',9.81,'m/s²'],['弹簧刚度 k','k',200,'N/m'],['质量 m','m',5,'kg']],calc:function(v){return[{k:'单摆周期 T',v:2*PI*Math.sqrt(v.L/v.g),u:'s'},{k:'单摆频率 f',v:1/(2*PI*Math.sqrt(v.L/v.g)),u:'Hz'},{k:'弹簧振子周期',v:2*PI*Math.sqrt(v.m/v.k),u:'s'},{k:'弹簧固有频率',v:Math.sqrt(v.k/v.m)/(2*PI),u:'Hz'}]},note:'单摆公式仅在小角度（<5°）近似成立；弹簧周期与振幅无关。'},
+ {id:'work',g:'动力学',t:'功与动能定理',ins:[['水平力 F','F',100,'N'],['位移 s','s',20,'m'],['质量 m','m',10,'kg'],['初速 v₀','v0',5,'m/s']],calc:function(v){var W=v.F*v.s,Ek0=0.5*v.m*v.v0*v.v0,Ek1=Ek0+W;return[{k:'力做功 W',v:W,u:'J'},{k:'初动能 Ek₀',v:Ek0,u:'J'},{k:'末动能 Ek₁',v:Ek1,u:'J'},{k:'末速度 v',v:Math.sqrt(2*Ek1/v.m),u:'m/s'}]},note:'合外力做功等于动能增量；力与位移同向时 W=Fs，反向取负。'},
+ {id:'shear',g:'材料力学',t:'矩形截面弯曲切应力',ins:[['剪力 V','V',50,'kN'],['宽度 b','b',120,'mm'],['高度 h','h',200,'mm']],calc:function(v){var A=v.b*v.h;return[{k:'最大切应力 τ_max',v:1.5*v.V*1000/A,u:'MPa'},{k:'平均切应力 V/A',v:v.V*1000/A,u:'MPa'},{k:'比值 τ_max/(V/A)',v:1.5,u:''},{k:'截面面积 A',v:A,u:'mm²'}]},note:'矩形截面中点处切应力最大，为平均值的 1.5 倍；上下边缘为零。'},
+ {id:'strain',g:'材料力学',t:'泊松比与横向应变',ins:[['轴向应变 ε','e',0.001,''],['泊松比 ν','nu',0.3,''],['原长 L₀','L0',100,'mm']],calc:function(v){return[{k:'横向应变 ε_t',v:-v.nu*v.e,u:''},{k:'轴向伸长 ΔL',v:v.e*v.L0,u:'mm'},{k:'横向收缩（宽 20mm）',v:-v.nu*v.e*20,u:'mm'},{k:'体积应变（小变形）',v:v.e*(1-2*v.nu),u:''}]},note:'ε_t = −ν·ε，负号表示拉长时横向收缩；理想不可压缩材料 ν=0.5。'}
+];
+/* 每个计算器对应的核心公式，显示在计算器卡片顶部 */
+var FORMULA_OF={
+ support:'R_A = P·b/L，R_B = P·a/L；M_max = P·a·b/L',
+ inertia:'I_z = bh³/12，W_z = bh²/6',
+ axial:'σ = N/A，Δl = NL/(EA)',
+ torsion:'τ_max = T·(d/2)/I_p，φ = TL/(GI_p)，I_p = πd⁴/32',
+ bending:'σ_max = M/W_z，W_z = bh²/6',
+ deflect:'δ_max = 5qL⁴/(384EI)',
+ principal:'σ₁,₃ = (σx+σy)/2 ± √[((σx−σy)/2)²+τ²]',
+ buckling:'F_cr = π²EI/(μL)²，σ_cr = F_cr/A',
+ friction:'tanθ_临界 = μs',
+ projectile:'R = v₀²sin2θ/g，H = v₀²sin²θ/(2g)',
+ collisioncal:'动量守恒 + e = (v₂′−v₁′)/(v₁−v₂)',
+ pendulum:'T = 2π√(L/g)，T = 2π√(m/k)',
+ work:'W = Fs = ½mv² − ½mv₀²',
+ shear:'τ_max = 3V/(2A) = 1.5V/A',
+ strain:'ε_t = −ν·ε，e_v ≈ ε(1−2ν)'
+};
+var calcGroups=['静力学','运动学','动力学','材料力学'];
+var currentGroup='静力学';
+function fmtNum(v){
+  if(typeof v!=='number')return String(v);
+  if(!isFinite(v))return '—';
+  var a=Math.abs(v);
+  if(a===0)return '0';
+  if(a>=1e12||a<1e-3){var s=v.toExponential(3).split('e');return s[0].replace(/\.?0+$/,'')+'e'+s[1].replace('+','')}
+  if(a>=1e4)return Math.round(v).toLocaleString('en-US');
+  return String(+v.toFixed(a>=100?1:a>=1?2:4));
+}
+function openGroup(g){
+  currentGroup=g;
+  $('formula-seg').querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.fk===g)});
+  var fs=FORMULAS[g]||[],cs=CALCS.filter(function(c){return c.g===g});
+  $('fgroups').innerHTML=
+   '<div class="fgroup"><div class="fgroup-head"><h3>'+g+' · 常用公式</h3><span class="cnt">'+fs.length+' 条 · 含符号说明与适用条件</span></div><div class="grid3">'+fs.map(function(f){return'<div class="formula-card"><div class="t">'+f.t+'</div><div class="f">'+f.f+'</div><div class="n">'+f.n+'</div></div>'}).join('')+'</div></div>'+
+   '<div class="fgroup"><div class="fgroup-head"><h3>'+g+' · 配套计算器</h3><span class="cnt">'+cs.length+' 个 · 修改参数即时更新</span></div>'+cs.map(calcPairHtml).join('')+'</div>';
+  cs.forEach(calcOne);
+}
+function calcPairHtml(c){
+  return '<div class="calc-pair" data-calc="'+c.id+'"><div class="fmla"><span class="ft">'+c.t+'</span><span class="ff">'+(FORMULA_OF[c.id]||'')+'</span></div><div class="pbody"><div class="pin">'+c.ins.map(function(a){return'<label>'+a[0]+'<div class="row" style="gap:6px"><input type="number" step="any" data-k="'+a[1]+'" value="'+a[2]+'" style="flex:1"><span class="hint" style="width:38px">'+a[3]+'</span></div></label>'}).join('')+'</div><div class="pout"></div></div></div>';
+}
+function calcOne(c){
+  var pair=Array.prototype.filter.call(document.querySelectorAll('.calc-pair'),function(el){return el.dataset.calc===c.id})[0];
+  if(!pair)return null;
+  var v={},bad=false;
+  Array.prototype.forEach.call(pair.querySelectorAll('input'),function(i){var n=Number(i.value);if(i.value===''||!isFinite(n))bad=true;v[i.dataset.k]=n});
+  var out=pair.querySelector('.pout');
+  if(bad){out.innerHTML='<div class="hint">请填写完整、有效的数值。</div>';return null}
+  var res;try{res=c.calc(v)}catch(e){out.innerHTML='<div class="hint">计算出错：'+(e.message||e)+'</div>';return null}
+  out.innerHTML='<div class="big">'+fmtNum(res[0].v)+' <span class="unit">'+res[0].u+'</span></div><div class="steps">'+res.slice(1).map(function(r){return'<div>'+r.k+'：<b>'+fmtNum(r.v)+'</b> '+r.u+'</div>'}).join('')+'</div><div class="fnote">'+c.note+'</div>';
+  return res;
+}
+function renderWorkbench(){
+  $('formula-seg').innerHTML=calcGroups.map(function(g){return'<button data-fk="'+g+'"'+(g===currentGroup?' class="active"':'')+'>'+g+'</button>'}).join('');
+  openGroup(currentGroup);
+}
+function calcNow(){var c=CALCS.filter(function(x){return x.g===currentGroup})[0];return c?calcOne(c):null}
+
+/* ================= 参考资源 ================= */
+var REFS=[
+ {t:'GB/T 4460-2013 · 机械制图 机构运动简图用图形符号',k:'国家标准 · 现行',wide:true,
+  u:'https://std.samr.gov.cn/gb/search/gbDetailed?mode=p&id=tXKXKyOkC%2BI%3D',
+  d:'Mechanical drawings—Graphical symbols for kinematic diagrams。规定机构运动简图中机架、转动副、移动副、齿轮副、构件与原动件的图形符号及画法，本页 10 幅动图据此重绘：45° 剖面线机架、白底空心圆 R 副、双线 P 副导路、转向弧箭头、构件与运动副编号。2013-12-17 发布、2014-10-01 实施，全部代替 GB/T 4460-1984；2025-12-08 复审结论「继续有效」。非等效采用 ISO 3952-4:1997，因涉及版权，国家标准全文公开系统暂不提供在线阅读，正式文本请见中国标准出版社。官方站点偶有维护，可改用下方备用查询入口。',
+  x:[['国家标准全文公开系统 · 该标准条目','https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3C2791AC58074767E7D7432CB32611A9'],['中国标准服务网 · 备用查询入口','https://cssn.net.cn/cssn/productDetail/2f7acd940e108edb2d64d8ee19003810']]},
+ {t:'力拔 · 理力创见',k:'理论力学动图',u:'https://mechanics-animation-site.xyz/',d:'力学拔尖基地班出品的交互式三维动画平台，60+ 个动画覆盖平面连杆、凸轮传动、串联机器人、航天机构、动力学与振动。每个动画对应一个明确知识点，可拖拽旋转、滚轮缩放，按解析方程驱动，是本页机构动图的主要参考。'},
+ {t:'台南应用科技大学 · 机构学教材',k:'机构动画目录',u:'https://web.tnu.edu.tw/me/study/moodle/tutor/mech/ani/index.html',d:'55 个机构运作动画的索引页——曲柄滑块、曲柄摇杆、牛头刨床急回、苏格兰轭、肘节、差速器等，本页「常见构件与机构」清单的重要来源。另有机构学各章教材：速度分析、加速度分析、连杆机构、凸轮与齿轮。'},
+ {t:'myPhysicsLab',k:'物理仿真 · 开源',u:'https://www.myphysicslab.com/',d:'Erik Neumann 维护的开源物理仿真站（Apache 2.0），约 50 个仿真：单/双弹簧、单摆与混沌摆、刚体碰撞、过山车、牛顿摆等。每个仿真都展示数学模型与微分方程推导，适合理解「从方程到动画」的做法。'},
+ {t:'Elysia Tools · 材料力学',k:'在线计算器',u:'https://elysiatools.com/zh/tags/mechanics-of-materials',d:'中文在线材料力学工具集：支座反力、弯曲正应力、梁挠度、剪应力、欧拉临界力、泊松比、应力应变等，输入即得结果。本页计算器的功能划分参考了它的组织方式。'},
+ {t:'NovaSolver · 2D 静力学求解器',k:'支反力 · SFD/BMD',u:'https://novasolver.jp/en/tools/statics-2d.html',d:'设梁长、支座类型与载荷，实时计算支反力并绘制剪力图（SFD）与弯矩图（BMD），附平衡方程与 dM/dx=V 的原理说明。把「支座反力计算器 + 图」放到一屏的做法很有参考价值。'},
+ {t:'MechSimulator',k:'工程模拟器',u:'https://mechsimulator.com/',d:'免费机械工程仿真与计算器集合：工程计算器、惯性矩、压杆屈曲、疲劳寿命、齿轮传动、拧紧力矩等 35+ 工具，多数带动画与分步讲解。拉伸试验案例的曲线与结果卡设计曾参考此站。'}
+];
+function renderRefs(){
+  $('ref-grid').innerHTML=REFS.map(function(r){
+    var x=r.x?'<div class="rx">'+r.x.map(function(a){return'<a href="'+a[1].replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">'+a[0]+' ↗</a>'}).join('')+'</div>':'';
+    return'<div class="ref-card'+(r.wide?' wide':'')+'"><a class="ref-main" href="'+r.u.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer"><div class="rh"><span class="rt">'+r.t+'</span><span class="rk">'+r.k+'</span></div><div class="rd">'+r.d+'</div><div class="ru">'+r.u.replace(/^https?:\/\//,'').replace(/\/$/,'').replace(/&/g,'&amp;')+' <span class="go">↗ 新窗口打开</span></div></a>'+x+'</div>'
+  }).join('');
+}
+
+/* ================= 经典实验 ================= */
+var EXPS=[
+ {t:'拉伸实验',tag:'塑性 / 脆性对比',purpose:'测定低碳钢屈服强度、抗拉强度、伸长率与断面收缩率，观察屈服、强化、颈缩与断裂。',role:'建立材料强度与塑性的基本概念；工程选材与结构设计的基础数据。',link:'/tensile-lab/',s:'<path d="M30 68L170 68" stroke="#9fb3a6" stroke-width="2"/><path d="M58 48H142L152 58V78H58Z" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M58 48L20 48M152 68L186 68" stroke="#a34e3e" stroke-width="2.5" marker-end="url(#ear)"/>'},
+ {t:'压缩实验',tag:'脆性材料抗压',purpose:'测定低碳钢压缩屈服与铸铁抗压强度，观察压鼓、纵向裂纹等破坏形式。',role:'脆性材料抗压强度远高于抗拉强度，是混凝土、铸铁受压构件设计的依据。',s:'<path d="M57 20V78M172 20V78" stroke="#9fb3a6" stroke-width="3"/><rect x="75" y="32" width="78" height="34" rx="3" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M57 40H75M172 40H190" stroke="#a34e3e" stroke-width="2.5" marker-end="url(#ear)"/>'},
+ {t:'扭转实验',tag:'剪切强度',purpose:'测定低碳钢剪切屈服点、抗扭强度与铸铁抗扭强度，比较两种材料的破坏断口。',role:'传动轴、螺栓等承受扭矩的构件设计依据；验证第三、第四强度理论适用范围。',s:'<rect x="48" y="50" width="130" height="20" rx="9" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M48 60L30 60M178 60L196 60" stroke="#9fb3a6" stroke-width="2"/><path d="M62 38Q80 20 95 38M132 82Q150 100 165 82" fill="none" stroke="#a34e3e" stroke-width="2" marker-end="url(#ear)"/>'},
+ {t:'梁弯曲实验',tag:'电测法',purpose:'用电阻应变片测量矩形梁纯弯曲时横截面正应力分布，与理论公式对比。',role:'验证平截面假定与弯曲正应力公式；掌握电测法基本原理。',s:'<path d="M24 58L172 58" stroke="#15715c" stroke-width="6"/><path d="M40 62V82M156 62V82" stroke="#9fb3a6" stroke-width="2"/><path d="M70 78V40M98 78V32M126 78V40" stroke="#a34e3e" stroke-width="2" marker-end="url(#ear)"/>'},
+ {t:'弯扭组合实验',tag:'应力状态',purpose:'测量薄壁圆管在弯曲与扭转组合下表面一点的主应力大小与方向。',role:'验证应力状态理论与强度理论；传动轴等复合受力构件的分析基础。',s:'<rect x="50" y="48" width="126" height="22" rx="10" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M74 40L74 78M126 40L126 78" stroke="#a34e3e" stroke-width="2"/><path d="M60 60H166" stroke="#8271a1" stroke-width="2" stroke-dasharray="4 3"/>'},
+ {t:'压杆稳定实验',tag:'临界力',purpose:'观察细长压杆在载荷达到临界值时的突然失稳，测定临界力并与欧拉公式比较。',role:'细长压杆的失稳是突发性的，临界力远低于强度极限——稳定性设计的依据。',s:'<path d="M60 22V82M160 22V82" stroke="#9fb3a6" stroke-width="2"/><path d="M110 22Q88 50 110 80" fill="none" stroke="#a34e3e" stroke-width="3" marker-end="url(#ear)"/><path d="M110 14V24M110 80V90" stroke="#15715c" stroke-width="2"/>'},
+ {t:'弹性模量测定',tag:'引伸计 / 电测',purpose:'用引伸计或电阻应变片测定低碳钢弹性模量 E 与泊松比 μ，验证胡克定律。',role:'E 和 μ 是刚度、稳定性与振动计算必需的材料常数。',s:'<rect x="72" y="26" width="56" height="56" fill="#dfe9e1" stroke="#15715c" stroke-width="2"/><path d="M72 40H128M72 68H128" stroke="#a34e3e" stroke-width="1.5"/><path d="M40 54H72M128 54H176" stroke="#9fb3a6" stroke-width="2"/>'},
+ {t:'冲击与疲劳演示',tag:'动载荷',purpose:'观察钢与铸铁的冲击断口差异，了解疲劳破坏的断口特征与 S–N 曲线概念。',role:'交变应力下构件可能在远低于屈服的应力处突然断裂——疲劳设计的重要性。',s:'<path d="M130 20L130 54" stroke="#9fb3a6" stroke-width="6"/><circle cx="130" cy="66" r="12" fill="#dfe9e1" stroke="#a34e3e" stroke-width="2"/><path d="M40 80Q80 50 130 78" fill="none" stroke="#8271a1" stroke-width="2" stroke-dasharray="4 3"/>'}
+];
+function renderExps(){
+  $('exp-grid').innerHTML=EXPS.map(function(e,i){return'<div class="exp-card"><svg viewBox="0 0 220 100" role="img" aria-label="'+e.t+'示意图"><defs><marker id="ear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#a34e3e" stroke-width="1.5"/></marker></defs>'+e.s+'</svg><div class="body"><div class="hint" style="color:var(--teal)">'+e.tag+'</div><h3>'+e.t+'</h3><div class="purpose">'+e.purpose+'</div><div class="role"><b>作用 · </b>'+e.role+'</div>'+(e.link?'<div style="margin-top:9px"><a href="'+e.link+'">进入完整拉伸实验台 →</a></div>':'')+'</div></div>'}).join('');
+}
+
+/* ================= 绑定 ================= */
+function safeBind(fn){return safe(fn)}
+function bind(){
+  Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'),function(x){x.classList.toggle('active',x===b)});Array.prototype.forEach.call(document.querySelectorAll('.tab-panel'),function(p){p.classList.toggle('active',p.id==='tab-'+b.dataset.tab)})})});
+  $('demo-list').innerHTML=DEMOS.map(function(d,i){return'<button data-i="'+i+'"'+(i===0?' class="active"':'')+'>'+d.t+'</button>'}).join('');
+  $('demo-list').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(!b)return;playDemo(false);demo.idx=Number(b.dataset.i);demo.th=0;demo.param=DEMOS[demo.idx].pVal;Array.prototype.forEach.call($('demo-list').querySelectorAll('button'),function(x){x.classList.toggle('active',x===b)});renderDemo()}));
+  $('demo-param').addEventListener('input',safe(function(){demo.param=Number(this.value);renderDemo()}));
+  $('demo-play').addEventListener('click',safe(function(){playDemo(!demo.playing)}));
+  $('demo-reset').addEventListener('click',safe(function(){playDemo(false);demo.th=0;renderDemo()}));
+  $('formula-seg').addEventListener('click',safe(function(e){var b=e.target.closest('button');if(b)openGroup(b.dataset.fk)}));
+  $('fgroups').addEventListener('input',safe(function(e){
+    if(!e.target||e.target.tagName!=='INPUT'||e.target.dataset.k===undefined)return;
+    var pair=e.target.closest('.calc-pair');if(!pair)return;
+    var c=CALCS.filter(function(x){return x.id===pair.dataset.calc})[0];if(c)calcOne(c);
+  }));
+}
+bind();renderSupports();renderWorkbench();renderRefs();renderExps();renderDemo();
+/* 窄屏默认收起标准速查，保留醒目的 summary 入口，避免动图与读数被推下屏 */
+if(window.innerWidth<640)$('std-quick').removeAttribute('open');
+return window.MechanicsBasics={state:demo,DEMOS:DEMOS,CALCS:CALCS,FORMULAS:FORMULAS,computeDemo:demoCompute,calcNow:calcNow,renderDemo:renderDemo,render:renderDemo};
+}
+document.addEventListener('DOMContentLoaded',mechanicsBasics);
+</script></body></html>
