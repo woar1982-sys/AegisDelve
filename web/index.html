@@ -1031,9 +1031,10 @@ var AegisFold=(function(){
       sec.classList.add('fold-sec');
       sec.appendChild(btn);sec.appendChild(body);
       btn.addEventListener('click',function(e){
-        if(e.target&&e.target.closest&&e.target.closest('.fold-state'))return; /* 点控件不切换 */
+        if(e.target&&e.target.closest&&e.target.closest('select'))return; /* 仅点下拉控件不切换 */
         var col=sec.classList.toggle('collapsed');
         btn.setAttribute('aria-expanded',String(!col));
+        paintStateLabels();
       });
     });
     paintStateLabels();
@@ -1046,11 +1047,14 @@ var AegisFold=(function(){
       var editing=document.body.classList.contains('editing');
       var collapsed=sec.classList.contains('collapsed');
       var badge=state[it.id]?'默认折叠':'默认展开';
-      box.innerHTML='<span class="fs-label">'+(editing?badge:(collapsed?'已折叠':'点击折叠 / 展开'))+'</span>'+
-        '<span class="fs-badge">'+(editing?'':'默认'+badge.slice(2))+'</span>'+
-        (editing?'<select data-fold="'+it.id+'" aria-label="默认状态">'+
-          '<option value="open"'+(state[it.id]?'':' selected')+'>默认展开</option>'+
-          '<option value="fold"'+(state[it.id]?' selected':'')+'>默认折叠</option></select>':'');
+      /* 访客态：只显示折叠提示（右对齐），不暴露"默认展开/折叠"字样 */
+      /* 编辑态：显示当前默认状态标签 + 下拉选择框 */
+      box.innerHTML=(editing?
+          '<span class="fs-label">'+badge+'</span>'+
+          '<select data-fold="'+it.id+'" aria-label="默认状态">'+
+            '<option value="open"'+(state[it.id]?'':' selected')+'>默认展开</option>'+
+            '<option value="fold"'+(state[it.id]?' selected':'')+'>默认折叠</option></select>'
+        : '<span class="fs-label">点击折叠 / 展开</span>');
       if(editing){
         var sel=box.querySelector('select');
         sel.addEventListener('change',function(){
