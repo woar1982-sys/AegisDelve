@@ -198,6 +198,24 @@
   }
   .ed-toast.show{opacity:1}
 
+  /* ===== 顺序调整控件（仅编辑模式出现） ===== */
+  .sort-ctl{display:none;gap:2px;vertical-align:middle}
+  body.editing .sort-ctl{display:inline-flex}
+  .sort-ctl button{
+    font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    width:19px;height:19px;padding:0;border:1px solid #43705f;border-radius:4px;
+    background:#1b332e;color:#9fe6cd;cursor:pointer;transition:all .15s;
+  }
+  .sort-ctl button:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .sort-ctl button:disabled{opacity:.28;cursor:default}
+  .sort-ctl button:disabled:hover{background:#1b332e;color:#9fe6cd;border-color:#43705f}
+  .sort-cat{margin-left:9px}
+  body.editing .work{position:relative}
+  body.editing .sort-card{position:absolute;left:6px;top:6px;z-index:6;background:rgba(18,37,34,.84);border-radius:6px;padding:2px}
+  .rail .chip{transition:background-color .16s,color .16s,border-color .16s,transform .16s}
+  body.editing .rail .chip{cursor:default}
+  body.editing .rail .chip[data-f]:not([data-f="all"])::before{content:'⋮';color:#8fae9f;margin-right:2px;font-size:11px}
+
   @media (max-width:760px){
     .hero{padding:48px 0 16px}
     .ed-bar{border-radius:12px;padding:9px 10px;gap:6px}
@@ -331,7 +349,7 @@
       <div class="catalog">
         <div class="cat-band" id="cat-aero"><span class="no">01</span><span class="zh">航天</span><span class="en">AEROSPACE</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="aero" href="/starship/">
+          <a class="work" data-cat="aero" href="/starship/" data-w="w1">
         <div class="work-cover" style="background:#04121f">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="星舰发射与塔架捕获示意">
             <defs>
@@ -370,7 +388,7 @@
         </div>
         <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="mech" href="/bolt-lab/">
+          <a class="work" data-cat="mech" href="/bolt-lab/" data-w="w2">
         <div class="work-cover" style="background:#e8ece5">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="螺栓预紧力与法兰连接示意">
             <rect width="300" height="220" fill="#e8ece5"/>
@@ -404,7 +422,7 @@
         </div>
         <div class="cat-band" id="cat-theory"><span class="no">03</span><span class="zh">理论力学与材料力学</span><span class="en">MECHANICS & MATERIALS</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="theory" href="/tensile-lab/">
+          <a class="work" data-cat="theory" href="/tensile-lab/" data-w="w8">
         <div class="work-cover" style="background:#eef1ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="拉伸试样与应力应变曲线示意">
             <rect width="300" height="220" fill="#eef1ea"/>
@@ -432,7 +450,7 @@
           <div class="work-foot"><span class="seed" data-edit="w8.seed">源于 · 材料力学课上的那根曲线</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-          <a class="work" data-cat="theory" href="/mechanics-basics/">
+          <a class="work" data-cat="theory" href="/mechanics-basics/" data-w="w9">
         <div class="work-cover">
           <svg viewBox="0 0 300 220" role="img" aria-label="力学基础图鉴封面：机构简图与公式">
             <rect width="300" height="220" fill="#f2f7f3"/>
@@ -463,7 +481,7 @@
         </div>
         <div class="cat-band" id="cat-mat"><span class="no">04</span><span class="zh">材料</span><span class="en">MATERIALS</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="mat" href="/steel-lab/">
+          <a class="work" data-cat="mat" href="/steel-lab/" data-w="w4">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="钢的退火、淬火、回火三种热处理与显微组织示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -515,7 +533,7 @@
         </div>
         <div class="cat-band" id="cat-chip"><span class="no">05</span><span class="zh">半导体</span><span class="en">SEMICONDUCTOR</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="chip" href="/chip-lab/">
+          <a class="work" data-cat="chip" href="/chip-lab/" data-w="w7">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="从石英砂到晶圆再到芯片的等距晶圆厂巡游示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -564,7 +582,7 @@
         </div>
         <div class="cat-band" id="cat-ev"><span class="no">06</span><span class="zh">新能源汽车</span><span class="en">NEW ENERGY VEHICLE</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="ev" href="/ev-motor/">
+          <a class="work" data-cat="ev" href="/ev-motor/" data-w="w10">
         <div class="work-cover" style="background:#eef1ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="电动汽车剖面示意：半透明车身内前后两台驱动电机">
             <rect width="300" height="220" fill="#eef1ea"/>
@@ -592,7 +610,7 @@
           <div class="work-foot"><span class="seed" data-edit="w10.seed">源于 · 一个"这两台电机有啥不一样"的追问</span><span class="go">进入对比 →</span></div>
         </div>
       </a>
-          <a class="work" data-cat="ev" href="/motor-production/">
+          <a class="work" data-cat="ev" href="/motor-production/" data-w="w11">
         <div class="work-cover" style="background:#eef1ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四条电机产线俯视示意：定子线与总装线为绿色可共线，两条转子线为橙紫必须分开">
             <rect width="300" height="220" fill="#eef1ea"/>
@@ -625,7 +643,7 @@
         </div>
         <div class="cat-band" id="cat-supply"><span class="no">07</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="supply" href="/supply-chain/">
+          <a class="work" data-cat="supply" href="/supply-chain/" data-w="w12">
         <div class="work-cover" style="background:#f4f7f2">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="五本书串成供应链主线：复杂度、成本、库存、计划、供应商到人，图示节点可点进原文">
             <rect width="300" height="220" fill="#f4f7f2"/>
@@ -661,7 +679,7 @@
         </div>
         <div class="cat-band" id="cat-water"><span class="no">08</span><span class="zh">水利工程</span><span class="en">HYDRAULICS</span><span class="num">03 ENTRY</span></div>
         <div class="grid3">
-          <a class="work" data-cat="water" href="/dujiangyan/">
+          <a class="work" data-cat="water" href="/dujiangyan/" data-w="w3">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="都江堰鱼嘴分水、飞沙堰排沙、宝瓶口引流示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -691,7 +709,7 @@
           <div class="work-foot"><span class="seed" data-edit="w3.seed">源于 · 一次对"无坝引水"的好奇</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-          <a class="work" data-cat="water" href="/minjiang/">
+          <a class="work" data-cat="water" href="/minjiang/" data-w="w5">
         <div class="work-cover" style="background:#e9f0ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="岷江在鱼嘴分流、内江绕城后在江口镇汇回正流示意">
             <rect width="300" height="220" fill="#e9f0ea"/>
@@ -721,7 +739,7 @@
           <div class="work-foot"><span class="seed" data-edit="w5.seed">源于 · 一个没答完的问题「分开之后呢」</span><span class="go">进入沙盘 →</span></div>
         </div>
       </a>
-          <a class="work" data-cat="water" href="/chongqing/">
+          <a class="work" data-cat="water" href="/chongqing/" data-w="w6">
         <div class="work-cover" style="background:#e9f0ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="嘉陵江自北南下、长江自西东流，在朝天门汇合后纳乌江东去示意">
             <rect width="300" height="220" fill="#e9f0ea"/>
@@ -878,6 +896,99 @@
 </script>
 
 <script>
+/* ===== 分类与卡片顺序引擎（单一数据源 · 完全联动） ===== */
+var AegisOrder=(function(){
+  var KEY='__order';
+  var DEF={
+    cats:['aero','mech','theory','mat','chip','ev','supply','water'],
+    cards:{
+      aero:['w1'],
+      mech:['w2'],
+      theory:['w8','w9'],
+      mat:['w4'],
+      chip:['w7'],
+      ev:['w10','w11'],
+      supply:['w12'],
+      water:['w3','w5','w6']
+    }
+  };
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  /* 容错：未知类别/卡片丢弃，缺失的按默认补到末尾 */
+  function normalize(o){
+    var d=clone(DEF),out={cats:[],cards:{}},i,k,seen={};
+    if(o&&Array.isArray(o.cats)){
+      for(i=0;i<o.cats.length;i++){k=o.cats[i];if(d.cards.hasOwnProperty(k)&&!seen[k]){seen[k]=1;out.cats.push(k);}}
+    }
+    for(i=0;i<d.cats.length;i++){if(!seen[d.cats[i]])out.cats.push(d.cats[i]);}
+    for(k in d.cards){
+      if(!d.cards.hasOwnProperty(k))continue;
+      var src=(o&&o.cards&&Array.isArray(o.cards[k]))?o.cards[k]:[],s2={},lst=[],j,id;
+      for(j=0;j<src.length;j++){id=src[j];if(d.cards[k].indexOf(id)>=0&&!s2[id]){s2[id]=1;lst.push(id);}}
+      for(j=0;j<d.cards[k].length;j++){if(!s2[d.cards[k][j]]){s2[d.cards[k][j]]=1;lst.push(d.cards[k][j]);}}
+      out.cards[k]=lst;
+    }
+    return out;
+  }
+  function read(){
+    var o=clone(DEF),cat=document.querySelector('.catalog'),i;
+    if(cat){
+      var bands=[].slice.call(cat.children).filter(function(el){return el.classList&&el.classList.contains('cat-band');});
+      o.cats=bands.map(function(b){return b.id.replace(/^cat-/,'');});
+      for(var k in o.cards){
+        if(!o.cards.hasOwnProperty(k))continue;
+        var band=document.getElementById('cat-'+k),grid=band&&band.nextElementSibling;
+        if(!grid||!grid.classList.contains('grid3'))continue;
+        o.cards[k]=[].slice.call(grid.children)
+          .filter(function(w){return w.classList&&w.classList.contains('work');})
+          .map(function(w){return w.getAttribute('data-w');}).filter(Boolean);
+      }
+    }
+    return normalize(o);
+  }
+  function apply(o){
+    o=normalize(o);
+    var cat=document.querySelector('.catalog');if(!cat)return;
+    var bands={},grids={},i,k;
+    [].slice.call(cat.children).forEach(function(el){
+      if(el.classList&&el.classList.contains('cat-band')){
+        k=el.id.replace(/^cat-/,'');bands[k]=el;grids[k]=el.nextElementSibling;
+      }
+    });
+    for(i=0;i<o.cats.length;i++){
+      k=o.cats[i];if(!bands[k])continue;
+      cat.appendChild(bands[k]);
+      if(grids[k]&&grids[k].classList.contains('grid3'))cat.appendChild(grids[k]);
+      var no=bands[k].querySelector('.no');if(no)no.textContent=('0'+(i+1)).slice(-2);
+    }
+    for(k in o.cards){
+      if(!o.cards.hasOwnProperty(k))continue;
+      var g=grids[k];if(!g||!g.classList.contains('grid3'))continue;
+      var map={};
+      [].slice.call(g.children).forEach(function(w){var id=w.getAttribute&&w.getAttribute('data-w');if(id)map[id]=w;});
+      for(i=0;i<o.cards[k].length;i++){if(map[o.cards[k][i]])g.appendChild(map[o.cards[k][i]]);}
+    }
+    var box=document.getElementById('chips');
+    if(box){
+      var cm={};
+      [].slice.call(box.children).forEach(function(c){var f=c.getAttribute&&c.getAttribute('data-f');if(f)cm[f]=c;});
+      if(cm.all)box.appendChild(cm.all);
+      for(i=0;i<o.cats.length;i++){if(cm[o.cats[i]])box.appendChild(cm[o.cats[i]]);}
+      for(i=0;i<o.cats.length;i++){
+        var c=cm[o.cats[i]];if(!c)continue;
+        var gr=grids[o.cats[i]],n=gr?gr.querySelectorAll('.work').length:0;
+        var num=c.querySelector('i');if(num)num.textContent=('0'+n).slice(-2);
+      }
+      if(cm.all){var ai=cm.all.querySelector('i');if(ai)ai.textContent=String(cat.querySelectorAll('.work').length);}
+    }
+  }
+  function serialize(){return JSON.stringify(read());}
+  function load(s){try{return normalize(JSON.parse(s));}catch(e){return clone(DEF);}}
+  apply(load(localStorage.getItem('aegisdelve.order.v1')));
+  return {KEY:KEY,DEF:clone(DEF),read:read,apply:apply,serialize:serialize,load:load,normalize:normalize};
+})();
+</script>
+
+<script>
 /* ===== 首页内容编辑器（云端直发版） ===== */
 (function(){
   var API='https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish';
@@ -899,8 +1010,11 @@
   function fnv(s){var h=0x811c9dc5,i;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ('00000000'+h.toString(16)).slice(-8);}
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function byKey(k){return document.querySelector('[data-edit="'+k+'"]');}
-  function snap(){var m={},i,k;for(i=0;i<nodes.length;i++){k=nodes[i].getAttribute('data-edit');m[k]=nodes[i].innerHTML;}return m;}
-  function paint(m){for(var k in m){if(!m.hasOwnProperty(k))continue;var el=byKey(k);if(el&&typeof m[k]==='string')el.innerHTML=m[k];}}
+  function snap(){var m={},i,k;for(i=0;i<nodes.length;i++){k=nodes[i].getAttribute('data-edit');m[k]=nodes[i].innerHTML;}m[AegisOrder.KEY]=AegisOrder.serialize();return m;}
+  function paint(m){
+    for(var k in m){if(!m.hasOwnProperty(k))continue;if(k===AegisOrder.KEY)continue;var el=byKey(k);if(el&&typeof m[k]==='string')el.innerHTML=m[k];}
+    if(typeof m[AegisOrder.KEY]==='string')AegisOrder.apply(AegisOrder.load(m[AegisOrder.KEY]));
+  }
   function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
   function lsSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function stat(t){if(statEl)statEl.textContent=t;}
@@ -922,6 +1036,11 @@
   /* ---------- 初始渲染：页面内快照 -> 本机草稿 -> 本机缓存 ---------- */
   var baked={};
   try{baked=JSON.parse(store.textContent||'{}')||{};}catch(e){baked={};}
+  if(typeof baked[AegisOrder.KEY]!=='string'){
+    var localOrder=null;
+    try{localOrder=localStorage.getItem('aegisdelve.order.v1');}catch(e){}
+    baked[AegisOrder.KEY]=localOrder||JSON.stringify(AegisOrder.DEF);
+  }
   paint(baked);
   var ORIG=snap();
 
@@ -957,14 +1076,78 @@
   function enter(){
     editing=true;dirty=false;body.classList.add('editing');
     for(var i=0;i<nodes.length;i++)nodes[i].setAttribute('contenteditable','true');
+    buildSortCtls();
     stat(draftT>remoteV?'有未发布的改动':'可以改了');
-    toast('点任意文字即可修改 · 改完按「保存并发布」');
+    toast('点文字修改 · 用 ↑↓ 调顺序 · 改完按「保存并发布」');
   }
   function exit(){
     editing=false;body.classList.remove('editing');
     for(var i=0;i<nodes.length;i++)nodes[i].removeAttribute('contenteditable');
+    clearSortCtls();
     toast('已退出编辑模式');
   }
+
+  /* ---------- 顺序调整控件 ---------- */
+  function ctl(scope,dir,id,label){
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('data-sort',scope);
+    b.setAttribute('data-dir',dir);b.setAttribute('data-id',id);
+    b.title=label+'（'+ (dir<0?'上移':'下移') +'）';
+    b.textContent=dir<0?'↑':'↓';
+    return b;
+  }
+  function clearSortCtls(){
+    var old=document.querySelectorAll('.sort-ctl');
+    [].slice.call(old).forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x);});
+  }
+  function buildSortCtls(){
+    clearSortCtls();
+    var cats=[].slice.call(document.querySelectorAll('.catalog > .cat-band'));
+    cats.forEach(function(band,idx){
+      var box=document.createElement('span');box.className='sort-ctl sort-cat';
+      var key=band.id.replace(/^cat-/,'');
+      var u=ctl('cat',-1,key,'这一组'),d=ctl('cat',1,key,'这一组');
+      if(idx===0)u.disabled=true;
+      if(idx===cats.length-1)d.disabled=true;
+      box.appendChild(u);box.appendChild(d);band.appendChild(box);
+    });
+    [].slice.call(document.querySelectorAll('.catalog .work')).forEach(function(w){
+      var grid=w.parentNode,siblings=[].slice.call(grid.querySelectorAll(':scope > .work'));
+      var pos=siblings.indexOf(w),id=w.getAttribute('data-w');
+      var box=document.createElement('span');box.className='sort-ctl sort-card';
+      var u=ctl('card',-1,id,'这张卡片'),d=ctl('card',1,id,'这张卡片');
+      if(pos===0)u.disabled=true;
+      if(pos===siblings.length-1)d.disabled=true;
+      box.appendChild(u);box.appendChild(d);w.appendChild(box);
+    });
+  }
+  function moveSort(scope,dir,id){
+    var o=AegisOrder.read(),i,k;
+    if(scope==='cat'){
+      i=o.cats.indexOf(id);
+      if(i<0||i+dir<0||i+dir>=o.cats.length)return;
+      k=o.cats[i];o.cats[i]=o.cats[i+dir];o.cats[i+dir]=k;
+    }else{
+      for(k in o.cards){
+        if(!o.cards.hasOwnProperty(k)||o.cards[k].indexOf(id)<0)continue;
+        var arr=o.cards[k];i=arr.indexOf(id);
+        if(i<0||i+dir<0||i+dir>=arr.length)return;
+        var t=arr[i];arr[i]=arr[i+dir];arr[i+dir]=t;break;
+      }
+    }
+    AegisOrder.apply(o);
+    try{localStorage.setItem('aegisdelve.order.v1',JSON.stringify(o));}catch(e){}
+    buildSortCtls();
+    dirty=true;stat('未发布');autosave();
+    toast('顺序已调整 · 记得「保存并发布」');
+  }
+  document.addEventListener('click',function(e){
+    if(!editing)return;
+    var b=e.target&&e.target.closest?e.target.closest('[data-sort]'):null;
+    if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    moveSort(b.getAttribute('data-sort'),parseInt(b.getAttribute('data-dir'),10),b.getAttribute('data-id'));
+  },true);
 
   document.addEventListener('click',function(e){
     if(!editing)return;
@@ -1053,11 +1236,15 @@
     var c=lsGet(K_CACHE);
     if(c&&c.data&&String(c.ver)===VER){paint(c.data);remoteV=c.v||0;stat('已回到线上版本');toast('已回到线上已发布的版本');}
     else{paint(baked);stat('已回到初始内容');toast('已回到页面初始内容');}
+    var cur=AegisOrder.serialize();
+    try{localStorage.setItem('aegisdelve.order.v1',cur);}catch(e){}
+    if(editing)buildSortCtls();
     dirty=false;
   }
 
   /* ---------- 导出备份（可选，纯本地） ---------- */
   function doExport(){
+    clearSortCtls();
     var onChip=document.querySelector('#chips .chip.on');
     var chipF=onChip?onChip.getAttribute('data-f'):'all';
     var hidden=[].slice.call(document.querySelectorAll('#cards .work.hide'));
@@ -1075,7 +1262,7 @@
     if(dlgOpen)dlg.setAttribute('open','');
     if(chipF&&chipF!=='all'){var c=document.querySelector('#chips .chip[data-f="'+chipF+'"]');if(c)c.click();}
     hidden.forEach(function(w){w.classList.add('hide');});
-    if(wasEditing)enter();
+    if(wasEditing)enter();else clearSortCtls();
 
     var d=new Date(),p2=function(n){return (n<10?'0':'')+n;};
     var name='aegisdelve-backup-'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+'.html';
