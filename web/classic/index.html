@@ -211,6 +211,17 @@
     .trail .side{margin-left:0;width:100%}
   }
 .beian-icon{width:13px;height:auto;vertical-align:-2px;margin-right:5px}
+
+  /* ===== 折叠区块（引言 / 缘起） ===== */
+  .fold-sec{position:relative}
+  .fold-toggle{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;
+    padding:0;margin:0 0 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:left;user-select:none}
+  .fold-toggle .fold-txt{display:flex;align-items:center;gap:9px}
+  .fold-toggle .fold-caret{font-size:11px;color:var(--teal);transition:transform .18s;display:inline-block}
+  .fold-toggle .fold-hint{margin-left:auto;font-size:11px;color:var(--dim);font-weight:400}
+  .fold-sec.collapsed .fold-caret{transform:rotate(-90deg)}
+  .fold-sec.collapsed .fold-body{display:none}
+  .fold-toggle:hover .fold-txt{color:var(--teal)}
 </style>
 </head>
 <body>
@@ -233,13 +244,16 @@
     <h1 data-edit="hero.title">把钻研的东西，做成可以动手的<em>实验台</em></h1>
     <p data-edit="hero.lead">这里陈列我的学习专业、从事过的工作与长年放不下的兴趣——每一个主题都被做成可交互的实验台。动手摆弄一遍，比看十遍文字更接近理解。非经营性 · 无广告 · 无需注册。</p>
     <div class="chips" id="chips">
-      <span class="chip on" data-f="all">全部</span>
-      <span class="chip" data-f="mech">机械设计</span>
-      <span class="chip" data-f="aero">航天</span>
-      <span class="chip" data-f="mat">金属材料</span>
-      <span class="chip" data-f="water">水利工程</span>
-      <span class="chip" data-f="chip">半导体</span>
-    </div>
+<span class="chip on" data-f="all">全部</span>
+<span class="chip" data-f="aero">航天</span>
+<span class="chip" data-f="mech">机械设计</span>
+<span class="chip" data-f="theory">理论力学与材料力学</span>
+<span class="chip" data-f="mat">材料</span>
+<span class="chip" data-f="chip">半导体</span>
+<span class="chip" data-f="ev">新能源汽车</span>
+<span class="chip" data-f="supply">供应链管理</span>
+<span class="chip" data-f="water">水利工程</span>
+</div>
   </div>
 
   <section id="preface">
@@ -291,8 +305,7 @@
           <div class="work-foot"><span class="seed" data-edit="w1.seed">源于 · 一个凌晨的发射直播</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="mech" href="/bolt-lab/">
+    <a class="work" data-cat="mech" href="/bolt-lab/">
         <div class="work-cover" style="background:#e8ece5">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="螺栓预紧力与法兰连接示意">
             <rect width="300" height="220" fill="#e8ece5"/>
@@ -323,101 +336,63 @@
           <div class="work-foot"><span class="seed" data-edit="w2.seed">源于 · 装配线上的第一课</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="water" href="/dujiangyan/">
-        <div class="work-cover" style="background:#edf0e8">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="都江堰鱼嘴分水、飞沙堰排沙、宝瓶口引流示意">
-            <rect width="300" height="220" fill="#edf0e8"/>
-            <path d="M10 112 C 66 112, 100 74, 150 74 C 200 74, 232 106, 292 100" stroke="#007d7b" stroke-width="2" fill="none"/>
-            <path d="M150 74 C 178 98, 214 128, 290 132" stroke="#c98a2e" stroke-width="1.6" fill="none"/>
-            <path d="M150 74 C 186 94, 224 152, 288 172" stroke="#b85d31" stroke-width="1.6" fill="none"/>
-            <polygon points="142,60 156,74 142,88 133,74" fill="#007d7b"/>
-            <path d="M196 108 l26 -8" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
-            <path d="M228 148 l24 4" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
-            <g font-size="9.5" fill="#88938a">
-              <text x="30" y="104">岷江</text>
-              <text x="150" y="52" text-anchor="middle">鱼嘴</text>
-              <text x="243" y="122" text-anchor="middle">内江</text>
-              <text x="238" y="168" text-anchor="middle">外江</text>
-              <text x="200" y="94" fill="#9aa8a0">飞沙堰</text>
-              <text x="256" y="144" fill="#9aa8a0">宝瓶口</text>
+    <a class="work" data-cat="theory" href="/tensile-lab/">
+        <div class="work-cover" style="background:#eef1ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="拉伸试样与应力应变曲线示意">
+            <rect width="300" height="220" fill="#eef1ea"/>
+            <g stroke="#cdd8cb" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="24" y1="70" x2="276" y2="70"/><line x1="24" y1="118" x2="276" y2="118"/><line x1="24" y1="166" x2="276" y2="166"/>
             </g>
-            <text x="20" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">NO DAM · 256 BC</text>
+            <path d="M40 92 L118 92 L134 92 L166 92 L182 92 L260 92 L260 128 L182 128 L166 128 L134 128 L118 128 L40 128 Z" fill="#c4cec3" stroke="#8fa08d" stroke-width="1.2"/>
+            <path d="M134 92 Q150 110 134 128 M166 92 Q150 110 166 128" fill="none" stroke="#cb7136" stroke-width="1.4"/>
+            <line x1="26" y1="110" x2="8" y2="110" stroke="#a34e3e" stroke-width="1.6" marker-end="url(#tl-arw)"/>
+            <line x1="274" y1="110" x2="292" y2="110" stroke="#a34e3e" stroke-width="1.6" marker-end="url(#tl-arw)"/>
+            <defs><marker id="tl-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#a34e3e" stroke-width="1.6"/></marker></defs>
+            <g transform="translate(24 120) scale(1 0.36)" fill="none" stroke="#15715c" stroke-width="2">
+              <path d="M0 170 L24 60 L44 66 L96 40 L150 30 L196 46"/>
+            </g>
+            <g fill="#15715c"><circle cx="68" cy="128" r="2.6"/><circle cx="120" cy="122" r="2.6"/></g>
+            <text x="20" y="204" font-size="9.5" fill="#708278" letter-spacing="1">σ–ε · YIELD · NECKING</text>
           </svg>
-          <span class="cat" data-edit="w3.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+          <span class="cat" data-edit="w8.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">材料力学 · 专业</span>
         </div>
         <div class="work-body">
-          <div class="work-meta" data-edit="w3.meta">No.03 · Water</div>
-          <h3 data-edit="w3.title">都江堰 · 让水自己找到路</h3>
-          <p class="lead" data-edit="w3.lead">鱼嘴分水、飞沙堰排沙、宝瓶口引流的动态交互演示——看懂两千两百年前的无坝引水如何运转至今。</p>
-          <p class="story" data-edit="w3.story">我学的是过程装备与控制工程，前身叫化工机械，四年都在跟流体打交道：压力怎么分布，流速怎么变化，管路怎么拐弯。所以第一次站到鱼嘴前面，我看到的不是一处古迹，而是一台把流体力学用到极致的分流器——不用一度电、不设一个阀门，只靠弯道、坡度和水自己的惯性，就把一条江分成灌溉与排沙两路。两千两百年了，它还在流。让我着迷的其实不是历史，是那道弯的角度。</p>
-          <div class="work-foot"><span class="seed" data-edit="w3.seed">源于 · 一次对"无坝引水"的好奇</span><span class="go">进入实验室 →</span></div>
+          <div class="work-meta" data-edit="w8.meta">No.08 · Mechanics</div>
+          <h3 data-edit="w8.title">材料的极限 · 拉伸试验虚拟实验台</h3>
+          <p class="lead" data-edit="w8.lead">选材料、换尺寸、加载直到拉断——应力—应变曲线上的屈服点与颈缩，一路看到晶格里的那一步滑移。</p>
+          <p class="story" data-edit="w8.story">材料力学课上第一次拉试样，记住的不是数字，是那根曲线：先直着往上，忽然走平，再爬到最高点，然后转头向下，直到"啪"地一声断开。后来才明白，那条走平的线是屈服，是金属内部成片的位错开始滑动。这一次把试验台搬进浏览器——参数可以拨，曲线跟着长，断口和晶格也一起动。看得见曲线，还想得见晶格里那一步。</p>
+          <div class="work-foot"><span class="seed" data-edit="w8.seed">源于 · 材料力学课上的那根曲线</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="water" href="/minjiang/">
-        <div class="work-cover" style="background:#e9f0ea">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="岷江在鱼嘴分流、内江绕城后在江口镇汇回正流示意">
-            <rect width="300" height="220" fill="#e9f0ea"/>
-            <path d="M52 66 C 80 66, 96 80, 118 96" stroke="#007d7b" stroke-width="2.2" fill="none"/>
-            <path d="M118 96 C 152 118, 188 140, 250 152" stroke="#b85d31" stroke-width="1.8" fill="none"/>
-            <path d="M118 96 C 140 64, 192 52, 216 74 C 240 96, 226 124, 192 136 C 166 146, 178 164, 216 164 C 232 164, 242 158, 250 152" stroke="#007d7b" stroke-width="1.8" fill="none"/>
-            <polygon points="112,88 122,96 112,104 105,96" fill="#007d7b"/>
-            <circle cx="250" cy="152" r="4" fill="#c98a2e"/>
-            <circle cx="250" cy="152" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
-            <path d="M164 86 q24 -16 48 0 q10 20 -10 32 q-28 8 -38 -10 z" stroke="#9fb0a4" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
-            <g font-size="9.5" fill="#88938a">
-              <text x="58" y="56">岷江</text>
-              <text x="112" y="80" text-anchor="middle">鱼嘴 · 分</text>
-              <text x="192" y="108" text-anchor="middle" fill="#007d7b">内江 · 绕城</text>
-              <text x="186" y="146" text-anchor="middle" fill="#b85d31">外江</text>
-              <text x="224" y="186" text-anchor="middle">江口镇 · 合</text>
+    <a class="work" data-cat="theory" href="/mechanics-basics/">
+        <div class="work-cover">
+          <svg viewBox="0 0 300 220" role="img" aria-label="力学基础图鉴封面：机构简图与公式">
+            <rect width="300" height="220" fill="#f2f7f3"/>
+            <g fill="none" stroke="#c9dcd0" stroke-width="1">
+              <path d="M0 40H300M0 80H300M0 120H300M0 160H300M40 0V220M100 0V220M160 0V220M220 0V220M280 0V220"/>
             </g>
-            <text x="60" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">SPLIT → MERGE</text>
+            <circle cx="96" cy="88" r="34" fill="none" stroke="#15715c" stroke-width="2.5"/>
+            <circle cx="96" cy="88" r="7" fill="#fff" stroke="#15715c" stroke-width="2"/>
+            <path d="M96 88L168 60" stroke="#cb7136" stroke-width="4" stroke-linecap="round"/>
+            <rect x="158" y="48" width="52" height="24" rx="3" fill="#dfeae2" stroke="#15715c" stroke-width="2"/>
+            <path d="M210 60H276" stroke="#15715c" stroke-width="2"/>
+            <path d="M96 88L60 128L150 128" fill="none" stroke="#8271a1" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <circle cx="60" cy="128" r="4" fill="#8271a1"/><circle cx="150" cy="128" r="4" fill="#8271a1"/>
+            <text x="22" y="176" font-size="15" font-family="serif" fill="#243b33">σ = F / A</text>
+            <text x="176" y="176" font-size="15" font-family="serif" fill="#243b33">ΣM = 0</text>
+            <text x="22" y="200" font-size="9.5" fill="#708278" letter-spacing="1">MECHANICS · ATLAS · 01/02/03</text>
           </svg>
-          <span class="cat" data-edit="w5.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+          <span class="cat" data-edit="w9.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">理论与材料力学 · 基础</span>
         </div>
         <div class="work-body">
-          <div class="work-meta" data-edit="w5.meta">No.04 · Water</div>
-          <h3 data-edit="w5.title">一江水分了又合 · 岷江分流与汇合</h3>
-          <p class="lead" data-edit="w5.lead">从鱼嘴分水到彭山江口镇重回岷江的可旋转三维流域沙盘，逐节点追踪一滴水绕成都一圈的改名与汇合。</p>
-          <p class="story" data-edit="w5.story">起因是一个没答完的问题：水在渠首被分开之后，去了哪里？顺着地图往下查，内江在成都平原上散成走马河、柏条河、清水河、府河、南河，改了几次名字，绕城一圈，最后在彭山江口镇又汇回岷江。一江水分了又合，中间隔着约百公里水道和一座城。地名、流向、行政区划查了很久，索性把这些河段做成一张能转动的沙盘，点哪一站就讲哪一站。分与合这件事，光看文字总差一口气，得跟着水走一遍。</p>
-          <div class="work-foot"><span class="seed" data-edit="w5.seed">源于 · 一个没答完的问题「分开之后呢」</span><span class="go">进入沙盘 →</span></div>
+          <div class="work-meta" data-edit="w9.meta">No.09 · Fundamentals</div>
+          <h3 data-edit="w9.title">力与材料的语言 · 力学基础图鉴</h3>
+          <p class="lead" data-edit="w9.lead">从支座约束到十个机构动图，从分门别类的公式到输入即算的计算器，再到八个经典实验——把两门力学课摊在同一张桌面上。</p>
+          <p class="story" data-edit="w9.story">学力学的时候，最难忘的不是公式本身，而是第一次看懂机构怎么会动、梁为什么会弯、压杆为什么会突然失稳。公式是语言，图是直觉，实验是证据。这一页把常见构件、参数化动图、随手可用的计算器和经典实验放在一起：想查一个公式，拨一个机构，看一个实验，都是同一套坐标系里的事。</p>
+          <div class="work-foot"><span class="seed" data-edit="w9.seed">源于 · 那门课的温度计与胡克定律</span><span class="go">进入图鉴 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="water" href="/chongqing/">
-        <div class="work-cover" style="background:#e9f0ea">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="嘉陵江自北南下、长江自西东流，在朝天门汇合后纳乌江东去示意">
-            <rect width="300" height="220" fill="#e9f0ea"/>
-            <path d="M58 122 C 88 122, 112 112, 136 104" stroke="#0b6f73" stroke-width="2.2" fill="none"/>
-            <path d="M112 68 C 118 82, 128 94, 136 104" stroke="#399fa3" stroke-width="2" fill="none"/>
-            <path d="M136 104 C 166 110, 200 124, 242 132" stroke="#c98a2e" stroke-width="2.2" fill="none"/>
-            <path d="M240 156 C 224 146, 212 136, 202 126" stroke="#8fa39c" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
-            <polygon points="129,98 139,104 129,110 122,104" fill="#399fa3"/>
-            <circle cx="136" cy="104" r="4" fill="#c98a2e"/>
-            <circle cx="136" cy="104" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
-            <g font-size="9.5" fill="#88938a">
-              <text x="60" y="112">长江</text>
-              <text x="78" y="80" text-anchor="start">嘉陵江</text>
-              <text x="150" y="92" text-anchor="middle" fill="#a9761f">朝天门 · 合</text>
-              <text x="218" y="150" text-anchor="middle">乌江 · 涪陵</text>
-              <text x="200" y="116" text-anchor="middle" fill="#8b9a8a">三峡 →</text>
-            </g>
-            <text x="60" y="148" font-size="10" fill="#8b9a8a" letter-spacing="1">TWO RIVERS → ONE</text>
-          </svg>
-          <span class="cat" data-edit="w6.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w6.meta">No.05 · Water</div>
-          <h3 data-edit="w6.title">众水汇成一江 · 嘉陵江与长江汇流</h3>
-          <p class="lead" data-edit="w6.lead">从秦岭南下的嘉陵江，到自西南入渝的长江，在朝天门汇合、涪陵再纳乌江的可旋转三维流域沙盘，逐节点追踪众水怎样层层汇成一条大江。</p>
-          <p class="story" data-edit="w6.story">做完岷江那张沙盘之后，反过来问了自己一句：既然一条江能分了又合，有没有一处是不断有江汇进来的？查重庆两江才发现，合川先是涪江、渠江汇入嘉陵江，朝天门再有嘉陵江汇入长江，涪陵又纳乌江，一路「合了又合」。最容易搞错的是把乌江也算到朝天门——那是下游另一处汇口。地名、流向、汇口位置核对了很久，索性照着上一张沙盘的做法再做一张：能转动、能点每一站看解说。分与合是两回事，得各走一遍才分得清。</p>
-          <div class="work-foot"><span class="seed" data-edit="w6.seed">源于 · 一个反过来问的问题「那汇呢」</span><span class="go">进入沙盘 →</span></div>
-        </div>
-      </a>
-
-      <a class="work" data-cat="mat" href="/steel-lab/">
+    <a class="work" data-cat="mat" href="/steel-lab/">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="钢的退火、淬火、回火三种热处理与显微组织示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -466,8 +441,7 @@
           <div class="work-foot"><span class="seed" data-edit="w4.seed">源于 · 材料力学课上的一句话</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="chip" href="/chip-lab/">
+    <a class="work" data-cat="chip" href="/chip-lab/">
         <div class="work-cover" style="background:#edf0e8">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="从石英砂到晶圆再到芯片的等距晶圆厂巡游示意">
             <rect width="300" height="220" fill="#edf0e8"/>
@@ -513,65 +487,7 @@
           <div class="work-foot"><span class="seed" data-edit="w7.seed">源于 · 一句"造芯片不是雕刻，是印刷"</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-
-      <a class="work" data-cat="mech" href="/tensile-lab/">
-        <div class="work-cover" style="background:#eef1ea">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="拉伸试样与应力应变曲线示意">
-            <rect width="300" height="220" fill="#eef1ea"/>
-            <g stroke="#cdd8cb" stroke-width="1" stroke-dasharray="2 5">
-              <line x1="24" y1="70" x2="276" y2="70"/><line x1="24" y1="118" x2="276" y2="118"/><line x1="24" y1="166" x2="276" y2="166"/>
-            </g>
-            <path d="M40 92 L118 92 L134 92 L166 92 L182 92 L260 92 L260 128 L182 128 L166 128 L134 128 L118 128 L40 128 Z" fill="#c4cec3" stroke="#8fa08d" stroke-width="1.2"/>
-            <path d="M134 92 Q150 110 134 128 M166 92 Q150 110 166 128" fill="none" stroke="#cb7136" stroke-width="1.4"/>
-            <line x1="26" y1="110" x2="8" y2="110" stroke="#a34e3e" stroke-width="1.6" marker-end="url(#tl-arw)"/>
-            <line x1="274" y1="110" x2="292" y2="110" stroke="#a34e3e" stroke-width="1.6" marker-end="url(#tl-arw)"/>
-            <defs><marker id="tl-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#a34e3e" stroke-width="1.6"/></marker></defs>
-            <g transform="translate(24 120) scale(1 0.36)" fill="none" stroke="#15715c" stroke-width="2">
-              <path d="M0 170 L24 60 L44 66 L96 40 L150 30 L196 46"/>
-            </g>
-            <g fill="#15715c"><circle cx="68" cy="128" r="2.6"/><circle cx="120" cy="122" r="2.6"/></g>
-            <text x="20" y="204" font-size="9.5" fill="#708278" letter-spacing="1">σ–ε · YIELD · NECKING</text>
-          </svg>
-          <span class="cat" data-edit="w8.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">材料力学 · 专业</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w8.meta">No.08 · Mechanics</div>
-          <h3 data-edit="w8.title">材料的极限 · 拉伸试验虚拟实验台</h3>
-          <p class="lead" data-edit="w8.lead">选材料、换尺寸、加载直到拉断——应力—应变曲线上的屈服点与颈缩，一路看到晶格里的那一步滑移。</p>
-          <p class="story" data-edit="w8.story">材料力学课上第一次拉试样，记住的不是数字，是那根曲线：先直着往上，忽然走平，再爬到最高点，然后转头向下，直到"啪"地一声断开。后来才明白，那条走平的线是屈服，是金属内部成片的位错开始滑动。这一次把试验台搬进浏览器——参数可以拨，曲线跟着长，断口和晶格也一起动。看得见曲线，还想得见晶格里那一步。</p>
-          <div class="work-foot"><span class="seed" data-edit="w8.seed">源于 · 材料力学课上的那根曲线</span><span class="go">进入实验室 →</span></div>
-        </div>
-      </a>
-
-      <a class="work" data-cat="mech" href="/mechanics-basics/">
-        <div class="work-cover">
-          <svg viewBox="0 0 300 220" role="img" aria-label="力学基础图鉴封面：机构简图与公式">
-            <rect width="300" height="220" fill="#f2f7f3"/>
-            <g fill="none" stroke="#c9dcd0" stroke-width="1">
-              <path d="M0 40H300M0 80H300M0 120H300M0 160H300M40 0V220M100 0V220M160 0V220M220 0V220M280 0V220"/>
-            </g>
-            <circle cx="96" cy="88" r="34" fill="none" stroke="#15715c" stroke-width="2.5"/>
-            <circle cx="96" cy="88" r="7" fill="#fff" stroke="#15715c" stroke-width="2"/>
-            <path d="M96 88L168 60" stroke="#cb7136" stroke-width="4" stroke-linecap="round"/>
-            <rect x="158" y="48" width="52" height="24" rx="3" fill="#dfeae2" stroke="#15715c" stroke-width="2"/>
-            <path d="M210 60H276" stroke="#15715c" stroke-width="2"/>
-            <path d="M96 88L60 128L150 128" fill="none" stroke="#8271a1" stroke-width="1.8" stroke-dasharray="5 4"/>
-            <circle cx="60" cy="128" r="4" fill="#8271a1"/><circle cx="150" cy="128" r="4" fill="#8271a1"/>
-            <text x="22" y="176" font-size="15" font-family="serif" fill="#243b33">σ = F / A</text>
-            <text x="176" y="176" font-size="15" font-family="serif" fill="#243b33">ΣM = 0</text>
-            <text x="22" y="200" font-size="9.5" fill="#708278" letter-spacing="1">MECHANICS · ATLAS · 01/02/03</text>
-          </svg>
-          <span class="cat" data-edit="w9.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">理论与材料力学 · 基础</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w9.meta">No.09 · Fundamentals</div>
-          <h3 data-edit="w9.title">力与材料的语言 · 力学基础图鉴</h3>
-          <p class="lead" data-edit="w9.lead">从支座约束到十个机构动图，从分门别类的公式到输入即算的计算器，再到八个经典实验——把两门力学课摊在同一张桌面上。</p>
-          <p class="story" data-edit="w9.story">学力学的时候，最难忘的不是公式本身，而是第一次看懂机构怎么会动、梁为什么会弯、压杆为什么会突然失稳。公式是语言，图是直觉，实验是证据。这一页把常见构件、参数化动图、随手可用的计算器和经典实验放在一起：想查一个公式，拨一个机构，看一个实验，都是同一套坐标系里的事。</p>
-          <div class="work-foot"><span class="seed" data-edit="w9.seed">源于 · 那门课的温度计与胡克定律</span><span class="go">进入图鉴 →</span></div>
-        </div>
-      </a>
-<a class="work" data-cat="mech" href="/ev-motor/">
+    <a class="work" data-cat="ev" href="/ev-motor/">
         <div class="work-cover" style="background:#eef1ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="电动汽车剖面示意：半透明车身内前后两台驱动电机">
             <rect width="300" height="220" fill="#eef1ea"/>
@@ -599,7 +515,7 @@
           <div class="work-foot"><span class="seed" data-edit="w10.seed">源于 · 一个"这两台电机有啥不一样"的追问</span><span class="go">进入对比 →</span></div>
         </div>
       </a>
-<a class="work" data-cat="mech" href="/motor-production/">
+    <a class="work" data-cat="ev" href="/motor-production/">
         <div class="work-cover" style="background:#eef1ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四条电机产线俯视示意：定子线与总装线为绿色可共线，两条转子线为橙紫必须分开">
             <rect width="300" height="220" fill="#eef1ea"/>
@@ -629,7 +545,7 @@
           <div class="work-foot"><span class="seed" data-edit="w11.seed">源于 · "这两种电机能不能一条线造出来"的疑问</span><span class="go">进入产线 →</span></div>
         </div>
       </a>
-<a class="work" data-cat="mech" href="/supply-chain/">
+    <a class="work" data-cat="supply" href="/supply-chain/">
         <div class="work-cover" style="background:#f4f7f2">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="五本书串成供应链主线：复杂度、成本、库存、计划、供应商到人，图示节点可点进原文">
             <rect width="300" height="220" fill="#f4f7f2"/>
@@ -662,11 +578,97 @@
           <div class="work-foot"><span class="seed" data-edit="w12.seed">源于 · 一份读了又读的五本书梳理笔记</span><span class="go">进入梳理 →</span></div>
         </div>
       </a>
-
-    </div>
-  </section>
-
-  <section id="notes">
+    <a class="work" data-cat="water" href="/dujiangyan/">
+        <div class="work-cover" style="background:#edf0e8">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="都江堰鱼嘴分水、飞沙堰排沙、宝瓶口引流示意">
+            <rect width="300" height="220" fill="#edf0e8"/>
+            <path d="M10 112 C 66 112, 100 74, 150 74 C 200 74, 232 106, 292 100" stroke="#007d7b" stroke-width="2" fill="none"/>
+            <path d="M150 74 C 178 98, 214 128, 290 132" stroke="#c98a2e" stroke-width="1.6" fill="none"/>
+            <path d="M150 74 C 186 94, 224 152, 288 172" stroke="#b85d31" stroke-width="1.6" fill="none"/>
+            <polygon points="142,60 156,74 142,88 133,74" fill="#007d7b"/>
+            <path d="M196 108 l26 -8" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M228 148 l24 4" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
+            <g font-size="9.5" fill="#88938a">
+              <text x="30" y="104">岷江</text>
+              <text x="150" y="52" text-anchor="middle">鱼嘴</text>
+              <text x="243" y="122" text-anchor="middle">内江</text>
+              <text x="238" y="168" text-anchor="middle">外江</text>
+              <text x="200" y="94" fill="#9aa8a0">飞沙堰</text>
+              <text x="256" y="144" fill="#9aa8a0">宝瓶口</text>
+            </g>
+            <text x="20" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">NO DAM · 256 BC</text>
+          </svg>
+          <span class="cat" data-edit="w3.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w3.meta">No.03 · Water</div>
+          <h3 data-edit="w3.title">都江堰 · 让水自己找到路</h3>
+          <p class="lead" data-edit="w3.lead">鱼嘴分水、飞沙堰排沙、宝瓶口引流的动态交互演示——看懂两千两百年前的无坝引水如何运转至今。</p>
+          <p class="story" data-edit="w3.story">我学的是过程装备与控制工程，前身叫化工机械，四年都在跟流体打交道：压力怎么分布，流速怎么变化，管路怎么拐弯。所以第一次站到鱼嘴前面，我看到的不是一处古迹，而是一台把流体力学用到极致的分流器——不用一度电、不设一个阀门，只靠弯道、坡度和水自己的惯性，就把一条江分成灌溉与排沙两路。两千两百年了，它还在流。让我着迷的其实不是历史，是那道弯的角度。</p>
+          <div class="work-foot"><span class="seed" data-edit="w3.seed">源于 · 一次对"无坝引水"的好奇</span><span class="go">进入实验室 →</span></div>
+        </div>
+      </a>
+    <a class="work" data-cat="water" href="/minjiang/">
+        <div class="work-cover" style="background:#e9f0ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="岷江在鱼嘴分流、内江绕城后在江口镇汇回正流示意">
+            <rect width="300" height="220" fill="#e9f0ea"/>
+            <path d="M52 66 C 80 66, 96 80, 118 96" stroke="#007d7b" stroke-width="2.2" fill="none"/>
+            <path d="M118 96 C 152 118, 188 140, 250 152" stroke="#b85d31" stroke-width="1.8" fill="none"/>
+            <path d="M118 96 C 140 64, 192 52, 216 74 C 240 96, 226 124, 192 136 C 166 146, 178 164, 216 164 C 232 164, 242 158, 250 152" stroke="#007d7b" stroke-width="1.8" fill="none"/>
+            <polygon points="112,88 122,96 112,104 105,96" fill="#007d7b"/>
+            <circle cx="250" cy="152" r="4" fill="#c98a2e"/>
+            <circle cx="250" cy="152" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
+            <path d="M164 86 q24 -16 48 0 q10 20 -10 32 q-28 8 -38 -10 z" stroke="#9fb0a4" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+            <g font-size="9.5" fill="#88938a">
+              <text x="58" y="56">岷江</text>
+              <text x="112" y="80" text-anchor="middle">鱼嘴 · 分</text>
+              <text x="192" y="108" text-anchor="middle" fill="#007d7b">内江 · 绕城</text>
+              <text x="186" y="146" text-anchor="middle" fill="#b85d31">外江</text>
+              <text x="224" y="186" text-anchor="middle">江口镇 · 合</text>
+            </g>
+            <text x="60" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">SPLIT → MERGE</text>
+          </svg>
+          <span class="cat" data-edit="w5.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w5.meta">No.04 · Water</div>
+          <h3 data-edit="w5.title">一江水分了又合 · 岷江分流与汇合</h3>
+          <p class="lead" data-edit="w5.lead">从鱼嘴分水到彭山江口镇重回岷江的可旋转三维流域沙盘，逐节点追踪一滴水绕成都一圈的改名与汇合。</p>
+          <p class="story" data-edit="w5.story">起因是一个没答完的问题：水在渠首被分开之后，去了哪里？顺着地图往下查，内江在成都平原上散成走马河、柏条河、清水河、府河、南河，改了几次名字，绕城一圈，最后在彭山江口镇又汇回岷江。一江水分了又合，中间隔着约百公里水道和一座城。地名、流向、行政区划查了很久，索性把这些河段做成一张能转动的沙盘，点哪一站就讲哪一站。分与合这件事，光看文字总差一口气，得跟着水走一遍。</p>
+          <div class="work-foot"><span class="seed" data-edit="w5.seed">源于 · 一个没答完的问题「分开之后呢」</span><span class="go">进入沙盘 →</span></div>
+        </div>
+      </a>
+    <a class="work" data-cat="water" href="/chongqing/">
+        <div class="work-cover" style="background:#e9f0ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="嘉陵江自北南下、长江自西东流，在朝天门汇合后纳乌江东去示意">
+            <rect width="300" height="220" fill="#e9f0ea"/>
+            <path d="M58 122 C 88 122, 112 112, 136 104" stroke="#0b6f73" stroke-width="2.2" fill="none"/>
+            <path d="M112 68 C 118 82, 128 94, 136 104" stroke="#399fa3" stroke-width="2" fill="none"/>
+            <path d="M136 104 C 166 110, 200 124, 242 132" stroke="#c98a2e" stroke-width="2.2" fill="none"/>
+            <path d="M240 156 C 224 146, 212 136, 202 126" stroke="#8fa39c" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+            <polygon points="129,98 139,104 129,110 122,104" fill="#399fa3"/>
+            <circle cx="136" cy="104" r="4" fill="#c98a2e"/>
+            <circle cx="136" cy="104" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
+            <g font-size="9.5" fill="#88938a">
+              <text x="60" y="112">长江</text>
+              <text x="78" y="80" text-anchor="start">嘉陵江</text>
+              <text x="150" y="92" text-anchor="middle" fill="#a9761f">朝天门 · 合</text>
+              <text x="218" y="150" text-anchor="middle">乌江 · 涪陵</text>
+              <text x="200" y="116" text-anchor="middle" fill="#8b9a8a">三峡 →</text>
+            </g>
+            <text x="60" y="148" font-size="10" fill="#8b9a8a" letter-spacing="1">TWO RIVERS → ONE</text>
+          </svg>
+          <span class="cat" data-edit="w6.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w6.meta">No.05 · Water</div>
+          <h3 data-edit="w6.title">众水汇成一江 · 嘉陵江与长江汇流</h3>
+          <p class="lead" data-edit="w6.lead">从秦岭南下的嘉陵江，到自西南入渝的长江，在朝天门汇合、涪陵再纳乌江的可旋转三维流域沙盘，逐节点追踪众水怎样层层汇成一条大江。</p>
+          <p class="story" data-edit="w6.story">做完岷江那张沙盘之后，反过来问了自己一句：既然一条江能分了又合，有没有一处是不断有江汇进来的？查重庆两江才发现，合川先是涪江、渠江汇入嘉陵江，朝天门再有嘉陵江汇入长江，涪陵又纳乌江，一路「合了又合」。最容易搞错的是把乌江也算到朝天门——那是下游另一处汇口。地名、流向、汇口位置核对了很久，索性照着上一张沙盘的做法再做一张：能转动、能点每一站看解说。分与合是两回事，得各走一遍才分得清。</p>
+          <div class="work-foot"><span class="seed" data-edit="w6.seed">源于 · 一个反过来问的问题「那汇呢」</span><span class="go">进入沙盘 →</span></div>
+        </div>
+      </a>
+<section id="notes">
     <h2>笔记 · NOTES</h2>
     <div class="grid">
       <div class="card soon">
@@ -710,28 +712,6 @@
       </div>
     </div>
   </section>
-
-  <section id="feedback">
-    <h2>交流 · FEEDBACK</h2>
-    <div class="about">
-      <p data-edit="fb.text">这个站点还在持续搭建。如果你是来看望我的朋友——<strong>欢迎挑毛病</strong>：页面哪里别扭、内容哪里讲错了、还想看什么主题，都请直接告诉我。每一页都是草稿，你的建议是它升级的方式。</p>
-      <div class="channels">
-        <a class="btn" id="fbForm" href="#" style="display:none">📝 填写建议表单</a>
-        <a class="btn" id="fbMail" href="#" style="display:none">✉️ 邮件联系</a>
-        <span class="btn disabled">💬 微信：扫码 / 群内直接说</span>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="frow">
-      <span data-edit="footer.copy">© 2026 Aegis Delve · 个人非经营性学习展示</span>
-      <span id="icp">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2026070103号-1</a>
-                ·
-        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=51015602002437" rel="noreferrer" target="_blank"><img src="beian-icon.png" alt="" class="beian-icon">川公网安备51015602002437号</a>
-      </span>
-      <a class="ed-link" id="edOpen" style="margin-left:auto" title="输入密码后可直接修改页面文字">✎ 编辑内容</a>
     </div>
   </footer>
 
@@ -1065,6 +1045,32 @@
       if(!editing){e.preventDefault();openDlg();}
     }
   });
+})();
+</script>
+
+<script>
+/* ===== 引言/缘起折叠 ===== */
+(function(){
+  function bind(id,label){
+    var sec=document.getElementById(id);
+    if(!sec||sec.querySelector('.fold-toggle'))return;
+    var body=document.createElement('div');
+    body.className='fold-body';
+    while(sec.firstChild)body.appendChild(sec.firstChild);
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='fold-toggle';
+    btn.setAttribute('aria-expanded','true');
+    btn.innerHTML='<span class="fold-txt"><span class="fold-caret">▾</span>'+label+'</span>'+
+                  '<span class="fold-hint">点击折叠 / 展开</span>';
+    sec.classList.add('fold-sec');
+    sec.appendChild(btn);sec.appendChild(body);
+    btn.addEventListener('click',function(){
+      var col=sec.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded',String(!col));
+    });
+  }
+  bind('preface','引言 · PREFACE');
+  bind('about','缘起 · ABOUT');
 })();
 </script>
 </body>

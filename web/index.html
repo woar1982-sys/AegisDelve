@@ -274,6 +274,17 @@
   .layout-switch a:hover{background:#eef3ed;color:var(--teal)}
   .layout-switch a.on{background:var(--teal);color:#fff;font-weight:600}
   .beian-icon{width:13px;height:auto;vertical-align:-2px;margin-right:5px}
+
+  /* ===== 折叠区块（引言 / 缘起） ===== */
+  .fold-sec{position:relative}
+  .fold-toggle{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;
+    padding:0;margin:0 0 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:left;user-select:none}
+  .fold-toggle .fold-txt{display:flex;align-items:center;gap:9px}
+  .fold-toggle .fold-caret{font-size:11px;color:var(--teal);transition:transform .18s;display:inline-block}
+  .fold-toggle .fold-hint{margin-left:auto;font-size:11px;color:var(--dim);font-weight:400}
+  .fold-sec.collapsed .fold-caret{transform:rotate(-90deg)}
+  .fold-sec.collapsed .fold-body{display:none}
+  .fold-toggle:hover .fold-txt{color:var(--teal)}
 </style>
 </head>
 <body>
@@ -317,18 +328,21 @@
   </section>
 
   <section id="works">
-    <h2>作品 · INDEX　/　按类别归档的九座实验台</h2>
+    <h2>作品 · INDEX　/　按类别归档的十二座实验台</h2>
     <div class="index-layout" id="cards">
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-        <span class="chip on" data-f="all">全部目录 <i>09</i></span>
-        <span class="chip" data-f="aero">航天 <i>01</i></span>
-        <span class="chip" data-f="mech">机械设计 <i>03</i></span>
-        <span class="chip" data-f="water">水利工程 <i>03</i></span>
-        <span class="chip" data-f="mat">金属材料 <i>01</i></span>
-        <span class="chip" data-f="chip">半导体 <i>01</i></span>
-        </div>
+<span class="chip on" data-f="all">全部目录 <i>12</i></span>
+<span class="chip" data-f="aero">航天 <i>01</i></span>
+<span class="chip" data-f="mech">机械设计 <i>01</i></span>
+<span class="chip" data-f="theory">理论力学与材料力学 <i>02</i></span>
+<span class="chip" data-f="mat">材料 <i>01</i></span>
+<span class="chip" data-f="chip">半导体 <i>01</i></span>
+<span class="chip" data-f="ev">新能源汽车 <i>02</i></span>
+<span class="chip" data-f="supply">供应链管理 <i>01</i></span>
+<span class="chip" data-f="water">水利工程 <i>03</i></span>
+</div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
       </aside>
       <div class="catalog">
@@ -371,7 +385,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">05 ENTRY</span></div>
+        <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mech" href="/bolt-lab/">
         <div class="work-cover" style="background:#e8ece5">
@@ -404,7 +418,10 @@
           <div class="work-foot"><span class="seed" data-edit="w2.seed">源于 · 装配线上的第一课</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-          <a class="work" data-cat="mech" href="/tensile-lab/">
+        </div>
+        <div class="cat-band" id="cat-theory"><span class="no">03</span><span class="zh">理论力学与材料力学</span><span class="en">MECHANICS & MATERIALS</span><span class="num">02 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="theory" href="/tensile-lab/">
         <div class="work-cover" style="background:#eef1ea">
           <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="拉伸试样与应力应变曲线示意">
             <rect width="300" height="220" fill="#eef1ea"/>
@@ -432,7 +449,7 @@
           <div class="work-foot"><span class="seed" data-edit="w8.seed">源于 · 材料力学课上的那根曲线</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-          <a class="work" data-cat="mech" href="/mechanics-basics/">
+          <a class="work" data-cat="theory" href="/mechanics-basics/">
         <div class="work-cover">
           <svg viewBox="0 0 300 220" role="img" aria-label="力学基础图鉴封面：机构简图与公式">
             <rect width="300" height="220" fill="#f2f7f3"/>
@@ -460,192 +477,8 @@
           <div class="work-foot"><span class="seed" data-edit="w9.seed">源于 · 那门课的温度计与胡克定律</span><span class="go">进入图鉴 →</span></div>
         </div>
       </a>
-<a class="work" data-cat="mech" href="/ev-motor/">
-        <div class="work-cover" style="background:#eef1ea">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="电动汽车剖面示意：半透明车身内前后两台驱动电机">
-            <rect width="300" height="220" fill="#eef1ea"/>
-            <g stroke="#d6ded4" stroke-width="1" stroke-dasharray="3 5"><line x1="0" y1="150" x2="300" y2="150"/></g>
-            <path d="M40 148 L40 120 Q44 106 62 103 L86 98 Q104 74 140 72 L190 72 Q222 74 236 98 L262 108 Q276 113 276 128 L276 148 Z" fill="#dfe8e0" stroke="#b6c6ba" stroke-width="1.4" opacity="0.85"/>
-            <path d="M92 98 Q108 80 140 79 L184 79 Q210 81 222 99 Z" fill="#eef3ef" stroke="#b6c6ba" stroke-width="1.1"/>
-            <circle cx="86" cy="148" r="21" fill="#4a5a52" stroke="#2f3d36" stroke-width="2"/><circle cx="86" cy="148" r="9" fill="#c9d4cc" stroke="#2f3d36" stroke-width="1.5"/>
-            <circle cx="232" cy="148" r="21" fill="#4a5a52" stroke="#2f3d36" stroke-width="2"/><circle cx="232" cy="148" r="9" fill="#c9d4cc" stroke="#2f3d36" stroke-width="1.5"/>
-            <circle cx="86" cy="148" r="14" fill="none" stroke="#15715c" stroke-width="4" stroke-dasharray="22 8"/>
-            <circle cx="232" cy="148" r="14" fill="none" stroke="#8271a1" stroke-width="4" stroke-dasharray="22 8"/>
-            <rect x="150" y="132" width="34" height="14" rx="3" fill="#cb7136" opacity="0.75"/>
-            <line x1="118" y1="139" x2="150" y2="139" stroke="#cb7136" stroke-width="2" stroke-dasharray="4 3"/>
-            <line x1="184" y1="139" x2="216" y2="139" stroke="#cb7136" stroke-width="2" stroke-dasharray="4 3"/>
-            <text x="86" y="60" font-size="10" fill="#15715c" text-anchor="middle" font-weight="700">PMSM</text>
-            <text x="232" y="60" font-size="10" fill="#8271a1" text-anchor="middle" font-weight="700">IM</text>
-            <text x="20" y="205" font-size="9.5" fill="#708278" letter-spacing="1">FRONT / REAR · DRIVE COMBOS</text>
-          </svg>
-          <span class="cat" data-edit="w10.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">电驱技术 · 对比</span>
         </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w10.meta">No.10 · E-Drive</div>
-          <h3 data-edit="w10.title">永磁同步 vs 感应异步 · 电动汽车驱动电机对比</h3>
-          <p class="lead" data-edit="w10.lead">钻进半透明车身，看前后两台电机怎么把电变成轮上的扭矩——两种路线、五类动力组合，各配哪些车。</p>
-          <p class="story" data-edit="w10.story">一台电动车的前后轴上，可以装两台完全不同的电机。永磁同步转子是钕铁硼，低速有力、效率高；感应异步靠鼠笼导条感应生磁，无稀土、高速区间从容。这一页用可拖拽的三维整车把两种电机摆在前后轴上，用剖面图和特性曲线讲清原理，再列举双永磁、前异步后永磁等五类动力组合的在售代表车型。看得见转子，也分得清永磁与感应。</p>
-          <div class="work-foot"><span class="seed" data-edit="w10.seed">源于 · 一个"这两台电机有啥不一样"的追问</span><span class="go">进入对比 →</span></div>
-        </div>
-      </a>
-<a class="work" data-cat="mech" href="/motor-production/">
-        <div class="work-cover" style="background:#eef1ea">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四条电机产线俯视示意：定子线与总装线为绿色可共线，两条转子线为橙紫必须分开">
-            <rect width="300" height="220" fill="#eef1ea"/>
-            <g stroke="#dfe6dd" stroke-width="1"><path d="M0 40H300M0 80H300M0 120H300M0 160H300M0 200H300M40 0V220M100 0V220M160 0V220M220 0V220M280 0V220"/></g>
-            <rect x="18" y="46" width="264" height="24" rx="4" fill="#dcefe4" stroke="#15715c" stroke-width="1.2"/>
-            <rect x="18" y="88" width="264" height="24" rx="4" fill="#f6e9dc" stroke="#cb7136" stroke-width="1.2"/>
-            <rect x="18" y="130" width="264" height="24" rx="4" fill="#efeaf5" stroke="#8271a1" stroke-width="1.2"/>
-            <rect x="18" y="172" width="264" height="24" rx="4" fill="#d7e6dd" stroke="#0b4e3e" stroke-width="1.4"/>
-            <g fill="#15715c"><rect x="52" y="50" width="14" height="16" rx="2"/><rect x="132" y="50" width="14" height="16" rx="2"/><rect x="212" y="50" width="14" height="16" rx="2"/></g>
-            <g fill="#cb7136"><rect x="72" y="92" width="16" height="16" rx="2"/><rect x="152" y="92" width="16" height="16" rx="2"/></g>
-            <g fill="#8271a1"><rect x="92" y="134" width="16" height="16" rx="2"/><rect x="172" y="134" width="16" height="16" rx="2"/></g>
-            <g fill="#0b4e3e"><rect x="112" y="176" width="16" height="16" rx="2"/><rect x="212" y="176" width="16" height="16" rx="2"/></g>
-            <line x1="300" y1="76" x2="300" y2="76" stroke="none"/>
-            <text x="20" y="38" font-size="9.5" fill="#15715c" font-weight="700">定子线 · 可共线</text>
-            <text x="20" y="82" font-size="9.5" fill="#cb7136" font-weight="700">PMSM 转子 · 插磁钢＋充磁</text>
-            <text x="20" y="124" font-size="9.5" fill="#8271a1" font-weight="700">IM 转子 · 铸铝/铜条</text>
-            <text x="20" y="166" font-size="9.5" fill="#0b4e3e" font-weight="700">总装线 · 可共线</text>
-            <text x="20" y="214" font-size="9" fill="#708278" letter-spacing="1">STATOR SHARED / ROTOR SPLIT / ASSEMBLY SHARED</text>
-          </svg>
-          <span class="cat" data-edit="w11.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">电驱技术 · 制造</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w11.meta">No.11 · E-Drive Mfg</div>
-          <h3 data-edit="w11.title">两条产线，看懂电机怎么造出来</h3>
-          <p class="lead" data-edit="w11.lead">永磁同步与感应异步，到底混线生产还是分开？答案藏在工序里——定子、总装可共用，转子必须分流。</p>
-          <p class="story" data-edit="w11.story">把两条电机产线搬进浏览器：可旋转的真三维车间里，绿色定子线与总装线是两类电机共用的，橙色与紫色两条转子线则被隔离带分开——一边插钕铁硼磁钢、整体充磁，脉冲电流上万安培、周边要求无磁；一边高温铸铝成型鼠笼转子，熔铝约 660℃。点开工位看工序讲解，拖动产量与换型次数看共线还是分线的建议。分开还是共线，拆到工序这一层才看得清。</p>
-          <div class="work-foot"><span class="seed" data-edit="w11.seed">源于 · "这两种电机能不能一条线造出来"的疑问</span><span class="go">进入产线 →</span></div>
-        </div>
-      </a>
-<a class="work" data-cat="mech" href="/supply-chain/">
-        <div class="work-cover" style="background:#f4f7f2">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="五本书串成供应链主线：复杂度、成本、库存、计划、供应商到人，图示节点可点进原文">
-            <rect width="300" height="220" fill="#f4f7f2"/>
-            <g font-family="sans-serif">
-              <rect x="18" y="30" width="264" height="40" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
-              <text x="150" y="47" font-size="10" fill="#042c53" text-anchor="middle" font-weight="700">复杂度 → 成本 → 回报 → 库存交付 → 算法 → 人</text>
-              <text x="150" y="62" font-size="8.5" fill="#185fa5" text-anchor="middle">五本书串成的一条主线</text>
-              <rect x="18" y="82" width="124" height="52" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
-              <text x="80" y="101" font-size="9.5" fill="#042c53" text-anchor="middle" font-weight="700">蓝皮书 · 框架</text>
-              <text x="80" y="117" font-size="8" fill="#185fa5" text-anchor="middle">前端防杂 后端减重 中间治乱</text>
-              <rect x="158" y="82" width="124" height="52" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
-              <text x="220" y="101" font-size="9.5" fill="#04342c" text-anchor="middle" font-weight="700">红/绿皮书 · 支柱</text>
-              <text x="220" y="117" font-size="8" fill="#0f6e56" text-anchor="middle">供应商管理 · 计划七分</text>
-              <rect x="18" y="146" width="124" height="52" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
-              <text x="80" y="165" font-size="9.5" fill="#412402" text-anchor="middle" font-weight="700">预测与库存 · 技术</text>
-              <text x="80" y="181" font-size="8" fill="#854f0b" text-anchor="middle">模型择优 新品三决策点</text>
-              <rect x="158" y="146" width="124" height="52" rx="6" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/>
-              <text x="220" y="165" font-size="9.5" fill="#2c2c2a" text-anchor="middle" font-weight="700">黄皮书 · 人</text>
-              <text x="220" y="181" font-size="8" fill="#5f5e5a" text-anchor="middle">专家三部曲 三阶段</text>
-              <text x="150" y="213" font-size="8" fill="#708278" text-anchor="middle" letter-spacing="1">点击图示节点 · 跳进原文对应位置</text>
-            </g>
-          </svg>
-          <span class="cat" data-edit="w12.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">供应链管理 · 专业</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w12.meta">No.12 · Supply Chain</div>
-          <h3 data-edit="w12.title">五本书，一张图看懂供应链管理</h3>
-          <p class="lead" data-edit="w12.lead">把刘宝红五本书的关键结论、误区与做法整理成五张可点进原文的图示，从复杂度到成本、从计划到人的成长，一文串成主线。</p>
-          <p class="story" data-edit="w12.story">这不是书摘，是一张能动手的地图。总览图把五本书串成一条主线——复杂度决定成本、资产结构决定回报、计划决定库存和交付、算法决定计划精度、采购与供应商是执行载体，而这一切都要靠人做出来。五张专题图各自讲透一个主题：企业视角的防杂/减重/治乱、供应商管理的三大误区与五步流程、计划的七分管理与三道防线、预测与库存的三分技术、人的专家之路。点任一节点就跳进原文对应段落，原文一字未改，还支持在线编辑——读到哪里、改到哪里，都在一个页面里。</p>
-          <div class="work-foot"><span class="seed" data-edit="w12.seed">源于 · 一份读了又读的五本书梳理笔记</span><span class="go">进入梳理 →</span></div>
-        </div>
-      </a>
-        </div>
-        <div class="cat-band" id="cat-water"><span class="no">03</span><span class="zh">水利工程</span><span class="en">HYDRAULICS</span><span class="num">03 ENTRY</span></div>
-        <div class="grid3">
-          <a class="work" data-cat="water" href="/dujiangyan/">
-        <div class="work-cover" style="background:#edf0e8">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="都江堰鱼嘴分水、飞沙堰排沙、宝瓶口引流示意">
-            <rect width="300" height="220" fill="#edf0e8"/>
-            <path d="M10 112 C 66 112, 100 74, 150 74 C 200 74, 232 106, 292 100" stroke="#007d7b" stroke-width="2" fill="none"/>
-            <path d="M150 74 C 178 98, 214 128, 290 132" stroke="#c98a2e" stroke-width="1.6" fill="none"/>
-            <path d="M150 74 C 186 94, 224 152, 288 172" stroke="#b85d31" stroke-width="1.6" fill="none"/>
-            <polygon points="142,60 156,74 142,88 133,74" fill="#007d7b"/>
-            <path d="M196 108 l26 -8" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
-            <path d="M228 148 l24 4" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
-            <g font-size="9.5" fill="#88938a">
-              <text x="30" y="104">岷江</text>
-              <text x="150" y="52" text-anchor="middle">鱼嘴</text>
-              <text x="243" y="122" text-anchor="middle">内江</text>
-              <text x="238" y="168" text-anchor="middle">外江</text>
-              <text x="200" y="94" fill="#9aa8a0">飞沙堰</text>
-              <text x="256" y="144" fill="#9aa8a0">宝瓶口</text>
-            </g>
-            <text x="20" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">NO DAM · 256 BC</text>
-          </svg>
-          <span class="cat" data-edit="w3.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w3.meta">No.03 · Water</div>
-          <h3 data-edit="w3.title">都江堰 · 让水自己找到路</h3>
-          <p class="lead" data-edit="w3.lead">鱼嘴分水、飞沙堰排沙、宝瓶口引流的动态交互演示——看懂两千两百年前的无坝引水如何运转至今。</p>
-          <p class="story" data-edit="w3.story">我学的是过程装备与控制工程，前身叫化工机械，四年都在跟流体打交道：压力怎么分布，流速怎么变化，管路怎么拐弯。所以第一次站到鱼嘴前面，我看到的不是一处古迹，而是一台把流体力学用到极致的分流器——不用一度电、不设一个阀门，只靠弯道、坡度和水自己的惯性，就把一条江分成灌溉与排沙两路。两千两百年了，它还在流。让我着迷的其实不是历史，是那道弯的角度。</p>
-          <div class="work-foot"><span class="seed" data-edit="w3.seed">源于 · 一次对"无坝引水"的好奇</span><span class="go">进入实验室 →</span></div>
-        </div>
-      </a>
-          <a class="work" data-cat="water" href="/minjiang/">
-        <div class="work-cover" style="background:#e9f0ea">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="岷江在鱼嘴分流、内江绕城后在江口镇汇回正流示意">
-            <rect width="300" height="220" fill="#e9f0ea"/>
-            <path d="M52 66 C 80 66, 96 80, 118 96" stroke="#007d7b" stroke-width="2.2" fill="none"/>
-            <path d="M118 96 C 152 118, 188 140, 250 152" stroke="#b85d31" stroke-width="1.8" fill="none"/>
-            <path d="M118 96 C 140 64, 192 52, 216 74 C 240 96, 226 124, 192 136 C 166 146, 178 164, 216 164 C 232 164, 242 158, 250 152" stroke="#007d7b" stroke-width="1.8" fill="none"/>
-            <polygon points="112,88 122,96 112,104 105,96" fill="#007d7b"/>
-            <circle cx="250" cy="152" r="4" fill="#c98a2e"/>
-            <circle cx="250" cy="152" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
-            <path d="M164 86 q24 -16 48 0 q10 20 -10 32 q-28 8 -38 -10 z" stroke="#9fb0a4" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
-            <g font-size="9.5" fill="#88938a">
-              <text x="58" y="56">岷江</text>
-              <text x="112" y="80" text-anchor="middle">鱼嘴 · 分</text>
-              <text x="192" y="108" text-anchor="middle" fill="#007d7b">内江 · 绕城</text>
-              <text x="186" y="146" text-anchor="middle" fill="#b85d31">外江</text>
-              <text x="224" y="186" text-anchor="middle">江口镇 · 合</text>
-            </g>
-            <text x="60" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">SPLIT → MERGE</text>
-          </svg>
-          <span class="cat" data-edit="w5.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w5.meta">No.04 · Water</div>
-          <h3 data-edit="w5.title">一江水分了又合 · 岷江分流与汇合</h3>
-          <p class="lead" data-edit="w5.lead">从鱼嘴分水到彭山江口镇重回岷江的可旋转三维流域沙盘，逐节点追踪一滴水绕成都一圈的改名与汇合。</p>
-          <p class="story" data-edit="w5.story">起因是一个没答完的问题：水在渠首被分开之后，去了哪里？顺着地图往下查，内江在成都平原上散成走马河、柏条河、清水河、府河、南河，改了几次名字，绕城一圈，最后在彭山江口镇又汇回岷江。一江水分了又合，中间隔着约百公里水道和一座城。地名、流向、行政区划查了很久，索性把这些河段做成一张能转动的沙盘，点哪一站就讲哪一站。分与合这件事，光看文字总差一口气，得跟着水走一遍。</p>
-          <div class="work-foot"><span class="seed" data-edit="w5.seed">源于 · 一个没答完的问题「分开之后呢」</span><span class="go">进入沙盘 →</span></div>
-        </div>
-      </a>
-          <a class="work" data-cat="water" href="/chongqing/">
-        <div class="work-cover" style="background:#e9f0ea">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="嘉陵江自北南下、长江自西东流，在朝天门汇合后纳乌江东去示意">
-            <rect width="300" height="220" fill="#e9f0ea"/>
-            <path d="M58 122 C 88 122, 112 112, 136 104" stroke="#0b6f73" stroke-width="2.2" fill="none"/>
-            <path d="M112 68 C 118 82, 128 94, 136 104" stroke="#399fa3" stroke-width="2" fill="none"/>
-            <path d="M136 104 C 166 110, 200 124, 242 132" stroke="#c98a2e" stroke-width="2.2" fill="none"/>
-            <path d="M240 156 C 224 146, 212 136, 202 126" stroke="#8fa39c" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
-            <polygon points="129,98 139,104 129,110 122,104" fill="#399fa3"/>
-            <circle cx="136" cy="104" r="4" fill="#c98a2e"/>
-            <circle cx="136" cy="104" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
-            <g font-size="9.5" fill="#88938a">
-              <text x="60" y="112">长江</text>
-              <text x="78" y="80" text-anchor="start">嘉陵江</text>
-              <text x="150" y="92" text-anchor="middle" fill="#a9761f">朝天门 · 合</text>
-              <text x="218" y="150" text-anchor="middle">乌江 · 涪陵</text>
-              <text x="200" y="116" text-anchor="middle" fill="#8b9a8a">三峡 →</text>
-            </g>
-            <text x="60" y="148" font-size="10" fill="#8b9a8a" letter-spacing="1">TWO RIVERS → ONE</text>
-          </svg>
-          <span class="cat" data-edit="w6.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w6.meta">No.05 · Water</div>
-          <h3 data-edit="w6.title">众水汇成一江 · 嘉陵江与长江汇流</h3>
-          <p class="lead" data-edit="w6.lead">从秦岭南下的嘉陵江，到自西南入渝的长江，在朝天门汇合、涪陵再纳乌江的可旋转三维流域沙盘，逐节点追踪众水怎样层层汇成一条大江。</p>
-          <p class="story" data-edit="w6.story">做完岷江那张沙盘之后，反过来问了自己一句：既然一条江能分了又合，有没有一处是不断有江汇进来的？查重庆两江才发现，合川先是涪江、渠江汇入嘉陵江，朝天门再有嘉陵江汇入长江，涪陵又纳乌江，一路「合了又合」。最容易搞错的是把乌江也算到朝天门——那是下游另一处汇口。地名、流向、汇口位置核对了很久，索性照着上一张沙盘的做法再做一张：能转动、能点每一站看解说。分与合是两回事，得各走一遍才分得清。</p>
-          <div class="work-foot"><span class="seed" data-edit="w6.seed">源于 · 一个反过来问的问题「那汇呢」</span><span class="go">进入沙盘 →</span></div>
-        </div>
-      </a>
-        </div>
-        <div class="cat-band" id="cat-mat"><span class="no">04</span><span class="zh">金属材料</span><span class="en">MATERIALS</span><span class="num">01 ENTRY</span></div>
+        <div class="cat-band" id="cat-mat"><span class="no">04</span><span class="zh">材料</span><span class="en">MATERIALS</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mat" href="/steel-lab/">
         <div class="work-cover" style="background:#edf0e8">
@@ -743,6 +576,196 @@
           <p class="lead" data-edit="w7.lead">跟随一辆小车游览晶圆厂——3 幕 18 站，外加围着印刷车间跑的 3 圈；货舱里的晶圆每站都在变，右侧剖面逐层长出一颗汽车级 28nm 芯片。</p>
           <p class="story" data-edit="w7.story">在过程装备与控制工程的课上，我们打交道的从来就是炉、塔、泵、管。后来才明白，最极致的"化工厂"其实在芯片厂里：两米长的单晶硅锭、上千度的氧化炉、以纳米计的阀门与光刻。这一次，把"一粒沙到一颗 CPU"的路，铺成一条可以跟着小车走完的轨道。</p>
           <div class="work-foot"><span class="seed" data-edit="w7.seed">源于 · 一句"造芯片不是雕刻，是印刷"</span><span class="go">进入实验室 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-ev"><span class="no">06</span><span class="zh">新能源汽车</span><span class="en">NEW ENERGY VEHICLE</span><span class="num">02 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="ev" href="/ev-motor/">
+        <div class="work-cover" style="background:#eef1ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="电动汽车剖面示意：半透明车身内前后两台驱动电机">
+            <rect width="300" height="220" fill="#eef1ea"/>
+            <g stroke="#d6ded4" stroke-width="1" stroke-dasharray="3 5"><line x1="0" y1="150" x2="300" y2="150"/></g>
+            <path d="M40 148 L40 120 Q44 106 62 103 L86 98 Q104 74 140 72 L190 72 Q222 74 236 98 L262 108 Q276 113 276 128 L276 148 Z" fill="#dfe8e0" stroke="#b6c6ba" stroke-width="1.4" opacity="0.85"/>
+            <path d="M92 98 Q108 80 140 79 L184 79 Q210 81 222 99 Z" fill="#eef3ef" stroke="#b6c6ba" stroke-width="1.1"/>
+            <circle cx="86" cy="148" r="21" fill="#4a5a52" stroke="#2f3d36" stroke-width="2"/><circle cx="86" cy="148" r="9" fill="#c9d4cc" stroke="#2f3d36" stroke-width="1.5"/>
+            <circle cx="232" cy="148" r="21" fill="#4a5a52" stroke="#2f3d36" stroke-width="2"/><circle cx="232" cy="148" r="9" fill="#c9d4cc" stroke="#2f3d36" stroke-width="1.5"/>
+            <circle cx="86" cy="148" r="14" fill="none" stroke="#15715c" stroke-width="4" stroke-dasharray="22 8"/>
+            <circle cx="232" cy="148" r="14" fill="none" stroke="#8271a1" stroke-width="4" stroke-dasharray="22 8"/>
+            <rect x="150" y="132" width="34" height="14" rx="3" fill="#cb7136" opacity="0.75"/>
+            <line x1="118" y1="139" x2="150" y2="139" stroke="#cb7136" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="184" y1="139" x2="216" y2="139" stroke="#cb7136" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="86" y="60" font-size="10" fill="#15715c" text-anchor="middle" font-weight="700">PMSM</text>
+            <text x="232" y="60" font-size="10" fill="#8271a1" text-anchor="middle" font-weight="700">IM</text>
+            <text x="20" y="205" font-size="9.5" fill="#708278" letter-spacing="1">FRONT / REAR · DRIVE COMBOS</text>
+          </svg>
+          <span class="cat" data-edit="w10.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">电驱技术 · 对比</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w10.meta">No.10 · E-Drive</div>
+          <h3 data-edit="w10.title">永磁同步 vs 感应异步 · 电动汽车驱动电机对比</h3>
+          <p class="lead" data-edit="w10.lead">钻进半透明车身，看前后两台电机怎么把电变成轮上的扭矩——两种路线、五类动力组合，各配哪些车。</p>
+          <p class="story" data-edit="w10.story">一台电动车的前后轴上，可以装两台完全不同的电机。永磁同步转子是钕铁硼，低速有力、效率高；感应异步靠鼠笼导条感应生磁，无稀土、高速区间从容。这一页用可拖拽的三维整车把两种电机摆在前后轴上，用剖面图和特性曲线讲清原理，再列举双永磁、前异步后永磁等五类动力组合的在售代表车型。看得见转子，也分得清永磁与感应。</p>
+          <div class="work-foot"><span class="seed" data-edit="w10.seed">源于 · 一个"这两台电机有啥不一样"的追问</span><span class="go">进入对比 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="ev" href="/motor-production/">
+        <div class="work-cover" style="background:#eef1ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四条电机产线俯视示意：定子线与总装线为绿色可共线，两条转子线为橙紫必须分开">
+            <rect width="300" height="220" fill="#eef1ea"/>
+            <g stroke="#dfe6dd" stroke-width="1"><path d="M0 40H300M0 80H300M0 120H300M0 160H300M0 200H300M40 0V220M100 0V220M160 0V220M220 0V220M280 0V220"/></g>
+            <rect x="18" y="46" width="264" height="24" rx="4" fill="#dcefe4" stroke="#15715c" stroke-width="1.2"/>
+            <rect x="18" y="88" width="264" height="24" rx="4" fill="#f6e9dc" stroke="#cb7136" stroke-width="1.2"/>
+            <rect x="18" y="130" width="264" height="24" rx="4" fill="#efeaf5" stroke="#8271a1" stroke-width="1.2"/>
+            <rect x="18" y="172" width="264" height="24" rx="4" fill="#d7e6dd" stroke="#0b4e3e" stroke-width="1.4"/>
+            <g fill="#15715c"><rect x="52" y="50" width="14" height="16" rx="2"/><rect x="132" y="50" width="14" height="16" rx="2"/><rect x="212" y="50" width="14" height="16" rx="2"/></g>
+            <g fill="#cb7136"><rect x="72" y="92" width="16" height="16" rx="2"/><rect x="152" y="92" width="16" height="16" rx="2"/></g>
+            <g fill="#8271a1"><rect x="92" y="134" width="16" height="16" rx="2"/><rect x="172" y="134" width="16" height="16" rx="2"/></g>
+            <g fill="#0b4e3e"><rect x="112" y="176" width="16" height="16" rx="2"/><rect x="212" y="176" width="16" height="16" rx="2"/></g>
+            <line x1="300" y1="76" x2="300" y2="76" stroke="none"/>
+            <text x="20" y="38" font-size="9.5" fill="#15715c" font-weight="700">定子线 · 可共线</text>
+            <text x="20" y="82" font-size="9.5" fill="#cb7136" font-weight="700">PMSM 转子 · 插磁钢＋充磁</text>
+            <text x="20" y="124" font-size="9.5" fill="#8271a1" font-weight="700">IM 转子 · 铸铝/铜条</text>
+            <text x="20" y="166" font-size="9.5" fill="#0b4e3e" font-weight="700">总装线 · 可共线</text>
+            <text x="20" y="214" font-size="9" fill="#708278" letter-spacing="1">STATOR SHARED / ROTOR SPLIT / ASSEMBLY SHARED</text>
+          </svg>
+          <span class="cat" data-edit="w11.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">电驱技术 · 制造</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w11.meta">No.11 · E-Drive Mfg</div>
+          <h3 data-edit="w11.title">两条产线，看懂电机怎么造出来</h3>
+          <p class="lead" data-edit="w11.lead">永磁同步与感应异步，到底混线生产还是分开？答案藏在工序里——定子、总装可共用，转子必须分流。</p>
+          <p class="story" data-edit="w11.story">把两条电机产线搬进浏览器：可旋转的真三维车间里，绿色定子线与总装线是两类电机共用的，橙色与紫色两条转子线则被隔离带分开——一边插钕铁硼磁钢、整体充磁，脉冲电流上万安培、周边要求无磁；一边高温铸铝成型鼠笼转子，熔铝约 660℃。点开工位看工序讲解，拖动产量与换型次数看共线还是分线的建议。分开还是共线，拆到工序这一层才看得清。</p>
+          <div class="work-foot"><span class="seed" data-edit="w11.seed">源于 · "这两种电机能不能一条线造出来"的疑问</span><span class="go">进入产线 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-supply"><span class="no">07</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">01 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="supply" href="/supply-chain/">
+        <div class="work-cover" style="background:#f4f7f2">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="五本书串成供应链主线：复杂度、成本、库存、计划、供应商到人，图示节点可点进原文">
+            <rect width="300" height="220" fill="#f4f7f2"/>
+            <g font-family="sans-serif">
+              <rect x="18" y="30" width="264" height="40" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+              <text x="150" y="47" font-size="10" fill="#042c53" text-anchor="middle" font-weight="700">复杂度 → 成本 → 回报 → 库存交付 → 算法 → 人</text>
+              <text x="150" y="62" font-size="8.5" fill="#185fa5" text-anchor="middle">五本书串成的一条主线</text>
+              <rect x="18" y="82" width="124" height="52" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+              <text x="80" y="101" font-size="9.5" fill="#042c53" text-anchor="middle" font-weight="700">蓝皮书 · 框架</text>
+              <text x="80" y="117" font-size="8" fill="#185fa5" text-anchor="middle">前端防杂 后端减重 中间治乱</text>
+              <rect x="158" y="82" width="124" height="52" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+              <text x="220" y="101" font-size="9.5" fill="#04342c" text-anchor="middle" font-weight="700">红/绿皮书 · 支柱</text>
+              <text x="220" y="117" font-size="8" fill="#0f6e56" text-anchor="middle">供应商管理 · 计划七分</text>
+              <rect x="18" y="146" width="124" height="52" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+              <text x="80" y="165" font-size="9.5" fill="#412402" text-anchor="middle" font-weight="700">预测与库存 · 技术</text>
+              <text x="80" y="181" font-size="8" fill="#854f0b" text-anchor="middle">模型择优 新品三决策点</text>
+              <rect x="158" y="146" width="124" height="52" rx="6" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/>
+              <text x="220" y="165" font-size="9.5" fill="#2c2c2a" text-anchor="middle" font-weight="700">黄皮书 · 人</text>
+              <text x="220" y="181" font-size="8" fill="#5f5e5a" text-anchor="middle">专家三部曲 三阶段</text>
+              <text x="150" y="213" font-size="8" fill="#708278" text-anchor="middle" letter-spacing="1">点击图示节点 · 跳进原文对应位置</text>
+            </g>
+          </svg>
+          <span class="cat" data-edit="w12.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">供应链管理 · 专业</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w12.meta">No.12 · Supply Chain</div>
+          <h3 data-edit="w12.title">五本书，一张图看懂供应链管理</h3>
+          <p class="lead" data-edit="w12.lead">把刘宝红五本书的关键结论、误区与做法整理成五张可点进原文的图示，从复杂度到成本、从计划到人的成长，一文串成主线。</p>
+          <p class="story" data-edit="w12.story">这不是书摘，是一张能动手的地图。总览图把五本书串成一条主线——复杂度决定成本、资产结构决定回报、计划决定库存和交付、算法决定计划精度、采购与供应商是执行载体，而这一切都要靠人做出来。五张专题图各自讲透一个主题：企业视角的防杂/减重/治乱、供应商管理的三大误区与五步流程、计划的七分管理与三道防线、预测与库存的三分技术、人的专家之路。点任一节点就跳进原文对应段落，原文一字未改，还支持在线编辑——读到哪里、改到哪里，都在一个页面里。</p>
+          <div class="work-foot"><span class="seed" data-edit="w12.seed">源于 · 一份读了又读的五本书梳理笔记</span><span class="go">进入梳理 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-water"><span class="no">08</span><span class="zh">水利工程</span><span class="en">HYDRAULICS</span><span class="num">03 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="water" href="/dujiangyan/">
+        <div class="work-cover" style="background:#edf0e8">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="都江堰鱼嘴分水、飞沙堰排沙、宝瓶口引流示意">
+            <rect width="300" height="220" fill="#edf0e8"/>
+            <path d="M10 112 C 66 112, 100 74, 150 74 C 200 74, 232 106, 292 100" stroke="#007d7b" stroke-width="2" fill="none"/>
+            <path d="M150 74 C 178 98, 214 128, 290 132" stroke="#c98a2e" stroke-width="1.6" fill="none"/>
+            <path d="M150 74 C 186 94, 224 152, 288 172" stroke="#b85d31" stroke-width="1.6" fill="none"/>
+            <polygon points="142,60 156,74 142,88 133,74" fill="#007d7b"/>
+            <path d="M196 108 l26 -8" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M228 148 l24 4" stroke="#8fa08f" stroke-width="1" stroke-dasharray="3 3"/>
+            <g font-size="9.5" fill="#88938a">
+              <text x="30" y="104">岷江</text>
+              <text x="150" y="52" text-anchor="middle">鱼嘴</text>
+              <text x="243" y="122" text-anchor="middle">内江</text>
+              <text x="238" y="168" text-anchor="middle">外江</text>
+              <text x="200" y="94" fill="#9aa8a0">飞沙堰</text>
+              <text x="256" y="144" fill="#9aa8a0">宝瓶口</text>
+            </g>
+            <text x="20" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">NO DAM · 256 BC</text>
+          </svg>
+          <span class="cat" data-edit="w3.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w3.meta">No.03 · Water</div>
+          <h3 data-edit="w3.title">都江堰 · 让水自己找到路</h3>
+          <p class="lead" data-edit="w3.lead">鱼嘴分水、飞沙堰排沙、宝瓶口引流的动态交互演示——看懂两千两百年前的无坝引水如何运转至今。</p>
+          <p class="story" data-edit="w3.story">我学的是过程装备与控制工程，前身叫化工机械，四年都在跟流体打交道：压力怎么分布，流速怎么变化，管路怎么拐弯。所以第一次站到鱼嘴前面，我看到的不是一处古迹，而是一台把流体力学用到极致的分流器——不用一度电、不设一个阀门，只靠弯道、坡度和水自己的惯性，就把一条江分成灌溉与排沙两路。两千两百年了，它还在流。让我着迷的其实不是历史，是那道弯的角度。</p>
+          <div class="work-foot"><span class="seed" data-edit="w3.seed">源于 · 一次对"无坝引水"的好奇</span><span class="go">进入实验室 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="water" href="/minjiang/">
+        <div class="work-cover" style="background:#e9f0ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="岷江在鱼嘴分流、内江绕城后在江口镇汇回正流示意">
+            <rect width="300" height="220" fill="#e9f0ea"/>
+            <path d="M52 66 C 80 66, 96 80, 118 96" stroke="#007d7b" stroke-width="2.2" fill="none"/>
+            <path d="M118 96 C 152 118, 188 140, 250 152" stroke="#b85d31" stroke-width="1.8" fill="none"/>
+            <path d="M118 96 C 140 64, 192 52, 216 74 C 240 96, 226 124, 192 136 C 166 146, 178 164, 216 164 C 232 164, 242 158, 250 152" stroke="#007d7b" stroke-width="1.8" fill="none"/>
+            <polygon points="112,88 122,96 112,104 105,96" fill="#007d7b"/>
+            <circle cx="250" cy="152" r="4" fill="#c98a2e"/>
+            <circle cx="250" cy="152" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
+            <path d="M164 86 q24 -16 48 0 q10 20 -10 32 q-28 8 -38 -10 z" stroke="#9fb0a4" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
+            <g font-size="9.5" fill="#88938a">
+              <text x="58" y="56">岷江</text>
+              <text x="112" y="80" text-anchor="middle">鱼嘴 · 分</text>
+              <text x="192" y="108" text-anchor="middle" fill="#007d7b">内江 · 绕城</text>
+              <text x="186" y="146" text-anchor="middle" fill="#b85d31">外江</text>
+              <text x="224" y="186" text-anchor="middle">江口镇 · 合</text>
+            </g>
+            <text x="60" y="204" font-size="10" fill="#8b9a8a" letter-spacing="1">SPLIT → MERGE</text>
+          </svg>
+          <span class="cat" data-edit="w5.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w5.meta">No.04 · Water</div>
+          <h3 data-edit="w5.title">一江水分了又合 · 岷江分流与汇合</h3>
+          <p class="lead" data-edit="w5.lead">从鱼嘴分水到彭山江口镇重回岷江的可旋转三维流域沙盘，逐节点追踪一滴水绕成都一圈的改名与汇合。</p>
+          <p class="story" data-edit="w5.story">起因是一个没答完的问题：水在渠首被分开之后，去了哪里？顺着地图往下查，内江在成都平原上散成走马河、柏条河、清水河、府河、南河，改了几次名字，绕城一圈，最后在彭山江口镇又汇回岷江。一江水分了又合，中间隔着约百公里水道和一座城。地名、流向、行政区划查了很久，索性把这些河段做成一张能转动的沙盘，点哪一站就讲哪一站。分与合这件事，光看文字总差一口气，得跟着水走一遍。</p>
+          <div class="work-foot"><span class="seed" data-edit="w5.seed">源于 · 一个没答完的问题「分开之后呢」</span><span class="go">进入沙盘 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="water" href="/chongqing/">
+        <div class="work-cover" style="background:#e9f0ea">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="嘉陵江自北南下、长江自西东流，在朝天门汇合后纳乌江东去示意">
+            <rect width="300" height="220" fill="#e9f0ea"/>
+            <path d="M58 122 C 88 122, 112 112, 136 104" stroke="#0b6f73" stroke-width="2.2" fill="none"/>
+            <path d="M112 68 C 118 82, 128 94, 136 104" stroke="#399fa3" stroke-width="2" fill="none"/>
+            <path d="M136 104 C 166 110, 200 124, 242 132" stroke="#c98a2e" stroke-width="2.2" fill="none"/>
+            <path d="M240 156 C 224 146, 212 136, 202 126" stroke="#8fa39c" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+            <polygon points="129,98 139,104 129,110 122,104" fill="#399fa3"/>
+            <circle cx="136" cy="104" r="4" fill="#c98a2e"/>
+            <circle cx="136" cy="104" r="9" fill="none" stroke="#c98a2e" stroke-width=".8" opacity=".5"/>
+            <g font-size="9.5" fill="#88938a">
+              <text x="60" y="112">长江</text>
+              <text x="78" y="80" text-anchor="start">嘉陵江</text>
+              <text x="150" y="92" text-anchor="middle" fill="#a9761f">朝天门 · 合</text>
+              <text x="218" y="150" text-anchor="middle">乌江 · 涪陵</text>
+              <text x="200" y="116" text-anchor="middle" fill="#8b9a8a">三峡 →</text>
+            </g>
+            <text x="60" y="148" font-size="10" fill="#8b9a8a" letter-spacing="1">TWO RIVERS → ONE</text>
+          </svg>
+          <span class="cat" data-edit="w6.cat" style="color:#0F6E56;border:1px solid #9FE1CB;background:#E1F5EE">水利工程 · 兴趣</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w6.meta">No.05 · Water</div>
+          <h3 data-edit="w6.title">众水汇成一江 · 嘉陵江与长江汇流</h3>
+          <p class="lead" data-edit="w6.lead">从秦岭南下的嘉陵江，到自西南入渝的长江，在朝天门汇合、涪陵再纳乌江的可旋转三维流域沙盘，逐节点追踪众水怎样层层汇成一条大江。</p>
+          <p class="story" data-edit="w6.story">做完岷江那张沙盘之后，反过来问了自己一句：既然一条江能分了又合，有没有一处是不断有江汇进来的？查重庆两江才发现，合川先是涪江、渠江汇入嘉陵江，朝天门再有嘉陵江汇入长江，涪陵又纳乌江，一路「合了又合」。最容易搞错的是把乌江也算到朝天门——那是下游另一处汇口。地名、流向、汇口位置核对了很久，索性照着上一张沙盘的做法再做一张：能转动、能点每一站看解说。分与合是两回事，得各走一遍才分得清。</p>
+          <div class="work-foot"><span class="seed" data-edit="w6.seed">源于 · 一个反过来问的问题「那汇呢」</span><span class="go">进入沙盘 →</span></div>
         </div>
       </a>
         </div>
@@ -1146,6 +1169,32 @@
       if(!editing){e.preventDefault();openDlg();}
     }
   });
+})();
+</script>
+
+<script>
+/* ===== 引言/缘起折叠 ===== */
+(function(){
+  function bind(id,label){
+    var sec=document.getElementById(id);
+    if(!sec||sec.querySelector('.fold-toggle'))return;
+    var body=document.createElement('div');
+    body.className='fold-body';
+    while(sec.firstChild)body.appendChild(sec.firstChild);
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='fold-toggle';
+    btn.setAttribute('aria-expanded','true');
+    btn.innerHTML='<span class="fold-txt"><span class="fold-caret">▾</span>'+label+'</span>'+
+                  '<span class="fold-hint">点击折叠 / 展开</span>';
+    sec.classList.add('fold-sec');
+    sec.appendChild(btn);sec.appendChild(body);
+    btn.addEventListener('click',function(){
+      var col=sec.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded',String(!col));
+    });
+  }
+  bind('preface','引言 · PREFACE');
+  bind('about','缘起 · ABOUT');
 })();
 </script>
 </body>
