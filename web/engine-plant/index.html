@@ -1,0 +1,378 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四缸内燃机生产制造 · 2.5D 产线全景</title><link rel="canonical" href="https://aegisdelve.com/engine-plant/"><style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0c5041;--blue:#185fa5;--amber:#ba7517;--font:-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font)}
+#errBar{position:fixed;top:0;left:0;right:0;z-index:99;display:none;background:#b5432f;color:#fff;font:12px/1.5 var(--font);padding:7px 14px}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 var(--font);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:var(--teal);color:var(--teal)}
+.app-header{max-width:1500px;margin:auto;padding:22px 26px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line)}
+.app-header h1{margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:.5px}
+.app-header .sub{margin:0;font-size:12.5px;color:var(--muted)}
+.app-header .meta{font:11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);text-align:right;white-space:nowrap}
+#navbar{max-width:1500px;margin:0 auto;padding:10px 26px 0;display:flex;gap:7px;flex-wrap:wrap}
+#navbar button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font)}
+#navbar button:hover{color:var(--teal);border-color:#b9d8c9}
+#navbar button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+main{max-width:1500px;margin:auto;padding:14px 26px 60px}
+#stage{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+#cv{display:block;width:100%;aspect-ratio:1960/1000;touch-action:none;cursor:grab;background:#fdfdfb}
+#cv.dragging{cursor:grabbing}
+#hint{position:absolute;right:12px;top:10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:6px;pointer-events:none}
+/* SVG 元素 */
+.stn{cursor:pointer}
+.stn circle{transition:stroke-width .15s}
+.stn:hover circle{stroke-width:2.5}
+.stn.sel circle{stroke-width:2.5;fill:currentColor}
+.stn.sel text{fill:#fff}
+.line-lbl{cursor:pointer}
+.line-lbl:hover text{fill:var(--teal-dark)}
+.zone-lbl{cursor:pointer}
+.zone-lbl:hover text{fill:var(--teal-dark)}
+/* 信息面板 */
+#panel{position:absolute;left:12px;right:12px;bottom:12px;max-height:46%;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:12px;padding:13px 17px;overflow-y:auto;box-shadow:0 4px 18px rgba(20,50,40,.10)}
+#panel[hidden]{display:none}
+#panel-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+#pTitle{margin:0;font-size:15.5px;font-weight:600;color:var(--teal-dark)}
+#pTag{font-size:11.5px;color:var(--muted)}
+#pClose{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;width:26px;height:26px;font-size:14px;cursor:pointer;color:var(--muted);flex:none}
+#pClose:hover{color:var(--red,#b5432f);border-color:#dcb4a8}
+#pBody{font-size:13px;color:#31463c}
+#pBody .row{margin:5px 0;display:flex;gap:8px;align-items:flex-start}
+#pBody .row b{flex:none;color:var(--teal-dark);font-weight:600;font-size:12px;padding:1px 8px;background:#eaf4ed;border-radius:5px;margin-top:1px}
+#pBody p{margin:6px 0}
+#pChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#pChips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;cursor:pointer;color:#31463c;font-family:var(--font)}
+#pChips button:hover{border-color:var(--teal);color:var(--teal)}
+#pChips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+footer{max-width:1500px;margin:auto;padding:8px 26px 70px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:18px}
+footer a{color:var(--teal);text-decoration:none;margin-right:10px}
+footer a:hover{text-decoration:underline}
+@media(max-width:760px){.app-header{padding:16px 14px 12px;flex-direction:column;align-items:flex-start}.app-header h1{font-size:18px}#navbar{padding:8px 14px 0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}#navbar button{white-space:nowrap}main{padding:10px 12px 56px}#cv{aspect-ratio:1200/1000}#panel{left:8px;right:8px;bottom:8px;max-height:52%;padding:11px 13px}#hint{display:none}footer{padding:8px 14px 64px}}
+</style></head><body>
+<div id="errBar"></div>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});</script>
+<header class="app-header">
+  <div><h1>四缸内燃机 · 生产制造 2.5D 全景</h1><p class="sub">从毛坯到整机下线：四条机加线 → 两条分装线 → 环形主装配线 → 冷试/热试 · 点击产线看介绍，点击工位牌看详情</p></div>
+  <div class="meta">No.14 · Engine Plant<br>TOP-DOWN ASSEMBLY</div>
+</header>
+<nav id="navbar"></nav>
+<main><div id="stage">
+  <svg id="cv" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+  <div id="hint">滚轮缩放 · 拖拽平移 · 点击工位牌查看详情</div>
+  <div id="panel" hidden><div id="panel-hd"><h3 id="pTitle"></h3><span id="pTag"></span><button id="pClose" type="button" aria-label="关闭">×</button></div><div id="pBody"></div><div id="pChips"></div></div>
+</div></main>
+<footer>
+  <b>资料来源与边界</b> —— 工位序列参考一汽轿车 H 平台动力总成装配试验项目环评报告（缸盖分装 U 形线、环形摩擦滚道主线、冷热试配置）；工艺细节综合汽车制造网、AMTS、对钩网、雅博智能装备、太平洋汽车百科等多源交叉。本页为典型乘用车四缸汽油机产线的通用化描述：不同厂家在工序合并、纵切线数量、自动化率与冷热试比例上存在差异；拧紧/压装等工艺参数以各厂工艺卡为准。<br>
+  <a href="https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/201708/P020230109667973685000.pdf" target="_blank" rel="noopener">一汽环评报告（工位级）</a>
+  <a href="https://www.auto-made.com/news/show-2555.html" target="_blank" rel="noopener">汽车制造网 · 制造过程</a>
+  <a href="https://www.shanghaiamts.com.cn/press/industry-news/158.html" target="_blank" rel="noopener">AMTS · 制造解析</a>
+  <a href="https://www.vtoall.com/informationcentershow-3280.html" target="_blank" rel="noopener">对钩网 · 五大件工艺</a>
+  <a href="http://xmybzn.cn/changsha/news/45/" target="_blank" rel="noopener">雅博 · 装配流程</a>
+  <a href="https://baike.pcauto.com.cn/1085084/2105075.html" target="_blank" rel="noopener">太平洋 · 组装线</a>
+</footer>
+<a id="backhome" href="/">← 目录</a>
+<script>
+/* ===== 工艺数据（工位世界坐标 + 专业文案） ===== */
+var ZONES={
+ mach:{name:'机加区',desc:'缸体、缸盖、曲轴、连杆·凸轮轴四条并行机加线，把铸造毛坯加工到微米级精度。全线由数控加工中心与专机组成柔性生产线，在线测量＋自动刀补闭环；高压清洗与试漏是贯穿始终的两大关口——清洁度与泄漏率直接决定装配线的质量。',lines:['blk','head','crank','rodcam']},
+ sub:{name:'分装区',desc:'两条分装线完成"运动件与配气件总成"：缸盖分装线为 U 形布置、托盘水平循环；活塞连杆分装线完成称重配对、热压活塞销与活塞环装配。分装总成按 SPS 单台份配送汇入主装配线对应工位。',lines:['headassy','piston']}};
+var LINES=[
+{id:'blk',no:'①',name:'缸体线',zone:'mach',color:'#185fa5',speed:.45,np:3,closed:false,
+ path:[[3,4],[38.1,4]],
+ desc:'缸体是发动机的承载骨架，公差以微米计。典型流程：毛坯上线先加工定位基准，缸孔经粗镗、半精镗、精镗三道工序成形，100% 尺寸测量并自动刀补；珩磨形成交叉贮油网纹并同步气检；主轴承孔精镗、枪钻油道、轴承盖整体胀断，最后经机器人高压清洗与水道油道试漏下线——清洁度是全线的生命线。',
+ st:[
+ ['B1',3,4,'毛坯上线与基准加工','低压铸造铝毛坯辊道上线 · 基准面铣床','先铣出底面与侧面定位基准，全线"一装多用"，减少重复装夹误差','毛坯 100% 外观检查，基准尺寸抽检'],
+ ['B2',6.9,4,'缸孔粗镗','数控镗铣专机','镗孔三道工序之首：去除铸造余量，为半精镗留均匀加工量','缸孔直径在线测量'],
+ ['B3',10.8,4,'缸孔半精镗 · 精镗','数控加工中心 · 在线测量刀补系统','精镗后 100% 尺寸自动测量，结果实时反馈机床自动补偿，闭环控制到微米级','缸孔直径/圆度 100% 记录上传 MES'],
+ ['B4',14.7,4,'缸孔珩磨','全自动伺服珩磨机（可变中心距）','珩磨出交叉网纹贮存润滑油；作业同步充气检测，制造与监控二合一','网纹角度与表面粗糙度按节拍抽检'],
+ ['B5',18.6,4,'主轴承孔 · 凸轮轴孔精镗','组合精镗专机','主轴承座与凸轮轴孔组合后一次精加工，保证跨孔同轴度','同轴度在线测量'],
+ ['B6',22.5,4,'油道 · 水道孔加工','枪钻机床','深孔枪钻替代分级进给麻花钻，深径比大、直线度好','通孔率 100% 探测'],
+ ['B7',26.4,4,'主轴承盖胀断装配','整体胀断专机','五个主轴承盖整体加工后一次胀断分离，免去分离面拉削与止口加工','胀断面啮合度检查'],
+ ['B8',30.3,4,'高压清洗','机器人高压水清洗工位','高压水去毛刺与清洗一体，柔性覆盖各腔体；清洁度是装配线的上游关口','清洁度称重法检测（颗粒标准）'],
+ ['B9',34.2,4,'水道 · 油道试漏','气密试漏机','缸体水套与油道腔体打压保压检漏，杜绝串水串油','100% 试漏，不合格品直接拦截'],
+ ['B10',38.1,4,'终检防锈下线','综合测量工位 · 防锈机','关键尺寸终检归档后防锈处理，按序配送到主装配线','测量数据 100% 上传 MES 追溯']]},
+{id:'head',no:'②',name:'缸盖线',zone:'mach',color:'#1d6fa0',speed:.45,np:3,closed:false,
+ path:[[3,13],[38,13]],
+ desc:'缸盖是薄壁多孔的铝合金件，集成进排气道与配气机构安装面。核心工序是导管与座圈的伺服压装（压力-行程双控）和孔系精密加工；因结构复杂、壁薄易变形，试漏等级与清洁度要求都高于缸体。',
+ st:[
+ ['H1',3,13,'毛坯上线与平面铣','密齿铣刀精铣工位','六面体薄壁件，密封面平面度直接关系整机密封','平面度/粗糙度在线测量'],
+ ['H2',8,13,'导管 · 座圈压装','全自动伺服压装专机','常温压装，同步读取压力-行程曲线实时判定装配质量','压装力与位移 100% 记录'],
+ ['H3',13,13,'孔系加工','卧式加工中心','导管孔、火花塞孔、凸轮轴孔钻扩铰一次装夹完成','位置度抽检'],
+ ['H4',18,13,'凸轮轴孔精镗','精镗专机','与挺柱孔保持同轴，为配气机构装配打基础','同轴度测量'],
+ ['H5',23,13,'机器人清洗去毛刺','机器人高压清洗工位','铝合金屑与毛刺清除，重点腔体反复冲淋','清洁度称重检测'],
+ ['H6',28,13,'水道 · 油道试漏','气密试漏机','集成排气歧管的缸盖水道结构更复杂，试漏等级更高','100% 试漏'],
+ ['H7',33,13,'综合终检','综合测量机','导管压装深度、孔径全参数复核','数据上传 MES'],
+ ['H8',38,13,'防锈下线','防锈工位','防锈处理后按序送缸盖分装线','配送记录追溯']]},
+{id:'crank',no:'③',name:'曲轴线',zone:'mach',color:'#155a8a',speed:.45,np:3,closed:false,
+ path:[[3,22],[38.1,22]],
+ desc:'曲轴是把往复变成旋转的"心脏轴"，它的寿命往往决定发动机的寿命。路线：质量定心 → 随动外铣 → 枪钻油孔 → 圆角滚压 → 高频淬火 → CBN 磨削 → 动平衡 → 抛光 → 综合测量，每一环都直接关系疲劳强度与摩擦损耗。',
+ st:[
+ ['C1',3,22,'毛坯上线 · 质量定心','动平衡定心机','以质量中心孔替代几何中心孔作基准，后续动平衡去重量更小','定心偏差检测'],
+ ['C2',6.9,22,'随动外铣','高速随动外铣床','一次装夹完成主轴颈与连杆颈铣削，刀具随动跟踪偏心运动','直径/宽度在线测量'],
+ ['C3',10.8,22,'油孔枪钻','深孔枪钻机床','斜油孔属深孔加工，贯通主轴颈与连杆颈建立润滑通路','通孔率 100% 探测'],
+ ['C4',14.7,22,'圆角滚压','数控圆角滚压专机','圆角滚压引入残余压应力，成倍提高弯曲疲劳强度','滚压力/滚压深度监控'],
+ ['C5',18.6,22,'轴颈高频淬火','在线高频淬火机床','轴颈表面硬化、心部保持韧性，淬硬层深在线控制','硬度/层深抽检'],
+ ['C6',22.5,22,'CBN 磨削','高速随动 CBN 磨床','一次装夹磨削全部主轴颈与连杆颈，形成镜面尺寸链','尺寸 100% 在线测量'],
+ ['C7',26.4,22,'止推面磨削挤光','止推面专用磨床','控制曲轴轴向间隙，挤光提高表面质量','轴向间隙测量'],
+ ['C8',30.3,22,'动平衡去重','全自动动平衡去重机','不平衡量自动检测并钻孔去重','剩余不平衡量达标判定'],
+ ['C9',34.2,22,'轴颈抛光','砂带抛光机','轴颈镜面抛光，降低轴瓦摩擦损耗','Ra ≤ 0.2 μm 抽检'],
+ ['C10',38.1,22,'综合测量下线','在线综合测量机','全参数测量归档，合格曲轴配送主装配线','数据 100% 上传 MES']]},
+{id:'rodcam',no:'④',name:'连杆 · 凸轮轴线',zone:'mach',color:'#1a5e77',speed:.45,np:3,closed:false,
+ path:[[3,31],[38,31]],
+ desc:'连杆线的关键是"涨断工艺"——激光刻槽后把杆与盖沿断面裂解分离，断裂面天然啮合再合装，省去大量结合面精加工；大小孔合件珩磨后称重分组。凸轮轴与连杆共线布置，采用随动铣削，装配式中空轴体结构显著减重。',
+ st:[
+ ['R1',3,31,'连杆端面磨削','双端面磨床','大小头端面磨出平行度基准','平行度测量'],
+ ['R2',6.18,31,'大小孔加工','加工中心','大小孔与螺栓孔预加工','孔径测量'],
+ ['R3',9.36,31,'激光刻槽 · 涨断分离','涨断专机','刻槽后杆与盖沿断面裂解分离，断裂面天然啮合，省去结合面加工','断面啮合检查'],
+ ['R4',12.55,31,'螺栓孔加工','加工中心','连杆盖螺栓孔精加工','位置度抽检'],
+ ['R5',15.73,31,'杆盖合装','合装专机','涨断面按啮合标记复位合装','错位量检查'],
+ ['R6',18.91,31,'大小孔精镗 · 珩磨','精镗珩磨机','合装后合件精加工，保证大小孔圆度与尺寸','圆度/尺寸 100%'],
+ ['R7',22.09,31,'称重分组','自动称重分组机','连杆按重量分组，与活塞配组控制往复惯性力差异','分组精度记录'],
+ ['R8',25.27,31,'连杆下线','防锈配送','防锈后送活塞连杆分装线','配送追溯'],
+ ['V1',28.45,31,'凸轮轴毛坯上线','装配式/整体毛坯上线','装配式凸轮轴轴体中空、凸轮单片压装，显著减重','毛坯检查'],
+ ['V2',31.64,31,'凸轮随动铣削','随动外铣床','凸轮型线随动加工','型线测量'],
+ ['V3',34.82,31,'凸轮淬火 · 磨削','高频淬火 + CBN 磨床','桃尖硬化后精磨型线','硬度/型线抽检'],
+ ['V4',38,31,'凸轮轴综合测量','凸轮轴测量机','升程型线全检，配送缸盖分装线','数据上传 MES']]},
+{id:'main',no:'⑦',name:'主装配线',zone:'assy',color:'#0f6e56',speed:1.1,np:5,closed:true,
+ path:[[46,4],[90,4],[90,32],[46,32]],
+ desc:'主装配线为环形布置的摩擦滚道柔性输送线，缸体固定在托盘夹具上循环流转。装配遵循"从内到外、从核心到附件"的 TOP-DOWN 原则：曲轴 → 活塞连杆 → 机油泵 → 缸盖合装 → 正时 → 罩盖 → 飞轮 → 外附件。关键螺纹连接全部采用电动定扭矩拧紧机（扭矩+转角法），拧紧曲线 100% 存档 MES；装检合一——曲轴回转力矩、整机试漏等检测工位成组穿插，不制造、不接受、不传递错误。',
+ st:[
+ ['M1',50,4,'缸体上线与翻转','翻转机 + 托盘夹具','清洗合格缸体上线并翻转到装配姿态固定','清洁度复检'],
+ ['M2',59,4,'曲轴瓦压装','上瓦工装','按选配瓦厚装入主轴瓦，控制曲轴径向间隙','瓦厚选配记录'],
+ ['M3',68,4,'曲轴吊装','助力机械臂','曲轴落座并装入止推片，注意止推方向','落座确认'],
+ ['M4',77,4,'主轴承盖拧紧','电动定扭矩拧紧机','扭矩+转角法多级拧紧，主轴承盖是发动机最关键连接之一','拧紧曲线 100% 存档'],
+ ['M5',86,4,'曲轴回转力矩检测','力矩检测机','回转力矩超差即时反馈，防轴瓦装反或异物','100% 检测'],
+ ['M6',90,9,'缸孔涂油 · 活塞连杆插入','环压缩套筒 + 导向工装','活塞环压缩后导入缸孔，避免环口受力折断','插入力监控'],
+ ['M7',90,16,'连杆盖拧紧','电动定扭矩拧紧机','连杆螺栓扭矩+转角分级拧紧','曲线 100% 存档'],
+ ['M8',90,23,'机油泵 · 后油封座装配','涂胶机 + 拧紧工位','密封胶涂敷与油封压入','涂胶轨迹检查'],
+ ['M9',90,30,'前端板 · 正时链轮','拧紧工位','前盖板涂胶装配，曲轴齿轮/链轮定位','扭矩记录'],
+ ['M10',85,32,'缸垫选择 · 缸盖合装','缸垫选配 + 合装工装','按活塞凸出量选择缸垫厚度等级，缸盖总成合拢','凸出量测量分组'],
+ ['M11',76,32,'缸盖螺栓拧紧','电动定扭矩拧紧机','从中间向两侧多级拧紧，保证缸垫均匀压紧','拧紧曲线 100% 存档'],
+ ['M12',67,32,'正时系统装配校对','正时专用工装','链条/张紧器/导轨装配，正时记号严格对准——"心跳节拍器"不容差错','正时记号确认'],
+ ['M13',58,32,'缸盖罩涂胶装配','涂胶机 + 拧紧工位','密封胶涂敷后合盖拧紧','涂胶轨迹检查'],
+ ['M14',49,32,'飞轮 · 后端装配','拧紧工位','飞轮螺栓定扭矩拧紧','扭矩记录'],
+ ['M15',46,23,'外附件装配','多工位拧紧','水泵/发电机/进排歧管/油轨/传感器按序装配','附件扭矩抽检'],
+ ['M16',46,13,'整机试漏 · 下线','整机试漏机','曲轴箱与水道整机试漏，拆除工艺线束转冷试','100% 试漏']]},
+{id:'headassy',no:'⑤',name:'缸盖分装线',zone:'sub',color:'#12806a',speed:.7,np:3,closed:false,
+ path:[[38,44],[52,44],[52,58],[36,58]],
+ desc:'缸盖分装线为 U 形布置、托盘水平循环：气门油封、气门、弹簧、锁块逐级装配后做气门密封性检测，再装凸轮轴；最后由缸盖测量机＋凸轮轴测量机＋智能料架完成液压挺柱选配并复检——气门间隙在这里定型。',
+ st:[
+ ['GA1',40,44,'缸盖总成上线','分装托盘上线','清洗合格缸盖上分装线，定位销定位','来料确认'],
+ ['GA2',45,44,'气门油封压装','压装专机','油封压装到位深度监控','压装深度 100%'],
+ ['GA3',50,44,'进 · 排气门插入','气门插入专机','按导管间隙选配气门插入','选配记录'],
+ ['GA4',52,48,'气门弹簧 · 弹簧座装配','弹簧压缩工装','弹簧与弹簧座依序装配','外观检查'],
+ ['GA5',52,54,'锁块压实','半自动压实机','压缩弹簧装入两半锁块','锁块接合面检查'],
+ ['GA6',47,58,'气门密封性检测','真空/通气检测台','气门与座圈密封性逐缸检查','100% 检测'],
+ ['GA7',42,58,'凸轮轴装配','拧紧工位','凸轮轴落装，轴承盖定扭矩分序拧紧','扭矩记录'],
+ ['GA8',37,58,'挺柱选配 · 复检','缸盖测量机 + 凸轮轴测量机 + 智能料架','按实测间隙选配液压挺柱厚度等级，保证气门间隙','选配后 100% 复检']]},
+{id:'piston',no:'⑥',name:'活塞连杆分装线',zone:'sub',color:'#12806a',speed:.7,np:3,closed:false,
+ path:[[58,48],[86,48]],
+ desc:'活塞连杆分装线完成"运动件总成"：连杆称重与活塞按重量组别配对，活塞销孔加热后热压装过盈活塞销，三道活塞环开口互错约 120° 防止窜气窜油，方向标记确认后按 SPS 单台份配送上线。',
+ st:[
+ ['PA1',58,48,'连杆称重复配','称重复配台','与活塞按重量组别配对','组别记录'],
+ ['PA2',63.6,48,'连杆瓦压装','压瓦专机','轴瓦压入并定位防转','压装记录'],
+ ['PA3',69.2,48,'活塞加热','恒温加热炉','活塞销孔热膨胀后热压装过盈活塞销','炉温记录'],
+ ['PA4',74.8,48,'活塞销压装','压销专机','热压到位，销孔同轴','压装力监控'],
+ ['PA5',80.4,48,'活塞环装配','活塞环装配专机','三道环开口互错约 120°，防窜气窜油','环口错位检查'],
+ ['PA6',86,48,'总成复检 · SPS 配送','复检台','活塞顶方向标记朝前确认，按台份配送主线','复检记录']]},
+{id:'test',no:'⑧',name:'冷试 · 热试 · 下线检测',zone:'test',color:'#ba7517',speed:.5,np:1,closed:false,
+ path:[[60,63],[84,63]],
+ desc:'装配完成的发动机先冷试后热试：冷试不点火，由伺服电机倒拖曲轴，检查装配阻力、油压建立、密封与异响，专抓机械装配缺陷；热试点火磨合验证各工况；最后测功机模拟负载做下线检测。冷试为主、热试为辅是当前主流的低能耗路线。',
+ st:[
+ ['T1',60,63,'冷试','冷试机（伺服电机倒拖）','不点火由外部电机驱动曲轴：装配阻力扭矩、机油压力建立、进排气压力、密封与异响振动——发现机械装配缺陷的第一道关口','100% 在线检测，缺陷自动定位'],
+ ['T2',72,63,'热试','热试台（点火运行）','加注燃油冷却液点火磨合：启动/怠速/各工况测试，水温油温油压监控并读取 ECU 数据，检查油水气泄漏','参数 100% 记录，不合格返修重试'],
+ ['T3',84,63,'下线检测','测功机 + 终检工位','模拟负载验证功率扭矩达标，外观与附件完整性终检','合格证打印，MES 数据封档']]}
+];
+var PLATES=[
+ {pts:[[0,0],[40,0],[40,36],[0,36]],fill:'#e9f2f9',lbl:'机加区',act:'zone:mach',lx:0,ly:0},
+ {pts:[[42,0],[92,0],[92,36],[42,36]],fill:'#e8f5ef',lbl:'主装配区',act:'line:main',lx:42,ly:0},
+ {pts:[[34,40],[92,40],[92,59],[34,59]],fill:'#e8f5ef',lbl:'分装区',act:'zone:sub',lx:34,ly:40},
+ {pts:[[54,60],[92,60],[92,67],[54,67]],fill:'#f6efdd',lbl:'测试区',act:'line:test',lx:54,ly:60}];
+var ARROWS=[[39.5,4,48,4],[39.5,13,39,41],[39.5,22,45,23],[39.5,31,55.5,47.5],[37,57,45.5,33],[87,47,89.6,32.7],[49,33,58,61]];
+/* ===== 等轴测渲染引擎 ===== */
+var SVGNS='http://www.w3.org/2000/svg',AX=20,BY=10,CZ=16;
+function P(x,y,z){z=z||0;return[(x-y)*AX,(x+y)*BY-z*CZ];}
+function el(n,at){var e=document.createElementNS(SVGNS,n);for(var k in at)e.setAttribute(k,at[k]);return e;}
+function shade(hex,f){var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);r=Math.min(255,Math.round(r*f));g=Math.min(255,Math.round(g*f));b=Math.min(255,Math.round(b*f));return 'rgb('+r+','+g+','+b+')';}
+function polyD(pts){return 'M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('L')+'Z';}
+var cv=document.getElementById('cv');
+var gPlate=el('g',{}),gBelt=el('g',{}),gEq=el('g',{}),gLbl=el('g',{}),gPc=el('g',{}),gArrow=el('g',{});
+cv.appendChild(gPlate);cv.appendChild(gBelt);cv.appendChild(gArrow);cv.appendChild(gEq);cv.appendChild(gPc);cv.appendChild(gLbl);
+
+function band(a,b,w){var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,px=-dy/len*w,py=dx/len*w;
+ var pts=[P(a[0]+px,a[1]+py),P(b[0]+px,b[1]+py),P(b[0]-px,b[1]-py),P(a[0]-px,a[1]-py)];
+ gBelt.appendChild(el('path',{d:polyD(pts),fill:'#d8d6cc',stroke:'#b4b2a9','stroke-width':1}));}
+
+function cubeInto(g,cx,cy,dx,dy,d1,d2,h,col){
+ var px=-dy,py=dx;
+ var cor=[[dx*d1+px*d2,dy*d1+py*d2],[dx*d1-px*d2,dy*d1-py*d2],[-dx*d1-px*d2,-dy*d1-py*d2],[-dx*d1+px*d2,-dy*d1+py*d2]];
+ var base=cor.map(function(c){return[cx+c[0],cy+c[1]];}),polys=[];
+ for(var i=0;i<4;i++){var j=(i+1)%4,a=base[i],b=base[j],ex=b[0]-a[0],ey=b[1]-a[1],l=Math.hypot(ex,ey)||1,nx=ey/l,ny=-ex/l;
+  var f=Math.max(.55,Math.min(.92,.66+.2*ny-.12*nx));
+  polys.push({pts:[P(a[0],a[1],0),P(b[0],b[1],0),P(b[0],b[1],h),P(a[0],a[1],h)],f:f,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2});}
+ polys.sort(function(u,v){return P(u.cx,u.cy)[1]-P(v.cx,v.cy)[1];});
+ polys.forEach(function(p){g.appendChild(el('path',{d:polyD(p.pts),fill:shade(col,p.f),stroke:'rgba(20,45,35,.35)','stroke-width':.7}));});
+ g.appendChild(el('path',{d:polyD(base.map(function(c){return P(c[0],c[1],h);}),0),fill:shade(col,1.18),stroke:'rgba(20,45,35,.4)','stroke-width':.7}));}
+
+function closestSeg(path,x,y,closed){
+ var pts=closed?path.concat([path[0]]):path,best=null,bd=1e9;
+ for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1;
+  var t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2));
+  var px=a[0]+dx*t,py=a[1]+dy*t,d=(x-px)*(x-px)+(y-py)*(y-py);
+  if(d<bd){bd=d;best=[dx,dy,l2];}}
+ var l=Math.sqrt(best[2])||1;return[best[0]/l,best[1]/l];}
+
+/* 分区底板 + 标签 */
+PLATES.forEach(function(pl){
+ gPlate.appendChild(el('path',{d:polyD(pl.pts.map(function(p){return P(p[0],p[1]);})),fill:pl.fill,stroke:'#cfd8d0','stroke-width':1}));
+ var c=P(pl.lx,pl.ly),g=el('g',{'class':'zone-lbl'});
+ var t=el('text',{x:c[0],y:c[1]-12,'text-anchor':'middle','font-size':12.5,'font-weight':600,fill:'#3c5a4e'});
+ t.textContent=pl.lbl;g.appendChild(t);
+ var box=el('rect',{x:c[0]-55,y:c[1]-30,width:110,height:36,fill:'transparent'});
+ g.appendChild(box);gLbl.appendChild(g);
+ g.addEventListener('click',function(){runAct(pl.act);});});
+
+/* 物流箭头 */
+ARROWS.forEach(function(a){var p1=P(a[0],a[1]),p2=P(a[2],a[3]);
+ gArrow.appendChild(el('path',{d:'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1),fill:'none',stroke:'#8a9a90','stroke-width':1.4,'stroke-dasharray':'5,4','marker-end':'url(#ar)'}));});
+
+/* 产线 + 工位 */
+var stMap={};
+LINES.forEach(function(l){
+ (l.closed?l.path.concat([l.path[0]]):l.path).forEach(function(p,i,arr){if(i)band(arr[i-1],p,0.8);});
+ l.st.forEach(function(s){
+  var g=el('g',{'class':'stn'});g.style.color=l.color;
+  var d=closestSeg(l.path,s[1],s[2],l.closed);
+  cubeInto(g,s[1],s[2],d[0],d[1],1.5,1.1,l.id==='test'?3:2.3,l.color);
+  var top=P(s[1],s[2],l.id==='test'?3:2.3);
+  g.appendChild(el('circle',{cx:top[0],cy:top[1]-13,r:9.5,fill:'#fff',stroke:l.color,'stroke-width':1.3}));
+  var t=el('text',{x:top[0],y:top[1]-9.5,'text-anchor':'middle','font-size':9.5,'font-weight':600,fill:l.color});
+  t.textContent=s[0];g.appendChild(t);
+  g.addEventListener('click',function(){if(dragMoved)return;selectStation(g);showStation(l,s);});
+  gEq.appendChild(g);stMap[s[0]]=g;});
+ var p0=l.st[0],s0=P(p0[1],p0[2],3.4),g2=el('g',{'class':'line-lbl'});
+ var t2=el('text',{x:s0[0],y:s0[1]-10,'text-anchor':'middle','font-size':13,'font-weight':600,fill:l.color});
+ t2.textContent=l.no+' '+l.name;g2.appendChild(t2);gLbl.appendChild(g2);
+ g2.addEventListener('click',function(){if(dragMoved)return;focusLine(l);showLine(l);});});
+
+/* 工件流动 */
+var pieces=[],t0=performance.now();
+LINES.forEach(function(l){
+ var pts=l.closed?l.path.concat([l.path[0]]):l.path;l.segs=[];l.len=0;
+ for(var i=1;i<pts.length;i++){var dx=pts[i][0]-pts[i-1][0],dy=pts[i][1]-pts[i-1][1],len=Math.hypot(dx,dy);
+  l.segs.push({a:pts[i-1],ux:dx/len,uy:dy/len,len:len});l.len+=len;}
+ for(var k=0;k<l.np;k++){
+  var g=el('g',{});
+  g.appendChild(el('path',{d:'M0 -3.5L7 0L0 3.5L-7 0Z',fill:shade(l.color,1.3),stroke:'rgba(20,45,35,.3)','stroke-width':.5}));
+  g.appendChild(el('path',{d:'M-7 0L0 3.5L0 9.5L-7 6Z',fill:shade(l.color,.8)}));
+  g.appendChild(el('path',{d:'M7 0L0 3.5L0 9.5L7 6Z',fill:shade(l.color,.62)}));
+  gPc.appendChild(g);pieces.push({g:g,l:l,off:k*(l.len/l.np)});}});
+
+function pathAt(l,d){d=((d%l.len)+l.len)%l.len;
+ for(var i=0;i<l.segs.length;i++){var s=l.segs[i];if(d<=s.len)return[s.a[0]+s.ux*d,s.a[1]+s.uy*d];d-=s.len;}
+ var e=l.segs[l.segs.length-1];return[e.a[0]+e.ux*e.len,e.a[1]+e.uy*e.len];}
+
+/* ===== 视口：缩放 / 平移 / 定位 ===== */
+var FIT={x:-1420,y:-70,w:3340,h:1710},VB={x:FIT.x,y:FIT.y,w:FIT.w,h:FIT.h},anim=null;
+function setVB(){cv.setAttribute('viewBox',VB.x+' '+VB.y+' '+VB.w+' '+VB.h);}
+setVB();
+function focusBox(pts,pad){
+ var xs=pts.map(function(p){return P(p[0],p[1],3.6);});
+ var x0=Math.min.apply(null,xs.map(function(p){return p[0];}))-pad,x1=Math.max.apply(null,xs.map(function(p){return p[0];}))+pad;
+ var y0=Math.min.apply(null,xs.map(function(p){return p[1];}))-pad*1.4,y1=Math.max.apply(null,xs.map(function(p){return p[1];}))+pad*0.6;
+ var w=x1-x0,h=y1-y0,AR=FIT.w/FIT.h;
+ if(w/h<AR)w=h*AR;else h=w/AR;
+ return{x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w:w,h:h};}
+function focusLine(l){anim=null;var tb=focusBox(l.st.map(function(s){return[s[1],s[2]];}),70);animateVB(tb);}
+function fitAll(){animateVB(FIT);}
+function animateVB(tg){anim={f:{x:VB.x,y:VB.y,w:VB.w,h:VB.h},t:tg,t0:performance.now()};}
+function runAct(act){
+ var p=act.split(':');
+ if(p[0]==='line'){var l=LINES.filter(function(x){return x.id===p[1];})[0];focusLine(l);showLine(l);}
+ else if(p[0]==='zone'){var z=ZONES[p[1]];showZone(p[1]);
+  var ids=z.lines.map(function(id){return LINES.filter(function(x){return x.id===id;})[0];});
+  var pts=[].concat.apply([],ids.map(function(l){return l.st.map(function(s){return[s[1],s[2]];});}));
+  animateVB(focusBox(pts,80));}}
+
+/* 交互：拖拽 / 缩放 / 双指 */
+var drag=null,dragMoved=false,ptrs={};
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];
+ if(Object.keys(ptrs).length===1){drag={sx:e.clientX,sy:e.clientY,vx:VB.x,vy:VB.y,m:0};dragMoved=false;cv.classList.add('dragging');}});
+cv.addEventListener('pointermove',function(e){
+ if(ptrs[e.pointerId]===undefined)return;ptrs[e.pointerId]=[e.clientX,e.clientY];
+ var ids=Object.keys(ptrs);
+ if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  if(pinch&&pinch.d){var k=pinch.d/d;zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,k);}pinch={d:d};drag=null;return;}
+ if(!drag)return;
+ var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));
+ if(drag.m>6)dragMoved=true;
+ VB.x=drag.vx-dx*VB.w/cv.clientWidth;VB.y=drag.vy-dy*VB.h/cv.clientHeight;anim=null;setVB();});
+function endPtr(e){delete ptrs[e.pointerId];pinch=null;
+ if(drag&&drag.m<=6)dragMoved=false;
+ drag=null;cv.classList.remove('dragging');
+ setTimeout(function(){dragMoved=false;},50);}
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+var pinch=null;
+cv.addEventListener('wheel',function(e){e.preventDefault();
+ var r=cv.getBoundingClientRect(),k=e.deltaY>0?1.15:0.87;
+ zoomAt(e.clientX-r.left,e.clientY-r.top,k);},{passive:false});
+function zoomAt(px,py,k){
+ var wx=VB.x+px/cv.clientWidth*VB.w,wy=VB.y+py/cv.clientHeight*VB.h;
+ VB.w*=k;VB.h*=k;VB.x=wx-(px/cv.clientWidth)*VB.w;VB.y=wy-(py/cv.clientHeight)*VB.h;
+ VB.w=Math.max(FIT.w*.12,Math.min(FIT.w*1.6,VB.w));VB.h=VB.w/(FIT.w/FIT.h);anim=null;setVB();}
+
+/* ===== 信息面板 ===== */
+var panel=document.getElementById('panel'),pTitle=document.getElementById('pTitle'),pTag=document.getElementById('pTag'),pBody=document.getElementById('pBody'),pChips=document.getElementById('pChips');
+function clearSel(){Object.keys(stMap).forEach(function(k){stMap[k].classList.remove('sel');});}
+function selectStation(g){clearSel();g.classList.add('sel');}
+function rowDic(rows){return rows.map(function(r){return '<div class="row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');}
+function chipList(l,cur){
+ pChips.innerHTML='';
+ l.st.forEach(function(s){
+  var b=document.createElement('button');b.type='button';b.textContent=s[0]+' '+s[3];
+  if(cur===s[0])b.classList.add('on');
+  b.addEventListener('click',function(){selectStation(stMap[s[0]]);showStation(l,s);});
+  pChips.appendChild(b);});}
+function showLine(l){panel.hidden=false;
+ pTitle.textContent=l.no+' '+l.name;pTag.textContent='产线介绍 · '+l.st.length+' 个工位';
+ pBody.innerHTML='<p>'+l.desc+'</p>';chipList(l,null);pChips.scrollIntoView&&0;}
+function showStation(l,s){panel.hidden=false;
+ pTitle.textContent=s[0]+' · '+s[3];pTag.textContent=l.name;
+ pBody.innerHTML=rowDic([['设备',s[4]],['要点',s[5]],['质检',s[6]]]);chipList(l,s[0]);
+ panel.scrollTop=0;}
+function showZone(zid){var z=ZONES[zid];panel.hidden=false;
+ pTitle.textContent=z.name;pTag.textContent='分区介绍';
+ pBody.innerHTML='<p>'+z.desc+'</p>';
+ pChips.innerHTML='';
+ z.lines.forEach(function(id){var l=LINES.filter(function(x){return x.id===id;})[0];
+  var b=document.createElement('button');b.type='button';b.textContent=l.no+' '+l.name;
+  b.addEventListener('click',function(){focusLine(l);showLine(l);});pChips.appendChild(b);});}
+document.getElementById('pClose').addEventListener('click',function(){panel.hidden=true;clearSel();});
+
+/* ===== 顶部导航 ===== */
+var nav=document.getElementById('navbar');
+var NAV=[{k:'all',t:'全厂'}].concat(LINES.map(function(l){return{k:l.id,t:l.no+l.name};}));
+NAV.forEach(function(n){
+ var b=document.createElement('button');b.type='button';b.textContent=n.t;
+ b.addEventListener('click',function(){
+  [].forEach.call(nav.children,function(x){x.classList.remove('on');});b.classList.add('on');
+  if(n.k==='all'){fitAll();panel.hidden=true;clearSel();}
+  else runAct('line:'+n.k);});
+ nav.appendChild(b);});
+nav.children[0].classList.add('on');
+
+/* ===== 动画主循环 ===== */
+function frame(now){
+ if(anim){var k=Math.min(1,(now-anim.t0)/450),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  VB.x=anim.f.x+(anim.t.x-anim.f.x)*e;VB.y=anim.f.y+(anim.t.y-anim.f.y)*e;
+  VB.w=anim.f.w+(anim.t.w-anim.f.w)*e;VB.h=anim.f.h+(anim.t.h-anim.f.h)*e;setVB();
+  if(k>=1)anim=null;}
+ var t=(now-t0)/1000;
+ pieces.forEach(function(pc){
+  var d=t*pc.l.speed*1.6+pc.off,x=pathAt(pc.l,d);
+  var s=P(x[0],x[1],.3);pc.g.setAttribute('transform','translate('+s[0].toFixed(1)+' '+s[1].toFixed(1)+')');
+  pc.g.setAttribute('opacity',pc.l.closed?1:Math.max(0,Math.min(1,d/5,(pc.l.len-d)/5)).toFixed(2));});
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__PLANT__={LINES:LINES,ZONES:ZONES,fitAll:fitAll,showLine:showLine,showStation:showStation,showZone:showZone,focusLine:focusLine};
+</script>
+</body></html>
