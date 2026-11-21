@@ -22,7 +22,7 @@ const ok = (cond, msg) => { if (cond) { console.log('  ✓ ' + msg); } else { fa
 console.log('[1] 初始化');
 ok(!!P, '__PLANT__ 调试钩子存在');
 ok(errors.length === 0, '无脚本错误: ' + JSON.stringify(errors));
-ok(doc.querySelectorAll('#navbar button').length === 5, '导航 5 个按钮（全厂+4 线）');
+ok(doc.querySelectorAll('#navbar button').length === 6, '导航 6 个按钮（全厂+4 线+巡游）');
 ok(!doc.getElementById('gl'), 'Three.js canvas 已移除');
 ok(doc.body.textContent.indexOf('three.js') === -1, '页面不再引用 three.js');
 

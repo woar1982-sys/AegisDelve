@@ -19,7 +19,7 @@ ok(!!T && !!P, '__TOUR__/__PLANT__ 调试钩子存在');
 ok(errors.length === 0, '无脚本错误: ' + JSON.stringify(errors));
 ok(doc.getElementById('tourNavBtn') && doc.getElementById('tourNavBtn').textContent.indexOf('跟单巡游') >= 0, '导航有跟单巡游入口');
 ok(doc.querySelectorAll('#navbar button').length === 10, '导航 10 个按钮（全厂+8线+巡游）');
-ok(doc.getElementById('tourBar').hidden && doc.getElementById('tourCard').hidden, '默认不进巡游、手点播放');
+ok(doc.getElementById('tourBar').hidden && !doc.getElementById('tourCard').hidden, '默认不进巡游、手点播放（状态卡常驻）');
 
 console.log('[2] 路线表');
 ok(T.TOUR.length === 19, '路线 19 站（实际 ' + T.TOUR.length + '）');
@@ -84,7 +84,7 @@ T.go(10);
 ok(!doc.getElementById('panel').hidden, '巡游定位工位的详情面板展开');
 ok(doc.getElementById('pTitle').textContent.indexOf('M6') >= 0, '面板标题为 M6');
 T.stop();
-ok(doc.getElementById('tourBar').hidden && doc.getElementById('tourCard').hidden, '退出后控制条与状态卡隐藏');
+ok(doc.getElementById('tourBar').hidden && !doc.getElementById('tourCard').hidden, '退出后控制条隐藏、状态卡常驻');
 ok(doc.getElementById('panel').hidden, '退出后面板关闭');
 ok(errors.length === 0, '交互零错误: ' + JSON.stringify(errors.slice(0, 3)));
 
