@@ -47,16 +47,54 @@ footer{max-width:1500px;margin:auto;padding:8px 26px 70px;font-size:11.5px;color
 footer a{color:var(--teal);text-decoration:none;margin-right:10px}
 footer a:hover{text-decoration:underline}
 .demo-hint{font-size:11px;color:#0f6e56;margin:8px 0 0;font-weight:600}
+/* 跟单巡游 */
+#tourBar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;flex-wrap:wrap}
+#tourBar[hidden]{display:none}
+.tb-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;min-width:31px;height:29px;padding:0 9px;font:12px/1 var(--font);cursor:pointer}
+.tb-btn:hover{border-color:var(--teal);color:var(--teal)}
+#tbTrack{flex:1;min-width:150px;display:flex;gap:2px;height:22px;align-items:center}
+.tb-seg{flex:1;height:7px;min-width:3px;background:#dfe6df;border-radius:4px;cursor:pointer;transition:background .15s}
+.tb-seg:hover{background:#9fd6bf}
+.tb-seg.past{background:#9fd6bf}
+.tb-seg.on{background:var(--teal);height:11px}
+#tourCard{position:absolute;left:12px;top:10px;width:196px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:11px;padding:10px 12px;box-shadow:0 3px 14px rgba(20,50,40,.13);pointer-events:none;z-index:6}
+#tourCard[hidden]{display:none}
+.tc-hd{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--teal-dark)}
+.tc-dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+#tcCount{margin-left:auto;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+#tcSvg{display:block;width:100%;height:80px;margin:5px 0 2px}
+.tc-phase{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.tc-title{font-size:12.5px;font-weight:600;margin:1px 0 3px}
+.tc-parts{font-size:11px;color:var(--teal-dark)}
+.tc-note{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.45}
 @media(max-width:760px){.app-header{padding:16px 14px 12px;flex-direction:column;align-items:flex-start}.app-header h1{font-size:18px}#navbar{padding:8px 14px 0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}#navbar button{white-space:nowrap}main{padding:10px 12px 56px}#cv{aspect-ratio:1200/1000}#panel{left:8px;right:8px;bottom:8px;max-height:52%;padding:11px 13px}#hint{display:none}footer{padding:8px 14px 64px}}
 </style></head><body>
 <div id="errBar"></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});</script>
 <header class="app-header">
-  <div><h1>四缸内燃机 · 生产制造 2.5D 全景</h1><p class="sub">从毛坯到整机下线：四条机加线 → 两条分装线 → 环形主装配线 → 冷试/热试 · 点击产线看介绍，点击工位牌看详情——73 个工位均附过程演示浮层</p></div>
+  <div><h1>四缸内燃机 · 生产制造 2.5D 全景</h1><p class="sub">从毛坯到整机下线：四条机加线 → 两条分装线 → 环形主装配线 → 冷试/热试 · 点「跟单巡游」跟一块缸体走完全程，或自由点击产线/工位——73 个工位均附过程演示浮层</p></div>
   <div class="meta">No.14 · Engine Plant<br>TOP-DOWN ASSEMBLY</div>
 </header>
 <nav id="navbar"></nav>
-<main><div id="stage">
+<main>
+<div id="tourBar" hidden>
+  <button type="button" class="tb-btn" id="tourPlay" title="播放/暂停">▶</button>
+  <button type="button" class="tb-btn" id="tourPrev" title="上一站">⏮</button>
+  <button type="button" class="tb-btn" id="tourNext" title="下一站">⏭</button>
+  <div id="tourTrack" title="点击跳转工位"></div>
+  <button type="button" class="tb-btn" id="tourSpeed" title="播放速度">1×</button>
+  <button type="button" class="tb-btn" id="tourReset" title="回到起点">↺</button>
+  <button type="button" class="tb-btn" id="tourExit" title="退出巡游">退出</button>
+</div>
+<div id="stage">
+  <div id="tourCard" hidden>
+    <div class="tc-hd"><span class="tc-dot"></span><b>跟单 · 缸体</b><span id="tcCount">01/19</span></div>
+    <svg id="tcSvg" viewBox="0 0 120 78" aria-label="缸体当前状态简图"></svg>
+    <div class="tc-phase" id="tcPhase"></div>
+    <div class="tc-title" id="tcTitle"></div>
+    <div class="tc-parts" id="tcParts"></div>
+    <div class="tc-note" id="tcNote"></div>
+  </div>
   <svg id="cv" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
   <div id="hint">滚轮缩放 · 拖拽平移 · 点击工位牌查看详情</div>
   <div id="panel" hidden><div id="panel-hd"><h3 id="pTitle"></h3><span id="pTag"></span><button id="pClose" type="button" aria-label="关闭">×</button></div><div id="pBody"></div><div id="pChips"></div></div>
@@ -248,7 +286,7 @@ LINES.forEach(function(l){
   g.appendChild(el('circle',{cx:top[0],cy:top[1]-13,r:9.5,fill:'#fff',stroke:l.color,'stroke-width':1.3}));
   var t=el('text',{x:top[0],y:top[1]-9.5,'text-anchor':'middle','font-size':9.5,'font-weight':600,fill:l.color});
   t.textContent=s[0];g.appendChild(t);
-  g.addEventListener('click',function(){if(dragMoved)return;selectStation(g);showStation(l,s);});
+  g.addEventListener('click',function(){if(dragMoved)return;tSyncStation(s[0]);selectStation(g);showStation(l,s);});
   gEq.appendChild(g);stMap[s[0]]=g;});
  var p0=l.st[0],s0=P(p0[1],p0[2],3.4),g2=el('g',{'class':'line-lbl'});
  var t2=el('text',{x:s0[0],y:s0[1]-10,'text-anchor':'middle','font-size':13,'font-weight':600,fill:l.color});
@@ -988,17 +1026,115 @@ function demoShow(l,s){
  demoFocus(x,y,W,H,sx,sy);
 }
 
+/* ===== 跟单巡游：跟一块缸体毛坯走完全程（19 站） ===== */
+var TOUR=[
+ {id:'B1', ph:'机加',t:'毛坯上线 · 基准加工', add:'',     note:'低压铸造铝毛坯辊道上线，先铣出底面/侧面定位基准，全线一装多用。', pt:'铝铸件毛坯'},
+ {id:'B2', ph:'机加',t:'缸孔粗镗',           add:'粗镗孔', note:'去除铸造余量，为半精镗与精镗留均匀加工量。', pt:'缸孔粗加工'},
+ {id:'B4', ph:'机加',t:'缸孔珩磨',           add:'网纹',   note:'主轴旋转+往复+涨刀三运动叠加，形成交叉贮油网纹，同步充气检测。', pt:'缸孔成形 · 交叉网纹'},
+ {id:'B7', ph:'机加',t:'主轴承盖胀断',       add:'轴承盖', note:'五个主轴承盖整体加工后一次胀断分离，断裂面天然啮合。', pt:'主轴承座成形'},
+ {id:'B9', ph:'机加',t:'水道 · 油道试漏',    add:'水道',   note:'水套与油道打压保压检漏，杜绝串水串油，不合格直接拦截。', pt:'清洁 · 试漏合格'},
+ {id:'B10',ph:'机加',t:'终检防锈下线',       add:'',      note:'关键尺寸终检归档、防锈处理，按序配送到主装配线。', pt:'缸体成品 · 待装'},
+ {id:'M1', ph:'主装',t:'缸体上线 · 翻转',    add:'托盘',   note:'清洗合格缸体上线并翻转到装配姿态，固定在环形线托盘夹具上。', pt:'缸体上托盘'},
+ {id:'M2', ph:'主装',t:'曲轴瓦压装',         add:'轴瓦',   note:'按选配瓦厚装入主轴瓦，控制曲轴径向间隙。', pt:'+ 主轴瓦'},
+ {id:'M3', ph:'主装',t:'曲轴吊装',           add:'曲轴',   note:'曲轴落座并装入止推片，注意止推方向。', pt:'+ 曲轴'},
+ {id:'M4', ph:'主装',t:'主轴承盖拧紧',       add:'',      note:'扭矩+转角法多级拧紧，发动机最关键连接之一，曲线 100% 存档。', pt:'曲轴定位完成'},
+ {id:'M6', ph:'主装',t:'缸孔涂油 · 活塞连杆插入',add:'活塞',note:'分装线 PA5 完成的活塞连杆总成按 SPS 单台份配送到位；环压缩后导入缸孔。', pt:'+ 活塞连杆总成（PA5 汇入）'},
+ {id:'M8', ph:'主装',t:'机油泵 · 后油封座',  add:'油泵',   note:'密封胶涂敷与油封压入，涂胶轨迹检查。', pt:'+ 机油泵'},
+ {id:'M10',ph:'主装',t:'缸垫 · 缸盖合装',    add:'缸盖',   note:'按活塞凸出量选垫厚度，分装线 GA8 完成的缸盖总成合拢。', pt:'+ 缸盖总成（GA8 汇入）'},
+ {id:'M11',ph:'主装',t:'缸盖螺栓拧紧',       add:'',      note:'从中间向两侧多级拧紧，保证缸垫均匀压紧，拧紧曲线存档。', pt:'缸盖锁固'},
+ {id:'M12',ph:'主装',t:'正时系统校对',       add:'正时',   note:'链条/张紧器/导轨装配，正时记号严格对准——心跳节拍器不容差错。', pt:'+ 正时系统'},
+ {id:'M14',ph:'主装',t:'飞轮 · 后端装配',    add:'飞轮',   note:'飞轮螺栓定扭矩拧紧，后端附件就位。', pt:'+ 飞轮'},
+ {id:'M16',ph:'主装',t:'整机试漏 · 下线',    add:'',      note:'曲轴箱与水道整机试漏，拆除工艺线束转冷试。', pt:'整机装配完成'},
+ {id:'T1', ph:'终检',t:'冷试',              add:'',      note:'不点火倒拖：装配阻力、油压建立、密封与异响——抓机械装配缺陷的第一道关口。', pt:'冷试通过'},
+ {id:'T3', ph:'终检',t:'下线检测',          add:'合格',   note:'测功机模拟负载验证功率扭矩，终检合格证打印、MES 数据封档。', pt:'合格下线'}
+];
+var tIdx=-1,tTimer=null,tPlaying=false,tSpeed=1;
+function tFind(id){for(var i=0;i<LINES.length;i++){var s=LINES[i].st.filter(function(x){return x[0]===id;})[0];if(s)return [LINES[i],s];}return null;}
+function tEl(g,tag,at,txt){var n=el(tag,at);if(txt!=null)n.textContent=txt;g.appendChild(n);return n;}
+function tDraw(idx){
+ var g=document.getElementById('tcSvg'),p={};
+ for(var i=0;i<=idx;i++){var a=TOUR[i].add;if(a)p[a]=1;}
+ while(g.firstChild)g.removeChild(g.firstChild);
+ tEl(g,'rect',{x:24,y:26,width:72,height:38,rx:2,fill:'#eaf2f8',stroke:'#185fa5','stroke-width':1});
+ tEl(g,'rect',{x:24,y:22,width:72,height:4,fill:'#cfe0ee'});
+ [31,49,67,85].forEach(function(x){
+  tEl(g,'rect',{x:x,y:29,width:9,height:24,rx:1,fill:'#ffffff',stroke:'#185fa5','stroke-width':.8});
+  if(p['网纹'])for(var k=0;k<5;k++)tEl(g,'line',{x1:x+1,y1:34+k*4,x2:x+8,y2:30+k*4,stroke:'#0f6e56','stroke-width':.6});
+  if(p['活塞'])tEl(g,'rect',{x:x+1,y:43,width:7,height:7,rx:1,fill:'#0f6e56'});
+ });
+ if(p['水道']){tEl(g,'path',{d:'M27 31 Q21 45 27 61 M93 31 Q99 45 93 61',fill:'none',stroke:'#378add','stroke-width':1,'stroke-dasharray':'3,2'});}
+ if(p['轴承盖'])[[35,62],[53,62],[71,62],[89,62]].forEach(function(q){tEl(g,'circle',{cx:q[0],cy:q[1],r:2.4,fill:'#b4c9da',stroke:'#185fa5','stroke-width':.7});});
+ if(p['轴瓦'])[[35,62],[53,62],[71,62],[89,62]].forEach(function(q){tEl(g,'circle',{cx:q[0],cy:q[1],r:1.4,fill:'#ba7517'});});
+ if(p['托盘'])tEl(g,'path',{d:'M20 72 L100 72',stroke:'#888780','stroke-width':2,'stroke-linecap':'round'});
+ if(p['曲轴']){tEl(g,'path',{d:'M28 68 L92 68',stroke:'#ba7517','stroke-width':1.8});[40,58,76].forEach(function(x){tEl(g,'circle',{cx:x,cy:68,r:2.3,fill:'#ba7517'});});}
+ if(p['油泵'])tEl(g,'circle',{cx:17,cy:46,r:5,fill:'#e6f1fb',stroke:'#185fa5','stroke-width':1});
+ if(p['飞轮'])tEl(g,'circle',{cx:104,cy:52,r:8,fill:'#faeeda',stroke:'#ba7517','stroke-width':1.4});
+ if(p['缸盖']){tEl(g,'rect',{x:24,y:10,width:72,height:12,rx:2,fill:'#dbeadd',stroke:'#0f6e56','stroke-width':1});}
+ if(p['正时']){tEl(g,'circle',{cx:17,cy:16,r:5,fill:'#e1f5ee',stroke:'#0f6e56','stroke-width':1.2});tEl(g,'path',{d:'M22 16 L26 22',stroke:'#0f6e56','stroke-width':1});}
+ if(p['合格']){tEl(g,'circle',{cx:106,cy:15,r:8,fill:'#e1f5ee',stroke:'#0f6e56','stroke-width':1.2});tEl(g,'path',{d:'M102 15 L105 18 L110 12',fill:'none',stroke:'#0f6e56','stroke-width':1.7});}
+}
+function tPad(n){return n<10?'0'+n:''+n;}
+function tGo(k){
+ if(k<0)k=TOUR.length-1;if(k>=TOUR.length)k=0;
+ tIdx=k;var s=TOUR[k],r=tFind(s.id);
+ document.getElementById('tcCount').textContent=tPad(k+1)+'/'+TOUR.length;
+ document.getElementById('tcPhase').textContent=s.ph==='机加'?'MACHINING':(s.ph==='主装'?'ASSEMBLY':'TEST');
+ document.getElementById('tcTitle').textContent=s.ph+' · '+s.t;
+ document.getElementById('tcParts').textContent='工件：'+s.pt;
+ document.getElementById('tcNote').textContent=s.note;
+ tDraw(k);
+ var tr=document.getElementById('tourTrack');
+ [].forEach.call(tr.children,function(c,i){c.classList.toggle('on',i===k);c.classList.toggle('past',i<k);});
+ if(r){clearSel();if(stMap[s.id])selectStation(stMap[s.id]);showStation(r[0],r[1]);}
+}
+function tSchedule(){clearTimeout(tTimer);if(tPlaying)tTimer=setTimeout(function(){tGo(tIdx+1);tSchedule();},4400/tSpeed);}
+function tPlay(){
+ document.getElementById('tourBar').hidden=false;document.getElementById('tourCard').hidden=false;
+ document.getElementById('tourNavBtn').classList.add('on');
+ if(tIdx<0)tGo(0);tPlaying=true;document.getElementById('tourPlay').textContent='❚❚';tSchedule();
+}
+function tPause(){tPlaying=false;clearTimeout(tTimer);document.getElementById('tourPlay').textContent='▶';}
+function tStop(){
+ tPause();tIdx=-1;
+ document.getElementById('tourBar').hidden=true;document.getElementById('tourCard').hidden=true;
+ document.getElementById('tourNavBtn').classList.remove('on');
+ panel.hidden=true;clearSel();demoHide();
+}
+function tEnter(){tGo(0);tPlay();}
+function tSyncStation(id){
+ if(tIdx<0)return;
+ var k=-1;for(var i=0;i<TOUR.length;i++)if(TOUR[i].id===id){k=i;break;}
+ if(k<0)tStop();else{tPause();tGo(k);}
+}
+window.__TOUR__={TOUR:TOUR,go:tGo,play:tPlay,pause:tPause,stop:tStop,enter:tEnter,
+ state:function(){return{idx:tIdx,playing:tPlaying,speed:tSpeed};}};
+
 /* ===== 顶部导航 ===== */
 var nav=document.getElementById('navbar');
 var NAV=[{k:'all',t:'全厂'}].concat(LINES.map(function(l){return{k:l.id,t:l.no+l.name};}));
 NAV.forEach(function(n){
  var b=document.createElement('button');b.type='button';b.textContent=n.t;
- b.addEventListener('click',function(){
+  b.addEventListener('click',function(){
+  tStop();
   [].forEach.call(nav.children,function(x){x.classList.remove('on');});b.classList.add('on');
   if(n.k==='all'){fitAll();panel.hidden=true;clearSel();demoHide();}
   else runAct('line:'+n.k);});
  nav.appendChild(b);});
 nav.children[0].classList.add('on');
+var tourNavBtn=document.createElement('button');tourNavBtn.type='button';tourNavBtn.id='tourNavBtn';tourNavBtn.textContent='▶ 跟单巡游';
+tourNavBtn.title='跟一块缸体毛坯走完全程（19 站）';
+tourNavBtn.addEventListener('click',function(){tPlaying?tPause():tEnter();});
+nav.appendChild(tourNavBtn);
+var tourTrack=document.getElementById('tourTrack');
+TOUR.forEach(function(s,i){var c=document.createElement('span');c.className='tb-seg';c.title=(i+1)+' '+s.id+' '+s.t;
+ c.addEventListener('click',function(){tPause();tGo(i);});tourTrack.appendChild(c);});
+document.getElementById('tourPlay').addEventListener('click',function(){tPlaying?tPause():tEnter();});
+document.getElementById('tourPrev').addEventListener('click',function(){tPause();tGo(tIdx-1);});
+document.getElementById('tourNext').addEventListener('click',function(){tPause();tGo(tIdx+1);});
+document.getElementById('tourSpeed').addEventListener('click',function(){
+ tSpeed=tSpeed===1?2:(tSpeed===2?4:1);this.textContent=tSpeed+'×';if(tPlaying)tSchedule();});
+document.getElementById('tourReset').addEventListener('click',function(){tPause();tGo(0);});
+document.getElementById('tourExit').addEventListener('click',function(){tStop();fitAll();});
 
 /* ===== 动画主循环 ===== */
 function frame(now){

@@ -22,7 +22,7 @@ const ok = (cond, msg) => { if (cond) { console.log('  ✓ ' + msg); } else { fa
 console.log('[1] 初始化');
 ok(!!P, '__PLANT__ 调试钩子存在');
 ok(errors.length === 0, '无脚本错误: ' + JSON.stringify(errors));
-ok(doc.querySelectorAll('#navbar button').length === 9, '导航 9 个按钮（全厂+8 线）');
+ok(doc.querySelectorAll('#navbar button').length === 10, '导航 10 个按钮（全厂+8 线+跟单巡游）');
 
 /* ---------- 2. 工位总数与 DEMO 覆盖 ---------- */
 console.log('[2] 全工位覆盖');
