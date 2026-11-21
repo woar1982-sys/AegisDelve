@@ -96,7 +96,7 @@ footer a:hover{text-decoration:underline}
     <div class="tc-note" id="tcNote"></div>
   </div>
   <svg id="cv" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
-  <div id="hint">滚轮缩放 · 拖拽平移 · 点击工位牌查看详情</div>
+  <div id="hint">拖拽平移 · 点击工位牌查看详情</div>
   <div id="panel" hidden><div id="panel-hd"><h3 id="pTitle"></h3><span id="pTag"></span><button id="pClose" type="button" aria-label="关闭">×</button></div><div id="pBody"></div><div id="pChips"></div></div>
 </div></main>
 <footer>
@@ -332,32 +332,23 @@ function runAct(act){
   var pts=[].concat.apply([],ids.map(function(l){return l.st.map(function(s){return[s[1],s[2]];});}));
   animateVB(focusBox(pts,80));}}
 
-/* 交互：拖拽 / 缩放 / 双指 */
+/* 交互：仅拖拽平移（手势缩放已取消；程序聚焦 animateVB 保留） */
 var drag=null,dragMoved=false,ptrs={};
 cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];
  if(Object.keys(ptrs).length===1){drag={sx:e.clientX,sy:e.clientY,vx:VB.x,vy:VB.y,m:0};dragMoved=false;cv.classList.add('dragging');}});
 cv.addEventListener('pointermove',function(e){
  if(ptrs[e.pointerId]===undefined)return;ptrs[e.pointerId]=[e.clientX,e.clientY];
  var ids=Object.keys(ptrs);
- if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
-  if(pinch&&pinch.d){var k=pinch.d/d;zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,k);}pinch={d:d};drag=null;return;}
- if(!drag)return;
+ if(ids.length>1){drag=null;return;}
+ if(!drag){var a=ptrs[ids[0]];drag={sx:a[0],sy:a[1],vx:VB.x,vy:VB.y,m:0};cv.classList.add('dragging');}
  var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));
  if(drag.m>6)dragMoved=true;
  VB.x=drag.vx-dx*VB.w/cv.clientWidth;VB.y=drag.vy-dy*VB.h/cv.clientHeight;anim=null;setVB();});
-function endPtr(e){delete ptrs[e.pointerId];pinch=null;
+function endPtr(e){delete ptrs[e.pointerId];
  if(drag&&drag.m<=6)dragMoved=false;
  drag=null;cv.classList.remove('dragging');
  setTimeout(function(){dragMoved=false;},50);}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
-var pinch=null;
-cv.addEventListener('wheel',function(e){e.preventDefault();
- var r=cv.getBoundingClientRect(),k=e.deltaY>0?1.15:0.87;
- zoomAt(e.clientX-r.left,e.clientY-r.top,k);},{passive:false});
-function zoomAt(px,py,k){
- var wx=VB.x+px/cv.clientWidth*VB.w,wy=VB.y+py/cv.clientHeight*VB.h;
- VB.w*=k;VB.h*=k;VB.x=wx-(px/cv.clientWidth)*VB.w;VB.y=wy-(py/cv.clientHeight)*VB.h;
- VB.w=Math.max(FIT.w*.12,Math.min(FIT.w*1.6,VB.w));VB.h=VB.w/(FIT.w/FIT.h);anim=null;setVB();}
 
 /* ===== 信息面板 ===== */
 var panel=document.getElementById('panel'),pTitle=document.getElementById('pTitle'),pTag=document.getElementById('pTag'),pBody=document.getElementById('pBody'),pChips=document.getElementById('pChips');
