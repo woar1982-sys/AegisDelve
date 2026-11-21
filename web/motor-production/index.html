@@ -76,6 +76,18 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 .tb-seg:hover{background:#9fd6bf}.tb-seg.past{background:#9fd6bf}.tb-seg.on{background:var(--teal);height:11px}
 @media(max-width:1100px){#layout{grid-template-columns:1fr}#figB{max-width:520px;margin:auto}}
 @media(max-width:900px){#cv{aspect-ratio:1150/1000}#panel{max-height:none}#navbar{padding:8px 14px 0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}#navbar button{white-space:nowrap}#hint{display:none}}
+
+/* 工位工时平衡墙（山积图）· 共用区域，随线体切换 */
+#balWall{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#balHd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+#balHd b{font-size:13.5px;color:var(--teal-dark)}
+#balHd .bal-meta{font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+#balHd .bal-rate{margin-left:auto;font-size:12px;color:var(--teal-dark);font-weight:600}
+#balScroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+#balSvg{display:block}
+.bal-note{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.55}
+.bal-note b{color:var(--teal-dark)}
+@media(max-width:760px){#balWall{padding:10px}#balScroll{margin:0 -4px}}
 </style></head><body>
 <div id="errBar"></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});</script>
@@ -156,6 +168,12 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <li>2.5D 产线视图与工位过程演示：自研等距轴测 SVG 引擎（零依赖、单文件），与内燃机产线页（engine-plant）共用同一套参数化演示场景库，设备为程序化图形，无外部模型依赖。</li>
 </ul>
 <p class="hint">边界：① 定子是否共线的关键在于两类是否都走扁线——若一路圆线一路扁线，定子也难以共线；② "可共线"指工艺上可行，实际是否采用还看产量结构、厂房与投资；③ 少量车企采用第三条路线（如宝马新世代的励磁同步 EESM），不在本页两类对比之内。</p>
+</section>
+
+<section id="balWall">
+  <div id="balHd"><b>工位工时平衡墙 · <span id="balLine">—</span></b><span class="bal-meta" id="balStat">—</span><span class="bal-rate" id="balRate">—</span></div>
+  <div id="balScroll"><svg id="balSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工位工时平衡墙"></svg></div>
+  <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
 </section>
 </main>
 <footer>驱动电机制造工艺与产线布局 · v1.2 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
@@ -1273,6 +1291,70 @@ document.getElementById('tourSpeed').addEventListener('click',function(){
  tSpeed=tSpeed===1?2:(tSpeed===2?4:1);this.textContent=tSpeed+'×';if(tPlaying)tSchedule();});
 document.getElementById('tourReset').addEventListener('click',function(){tPause();tGo(0);});
 document.getElementById('tourExit').addEventListener('click',function(){tStop();fitAll();});
+
+
+/* ===== 工位工时平衡墙（山积图）：示意 CT，按线体共用一块区域，随巡游切换 ===== */
+var CT_BASE={mill:38,bore:42,drill:44,honing:52,press:36,tighten:50,crack:46,
+ wash:28,leak:40,measure:34,torque:48,balance:44,heat:38,insert:36,flip:26,
+ assemble:46,glue:34,timing:48,valve:42,weigh:30,rings:40,quench:46,testrun:58,
+ hairpin:50,laser:48,magnet:42,magnetize:52,cast:54,grind:50,polish:40};
+function ctOf(id){
+ var sc=(DEMO[id]||[])[0],base=CT_BASE[sc]||40,code=0;
+ for(var i=0;i<id.length;i++)code=(code*31+id.charCodeAt(i))%997;
+ return base+((code%9)-4);}
+function balStats(lid){
+ var l=LINES.filter(function(x){return x.id===lid;})[0]||LINES[0];
+ var arr=l.st.map(function(s){return{id:s[0],name:s[3],ct:ctOf(s[0])};});
+ var vals=arr.map(function(x){return x.ct;});
+ var sum=vals.reduce(function(a,b){return a+b;},0);
+ var mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),att=Math.ceil(mx*1.05);
+ return{line:l,arr:arr,min:mn,max:mx,att:att,sum:sum,rate:sum/(mx*arr.length)*100,
+  bn:arr.filter(function(x){return x.ct===mx;}).map(function(x){return x.id;})};}
+function balShort(n){n=String(n||'');return n.length>5?n.slice(0,5)+'…':n;}
+function balShow(lid,activeId){
+ var st=balStats(lid),arr=st.arr,n=arr.length;
+ var STEP=64,LEFT=54,RIGHT=118,TOP=22,PH=152,BOT=62;
+ var W=LEFT+n*STEP+RIGHT,H=TOP+PH+BOT,maxY=Math.ceil(st.att*1.12/10)*10;
+ var y=function(v){return TOP+PH-v/maxY*PH;};
+ var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+st.line.name+' 工位工时平衡墙">';
+ for(var g=0;g<=maxY;g+=20){
+  s+='<line x1="'+LEFT+'" y1="'+y(g).toFixed(1)+'" x2="'+(LEFT+n*STEP)+'" y2="'+y(g).toFixed(1)+'" stroke="#eef2ee" stroke-width="1"/>';
+  s+='<text x="'+(LEFT-8)+'" y="'+(y(g)+4).toFixed(1)+'" text-anchor="end" font-size="11" font-family="monospace" fill="#888780">'+g+'</text>';}
+ s+='<line x1="'+LEFT+'" y1="'+(TOP+PH)+'" x2="'+(LEFT+n*STEP)+'" y2="'+(TOP+PH)+'" stroke="#888780" stroke-width="0.8"/>';
+ var lx=LEFT+n*STEP+6;
+ s+='<line x1="'+LEFT+'" y1="'+y(st.att).toFixed(1)+'" x2="'+(LEFT+n*STEP)+'" y2="'+y(st.att).toFixed(1)+'" stroke="#A32D2D" stroke-width="1" stroke-dasharray="7,4"/>';
+ s+='<text x="'+lx+'" y="'+(y(st.att)+4).toFixed(1)+'" font-size="11" fill="#A32D2D">整线节拍 '+st.att+'s</text>';
+ s+='<line x1="'+LEFT+'" y1="'+y(st.max).toFixed(1)+'" x2="'+(LEFT+n*STEP)+'" y2="'+y(st.max).toFixed(1)+'" stroke="#BA7517" stroke-width="1" stroke-dasharray="7,4"/>';
+ s+='<text x="'+lx+'" y="'+(y(st.max)+15).toFixed(1)+'" font-size="11" fill="#BA7517">最高 '+st.max+'s · 瓶颈</text>';
+ s+='<line x1="'+LEFT+'" y1="'+y(st.min).toFixed(1)+'" x2="'+(LEFT+n*STEP)+'" y2="'+y(st.min).toFixed(1)+'" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="7,4"/>';
+ s+='<text x="'+lx+'" y="'+(y(st.min)+4).toFixed(1)+'" font-size="11" fill="#5F5E5A">最低 '+st.min+'s</text>';
+ arr.forEach(function(x,i){
+  var cx=LEFT+i*STEP+STEP/2,bw=38,by=y(x.ct),hot=(x.ct===st.max),act=(x.id===activeId);
+  var fill=act?(hot?'#E24B4A':'#185FA5'):(hot?'#F09595':'#9FE1CB');
+  var stroke=act?(hot?'#791F1F':'#0C447C'):(hot?'#A32D2D':'#0F6E56');
+  s+='<g><title>'+x.id+' '+x.name+' · '+x.ct+'s</title>';
+  s+='<rect x="'+(cx-bw/2)+'" y="'+by.toFixed(1)+'" width="'+bw+'" height="'+(TOP+PH-by).toFixed(1)+'" rx="3" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(act?2:(hot?1.4:0.8))+'"/>';
+  s+='<text x="'+cx+'" y="'+(by-5).toFixed(1)+'" text-anchor="middle" font-size="11" font-family="monospace" fill="'+(hot?'#A32D2D':'#444441')+'">'+x.ct+'</text>';
+  s+='<text x="'+cx+'" y="'+(TOP+PH+18)+'" text-anchor="middle" font-size="11.5" font-weight="600" fill="'+(act?'#185FA5':(hot?'#A32D2D':'#0F6E56'))+'">'+x.id+'</text>';
+  s+='<text x="'+cx+'" y="'+(TOP+PH+34)+'" text-anchor="middle" font-size="11" fill="#5F5E5A">'+balShort(x.name)+'</text></g>';});
+ s+='</svg>';
+ var box=document.getElementById('balSvg'),sc=document.getElementById('balScroll');
+ box.innerHTML=s;box.setAttribute('width',W);box.setAttribute('height',H);
+ document.getElementById('balLine').textContent=st.line.no+' '+st.line.name;
+ document.getElementById('balStat').textContent='工位 '+n+' · ΣCT '+st.sum+'s · 瓶颈 '+st.bn.join('/')+' '+st.max+'s';
+ document.getElementById('balRate').textContent='平衡率 '+st.rate.toFixed(1)+'%';
+ var ai=-1;arr.forEach(function(x,i){if(x.id===activeId)ai=i;});
+ if(ai>=0&&sc.scrollLeft!==undefined&&sc.clientWidth)sc.scrollLeft=Math.max(0,LEFT+ai*STEP+STEP/2-sc.clientWidth/2);
+ return st;}
+window.__BAL__={stats:balStats,show:balShow,ctOf:ctOf};
+(function(){
+ var _ss=showStation,_sl=showLine,_sts=setTourScope;
+ showStation=function(l,s){_ss(l,s);balShow(l.id,s[0]);};
+ showLine=function(l){_sl(l);balShow(l.id,null);};
+ setTourScope=function(scope){_sts(scope);balShow(scope==='all'?LINES[0].id:scope,null);};
+ window.__TOUR__.setScope=setTourScope;
+ balShow(LINES[0].id,null);
+})();
 
 /* ===== 动画主循环 ===== */
 function frame(now){
