@@ -29,9 +29,27 @@ body.advanced-off .advanced-only{display:none!important}
 .insight{border-left:4px solid var(--copper);background:#fbf5ee;border-radius:8px;padding:12px 15px;margin-top:12px;font-size:12.5px}.insight b{color:var(--copper)}
 .notes p,.notes li{font-size:12.5px;color:#4c5f55}.notes code{background:#eef2ee;padding:1px 5px;border-radius:4px;font-size:11.5px}
 footer{max-width:1500px;margin:0 auto;padding:6px 26px 30px;color:var(--muted);font-size:11px;text-align:center}
-@media(max-width:1050px){.explain-grid{grid-template-columns:repeat(2,1fr)}}
+/* tab 切换 */
+[hidden]{display:none!important}.tabbar{display:flex;gap:8px;margin-bottom:15px}.tabbar button{border-radius:9px;padding:9px 18px;font-size:13px;font-weight:600;background:#fff;color:var(--muted)}.tabbar button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+/* 数值自检 */
+.sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sc-item{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fcfdfc}.sc-item h4{margin:0 0 6px;font-size:12px;color:var(--ink)}.sc-item .sc-val{font-size:11px;color:var(--muted);margin-bottom:7px;line-height:1.5}.sc-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700}.sc-pass{background:#eaf4ed;color:var(--teal);border:1px solid #a9d3bd}.sc-fail{background:#f8e9e5;color:var(--red);border:1px solid #dcb4a8}.sc-note{font-size:11px;color:var(--muted);margin:10px 0 0}
+/* 多缸对比 */
+.mc-switch{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.mc-switch button{border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:600}.mc-switch button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.mc-title{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}.mc-title h2{margin:0;font-size:16px}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mc-card{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fcfdfc}.mc-card h3{font-size:12px;margin:0 0 8px;color:var(--muted);font-weight:600}
+.mc-card canvas{width:100%;display:block}
+#mcCrank{height:225px}#mcBeat{height:280px}#mcVangle{height:205px;max-width:360px;margin:10px auto 0;display:block}
+.mc-theta{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11px;color:var(--muted)}.mc-theta input{flex:1;accent-color:var(--teal);height:20px}
+.mc-beat-info{font-size:11.5px;color:#4c5f55;margin-top:8px}.mc-beat-info b{color:var(--teal-dark)}
+.mc-bal{width:100%;border-collapse:collapse;font-size:11.5px}.mc-bal th,.mc-bal td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}.mc-bal th{color:var(--muted);font-weight:600;width:82px}.mc-bal td:first-of-type{width:22px;font-weight:700}.mc-bal .ok{color:var(--teal)}.mc-bal .no{color:var(--red)}
+.mc-apps{margin:0;padding-left:16px;font-size:12px;color:#4c5f55}.mc-apps li{margin-bottom:4px}.mc-appnote{font-size:11px;color:var(--muted);margin-top:6px}
+.mc-verdict{border-left:4px solid var(--copper);background:#fbf5ee;border-radius:8px;padding:11px 14px;font-size:12.5px;margin-top:12px}.mc-verdict b{color:var(--copper)}
+.mc-table-wrap{overflow-x:auto;margin-top:12px}.mc-table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:640px}.mc-table th,.mc-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.mc-table th{background:#eef4ef;font-size:11px;color:var(--teal-dark)}.mc-table td.ok{color:var(--teal);font-weight:600}.mc-table td.no{color:var(--red);font-weight:600}
+.mc-src{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;font-size:11px;color:var(--muted)}.mc-src a{color:var(--teal);text-decoration:none;margin-right:6px}.mc-src a:hover{text-decoration:underline}
+@media(max-width:1050px){.explain-grid{grid-template-columns:repeat(2,1fr)}.sc-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.app-header{flex-direction:column;align-items:flex-start}.stage,.stage.layout-3d,.stage.layout-2d{grid-template-columns:1fr}.view3d-wrap,.view2d-wrap{min-height:0}#three-host{min-height:340px}.charts{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){main{padding:14px 14px 60px}.app-header{padding:18px 14px 14px}h1{font-size:21px}.explain-grid{grid-template-columns:1fr}.readout{grid-template-columns:repeat(3,1fr)}.ro .v{font-size:13px}.charts{grid-template-columns:1fr}.chart-box.full{grid-column:auto}.angle-wrap{flex-wrap:wrap;min-width:0;width:100%}.angle-wrap .lbl{width:100%;margin-bottom:2px}.angle-wrap #angleRange{flex:1 1 100px}.controls>.sep{display:none}}
+@media(max-width:560px){main{padding:14px 14px 60px}.app-header{padding:18px 14px 14px}h1{font-size:21px}.explain-grid{grid-template-columns:1fr}.readout{grid-template-columns:repeat(3,1fr)}.ro .v{font-size:13px}.charts{grid-template-columns:1fr}.chart-box.full{grid-column:auto}.angle-wrap{flex-wrap:wrap;min-width:0;width:100%}.angle-wrap .lbl{width:100%;margin-bottom:2px}.angle-wrap #angleRange{flex:1 1 100px}.controls>.sep{display:none}.sc-grid{grid-template-columns:1fr}.mc-grid{grid-template-columns:1fr}.tabbar{flex-wrap:wrap}.tabbar button{padding:8px 13px;font-size:12px}}
 </style></head><body>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <header class="app-header">
@@ -39,6 +57,8 @@ footer{max-width:1500px;margin:0 auto;padding:6px 26px 30px;color:var(--muted);f
   <div><span class="badge">四冲程 · 汽油机</span><span class="badge">曲柄滑块精确位移</span><span class="badge">净气体转矩</span></div>
 </header>
 <main>
+  <nav class="tabbar"><button id="tabBtnA" class="on" type="button">单缸 · 原理解剖台</button><button id="tabBtnB" type="button">多缸 · 排列与对比</button></nav>
+  <div id="tabA">
   <section class="panel controls">
     <div class="ctl-group"><button id="playBtn" class="primary">▶ 播放</button></div>
     <div class="sep"></div>
@@ -64,6 +84,7 @@ footer{max-width:1500px;margin:0 auto;padding:6px 26px 30px;color:var(--muted);f
         <div class="chart-box"><h3>p–V 示功图（缸压－容积）</h3><canvas id="pv"></canvas></div>
         <div class="chart-box advanced-only"><h3>净气体转矩 T(θ)</h3><canvas id="torque"></canvas></div>
         <div class="chart-box full advanced-only"><h3>活塞位移 x(θ) · 上止点为 0</h3><canvas id="disp"></canvas></div>
+        <div class="chart-box full advanced-only"><h3>飞轮转速波动 Δω(θ) <span style="font-weight:400">示意：Δω ∝ 转矩盈亏积分</span></h3><canvas id="flywheel"></canvas></div>
       </div>
       <div class="readout">
         <div class="ro"><div class="k">曲轴转角 θ</div><div class="v" id="roAngle">0°</div></div>
@@ -74,6 +95,14 @@ footer{max-width:1500px;margin:0 auto;padding:6px 26px 30px;color:var(--muted);f
         <div class="ro"><div class="k">凸轮轴角 θ/2</div><div class="v" id="roCam">0°</div></div>
       </div>
       <div class="valve-state"><div class="vs" id="vsIn">进气门 <b>关闭</b></div><div class="vs" id="vsEx">排气门 <b>关闭</b></div><div class="vs" id="vsSpark">点火 <b>—</b></div></div>
+    </div>
+  </section>
+
+  <section class="panel selfcheck">
+    <div class="panel-hd"><h2>数值自检 · 模型闭环校验</h2><button id="scToggle" class="stepBtn" type="button" aria-expanded="false">展开 ▾</button></div>
+    <div id="scBody" hidden>
+      <div class="sc-grid" id="scGrid"></div>
+      <p class="sc-note">自检基于页面内同一套物理函数实时计算：运动学用解析式端点与微分恒等式核对；功平衡对比示功环净功与转矩积分（差异主要来自力臂一阶近似，属已知简化）；Otto 效率为理想循环上限；气门相位核对开关区间与设计重叠角。</p>
     </div>
   </section>
 
@@ -92,7 +121,50 @@ footer{max-width:1500px;margin:0 auto;padding:6px 26px 30px;color:var(--muted);f
     <h2>模型与操作说明</h2>
     <p>三维部分用 three.js 程序化生成曲柄滑块机构：曲轴绕主轴旋转，曲柄销经连杆驱动活塞往复；凸轮轴以<b>一半转速</b>旋转（四冲程每两圈进排气各一次）。气缸采用半透明剖视，便于观察内部运动。视角起始固定，可用鼠标拖拽旋转、滚轮缩放，<b>不会自动旋转</b>。</p>
     <p>二维部分与三维共享同一个 <code>θ ∈ [0°,720°]</code>：环形相位盘标出四冲程、气门开闭区间与点火位置；p–V 示功图与转矩曲线上的亮点是当前 θ 的取值。控制条可播放、调速、逐度拖拽，"仅三维 / 仅二维"可切换单视图，进阶开关用于显示或隐藏转矩、位移与力臂读数。</p>
+    <p>顶部 tab 可切换到「多缸 · 排列与对比」：L2 / L3 / L4 / L5 / L6 / V6 六种布局的曲拐相位、720° 点火节拍、平衡特性与典型应用对照，θ 滑块可逐度观察各缸相位；「数值自检」面板实时校验模型闭环。</p>
     <p>物理采用简化单区模型：活塞位移用曲柄滑块精确式 <code>x = r(1−cosθ)+l−√(l²−r²sin²θ)</code>；缸压按进气/压缩/做功/排气分段（多变指数压缩与膨胀）；净转矩 <code>T=(p−p₀)·A·r·g(θ)</code>。用于讲清机理与趋势，非台架实测数据。<small>（位移读数以行程 88 mm 换算，带 * 表示为示意标度。）</small></p>
+  </section>
+  </div>
+
+  <section id="tabB" class="panel" hidden>
+    <div class="panel-hd"><h2>多缸 · 排列与对比</h2><span class="tag">同一根曲轴，不同的接力节奏与天生性格</span></div>
+    <div class="mc-switch" id="mcSwitch"></div>
+    <div class="mc-title"><h2 id="mcName">—</h2><span class="tag" id="mcEn"></span></div>
+    <div class="mc-grid">
+      <div class="mc-card">
+        <h3>曲拐相位 · 侧视（拖动 θ 观察各缸相位）</h3>
+        <canvas id="mcCrank"></canvas>
+        <canvas id="mcVangle" hidden></canvas>
+        <div class="mc-theta"><span>θ</span><input id="mcTheta" type="range" min="0" max="720" step="1" value="0"><span id="mcThetaVal" style="font-variant-numeric:tabular-nums">0°</span></div>
+        <div class="mc-appnote" id="mcCrankNote"></div>
+      </div>
+      <div class="mc-card">
+        <h3>720° 点火节拍 · 每行一个缸（四冲程着色，深色为做功）</h3>
+        <canvas id="mcBeat"></canvas>
+        <div class="mc-beat-info" id="mcBeatInfo"></div>
+      </div>
+      <div class="mc-card">
+        <h3>平衡特性 · 一/二阶往复惯性力与力矩</h3>
+        <div id="mcBalance"></div>
+      </div>
+      <div class="mc-card">
+        <h3>应用场景 · 典型机型</h3>
+        <ul class="mc-apps" id="mcApps"></ul>
+        <div class="mc-appnote" id="mcAppsNote"></div>
+      </div>
+    </div>
+    <div class="mc-verdict" id="mcVerdict"></div>
+    <div class="mc-table-wrap" id="mcTableWrap"></div>
+    <div class="mc-src">
+      <b>资料来源与边界</b> —— 事实类条目多源交叉核对；平衡特性为教科书级结论；点火顺序编号惯例各厂不一，V6 以右列 1·3·5、左列 2·4·6 为例。<br>
+      <a href="https://auto.people.com.cn/n/2015/0712/c1005-27291048.html" target="_blank" rel="noopener">人民网 · 小排量发动机</a>
+      <a href="https://m.cnr.cn/auto/20160527/t20160527_522253208_2.html" target="_blank" rel="noopener">央广网 · 平顺性原理</a>
+      <a href="https://m.cqn.com.cn/auto/content/2026-11/05/content_9179690.htm" target="_blank" rel="noopener">中国质量新闻网 · L6 对比 V6</a>
+      <a href="https://en.wikipedia.org/wiki/Engine_balance" target="_blank" rel="noopener">Wikipedia · Engine balance</a>
+      <a href="http://www.gzweix.com/article/sort0253/sort0487/info-272969.html" target="_blank" rel="noopener">精通维修 · 点火顺序图解</a>
+      <a href="https://lkforge.com/tools/physics/engine-simulator" target="_blank" rel="noopener">lkforge · 参考演示</a>
+      <a href="http://trans4motor.com/r/en/index.html" target="_blank" rel="noopener">Trans4motor · 参考演示</a>
+    </div>
   </section>
 </main>
 <footer>AegisDelve · 机械原理可视化 · 二维三维共享曲轴转角的联动解剖台</footer>
@@ -142,6 +214,18 @@ function lift(d,start,end){var cs=[d,d-720,d+720];for(var i=0;i<cs.length;i++){v
 function liftIn(d){return lift(mod720(d),-10,220);}   // 进气门：上止点前10°开，下止点后40°关
 function liftEx(d){return lift(mod720(d),500,730);}   // 排气门：下止点前40°开，上止点后10°关
 function sparkOn(d){d=mod720(d);return d>=356&&d<=372;}
+
+/* ---------- 飞轮转速波动（示意：Δω ∝ 转矩盈亏积分） ---------- */
+var FW=(function(){
+  var N=720,arr=[],sum=0,i;
+  for(i=0;i<N;i++){sum+=torque(i);}
+  var Tm=sum/N,c=0;
+  for(i=0;i<N;i++){c+=torque(i)-Tm;arr.push(c);}
+  var mn=Infinity,mx=-Infinity;
+  for(i=0;i<N;i++){if(arr[i]<mn)mn=arr[i];if(arr[i]>mx)mx=arr[i];}
+  function omega(d){d=mod720(d);var i0=Math.floor(d)%720,f=d-Math.floor(d);return arr[i0]*(1-f)+arr[(i0+1)%720]*f;}
+  return {omega:omega,min:mn,max:mx,meanT:Tm};
+})();
 
 /* ---------- 状态 ---------- */
 var S={theta:0,playing:false,speed:1,layout:'split',adv:true};
@@ -285,6 +369,7 @@ function draw2D(d){
   if(S.adv){
     drawParam($('torque'),0,720,-30,60,function(th){return th;},function(th){return torque(th);},d,{color:'#15715c',zero:0});
     drawParam($('disp'),0,720,0,TWO_R,function(th){return th;},function(th){return drop(th*D2R);},d,{color:'#3a6ea5'});
+    drawParam($('flywheel'),0,720,FW.min-2,FW.max+2,function(th){return th;},function(th){return FW.omega(th);},d,{color:'#3a6ea5'});
   }
 }
 /* ---------- 读数 ---------- */
@@ -329,16 +414,282 @@ $('stepNext').addEventListener('click',function(){S.playing=false;setAngle(S.the
 document.querySelectorAll('.layout-group button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.layout-group button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');S.layout=b.dataset.layout;$('stage').className='stage layout-'+S.layout;setTimeout(function(){window.dispatchEvent(new Event('resize'));},30);});});
 $('advToggle').addEventListener('change',function(){S.adv=this.checked;document.body.classList.toggle('advanced-off',!S.adv);setTimeout(function(){window.dispatchEvent(new Event('resize'));},30);});
 document.querySelectorAll('.story').forEach(function(st){st.style.cursor='pointer';st.addEventListener('click',function(){S.playing=false;setAngle(parseFloat(st.dataset.goto));});});
-window.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();togglePlay();}else if(e.code==='ArrowLeft'){S.playing=false;setAngle(S.theta-1);}else if(e.code==='ArrowRight'){S.playing=false;setAngle(S.theta+1);}});
+window.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.tagName==='BUTTON')return;if(e.code==='Space'){e.preventDefault();togglePlay();}else if(e.code==='ArrowLeft'){S.playing=false;setAngle(S.theta-1);}else if(e.code==='ArrowRight'){S.playing=false;setAngle(S.theta+1);}});
+
+/* ---------- 数值自检面板 ---------- */
+function numInt(f,a,b,n){var s=0,h=(b-a)/n,i;for(i=0;i<n;i++)s+=f(a+h*(i+0.5))*h;return s;}
+function selfCheck(){
+  var out=[];
+  var eTdc=Math.abs(drop(0)),eBdc=Math.abs(drop(Math.PI)-TWO_R),eEnd=Math.abs(drop(2*Math.PI));
+  var th0=30*D2R,h=1e-5;
+  var dxd=(drop(th0+h)-drop(th0-h))/(2*h);
+  var gEx=CFG.R*Math.sin(th0)+(CFG.R*CFG.R/(2*CFG.L))*Math.sin(2*th0);
+  var gErr=Math.abs(dxd-gEx)/CFG.R;
+  out.push({name:'运动学闭合',pass:eTdc<1e-9&&eBdc<1e-9&&eEnd<1e-9&&gErr<0.05,
+    detail:'x(0°) 偏差 '+eTdc.toExponential(1)+'；x(180°)−2R='+eBdc.toExponential(1)+'；x(720°) 偏差 '+eEnd.toExponential(1)+'；dx/dθ 与 R·g(θ) 一阶近似偏差 '+(gErr*100).toFixed(1)+'%（<5%）'});
+  var Wpv=numInt(function(dd){var hd=0.02,dV=(vol(dd+hd)-vol(dd-hd))/(2*hd);return (press(dd)-CFG.pAmb)*dV;},0,720,1440);
+  var Wt=numInt(function(dd){return torque(dd)*D2R;},0,720,1440);
+  var wDiff=Math.abs(Wpv-Wt)/Math.max(Math.abs(Wpv),1e-9);
+  out.push({name:'功平衡 · 示功环净功 ⇄ 转矩积分',pass:wDiff<0.05,
+    detail:'∮(p−p₀)dV='+(Wpv*100).toFixed(1)+'，∫T·dθ='+(Wt*100).toFixed(1)+'（相对值×100），偏差 '+(wDiff*100).toFixed(2)+'%（<5%，来自力臂一阶近似）'});
+  var eta=1-1/Math.pow(CFG.eps,CFG.nComp-1);
+  out.push({name:'Otto 理想效率上限',pass:eta>0.4&&eta<0.62,
+    detail:'η=1−1/ε^(γ−1)，ε='+CFG.eps+'、γ='+CFG.nComp+'（取压缩多变指数，示意）→ η='+(eta*100).toFixed(1)+'%'});
+  var ok4=liftIn(90)>0.3&&liftEx(630)>0.3&&liftIn(270)===0&&liftEx(270)===0&&liftIn(715)>0&&liftEx(715)>0;
+  out.push({name:'气门相位校验',pass:ok4,
+    detail:'进气门 90° 开启 '+Math.round(liftIn(90)*100)+'%、压缩中点 270° 关闭；排气门 630° 开启 '+Math.round(liftEx(630)*100)+'%、270° 关闭；715° 双开 → 气门重叠约 20°（设计特性）'});
+  return {items:out,all:out.every(function(it){return it.pass;})};
+}
+function renderSelfCheck(){
+  var r=selfCheck(),h='';
+  r.items.forEach(function(it){
+    h+='<div class="sc-item"><h4>'+it.name+'</h4><div class="sc-val">'+it.detail+'</div><span class="sc-badge '+(it.pass?'sc-pass':'sc-fail')+'">'+(it.pass?'PASS':'FAIL')+'</span></div>';
+  });
+  $('scGrid').innerHTML=h;
+}
+$('scToggle').addEventListener('click',function(){
+  var b=$('scBody'),open=b.hidden;
+  b.hidden=!open;
+  this.textContent=open?'收起 ▲':'展开 ▾';
+  this.setAttribute('aria-expanded',String(open));
+  if(open)renderSelfCheck();
+});
 
 /* ---------- 测试钩子 ---------- */
-window.__ICE__={CFG:CFG,drop:drop,press:press,arm:arm,torque:torque,strokeOf:strokeOf,liftIn:liftIn,liftEx:liftEx,setAngle:setAngle,state:S,
+window.__ICE__={CFG:CFG,drop:drop,press:press,arm:arm,torque:torque,strokeOf:strokeOf,liftIn:liftIn,liftEx:liftEx,setAngle:setAngle,state:S,selfCheck:selfCheck,FW:FW,
   renderInfo:function(){return {renderer:!!renderer,count:renderCount,err:renderErr,calls:renderer?renderer.info.render.calls:0,triangles:renderer?renderer.info.render.triangles:0,objs:scene?scene.children.length:0};}};
 
 /* ---------- 启动 ---------- */
 if(THREE)try{init3D();}catch(e){console.warn('3D 初始化失败，二维仍可用',e);}
 render();                       /* 首帧立即渲染，不依赖 rAF 调度 */
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ===== 多缸排列对比 · Tab B ===== */
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+var D2R=Math.PI/180,R=1,L=3.4;
+function fitCv(cv){var dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx:ctx,w:w,h:h};}
+function dropP(th){var s=R*Math.sin(th);return R*(1-Math.cos(th))+L-Math.sqrt(L*L-s*s);}
+function mod720(d){d=d%720;return d<0?d+720:d;}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+var SC=[{c:'#3a6ea5',n:'进气'},{c:'#b5761b',n:'压缩'},{c:'#b5651d',n:'做功'},{c:'#7a8b82',n:'排气'}];
+var PH2ST=[2,3,0,1];
+var CFGS=[
+ {id:'L2',zh:'直列双缸',en:'INLINE-2',n:2,interval:360,order:[1,2],
+  crankNote:'360° 曲轴：两曲柄销同相位 → 两活塞同上同下（另有 180°/270° 曲轴流派，点火与振动的取舍不同）',
+  bal:[['一阶往复力','no','两缸同相，惯性力直接叠加翻倍'],['一阶力矩','no','叠加力对缸体形成摇摆'],['二阶往复力','no','同样同相叠加'],['二阶力矩','ok','前后对称布置自然抵消'],['平衡措施','mid','配重＋弹性悬置为主，完全平衡代价高']],
+  f1:'✘',f2:'✘',shaft:'—',
+  verdict:'最简单也最抖：点火节奏均匀，但两个活塞同上同下，振动不抵消反而加强。常见于并列双缸摩托车与小型动力设备。',
+  apps:['并列双缸摩托车（360°/270° 曲轴各有流派）','小型发电机组、舷外机、微耕机'],
+  short:'摩托车 / 小型动力'},
+ {id:'L3',zh:'直列三缸',en:'INLINE-3',n:3,interval:240,order:[1,2,3],
+  crankNote:'120° 曲轴：三个曲柄销互成 120°',
+  bal:[['一阶往复力','ok','三个相位互差 120°，合力为零'],['一阶力矩','no','合力为零但残留绕中心的摇晃力偶（“三缺一”）'],['二阶往复力','ok','没有同相活塞，二阶力天然较小'],['二阶力矩','no','残留较小，是高频抖动来源'],['平衡措施','mid','常配一根平衡轴＋液压悬置改善']],
+  f1:'✔',f2:'✔',shaft:'常配 1 根',
+  verdict:'一阶力抵消了，但“三缺一”的摇晃力矩消不掉——这就是三缸车抖的根源。轻量化＋涡轮＋混动让它以低摩擦、小体积翻身。',
+  apps:['宝马 B38 / 福特 EcoBoost 1.0 / 丰田 Dynamic Force 三缸','小排量涡轮增压城市代步车、插电混动车型'],
+  short:'小排量涡轮 / 混动'},
+ {id:'L4',zh:'直列四缸',en:'INLINE-4',n:4,interval:180,order:[1,3,4,2],
+  crankNote:'180° 平面曲轴：1、4 缸同相，2、3 缸同相，两对互反',
+  bal:[['一阶往复力','ok','1-4 与 2-3 两对活塞反向运动，互相抵消'],['一阶力矩','ok','两对力偶同样抵消'],['二阶往复力','no','同相活塞上下半程速度不对称，二阶力大'],['二阶力矩','ok','自然抵消'],['平衡措施','mid','高升功率机型配双平衡轴（2× 曲轴转速、反向旋转）']],
+  f1:'✔',f2:'✘',shaft:'大功率机型配',
+  verdict:'全球最普及的布局：一阶全平衡、结构简单、适合横置平台。剩下的二阶抖动，要么加平衡轴，要么就忍受。',
+  apps:['1–2.5L 家用车绝对主力：丰田、本田、大众等全系','横置前驱平台的默认选择'],
+  short:'家用车绝对主力'},
+ {id:'L5',zh:'直列五缸',en:'INLINE-5',n:5,interval:144,order:[1,2,4,5,3],
+  crankNote:'72° 曲轴：五个曲柄销互成 72°',
+  bal:[['一阶往复力','ok','配重后基本抵消'],['一阶力矩','no','残留周期性弯曲力矩，要求缸体高刚性'],['二阶往复力','ok','没有同相活塞，天然较小'],['二阶力矩','no','残留较小'],['平衡措施','mid','精调悬置＋配重为主，少数机型配平衡轴']],
+  f1:'✔',f2:'✔',shaft:'少数配',
+  verdict:'工程里的“异类浪漫”：平衡不完美，却有独特的声浪节奏；而且功率冲程开始重叠，怠速比四缸绵密。奥迪把它做成性能图腾，沃尔沃拿来做行政轿车。',
+  apps:['奥迪 2.5 TFSI（quattro / TT RS / RS3）','沃尔沃老款 T5（正逐步退出历史）'],
+  short:'奥迪 / 沃尔沃的异类'},
+ {id:'L6',zh:'直列六缸',en:'INLINE-6',n:6,interval:120,order:[1,5,3,6,2,4],
+  crankNote:'120° 曲轴三个平面：1-6、2-5、3-4 两两正对',
+  bal:[['一阶往复力','ok','三对活塞完全对称，完全抵消'],['一阶力矩','ok','完全抵消'],['二阶往复力','ok','完全抵消'],['二阶力矩','ok','完全抵消'],['平衡措施','ok','唯一无需任何平衡装置的直列机；曲轴长，靠大飞轮＋谐振减振器抑制扭振']],
+  f1:'✔',f2:'✔',shaft:'无需',
+  verdict:'几何上近乎完美的自平衡机器，平顺性仅次于 V12；代价是曲轴太长、横置塞不进机舱，天生属于纵置后驱与长车头。',
+  apps:['宝马 B58 / N52（几十年坚持直六的品牌图腾）','货车大马力柴油机的经典布局'],
+  short:'豪华后驱 / 重卡'},
+ {id:'V6',zh:'V 型六缸',en:'V6 · 60°/90°',n:6,interval:120,order:[1,2,3,4,5,6],v6:true,
+  crankNote:'60° V6：左右列各三缸、三个曲柄销互成 120°（示意）',
+  bal:[['一阶往复力','ok','每一列自身的合力为零'],['一阶力矩','no','每列本质是一台三缸机，摇晃力偶残留'],['二阶往复力','no','残余二阶振动，常需平衡轴'],['二阶力矩','no','随夹角与曲柄销设计而变'],['平衡措施','mid','常配一根 2× 曲轴转速的平衡轴；90° 机型需分裂曲柄销才能均匀点火']],
+  f1:'✔',f2:'✘',shaft:'常配 1 根',
+  verdict:'把直六“折半”换紧凑：曲轴短、刚性好、可横置，是前驱平台装下六缸的答案——平顺性天然让位给直六，声浪更“来戏”。',
+  apps:['日产 VQ / 奔驰 M276 / 福特 3.5 EcoBoost / 本田 J35','横置前驱中高端轿车与 SUV 主力'],
+  short:'横置中高端主力'}
+];
+CFGS.forEach(function(cfg){
+  cfg.offs={};
+  cfg.order.forEach(function(cyl,i){cfg.offs[cyl]=i*cfg.interval;});
+  cfg.overlap=cfg.interval<180?180-cfg.interval:0;
+});
+
+var cur=0,theta=0,shown=false;
+
+/* ---------- 曲拐相位侧视 ---------- */
+function drawCrank(){
+  var cv=$('mcCrank'),o=fitCv(cv);if(!o)return;var c=o.ctx;
+  var cfg=CFGS[cur],N=cfg.n;
+  c.clearRect(0,0,o.w,o.h);
+  var mL=14,mR=14,top=18;
+  var slot=(o.w-mL-mR)/N,boxW=Math.max(24,Math.min(44,slot-8)),boxH=62,cylTop=top;
+  var cyC=cylTop+boxH+58,Rr=Math.min(22,slot*0.3,boxH*0.36);
+  c.strokeStyle='#dce5df';c.lineWidth=2;c.beginPath();c.moveTo(6,cyC);c.lineTo(o.w-6,cyC);c.stroke();
+  for(var j=0;j<=N;j++){var jx=mL+slot*j;c.fillStyle='#b6c2b8';c.beginPath();c.arc(jx,cyC,4,0,7);c.fill();}
+  for(var i=1;i<=N;i++){
+    var cx=mL+slot*(i-0.5);
+    var oFire=cfg.offs[i];
+    var ph=((theta-oFire)%360+360)%360;
+    var st=PH2ST[Math.floor(mod720(theta-oFire)/180)];
+    c.fillStyle='#f6f8f6';c.strokeStyle='#c9d6cb';c.lineWidth=1;
+    rr(c,cx-boxW/2,cylTop,boxW,boxH,5);c.fill();c.stroke();
+    var pH=18,travel=boxH-8-pH,dfrac=dropP(ph*D2R)/(2*R),py=cylTop+4+dfrac*travel;
+    c.fillStyle=st===2?'#e2a877':'#c9ced3';c.strokeStyle='#9aa5ad';
+    rr(c,cx-(boxW-8)/2,py,boxW-8,pH,3);c.fill();c.stroke();
+    var pinX=cx+Rr*Math.sin(ph*D2R),pinY=cyC-Rr*Math.cos(ph*D2R);
+    c.strokeStyle='#8b949c';c.lineWidth=3;c.beginPath();c.moveTo(cx,py+pH);c.lineTo(pinX,pinY);c.stroke();
+    c.strokeStyle='#6e7a83';c.lineWidth=5;c.beginPath();c.moveTo(cx,cyC);c.lineTo(pinX,pinY);c.stroke();
+    c.fillStyle='#5f5e5a';c.beginPath();c.arc(pinX,pinY,4.5,0,7);c.fill();
+    c.font='10px system-ui';c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle=SC[st].c;c.fillText(SC[st].n,cx,cylTop-6);
+    c.fillStyle='#708278';c.fillText(cfg.v6?('缸'+i+(i%2===1?'·右':'·左')):('缸'+i),cx,cyC+Rr+14);
+    c.fillStyle=SC[st].c;c.fillRect(cx-2,cylTop-1,4,2);
+  }
+  c.fillStyle='#95a29a';c.font='10px system-ui';c.textAlign='left';c.textBaseline='top';
+  c.fillText('θ='+Math.round(theta)+'° · 曲柄销上止点位置为 0°',8,cyC+Rr+30<o.h?o.h-16:cyC+Rr+28);
+}
+
+/* ---------- V6 夹角俯视 ---------- */
+function drawVangle(){
+  var cv=$('mcVangle'),o=fitCv(cv);if(!o)return;var c=o.ctx;
+  c.clearRect(0,0,o.w,o.h);
+  var cx=o.w/2,cyB=o.h-28,ang=30*D2R;
+  [-1,1].forEach(function(s){
+    var ux=Math.sin(ang)*s,uy=-Math.cos(ang);
+    c.strokeStyle='#a9b8ac';c.lineWidth=1;c.setLineDash([4,3]);
+    c.beginPath();c.moveTo(cx,cyB);c.lineTo(cx+ux*150,cyB+uy*150);c.stroke();c.setLineDash([]);
+    for(var i=0;i<3;i++){
+      var px=cx+ux*(i*36+30),py=cyB+uy*(i*36+30);
+      rr(c,px-15,py-15,30,30,5);c.fillStyle='#eef4ef';c.fill();c.strokeStyle='#b9c8bd';c.stroke();
+      c.fillStyle='#243b33';c.font='11px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(String(i+1),px,py);
+    }
+    c.fillStyle='#708278';c.font='10.5px system-ui';c.textAlign='center';c.textBaseline='middle';
+    var lx=cx+ux*140,ly=cyB+uy*140;
+    c.fillText(s<0?'左列 1·3·5':'右列 2·4·6',lx+(s<0?-14:14),ly);
+  });
+  c.strokeStyle='#15715c';c.lineWidth=1.5;c.beginPath();c.arc(cx,cyB,62,-Math.PI/2-ang,-Math.PI/2+ang);c.stroke();
+  c.fillStyle='#15715c';c.font='12px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('60°',cx,cyB-78);
+  c.beginPath();c.arc(cx,cyB,6,0,7);c.fillStyle='#15715c';c.fill();
+  c.fillStyle='#708278';c.font='10.5px system-ui';c.fillText('曲轴（俯视）',cx,cyB+12);
+}
+
+/* ---------- 720° 点火节拍 ---------- */
+function drawBeat(){
+  var cv=$('mcBeat'),o=fitCv(cv);if(!o)return;var c=o.ctx;
+  var cfg=CFGS[cur],N=cfg.n,left=44,right=10,top=22,bottom=4;
+  var pw=o.w-left-right,rowH=(o.h-top-bottom)/N;
+  c.clearRect(0,0,o.w,o.h);
+  c.strokeStyle='#dce5df';c.fillStyle='#95a29a';c.font='9px system-ui';c.textAlign='center';c.textBaseline='bottom';
+  for(var t=0;t<=720;t+=90){
+    var x=left+pw*t/720;
+    c.beginPath();c.moveTo(x,top-4);c.lineTo(x,top);c.stroke();
+    if(t%180===0)c.fillText(t+'°',x,top-4);
+  }
+  cfg.order.forEach(function(cyl,row){
+    var oFire=cfg.offs[cyl],y=top+row*rowH,bh=rowH-6;
+    c.fillStyle='#708278';c.font='10px system-ui';c.textAlign='right';c.textBaseline='middle';
+    c.fillText('缸'+cyl,left-6,y+bh*0.5);
+    for(var s=0;s<4;s++){
+      var st=(s+2)%4,start=mod720(oFire+s*180);
+      var x0=left+pw*start/720,x1=x0+pw*0.25;
+      c.globalAlpha=st===2?0.92:0.26;
+      c.fillStyle=SC[st].c;
+      if(x1<=left+pw)c.fillRect(x0,y+bh*0.16,x1-x0,bh*0.68);
+      else{c.fillRect(x0,y+bh*0.16,left+pw-x0,bh*0.68);c.fillRect(left,y+bh*0.16,x1-(left+pw),bh*0.68);}
+      c.globalAlpha=1;
+      if(st===2&&bh>=13){c.fillStyle='#fff';c.font='9px system-ui';c.textAlign='center';c.fillText('做功',x0+pw*0.125,y+bh*0.5);}
+    }
+    c.fillStyle='#b5651d';c.beginPath();
+    var fx=left+pw*mod720(oFire)/720;
+    c.moveTo(fx,y+bh*0.1);c.lineTo(fx-4,y+bh*0.1-6);c.lineTo(fx+4,y+bh*0.1-6);c.closePath();c.fill();
+  });
+  var xm=left+pw*theta/720;
+  c.strokeStyle='#243b33';c.lineWidth=1.5;c.setLineDash([3,3]);
+  c.beginPath();c.moveTo(xm,top);c.lineTo(xm,top+rowH*N);c.stroke();c.setLineDash([]);
+  c.fillStyle='#243b33';c.beginPath();c.arc(xm,top-2,3,0,7);c.fill();
+}
+function updateBeatInfo(){
+  var cfg=CFGS[cur],firing=[];
+  cfg.order.forEach(function(cyl){if(mod720(theta-cfg.offs[cyl])<180)firing.push(cyl);});
+  $('mcBeatInfo').innerHTML='点火间隔 <b>'+cfg.interval+'°</b>（=720°÷'+cfg.n+'）'
+    +(cfg.overlap>0?' · 做功重叠 <b>'+cfg.overlap+'°</b>':' · 做功首尾相接')
+    +' · θ='+Math.round(theta)+'° 时做功缸：<b>'+(firing.length?firing.join('、'):'无（动力断档）')+'</b>';
+}
+
+/* ---------- 卡片渲染 ---------- */
+function renderBalance(){
+  var cfg=CFGS[cur],h='<table class="mc-bal">';
+  cfg.bal.forEach(function(r){
+    var mark=r[1]==='ok'?'<span class="ok">✔</span>':r[1]==='no'?'<span class="no">✘</span>':'△';
+    h+='<tr><th>'+r[0]+'</th><td>'+mark+'</td><td>'+r[2]+'</td></tr>';
+  });
+  $('mcBalance').innerHTML=h+'</table>';
+}
+function renderApps(){
+  var cfg=CFGS[cur];
+  $('mcApps').innerHTML=cfg.apps.map(function(a){return '<li>'+a+'</li>';}).join('');
+  $('mcAppsNote').textContent=cfg.v6?'编号惯例各厂不一，本页以右列 1·3·5、左列 2·4·6 为例；VR6（15° 小夹角、共用缸盖）是大众系的另一种折中。':'';
+}
+function renderTable(){
+  var h='<table class="mc-table"><tr><th>布局</th><th>点火顺序</th><th>间隔角</th><th>做功重叠</th><th>一阶平衡</th><th>二阶平衡</th><th>平衡轴</th><th>典型应用</th></tr>';
+  CFGS.forEach(function(cfg){
+    h+='<tr><td><b>'+cfg.id+'</b> '+cfg.zh+'</td><td>'+cfg.order.join('-')+(cfg.v6?'*':'')+'</td><td>'+cfg.interval+'°</td><td>'+(cfg.overlap>0?cfg.overlap+'°':'无')+'</td><td class="'+(cfg.f1==='✔'?'ok':'no')+'">'+cfg.f1+'</td><td class="'+(cfg.f2==='✔'?'ok':'no')+'">'+cfg.f2+'</td><td>'+cfg.shaft+'</td><td>'+cfg.short+'</td></tr>';
+  });
+  $('mcTableWrap').innerHTML=h+'</table>';
+}
+function drawAll(){
+  if(!shown)return;
+  drawCrank();drawBeat();updateBeatInfo();
+  if(CFGS[cur].v6)drawVangle();
+  $('mcThetaVal').textContent=Math.round(theta)+'°';
+}
+function select(i){
+  cur=i;var cfg=CFGS[i];
+  document.querySelectorAll('#mcSwitch button').forEach(function(b,j){b.classList.toggle('on',j===i);});
+  $('mcName').textContent=cfg.zh+'（'+cfg.n+' 缸）';
+  $('mcEn').textContent=cfg.en+' · 点火 '+cfg.order.join('-')+(cfg.v6?'*':'');
+  $('mcCrankNote').textContent=cfg.crankNote;
+  renderBalance();renderApps();
+  $('mcVerdict').innerHTML='<b>一句话性格 —— </b>'+cfg.verdict;
+  $('mcVangle').hidden=!cfg.v6;
+  drawAll();
+}
+
+/* ---------- 初始化 ---------- */
+$('mcSwitch').innerHTML=CFGS.map(function(cfg,i){return '<button type="button" data-i="'+i+'">'+cfg.id+' · '+cfg.zh+'</button>';}).join('');
+document.querySelectorAll('#mcSwitch button').forEach(function(b){
+  b.addEventListener('click',function(){select(parseInt(b.dataset.i,10));});
+});
+$('mcTheta').addEventListener('input',function(){theta=parseFloat(this.value);drawAll();});
+var tabA=$('tabA'),tabB=$('tabB');
+function showTab(which){
+  var isB=which==='B';
+  tabB.hidden=!isB;tabA.hidden=isB;
+  $('tabBtnA').classList.toggle('on',!isB);
+  $('tabBtnB').classList.toggle('on',isB);
+  shown=isB;
+  if(isB)drawAll();
+  window.dispatchEvent(new Event('resize'));
+}
+$('tabBtnA').addEventListener('click',function(){showTab('A');});
+$('tabBtnB').addEventListener('click',function(){showTab('B');});
+window.addEventListener('resize',function(){if(shown)drawAll();});
+renderTable();
+select(0);
+window.__MC__={CFGS:CFGS,mod720:mod720,dropP:dropP,PH2ST:PH2ST,SC:SC};
 })();
 </script>
 </body></html>
