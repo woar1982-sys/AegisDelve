@@ -1,4 +1,4 @@
-/* motor-production 2.5D 页验证：11 工位演示全覆盖 + 点击 + 决策器 + 零脚本错误 */
+/* motor-production 2.5D 页验证：14 工位演示全覆盖 + 点击 + 决策器 + 零脚本错误 */
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require(path.join(__dirname, '..', 'node_modules', 'jsdom'));
@@ -22,7 +22,7 @@ const ok = (cond, msg) => { if (cond) { console.log('  ✓ ' + msg); } else { fa
 console.log('[1] 初始化');
 ok(!!P, '__PLANT__ 调试钩子存在');
 ok(errors.length === 0, '无脚本错误: ' + JSON.stringify(errors));
-ok(doc.querySelectorAll('#navbar button').length === 6, '导航 6 个按钮（全厂+4 线+巡游）');
+ok(doc.querySelectorAll('#navbar button').length === 7, '导航 7 个按钮（全厂+5 线+巡游）');
 ok(!doc.getElementById('gl'), 'Three.js canvas 已移除');
 ok(doc.body.textContent.indexOf('three.js') === -1, '页面不再引用 three.js');
 
@@ -30,7 +30,7 @@ ok(doc.body.textContent.indexOf('three.js') === -1, '页面不再引用 three.js
 console.log('[2] 全工位覆盖');
 const stations = [];
 P.LINES.forEach(l => l.st.forEach(s => stations.push({ l, s })));
-ok(stations.length === 11, '工位总数 11（实际 ' + stations.length + '）');
+ok(stations.length === 14, '工位总数 14（实际 ' + stations.length + '）');
 const missing = stations.filter(x => !P.DEMO[x.s[0]]).map(x => x.s[0]);
 ok(missing.length === 0, 'DEMO 覆盖全部工位（缺: ' + missing.join(',') + '）');
 const unknown = Object.keys(P.DEMO).filter(k => !P.SC[P.DEMO[k][0]]);
@@ -50,13 +50,13 @@ stations.forEach(x => {
     rendered++;
   } catch (e) { errors.push(x.s[0] + ': ' + e.message); }
 });
-ok(rendered === 11, '11/11 工位演示渲染无异常');
+ok(rendered === 14, '14/14 工位演示渲染无异常');
 ok(errors.length === 0, '逐工位运行零错误: ' + JSON.stringify(errors.slice(0, 3)));
 
 /* ---------- 4. DOM 点击模拟 ---------- */
 console.log('[4] 点击交互');
 const stnEls = doc.querySelectorAll('.stn');
-ok(stnEls.length === 11, '场景中 11 个工位牌可点击（实际 ' + stnEls.length + '）');
+ok(stnEls.length === 14, '场景中 14 个工位牌可点击（实际 ' + stnEls.length + '）');
 stnEls.forEach(el => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true })));
 ok(!doc.getElementById('panel').hidden, '点击后面板已展开');
 ok(errors.length === 0, '点击零错误');

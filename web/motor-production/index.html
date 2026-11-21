@@ -79,9 +79,9 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 </style></head><body>
 <div id="errBar"></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});</script>
-<header class="app-header"><div><div class="eyebrow">E-DRIVE / MANUFACTURING</div><h1>两条产线，看懂电机怎么造出来</h1><div class="sub">永磁同步与感应异步 · 定子、转子、总装三段工艺 2.5D 产线布局 —— 左侧布局图拖拽平移，右侧固定画布展示 11 个工位过程 · 点「跟单巡游」跟一套定子走完全程</div></div><div style="text-align:right"><span class="badge">教学示意 · 工艺为公开资料整理</span><div class="sub" style="margin-top:7px">等距轴测 2.5D · 拖拽平移 · 点工位牌看工序与演示 · 单文件离线可运行</div></div></header>
+<header class="app-header"><div><div class="eyebrow">E-DRIVE / MANUFACTURING</div><h1>两条产线，看懂电机怎么造出来</h1><div class="sub">对标零跑湖州凌昇「四合一」：定子、转子、电控、总装四工序同一厂区集中 —— 左侧布局图拖拽平移，右侧固定画布展示 14 个工位过程 · 点「跟单巡游」跟一套定子走完全程</div></div><div style="text-align:right"><span class="badge">教学示意 · 工艺为公开资料整理</span><div class="sub" style="margin-top:7px">等距轴测 2.5D · 拖拽平移 · 点工位牌看工序与演示 · 单文件离线可运行</div></div></header>
 <nav id="navbar"></nav>
-<main><section class="panel"><h2><span class="num">01</span>看产线 · 2.5D 布局：定子共线、转子分线、总装共线</h2>
+<main><section class="panel"><h2><span class="num">01</span>看产线 · 2.5D 布局：定子共线、转子分线、电控与总装共线（四合一集中）</h2>
 <div id="tourBar" hidden>
   <button type="button" class="tb-btn" id="tourPlay" title="播放/暂停">▶</button>
   <button type="button" class="tb-btn" id="tourPrev" title="上一站">⏮</button>
@@ -112,7 +112,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
   <div id="panel" hidden><div id="panel-hd"><h3 id="pTitle"></h3><span id="pTag"></span><button id="pClose" type="button" aria-label="关闭">×</button></div><div id="pBody"></div><div id="pChips"></div></div>
 </aside>
 </div>
-<p class="hint" style="margin-top:9px">等距轴测 2.5D 重绘（与内燃机产线页同一套引擎）：橙色转子线做磁钢与充磁（无磁区 ≤5mT），紫色转子线做 660℃ 铸铝，中间虚线为互斥隔离带；物料沿各线流动并在总装汇合。点工位牌，右侧固定画布展示该工序正在做的事（图示尺寸位置始终不变，切换不跳动）；「跟单巡游」跟一套定子铁芯从冲片到整机下线。仅示意工序与布局关系，不对应任何工厂的实际设备外形与位置。</p>
+<p class="hint" style="margin-top:9px">布局对标零跑湖州凌昇「四合一」电驱工厂：定子线、PMSM/IM 转子线、电控线与电驱总装线同厂区集中，四工序并行后汇入总装。橙色转子线做磁钢与充磁（无磁区 ≤5mT），紫色转子线做 660℃ 铸铝，两条转子线之间为互斥隔离带；蓝色电控线做 PCBA 贴装、灌封与 EOL 标定。各线间物流虚线统一走 90° 正交折角。点工位牌，右侧固定画布展示该工序正在做的事（图示尺寸位置始终不变，切换不跳动）；「跟单巡游」跟一套定子铁芯从冲片到整机下线。仅示意工序与布局关系，不对应任何工厂的实际设备外形与位置。</p>
 </section>
 
 <section class="panel"><h2><span class="num">02</span>工艺对照 · 哪些共线、哪些必须分开</h2>
@@ -146,8 +146,9 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 </section>
 
 <section class="panel src"><h2><span class="num">05</span>资料来源与边界</h2>
-<div class="notice">本页为公开资料的整理与教学重绘：工艺链、设备布局与决策逻辑是行业通行做法的概括，不代表任何一家工厂的实际产线布置或专有工艺参数。</div>
+<div class="notice">本页为公开资料的整理与教学重绘：厂房布局对标零跑湖州凌昇「四合一」集中工厂（定子/转子/电控/总装同厂区），工艺链、设备布局与决策逻辑是行业通行做法的概括，不代表任何一家工厂的实际产线布置或专有工艺参数。</div>
 <ul>
+<li>四合一集中布局（布局对标）：零跑湖州凌昇电驱工厂定子、转子、控制器、电驱总装四大工序同厂区完成——威电智见探访实录；电控线工序（PCBA 贴装→功率模块焊接→灌封→EOL 标定）为控制器制造的通行流程概括，非该厂逐工位实证。</li>
 <li>共线判断标准与柔性混线边界：久巨自动化关于电机多地共线生产的分析——与磁钢位置相关工位必须更换、与外形电气相关工位可共用，换型频次决定共线还是第二专线。</li>
 <li>永磁转子整体充磁工艺与无磁区要求：麦格雷博（MAGNET）等充磁设备厂商的公开技术资料。</li>
 <li>扁线 Hairpin 定子工艺链（插纸→发卡→插线→扩口→扭头→切平→激光焊→浸漆→EOL）与槽满率区间：NIDE 及 2025 年 Sustainable Manufacturing 等电机工艺综述。</li>
@@ -157,14 +158,15 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <p class="hint">边界：① 定子是否共线的关键在于两类是否都走扁线——若一路圆线一路扁线，定子也难以共线；② "可共线"指工艺上可行，实际是否采用还看产量结构、厂房与投资；③ 少量车企采用第三条路线（如宝马新世代的励磁同步 EESM），不在本页两类对比之内。</p>
 </section>
 </main>
-<footer>驱动电机制造工艺与产线布局 · v1.1 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
+<footer>驱动电机制造工艺与产线布局 · v1.2 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <script>
 /* ===== 工艺数据（工位世界坐标 + 专业文案） ===== */
 var ZONES={
  stator:{name:'定子区 · 可共线',desc:'定子工艺链与转子类型无关：冲片叠压、扁线发卡（Hairpin）插线扭头、激光焊与 EOL 检验，两类电机共用同一条线；只要两类都走扁线，换型只需切换工装与程序。',lines:['stator']},
  rotor:{name:'转子区 · 必须分开',desc:'转子区是产线物理分线的根因：永磁侧充磁需要脉冲上万安培与无磁区 ≤5mT、磁钢工位防吸附铁屑；异步侧是 660℃ 熔铝离心铸铝/铜条钎焊的高温工况。设备、环境、安全要求互斥，物理上无法并线。',lines:['pmsm','im']},
- assm:{name:'总装区 · 可共线',desc:'总装与测试与外形、电气相关：定子热套、定转子合装、减速器合箱、轴系检测与电驱 EOL 共用框架与测试台，靠程序与标定区分机型，数据写入 MES 追溯。',lines:['assm']}};
+ assm:{name:'总装区 · 可共线',desc:'总装与测试与外形、电气相关：定子热套、定转子合装、减速器合箱、轴系检测与电驱 EOL 共用框架与测试台，靠程序与标定区分机型，数据写入 MES 追溯。',lines:['assm']},
+ ctrl:{name:'电控区 · 可共线',desc:'对标零跑湖州凌昇「四合一」集中布局：控制器（电控）与定子、转子、电驱总装同厂区完成。电控工序与转子类型无关——PCBA 贴装、功率模块灌封、控制器 EOL 标定两类机型共用，靠程序与标定区分；成品电控直接在总装区与电机合装，缩短物流链。',lines:['ctrl']}};
 var LINES=[
 {id:'stator',no:'①',name:'定子线 · 可共线',zone:'stator',color:'#15715c',speed:.55,np:3,closed:false,
  path:[[2,4],[22,4]],
@@ -192,12 +194,22 @@ var LINES=[
  desc:'总装线完成"三合装"：定子加热热套进机壳、定转子合装、减速器合箱；随后轴系检测与整机电驱 EOL 性能测试，数据写入 MES。合装框架、压装设备与测试台两类电机共用。',
  st:[
   ['A1',8,32,'定子热套 · 定转子合装','热套加热 + 合装压机','定子加热热套进机壳，转子压入轴承后与其合装，再与减速器合箱；设备与外形、电气相关，合装框架两类电机共用','热套温度/压装力 100% 记录'],
-  ['A2',16,32,'轴系检测 · 电驱 EOL','轴系测量 + EOL 测试台 + MES','轴系精度检测后进入整机电驱 EOL 性能测试，结果写入 MES 追溯；测试台硬件共用，靠程序与标定区分机型','EOL 参数 100% 写入 MES']]}];
+  ['A2',16,32,'轴系检测 · 电驱 EOL','轴系测量 + EOL 测试台 + MES','轴系精度检测后进入整机电驱 EOL 性能测试，结果写入 MES 追溯；测试台硬件共用，靠程序与标定区分机型','EOL 参数 100% 写入 MES']]},
+{id:'ctrl',no:'⑤',name:'电控线 · 可共线',zone:'ctrl',color:'#4a6fa5',speed:.6,np:2,closed:false,
+ path:[[2,42],[20,42]],
+ desc:'电控线对标零跑湖州凌昇「四合一」电驱工厂：控制器与电机同厂区完成。工序为 PCBA 贴装与功率模块焊接 → 灌封涂敷与散热基板装配 → 控制器 EOL 标定；与定子、转子类型无关，两类机型共用，靠程序与标定区分，成品电控直接送总装区合箱。',
+ st:[
+  ['EC1',4,42,'PCBA 贴装 · 功率模块焊接','高速贴片机 + 回流焊 + 功率模块焊机','控制板 SMT 贴装与回流焊，IGBT/SiC 功率模块焊接到散热基板；与电机类型无关，两类电控共用贴装线','焊点 AOI + 回流焊炉温曲线'],
+  ['EC2',12,42,'灌封涂敷 · 壳体装配','自动灌封机 + 涂敷机','功率模块灌封导热胶、板级三防涂敷后装入控制器壳体，密封与散热结构定型','灌封重量/涂敷覆盖检查'],
+  ['EC3',20,42,'控制器 EOL · 标定','控制器 EOL 台 + 标定工位 + MES','实缴参数写入、软硬件版本校验、通信与故障码测试，标定程序按机型切换，数据写入 MES；成品送总装合箱','EOL 参数 100% 写 MES']]}];
+/* 布局对标：零跑湖州凌昇「四合一」—— 定子/转子/电控/总装同厂区集中，四工序并行后汇入总装 */
 var PLATES=[
  {pts:[[0,1.5],[24,1.5],[24,7],[0,7]],fill:'#e9f2f9',lbl:'定子区 · 可共线',act:'zone:stator',lx:0,ly:1.5},
  {pts:[[0,11],[24,11],[24,25],[0,25]],fill:'#f6ece4',lbl:'转子区 · 必须分开',act:'zone:rotor',lx:0,ly:11},
- {pts:[[0,28.5],[24,28.5],[24,35],[0,35]],fill:'#e8f5ef',lbl:'总装区 · 可共线',act:'zone:assm',lx:0,ly:28.5}];
-var ARROWS=[[21.5,5.6,8.6,29.6],[21.5,15.6,10.4,29.6],[21.5,23.6,12.2,29.6]];
+ {pts:[[0,28.5],[24,28.5],[24,35],[0,35]],fill:'#e8f5ef',lbl:'总装区 · 可共线',act:'zone:assm',lx:0,ly:28.5},
+ {pts:[[0,39.5],[24,39.5],[24,45],[0,45]],fill:'#eef1f8',lbl:'电控区 · 可共线（四合一）',act:'zone:ctrl',lx:0,ly:39.5}];
+/* 物流连线：世界坐标 [x1,y1,x2,y2]，渲染时投影后一律走 90° 正交折角 */
+var ARROWS=[[21.5,5.6,8.6,29.6],[21.5,15.6,10.4,29.6],[21.5,23.6,12.2,29.6],[21.5,43.6,13.6,29.6]];
 /* ===== 等轴测渲染引擎 ===== */
 var SVGNS='http://www.w3.org/2000/svg',AX=20,BY=10,CZ=16;
 function P(x,y,z){z=z||0;return[(x-y)*AX,(x+y)*BY-z*CZ];}
@@ -241,9 +253,10 @@ PLATES.forEach(function(pl){
  g.appendChild(box);gLbl.appendChild(g);
  g.addEventListener('click',function(){runAct(pl.act);});});
 
-/* 物流箭头 */
+/* 物流箭头：一律 90° 正交折角（投影后先水平、后垂直） */
 ARROWS.forEach(function(a){var p1=P(a[0],a[1]),p2=P(a[2],a[3]);
- gArrow.appendChild(el('path',{d:'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1),fill:'none',stroke:'#8a9a90','stroke-width':1.4,'stroke-dasharray':'5,4','marker-end':'url(#ar)'}));});
+ var d='M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'H'+p2[0].toFixed(1)+'V'+p2[1].toFixed(1);
+ gArrow.appendChild(el('path',{d:d,fill:'none',stroke:'#8a9a90','stroke-width':1.4,'stroke-dasharray':'5,4','marker-end':'url(#ar)'}));});
 
 /* 产线 + 工位 */
 var stMap={};
@@ -282,7 +295,7 @@ function pathAt(l,d){d=((d%l.len)+l.len)%l.len;
  var e=l.segs[l.segs.length-1];return[e.a[0]+e.ux*e.len,e.a[1]+e.uy*e.len];}
 
 /* ===== 视口：缩放 / 平移 / 定位 ===== */
-var FIT={x:-780,y:-100,w:1380,h:780},VB={x:FIT.x,y:FIT.y,w:FIT.w,h:FIT.h},anim=null;
+var FIT={x:-940,y:-100,w:1620,h:950},VB={x:FIT.x,y:FIT.y,w:FIT.w,h:FIT.h},anim=null;
 function setVB(){cv.setAttribute('viewBox',VB.x+' '+VB.y+' '+VB.w+' '+VB.h);}
 setVB();
 function focusBox(pts,pad){
@@ -1032,7 +1045,10 @@ var DEMO={
  I2:['balance','I2 铁芯叠压 · 精车动平衡','铸铝整体结构 · 夹具与去重方式专用'],
  I3:['wash','I3 浸漆 · 压装轴承','浸漆固化后压装轴承 · 待合装'],
  A1:['heat','A1 定子热套 · 定转子合装','机壳加热热套 · 合装框架两类共用'],
- A2:['testrun','A2 轴系检测 · 电驱 EOL','EOL 性能测试 · 参数 100% 写入 MES','dyno']
+ A2:['testrun','A2 轴系检测 · 电驱 EOL','EOL 性能测试 · 参数 100% 写入 MES','dyno'],
+ EC1:['assemble','EC1 PCBA 贴装 · 功率模块焊接','SMT 贴装回流焊 · 功率模块焊到散热基板'],
+ EC2:['glue','EC2 灌封涂敷 · 壳体装配','导热灌封 · 三防涂敷 · 控制器壳体装配'],
+ EC3:['testrun','EC3 控制器 EOL · 标定','实缴参数写入 · 通信/故障码测试 · MES','dyno']
 };
 var figB=document.getElementById('figB');
 function demoHide(){while(figB.firstChild)figB.removeChild(figB.firstChild);}

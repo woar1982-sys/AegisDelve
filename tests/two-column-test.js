@@ -69,7 +69,7 @@ console.log('[4] 电机页 · 双栏结构');
   const T = w.__TOUR__;
   ok(!!T && T.TOUR.length === 5, '电机巡游 5 站（实际 ' + (T ? T.TOUR.length : '-') + '）');
   ok(T.TOUR[0].id === 'ST1' && T.TOUR[4].id === 'A2', '路线：冲片叠压 → 电驱 EOL');
-  ok(doc.querySelectorAll('#navbar button').length === 6, '导航 6 按钮（含巡游）');
+  ok(doc.querySelectorAll('#navbar button').length === 7, '导航 7 按钮（含电控线与巡游）');
   ok(doc.getElementById('tourNavBtn').textContent.indexOf('巡游') >= 0, '导航有巡游入口');
   T.enter();
   ok(!doc.getElementById('tourBar').hidden, '巡游启动后控制条显示');

@@ -83,7 +83,7 @@ footer a:hover{text-decoration:underline}
 <div id="errBar"></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});</script>
 <header class="app-header">
-  <div><h1>四缸内燃机 · 生产制造 2.5D 全景</h1><p class="sub">从毛坯到整机下线：四条机加线 → 两条分装线 → 环形主装配线 → 冷试/热试 · 左侧布局图可拖拽平移、点钻取，右侧固定画布展示该工位过程（73 工位全覆盖）· 点「跟单巡游」跟一块缸体走完全程</p></div>
+  <div><h1>四缸内燃机 · 生产制造 2.5D 全景</h1><p class="sub">对标江淮 2.0CTI「一字流」：同一联合厂房自西向东——毛坯缓存 → 缸盖/缸体/曲轴/连杆凸轮四条机加平行线 → 线旁分装 SPS 汇入 → 主装配 → 热试下线 · 左侧布局图可拖拽平移、点钻取，右侧固定画布展示该工位过程（73 工位全覆盖）· 点「跟单巡游」跟一块缸体走完全程</p></div>
   <div class="meta">No.14 · Engine Plant<br>TOP-DOWN ASSEMBLY</div>
 </header>
 <nav id="navbar"></nav>
@@ -119,7 +119,8 @@ footer a:hover{text-decoration:underline}
 </aside>
 </div></main>
 <footer>
-  <b>资料来源与边界</b> —— 工位序列参考一汽轿车 H 平台动力总成装配试验项目环评报告（缸盖分装 U 形线、环形摩擦滚道主线、冷热试配置）；工艺细节综合汽车制造网、AMTS、对钩网、雅博智能装备、太平洋汽车百科等多源交叉。本页为典型乘用车四缸汽油机产线的通用化描述：不同厂家在工序合并、纵切线数量、自动化率与冷热试比例上存在差异；拧紧/压装等工艺参数以各厂工艺卡为准。<br>
+  <b>布局对标与资料来源</b> —— 厂房级布局对标江淮 2.0CTI 发动机项目竣工环保验收报告所载「同一联合厂房自东向西一字排开」形态：毛坯缓存 → 缸盖线 → 缸体线 → 装配线 → 热试线，机加平行、机加与装配同厂房分区；工位序列参考一汽轿车 H 平台动力总成装配试验项目环评报告（缸盖分装 U 形线、环形摩擦滚道主线、冷热试配置），并参考一汽-大众 EA211 / 4GC 三代环评的环形总装与分装汇入点；工艺细节综合汽车制造网、AMTS、对钩网、雅博智能装备、太平洋汽车百科等多源交叉。本页为典型乘用车四缸汽油机产线的通用化重绘：不对应任何工厂的实际设备外形与坐标，不同厂家在工序合并、纵切线数量、自动化率与冷热试比例上存在差异；拧紧/压装等工艺参数以各厂工艺卡为准。<br>
+  <a href="https://www.jac.com.cn/" target="_blank" rel="noopener">江淮 2.0CTI 验收报告（一字流布局）</a>
   <a href="https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/201708/P020230109667973685000.pdf" target="_blank" rel="noopener">一汽环评报告（工位级）</a>
   <a href="https://www.auto-made.com/news/show-2555.html" target="_blank" rel="noopener">汽车制造网 · 制造过程</a>
   <a href="https://www.shanghaiamts.com.cn/press/industry-news/158.html" target="_blank" rel="noopener">AMTS · 制造解析</a>
@@ -233,19 +234,21 @@ var LINES=[
  ['PA5',80.4,48,'活塞环装配','活塞环装配专机','三道环开口互错约 120°，防窜气窜油','环口错位检查'],
  ['PA6',86,48,'总成复检 · SPS 配送','复检台','活塞顶方向标记朝前确认，按台份配送主线','复检记录']]},
 {id:'test',no:'⑧',name:'冷试 · 热试 · 下线检测',zone:'test',color:'#ba7517',speed:.5,np:1,closed:false,
- path:[[60,63],[84,63]],
- desc:'装配完成的发动机先冷试后热试：冷试不点火，由伺服电机倒拖曲轴，检查装配阻力、油压建立、密封与异响，专抓机械装配缺陷；热试点火磨合验证各工况；最后测功机模拟负载做下线检测。冷试为主、热试为辅是当前主流的低能耗路线。',
+ path:[[96,18],[108,18]],
+ desc:'装配完成的发动机沿托盘滚道继续东行进入热试线：冷试不点火，由伺服电机倒拖曲轴，检查装配阻力、油压建立、密封与异响，专抓机械装配缺陷；热试点火磨合验证各工况；最后测功机模拟负载做下线检测。冷试为主、热试为辅是当前主流的低能耗路线。',
  st:[
- ['T1',60,63,'冷试','冷试机（伺服电机倒拖）','不点火由外部电机驱动曲轴：装配阻力扭矩、机油压力建立、进排气压力、密封与异响振动——发现机械装配缺陷的第一道关口','100% 在线检测，缺陷自动定位'],
- ['T2',72,63,'热试','热试台（点火运行）','加注燃油冷却液点火磨合：启动/怠速/各工况测试，水温油温油压监控并读取 ECU 数据，检查油水气泄漏','参数 100% 记录，不合格返修重试'],
- ['T3',84,63,'下线检测','测功机 + 终检工位','模拟负载验证功率扭矩达标，外观与附件完整性终检','合格证打印，MES 数据封档']]}
+ ['T1',96,18,'冷试','冷试机（伺服电机倒拖）','不点火由外部电机驱动曲轴：装配阻力扭矩、机油压力建立、进排气压力、密封与异响振动——发现机械装配缺陷的第一道关口','100% 在线检测，缺陷自动定位'],
+ ['T2',102,18,'热试','热试台（点火运行）','加注燃油冷却液点火磨合：启动/怠速/各工况测试，水温油温油压监控并读取 ECU 数据，检查油水气泄漏','参数 100% 记录，不合格返修重试'],
+ ['T3',108,18,'下线检测','测功机 + 终检工位','模拟负载验证功率扭矩达标，外观与附件完整性终检','合格证打印，MES 数据封档']]}
 ];
+/* 布局对标：江淮 2.0CTI「一字流」—— 同一联合厂房自西向东：毛坯缓存 → 机加平行线 → 装配 → 热试下线 */
 var PLATES=[
- {pts:[[0,0],[40,0],[40,36],[0,36]],fill:'#e9f2f9',lbl:'机加区',act:'zone:mach',lx:0,ly:0},
+ {pts:[[0,0],[40,0],[40,36],[0,36]],fill:'#e9f2f9',lbl:'机加平行区 · 毛坯→成品',act:'zone:mach',lx:0,ly:0},
  {pts:[[42,0],[92,0],[92,36],[42,36]],fill:'#e8f5ef',lbl:'主装配区',act:'line:main',lx:42,ly:0},
- {pts:[[34,40],[92,40],[92,59],[34,59]],fill:'#e8f5ef',lbl:'分装区',act:'zone:sub',lx:34,ly:40},
- {pts:[[54,60],[92,60],[92,67],[54,67]],fill:'#f6efdd',lbl:'测试区',act:'line:test',lx:54,ly:60}];
-var ARROWS=[[39.5,4,48,4],[39.5,13,39,41],[39.5,22,45,23],[39.5,31,55.5,47.5],[37,57,45.5,33],[87,47,89.6,32.7],[49,33,58,61]];
+ {pts:[[93,10],[113,10],[113,28],[93,28]],fill:'#f6efdd',lbl:'热试下线区',act:'line:test',lx:93,ly:10},
+ {pts:[[32,40],[92,40],[92,59],[32,59]],fill:'#e8f5ef',lbl:'分装区 · 线旁 SPS',act:'zone:sub',lx:32,ly:40}];
+/* 物流连线：世界坐标 [x1,y1,x2,y2]，渲染时投影后一律走 90° 正交折角 */
+var ARROWS=[[39.5,4,46,4],[39.5,13,46,13],[39.5,22,46,22],[39.5,31,46,31],[90,18,96,18],[86,58,86,32],[37,58,46,32]];
 /* ===== 等轴测渲染引擎 ===== */
 var SVGNS='http://www.w3.org/2000/svg',AX=20,BY=10,CZ=16;
 function P(x,y,z){z=z||0;return[(x-y)*AX,(x+y)*BY-z*CZ];}
@@ -289,9 +292,10 @@ PLATES.forEach(function(pl){
  g.appendChild(box);gLbl.appendChild(g);
  g.addEventListener('click',function(){runAct(pl.act);});});
 
-/* 物流箭头 */
+/* 物流箭头：一律 90° 正交折角（投影后先水平、后垂直） */
 ARROWS.forEach(function(a){var p1=P(a[0],a[1]),p2=P(a[2],a[3]);
- gArrow.appendChild(el('path',{d:'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1),fill:'none',stroke:'#8a9a90','stroke-width':1.4,'stroke-dasharray':'5,4','marker-end':'url(#ar)'}));});
+ var d='M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'H'+p2[0].toFixed(1)+'V'+p2[1].toFixed(1);
+ gArrow.appendChild(el('path',{d:d,fill:'none',stroke:'#8a9a90','stroke-width':1.4,'stroke-dasharray':'5,4','marker-end':'url(#ar)'}));});
 
 /* 产线 + 工位 */
 var stMap={};
@@ -330,7 +334,7 @@ function pathAt(l,d){d=((d%l.len)+l.len)%l.len;
  var e=l.segs[l.segs.length-1];return[e.a[0]+e.ux*e.len,e.a[1]+e.uy*e.len];}
 
 /* ===== 视口：缩放 / 平移 / 定位 ===== */
-var FIT={x:-1420,y:-70,w:3340,h:1710},VB={x:FIT.x,y:FIT.y,w:FIT.w,h:FIT.h},anim=null;
+var FIT={x:-820,y:-90,w:3020,h:1660},VB={x:FIT.x,y:FIT.y,w:FIT.w,h:FIT.h},anim=null;
 function setVB(){cv.setAttribute('viewBox',VB.x+' '+VB.y+' '+VB.w+' '+VB.h);}
 setVB();
 function focusBox(pts,pad){
