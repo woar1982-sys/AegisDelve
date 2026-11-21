@@ -136,6 +136,8 @@ main{min-width:0;display:flex;flex-direction:column;gap:16px}
 .tlNode.on{background:#e3f1ea;border-color:var(--teal);box-shadow:0 0 0 2px rgba(0,125,123,.18)}
 .tlNode.on .t{color:#005e5c}
 .tlArrow{flex:0 0 24px;display:grid;place-items:center;color:#9fb4aa;font-size:15px}
+.viewNote{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.viewNote b{color:var(--teal)}
 .branchRow{display:flex;gap:9px;align-items:center;overflow-x:auto;margin-top:9px;padding-bottom:6px}
 .branchRow .tag{flex:0 0 auto;font-size:11px;color:var(--muted);border:1px dashed #b9c9bd;border-radius:99px;padding:4px 10px}
 .branchRow .tag b{color:var(--ink);font-weight:600}
@@ -181,7 +183,7 @@ footer a{text-decoration:none}
         <div class="presets"><button data-route="south" class="active">走马河线</button><button data-route="north">柏条河线</button></div>
         <div class="tourbar"><button id="tourPlay">▶ 开始导览</button><button id="tourReset">重置</button></div>
       </div>
-      <p class="hint">导览沿河逐站点亮解说；也可点沙盘地名或下方时间轴任一站。</p>
+      <p class="hint">导览沿当前路线逐站点亮解说；路线只选其中一条支流走法。也可点沙盘地名、下方时间轴或「全部节点速览」任一站。</p>
     </section>
 
     <div class="toolbarLeft"><button id="pause">Ⅱ 暂停水流</button><button id="resetView">重置视角</button><button id="fsToggle" aria-pressed="false" title="把沙盘放大到整个屏幕，Esc 可退出">⛶ 全屏查看</button></div>
@@ -216,14 +218,14 @@ footer a{text-decoration:none}
   </div>
 
   <section class="section journeyCard">
-    <div class="sectionHead"><b>顺着水走一遍 · 改名时间轴</b><span>点任一站 → 沙盘同步高亮并显示解说 · 左右可横向滚动</span></div>
+    <div class="sectionHead"><b>顺着水走一遍 · 主线 9 站</b><span>只列改名主线，编号沿用全局 01–20（故跳号）· 点任一站 → 沙盘同步高亮并显示解说 · 左右可横向滚动</span></div>
     <div class="journeyInfo">
       <div class="jiLeft">
-        <div class="jiKicker">03 当前节点</div>
+        <div class="jiKicker">03 当前节点 · <span id="infoNo">—</span>/20</div>
         <div class="infoName" id="infoName">鱼嘴</div>
         <div><span class="infoSub" id="infoSub">第一次分流</span></div>
         <p class="jiRegion" id="infoRegion"></p>
-        <label class="selectlabel" for="nodePick">全部节点速览</label>
+        <label class="selectlabel" for="nodePick">全部节点速览 · 20 站（全局编号）</label>
         <select id="nodePick"></select>
       </div>
       <div class="jiRight">
@@ -237,6 +239,7 @@ footer a{text-decoration:none}
     </div>
     <div class="timeline" id="timeline"></div>
     <div class="branchRow" id="branchRow"></div>
+    <p class="viewNote">编号说明：<b>01–20</b> 是全部节点的全局编号，三处通用——主线时间轴只展示其中 9 站（故跳号），导览按所选路线走 14 / 12 站，速览下拉可直达全部 20 站。切路线、点节点都不会改变编号。</p>
   </section>
 
   <main>
@@ -302,26 +305,26 @@ var COLORS = {main:'#0b6f73',inner:'#399fa3',gold:'#c98a2e',out:'#8fa39c',feed:'
 
 /* ---------------- 数据：节点 ---------------- */
 var NODES = [
-  {id:'source',   name:'岷江 · 出山口', sub:'上游来水',   x:-9,  z:-19,  river:'up',       type:'normal', show:1, prev:'—', next:'鱼嘴', desc:'岷江自川西高原奔出群山，在都江堰市境进入成都平原。地势西北高、东南低，这一坡降是后面所有自流引水的前提。'},
-  {id:'fish',     name:'鱼嘴',         sub:'第一次分流', x:-9,  z:-14,  river:'up',       type:'split',  show:1, prev:'岷江出山口', next:'外江 / 内江', desc:'渠首第一处分流：外江是岷江正流，主要承担泄洪；内江经宝瓶口引入成都平原灌区。往下这一路的分与合，就从这里开始。'},
-  {id:'waijiang', name:'外江 · 金马河', sub:'岷江正流',   x:-12, z:5,    river:'outer',    type:'normal', show:1, prev:'鱼嘴', next:'江口镇', desc:'外江即岷江正流，自都江堰沿平原西侧南下。「金马河」是这一段的专名，仅用于都江堰至彭山江口镇之间；江口镇汇合之后，名字又回到岷江。'},
-  {id:'bottle',   name:'宝瓶口',       sub:'内江咽喉',   x:-4,  z:-12,  river:'inner',    type:'normal', show:0, prev:'鱼嘴', next:'仰天窝', desc:'内江穿过离堆凿开的口门进入灌区。这是全灌区的限流咽喉：口门宽度决定了上游水位与进入平原的水量。'},
-  {id:'yangtian', name:'仰天窝',       sub:'内江分四渠', x:-2,  z:-11,  river:'inner',    type:'split',  show:1, prev:'宝瓶口', next:'蒲阳河 / 柏条河 / 走马河 / 江安河', desc:'内江在此呈扇形分为四条干渠，由北向南是蒲阳河、柏条河、走马河、江安河。常见简图只画中间两条，容易让人以为内江只有两支。'},
-  {id:'puyang',   name:'蒲阳河',       sub:'出岷江水系', x:9,   z:-14,  river:'puyang',   type:'out',    show:0, prev:'仰天窝', next:'青白江 → 沱江', desc:'四干渠中唯一不进成都城区的一支，东经彭州、新都，下游改称青白江，于金堂汇入沱江。这部分水不参与后面「重回岷江」的轮回，沙盘中用灰绿虚线表示。'},
-  {id:'baitiao',  name:'柏条河',       sub:'内江北支',   x:2,   z:-9,   river:'baitiao',  type:'normal', show:0, prev:'仰天窝', next:'石堤堰', desc:'内江北支，一般认为对应李冰「穿二江成都之中」的郫江。它与走马河分出的徐堰河在石堤堰汇合，之后才再次分流。'},
-  {id:'shidi',    name:'石堤堰',       sub:'先合再分',   x:5,   z:-7,   river:'baitiao',  type:'split',  show:1, prev:'柏条河 + 徐堰河', next:'府河 / 毗河', desc:'先汇合、再分流。柏条河与徐堰河在此合流后，枢纽把水重新分成两支：南下为府河，进入成都；北上为毗河，东去汇入沱江。把它看成一条河一分为二，会错看这里的水量关系。'},
-  {id:'pihe',     name:'毗河',         sub:'出岷江水系', x:12,  z:-6.5, river:'pihe',     type:'out',    show:0, prev:'石堤堰', next:'沱江', desc:'石堤堰分出的北支，东流汇入沱江，属于长江的另一条支流水系。与蒲阳河一样，这支水不会回到岷江。'},
-  {id:'fuhe',     name:'府河',         sub:'绕城北 · 城东', x:7.4,z:1,   river:'fuhe',     type:'normal', show:1, prev:'石堤堰 / 洞子口', next:'合江亭', desc:'石堤堰南支，经洞子口进入市区，绕城北、城东而行，唐以后与南河共同形成「二江抱城」格局。市区段约 26 公里；2005 年后，官方名称已并入锦江。'},
-  {id:'juma',     name:'走马河',       sub:'内江南支',   x:-1,  z:-8,   river:'zouma',    type:'normal', show:0, prev:'仰天窝 / 走江闸', next:'两河口', desc:'内江南支，古称检江（流江），是李冰「穿二江成都之中」的另一条。经走江闸东南流，一路分出徐堰河、沱江河等支流。'},
-  {id:'lianghe',  name:'两河口',       sub:'改称清水河', x:0,   z:-5,   river:'zouma',    type:'split',  show:1, prev:'走马河', next:'清水河 / 沱江河', desc:'走马河至此左分沱江河，以下河段改称清水河。沱江河绕郫都城北，在金牛区雍家渡一带又汇回府河。'},
-  {id:'qingshui', name:'清水河',       sub:'入成都西郊', x:-1,  z:-2,   river:'qingshui', type:'normal', show:0, prev:'两河口', next:'送仙桥', desc:'两河口以下的河段，向东南流入成都西郊，沿途接纳浣花溪、磨底河等水流。'},
-  {id:'songxian', name:'送仙桥',       sub:'改称南河',   x:-1.5,z:.5,   river:'qingshui', type:'normal', show:1, prev:'清水河 + 摸底河', next:'南河', desc:'清水河与摸底河在送仙桥汇合，以下称南河；浣花溪也在这一带汇入。老成都人常说百花潭附近是南河的起点，指的就是这一段。'},
-  {id:'nanhe',    name:'南河',         sub:'绕城西 · 城南', x:2,z:4,     river:'nanhe',    type:'normal', show:1, prev:'送仙桥', next:'合江亭', desc:'绕城西、城南，古称检江、锦江，市区段约 5.6 公里。「府南河」里的「南」就是它。2005 年后官方统称锦江。'},
-  {id:'hejiang',  name:'合江亭',       sub:'第二次汇合', x:6.3, z:3.6,  river:'jinjiang', type:'merge',  show:1, prev:'府河 + 南河', next:'锦江', desc:'府河与南河在这里汇合，下游河段传统上称锦江。「合江」合的就是这两条江。唐代这里是出川登舟之处，杜甫「门泊东吴万里船」说的正是这一带。'},
-  {id:'erjiang',  name:'二江寺',       sub:'江安河汇入', x:6.5, z:10.5, river:'jinjiang', type:'merge',  show:1, prev:'锦江 + 江安河', next:'黄龙溪', desc:'江安河从内江分出，经温江、双流一路南下，在华阳二江寺汇入锦江，水量骤增。这是锦江离开市区后接纳的最大一支。'},
-  {id:'huanglong',name:'黄龙溪',       sub:'锦江出成都', x:5,   z:13,   river:'jinjiang', type:'normal', show:0, prev:'二江寺', next:'江口镇', desc:'锦江出成都前的最后一处古镇码头，河面渐宽、水势渐急。过此两岸渐成浅丘，河道蜿蜒向西南。'},
-  {id:'jiangkou', name:'江口镇',       sub:'重回岷江',   x:-1,  z:17,   river:'down',     type:'merge',  show:1, prev:'锦江 + 外江（金马河）', next:'岷江下游', desc:'眉山市彭山区。绕城约百公里的锦江在此重新汇入岷江正流，完成分流—改名—汇合的轮回。「金马河」这个专名也到此为止，以下复称岷江。'},
-  {id:'downstream',name:'岷江 · 下游',  sub:'奔向长江',   x:0,   z:23,   river:'down',     type:'normal', show:1, prev:'江口镇', next:'乐山 → 宜宾', desc:'汇合后复称岷江，南下经乐山，至宜宾与金沙江汇合，始称长江。源自雪山的水，最终归向大海。'}
+  {no:'01',id:'source',   name:'岷江 · 出山口', sub:'上游来水',   x:-9,  z:-19,  river:'up',       type:'normal', show:1, prev:'—', next:'鱼嘴', desc:'岷江自川西高原奔出群山，在都江堰市境进入成都平原。地势西北高、东南低，这一坡降是后面所有自流引水的前提。'},
+  {no:'02',id:'fish',     name:'鱼嘴',         sub:'第一次分流', x:-9,  z:-14,  river:'up',       type:'split',  show:1, prev:'岷江出山口', next:'外江 / 内江', desc:'渠首第一处分流：外江是岷江正流，主要承担泄洪；内江经宝瓶口引入成都平原灌区。往下这一路的分与合，就从这里开始。'},
+  {no:'03',id:'waijiang', name:'外江 · 金马河', sub:'岷江正流',   x:-12, z:5,    river:'outer',    type:'normal', show:1, prev:'鱼嘴', next:'江口镇', desc:'外江即岷江正流，自都江堰沿平原西侧南下。「金马河」是这一段的专名，仅用于都江堰至彭山江口镇之间；江口镇汇合之后，名字又回到岷江。'},
+  {no:'04',id:'bottle',   name:'宝瓶口',       sub:'内江咽喉',   x:-4,  z:-12,  river:'inner',    type:'normal', show:0, prev:'鱼嘴', next:'仰天窝', desc:'内江穿过离堆凿开的口门进入灌区。这是全灌区的限流咽喉：口门宽度决定了上游水位与进入平原的水量。'},
+  {no:'05',id:'yangtian', name:'仰天窝',       sub:'内江分四渠', x:-2,  z:-11,  river:'inner',    type:'split',  show:1, prev:'宝瓶口', next:'蒲阳河 / 柏条河 / 走马河 / 江安河', desc:'内江在此呈扇形分为四条干渠，由北向南是蒲阳河、柏条河、走马河、江安河。常见简图只画中间两条，容易让人以为内江只有两支。'},
+  {no:'06',id:'puyang',   name:'蒲阳河',       sub:'出岷江水系', x:9,   z:-14,  river:'puyang',   type:'out',    show:0, prev:'仰天窝', next:'青白江 → 沱江', desc:'四干渠中唯一不进成都城区的一支，东经彭州、新都，下游改称青白江，于金堂汇入沱江。这部分水不参与后面「重回岷江」的轮回，沙盘中用灰绿虚线表示。'},
+  {no:'07',id:'baitiao',  name:'柏条河',       sub:'内江北支',   x:2,   z:-9,   river:'baitiao',  type:'normal', show:0, prev:'仰天窝', next:'石堤堰', desc:'内江北支，一般认为对应李冰「穿二江成都之中」的郫江。它与走马河分出的徐堰河在石堤堰汇合，之后才再次分流。'},
+  {no:'08',id:'shidi',    name:'石堤堰',       sub:'先合再分',   x:5,   z:-7,   river:'baitiao',  type:'split',  show:1, prev:'柏条河 + 徐堰河', next:'府河 / 毗河', desc:'先汇合、再分流。柏条河与徐堰河在此合流后，枢纽把水重新分成两支：南下为府河，进入成都；北上为毗河，东去汇入沱江。把它看成一条河一分为二，会错看这里的水量关系。'},
+  {no:'09',id:'pihe',     name:'毗河',         sub:'出岷江水系', x:12,  z:-6.5, river:'pihe',     type:'out',    show:0, prev:'石堤堰', next:'沱江', desc:'石堤堰分出的北支，东流汇入沱江，属于长江的另一条支流水系。与蒲阳河一样，这支水不会回到岷江。'},
+  {no:'10',id:'fuhe',     name:'府河',         sub:'绕城北 · 城东', x:7.4,z:1,   river:'fuhe',     type:'normal', show:1, prev:'石堤堰 / 洞子口', next:'合江亭', desc:'石堤堰南支，经洞子口进入市区，绕城北、城东而行，唐以后与南河共同形成「二江抱城」格局。市区段约 26 公里；2005 年后，官方名称已并入锦江。'},
+  {no:'11',id:'juma',     name:'走马河',       sub:'内江南支',   x:-1,  z:-8,   river:'zouma',    type:'normal', show:0, prev:'仰天窝 / 走江闸', next:'两河口', desc:'内江南支，古称检江（流江），是李冰「穿二江成都之中」的另一条。经走江闸东南流，一路分出徐堰河、沱江河等支流。'},
+  {no:'12',id:'lianghe',  name:'两河口',       sub:'改称清水河', x:0,   z:-5,   river:'zouma',    type:'split',  show:1, prev:'走马河', next:'清水河 / 沱江河', desc:'走马河至此左分沱江河，以下河段改称清水河。沱江河绕郫都城北，在金牛区雍家渡一带又汇回府河。'},
+  {no:'13',id:'qingshui', name:'清水河',       sub:'入成都西郊', x:-1,  z:-2,   river:'qingshui', type:'normal', show:0, prev:'两河口', next:'送仙桥', desc:'两河口以下的河段，向东南流入成都西郊，沿途接纳浣花溪、磨底河等水流。'},
+  {no:'14',id:'songxian', name:'送仙桥',       sub:'改称南河',   x:-1.5,z:.5,   river:'qingshui', type:'normal', show:1, prev:'清水河 + 摸底河', next:'南河', desc:'清水河与摸底河在送仙桥汇合，以下称南河；浣花溪也在这一带汇入。老成都人常说百花潭附近是南河的起点，指的就是这一段。'},
+  {no:'15',id:'nanhe',    name:'南河',         sub:'绕城西 · 城南', x:2,z:4,     river:'nanhe',    type:'normal', show:1, prev:'送仙桥', next:'合江亭', desc:'绕城西、城南，古称检江、锦江，市区段约 5.6 公里。「府南河」里的「南」就是它。2005 年后官方统称锦江。'},
+  {no:'16',id:'hejiang',  name:'合江亭',       sub:'第二次汇合', x:6.3, z:3.6,  river:'jinjiang', type:'merge',  show:1, prev:'府河 + 南河', next:'锦江', desc:'府河与南河在这里汇合，下游河段传统上称锦江。「合江」合的就是这两条江。唐代这里是出川登舟之处，杜甫「门泊东吴万里船」说的正是这一带。'},
+  {no:'17',id:'erjiang',  name:'二江寺',       sub:'江安河汇入', x:6.5, z:10.5, river:'jinjiang', type:'merge',  show:1, prev:'锦江 + 江安河', next:'黄龙溪', desc:'江安河从内江分出，经温江、双流一路南下，在华阳二江寺汇入锦江，水量骤增。这是锦江离开市区后接纳的最大一支。'},
+  {no:'18',id:'huanglong',name:'黄龙溪',       sub:'锦江出成都', x:5,   z:13,   river:'jinjiang', type:'normal', show:0, prev:'二江寺', next:'江口镇', desc:'锦江出成都前的最后一处古镇码头，河面渐宽、水势渐急。过此两岸渐成浅丘，河道蜿蜒向西南。'},
+  {no:'19',id:'jiangkou', name:'江口镇',       sub:'重回岷江',   x:-1,  z:17,   river:'down',     type:'merge',  show:1, prev:'锦江 + 外江（金马河）', next:'岷江下游', desc:'眉山市彭山区。绕城约百公里的锦江在此重新汇入岷江正流，完成分流—改名—汇合的轮回。「金马河」这个专名也到此为止，以下复称岷江。'},
+  {no:'20',id:'downstream',name:'岷江 · 下游',  sub:'奔向长江',   x:0,   z:23,   river:'down',     type:'normal', show:1, prev:'江口镇', next:'乐山 → 宜宾', desc:'汇合后复称岷江，南下经乐山，至宜宾与金沙江汇合，始称长江。源自雪山的水，最终归向大海。'}
 ];
 var NODEMAP = {}; NODES.forEach(function(n){NODEMAP[n.id]=n;});
 /* 节点所属「市 · 区县」：图示标签用简写，解说里给全称与沿革 */
@@ -361,6 +364,8 @@ var RIVERLABELS = [
   {id:'pihe',    text:'毗河 → 沱江', t:.5, off:[0,-14],  cls:'out',   node:'pihe'}
 ];
 var RIVERBYID={}; RIVERS.forEach(function(r){RIVERBYID[r.id]=r;});
+/* 主线 9 站：改名时间轴专用视图，编号沿用 NODES 全局 01–20（故跳号） */
+var MAIN=['source','fish','yangtian','lianghe','songxian','hejiang','erjiang','jiangkou','downstream'];
 var ROUTES = {
   south:['source','fish','bottle','yangtian','juma','lianghe','qingshui','songxian','nanhe','hejiang','erjiang','huanglong','jiangkou','downstream'],
   north:['source','fish','bottle','yangtian','baitiao','shidi','fuhe','hejiang','erjiang','huanglong','jiangkou','downstream']
@@ -709,7 +714,7 @@ function syncTourAt(id){
   var step=document.getElementById('tourStep'),name=document.getElementById('tourName'),bar=document.getElementById('tourBar');
   if(i>=0){
     tour.idx=i;tour.t=0;
-    step.textContent=(i+1)+' / '+list.length;
+    step.textContent=(i+1)+' / '+list.length+' · 全局 '+NODEMAP[id].no;
     name.textContent=TOUR_TEXT[id]||NODEMAP[id].name;
     bar.style.width=((i+1)/list.length*100)+'%';
   }else{
@@ -725,6 +730,7 @@ function selectNode(id,silent){
   var n=NODEMAP[id];if(!n)return;
   state.sel=id;state.focus=n.river;
   positionRiverLabels();
+  document.getElementById('infoNo').textContent=n.no;
   document.getElementById('infoName').textContent=n.name;
   var sub=document.getElementById('infoSub');
   sub.textContent=n.sub;sub.className='infoSub'+(n.type==='merge'?' merge':n.type==='split'?' split':'');
@@ -740,7 +746,7 @@ function selectNode(id,silent){
 }
 function buildUI(){
   var sel=document.getElementById('nodePick');
-  NODES.forEach(function(n){var o=document.createElement('option');o.value=n.id;o.textContent=n.name;sel.appendChild(o);});
+  NODES.forEach(function(n){var o=document.createElement('option');o.value=n.id;o.textContent=n.no+' '+n.name;sel.appendChild(o);});
   sel.addEventListener('change',function(){selectNode(this.value);});
   NODES.filter(function(n){return n.show;}).forEach(function(n){
     var d=document.createElement('div');
@@ -758,16 +764,15 @@ function buildUI(){
   });
   // 时间轴
   var tl=document.getElementById('timeline');
-  var main=['source','fish','yangtian','lianghe','songxian','hejiang','erjiang','jiangkou','downstream'];
   var subs={fish:'鱼嘴分水 · 外江 / 内江',yangtian:'内江分四条干渠',lianghe:'走马河 → 清水河',songxian:'清水河 → 南河',hejiang:'府河 + 南河 → 锦江',erjiang:'江安河汇入',jiangkou:'锦江 + 金马河 → 岷江',downstream:'乐山 → 宜宾 → 长江',source:'出山口',};
-  main.forEach(function(id,i){
+  MAIN.forEach(function(id,i){
     var n=NODEMAP[id];
     if(i){var a=document.createElement('div');a.className='tlArrow';a.textContent='→';tl.appendChild(a);}
     var d=document.createElement('div');
     d.className='tlNode'+(n.type==='merge'?' gold':n.type==='split'?' key':'');
     d.dataset.node=id;
-    d.innerHTML='<div class="n">'+String(i+1).padStart(2,'0')+'</div><div class="t">'+n.name+'</div><div class="s">'+subs[id]+'</div>';
-    d.style.cursor='pointer';d.title=n.reg+' · 在沙盘中高亮这一站并查看解说';
+    d.innerHTML='<div class="n">'+n.no+'</div><div class="t">'+n.name+'</div><div class="s">'+subs[id]+'</div>';
+    d.style.cursor='pointer';d.title='全局节点 '+n.no+' · 主线第 '+(i+1)+' 站 · '+n.reg+' · 在沙盘中高亮这一站并查看解说';
     d.addEventListener('click',function(){jumpToNode(id);});
     tl.appendChild(d);
   });
@@ -790,7 +795,7 @@ function resetTour(msg){
 function tourGo(i){
   var list=ROUTES[state.route];i=Math.max(0,Math.min(list.length-1,i));
   tour.idx=i;var id=list[i];selectNode(id,true);
-  document.getElementById('tourStep').textContent=(i+1)+' / '+list.length;
+  document.getElementById('tourStep').textContent=(i+1)+' / '+list.length+' · 全局 '+NODEMAP[id].no;
   document.getElementById('tourName').textContent=TOUR_TEXT[id]||NODEMAP[id].name;
   document.getElementById('tourBar').style.width=((i+1)/list.length*100)+'%';
   if(i===list.length-1){tour.playing=false;syncTourButtons();}
@@ -935,6 +940,7 @@ function frame(now){
   }
   draw();requestAnimationFrame(frame);
 }
+window.__MJ__={NODES:NODES,NODEMAP:NODEMAP,MAIN:MAIN,ROUTES:ROUTES,state:state,tour:tour,selectNode:selectNode,tourGo:tourGo};
 try{
   buildUI();refit();resize();resetTour();updateCompass();requestAnimationFrame(frame);
 }catch(err){
