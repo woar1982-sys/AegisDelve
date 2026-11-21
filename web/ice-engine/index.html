@@ -50,7 +50,13 @@ footer{max-width:1500px;margin:0 auto;padding:6px 26px 30px;color:var(--muted);f
 @media(max-width:1050px){.explain-grid{grid-template-columns:repeat(2,1fr)}.sc-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.app-header{flex-direction:column;align-items:flex-start}.stage,.stage.layout-3d,.stage.layout-2d{grid-template-columns:1fr}.view3d-wrap,.view2d-wrap{min-height:0}#three-host{min-height:340px}.charts{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){main{padding:14px 14px 60px}.app-header{padding:18px 14px 14px}h1{font-size:21px}.explain-grid{grid-template-columns:1fr}.readout{grid-template-columns:repeat(3,1fr)}.ro .v{font-size:13px}.charts{grid-template-columns:1fr}.chart-box.full{grid-column:auto}.angle-wrap{flex-wrap:wrap;min-width:0;width:100%}.angle-wrap .lbl{width:100%;margin-bottom:2px}.angle-wrap #angleRange{flex:1 1 100px}.controls>.sep{display:none}.sc-grid{grid-template-columns:1fr}.mc-grid{grid-template-columns:1fr}.tabbar{flex-wrap:wrap}.tabbar button{padding:8px 13px;font-size:12px}}
+#errBar{position:fixed;top:0;left:0;right:0;z-index:99;display:none;background:#b5432f;color:#fff;font:12px/1.5 var(--font);padding:7px 14px}
 </style></head><body>
+<div id="errBar"></div>
+<script>
+/* 页内错误自诊：任何脚本异常立即在页面顶部显示，便于远程定位 */
+window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});
+</script>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <header class="app-header">
   <div><div class="eyebrow">INTERNAL COMBUSTION ENGINE · 机械原理</div><h1>四冲程内燃机 · 二维三维联动解剖台</h1><div class="sub">同一曲轴转角驱动三维剖视与二维相位图 —— 拖一个角度，两张图一起动</div></div>
@@ -469,6 +475,14 @@ requestAnimationFrame(frame);
 /* ===== 多缸排列对比 · Tab B ===== */
 (function(){
 'use strict';
+/* 事件委托：点击处理不依赖后续初始化流程，脚本任何位置异常都不影响切换 */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('#mcSwitch button'):null;
+  if(b&&b.dataset&&b.dataset.i!==undefined){
+    var i=parseInt(b.dataset.i,10);
+    if(typeof select==='function'&&typeof CFGS!=='undefined')select(i);
+  }
+});
 function $(id){return document.getElementById(id);}
 var D2R=Math.PI/180,R=1,L=3.4;
 function fitCv(cv){var dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx:ctx,w:w,h:h};}
@@ -670,9 +684,6 @@ function select(i){
 
 /* ---------- 初始化 ---------- */
 $('mcSwitch').innerHTML=CFGS.map(function(cfg,i){return '<button type="button" data-i="'+i+'">'+cfg.id+' · '+cfg.zh+'</button>';}).join('');
-document.querySelectorAll('#mcSwitch button').forEach(function(b){
-  b.addEventListener('click',function(){select(parseInt(b.dataset.i,10));});
-});
 $('mcTheta').addEventListener('input',function(){theta=parseFloat(this.value);drawAll();});
 var tabA=$('tabA'),tabB=$('tabB');
 function showTab(which){
