@@ -337,6 +337,17 @@ function pathAt(l,d){d=((d%l.len)+l.len)%l.len;
 var FIT={x:-820,y:-90,w:3020,h:1660},VB={x:FIT.x,y:FIT.y,w:FIT.w,h:FIT.h},anim=null;
 function setVB(){cv.setAttribute('viewBox',VB.x+' '+VB.y+' '+VB.w+' '+VB.h);}
 setVB();
+/* 内容包围盒（投影坐标）：拖拽与程序聚焦都不得把画面推入空白区，四周留 20% 余量 */
+var CONTENT=(function(){var pts=[];
+ PLATES.forEach(function(pl){pl.pts.forEach(function(p){pts.push(P(p[0],p[1],0));});});
+ LINES.forEach(function(l){l.st.forEach(function(s){pts.push(P(s[1],s[2],3.6));});});
+ var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+ return{x0:Math.min.apply(null,xs),y0:Math.min.apply(null,ys),x1:Math.max.apply(null,xs),y1:Math.max.apply(null,ys)};})();
+function limitBox(b){
+ var mx=b.w*.20,my=b.h*.20,cw=CONTENT.x1-CONTENT.x0+2*mx,ch=CONTENT.y1-CONTENT.y0+2*my;
+ return{x:b.w>=cw?(CONTENT.x0+CONTENT.x1)/2-b.w/2:Math.max(CONTENT.x0-mx,Math.min(CONTENT.x1-b.w+mx,b.x)),
+        y:b.h>=ch?(CONTENT.y0+CONTENT.y1)/2-b.h/2:Math.max(CONTENT.y0-my,Math.min(CONTENT.y1-b.h+my,b.y)),w:b.w,h:b.h};}
+function clampVB(){var b=limitBox(VB);VB.x=b.x;VB.y=b.y;}
 function focusBox(pts,pad){
  var xs=pts.map(function(p){return P(p[0],p[1],3.6);});
  var x0=Math.min.apply(null,xs.map(function(p){return p[0];}))-pad,x1=Math.max.apply(null,xs.map(function(p){return p[0];}))+pad;
@@ -346,7 +357,7 @@ function focusBox(pts,pad){
  return{x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w:w,h:h};}
 function focusLine(l){anim=null;var tb=focusBox(l.st.map(function(s){return[s[1],s[2]];}),70);animateVB(tb);}
 function fitAll(){animateVB(FIT);}
-function animateVB(tg){anim={f:{x:VB.x,y:VB.y,w:VB.w,h:VB.h},t:tg,t0:performance.now()};}
+function animateVB(tg){anim={f:{x:VB.x,y:VB.y,w:VB.w,h:VB.h},t:limitBox(tg),t0:performance.now()};}
 function runAct(act){
  var p=act.split(':');
  if(p[0]==='line'){var l=LINES.filter(function(x){return x.id===p[1];})[0];focusLine(l);showLine(l);}
@@ -366,7 +377,11 @@ cv.addEventListener('pointermove',function(e){
  if(!drag){var a=ptrs[ids[0]];drag={sx:a[0],sy:a[1],vx:VB.x,vy:VB.y,m:0};cv.classList.add('dragging');}
  var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));
  if(drag.m>6)dragMoved=true;
- VB.x=drag.vx-dx*VB.w/cv.clientWidth;VB.y=drag.vy-dy*VB.h/cv.clientHeight;anim=null;setVB();});
+ VB.x=drag.vx-dx*VB.w/cv.clientWidth;VB.y=drag.vy-dy*VB.h/cv.clientHeight;clampVB();
+ /* 触边后同步拖拽基准，反向移动立即响应，不产生死区 */
+ drag.sx=e.clientX-(drag.vx-VB.x)*cv.clientWidth/VB.w;
+ drag.sy=e.clientY-(drag.vy-VB.y)*cv.clientHeight/VB.h;
+ anim=null;setVB();});
 function endPtr(e){delete ptrs[e.pointerId];
  if(drag&&drag.m<=6)dragMoved=false;
  drag=null;cv.classList.remove('dragging');
@@ -400,7 +415,7 @@ function tPreview(l,s){
  var add=(TOUR.filter(function(x){return x.id===s[0];})[0]||{}).add;
  if(add){var p={};for(var i=0;i<=TOUR.map(function(x){return x.id;}).indexOf(s[0]);i++)p[TOUR[i].add]=1;tDrawInto(g,p);}
  else{tEl(g,'rect',{x:24,y:26,width:72,height:38,rx:2,fill:'#eaf2f8',stroke:'#185fa5','stroke-width':1});[31,49,67,85].forEach(function(x){tEl(g,'rect',{x:x,y:29,width:9,height:24,rx:1,fill:'#fff',stroke:'#185fa5','stroke-width':.8});});}
- document.getElementById('tcLabel').textContent='工件状态 · 缸体';
+ document.getElementById('tcLabel').textContent='工件状态 · '+topicName(l.id);
  document.getElementById('tcCount').textContent='自由浏览';
  document.getElementById('tcPhase').textContent=l.zone==='mach'?'MACHINING':(l.zone==='sub'?'SUB-ASSEMBLY':'ASSEMBLY');
  document.getElementById('tcTitle').textContent=s[0]+' · '+s[3];
@@ -1051,7 +1066,8 @@ var figB=document.getElementById('figB');
 var BEAT={mill:4.0,bore:4.0,drill:4.0,honing:4.4,press:4.0,tighten:4.4,crack:4.0,wash:3.6,
  leak:4.0,measure:3.6,torque:3.6,balance:4.0,heat:4.0,insert:4.0,flip:3.6,assemble:4.0,
  glue:4.0,timing:3.6,valve:4.4,weigh:3.6,rings:4.0,quench:4.4,testrun:4.4,
- hairpin:4.4,laser:4.4,magnet:4.0,magnetize:4.4,cast:4.0};
+ hairpin:4.4,laser:4.4,magnet:4.0,magnetize:4.4,cast:4.0,
+ grind:4.4,polish:4.4};
 /* 把场景内所有动画 dur 按 目标周期/原始主周期 等比缩放，使一个循环=目标节拍；
    begin 偏移同比缩放，保持相对节奏；data-noscale 标记的装饰动画跳过 */
 function beatAlign(g,scene){
@@ -1100,8 +1116,9 @@ function demoShow(l,s){
  var tb=focusBox([[s[1],s[2]]],150);animateVB(tb);
 }
 
-/* ===== 跟单巡游：跟一块缸体毛坯走完全程（19 站） ===== */
-var TOUR=[
+/* ===== 巡游：范围随导航选择（全厂全线 / 单线），站点由 LINES 动态生成 ===== */
+/* 原跟单叙事按工位 ID 索引：命中沿用文案与工件增量，未命中用工位数据兜底 */
+var NARR=[
  {id:'B1', ph:'机加',t:'毛坯上线 · 基准加工', add:'',     note:'低压铸造铝毛坯辊道上线，先铣出底面/侧面定位基准，全线一装多用。', pt:'铝铸件毛坯'},
  {id:'B2', ph:'机加',t:'缸孔粗镗',           add:'粗镗孔', note:'去除铸造余量，为半精镗与精镗留均匀加工量。', pt:'缸孔粗加工'},
  {id:'B4', ph:'机加',t:'缸孔珩磨',           add:'网纹',   note:'主轴旋转+往复+涨刀三运动叠加，形成交叉贮油网纹，同步充气检测。', pt:'缸孔成形 · 交叉网纹'},
@@ -1122,14 +1139,63 @@ var TOUR=[
  {id:'T1', ph:'终检',t:'冷试',              add:'',      note:'不点火倒拖：装配阻力、油压建立、密封与异响——抓机械装配缺陷的第一道关口。', pt:'冷试通过'},
  {id:'T3', ph:'终检',t:'下线检测',          add:'合格',   note:'测功机模拟负载验证功率扭矩，终检合格证打印、MES 数据封档。', pt:'合格下线'}
 ];
-var tIdx=-1,tTimer=null,tPlaying=false,tSpeed=1;
+var tIdx=-1,tTimer=null,tPlaying=false,tSpeed=1,tourScope='all';
+var NARR_BY_ID={};NARR.forEach(function(x){NARR_BY_ID[x.id]=x;});
+var PH_BY_ZONE={mach:'机加',sub:'分装',assy:'主装',test:'终检'};
+function topicName(id){
+ if(id==='all')return'整机';
+ var l=LINES.filter(function(x){return x.id===id;})[0];
+ return l?l.name.replace(/^[①②③④⑤⑥⑦⑧]\s*/,''):'工件';}
+function buildTour(scope){
+ var lines=scope==='all'?LINES:LINES.filter(function(l){return l.id===scope;});
+ if(!lines.length)lines=LINES;
+ var out=[];
+ lines.forEach(function(l){
+  l.st.forEach(function(s){
+   var m=NARR_BY_ID[s[0]]||{};
+   out.push({id:s[0],line:l.id,ph:m.ph||PH_BY_ZONE[l.zone]||'工位',
+    t:m.t||s[3],add:m.add||'',note:m.note||s[5]||'',pt:m.pt||s[3]});});});
+ return out;}
+var TOUR=buildTour('all');
 function tFind(id){for(var i=0;i<LINES.length;i++){var s=LINES[i].st.filter(function(x){return x[0]===id;})[0];if(s)return [LINES[i],s];}return null;}
 function tEl(g,tag,at,txt){var n=el(tag,at);if(txt!=null)n.textContent=txt;g.appendChild(n);return n;}
 function tDraw(idx){
- var g=document.getElementById('tcSvg'),p={};
+ var g=document.getElementById('tcSvg'),s=TOUR[idx]||{},p={};
  for(var i=0;i<=idx;i++){var a=TOUR[i].add;if(a)p[a]=1;}
  while(g.firstChild)g.removeChild(g.firstChild);
- tDrawInto(g,p);
+ if(tourScope==='all'||s.line==='blk')tDrawInto(g,p);
+ else tDrawLine(g,s,idx);
+}
+/* 单线巡游状态卡：画该线主工件 + 线内进度点，不再永远显示缸体 */
+function tDrawLine(g,s,idx){
+ var l=LINES.filter(function(x){return x.id===s.line;})[0]||LINES[0],col=l.color;
+ var k=l.st.map(function(x){return x[0];}).indexOf(s.id),prog=(k+1)/l.st.length,id=s.line;
+ tEl(g,'rect',{x:8,y:8,width:104,height:5,rx:2.5,fill:col,opacity:.22});
+ tEl(g,'rect',{x:8,y:8,width:(104*prog).toFixed(1),height:5,rx:2.5,fill:col});
+ if(id==='head'||id==='headassy'){
+  tEl(g,'rect',{x:28,y:24,width:64,height:26,rx:3,fill:'#eaf2f8',stroke:col,'stroke-width':1});
+  for(var i=0;i<4;i++){var x=36+i*16;
+   tEl(g,'circle',{cx:x,cy:37,r:3.4,fill:'#fff',stroke:col,'stroke-width':.8});
+   if(id==='headassy')tEl(g,'path',{d:'M'+x+' 32 l0 -7 m-3 3 l6 0',stroke:'#0f6e56','stroke-width':1});}}
+ else if(id==='crank'){
+  tEl(g,'path',{d:'M20 40 L100 40',stroke:col,'stroke-width':3,'stroke-linecap':'round'});
+  [32,52,72,92].forEach(function(x,i){tEl(g,'circle',{cx:x,cy:40+(i%2?7:-7),r:5,fill:'#eaf2f8',stroke:col,'stroke-width':1});});}
+ else if(id==='rodcam'){
+  [40,80].forEach(function(x){tEl(g,'circle',{cx:x,cy:34,r:8,fill:'#eaf2f8',stroke:col,'stroke-width':1});});
+  tEl(g,'path',{d:'M40 42 L58 46 L62 46 L80 42 L80 50 L62 54 L58 54 L40 50 Z',fill:'#eaf2f8',stroke:col,'stroke-width':1});
+  tEl(g,'path',{d:'M30 60 q6 -8 12 0 q6 8 12 0 q6 -8 12 0 q6 8 12 0',fill:'none',stroke:'#ba7517','stroke-width':2});}
+ else if(id==='piston'){
+  tEl(g,'rect',{x:44,y:18,width:32,height:22,rx:2,fill:'#eaf2f8',stroke:col,'stroke-width':1});
+  [22,27,32].forEach(function(y){tEl(g,'path',{d:'M44 '+y+' L76 '+y,stroke:'#0f6e56','stroke-width':.7});});
+  tEl(g,'path',{d:'M60 40 L60 60',stroke:col,'stroke-width':3});}
+ else{
+  tEl(g,'rect',{x:26,y:26,width:66,height:28,rx:2,fill:'#eaf2f8',stroke:col,'stroke-width':1});
+  tEl(g,'rect',{x:26,y:18,width:66,height:8,rx:2,fill:'#dbeadd',stroke:'#0f6e56','stroke-width':1});
+  tEl(g,'path',{d:'M30 50 L88 50',stroke:'#ba7517','stroke-width':1.8});
+  tEl(g,'circle',{cx:98,cy:40,r:7,fill:'#faeeda',stroke:'#ba7517','stroke-width':1.2});
+  if(id==='test')tEl(g,'rect',{x:4,y:28,width:18,height:22,rx:2,fill:'#f6efdd',stroke:'#ba7517','stroke-width':1});}
+ l.st.forEach(function(x,i){var px=10+i*(100/Math.max(1,l.st.length-1));
+  tEl(g,'circle',{cx:px,cy:70,r:i===k?3.2:1.8,fill:i<=k?col:'#dfe6df'});});
 }
 function tPad(n){return n<10?'0'+n:''+n;}
 function tGo(k){
@@ -1140,6 +1206,7 @@ function tGo(k){
  document.getElementById('tcTitle').textContent=s.ph+' · '+s.t;
  document.getElementById('tcParts').textContent='工件：'+s.pt;
  document.getElementById('tcNote').textContent=s.note;
+ document.getElementById('tcLabel').textContent='跟单 · '+topicName(tourScope);
  tDraw(k);
  var tr=document.getElementById('tourTrack');
  [].forEach.call(tr.children,function(c,i){c.classList.toggle('on',i===k);c.classList.toggle('past',i<k);});
@@ -1152,7 +1219,7 @@ function tBeat(){
 function tSchedule(){clearTimeout(tTimer);if(tPlaying)tTimer=setTimeout(function(){tGo(tIdx+1);tSchedule();},tBeat()/tSpeed);}
 function tPlay(){
  document.getElementById('tourBar').hidden=false;
- document.getElementById('tcLabel').textContent='跟单 · 缸体';
+ document.getElementById('tcLabel').textContent='跟单 · '+topicName(tourScope);
  document.getElementById('tourNavBtn').classList.add('on');
  if(tIdx<0)tGo(0);tPlaying=true;document.getElementById('tourPlay').textContent='❚❚';tSchedule();
 }
@@ -1160,7 +1227,7 @@ function tPause(){tPlaying=false;clearTimeout(tTimer);document.getElementById('t
 function tStop(){
  tPause();tIdx=-1;
  document.getElementById('tourBar').hidden=true;
- document.getElementById('tcLabel').textContent='工件状态 · 缸体';document.getElementById('tcCount').textContent='自由浏览';
+ document.getElementById('tcLabel').textContent='工件状态 · '+topicName(tourScope);document.getElementById('tcCount').textContent='自由浏览';
  document.getElementById('tourNavBtn').classList.remove('on');
  panel.hidden=true;clearSel();demoHide();
 }
@@ -1170,8 +1237,19 @@ function tSyncStation(id){
  var k=-1;for(var i=0;i<TOUR.length;i++)if(TOUR[i].id===id){k=i;break;}
  if(k<0)tStop();else{tPause();tGo(k);}
 }
-window.__TOUR__={TOUR:TOUR,go:tGo,play:tPlay,pause:tPause,stop:tStop,enter:tEnter,
- state:function(){return{idx:tIdx,playing:tPlaying,speed:tSpeed};},beat:tBeat};
+function rebuildTourTrack(){
+ var tr=document.getElementById('tourTrack');
+ while(tr.firstChild)tr.removeChild(tr.firstChild);
+ TOUR.forEach(function(s,i){var c=document.createElement('span');c.className='tb-seg';c.title=(i+1)+' '+s.id+' '+s.t;
+  c.addEventListener('click',function(){tPause();tGo(i);});tr.appendChild(c);});}
+function updateTourBtn(){
+ tourNavBtn.title=tourScope==='all'?('按产线顺序走完全厂 '+TOUR.length+' 站'):('只巡游'+topicName(tourScope)+'的 '+TOUR.length+' 站');}
+function setTourScope(scope){
+ tourScope=scope;TOUR=buildTour(scope);tIdx=-1;
+ rebuildTourTrack();updateTourBtn();}
+window.__TOUR__={get TOUR(){return TOUR;},go:tGo,play:tPlay,pause:tPause,stop:tStop,enter:tEnter,
+ state:function(){return{idx:tIdx,playing:tPlaying,speed:tSpeed,scope:tourScope};},beat:tBeat,
+ setScope:setTourScope,scope:function(){return tourScope;}};
 
 /* ===== 顶部导航 ===== */
 var nav=document.getElementById('navbar');
@@ -1179,19 +1257,21 @@ var NAV=[{k:'all',t:'全厂'}].concat(LINES.map(function(l){return{k:l.id,t:l.no
 NAV.forEach(function(n){
  var b=document.createElement('button');b.type='button';b.textContent=n.t;
   b.addEventListener('click',function(){
+  var wasPlaying=tPlaying;
   tStop();
   [].forEach.call(nav.children,function(x){x.classList.remove('on');});b.classList.add('on');
+  setTourScope(n.k);
   if(n.k==='all'){fitAll();panel.hidden=true;clearSel();demoHide();}
-  else runAct('line:'+n.k);});
+  else runAct('line:'+n.k);
+  if(wasPlaying)tEnter();});
  nav.appendChild(b);});
 nav.children[0].classList.add('on');
 var tourNavBtn=document.createElement('button');tourNavBtn.type='button';tourNavBtn.id='tourNavBtn';tourNavBtn.textContent='▶ 跟单巡游';
-tourNavBtn.title='跟一块缸体毛坯走完全程（19 站）';
+tourNavBtn.title='按产线顺序走完全厂 '+TOUR.length+' 站';
 tourNavBtn.addEventListener('click',function(){tPlaying?tPause():tEnter();});
 nav.appendChild(tourNavBtn);
 var tourTrack=document.getElementById('tourTrack');
-TOUR.forEach(function(s,i){var c=document.createElement('span');c.className='tb-seg';c.title=(i+1)+' '+s.id+' '+s.t;
- c.addEventListener('click',function(){tPause();tGo(i);});tourTrack.appendChild(c);});
+rebuildTourTrack();updateTourBtn();
 document.getElementById('tourPlay').addEventListener('click',function(){tPlaying?tPause():tEnter();});
 document.getElementById('tourPrev').addEventListener('click',function(){tPause();tGo(tIdx-1);});
 document.getElementById('tourNext').addEventListener('click',function(){tPause();tGo(tIdx+1);});
@@ -1213,6 +1293,6 @@ function frame(now){
   pc.g.setAttribute('opacity',pc.l.closed?1:Math.max(0,Math.min(1,d/5,(pc.l.len-d)/5)).toFixed(2));});
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
-window.__PLANT__={LINES:LINES,ZONES:ZONES,fitAll:fitAll,showLine:showLine,showStation:showStation,showZone:showZone,focusLine:focusLine,demoShow:demoShow,demoHide:demoHide,DEMO:DEMO,SC:SC,BEAT:BEAT,beatAlign:beatAlign};
+window.__PLANT__={LINES:LINES,ZONES:ZONES,fitAll:fitAll,showLine:showLine,showStation:showStation,showZone:showZone,focusLine:focusLine,demoShow:demoShow,demoHide:demoHide,DEMO:DEMO,SC:SC,BEAT:BEAT,beatAlign:beatAlign,CONTENT:CONTENT,limitBox:limitBox,clampVB:clampVB,getVB:function(){return{x:VB.x,y:VB.y,w:VB.w,h:VB.h};}};
 </script>
 </body></html>
