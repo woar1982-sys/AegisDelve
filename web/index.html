@@ -214,7 +214,6 @@
   body.editing .sort-card{position:absolute;left:6px;top:6px;z-index:6;background:rgba(18,37,34,.84);border-radius:6px;padding:2px}
   .rail .chip{transition:background-color .16s,color .16s,border-color .16s,transform .16s}
   body.editing .rail .chip{cursor:default}
-  body.editing .rail .chip[data-f]:not([data-f="all"])::before{content:'⋮';color:#8fae9f;margin-right:2px;font-size:11px}
 
   @media (max-width:760px){
     .hero{padding:48px 0 16px}
@@ -236,14 +235,18 @@
   .hero p{max-width:none;margin-left:0}
   #works{padding-top:20px}
   #works h2{margin-bottom:0}
-  .index-layout{display:grid;grid-template-columns:198px minmax(0,1fr);gap:34px;padding:30px 0 8px;align-items:start}
+  .index-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:34px;padding:30px 0 8px;align-items:start}
   .rail{position:sticky;top:18px;align-self:start}
   .rail-head{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--dim);padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:12px}
-  .rail .chips{display:flex;flex-direction:column;gap:1px;margin:0}
-  .rail .chip{display:flex;align-items:baseline;gap:8px;width:100%;padding:9px 10px;border-left:2px solid transparent;font-size:13.5px;color:var(--muted);cursor:pointer;transition:background-color .16s,color .16s,border-color .16s;user-select:none}
+  .rail .chips{display:flex;flex-direction:column;gap:3px;margin:0;counter-reset:cat}
+  .rail .chip{display:flex;align-items:center;gap:8px;width:100%;padding:4px 6px;border-radius:4px;font-size:13.5px;color:var(--muted);cursor:pointer;transition:background-color .16s,color .16s;user-select:none}
+  .rail .chip::before{content:'00';flex:none;width:20px;height:20px;border-radius:4px;background:#eef2ed;color:#6a8075;font:11px/20px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
+  .rail .chip[data-f]:not([data-f="all"]){counter-increment:cat}
+  .rail .chip[data-f]:not([data-f="all"])::before{content:counter(cat,decimal-leading-zero)}
   .rail .chip i{margin-left:auto;font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#a9b6ad;font-style:normal}
   .rail .chip:hover{background:#eef3ed;color:var(--teal)}
-  .rail .chip.on{background:var(--paper);border-left-color:var(--teal);color:var(--teal);font-weight:600}
+  .rail .chip.on{background:#eef4f0;color:var(--teal);font-weight:600}
+  .rail .chip.on::before{background:var(--teal);color:#fff}
   .rail .chip.on i{color:var(--teal)}
   .rail-foot{margin-top:18px;padding:13px 10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.8;color:var(--dim)}
   .rail-foot b{display:block;font:600 10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
@@ -271,10 +274,10 @@
   @media(max-width:1060px){
     .index-layout{grid-template-columns:1fr;gap:18px}
     .rail{position:static}
-    .rail .chips{flex-direction:row;flex-wrap:wrap;gap:4px}
-    .rail .chip{border-left:0;border-bottom:2px solid transparent;width:auto;padding:7px 12px}
-    .rail .chip.on{border-bottom-color:var(--teal)}
-    .rail .chip i{margin-left:6px}
+    .rail .chips{flex-direction:row;flex-wrap:wrap;gap:5px}
+    .rail .chip{width:auto;padding:5px 8px;border:1px solid var(--line);border-radius:999px}
+    .rail .chip.on{border-color:#b9d8c9}
+    .rail .chip i{margin-left:4px}
     .rail-foot{display:none}
     .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
@@ -339,18 +342,19 @@
   </section>
 
   <section id="works">
-    <h2>作品 · INDEX　/　按类别归档的十二座实验台</h2>
+    <h2>作品 · INDEX　/　按类别归档的十三座实验台</h2>
     <div class="index-layout" id="cards">
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>12</i></span>
+<span class="chip on" data-f="all">全部目录 <i>13</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="mech">机械设计 <i>01</i></span>
-<span class="chip" data-f="theory">理论力学与材料力学 <i>02</i></span>
+<span class="chip" data-f="theory">工程力学 <i>02</i></span>
 <span class="chip" data-f="mat">材料 <i>01</i></span>
 <span class="chip" data-f="chip">半导体 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>02</i></span>
+<span class="chip" data-f="fuel">燃油汽车 <i>01</i></span>
 <span class="chip" data-f="supply">供应链管理 <i>01</i></span>
 <span class="chip" data-f="water">水利工程 <i>03</i></span>
 </div>
@@ -396,7 +400,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">02 ENTRY</span></div>
+        <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mech" href="/bolt-lab/" data-w="w2">
         <div class="work-cover" style="background:#e8ece5">
@@ -429,36 +433,9 @@
           <div class="work-foot"><span class="seed" data-edit="w2.seed">源于 · 装配线上的第一课</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-        <a class="work" data-cat="mech" href="/ice-engine/" data-w="w13">
-        <div class="work-cover" style="background:#f3efe7">
-          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四冲程内燃机活塞连杆机构示意">
-            <rect width="300" height="220" fill="#f3efe7"/>
-            <rect x="104" y="34" width="92" height="118" fill="none" stroke="#b9a883" stroke-width="2"/>
-            <rect x="120" y="52" width="60" height="46" fill="#d8cbb0" stroke="#9c8a63"/>
-            <rect x="120" y="60" width="60" height="4" fill="#8a7852"/><rect x="120" y="68" width="60" height="4" fill="#8a7852"/>
-            <rect x="150" y="98" width="7" height="52" fill="#7c6a48"/>
-            <circle cx="153.5" cy="152" r="6" fill="#6b5a3d"/>
-            <line x1="153.5" y1="152" x2="122" y2="192" stroke="#5f5238" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="120" cy="196" r="17" fill="none" stroke="#5f5238" stroke-width="9"/>
-            <circle cx="120" cy="196" r="5" fill="#5f5238"/>
-            <circle cx="120" cy="179" r="6" fill="#8a7852"/>
-            <path d="M232 44 a16 16 0 1 0 .1 0" fill="none" stroke="#c9693a" stroke-width="2.5"/>
-            <text x="232" y="70" font-size="11" fill="#c9693a" text-anchor="middle">720°</text>
-            <text x="20" y="206" font-size="9.5" fill="#8a7852" letter-spacing="1">4-STROKE · 2D ⇄ 3D</text>
-          </svg>
-          <span class="cat" data-edit="w13.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">机械设计 · 专业</span>
-        </div>
-        <div class="work-body">
-          <div class="work-meta" data-edit="w13.meta">No.13 · Mechanical</div>
-          <h3 data-edit="w13.title">四冲程内燃机 · 二维三维联动解剖台</h3>
-          <p class="lead" data-edit="w13.lead">同一个曲轴转角驱动三维剖视与二维相位图，把活塞运动、气门开闭、缸压变化与净转矩放在同一瞬间对照。</p>
-          <p class="story" data-edit="w13.story">内燃机是把往复变成旋转最经典的机构。我想做的不是一段漂亮的动画，而是让三维的空间姿态和二维的力学曲线共用同一个曲轴转角——拖一个角度，两边一起动。压力最大时转矩并非最大，这种错位只有把两张图放在一起才看得见。从机械专业走到供应链，这台发动机是我对"机构如何输出功"最朴素的一次回望。</p>
-          <div class="work-foot"><span class="seed" data-edit="w13.seed">源于 · 把往复变成旋转</span><span class="go">进入实验室 →</span></div>
-        </div>
-      </a>
         
         </div>
-        <div class="cat-band" id="cat-theory"><span class="no">03</span><span class="zh">理论力学与材料力学</span><span class="en">MECHANICS & MATERIALS</span><span class="num">02 ENTRY</span></div>
+        <div class="cat-band" id="cat-theory"><span class="no">03</span><span class="zh">工程力学</span><span class="en">ENGINEERING MECHANICS</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="theory" href="/tensile-lab/" data-w="w8">
         <div class="work-cover" style="background:#eef1ea">
@@ -679,7 +656,37 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-supply"><span class="no">07</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">01 ENTRY</span></div>
+        <div class="cat-band" id="cat-fuel"><span class="no">07</span><span class="zh">燃油汽车</span><span class="en">FUEL VEHICLE</span><span class="num">01 ENTRY</span></div>
+        <div class="grid3">
+        <a class="work" data-cat="fuel" href="/ice-engine/" data-w="w13">
+        <div class="work-cover" style="background:#f3efe7">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四冲程内燃机活塞连杆机构示意">
+            <rect width="300" height="220" fill="#f3efe7"/>
+            <rect x="104" y="34" width="92" height="118" fill="none" stroke="#b9a883" stroke-width="2"/>
+            <rect x="120" y="52" width="60" height="46" fill="#d8cbb0" stroke="#9c8a63"/>
+            <rect x="120" y="60" width="60" height="4" fill="#8a7852"/><rect x="120" y="68" width="60" height="4" fill="#8a7852"/>
+            <rect x="150" y="98" width="7" height="52" fill="#7c6a48"/>
+            <circle cx="153.5" cy="152" r="6" fill="#6b5a3d"/>
+            <line x1="153.5" y1="152" x2="122" y2="192" stroke="#5f5238" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="120" cy="196" r="17" fill="none" stroke="#5f5238" stroke-width="9"/>
+            <circle cx="120" cy="196" r="5" fill="#5f5238"/>
+            <circle cx="120" cy="179" r="6" fill="#8a7852"/>
+            <path d="M232 44 a16 16 0 1 0 .1 0" fill="none" stroke="#c9693a" stroke-width="2.5"/>
+            <text x="232" y="70" font-size="11" fill="#c9693a" text-anchor="middle">720°</text>
+            <text x="20" y="206" font-size="9.5" fill="#8a7852" letter-spacing="1">4-STROKE · 2D ⇄ 3D</text>
+          </svg>
+          <span class="cat" data-edit="w13.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">燃油汽车 · 专业</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w13.meta">No.13 · ICE Engine</div>
+          <h3 data-edit="w13.title">四冲程内燃机 · 二维三维联动解剖台</h3>
+          <p class="lead" data-edit="w13.lead">同一个曲轴转角驱动三维剖视与二维相位图，把活塞运动、气门开闭、缸压变化与净转矩放在同一瞬间对照。</p>
+          <p class="story" data-edit="w13.story">内燃机是把往复变成旋转最经典的机构。我想做的不是一段漂亮的动画，而是让三维的空间姿态和二维的力学曲线共用同一个曲轴转角——拖一个角度，两边一起动。压力最大时转矩并非最大，这种错位只有把两张图放在一起才看得见。从机械专业走到供应链，这台发动机是我对"机构如何输出功"最朴素的一次回望。</p>
+          <div class="work-foot"><span class="seed" data-edit="w13.seed">源于 · 把往复变成旋转</span><span class="go">进入实验室 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-supply"><span class="no">08</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="supply" href="/supply-chain/" data-w="w12">
         <div class="work-cover" style="background:#f4f7f2">
@@ -715,7 +722,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-water"><span class="no">08</span><span class="zh">水利工程</span><span class="en">HYDRAULICS</span><span class="num">03 ENTRY</span></div>
+        <div class="cat-band" id="cat-water"><span class="no">09</span><span class="zh">水利工程</span><span class="en">HYDRAULICS</span><span class="num">03 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="water" href="/dujiangyan/" data-w="w3">
         <div class="work-cover" style="background:#edf0e8">
@@ -938,14 +945,15 @@
 var AegisOrder=(function(){
   var KEY='__order';
   var DEF={
-    cats:['aero','mech','theory','mat','chip','ev','supply','water'],
+    cats:['aero','mech','theory','mat','chip','ev','fuel','supply','water'],
     cards:{
       aero:['w1'],
-      mech:['w2','w13'],
+      mech:['w2'],
       theory:['w8','w9'],
       mat:['w4'],
       chip:['w7'],
       ev:['w10','w11'],
+      fuel:['w13'],
       supply:['w12'],
       water:['w3','w5','w6']
     }
@@ -957,7 +965,16 @@ var AegisOrder=(function(){
     if(o&&Array.isArray(o.cats)){
       for(i=0;i<o.cats.length;i++){k=o.cats[i];if(d.cards.hasOwnProperty(k)&&!seen[k]){seen[k]=1;out.cats.push(k);}}
     }
-    for(i=0;i<d.cats.length;i++){if(!seen[d.cats[i]])out.cats.push(d.cats[i]);}
+    /* 新增分类按默认相对位置插入：优先紧跟默认前一项，保证「燃油汽车」始终在「新能源汽车」之后 */
+    for(i=0;i<d.cats.length;i++){
+      if(seen[d.cats[i]])continue;
+      var pos=-1,j;
+      for(j=i-1;j>=0;j--){if(seen[d.cats[j]]){pos=out.cats.indexOf(d.cats[j])+1;break;}}
+      if(pos<0){for(j=i+1;j<d.cats.length;j++){if(seen[d.cats[j]]){pos=out.cats.indexOf(d.cats[j]);break;}}}
+      if(pos<0)pos=out.cats.length;
+      out.cats.splice(pos,0,d.cats[i]);
+      seen[d.cats[i]]=1;
+    }
     for(k in d.cards){
       if(!d.cards.hasOwnProperty(k))continue;
       var src=(o&&o.cards&&Array.isArray(o.cards[k]))?o.cards[k]:[],s2={},lst=[],j,id;
