@@ -1,0 +1,356 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>轴系与轴承 · 从轴结构设计到寿命计算</title><link rel="canonical" href="https://aegisdelve.com/shaft-bearing/"><style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--orange:#cb7136;--purple:#8271a1;--red:#a34e3e;--blue:#2a6389;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font);-webkit-font-smoothing:antialiased}button,select,input{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 11px;min-height:35px}button:hover{background:var(--light)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}button.primary:hover{background:var(--teal-dark)}button.on{background:var(--teal);border-color:var(--teal);color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0c98a;outline-offset:2px}a{color:var(--teal)}
+.app-header{max-width:1700px;margin:auto;padding:22px 26px 16px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}h1{font-family:serif;font-size:30px;line-height:1.3;margin:6px 0 5px}.sub{color:var(--muted);font-size:12.5px;max-width:900px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--teal);background:var(--light);margin-left:6px}
+nav.tabs{max-width:1700px;margin:auto;padding:0 26px;display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 15px;min-height:0}nav.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+main{max-width:1700px;margin:auto;padding:18px 26px 50px}.tab-panel{display:none}.tab-panel.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.panel h2{font-size:15px;margin:0 0 11px}.panel h2 .num{font-size:11px;color:var(--teal);letter-spacing:1px;margin-right:7px}.panel h3{font-size:13.5px;margin:0 0 7px}.hint{color:var(--muted);font-size:11.5px}.notice{background:#fbf4e8;border:1px solid #eddfc4;color:#715a2e;border-radius:8px;padding:9px 11px;font-size:11.5px}.danger{background:#fbeeee;border:1px solid #e6c4c0;color:#8a3b32;border-radius:8px;padding:9px 11px;font-size:11.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stack{display:flex;flex-direction:column;gap:14px}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid var(--line);border-radius:9px}figcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f7f3;color:var(--teal-dark);font-weight:600;white-space:nowrap}tbody tr:nth-child(even){background:#fafcf9}.scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:9px}.scroll table{border:0}.scroll th{position:sticky;top:0;z-index:2}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}label{display:block;font-size:11.5px;color:var(--muted)}select,input[type=number]{border:1px solid #d1ddd5;border-radius:7px;background:#fbfcfa;color:var(--ink);padding:6px 9px;min-height:34px;width:100%;margin-top:3px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-top:11px}.readout{background:#f7faf6;border:1px solid var(--line);border-radius:9px;padding:8px 10px}.readout .k{font-size:10.5px;color:var(--muted)}.readout .v{font-size:18px;font-variant-numeric:tabular-nums;font-weight:650;margin-top:2px;color:var(--teal-dark)}.readout .u{font-size:10px;color:var(--muted);font-weight:400}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8f5;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12px}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0;background:var(--light);color:var(--teal-dark);border:1px solid #cfe3d7}.pill.r{background:#fbeeee;color:#8a3b32;border-color:#e6c4c0}.pill.o{background:#fbf4e8;color:#80581f;border-color:#eddfc4}.pill.b{background:#eef4fa;color:#1e5175;border-color:#d5e3ee}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfdfb}.card b{color:var(--teal-dark)}.card .t{font-weight:650;margin-bottom:5px}.card p{margin:5px 0;font-size:12.5px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.seg button{font-size:11.5px;padding:5px 9px;min-height:0}
+footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18px 26px 30px;color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.grid3,.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.app-header{padding:18px 16px 14px}h1{font-size:24px}nav.tabs{padding:0 10px}nav.tabs button{padding:9px 10px;font-size:12px}main{padding:14px 12px 36px}.grid3,.grid4{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="app-header">
+  <div class="eyebrow">AEGISDELVE · 机械设计概念图鉴</div>
+  <h1>轴系与轴承<span class="badge">轴结构 · 轴承选型 · L10 寿命 · 配合</span></h1>
+  <p class="sub">齿轮造出来要装在轴上，轴要靠轴承支撑在箱体里——这是传动链的"最后一公里"。这里讲轴的结构设计（零件怎么定位、力怎么传）、轴承怎么选、寿命怎么算，以及轴颈与轴承的配合为什么跟精度页的 tolerance 直接相关。</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="p1" class="active">01 轴的分类与结构</button><button data-tab="p2">02 轴上零件定位</button><button data-tab="p3">03 轴承类型与代号</button><button data-tab="p4">04 寿命计算</button><button data-tab="p5">05 配合与装拆</button><button data-tab="p6">06 设计流程与自检</button>
+</nav>
+<main>
+
+<!-- ============ 01 轴的分类 ============ -->
+<section class="tab-panel active" id="p1">
+  <div class="grid2">
+    <div class="panel"><h2><span class="num">01</span>轴按承载分三类</h2>
+      <table><thead><tr><th>类型</th><th>承受载荷</th><th>典型例子</th></tr></thead><tbody>
+        <tr><td>心轴</td><td>只受弯矩，不传扭矩</td><td>铁路车辆轴、滑轮轴</td></tr>
+        <tr><td>传动轴</td><td>主要受扭矩，不受/小弯矩</td><td>汽车传动轴、万向联轴轴</td></tr>
+        <tr><td>转轴</td><td>同时受弯矩和扭矩</td><td>减速器齿轮轴、电机轴（最常见）</td></tr>
+      </tbody></table>
+      <p class="notice" style="margin-top:9px">轴的材料常用 45 钢（调质），重要轴用 40Cr 等合金钢。钢轴比铸铁轴应用广，因为强度高、可锻轧、可热处理强化。</p>
+      <h3 style="margin-top:12px">设计要解决的三件事</h3>
+      <div class="pill">① 结构：各段直径长度怎么定</div><div class="pill">② 强度：弯扭合成是否够</div><div class="pill">③ 刚度：挠度/偏转角是否超限</div>
+    </div>
+    <figure class="panel"><h2><span class="num">01</span>阶梯轴的解剖</h2>
+      <svg id="shaftAnatomy" viewBox="0 0 560 320" role="img" aria-label="阶梯轴各段名称与轴上零件示意"></svg>
+      <figcaption>轴做成阶梯形是为了：便于零件装拆定位、让不同段落各司其职（轴颈装轴承、轴头装轮毂、轴身连接）。轴肩圆角处是应力集中点，圆角半径不能太小。</figcaption>
+    </figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">01</span>轴的强度：弯扭合成</h2>
+    <div class="grid2">
+      <div><p style="font-size:12.5px">转轴同时承受弯曲应力 σ 和扭转切应力 τ，按第三强度理论折算：</p>
+        <p class="formula" style="display:inline-block;margin:6px 0">σ_ca = √(σ² + 4τ²) = M_ca / W ≤ [σ]</p>
+        <p style="font-size:12.5px">其中 <span class="formula">M_ca = √(M² + (αT)²)</span> 是计算弯矩，α 是把扭矩折合成当量弯矩的系数（对称循环弯曲 α≈1，脉动 α≈0.6，静载 α≈0.3）。W 是抗弯截面系数，圆轴 <span class="formula">W ≈ 0.1d³</span>。</p>
+      </div>
+      <figure><svg viewBox="0 0 500 250" role="img" aria-label="轴上弯矩图与扭矩图示意">
+        <text x="18" y="24" font-size="12.5" fill="#243b33" font-weight="700">弯矩图 M 与扭矩图 T（示意）</text>
+        <line x1="40" y1="100" x2="460" y2="100" stroke="#243b33" stroke-width="1"/>
+        <path d="M40 100 L110 55 L200 80 L300 50 L400 90 L460 100" fill="none" stroke="#15715c" stroke-width="2"/>
+        <text x="46" y="48" font-size="11" fill="#0b4e3e">弯矩 M 峰值在齿轮跨中</text>
+        <line x1="40" y1="200" x2="460" y2="200" stroke="#243b33" stroke-width="1"/>
+        <path d="M110 200 L110 170 L380 170 L380 200" fill="none" stroke="#a34e3e" stroke-width="2"/>
+        <text x="180" y="163" font-size="11" fill="#8a3b32">扭矩 T 只在传扭段存在</text>
+        <text x="40" y="240" font-size="11" fill="#708278">两图叠加 → 危险截面通常在轴肩或齿轮安装处</text>
+      </svg></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 零件定位 ============ -->
+<section class="tab-panel" id="p2">
+  <div class="panel"><h2><span class="num">02</span>轴上零件怎么固定</h2>
+    <div class="grid2">
+      <div><h3>轴向定位（防止沿轴窜动）</h3>
+        <table><thead><tr><th>方式</th><th>特点</th><th>应用</th></tr></thead><tbody>
+          <tr><td>轴肩 / 轴环</td><td>简单可靠，能承受较大轴向力</td><td>最常用</td></tr>
+          <tr><td>套筒</td><td>不削弱轴，可作轴向间隔</td><td>两零件间距小</td></tr>
+          <tr><td>圆螺母 + 止动垫圈</td><td>可调整，承载大</td><td>轴承固定、重载</td></tr>
+          <tr><td>弹性挡圈</td><td>结构紧凑，承载小</td><td>轻载定位</td></tr>
+          <tr><td>轴端挡圈</td><td>用于轴端零件</td><td>联轴器、带轮</td></tr>
+        </tbody></table>
+      </div>
+      <div><h3>周向定位（防止相对转动）</h3>
+        <table><thead><tr><th>方式</th><th>特点</th><th>应用</th></tr></thead><tbody>
+          <tr><td>键（平键 / 半圆键）</td><td>结构简单，装拆方便</td><td>齿轮、带轮与轴</td></tr>
+          <tr><td>花键</td><td>承载大，对中好</td><td>汽车、机床主轴</td></tr>
+          <tr><td>销</td><td>兼作定位与传力</td><td>轻载、定位件</td></tr>
+          <tr><td>过盈配合</td><td>无键，靠摩擦传扭</td><td>铁道车轮、大型齿轮</td></tr>
+        </tbody></table>
+        <p class="hint" style="margin-top:8px">普通平键靠两侧面传扭，顶面留间隙，标注 <span class="formula">b×h×L</span>（如 12×8×50）。键的截面按轴径查标准，长度按轮毂长度定。</p>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">02</span>轴系结构设计的常见错误</h2>
+    <figure><svg id="shaftErrors" viewBox="0 0 1120 340" role="img" aria-label="轴系结构设计正误对比"></svg></figure>
+    <figcaption>轴系结构图是机械设计的基本功。上图列出典型错误：轴肩过高（轴承无法拆卸）、缺少退刀槽（零件贴不到位）、键槽过长（应力集中）、端盖无调整垫片（轴承游隙不可调）等。</figcaption>
+  </div>
+</section>
+
+<!-- ============ 03 轴承类型 ============ -->
+<section class="tab-panel" id="p3">
+  <div class="panel"><h2><span class="num">03</span>滚动轴承类型全览</h2>
+    <div class="scroll"><table><thead><tr><th>类型</th><th>代号</th><th>承载方向</th><th>特点</th><th>典型应用</th></tr></thead><tbody>
+      <tr><td>深沟球轴承</td><td>6</td><td>径向 + 少量轴向</td><td>摩擦小、极限转速高、最便宜</td><td>电机、减速器、泵（最常见）</td></tr>
+      <tr><td>调心球轴承</td><td>1</td><td>径向 + 少量轴向</td><td>自动调心，容许轴线偏斜</td><td>长轴、挠性轴</td></tr>
+      <tr><td>圆柱滚子轴承</td><td>N / NU</td><td>纯径向</td><td>径向承载大，不能承受轴向力</td><td>大型电机、轧机</td></tr>
+      <tr><td>调心滚子轴承</td><td>2</td><td>径向 + 少量轴向</td><td>承载大且能调心</td><td>重型机械</td></tr>
+      <tr><td>角接触球轴承</td><td>7</td><td>径向 + 单向轴向</td><td>成对使用，可承受双向轴向力</td><td>机床主轴、精密传动</td></tr>
+      <tr><td>圆锥滚子轴承</td><td>3</td><td>径向 + 单向轴向</td><td>承载大，成对使用，游隙可调</td><td>汽车轮毂、重载减速器</td></tr>
+      <tr><td>推力球轴承</td><td>5</td><td>单向轴向</td><td>只能承受轴向载荷</td><td>立式泵、起重机吊钩</td></tr>
+      <tr><td>滚针轴承</td><td>NA / RNA</td><td>纯径向</td><td>径向尺寸小、承载大</td><td>连杆、行星齿轮</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="panel"><h2><span class="num">03</span>轴承代号怎么读</h2>
+      <svg id="codeSvg" viewBox="0 0 560 250" role="img" aria-label="6208 轴承代号各位含义拆解"></svg>
+      <table style="margin-top:8px"><thead><tr><th>内径代号</th><th>00</th><th>01</th><th>02</th><th>03</th><th>04~96</th></tr></thead><tbody><tr><td>内径(mm)</td><td>10</td><td>12</td><td>15</td><td>17</td><td>代号×5</td></tr></tbody></table>
+      <p class="hint" style="margin-top:7px">基本代号 = 类型代号 + 尺寸系列（宽度+直径）+ 内径代号。后置代号如 C3（游隙 3 组）、ZZ（双面防尘盖）、P6（公差等级 6 级）。</p>
+    </div>
+    <div class="panel"><h2><span class="num">03</span>滚动 vs 滑动</h2>
+      <table><thead><tr><th>对比项</th><th>滚动轴承</th><th>滑动轴承</th></tr></thead><tbody>
+        <tr><td>摩擦系数</td><td>小（0.001~0.01）</td><td>大（液体润滑时很小）</td></tr>
+        <tr><td>起动灵敏</td><td>好</td><td>差</td></tr>
+        <tr><td>径向尺寸</td><td>较大</td><td>小</td></tr>
+        <tr><td>承载能力</td><td>一般</td><td>大，抗冲击好</td></tr>
+        <tr><td>转速</td><td>高</td><td>液体动压可极高</td></tr>
+        <tr><td>典型应用</td><td>通用机械</td><td>汽轮机、大型发电机、重载低速</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 寿命计算 ============ -->
+<section class="tab-panel" id="p4">
+  <div class="panel"><h2><span class="num">04</span>L10 寿命计算器</h2>
+    <p class="hint">基本额定寿命 L10 指一批相同轴承中 90% 能达到或超过的寿命（以 100 万转为单位）。改参数，结果实时算。</p>
+    <div class="ctrl" style="margin-top:11px">
+      <label>轴承类型<select id="bType"><option value="ball">深沟球轴承（ε=3）</option><option value="roller">滚子轴承（ε=10/3）</option></select></label>
+      <label>额定动载荷 C（kN）<input type="number" id="bC" value="32.5" min="0.1" step="0.5"></label>
+      <label>径向载荷 Fr（kN）<input type="number" id="bFr" value="3" min="0.01" step="0.1"></label>
+      <label>轴向载荷 Fa（kN）<input type="number" id="bFa" value="0" min="0" step="0.1"></label>
+      <label>转速 n（r/min）<input type="number" id="bN" value="1450" min="1" step="50"></label>
+      <label>可靠性要求<select id="bRel"><option value="1">90%（a₁=1.00）</option><option value="0.62">95%（a₁=0.62）</option><option value="0.37">98%（a₁=0.37）</option><option value="0.25">99%（a₁=0.25）</option></select></label>
+    </div>
+    <div class="readouts" id="bRead"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><table><thead><tr><th>应用场合</th><th>推荐 L10h（小时）</th></tr></thead><tbody>
+        <tr><td>不经常使用的仪器</td><td>300 ~ 3,000</td></tr>
+        <tr><td>短期/间歇使用</td><td>3,000 ~ 8,000</td></tr>
+        <tr><td>每天 8 小时工作</td><td>8,000 ~ 12,000</td></tr>
+        <tr><td>24 小时连续运转</td><td>20,000 ~ 40,000</td></tr>
+        <tr><td>高可靠性要求</td><td>40,000 ~ 60,000</td></tr>
+      </tbody></table></div>
+      <div class="stack">
+        <div class="card"><div class="t">立方律的残酷</div><p>球轴承 ε=3，载荷减半 → 寿命 ×8；载荷加倍 → 寿命降到 1/8。所以对寿命不满意时，增大轴承（提高 C）往往比改善润滑立竿见影。</p></div>
+        <div class="notice">L10 是统计值：同一批轴承寿命可差数倍，中位寿命 L50 约为 L10 的 4~5 倍。不能用 L10 当固定更换周期，也不能保证单个轴承一定能跑到这个小时数。</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">04</span>寿命公式链</h2>
+    <figure><svg viewBox="0 0 1100 210" role="img" aria-label="从载荷到小时寿命的计算流程">
+      <g id="lifeChain"></g>
+    </svg></figure>
+  </div>
+</section>
+
+<!-- ============ 05 配合 ============ -->
+<section class="tab-panel" id="p5">
+  <div class="grid2">
+    <div class="panel"><h2><span class="num">05</span>轴承配合：套圈受什么载荷</h2>
+      <p style="font-size:12.5px">配合松紧取决于套圈所受载荷是"循环载荷"还是"点载荷"，而不是载荷大小。这是轴承配合最容易搞反的地方。</p>
+      <table style="margin-top:9px"><thead><tr><th>部位</th><th>套圈状态</th><th>载荷类型</th><th>推荐配合</th></tr></thead><tbody>
+        <tr><td>内圈与轴</td><td>内圈旋转</td><td>循环载荷</td><td>js5 / k5 / m5 / n5（紧）</td></tr>
+        <tr><td>内圈与轴</td><td>内圈不转</td><td>点载荷</td><td>g5 / h5 / j5（松）</td></tr>
+        <tr><td>外圈与座孔</td><td>外圈旋转</td><td>循环载荷</td><td>H6 / J6 / K6 / M6（紧）</td></tr>
+        <tr><td>外圈与座孔</td><td>外圈不转</td><td>点载荷</td><td>H7 / G7（松）</td></tr>
+      </tbody></table>
+      <div class="notice" style="margin-top:9px">记忆法：<b>循环载荷要紧配合</b>（防止套圈在配合面上打滑磨损），<b>点载荷可松配合</b>（便于装拆、允许轴向游动）。与精度页的 H7/k6 过渡配合逻辑一脉相承。</div>
+    </div>
+    <figure class="panel"><h2><span class="num">05</span>内圈旋转 vs 外圈旋转</h2>
+      <svg id="fitSvg" viewBox="0 0 540 320" role="img" aria-label="内圈旋转与外圈旋转时套圈载荷类型对比"></svg>
+      <figcaption>内圈随轴旋转时，固定方向的外力相对内圈是循环载荷（每点都受力），相对外圈是点载荷（只有固定区域受力）——所以内圈要紧、外圈可松。</figcaption>
+    </figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">05</span>装拆与游隙</h2>
+    <div class="grid3">
+      <div class="card"><div class="t">加热安装</div><p>大型轴承内圈用感应加热器加热至 80~100℃ 后热装，避免暴力敲击损伤滚道。</p></div>
+      <div class="card"><div class="t">均匀施力</div><p>压装力必须作用在紧配合的套圈上，通过套筒均匀传递，不能通过滚动体传力。</p></div>
+      <div class="card"><div class="t">游隙调整</div><p>角接触/圆锥滚子轴承需调整预紧：过紧发热烧坏，过松振动噪声。用端盖垫片或圆螺母调整。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 流程 ============ -->
+<section class="tab-panel" id="p6">
+  <div class="panel"><h2><span class="num">06</span>轴系设计流程</h2>
+    <figure><svg viewBox="0 0 1100 230" role="img" aria-label="轴系设计从选材料到校核的流程">
+      <g id="designFlow"></g>
+    </svg></figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>出图自检清单</h2>
+    <div class="grid3" id="shaftCheck"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>依据与边界</h2>
+    <p style="font-size:12.5px">本页轴承代号按 GB/T 272，寿命公式与可靠性系数按 ISO 281（L10=(C/P)^ε，球 ε=3、滚子 ε=10/3，L10h=10⁶/(60n)·(C/P)^ε）。当量载荷 P=XFr+YFa 的 X/Y 系数需按具体轴承型号查样本；此处计算器采用纯径向近似与简化的轴向系数，用于建立量级直觉，选型请以轴承厂商样本为准。轴的弯扭合成强度按第三强度理论的常用工程简化式。</p>
+    <div class="pill">GB/T 272</div><div class="pill">ISO 281</div><div class="pill">L10 = (C/P)^ε</div><div class="pill">ε = 3 / 10/3</div><div class="pill">σ_ca = M_ca/W</div>
+  </div>
+</section>
+
+</main>
+<footer><span>AegisDelve · 机械设计概念图鉴</span><span>轴系与轴承 · 轴结构 / 定位 / 选型 / 寿命</span></footer>
+<script>
+function $(id){return document.getElementById(id);}
+function initTabs(){var b=document.querySelectorAll('#tabs button');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){var p=this.dataset.tab;for(var j=0;j<b.length;j++)b[j].classList.remove('active');this.classList.add('active');var s=document.querySelectorAll('.tab-panel');for(var j=0;j<s.length;j++)s[j].classList.toggle('active',s[j].id===p);});}
+var NS='http://www.w3.org/2000/svg';
+function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function txt(p,x,y,s,a){a=a||{};a.x=x;a.y=y;var e=el(p,'text',a);e.textContent=s;return e;}
+/* 轴解剖 */
+function drawShaft(){
+ var s=$('shaftAnatomy');if(!s)return;
+ var segs=[[60,90,70,'轴颈','装轴承'],[130,90,50,'轴肩','轴向定位'],[180,90,150,'齿轮轴段','装齿轮'],[330,90,60,'轴身','连接'],[390,90,70,'轴颈','装轴承']];
+ segs.forEach(function(g,i){
+  var h=[26,38,46,32,26][i],y=90-h/2;
+  el(s,'rect',{x:g[0],y:y,width:g[2],height:h,rx:3,fill:i===2?'#d6ecdf':'#eaf4ed',stroke:'#15715c','stroke-width':1.4});
+  txt(s,g[0]+g[2]/2,y+h/2+4,g[1],{'text-anchor':'middle','font-size':12,fill:'#0b4e3e','font-weight':600});
+  txt(s,g[0]+g[2]/2,150,g[3],{'text-anchor':'middle','font-size':10.5,fill:'#708278'});
+ });
+ /* 圆角标注 */
+ el(s,'path',{d:'M180 67 q-8 0 -8 -8',fill:'none',stroke:'#a34e3e','stroke-width':1.5});
+ txt(s,196,50,'轴肩圆角 r（应力集中）',{'font-size':11,fill:'#8a3b32'});
+ txt(s,24,30,'阶梯轴：轴颈装轴承，轴头装轮毂，轴身连接',{'font-size':12.5,fill:'#243b33','font-weight':700});
+ txt(s,24,290,'设计要点：各段直径满足强度；轴肩高度低于轴承内圈端面；留退刀槽与圆角',{'font-size':11.5,fill:'#708278'});
+}
+/* 轴系错误 */
+function drawErrors(){
+ var s=$('shaftErrors');if(!s)return;
+ var cases=[
+  ['① 轴肩过高','轴承内圈无法拆卸','#a34e3e'],
+  ['② 无退刀槽','零件贴不到轴肩','#cb7136'],
+  ['③ 键槽过长','应力集中、强度下降','#8271a1'],
+  ['④ 无调整垫片','轴承游隙不可调','#2a6389']
+ ];
+ cases.forEach(function(c,i){
+  var x=40+i*275,y=50;
+  el(s,'rect',{x:x,y:y,width:250,height:180,rx:9,fill:'#fbfcfa',stroke:c[2],'stroke-width':1.2});
+  txt(s,x+125,y+30,c[0],{'text-anchor':'middle','font-size':13,fill:c[2],'font-weight':700});
+  /* 简图 */
+  el(s,'rect',{x:x+30,y:y+80,width:190,height:22,rx:2,fill:'#e8f0ea',stroke:'#708278','stroke-width':1});
+  el(s,'rect',{x:x+55,y:y+62,width:36,height:58,rx:2,fill:'none',stroke:c[2],'stroke-width':2});
+  el(s,'rect',{x:x+160,y:y+62,width:36,height:58,rx:2,fill:'none',stroke:c[2],'stroke-width':2});
+  txt(s,x+125,y+140,c[1],{'text-anchor':'middle','font-size':11.5,fill:'#708278'});
+ });
+ txt(s,40,265,'错误的结构会让轴承拆不下来、零件装不到位、强度打折扣——轴系结构图是设计基本功',{'font-size':12,fill:'#243b33'});
+}
+/* 轴承代号 */
+function drawCode(){
+ var s=$('codeSvg');if(!s)return;
+ var parts=[['6','类型：深沟球轴承',60,'#15715c'],['2','尺寸系列：直径系列2',150,'#2a6389'],['08','内径：08×5=40 mm',250,'#a34e3e']];
+ parts.forEach(function(p,i){
+  el(s,'rect',{x:p[1],y:70,width:i===2?70:52,height:52,rx:7,fill:'#eaf4ed',stroke:p[3],'stroke-width':1.5});
+  txt(s,p[1]+(i===2?35:26),104,p[0],{'text-anchor':'middle','font-size':22,fill:p[3],'font-weight':700});
+  txt(s,p[1]+(i===2?35:26),150,p[2],{'text-anchor':'middle','font-size':11.5,fill:p[3]});
+ });
+ txt(s,28,36,'6208 深沟球轴承代号拆解',{'font-size':13,fill:'#243b33','font-weight':700});
+ txt(s,28,200,'基本代号 = 类型代号 + 尺寸系列代号 + 内径代号',{'font-size':12,fill:'#708278'});
+ txt(s,28,224,'后置代号：C3=游隙3组，ZZ=双防尘盖，P6=公差6级',{'font-size':11.5,fill:'#708278'});
+}
+/* 寿命公式链 */
+function drawChain(){
+ var s=$('lifeChain');if(!s)return;
+ var steps=[
+  ['① 求当量载荷','P = X·Fr + Y·Fa','纯径向时 P = Fr'],
+  ['② 算寿命转数','L10 = (C/P)^ε','球 ε=3 / 滚子 10/3'],
+  ['③ 换算小时','L10h = 10⁶L10/(60n)','n 为转速 r/min'],
+  ['④ 可靠性修正','Lnm = a₁·L10','90%→1, 99%→0.25']
+ ];
+ steps.forEach(function(st,i){
+  var x=30+i*265;
+  el(s,'rect',{x:x,y:40,width:240,height:110,rx:10,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.2});
+  txt(s,x+120,66,st[0],{'text-anchor':'middle','font-size':13,fill:'#0b4e3e','font-weight':700});
+  txt(s,x+120,94,st[1],{'text-anchor':'middle','font-size':13,fill:'#243b33'});
+  txt(s,x+120,120,st[2],{'text-anchor':'middle','font-size':11,fill:'#708278'});
+  if(i<3){el(s,'path',{d:'M'+(x+244)+' 95 L'+(x+261)+' 95',stroke:'#a34e3e','stroke-width':1.6});el(s,'path',{d:'M'+(x+256)+' 90 L'+(x+262)+' 95 L'+(x+256)+' 100',fill:'none',stroke:'#a34e3e','stroke-width':1.6});}
+ });
+ txt(s,30,190,'关键：载荷 P 进入三次方，C 越大寿命越长；L10 是 90% 可靠度的统计值',{'font-size':12,fill:'#708278'});
+}
+/* 配合示意 */
+function drawFit(){
+ var s=$('fitSvg');if(!s)return;
+ [[135,'内圈旋转','#a34e3e','内圈：循环载荷 → 紧配合','外圈：点载荷 → 可松'],[400,'外圈旋转','#2a6389','外圈：循环载荷 → 紧配合','内圈：点载荷 → 可松']].forEach(function(c){
+  var cx=c[0],cy=135;
+  el(s,'circle',{cx:cx,cy:cy,r:62,fill:'#fbfcfa',stroke:'#708278','stroke-width':1.2});
+  el(s,'circle',{cx:cx,cy:cy,r:46,fill:'none',stroke:c[2],'stroke-width':3});
+  el(s,'circle',{cx:cx,cy:cy,r:20,fill:'#eaf4ed',stroke:'#15715c','stroke-width':2});
+  for(var k=0;k<8;k++){var a=k*Math.PI/4;el(s,'circle',{cx:cx+53*Math.cos(a),cy:cy+53*Math.sin(a),r:4,fill:c[2]});}
+  txt(s,cx,cy+5,c[1],{'text-anchor':'middle','font-size':11.5,fill:c[2],'font-weight':600});
+  txt(s,cx,235,c[3],{'text-anchor':'middle','font-size':11,fill:c[2]});
+  txt(s,cx,255,c[4],{'text-anchor':'middle','font-size':11,fill:c[2]});
+ });
+ txt(s,20,30,'判断配合松紧：看套圈受循环载荷还是点载荷',{'font-size':13,fill:'#243b33','font-weight':700});
+}
+/* 设计流程 */
+function drawFlow(){
+ var s=$('designFlow');if(!s)return;
+ var steps=['选材料与热处理','定各段直径长度','轴承选型','强度校核','刚度校核','画轴系结构图'];
+ steps.forEach(function(st,i){
+  var x=24+i*180;
+  el(s,'rect',{x:x,y:55,width:160,height:66,rx:9,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.2});
+  txt(s,x+80,92,st,{'text-anchor':'middle','font-size':12.5,fill:'#0b4e3e','font-weight':600});
+  if(i<5){el(s,'path',{d:'M'+(x+162)+' 88 L'+(x+177)+' 88',stroke:'#a34e3e','stroke-width':1.5});el(s,'path',{d:'M'+(x+172)+' 84 L'+(x+178)+' 88 L'+(x+172)+' 92',fill:'none',stroke:'#a34e3e','stroke-width':1.5});}
+ });
+ txt(s,24,165,'1. 按扭矩初估轴径 d ≥ A·∛(P/n)　2. 结构设计　3. 校核　4. 改图，迭代到满足',{'font-size':12,fill:'#708278'});
+ txt(s,24,195,'强度不够 → 加大直径或换材料；刚度不够 → 加大直径最有效（挠度 ∝ 1/d⁴）',{'font-size':12,fill:'#708278'});
+}
+/* 寿命计算 */
+function calcLife(){
+ var type=$('bType').value,C=+$('bC').value,Fr=+$('bFr').value,Fa=+$('bFa').value,n=+$('bN').value,a1=+$('bRel').value;
+ var eps=type==='ball'?3:10/3;
+ /* 当量载荷：无轴向按径向；有轴向用简化 X=0.56 Y=1.7（深沟球 Fa/Fr≈0.3 的近似） */
+ var P,xyline='纯径向：P = Fr',X=1,Y=0;
+ if(Fa>0&&Fr>0){X=0.56;Y=1.7;P=X*Fr+Y*Fa;xyline='含轴向：P = 0.56Fr + 1.7Fa（X/Y 简化取值，查样本）';}
+ else if(Fr===0&&Fa>0){P=Fa;xyline='纯轴向：P = Fa';}
+ if(P<=0)P=0.001;
+ var L10=Math.pow(C/P,eps);
+ var L10h=Math.pow(10,6)/(60*n)*L10;
+ var adj=L10h*a1;
+ var judge=adj>=40000?'高寿命（>4万小时）':adj>=20000?'连续运转级（2~4万小时）':adj>=8000?'每日工作级（8千~2万小时）':adj>=3000?'间歇使用级':'偏低，建议加大轴承';
+ $('bRead').innerHTML=
+  '<div class="readout"><div class="k">当量载荷 P</div><div class="v">'+(Math.round(P*100)/100)+'<span class="u"> kN</span></div></div>'+
+  '<div class="readout"><div class="k">寿命指数 ε</div><div class="v">'+eps.toFixed(2)+'</div></div>'+
+  '<div class="readout"><div class="k">基本额定寿命 L10</div><div class="v">'+(L10>=1000?(L10/1000).toFixed(1)+'k':Math.round(L10))+'<span class="u"> 百万转</span></div></div>'+
+  '<div class="readout"><div class="k">L10h（90%可靠）</div><div class="v">'+(Math.round(L10h)).toLocaleString()+'<span class="u"> h</span></div></div>'+
+  '<div class="readout"><div class="k">修正寿命 Lnm</div><div class="v">'+(Math.round(adj)).toLocaleString()+'<span class="u"> h</span></div></div>'+
+  '<div class="readout"><div class="k">寿命等级</div><div class="v" style="font-size:13px">'+judge+'</div></div>'+
+  '<p class="hint" style="grid-column:1/-1">'+xyline+'；C、P 均用 kN（比值无量纲）。可靠性 a₁ 按所选档位取值。</p>';
+}
+/* 自检 */
+function initCheck(){
+ var items=[
+  ['轴的材料','常用 45 钢调质？重要轴是否用合金钢？'],
+  ['轴径初估','是否按扭转强度初估 d？是否留出键槽削弱余量？'],
+  ['轴上定位','每个零件是否都有轴向定位？周向是否有键/花键？'],
+  ['轴肩尺寸','轴肩高度是否低于轴承内圈端面（便于拆卸）？'],
+  ['退刀槽圆角','螺纹/轴肩处是否留退刀槽？圆角半径是否足够？'],
+  ['轴承类型','是否按载荷方向、转速、调心需求选型？'],
+  ['轴承配合','套圈受循环载荷的是否已选紧配合？'],
+  ['游隙调整','角接触/圆锥滚子轴承是否已设计调整结构？'],
+  ['寿命校核','L10h 是否满足设备工况的推荐值？'],
+  ['刚度校核','挠度与偏转角是否超限（尤其齿轮安装处）？']
+ ];
+ $('shaftCheck').innerHTML=items.map(function(x){return '<div class="card"><div class="t">'+x[0]+'</div><p>'+x[1]+'</p></div>';}).join('');
+}
+initTabs();drawShaft();drawErrors();drawCode();drawChain();drawFit();drawFlow();calcLife();initCheck();
+['bType','bC','bFr','bFa','bN','bRel'].forEach(function(id){$(id).addEventListener('input',calcLife);$(id).addEventListener('change',calcLife);});
+window.__SHAFT__={calcLife:calcLife,life:function(C,P,eps,n,a1){var L=Math.pow(C/P,eps);return{L10:L,L10h:Math.pow(10,6)/(60*n)*L,adj:Math.pow(10,6)/(60*n)*L*(a1||1)};},codeInner:function(code){var n=parseInt((code+'').slice(-2),10);return n===0?10:n===1?12:n===2?15:n===3?17:n*5;}};
+</script>
+</body></html>

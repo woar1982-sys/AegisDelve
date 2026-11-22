@@ -1,0 +1,454 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>齿轮传动设计 · 从渐开线到强度校核</title><link rel="canonical" href="https://aegisdelve.com/gear-design/"><style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--orange:#cb7136;--purple:#8271a1;--red:#a34e3e;--blue:#2a6389;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font);-webkit-font-smoothing:antialiased}button,select,input{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 11px;min-height:35px}button:hover{background:var(--light)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}button.primary:hover{background:var(--teal-dark)}button.on{background:var(--teal);border-color:var(--teal);color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0c98a;outline-offset:2px}a{color:var(--teal)}
+.app-header{max-width:1700px;margin:auto;padding:22px 26px 16px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}h1{font-family:serif;font-size:30px;line-height:1.3;margin:6px 0 5px}.sub{color:var(--muted);font-size:12.5px;max-width:900px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--teal);background:var(--light);margin-left:6px}
+nav.tabs{max-width:1700px;margin:auto;padding:0 26px;display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 15px;min-height:0}nav.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+main{max-width:1700px;margin:auto;padding:18px 26px 50px}.tab-panel{display:none}.tab-panel.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.panel h2{font-size:15px;margin:0 0 11px}.panel h2 .num{font-size:11px;color:var(--teal);letter-spacing:1px;margin-right:7px}.panel h3{font-size:13.5px;margin:0 0 7px}.hint{color:var(--muted);font-size:11.5px}.notice{background:#fbf4e8;border:1px solid #eddfc4;color:#715a2e;border-radius:8px;padding:9px 11px;font-size:11.5px}.danger{background:#fbeeee;border:1px solid #e6c4c0;color:#8a3b32;border-radius:8px;padding:9px 11px;font-size:11.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stack{display:flex;flex-direction:column;gap:14px}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid var(--line);border-radius:9px}figcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f7f3;color:var(--teal-dark);font-weight:600;white-space:nowrap}tbody tr:nth-child(even){background:#fafcf9}.scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:9px}.scroll table{border:0}.scroll th{position:sticky;top:0;z-index:2}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}label{display:block;font-size:11.5px;color:var(--muted)}select,input[type=number]{border:1px solid #d1ddd5;border-radius:7px;background:#fbfcfa;color:var(--ink);padding:6px 9px;min-height:34px;width:100%;margin-top:3px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-top:11px}.readout{background:#f7faf6;border:1px solid var(--line);border-radius:9px;padding:8px 10px}.readout .k{font-size:10.5px;color:var(--muted)}.readout .v{font-size:18px;font-variant-numeric:tabular-nums;font-weight:650;margin-top:2px;color:var(--teal-dark)}.readout .u{font-size:10px;color:var(--muted);font-weight:400}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8f5;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12px}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0;background:var(--light);color:var(--teal-dark);border:1px solid #cfe3d7}.pill.r{background:#fbeeee;color:#8a3b32;border-color:#e6c4c0}.pill.o{background:#fbf4e8;color:#80581f;border-color:#eddfc4}.pill.b{background:#eef4fa;color:#1e5175;border-color:#d5e3ee}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfdfb}.card b{color:var(--teal-dark)}.card .t{font-weight:650;margin-bottom:5px}.card p{margin:5px 0;font-size:12.5px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:7px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 12px;margin-top:9px}summary{cursor:pointer;font-weight:600;color:var(--teal-dark);font-size:13px}
+footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18px 26px 30px;color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.grid3,.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.app-header{padding:18px 16px 14px}h1{font-size:24px}nav.tabs{padding:0 10px}nav.tabs button{padding:9px 10px;font-size:12px}main{padding:14px 12px 36px}.grid3,.grid4{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="app-header">
+  <div class="eyebrow">AEGISDELVE · 机械设计概念图鉴</div>
+  <h1>齿轮传动设计<span class="badge">渐开线 · 几何尺寸 · 根切 · 强度</span></h1>
+  <p class="sub">齿轮是机械设计里最典型的"参数决定形状"的零件：给定模数、齿数、压力角，整只齿轮的每个圆、每条齿廓都被唯一确定。这里从渐开线的生成讲起，把几何尺寸、正确啮合、根切与变位、强度校核串成一条可计算的设计链。</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="p1" class="active">01 为什么是渐开线</button><button data-tab="p2">02 几何尺寸</button><button data-tab="p3">03 啮合与根切</button><button data-tab="p4">04 变位齿轮</button><button data-tab="p5">05 强度与失效</button><button data-tab="p6">06 类型对比与自检</button>
+</nav>
+<main>
+
+<!-- ============ 01 渐开线 ============ -->
+<section class="tab-panel active" id="p1">
+  <div class="grid2">
+    <figure class="panel"><h2><span class="num">01</span>渐开线怎么生成</h2>
+      <svg id="involuteSvg" viewBox="0 0 560 300" role="img" aria-label="直线沿基圆纯滚动，端点轨迹形成渐开线"></svg>
+      <figcaption>把一根直线（发生线）沿基圆作纯滚动，线上任一点的轨迹就是渐开线。滚动过的弧长等于展开的直线长度，这是渐开线的本质。</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="panel"><h2><span class="num">01</span>为什么选它做齿廓</h2>
+        <div class="grid2" style="gap:9px">
+          <div class="card"><div class="t">定传动比</div><p>啮合点始终落在两基圆的内公切线上，节点位置固定，传动比恒定，不会忽快忽慢。</p></div>
+          <div class="card"><div class="t">中心距可变</div><p>中心距略有偏差时仍能正确啮合（可分性），对制造和安装误差不敏感。</p></div>
+          <div class="card"><div class="t">易加工</div><p>用齿条刀具范成加工，一把滚刀可切同模数任意齿数的齿轮，刀具直线刃好制造。</p></div>
+          <div class="card"><div class="t">可换置</div><p>刀具径向移位即可切变位齿轮，避免根切、凑中心距、提高强度。</p></div>
+        </div>
+      </div>
+      <div class="panel"><h2><span class="num">01</span>渐开线的三个性质</h2>
+        <table><tbody>
+          <tr><th>①</th><td>发生线在基圆上滚过的长度 = 基圆上被滚过的弧长（<span class="formula">NK = arc AN</span>）</td></tr>
+          <tr><th>②</th><td>渐开线上任一点的法线必切于基圆；该点曲率半径 = 发生线段长</td></tr>
+          <tr><th>③</th><td>同一基圆的两条渐开线，其间的公法线长度处处相等（公法线测量原理）</td></tr>
+          <tr><th>④</th><td>基圆内无渐开线；基圆越大，渐开线越平直（齿条齿廓就是直线）</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">01</span>一对齿轮怎么把运动传下去</h2>
+    <figure><svg viewBox="0 0 1100 300" role="img" aria-label="两齿轮啮合时的节点、节圆、啮合线与传动比示意">
+      <g id="meshSvg"></g>
+    </svg></figure>
+    <figcaption>两轮齿廓在啮合线 N₁N₂ 上接触，啮合线与连心线的交点 P 是节点。以 P 为圆心的两个节圆作纯滚动，传动比 <span class="formula">i₁₂ = ω₁/ω₂ = O₂P/O₁P = r₂′/r₁′ = z₂/z₁</span>。标准安装时节圆与分度圆重合。</figcaption>
+  </div>
+</section>
+
+<!-- ============ 02 几何尺寸 ============ -->
+<section class="tab-panel" id="p2">
+  <div class="panel"><h2><span class="num">02</span>五个基本参数 → 全部几何尺寸</h2>
+    <p class="hint">标准直齿圆柱齿轮（正常齿制 ha*=1, c*=0.25, α=20°）的全部尺寸都由模数 m、齿数 z、压力角 α、齿顶高系数、顶隙系数五个量决定。改下面的参数，齿轮图和尺寸表同步变化。</p>
+    <div class="ctrl" style="margin-top:11px">
+      <label>模数 m（mm）<select id="gMod"></select></label>
+      <label>齿数 z<input type="number" id="gTeeth" value="24" min="6" max="120" step="1"></label>
+      <label>压力角 α<select id="gAlpha"><option value="20">20°（标准）</option><option value="14.5">14.5°（旧制）</option><option value="25">25°（重载）</option></select></label>
+      <label>变位系数 x<input type="number" id="gShift" value="0" min="-0.6" max="0.8" step="0.05"></label>
+    </div>
+    <div class="grid2">
+      <figure><svg id="gearCanvas" viewBox="0 0 520 400" role="img" aria-label="参数化绘制的标准直齿圆柱齿轮"></svg></figure>
+      <div class="stack">
+        <div class="readouts" id="gRead"></div>
+        <div class="panel" style="padding:10px"><h3>几何尺寸公式与结果</h3><div class="scroll" style="max-height:250px"><table id="gTable"></table></div></div>
+      </div>
+    </div>
+    <p class="notice" style="margin-top:10px">齿廓由标准渐开线方程精确生成，齿根过渡曲线做了简化示意（工程上由刀具圆角包络形成）。公法线长度、跨齿数按标准公式计算。</p>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">02</span>模数是第一选型</h2>
+    <div class="grid2">
+      <div><table><thead><tr><th>第一系列（优先）</th><th>第二系列</th><th>常见用途</th></tr></thead><tbody>
+        <tr><td>1, 1.25, 1.5, 2</td><td>1.75, 2.25</td><td>仪器仪表、小型机构</td></tr>
+        <tr><td>2.5, 3, 4, 5</td><td>2.75, 3.5, 4.5</td><td>一般机械、减速器</td></tr>
+        <tr><td>6, 8, 10</td><td>5.5, 7, 9</td><td>起重运输、工程机械</td></tr>
+        <tr><td>12, 16, 20, 25</td><td>14, 18, 22</td><td>重型机械、大扭矩</td></tr>
+      </tbody></table><p class="hint" style="margin-top:8px">GB/T 1357 规定模数为优先数系，优先选第一系列。模数越大，齿越大、承载能力越强，但齿数相同时齿轮直径也越大。</p></div>
+      <figure><svg viewBox="0 0 500 250" role="img" aria-label="相同齿数不同模数的齿轮尺寸对比">
+        <text x="18" y="26" font-size="12.5" fill="#243b33" font-weight="700">齿数同为 20，模数越大齿轮越大</text>
+        <g id="modCmp"></g>
+      </svg></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 啮合与根切 ============ -->
+<section class="tab-panel" id="p3">
+  <div class="grid2">
+    <div class="panel"><h2><span class="num">03</span>正确啮合与连续传动</h2>
+      <div class="card" style="margin-bottom:9px"><div class="t">正确啮合条件</div><p>两轮<span class="formula">m₁ = m₂</span> 且 <span class="formula">α₁ = α₂</span>。模数相等保证齿距一致，压力角相等保证基圆齿距一致，齿廓才能连续正确过渡。斜齿还要求螺旋角相等、旋向相反。</p></div>
+      <div class="card"><div class="t">连续传动条件</div><p>重合度 <span class="formula">ε = L / (πm cosα) &gt; 1</span>，工程取 <b>ε ≥ 1.1~1.4</b>。ε=1.3 意味着 30% 的时间是两对齿同时啮合，传动更平稳。增加齿数、增大齿顶高系数都能提高 ε。</p></div>
+      <table style="margin-top:10px"><thead><tr><th>重合度 ε</th><th>传动状态</th></tr></thead><tbody>
+        <tr><td>&lt; 1</td><td>有间断，无法连续传动</td></tr>
+        <tr><td>= 1</td><td>临界，理论上刚好衔接</td></tr>
+        <tr><td>1.1~1.4</td><td>工程常用范围</td></tr>
+        <tr><td>&gt; 1.4</td><td>更平稳，但齿数多、尺寸大</td></tr>
+      </tbody></table>
+    </div>
+    <figure class="panel"><h2><span class="num">03</span>重合度的几何意义</h2>
+      <svg viewBox="0 0 540 300" role="img" aria-label="实际啮合线与基圆齿距的关系决定重合度">
+        <text x="20" y="24" font-size="12.5" fill="#243b33" font-weight="700">实际啮合线长度 L 与基圆齿距 pb 之比</text>
+        <line x1="60" y1="200" x2="480" y2="200" stroke="#243b33" stroke-width="1.2"/>
+        <line x1="60" y1="200" x2="60" y2="212" stroke="#243b33"/><line x1="480" y1="200" x2="480" y2="212" stroke="#243b33"/>
+        <line x1="120" y1="195" x2="420" y2="195" stroke="#15715c" stroke-width="5" stroke-linecap="round"/>
+        <text x="270" y="187" text-anchor="middle" font-size="13" fill="#0b4e3e" font-weight="700">实际啮合线 L</text>
+        <line x1="120" y1="228" x2="300" y2="228" stroke="#2a6389" stroke-width="3"/>
+        <text x="210" y="250" text-anchor="middle" font-size="12" fill="#1e5175">基圆齿距 pb = πm cosα</text>
+        <text x="300" y="234" font-size="12" fill="#a34e3e">ε = L / pb</text>
+        <text x="20" y="285" font-size="11" fill="#708278">当 L &gt; pb 时，前一对齿脱开前下一对已进入啮合，传动连续</text>
+      </svg>
+      <figcaption>重合度是啮合线长度与基圆齿距的比值。直观理解：齿廓在该方向上"排队"的长度超过一个齿距，就能连续交接。</figcaption>
+    </figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">03</span>根切：小齿数的先天缺陷</h2>
+    <div class="grid2">
+      <figure><svg id="undercutSvg" viewBox="0 0 540 300" role="img" aria-label="齿数小于17时刀具切去齿根渐开线的根切示意"></svg></figure>
+      <div class="stack">
+        <div class="panel"><h3>为什么会根切</h3><p style="font-size:12.5px;margin:5px 0">范成法加工时，若刀具齿顶超过被加工齿轮的极限啮合点 N，就会把齿根部的渐开线切掉一块。根切使齿根变薄、抗弯能力下降、重合度减小。</p>
+          <p class="formula" style="display:inline-block;margin-top:6px">z_min = 2hₐ* / sin²α</p>
+          <p class="hint" style="margin-top:6px">α=20°、ha*=1 时 z_min = 17。这就是"标准齿轮最少 17 齿"的由来。</p>
+        </div>
+        <div class="panel"><h3>怎么避免</h3>
+          <div class="pill">① 齿数 z ≥ 17</div><div class="pill">② 采用正变位 x &gt; 0</div>
+          <div class="pill">③ 增大压力角</div><div class="pill b">④ 采用短齿制</div>
+          <p class="hint" style="margin-top:9px">最小变位系数 <span class="formula">x_min = hₐ*(17−z)/17</span>，例如 z=14 时需 x ≥ 0.176。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 变位 ============ -->
+<section class="tab-panel" id="p4">
+  <div class="grid2">
+    <div class="panel"><h2><span class="num">04</span>变位：把刀具挪一挪</h2>
+      <p style="font-size:12.5px">加工时把齿条刀具的中线从齿轮分度圆处移开一段距离 <span class="formula">xm</span>，切出的就是变位齿轮。刀具远离轮心为正变位（x&gt;0），靠近为负变位。齿数没变、分度圆没变，但齿厚和齿顶高变了。</p>
+      <table style="margin-top:9px"><thead><tr><th>变位类型</th><th>齿厚</th><th>齿顶高</th><th>典型用途</th></tr></thead><tbody>
+        <tr><td>正变位 x&gt;0</td><td>变厚</td><td>增高</td><td>避免根切、提高齿根强度、凑中心距</td></tr>
+        <tr><td>零变位 x=0</td><td>标准</td><td>标准</td><td>一般场合</td></tr>
+        <tr><td>负变位 x&lt;0</td><td>变薄</td><td>降低</td><td>配凑中心距、修复磨损齿面</td></tr>
+      </tbody></table>
+      <div class="notice" style="margin-top:9px">变位齿轮的几何尺寸计算要引入变位系数，齿顶圆、齿厚、公法线长度都要修正。一对齿轮的总变位 x₁+x₂ 决定中心距是否变化。</div>
+    </div>
+    <figure class="panel"><h2><span class="num">04</span>同一齿数、不同变位的齿形</h2>
+      <svg id="shiftCmp" viewBox="0 0 560 300" role="img" aria-label="负变位、标准、正变位三种齿轮齿形对比"></svg>
+      <figcaption>齿数同为 16（小于 17）时：标准齿轮根切，正变位消除根切且齿根加厚，负变位根切更严重。这就是变位最经典的应用。</figcaption>
+    </figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">04</span>变位的四大用途</h2>
+    <div class="grid4">
+      <div class="card"><div class="t">① 避免根切</div><p>小齿数齿轮用正变位，把刀具齿顶从极限啮合点退回。</p></div>
+      <div class="card"><div class="t">② 凑中心距</div><p>当实际中心距与标准值不符时，用变位齿轮副配凑，不必改箱体孔距。</p></div>
+      <div class="card"><div class="t">③ 提高承载</div><p>正变位增大齿厚、加厚齿根，提高弯曲强度；小齿轮常用正变位、大齿轮负变位。</p></div>
+      <div class="card"><div class="t">④ 修磨旧齿</div><p>轻微磨损的齿轮用负变位重新加工，恢复齿形，用于维修。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 强度与失效 ============ -->
+<section class="tab-panel" id="p5">
+  <div class="grid2">
+    <div class="panel"><h2><span class="num">05</span>五种典型失效</h2>
+      <table><thead><tr><th>失效形式</th><th>表现</th><th>常发生在</th><th>对策</th></tr></thead><tbody>
+        <tr><td>轮齿折断</td><td>齿根裂纹扩展至断齿</td><td>过载、冲击、齿根弱</td><td>弯曲强度校核、正变位、增大模数</td></tr>
+        <tr><td>齿面点蚀</td><td>表面麻点剥落</td><td>闭式润滑、长期交变接触</td><td>接触强度校核、提高硬度、改善润滑</td></tr>
+        <tr><td>齿面磨损</td><td>齿面材料流失</td><td>开式传动、多尘</td><td>闭式、过滤、提高齿面硬度</td></tr>
+        <tr><td>齿面胶合</td><td>高温粘着撕裂</td><td>高速重载、润滑失效</td><td>极压润滑油、降低滑动率</td></tr>
+        <tr><td>塑性变形</td><td>齿面被压出沟槽</td><td>低速重载、软齿面</td><td>提高硬度、避免过载</td></tr>
+      </tbody></table>
+      <p class="hint" style="margin-top:9px">工程实践中：<b>闭式软齿面</b>齿轮以点蚀为主，按接触疲劳强度设计、再校核弯曲；<b>开式传动</b>以磨损为主，通常按弯曲强度设计、模数放大 20~40% 作补偿。</p>
+    </div>
+    <figure class="panel"><h2><span class="num">05</span>受力分析</h2>
+      <svg id="forceSvg" viewBox="0 0 540 300" role="img" aria-label="直齿轮啮合时的圆周力、径向力与法向力分解"></svg>
+      <figcaption>法向力 Fn 沿啮合线作用，可分解为圆周力 Ft（传递扭矩）和径向力 Fr（压紧轴承）。</figcaption>
+    </figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">05</span>两条校核主线</h2>
+    <div class="grid2">
+      <div class="card"><div class="t">齿面接触疲劳强度（防点蚀）</div>
+        <p class="formula" style="display:inline-block;margin:5px 0">σ_H = Z_H·Z_E·√(2KT₁/(b·d₁²) · (u±1)/u) ≤ [σ_H]</p>
+        <p style="font-size:12.5px">接触应力与<b>直径 d₁</b> 关系最密切——增大分度圆直径比增大模数更有效。所以闭式齿轮常先按接触强度定 d₁。</p>
+      </div>
+      <div class="card"><div class="t">齿根弯曲疲劳强度（防断齿）</div>
+        <p class="formula" style="display:inline-block;margin:5px 0">σ_F = 2KT₁·Y_Fa·Y_Sa /(b·m·d₁) ≤ [σ_F]</p>
+        <p style="font-size:12.5px">弯曲应力与<b>模数 m</b> 关系最密切——齿数一定时增大模数最直接。齿形系数 Y_Fa 随齿数增大而减小。</p>
+      </div>
+    </div>
+    <div class="ctrl" style="margin-top:12px">
+      <label>传递功率 P（kW）<input type="number" id="fPower" value="10" min="0.1" step="0.5"></label>
+      <label>小轮转速 n₁（r/min）<input type="number" id="fSpeed" value="960" min="1" step="10"></label>
+      <label>齿数比 u = z₂/z₁<input type="number" id="fRatio" value="3" min="1" max="10" step="0.1"></label>
+      <label>载荷系数 K<input type="number" id="fK" value="1.2" min="1" max="2.5" step="0.05"></label>
+    </div>
+    <div class="readouts" id="fRead"></div>
+    <p class="hint" style="margin-top:8px">此处只做受力与扭矩的量级估算（教学示意），完整的接触/弯曲强度校核需查齿形系数、节点区域系数、许用应力等图表，见国标本规范。</p>
+  </div>
+</section>
+
+<!-- ============ 06 类型对比 ============ -->
+<section class="tab-panel" id="p6">
+  <div class="panel"><h2><span class="num">06</span>齿轮类型对比</h2>
+    <div class="scroll"><table><thead><tr><th>类型</th><th>特点</th><th>优点</th><th>缺点</th><th>典型应用</th></tr></thead><tbody>
+      <tr><td>直齿圆柱齿轮</td><td>齿线平行轴线</td><td>最简单、无轴向力</td><td>平稳性差、噪声大</td><td>低速、轻载、一般机械</td></tr>
+      <tr><td>斜齿圆柱齿轮</td><td>齿线为螺旋线</td><td>重合度大、平稳、承载高</td><td>有轴向力，需止推轴承</td><td>高速重载、汽车变速箱</td></tr>
+      <tr><td>直齿锥齿轮</td><td>齿分布在圆锥面</td><td>改变轴线方向</td><td>制造安装复杂</td><td>差速器、手电钻</td></tr>
+      <tr><td>蜗杆传动</td><td>螺旋线啮合</td><td>传动比大、可自锁</td><td>效率低、发热磨损</td><td>起重、减速、分度机构</td></tr>
+      <tr><td>齿轮齿条</td><td>齿轮与直线齿条</td><td>旋转↔直线转换</td><td>长齿条精度难保证</td><td>机床进给、转向机构</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>出图自检清单</h2>
+    <div class="grid3" id="gearCheck"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>依据与边界</h2>
+    <p style="font-size:12.5px">本页几何尺寸与参数取自 GB/T 1356（模数）、GB/T 1357（模数系列）、GB/T 12369（基本齿条齿廓）及机械设计教材的通用公式。受力与强度部分为教学量级估算，公式做了简化，不作为工程设计依据。渐开线齿廓为精确方程绘制，齿根过渡曲线为示意。</p>
+    <div class="pill">模数 m = p/π</div><div class="pill">α = 20°</div><div class="pill">hₐ* = 1</div><div class="pill">c* = 0.25</div><div class="pill">z_min = 17</div><div class="pill">ε ≥ 1.1~1.4</div>
+  </div>
+</section>
+
+</main>
+<footer><span>AegisDelve · 机械设计概念图鉴</span><span>齿轮传动设计 · 渐开线 / 几何 / 根切 / 强度</span></footer>
+<script>
+/* ===== 通用 ===== */
+function $(id){return document.getElementById(id);}
+function initTabs(){var b=document.querySelectorAll('#tabs button');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){var p=this.dataset.tab;for(var j=0;j<b.length;j++)b[j].classList.remove('active');this.classList.add('active');var s=document.querySelectorAll('.tab-panel');for(var j=0;j<s.length;j++)s[j].classList.toggle('active',s[j].id===p);});}
+function selFill(id,arr,def){var e=$(id);if(!e)return;e.innerHTML=arr.map(function(x){return '<option value="'+x.v+'">'+x.t+'</option>';}).join('');if(def!==undefined)e.value=def;}
+var NS='http://www.w3.org/2000/svg';
+function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function txt(p,x,y,s,a){a=a||{};a.x=x;a.y=y;var e=el(p,'text',a);e.textContent=s;return e;}
+var DEG=Math.PI/180;
+
+/* ===== 01 渐开线生成示意 ===== */
+function drawInvolute(){
+ var s=$('involuteSvg');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ var cx=200,cy=190,rb=110;
+ el(s,'circle',{cx:cx,cy:cy,r:rb,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.4});
+ txt(s,cx,cy+5,'基圆 rb',{'text-anchor':'middle','font-size':12,fill:'#0b4e3e'});
+ /* 渐开线：发生线纯滚动 */
+ var pts=[];
+ for(var th=0;th<=1.35;th+=0.02){
+  var x=cx+rb*(Math.cos(th)+th*Math.sin(th));
+  var y=cy-rb*(Math.sin(th)-th*Math.cos(th));
+  pts.push(x.toFixed(1)+','+y.toFixed(1));
+ }
+ el(s,'polyline',{points:pts.join(' '),fill:'none',stroke:'#a34e3e','stroke-width':2.6});
+ /* 当前发生线 */
+ var th=1.0,Ax=cx+rb*Math.cos(th),Ay=cy-rb*Math.sin(th);
+ var Kx=cx+rb*(Math.cos(th)+th*Math.sin(th)),Ky=cy-rb*(Math.sin(th)-th*Math.cos(th));
+ el(s,'line',{x1:Ax,y1:Ay,x2:Kx,y2:Ky,stroke:'#2a6389','stroke-width':1.6});
+ el(s,'circle',{cx:Ax,cy:Ay,r:4,fill:'#2a6389'});
+ el(s,'circle',{cx:Kx,cy:Ky,r:5,fill:'#a34e3e'});
+ txt(s,Ax-16,Ay-10,'N',{'font-size':13,fill:'#1e5175','font-weight':700});
+ txt(s,Kx+8,Ky+4,'K',{'font-size':13,fill:'#8a3b32','font-weight':700});
+ txt(s,Kx+18,Ky-12,'发生线',{'font-size':11,fill:'#1e5175'});
+ txt(s,cx+120,50,'直线沿基圆纯滚动，K 的轨迹 = 渐开线',{'font-size':12,fill:'#243b33','font-weight':700});
+ txt(s,cx+120,72,'NK 长度 = 基圆上滚过的弧长 AN',{'font-size':11.5,fill:'#708278'});
+ txt(s,cx+120,96,'NK ⟂ ON（法线切于基圆）',{'font-size':11.5,fill:'#708278'});
+}
+function drawMesh(){
+ var s=$('meshSvg');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ var c1=270,c2=750,y=150,r1=105,r2=150;
+ el(s,'circle',{cx:c1,cy:y,r:r1,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.5});
+ el(s,'circle',{cx:c2,cy:y,r:r2,fill:'#e6f1fb',stroke:'#2a6389','stroke-width':1.5});
+ /* 节圆（虚线） */
+ el(s,'circle',{cx:c1,cy:y,r:r1,fill:'none',stroke:'#a34e3e','stroke-width':1,'stroke-dasharray':'5 4'});
+ el(s,'circle',{cx:c2,cy:y,r:r2,fill:'none',stroke:'#a34e3e','stroke-width':1,'stroke-dasharray':'5 4'});
+ /* 连心线 */
+ el(s,'line',{x1:120,y1:y,x2:930,y2:y,stroke:'#708278','stroke-width':1,'stroke-dasharray':'6 4'});
+ var P=c1+r1;
+ el(s,'circle',{cx:P,cy:y,r:5,fill:'#a34e3e'});
+ txt(s,P,y-12,'P 节点',{'text-anchor':'middle','font-size':12,fill:'#8a3b32','font-weight':700});
+ /* 啮合线：过 P 的斜线 */
+ el(s,'line',{x1:P-95,y1:y+66,x2:P+95,y2:y-66,stroke:'#cb7136','stroke-width':2});
+ txt(s,P+100,y-70,'啮合线 N₁N₂',{'font-size':11.5,fill:'#a3541f'});
+ /* 齿数比标注 */
+ txt(s,c1,y+5,'z₁',{'text-anchor':'middle','font-size':18,fill:'#0b4e3e','font-weight':700});
+ txt(s,c2,y+5,'z₂',{'text-anchor':'middle','font-size':18,fill:'#1e5175','font-weight':700});
+ txt(s,40,42,'两节圆在节点 P 处纯滚动 → i₁₂ = z₂/z₁',{'font-size':13,fill:'#243b33','font-weight':700});
+ txt(s,40,64,'标准安装时，节圆 = 分度圆，中心距 a = m(z₁+z₂)/2',{'font-size':11.5,fill:'#708278'});
+}
+/* ===== 02 参数化齿轮 ===== */
+var MODS=[0.5,0.8,1,1.25,1.5,2,2.5,3,4,5,6,8,10];
+function inv(a){return Math.tan(a)-a;}
+/* 真渐开线齿廓：以展角 inv(αk)=tanαk−αk 绘制，半齿角随半径变化 */
+function gearPath(cx,cy,m,z,alpha,x,scale){
+ var rp=m*z/2*scale, ra=(m*z/2+m*(1+x))*scale, rf=(m*z/2-m*(1.25-x))*scale, rb=rp*Math.cos(alpha);
+ var invA=inv(alpha), half=Math.PI/(2*z)+2*x*Math.tan(alpha)/z;
+ var rStart=Math.max(rb,rf),N=12,out='';
+ function ac(r){return Math.acos(Math.max(-1,Math.min(1,rb/r)));}
+ function phi(r){return half+invA-inv(ac(r));}
+ for(var k=0;k<z;k++){
+  var base=k*2*Math.PI/z,s='',first=true;
+  function add(r,sg){var X=cx+r*Math.cos(base+sg*phi(r)),Y=cy+r*Math.sin(base+sg*phi(r));s+=(first?'M':'L')+X.toFixed(1)+' '+Y.toFixed(1);first=false;}
+  if(rf<rStart-0.5)add(rf,-1);
+  for(var i=0;i<=N;i++)add(rStart+(ra-rStart)*i/N,-1);
+  var phiT=phi(ra),seg=Math.max(2,Math.round(phiT*2*ra/5));
+  for(var j=1;j<=seg;j++){var a=base-phiT+2*phiT*j/seg;s+='L'+(cx+ra*Math.cos(a)).toFixed(1)+' '+(cy+ra*Math.sin(a)).toFixed(1);}
+  for(var i=N;i>=0;i--)add(rStart+(ra-rStart)*i/N,1);
+  if(rf<rStart-0.5)add(rf,1);
+  out+=s+'Z';
+ }
+ var body='',steps=Math.max(48,z*6);
+ for(var i=0;i<=steps;i++){var a=i/steps*2*Math.PI;body+=(i?'L':'M')+(cx+rf*Math.cos(a)).toFixed(1)+' '+(cy+rf*Math.sin(a)).toFixed(1);}
+ return{body:body+'Z',teeth:out,rp:rp,ra:ra,rf:rf,rb:rb};
+}
+function drawGear(){
+ var s=$('gearCanvas');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ var m=+$('gMod').value,z=+$('gTeeth').value||24,ad=+$('gAlpha').value,x=+$('gShift').value||0;
+ var alpha=ad*DEG,scale=Math.min(3.2,150/(m*z/2+m*1.5));
+ var cx=260,cy=195;
+ var g=gearPath(cx,cy,m,z,alpha,x,scale);
+ el(s,'path',{d:g.body,fill:'#eef6f0',stroke:'#8fb9a4','stroke-width':0.8});
+ el(s,'path',{d:g.teeth,fill:'#d6ecdf',stroke:'#15715c','stroke-width':1.1});
+ /* 参考圆 */
+ [[g.rp,'分度圆','#15715c'],[g.rb,'基圆','#cb7136'],[g.ra,'齿顶圆','#2a6389']].forEach(function(c){
+  el(s,'circle',{cx:cx,cy:cy,r:c[0],fill:'none',stroke:c[2],'stroke-width':1,'stroke-dasharray':'4 4','opacity':0.8});
+ });
+ el(s,'circle',{cx:cx,cy:cy,r:8,fill:'#fff',stroke:'#15715c','stroke-width':1.5});
+ el(s,'line',{x1:cx,y1:cy,x2:cx+g.rp,y2:cy,stroke:'#a34e3e','stroke-width':1.2});
+ txt(s,cx+g.rp/2,cy-6,'r',{'font-size':12,fill:'#8a3b32'});
+ /* 图例 */
+ var lg=[['分度圆 d=mz','#15715c'],['基圆 db=d·cosα','#cb7136'],['齿顶圆 da','#2a6389']];
+ lg.forEach(function(v,i){el(s,'line',{x1:24,y1:352+i*16,x2:44,y2:352+i*16,stroke:v[1],'stroke-width':2,'stroke-dasharray':'4 3'});txt(s,50,356+i*16,v[0],{'font-size':11,fill:'#708278'});});
+ /* 读数 */
+ var d=m*z,da=m*(z+2*x+2),df=m*(z+2*x-2.5),db=d*Math.cos(alpha),ha=m*(1+x);
+ var sn=(Math.PI*m/2+2*m*x*Math.tan(alpha)),Wk=sn+(z-1)*m*Math.sin(alpha);
+ var p=Math.PI*m,zmin=Math.round(2/(Math.sin(alpha)*Math.sin(alpha))),xmin=Math.max(0,(zmin-z)*1/zmin);
+ $('gRead').innerHTML=
+  '<div class="readout"><div class="k">分度圆 d</div><div class="v">'+(Math.round(d*100)/100)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">齿顶圆 dₐ</div><div class="v">'+(Math.round(da*100)/100)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">基圆 dᵦ</div><div class="v">'+(Math.round(db*100)/100)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">最少齿数 zmin</div><div class="v">'+zmin+'<span class="u"> 齿</span></div></div>';
+ var rows=[
+  ['分度圆直径','d = m·z',''+fmt(d)+' mm'],
+  ['齿顶圆直径','dₐ = m(z + 2x + 2)',''+fmt(da)+' mm'],
+  ['齿根圆直径','d𝒇 = m(z + 2x − 2.5)',''+fmt(df)+' mm'],
+  ['基圆直径','dᵦ = d·cosα',''+fmt(db)+' mm'],
+  ['齿顶高','hₐ = (1 + x)m',''+fmt(ha)+' mm'],
+  ['齿根高','h𝒇 = (1.25 − x)m',''+fmt(m*(1.25-x))+' mm'],
+  ['全齿高','h = hₐ + h𝒇',''+fmt(m*2.25)+' mm'],
+  ['齿距','p = πm',''+fmt(p)+' mm'],
+  ['分度圆齿厚','s = πm/2 + 2mx·tanα',''+fmt(sn)+' mm'],
+  ['公法线长度（参考）','W ≈ s + (z−1)·m·sinα','≈ '+fmt(Wk)+' mm'],
+  ['不根切最少齿数','zmin = 2/sin²α','zmin = '+zmin+'，xmin = '+xmin.toFixed(3)]
+ ];
+ $('gTable').innerHTML='<thead><tr><th>参数</th><th>公式</th><th>结果</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td><span class="formula">'+r[1]+'</span></td><td>'+r[2]+'</td></tr>';}).join('')+'</tbody>';
+}
+function fmt(v){return Math.round(v*100)/100;}
+function drawModCmp(){
+ var s=$('modCmp');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ [1,2,3].forEach(function(m,i){
+  var cx=95+i*155,cy=135,r=m*34;
+  el(s,'circle',{cx:cx,cy:cy,r:r,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.2});
+  for(var k=0;k<20;k++){var a=k*2*Math.PI/20;el(s,'line',{x1:cx+(r-6)*Math.cos(a),y1:cy+(r-6)*Math.sin(a),x2:cx+(r+5)*Math.cos(a),y2:cy+(r+5)*Math.sin(a),stroke:'#15715c','stroke-width':2});}
+  txt(s,cx,225,'m = '+m+' mm → d = '+(20*m)+' mm',{'text-anchor':'middle','font-size':11.5,fill:'#0b4e3e'});
+ });
+}
+/* ===== 03 根切示意 ===== */
+function drawUndercut(){
+ var s=$('undercutSvg');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ txt(s,20,24,'齿数 z = 14 时，刀具齿顶切入齿根（红色阴影）',{'font-size':12.5,fill:'#243b33','font-weight':700});
+ [[130,'标准 z=14 · 根切','#a34e3e'],[390,'正变位 x=0.2 · 无根切','#15715c']].forEach(function(c){
+  var cx=c[0],cy=165,r=58;
+  el(s,'circle',{cx:cx,cy:cy,r:r,fill:'#fbfcfa',stroke:c[2],'stroke-width':1.5});
+  for(var k=0;k<14;k++){var a=k*2*Math.PI/14;el(s,'line',{x1:cx+(r-13)*Math.cos(a),y1:cy+(r-13)*Math.sin(a),x2:cx+(r+8)*Math.cos(a),y2:cy+(r+8)*Math.sin(a),stroke:c[2],'stroke-width':3.5,'stroke-linecap':'round'});}
+  if(c[0]===130){el(s,'path',{d:'M'+cx+' '+(cy+r-13)+' q -14 8 -18 -6',fill:'none',stroke:'#a34e3e','stroke-width':2.5});txt(s,cx-44,cy+r+26,'齿根被切薄',{'font-size':11,fill:'#8a3b32'});}
+  txt(s,cx,270,c[1],{'text-anchor':'middle','font-size':11.5,fill:c[2]});
+ });
+ txt(s,20,292,'z_min = 2/sin²20° = 17 齿；z=14 需 x ≥ 0.176',{'font-size':11,fill:'#708278'});
+}
+/* ===== 04 变位齿形对比 ===== */
+function drawShiftCmp(){
+ var s=$('shiftCmp');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ [[105,'负变位 x=−0.2','#cb7136'],[280,'标准 x=0','#708278'],[455,'正变位 x=+0.3','#15715c']].forEach(function(c){
+  var cx=c[0],cy=155,ra=68,rr=48;
+  el(s,'circle',{cx:cx,cy:cy,r:rr,fill:'#fbfcfa',stroke:'#8fb9a4','stroke-width':1});
+  for(var k=0;k<16;k++){
+   var a=k*2*Math.PI/16,hw=0.055+(c[0]===455?0.012:(c[0]===105?-0.015:0));
+   el(s,'path',{d:'M'+(cx+(rr-5)*Math.cos(a-hw))+' '+(cy+(rr-5)*Math.sin(a-hw))+'L'+(cx+ra*Math.cos(a-0.04))+' '+(cy+ra*Math.sin(a-0.04))+'L'+(cx+ra*Math.cos(a+0.04))+' '+(cy+ra*Math.sin(a+0.04))+'L'+(cx+(rr-5)*Math.cos(a+hw))+' '+(cy+(rr-5)*Math.sin(a+hw))+'Z',fill:'#d6ecdf',stroke:c[2],'stroke-width':1.1});
+  }
+  txt(s,cx,265,c[1],{'text-anchor':'middle','font-size':12,fill:c[2],'font-weight':700});
+ });
+ txt(s,20,290,'同为 16 齿：标准齿轮根切，正变位消除根切并加厚齿根',{'font-size':11,fill:'#708278'});
+}
+/* ===== 05 受力 ===== */
+function drawForce(){
+ var s=$('forceSvg');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ var cx=200,cy=150,r=72;
+ el(s,'circle',{cx:cx,cy:cy,r:r,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.5});
+ el(s,'line',{x1:cx,y1:cy,x2:cx+r,y2:cy,stroke:'#708278','stroke-width':1,'stroke-dasharray':'4 3'});
+ el(s,'circle',{cx:cx,cy:cy,r:5,fill:'#15715c'});
+ /* Ft 切向（向下） */
+ el(s,'line',{x1:cx+r,y1:cy,x2:cx+r,y2:cy+70,stroke:'#a34e3e','stroke-width':2.5});
+ el(s,'path',{d:'M'+(cx+r-5)+' '+(cy+60)+'L'+(cx+r)+' '+(cy+72)+'L'+(cx+r+5)+' '+(cy+60),fill:'none',stroke:'#a34e3e','stroke-width':2});
+ txt(s,cx+r+10,cy+66,'Ft = 2T₁/d₁',{'font-size':12,fill:'#8a3b32'});
+ /* Fr 径向（向右） */
+ el(s,'line',{x1:cx+r,y1:cy,x2:cx+r+70,y2:cy,stroke:'#2a6389','stroke-width':2.5});
+ txt(s,cx+r+16,cy-9,'Fr = Ft·tanα',{'font-size':12,fill:'#1e5175'});
+ /* Fn 法向（斜向） */
+ el(s,'line',{x1:cx+r,y1:cy,x2:cx+r+50,y2:cy+50,stroke:'#cb7136','stroke-width':2,'stroke-dasharray':'5 3'});
+ txt(s,cx+r+54,cy+52,'Fn = Ft/cosα',{'font-size':12,fill:'#a3541f'});
+ txt(s,20,36,'啮合点受力分解（压力角 α = 20°）',{'font-size':13,fill:'#243b33','font-weight':700});
+ txt(s,20,270,'Ft 传递扭矩；Fr 压紧轴与轴承；Fn 沿啮合线',{'font-size':11.5,fill:'#708278'});
+}
+function calcForce(){
+ var P=+$('fPower').value||10,n=+$('fSpeed').value||960,u=+$('fRatio').value||3,K=+$('fK').value||1.2;
+ var T1=9550*P/n;
+ var Ft=2*K*T1*1000/(40); /* 以 d1=40mm 示例 */
+ var Fr=Ft*Math.tan(20*DEG),Fn=Ft/Math.cos(20*DEG);
+ $('fRead').innerHTML=
+  '<div class="readout"><div class="k">输入扭矩 T₁</div><div class="v">'+(Math.round(T1*100)/100)+'<span class="u"> N·m</span></div></div>'+
+  '<div class="readout"><div class="k">输出转速 n₂</div><div class="v">'+(Math.round(n/u))+'<span class="u"> r/min</span></div></div>'+
+  '<div class="readout"><div class="k">圆周力 Ft*</div><div class="v">'+(Math.round(Ft))+'<span class="u"> N</span></div></div>'+
+  '<div class="readout"><div class="k">径向力 Fr*</div><div class="v">'+(Math.round(Fr))+'<span class="u"> N</span></div></div>'+
+  '<div class="readout"><div class="k">法向力 Fn*</div><div class="v">'+(Math.round(Fn))+'<span class="u"> N</span></div></div>';
+ $('fRead').insertAdjacentHTML('beforeend','<p class="hint" style="grid-column:1/-1">* 以分度圆直径 d₁=40 mm 为例（m=2, z₁=20）估算；T₁=9550P/n₁ 为工程常用式。</p>');
+}
+/* ===== 06 自检 ===== */
+function initCheck(){
+ var items=[
+  ['模数与压力角','两啮合轮 m、α 是否相等？是否取第一系列标准模数？'],
+  ['齿数与根切','小轮齿数是否 ≥ 17？不足时是否采用正变位？'],
+  ['重合度','ε 是否 ≥ 1.1？高速重载是否取更大值？'],
+  ['中心距','实际中心距与标准值是否一致？不一致时是否用变位配凑？'],
+  ['强度主线','闭式传动是否先按接触强度定 d₁？开式是否按弯曲强度定 m？'],
+  ['轴向力','若用斜齿轮，轴承是否能承受轴向力？'],
+  ['齿宽系数','齿宽 b 是否取值合理（通常 b = ψd·d₁）？'],
+  ['润滑与材料','齿面硬度组合、润滑油黏度是否匹配工况？']
+ ];
+ $('gearCheck').innerHTML=items.map(function(x){return '<div class="card"><div class="t">'+x[0]+'</div><p>'+x[1]+'</p></div>';}).join('');
+}
+/* ===== 启动 ===== */
+selFill('gMod',MODS.map(function(v){return{v:v,t:'m = '+v+' mm'};}),4);
+initTabs();drawInvolute();drawMesh();drawGear();drawModCmp();drawUndercut();drawShiftCmp();drawForce();calcForce();initCheck();
+['gMod','gTeeth','gAlpha','gShift'].forEach(function(id){$(id).addEventListener('change',drawGear);});
+['fPower','fSpeed','fRatio','fK'].forEach(function(id){$(id).addEventListener('input',calcForce);});
+window.__GEAR__={gearPath:gearPath,inv:inv,mods:MODS,calcForce:calcForce,drawGear:drawGear,
+ geom:function(m,z,ad,x){var a=(ad||20)*DEG,x=x||0;return{d:m*z,da:m*(z+2*x+2),df:m*(z+2*x-2.5),db:m*z*Math.cos(a),zmin:Math.round(2/(Math.sin(a)*Math.sin(a)))};}};
+</script>
+</body></html>

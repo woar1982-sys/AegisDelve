@@ -26,7 +26,7 @@ footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18p
   <p class="sub">一张图纸上，尺寸公差管"多大"，形位公差管"正不正"，粗糙度管"光不光"。三者不是三张互不相干的标签，而是从宏观到微观层层收紧的精度体系。这里按国标数据把它们的数值、图符与选用逻辑拆开讲清楚，配可查、可算的图。</p>
 </header>
 <nav class="tabs" id="tabs">
-  <button data-tab="p1" class="active">01 总览</button><button data-tab="p2">02 尺寸公差</button><button data-tab="p3">03 形位公差</button><button data-tab="p4">04 配合</button><button data-tab="p5">05 表面粗糙度</button><button data-tab="p6">06 协同与经济性</button>
+  <button data-tab="p1" class="active">01 总览</button><button data-tab="p2">02 尺寸公差</button><button data-tab="p3">03 形位公差</button><button data-tab="p4">04 配合</button><button data-tab="p5">05 表面粗糙度</button><button data-tab="p6">06 协同与经济性</button><button data-tab="p7">07 尺寸链与装配精度</button>
 </nav>
 <main>
 <!-- ============ 01 总览 ============ -->
@@ -364,6 +364,56 @@ footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18p
   </div>
 </section>
 
+<!-- ============ 07 尺寸链与装配精度 ============ -->
+<section class="tab-panel" id="p7">
+  <div class="panel"><h2><span class="num">07</span>尺寸链：把零件公差串成装配精度</h2>
+    <p style="font-size:12.5px">单个零件合格，装起来却对不上——问题往往不在某个零件，而在"零件公差累积"。尺寸链就是把相互关联的一组尺寸按首尾相接排成封闭链，用来算总装后的精度，或者反过来分配每个零件的公差。</p>
+    <div class="grid2" style="margin-top:10px">
+      <figure><svg id="chainSvg" viewBox="0 0 560 300" role="img" aria-label="尺寸链示意：封闭环、增环、减环"></svg>
+        <figcaption>尺寸链三要素：<b>封闭环</b>（装配后自然形成、间接得到的尺寸，图中 A₀）与<b>组成环</b>（直接加工得到的尺寸）。组成环中，使封闭环增大的叫<b>增环</b>，使其减小的叫<b>减环</b>。</figcaption>
+      </figure>
+      <div class="stack">
+        <div class="panel"><h3>怎么判断增环减环</h3>
+          <p style="font-size:12.5px">用"箭头法"：从封闭环一端出发沿链画箭头，与封闭环箭头同向的是增环，反向的是减环。或者用直观法：假设其他环不变，某组成环增大时封闭环也增大 → 增环，反之减环。</p>
+          <div class="pill">封闭环：间接获得，图中常标 A₀</div><div class="pill b">增环：同向， helping</div><div class="pill o">减环：反向，抵消</div>
+        </div>
+        <div class="panel"><h3>尺寸链的两种算法</h3>
+          <table><thead><tr><th>方法</th><th>公式</th><th>特点</th></tr></thead><tbody>
+            <tr><td>极值法</td><td>T₀ = ΣTᵢ（各组成环公差之和）</td><td>最坏情况，绝对保证，公差分配紧</td></tr>
+            <tr><td>概率法</td><td>T₀ = √(ΣTᵢ²)（统计平方和）</td><td>考虑分布，公差可放宽，经济但有小概率超差</td></tr>
+          </tbody></table>
+          <p class="hint" style="margin-top:7px">大批量生产且组成环较多（≥4~5）时，概率法能在保证装配质量的前提下显著放宽零件公差、降低成本。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">07</span>极值法尺寸链计算器</h2>
+    <p class="hint">按装配尺寸链算封闭环的名义尺寸与公差。点"增一环"添加组成环，每行可切增/减环。默认示例：齿轮箱里齿轮端面与箱盖内壁的轴向间隙。</p>
+    <div class="ctrl" style="margin-top:11px">
+      <label>封闭环目标（间隙）<input type="number" id="lcTarget" value="0.5" min="0" step="0.05"></label>
+      <label>封闭环公差 T₀（mm）<input type="number" id="lcT0" value="0.4" min="0.01" step="0.01"></label>
+      <label>算法<select id="lcMethod"><option value="worst">极值法（T₀=ΣTᵢ）</option><option value="prob">概率法（T₀=√ΣTᵢ²）</option></select></label>
+    </div>
+    <div style="overflow:auto"><table id="lcTable"></table></div>
+    <div class="seg"><button id="lcAdd">＋ 增一环</button><button id="lcDel">－ 删末环</button><button id="lcDemo">载入示例</button></div>
+    <div class="readouts" id="lcRead"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">07</span>装配精度的设计逻辑</h2>
+    <div class="grid3">
+      <div class="card"><div class="t">① 先定封闭环</div><p>明确装配后要保证什么精度（间隙、过盈、位置），这就是封闭环——它是设计的目标，不是直接加工出来的。</p></div>
+      <div class="card"><div class="t">② 找全组成环</div><p>列出影响封闭环的所有零件尺寸，一个都不能漏。漏环会导致算出来的装配精度偏乐观。</p></div>
+      <div class="card"><div class="t">③ 分配公差</div><p>把封闭环公差按组成环分配：重要环严、次要环松；难加工的松、易加工的严。留一个协调环凑数。</p></div>
+      <div class="card"><div class="t">④ 校核可行性</div><p>分配的公差是否超出各零件的经济加工精度？若超出，需改结构、减少组成环数或放宽封闭环要求。</p></div>
+      <div class="card"><div class="t">⑤ 与前面章节衔接</div><p>分配到的公差值就是第 2 章的尺寸公差，据此查 IT 等级、定配合、定粗糙度——精度设计到此闭环。</p></div>
+      <div class="card"><div class="t">⑥ 装配方法配合</div><p>完全互换法靠零件精度；分组装配、调整装配、修配法则允许零件公差放宽，靠装配工艺保证最终精度。</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">07</span>依据与边界</h2>
+    <p style="font-size:12.5px">尺寸链原理、极值法与概率法公式参考《互换性与技术测量》教材与 GB/T 5847《尺寸链 计算方法》。计算器假设各组成环为对称分布、独立无关；概率法采用平方根法，实际分布非正态或相关时系数需修正。示例数值为教学示意。</p>
+    <div class="pill">封闭环 A₀</div><div class="pill b">增环</div><div class="pill o">减环</div><div class="pill">T₀ = ΣTᵢ</div><div class="pill">T₀ = √ΣTᵢ²</div>
+  </div>
+</section>
+
 <script>
 'use strict';
 /* ================= 数据（GB/T 1800.1-2009 / GB/T 1182-2008） ================= */
@@ -654,10 +704,72 @@ function initRa(){
 function initCheck(){
  $('checklist').innerHTML=CHECKS.map(function(c){return '<div class="card"><div class="t">'+c.t+'</div><p>'+c.d+'</p></div>';}).join('');
 }
-initTabs();initIT();initGDT();initFit();initRa();initCheck();
+/* ================= 07 尺寸链 ================= */
+var LCR=[];
+function lcInitDemo(){LCR=[{n:'机座止口深度（增）',v:60,t:0.15,s:1},{n:'齿轮宽度',v:40,t:0.10,s:-1},{n:'调整垫片厚度',v:2,t:0.05,s:-1},{n:'箱盖止口深度',v:17.5,t:0.10,s:-1}];}
+function lcDraw(){
+ var t=$('lcTable');if(!t)return;
+ t.innerHTML='<thead><tr><th>组成环</th><th>名义尺寸 (mm)</th><th>公差 Tᵢ (mm)</th><th>性质</th><th>操作</th></tr></thead><tbody>'+
+  LCR.map(function(r,i){return '<tr><td><input type="text" value="'+r.n+'" data-i="'+i+'" data-k="n" style="border:1px solid #d1ddd5;border-radius:5px;padding:4px 6px;width:100%"></td>'+
+   '<td><input type="number" value="'+r.v+'" data-i="'+i+'" data-k="v" step="0.01" style="border:1px solid #d1ddd5;border-radius:5px;padding:4px 6px;width:90px"></td>'+
+   '<td><input type="number" value="'+r.t+'" data-i="'+i+'" data-k="t" step="0.01" min="0.001" style="border:1px solid #d1ddd5;border-radius:5px;padding:4px 6px;width:90px"></td>'+
+   '<td><button data-i="'+i+'" class="lc-toggle '+(r.s===1?'on':'')+'" style="min-height:28px;padding:3px 9px">'+(r.s===1?'增环':'减环')+'</button></td>'+
+   '<td><button data-i="'+i+'" class="lc-rm" style="min-height:28px;padding:3px 9px">删除</button></td></tr>';}).join('')+'</tbody>';
+ t.querySelectorAll('input').forEach(function(inp){inp.addEventListener('change',function(){var i=+this.dataset.i,k=this.dataset.k;LCR[i][k]=(k==='n')?this.value:(k==='v'?parseFloat(this.value)||0:Math.abs(parseFloat(this.value))||0.001);lcCalc();});});
+ t.querySelectorAll('.lc-toggle').forEach(function(b){b.addEventListener('click',function(){var i=+this.dataset.i;LCR[i].s=-LCR[i].s;lcDraw();lcCalc();});});
+ t.querySelectorAll('.lc-rm').forEach(function(b){b.addEventListener('click',function(){LCR.splice(+this.dataset.i,1);lcDraw();lcCalc();});});
+}
+function lcCalc(){
+ var m=$('lcMethod').value,target=+$('lcTarget').value||0,T0=+$('lcT0').value||0.01;
+ var inc=LCR.filter(function(r){return r.s===1;}),dec=LCR.filter(function(r){return r.s===-1;});
+ var nom=inc.reduce(function(a,r){return a+r.v;},0)-dec.reduce(function(a,r){return a+r.v;},0);
+ var sum=LCR.reduce(function(a,r){return a+r.t;},0);
+ var sq=LCR.reduce(function(a,r){return a+r.t*r.t;},0);
+ var Tuse=m==='worst'?sum:Math.sqrt(sq);
+ var gap=nom-target,ok=Math.abs(gap)<=T0/2;
+ $('lcRead').innerHTML=
+  '<div class="readout"><div class="k">封闭环名义值 A₀</div><div class="v">'+(Math.round(nom*1000)/1000)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">目标值</div><div class="v">'+(Math.round(target*1000)/1000)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">偏差</div><div class="v">'+(Math.round(gap*1000)/1000)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">实际累积公差</div><div class="v">'+(Math.round(Tuse*1000)/1000)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">允许公差 T₀</div><div class="v">'+(Math.round(T0*1000)/1000)+'<span class="u"> mm</span></div></div>'+
+  '<div class="readout"><div class="k">判定</div><div class="v" style="font-size:13px">'+(Tuse<=T0?(ok?'满足':'需调整名义值'):'公差超差')+'</div></div>'+
+  '<p class="hint" style="grid-column:1/-1">增环 '+inc.length+' 个、减环 '+dec.length+' 个；'+(m==='prob'?'概率法':'极值法')+'：实际累积公差 '+(Math.round(Tuse*1000)/1000)+' mm，允许 '+T0+' mm。'+
+  '示例：60 − (40+2+17.5) = 0.5 mm 即目标间隙；公差 0.15+0.10+0.05+0.10 = 0.40 mm。改任一环看封闭环如何变化。</p>';
+}
+function ns(p,t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function nt(p,x,y,s,a){a=a||{};a.x=x;a.y=y;var e=ns(p,'text',a);e.textContent=s;return e;}
+function lcDrawSvg(){
+ var s=$('chainSvg');if(!s)return;while(s.firstChild)s.removeChild(s.firstChild);
+ ns(s,'line',{x1:50,y1:150,x2:510,y2:150,stroke:'#243b33','stroke-width':1.4});
+ [[50,'A1'],[150,'A2'],[280,'A3'],[420,'A4'],[510,'A0']].forEach(function(p,i){
+  ns(s,'line',{x1:p[0],y1:142,x2:p[0],y2:158,stroke:'#243b33','stroke-width':1.2});
+  nt(s,p[0],175,p[1],{'text-anchor':'middle','font-size':12,fill:'#243b33'});
+ });
+ /* 各组成环箭头 */
+ [[50,150,'增环','#15715c'],[150,280,'增环','#15715c'],[280,420,'减环','#cb7136'],[420,510,'减环','#cb7136']].forEach(function(a){
+  ns(s,'path',{d:'M'+a[0]+' 120 L'+a[1]+' 120',stroke:a[3],'stroke-width':2,fill:'none'});
+  ns(s,'path',{d:'M'+(a[1]-8)+' 116 L'+a[1]+' 120 L'+(a[1]-8)+' 124',fill:'none',stroke:a[3],'stroke-width':2});
+  nt(s,(a[0]+a[1])/2,112,a[2],{'text-anchor':'middle','font-size':11,fill:a[3]});
+ });
+ /* 封闭环箭头 */
+ ns(s,'path',{d:'M50 200 L510 200',stroke:'#a34e3e','stroke-width':2.6,fill:'none'});
+ ns(s,'path',{d:'M502 196 L510 200 L502 204',fill:'none',stroke:'#a34e3e','stroke-width':2.6});
+ nt(s,280,224,'封闭环 A₀（装配后自然形成）',{'text-anchor':'middle','font-size':12,fill:'#8a3b32','font-weight':700});
+ nt(s,20,30,'尺寸链示意：各组成环首尾相接，封闭环由它们共同决定',{'font-size':12.5,fill:'#243b33','font-weight':700});
+ nt(s,20,270,'增环与封闭环同向，减环反向；封闭环公差 = 各组成环公差之和（极值法）',{'font-size':11.5,fill:'#708278'});
+}
+function initChain(){
+ lcInitDemo();lcDrawSvg();lcDraw();lcCalc();
+ $('lcAdd').addEventListener('click',function(){LCR.push({n:'新组成环',v:5,t:0.1,s:1});lcDraw();lcCalc();});
+ $('lcDel').addEventListener('click',function(){LCR.pop();lcDraw();lcCalc();});
+ $('lcDemo').addEventListener('click',function(){lcInitDemo();lcDraw();lcCalc();});
+ ['lcTarget','lcT0','lcMethod'].forEach(function(id){$(id).addEventListener('change',lcCalc);$(id).addEventListener('input',lcCalc);});
+}
+initTabs();initIT();initGDT();initFit();initRa();initCheck();initChain();
 window.__PRECISION__={SEGS:SEGS,GRADES:GRADES,RADATA:RADATA,GDT:GDT,DEV:DEV,
  itVal:readIT,shaftDev:shaftDev,holeDev:holeDev,fitCalc:fitCalc,fitDraw:fitDraw,fitText:fitText,
- raTexture:raTexture,CHECKS:CHECKS};
+ raTexture:raTexture,CHECKS:CHECKS,lcCalc:lcCalc,lcLoad:function(){return LCR;}};
 </script>
 </main>
 </body></html>

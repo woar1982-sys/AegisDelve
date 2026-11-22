@@ -74,8 +74,8 @@ ok(P.shaftDev(5,'h',7).es===0,'基轴制 h 上偏差 es=0');
 ok(P.holeDev(5,'K',8).EI<0,'孔 K 下偏差为负（过渡倾向）');
 
 /* 6. DOM 渲染与交互 */
-ok(d.querySelectorAll('#tabs button').length===6,'六个章节标签');
-ok(d.querySelectorAll('.tab-panel').length===6,'六个内容面板');
+ok(d.querySelectorAll('#tabs button').length===7,'七个章节标签（含尺寸链章）');
+ok(d.querySelectorAll('.tab-panel').length===7,'七个内容面板（含尺寸链章）');
 ok(d.querySelectorAll('#itTable tbody tr').length===13,'IT 表渲染 13 行');
 ok(d.querySelectorAll('.gdt-item').length===14,'形位符号渲染 14 项');
 ok(d.querySelectorAll('#raTable tr').length===12,'Ra 表渲染 12 行');

@@ -1,0 +1,291 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机械设计方法论 · 从需求到图纸的决策链</title><link rel="canonical" href="https://aegisdelve.com/design-method/"><style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--orange:#cb7136;--purple:#8271a1;--red:#a34e3e;--blue:#2a6389;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font);-webkit-font-smoothing:antialiased}button,select,input{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 11px;min-height:35px}button:hover{background:var(--light)}button.on{background:var(--teal);border-color:var(--teal);color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0c98a;outline-offset:2px}a{color:var(--teal)}
+.app-header{max-width:1700px;margin:auto;padding:22px 26px 16px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}h1{font-family:serif;font-size:30px;line-height:1.3;margin:6px 0 5px}.sub{color:var(--muted);font-size:12.5px;max-width:900px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--teal);background:var(--light);margin-left:6px}
+nav.tabs{max-width:1700px;margin:auto;padding:0 26px;display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 15px;min-height:0}nav.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+main{max-width:1700px;margin:auto;padding:18px 26px 50px}.tab-panel{display:none}.tab-panel.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.panel h2{font-size:15px;margin:0 0 11px}.panel h2 .num{font-size:11px;color:var(--teal);letter-spacing:1px;margin-right:7px}.panel h3{font-size:13.5px;margin:0 0 7px}.hint{color:var(--muted);font-size:11.5px}.notice{background:#fbf4e8;border:1px solid #eddfc4;color:#715a2e;border-radius:8px;padding:9px 11px;font-size:11.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stack{display:flex;flex-direction:column;gap:14px}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid var(--line);border-radius:9px}figcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f7f3;color:var(--teal-dark);font-weight:600;white-space:nowrap}tbody tr:nth-child(even){background:#fafcf9}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8f5;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12px}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0;background:var(--light);color:var(--teal-dark);border:1px solid #cfe3d7}.pill.r{background:#fbeeee;color:#8a3b32;border-color:#e6c4c0}.pill.o{background:#fbf4e8;color:#80581f;border-color:#eddfc4}.pill.b{background:#eef4fa;color:#1e5175;border-color:#d5e3ee}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfdfb}.card b{color:var(--teal-dark)}.card .t{font-weight:650;margin-bottom:5px}.card p{margin:5px 0;font-size:12.5px}
+details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 12px;margin-top:9px}summary{cursor:pointer;font-weight:600;color:var(--teal-dark);font-size:13px}
+footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18px 26px 30px;color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.grid3,.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.app-header{padding:18px 16px 14px}h1{font-size:24px}nav.tabs{padding:0 10px}nav.tabs button{padding:9px 10px;font-size:12px}main{padding:14px 12px 36px}.grid3,.grid4{grid-template-columns:1fr}}
+</style></head><body>
+<header class="app-header">
+  <div class="eyebrow">AEGISDELVE · 机械设计概念图鉴</div>
+  <h1>机械设计方法论<span class="badge">流程 · 失效 · 安全系数 · 标准化 · DFM</span></h1>
+  <p class="sub">前面各页讲的是"某个零件怎么算"，这一页讲的是"一套机器怎么想出来"。从需求到图纸，中间是一串决策：选哪种失效作为设计准则、留多大安全裕度、什么时候用标准件、怎样让设计能被低成本造出来。</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="p1" class="active">01 设计流程</button><button data-tab="p2">02 失效与准则</button><button data-tab="p3">03 安全系数与可靠性</button><button data-tab="p4">04 标准化</button><button data-tab="p5">05 约束权衡</button><button data-tab="p6">06 DFM / DFA</button>
+</nav>
+<main>
+
+<!-- ============ 01 流程 ============ -->
+<section class="tab-panel active" id="p1">
+  <div class="panel"><h2><span class="num">01</span>机械设计的一般流程</h2>
+    <figure><svg id="flowSvg" viewBox="0 0 1100 300" role="img" aria-label="从需求分析到施工设计的机械设计流程"></svg></figure>
+    <figcaption>机械设计不是一条直线，而是"设计—校核—修改"的迭代循环。初算定尺寸，校核验算，不满足就改，直到安全与经济都平衡。</figcaption>
+  </div>
+  <div class="grid3" style="margin-top:14px">
+    <div class="panel"><h3>① 明确设计需求</h3><p style="font-size:12.5px">功能、性能指标、工作条件、寿命、成本、重量、尺寸限制、法规标准。需求写得越具体，后面少返工。</p></div>
+    <div class="panel"><h3>② 方案设计</h3><p style="font-size:12.5px">选工作原理、确定传动方案、划分部件、画机构运动简图。此阶段决定 70% 的成本，是最该多花时间的环节。</p></div>
+    <div class="panel"><h3>③ 技术设计</h3><p style="font-size:12.5px">零部件结构设计、材料与热处理选择、尺寸参数计算、绘制装配图。开始与制造工艺对话。</p></div>
+    <div class="panel"><h3>④ 校核与优化</h3><p style="font-size:12.5px">强度、刚度、稳定性、寿命、效率校核，针对薄弱处迭代改进，做有限元或样机验证。</p></div>
+    <div class="panel"><h3>⑤ 施工设计</h3><p style="font-size:12.5px">零件图、尺寸公差、形位公差、粗糙度、技术要求、明细表——把设计意图完整传给制造。</p></div>
+    <div class="panel"><h3>⑥ 试制与定型</h3><p style="font-size:12.5px">样机试制、试验验证、问题反馈、图纸修改，最后定型投产。设计闭环在这里完成。</p></div>
+  </div>
+</section>
+
+<!-- ============ 02 失效 ============ -->
+<section class="tab-panel" id="p2">
+  <div class="panel"><h2><span class="num">02</span>失效是设计的起点</h2>
+    <p style="font-size:12.5px">机械零件失效不只是"断了"。设计前先问"这个零件会怎么坏"，再针对最可能的失效形式建立计算准则——这是机械设计的核心思路。</p>
+    <div class="grid2" style="margin-top:10px">
+      <figure><svg id="failTree" viewBox="0 0 560 360" role="img" aria-label="机械零件失效形式分类树"></svg></figure>
+      <div class="stack">
+        <div class="panel"><h3>整体失效</h3>
+          <table><tbody>
+            <tr><th>断裂</th><td>过载、疲劳、脆性断裂——最危险，常突然发生</td></tr>
+            <tr><th>过量变形</th><td>塑性变形或刚度不足，丧失功能精度</td></tr>
+            <tr><th>失稳</th><td>细长压杆或薄壁件突然屈曲</td></tr>
+          </tbody></table>
+        </div>
+        <div class="panel"><h3>表面失效</h3>
+          <table><tbody>
+            <tr><th>磨损</th><td>磨粒、粘着、疲劳磨损，渐进失效</td></tr>
+            <tr><th>接触疲劳</th><td>点蚀、剥落，滚动接触常见</td></tr>
+            <tr><th>腐蚀</th><td>化学/电化学侵蚀，与环境相关</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">02</span>失效 → 计算准则</h2>
+    <table><thead><tr><th>失效形式</th><th>计算准则</th><th>典型零件</th></tr></thead><tbody>
+      <tr><td>断裂（强度不足）</td><td>σ ≤ [σ] 或 τ ≤ [τ]</td><td>螺栓、轴、齿轮齿根</td></tr>
+      <tr><td>过量弹性变形</td><td>y ≤ [y]、θ ≤ [θ]（刚度准则）</td><td>机床主轴、导轨</td></tr>
+      <tr><td>塑性变形</td><td>σ_max ≤ σ_s / S（屈服准则）</td><td>受载框架、支架</td></tr>
+      <tr><td>疲劳破坏</td><td>σ_a ≤ σ_-1 / S（疲劳强度准则）</td><td>曲轴、连杆、弹簧</td></tr>
+      <tr><td>接触疲劳</td><td>σ_H ≤ [σ_H]（接触强度准则）</td><td>齿轮齿面、轴承滚道</td></tr>
+      <tr><td>失稳</td><td>F ≤ F_cr / S（稳定性准则）</td><td>长丝杠、液压活塞杆</td></tr>
+      <tr><td>磨损</td><td>p ≤ [p]、pv ≤ [pv]（耐磨性准则）</td><td>滑动轴承、导轨面</td></tr>
+      <tr><td>过热</td><td>发热 ≤ 散热（热平衡准则）</td><td>蜗杆传动、制动器</td></tr>
+    </tbody></table>
+    <p class="hint" style="margin-top:9px">一个零件可能同时面临多种失效，就要多条准则都满足。例如机床主轴：既要强度够（不断），又要刚度够（变形小），还要轴承寿命够。</p>
+  </div>
+</section>
+
+<!-- ============ 03 安全系数 ============ -->
+<section class="tab-panel" id="p3">
+  <div class="grid2">
+    <div class="panel"><h2><span class="num">03</span>安全系数：为什么不能算到刚好</h2>
+      <p style="font-size:12.5px">计算所用的载荷、材料性能、应力公式都有不确定性：载荷可能被低估、材料批次有波动、制造有误差、计算模型有简化。安全系数 S 就是把这些"不知道"兜住的一层裕度。</p>
+      <p class="formula" style="display:inline-block;margin:8px 0">S = 极限应力 / 许用应力 = σ_lim / [σ]</p>
+      <table><thead><tr><th>情况</th><th>安全系数取值倾向</th></tr></thead><tbody>
+        <tr><td>材料性能好、载荷准确</td><td>取小值（1.2~1.5）</td></tr>
+        <tr><td>载荷有冲击、计算粗略</td><td>取大值（2~3）</td></tr>
+        <tr><td>脆性材料</td><td>比塑性材料取大</td></tr>
+        <tr><td>失效后果严重（人身安全）</td><td>取大值</td></tr>
+        <tr><td>轻量化要求高（航空）</td><td>取小值，但验证更严</td></tr>
+      </tbody></table>
+      <div class="notice" style="margin-top:9px">安全系数不是越大越好。过大意味着材料浪费、机器笨重、成本高。合理的安全系数是"刚好覆盖不确定性"，靠经验、规范与试验共同确定。</div>
+    </div>
+    <figure class="panel"><h2><span class="num">03</span>可靠性：从"平均"到"概率"</h2>
+      <svg id="reliabSvg" viewBox="0 0 560 340" role="img" aria-label="强度与应力分布重叠导致失效概率的示意"></svg>
+      <figcaption>材料强度与工作应力都是分布而非定值。两条分布重叠的区域就是失效概率。可靠性设计用统计方法量化这个重叠，比单一安全系数更精确。</figcaption>
+    </figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">03</span>可靠性的两个常用指标</h2>
+    <div class="grid2">
+      <div class="card"><div class="t">可靠度 R(t)</div><p>在规定条件下、规定时间内，产品完成规定功能的概率。轴承的 L10 就是 90% 可靠度（R=0.9）下的寿命。</p></div>
+      <div class="card"><div class="t">可靠度与寿命的关系</div><p>要求越高，寿命越短：R=90% 时 a₁=1，R=95% 时 a₁≈0.62，R=99% 时 a₁≈0.25。想要 99% 可靠，寿命要打四折。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 标准化 ============ -->
+<section class="tab-panel" id="p4">
+  <div class="panel"><h2><span class="num">04</span>标准化的价值</h2>
+    <div class="grid4">
+      <div class="card"><div class="t">互换性</div><p>同一规格的螺栓、轴承、齿轮可以互换，维修不用定制。</p></div>
+      <div class="card"><div class="t">降成本</div><p>标准件大批量生产，比单件定制便宜几个数量级。</p></div>
+      <div class="card"><div class="t">缩周期</div><p>直接选标准件，不用重新设计、绘图、试制。</p></div>
+      <div class="card"><div class="t">保质量</div><p>标准件经过验证，性能稳定，风险低。</p></div>
+    </div>
+    <p style="font-size:12.5px;margin-top:11px"><b>设计原则：能买标准件就不自己设计。</b> 只有标准件满足不了功能、尺寸或性能时，才自行设计非标零件。这条原则能显著降低制造成本与维护难度。</p>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="panel"><h2><span class="num">04</span>常见标准件</h2>
+      <table><thead><tr><th>类别</th><th>举例</th><th>选用要点</th></tr></thead><tbody>
+        <tr><td>连接件</td><td>螺栓、螺母、垫圈、销、键</td><td>按载荷与安装空间选规格</td></tr>
+        <tr><td>轴承</td><td>深沟球、角接触、圆锥滚子</td><td>按载荷方向、转速、寿命选</td></tr>
+        <tr><td>传动件</td><td>V 带、链条、联轴器、减速器</td><td>按功率、传动比、工况选</td></tr>
+        <tr><td>密封件</td><td>O 形圈、油封、机械密封</td><td>按介质、压力、速度选</td></tr>
+        <tr><td>气动液压</td><td>气缸、油缸、阀、管接头</td><td>按压力、流量、接口标准选</td></tr>
+      </tbody></table>
+    </div>
+    <div class="panel"><h2><span class="num">04</span>优先数系：让规格收敛</h2>
+      <p style="font-size:12.5px">GB/T 321 优先数系（R5、R10、R20 系列）让产品规格按几何级数分布，而不是随意取值。模数、轴承尺寸、电机功率都遵循这个思路。</p>
+      <table style="margin-top:8px"><thead><tr><th>系列</th><th>公比</th><th>典型数</th></tr></thead><tbody>
+        <tr><td>R5</td><td>1.58</td><td>1, 1.6, 2.5, 4, 6.3, 10</td></tr>
+        <tr><td>R10</td><td>1.26</td><td>1, 1.25, 1.6, 2, 2.5, 3.15, 4, 5, 6.3, 8, 10</td></tr>
+        <tr><td>R20</td><td>1.12</td><td>更密，用于需要细分的场合</td></tr>
+      </tbody></table>
+      <p class="hint" style="margin-top:8px">齿轮模数第一系列（1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10…）就是优先数系的体现。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 权衡 ============ -->
+<section class="tab-panel" id="p5">
+  <div class="panel"><h2><span class="num">05</span>设计的三角权衡</h2>
+    <figure><svg id="triadSvg" viewBox="0 0 560 360" role="img" aria-label="性能、成本、周期三者相互制约的权衡三角"></svg></figure>
+    <figcaption>性能、成本、交付周期构成互相制约的三角。提升一维往往要牺牲另外两维，设计的艺术在于找到满足约束的平衡点，而不是单维最优。</figcaption>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">05</span>典型的权衡决策</h2>
+    <table><thead><tr><th>决策点</th><th>选 A</th><th>选 B</th><th>权衡依据</th></tr></thead><tbody>
+      <tr><td>强度 vs 重量</td><td>加材料，安全</td><td>用高强材料/优化结构，轻</td><td>成本 vs 性能要求</td></tr>
+      <tr><td>精度 vs 成本</td><td>放宽公差，便宜</td><td>提高精度，贵</td><td>功能是否真需要</td></tr>
+      <tr><td>标准件 vs 定制</td><td>标准件，快而便宜</td><td>定制，性能好/适配</td><td>产量与特殊需求</td></tr>
+      <tr><td>滚动 vs 滑动轴承</td><td>滚动，通用方便</td><td>滑动，承载大/极高速</td><td>工况与寿命</td></tr>
+      <tr><td>铸 vs 焊 vs 锻</td><td>铸：复杂形状</td><td>焊/锻：强度高</td><td>批量、载荷、设备条件</td></tr>
+      <tr><td>自制 vs 外购</td><td>自制：可控</td><td>外购：省产能</td><td>核心能力 vs 成本</td></tr>
+    </tbody></table>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">05</span>设计文档要回答的问题</h2>
+    <div class="grid3">
+      <div class="card"><div class="t">为什么这样选</div><p>记录方案比选过程，说明为什么放弃其他方案，便于后来人理解设计意图。</p></div>
+      <div class="card"><div class="t">边界在哪</div><p>明确设计假设、适用范围、未建模因素，避免成果被误用到不适合的地方。</p></div>
+      <div class="card"><div class="t">怎么验证</div><p>给出校核计算、试验方法、验收标准，让设计可追溯、可复现。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 DFM ============ -->
+<section class="tab-panel" id="p6">
+  <div class="grid2">
+    <div class="panel"><h2><span class="num">06</span>DFM：面向制造的设计</h2>
+      <p style="font-size:12.5px">设计出来的东西必须能被经济地制造出来。DFM（Design for Manufacture）就是在设计阶段就考虑工艺可行性，避免"图纸好看但做不出来"。</p>
+      <table style="margin-top:9px"><thead><tr><th>工艺</th><th>设计要点</th></tr></thead><tbody>
+        <tr><td>铸造</td><td>壁厚均匀、避免突变、留拔模斜度、避免大平面朝上</td></tr>
+        <tr><td>锻造</td><td>避免深孔薄壁、合理分模面、留加工余量</td></tr>
+        <tr><td>机加工</td><td>留退刀槽、避免深孔、减少装夹次数、基准统一</td></tr>
+        <tr><td>焊接</td><td>减少焊缝、避免密集交叉、留操作空间</td></tr>
+        <tr><td>注塑</td><td>壁厚均匀、留拔模斜度、避免倒扣、合理浇口</td></tr>
+        <tr><td>钣金</td><td>最小弯曲半径、展开尺寸、减少折弯次数</td></tr>
+      </tbody></table>
+    </div>
+    <div class="panel"><h2><span class="num">06</span>DFA：面向装配的设计</h2>
+      <p style="font-size:12.5px">DFA（Design for Assembly）追求零件易装、少装、防错装。核心指标是零件数量最少化和装配动作最简单化。</p>
+      <div class="card" style="margin-top:9px"><div class="t">减少零件数</div><p>能合并的零件合并（如塑料件把多个功能集成一体），每减少一个零件就减少一次装配、一次库存、一个失效点。</p></div>
+      <div class="card" style="margin-top:9px"><div class="t">防错设计（Poka-Yoke）</div><p>结构上让零件只能以一个方向装入，装反就装不上。比如不对称的定位销、不同尺寸的接头。</p></div>
+      <div class="card" style="margin-top:9px"><div class="t">易于抓取与对准</div><p>避免缠绕、粘连、需要双手同时操作的装配动作；提供导向倒角和定位特征。</p></div>
+      <div class="card" style="margin-top:9px"><div class="t">模块化</div><p>把复杂产品分成可独立装配测试的模块，并行生产、简化维修。</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>把前面各页串起来</h2>
+    <figure><svg id="mapSvg" viewBox="0 0 1100 300" role="img" aria-label="机械设计知识体系各模块关系图"></svg></figure>
+    <figcaption>方法论是贯穿各模块的线：需求→方案（机构/传动选型）→技术设计（零件强度、精度、材料）→校核→图纸→制造装配。这一页讲的是"怎么串"，前面各页讲的是"每一环怎么算"。</figcaption>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>依据与边界</h2>
+    <p style="font-size:12.5px">本页为机械设计通用方法论的梳理，概念与流程参考机械设计教材（濮良贵《机械设计》等）与 GB/T 321 优先数系、ISO 281 可靠性系数。安全系数取值区间为教学示意，实际取值须按具体行业规范与工况确定。</p>
+    <div class="pill">失效→准则</div><div class="pill">安全系数 S</div><div class="pill">可靠度 R(t)</div><div class="pill">标准化</div><div class="pill">DFM / DFA</div>
+  </div>
+</section>
+
+</main>
+<footer><span>AegisDelve · 机械设计概念图鉴</span><span>机械设计方法论 · 流程 / 失效 / 安全 / 标准化 / DFM</span></footer>
+<script>
+function $(id){return document.getElementById(id);}
+function initTabs(){var b=document.querySelectorAll('#tabs button');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){var p=this.dataset.tab;for(var j=0;j<b.length;j++)b[j].classList.remove('active');this.classList.add('active');var s=document.querySelectorAll('.tab-panel');for(var j=0;j<s.length;j++)s[j].classList.toggle('active',s[j].id===p);});}
+var NS='http://www.w3.org/2000/svg';
+function el(p,t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function txt(p,x,y,s,a){a=a||{};a.x=x;a.y=y;var e=el(p,'text',a);e.textContent=s;return e;}
+function flowSvg(){
+ var s=$('flowSvg');if(!s)return;
+ var steps=['需求分析','方案设计','机构/传动选型','零部件结构设计','强度/刚度校核','施工设计（图纸）','试制验证','定型投产'];
+ steps.forEach(function(st,i){
+  var col=i%4,row=Math.floor(i/4),x=30+col*265,y=40+row*110;
+  var c=(row===0)?'#eaf4ed':'#e6f1fb',strok=(row===0)?'#15715c':'#2a6389';
+  el(s,'rect',{x:x,y:y,width:220,height:66,rx:9,fill:c,stroke:strok,'stroke-width':1.2});
+  txt(s,x+110,y+34,st,{'text-anchor':'middle','font-size':12.5,fill:strok,'font-weight':600});
+  if(col<3){el(s,'path',{d:'M'+(x+222)+' 73 L'+(x+262)+' 73',stroke:'#a34e3e','stroke-width':1.5});el(s,'path',{d:'M'+(x+256)+' 69 L'+(x+262)+' 73 L'+(x+256)+' 77',fill:'none',stroke:'#a34e3e','stroke-width':1.5});}
+ });
+ el(s,'path',{d:'M1130 73 L1130 195 L30 195 L30 183',fill:'none',stroke:'#cb7136','stroke-width':1.5,'stroke-dasharray':'6 4'});
+ txt(s,560,190,'校核不通过 → 返回修改设计（迭代循环）',{'text-anchor':'middle','font-size':11.5,fill:'#a3541f'});
+ txt(s,30,280,'关键：方案阶段决定约 70% 的成本；越早发现问题，修改代价越小',{'font-size':12,fill:'#708278'});
+}
+function failTree(){
+ var s=$('failTree');if(!s)return;
+ el(s,'rect',{x:180,y:16,width:200,height:44,rx:9,fill:'#fbeeee',stroke:'#a34e3e','stroke-width':1.5});
+ txt(s,280,43,'机械零件失效',{'text-anchor':'middle','font-size':13,fill:'#8a3b32','font-weight':700});
+ el(s,'path',{d:'M280 60 V85 M140 85 H420 M140 85 V105 M420 85 V105',fill:'none',stroke:'#708278','stroke-width':1.2});
+ el(s,'rect',{x:60,y:105,width:160,height:38,rx:8,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.2});
+ txt(s,140,129,'整体失效',{'text-anchor':'middle','font-size':12.5,fill:'#0b4e3e','font-weight':600});
+ el(s,'rect',{x:340,y:105,width:160,height:38,rx:8,fill:'#e6f1fb',stroke:'#2a6389','stroke-width':1.2});
+ txt(s,420,129,'表面失效',{'text-anchor':'middle','font-size':12.5,fill:'#1e5175','font-weight':600});
+ ['断裂','过量变形','失稳'].forEach(function(t,i){el(s,'rect',{x:40+i*68,y:170,width:62,height:34,rx:6,fill:'#fbfcfa',stroke:'#15715c','stroke-width':1});txt(s,71+i*68,191,t,{'text-anchor':'middle','font-size':11,fill:'#0b4e3e'});});
+ ['磨损','接触疲劳','腐蚀'].forEach(function(t,i){el(s,'rect',{x:320+i*68,y:170,width:62,height:34,rx:6,fill:'#fbfcfa',stroke:'#2a6389','stroke-width':1});txt(s,351+i*68,191,t,{'text-anchor':'middle','font-size':10.5,fill:'#1e5175'});});
+ txt(s,30,245,'对每种失效建立一条计算准则（强度/刚度/稳定性/接触/耐磨…）',{'font-size':12,fill:'#708278'});
+ txt(s,30,275,'一个零件常面临多种失效 → 多条准则都要满足',{'font-size':12,fill:'#708278'});
+ txt(s,30,320,'例：机床主轴既不能断（强度），也不能变形过大（刚度）',{'font-size':11.5,fill:'#a3541f'});
+}
+function reliabSvg(){
+ var s=$('reliabSvg');if(!s)return;
+ txt(s,20,26,'强度与应力都是分布，重叠区 = 失效概率',{'font-size':12.5,fill:'#243b33','font-weight':700});
+ /* 坐标轴 */
+ el(s,'line',{x1:50,y1:250,x2:520,y2:250,stroke:'#708278','stroke-width':1});
+ el(s,'line',{x1:50,y1:250,x2:50,y2:50,stroke:'#708278','stroke-width':1});
+ /* 两条钟形分布（用平滑折线近似） */
+ function bell(cx,w,h,color,fill){
+  var pts=[];for(var x=cx-w;x<=cx+w;x+=8){var t=(x-cx)/w;var y=250-h*Math.exp(-2*t*t);pts.push(x.toFixed(1)+','+y.toFixed(1));}
+  el(s,'polyline',{points:pts.join(' '),fill:'none',stroke:color,'stroke-width':2.2});
+  return pts;
+ }
+ bell(220,130,150,'#15715c');
+ bell(310,110,130,'#a34e3e');
+ /* 重叠区标注 */
+ el(s,'rect',{x:240,y:130,width:70,height:120,fill:'#a34e3e','opacity':0.08});
+ txt(s,275,120,'重叠 = 失效',{'text-anchor':'middle','font-size':11,fill:'#8a3b32'});
+ txt(s,180,285,'材料强度分布',{'text-anchor':'middle','font-size':11.5,fill:'#0b4e3e'});
+ txt(s,340,285,'工作应力分布',{'text-anchor':'middle','font-size':11.5,fill:'#8a3b32'});
+ txt(s,20,320,'安全系数是"均值之比"，可靠性进一步考虑分布的离散程度',{'font-size':11.5,fill:'#708278'});
+}
+function triadSvg(){
+ var s=$('triadSvg');if(!s)return;
+ var cx=280,cy=175,R=125;
+ /* 三角 */
+ el(s,'path',{d:'M'+cx+' '+(cy-R)+' L'+(cx+R*0.866)+' '+(cy+R*0.5)+' L'+(cx-R*0.866)+' '+(cy+R*0.5)+' Z',fill:'#f6faf6',stroke:'#708278','stroke-width':1.2});
+ txt(s,cx,cy-R-16,'性能',{'text-anchor':'middle','font-size':14,fill:'#0b4e3e','font-weight':700});
+ txt(s,cx+R*0.866+18,cy+R*0.5+6,'成本',{'text-anchor':'middle','font-size':14,fill:'#8a3b32','font-weight':700});
+ txt(s,cx-R*0.866-18,cy+R*0.5+6,'周期',{'text-anchor':'middle','font-size':14,fill:'#1e5175','font-weight':700});
+ /* 中心平衡 */
+ el(s,'circle',{cx:cx,cy:cy,r:36,fill:'#d6ecdf',stroke:'#15715c','stroke-width':1.5});
+ txt(s,cx,cy-4,'平衡',{'text-anchor':'middle','font-size':13,fill:'#0b4e3e','font-weight':700});
+ txt(s,cx,cy+14,'点',{'text-anchor':'middle','font-size':13,fill:'#0b4e3e','font-weight':700});
+ txt(s,20,345,'提升一维通常牺牲另外两维：追求极致性能 → 成本上升、周期拉长',{'font-size':12,fill:'#708278'});
+}
+function mapSvg(){
+ var s=$('mapSvg');if(!s)return;
+ var n=['需求','方案','机构/传动','零件设计','强度/精度','图纸','制造装配'];
+ n.forEach(function(t,i){
+  var x=24+i*155;
+  el(s,'rect',{x:x,y:60,width:130,height:56,rx:9,fill:'#eaf4ed',stroke:'#15715c','stroke-width':1.2});
+  txt(s,x+65,93,t,{'text-anchor':'middle','font-size':12,fill:'#0b4e3e','font-weight':600});
+  if(i<6){el(s,'path',{d:'M'+(x+132)+' 88 L'+(x+153)+' 88',stroke:'#a34e3e','stroke-width':1.4});el(s,'path',{d:'M'+(x+148)+' 84 L'+(x+154)+' 88 L'+(x+148)+' 92',fill:'none',stroke:'#a34e3e','stroke-width':1.4});}
+ });
+ var links=['方法论页','方法论页','机构学页/传动选型','齿轮/轴系/轴承页','力学/精度/材料页','精度页','DFM/DFA'];
+ links.forEach(function(t,i){var x=24+i*155;txt(s,x+65,146,t,{'text-anchor':'middle','font-size':10.5,fill:'#708278'});});
+ txt(s,24,205,'方法论串起各模块：先选对方案，再把零件算准，最后让它能被造出来、装起来',{'font-size':12,fill:'#243b33'});
+ txt(s,24,240,'机械设计 = 在约束下做决策，并用计算与试验证明决策正确',{'font-size':12.5,fill:'#0b4e3e','font-weight':600});
+}
+initTabs();flowSvg();failTree();reliabSvg();triadSvg();mapSvg();
+window.__METHOD__={flowCount:8,failCats:['整体','表面'],standardSeries:['R5','R10','R20']};
+</script>
+</body></html>
