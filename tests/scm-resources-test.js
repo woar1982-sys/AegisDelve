@@ -84,7 +84,7 @@ ok(supplyWorks.length===3,'供应链分类 3 张卡片');
 ok(supplyWorks[0].getAttribute('data-w')==='w21'&&supplyWorks[0].getAttribute('href')==='/scm-resources/','第一张为 w21 指向 /scm-resources/');
 ok(supplyWorks[1].getAttribute('data-w')==='w12'&&supplyWorks[2].getAttribute('data-w')==='w20','w12/w20 依次顺延');
 ok(d2.querySelector('[data-f=supply] i').textContent==='03','分类计数 03');
-ok(d2.querySelector('[data-f=all] i').textContent==='21','全部目录计数 21');
+ok(d2.querySelector('[data-f=all] i').textContent==='22','全部目录计数 22');
 ok(d2.querySelector('#cat-supply .num').textContent.trim()==='03 ENTRY','cat-band 显示 03 ENTRY');
 ok(d2.querySelector('[data-edit="w21.title"]').textContent.includes('供应链模型资源地图'),'w21 卡片标题正确');
 ok(d2.querySelectorAll('[data-edit^="w21."]').length>=6,'w21 卡片 6 个可编辑字段齐备');

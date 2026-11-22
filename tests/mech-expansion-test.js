@@ -131,8 +131,12 @@ console.log('===== 5. 精度页尺寸链章 =====');
 console.log('===== 6. 首页接入 =====');
 {
  const {w,d}=load('web/index.html');
- ok(d.querySelectorAll('.catalog .work').length===21,'首页总卡片 21');
- ok(d.querySelector('[data-f=all] i').textContent==='21','总计数 21');
+ ok(d.querySelectorAll('.catalog .work').length===22,'首页总卡片 22');
+ ok(d.querySelector('[data-f=all] i').textContent==='22','总计数 22');
+ ok(d.querySelector('[data-f=mat] i').textContent==='02','材料计数 02（新页挂载）');
+ ok(d.querySelector('#cat-mat .num').textContent.trim()==='02 ENTRY','材料分类带计数 02 ENTRY');
+ const mat=[...d.querySelectorAll('#cat-mat + .grid3 .work')].map(x=>x.dataset.w);
+ ok(mat.join(',')==='w4,w22','材料分类顺序 w4,w22（新页在钢的热处理之后）');
  ok(d.querySelector('[data-f=mech] i').textContent==='05','机械计数 05（螺栓迁出）');
  ok(d.querySelector('[data-f=theory] i').textContent==='03','工程力学计数 03（螺栓迁入）');
  ok(d.querySelector('#cat-mech .num').textContent.trim()==='05 ENTRY','机械分类带计数 05 ENTRY');
