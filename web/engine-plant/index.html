@@ -387,7 +387,12 @@ function runAct(act){
 
 /* 交互：仅拖拽平移（手势缩放已取消；程序聚焦 animateVB 保留） */
 var drag=null,dragMoved=false,ptrs={};
-cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];
+cv.addEventListener('pointerdown',function(e){
+ /* 捕获必须落在真正按下的子元素上：若捕获到 svg 根，浏览器会把后续 click 也重定向到根，
+    工位 g / 分区 g / 产线标签 g 的 click 监听就永远收不到事件（巡游走代码调用所以不受影响）。 */
+ var cap=e.target;
+ if(cap&&cap.setPointerCapture){try{cap.setPointerCapture(e.pointerId);}catch(_){}}
+ ptrs[e.pointerId]=[e.clientX,e.clientY];
  if(Object.keys(ptrs).length===1){drag={sx:e.clientX,sy:e.clientY,vx:VB.x,vy:VB.y,m:0};dragMoved=false;cv.classList.add('dragging');}});
 cv.addEventListener('pointermove',function(e){
  if(ptrs[e.pointerId]===undefined)return;ptrs[e.pointerId]=[e.clientX,e.clientY];
