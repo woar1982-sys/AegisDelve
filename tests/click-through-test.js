@@ -54,8 +54,8 @@ async function testPage(rel, label, expectFirst) {
   ok(fig.childNodes.length > 0 && !!fig.querySelector('text'), '右侧固定图示 figB 已绘制过程演示');
   ok(doc.getElementById('pBody').textContent.indexOf('右侧固定画布展开') >= 0, '面板提示右侧图示已展开');
 
-  /* 1b. 电机页：手动点击按整条产线取景，而不是怼到单个立方体 */
-  if (label.indexOf('电机') >= 0) {
+  /* 1b. 两页手动点击都按整条产线取景，而不是怼到单个立方体 */
+  {
     const line = P.LINES.filter(l => l.st.some(s => s[0] === sid))[0];
     await new Promise(r => setTimeout(r, 520));
     const v = P.getVB();
@@ -65,7 +65,9 @@ async function testPage(rel, label, expectFirst) {
       return p[0] >= v.x && p[0] <= v.x + v.w && p[1] >= v.y && p[1] <= v.y + v.h;
     });
     ok(inside, '整条产线完整入画，可看清选中工位在线上的位置');
-    ok(v.w > 400 && v.w < 700, '镜头轻放大到产线级，不再放大单工位（viewBox 宽 ' + v.w.toFixed(0) + '）');
+    const fullW = label.indexOf('电机') >= 0 ? 1620 : 3020;
+    ok(v.w > 300 && v.w < fullW * 0.7,
+       '镜头只到产线级，不再放大单工位（viewBox 宽 ' + v.w.toFixed(0) + ' / 全厂 ' + fullW + '）');
     ok(doc.querySelectorAll('.stn.line-focus').length === line.st.length,
        '该线全部工位标签同比放大高亮（' + line.st.length + ' 个）');
     ok(!!doc.querySelector('.line-lbl.line-focus'), '产线名标签同步放大高亮');

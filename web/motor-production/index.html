@@ -39,8 +39,8 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 .stn{cursor:pointer}.stn circle{transition:stroke-width .15s}.stn:hover circle{stroke-width:2.5}
 .stn.sel circle{stroke-width:2.5;fill:currentColor}.stn.sel text{fill:#fff}
 /* 当前产线标签随整线取景同比放大，便于一眼看出选中工位在哪条线 */
-.stn.line-focus text{font-size:11.5px;font-weight:700}
-.line-lbl.line-focus text{font-size:15.5px}
+.stn.line-focus text{font-size:12.5px;font-weight:700}
+.line-lbl.line-focus text{font-size:17px}
 .line-lbl{cursor:pointer}.line-lbl:hover text{fill:var(--teal-dark)}
 .zone-lbl{cursor:pointer}.zone-lbl:hover text{fill:var(--teal-dark)}
 #panel{position:static;max-height:330px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 17px;overflow-y:auto}
@@ -179,7 +179,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
   <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
 </section>
 </main>
-<footer>驱动电机制造工艺与产线布局 · v1.3 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
+<footer><span style="display:inline-block;font:600 11px/1.4 var(--font);color:#0f6e56;background:#eaf4ed;border:1px solid #b9d8c9;border-radius:999px;padding:3px 9px;margin-right:8px">v1.3 · 线级取景</span>驱动电机制造工艺与产线布局 · v1.3 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <script>
 /* ===== 工艺数据（工位世界坐标 + 专业文案） ===== */
@@ -1164,7 +1164,7 @@ function demoShow(l,s,cam){
  var ct=el('text',{x:22,y:H-11,'font-size':10.5,fill:'#0f6e56','font-weight':600});ct.textContent=d[2];g.appendChild(ct);
  figB.appendChild(g);
  /* 手动点工位：把整条产线完整放进画布，只轻放大到线级别；跟单巡游仍逐站跟随 */
- animateVB(cam==='line'?focusBox(l.st.map(function(x){return[x[1],x[2]];}),58):focusBox([[s[1],s[2]]],110));
+ animateVB(cam==='line'?focusBox(l.st.map(function(x){return[x[1],x[2]];}),78):focusBox([[s[1],s[2]]],110));
 }
 
 /* ===== 巡游：范围随导航选择（全厂全线 / 单线），站点由 LINES 动态生成 ===== */
