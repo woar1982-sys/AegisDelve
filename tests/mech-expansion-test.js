@@ -131,8 +131,8 @@ console.log('===== 5. 精度页尺寸链章 =====');
 console.log('===== 6. 首页接入 =====');
 {
  const {w,d}=load('web/index.html');
- ok(d.querySelectorAll('.catalog .work').length===19,'首页总卡片 19');
- ok(d.querySelector('[data-f=all] i').textContent==='19','总计数 19');
+ ok(d.querySelectorAll('.catalog .work').length===20,'首页总卡片 20');
+ ok(d.querySelector('[data-f=all] i').textContent==='20','总计数 20');
  ok(d.querySelector('[data-f=mech] i').textContent==='06','机械计数 06');
  const mech=[...d.querySelectorAll('#cat-mech + .grid3 .work')].map(x=>x.dataset.w);
  ok(mech.join(',')==='w2,w15,w16,w17,w18,w19','机械分类顺序 w2,w15,w16,w17,w18,w19');

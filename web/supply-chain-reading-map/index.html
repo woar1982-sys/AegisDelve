@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>供应链读书地图 · 补充篇 — Aegis Delve</title>
+<style>
+
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--pink:#993556;--pinkbg:#fbEAF0;--gray:#5f5e5a;--graybg:#f1efe8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+.ed-link{font-size:13px;color:var(--teal);border:1px solid #b7ddd6;background:var(--tealbg);padding:5px 13px;border-radius:999px;cursor:pointer;user-select:none;white-space:nowrap}
+main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);max-width:780px}
+.hero .src{font-size:12.5px;color:var(--dim);margin-top:12px}
+.hero .src a{color:var(--teal)}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+/* SVG 图示 */
+.mapsvg{width:100%;height:auto;display:block}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.nd{cursor:pointer}
+.nd .card{transition:stroke-width .15s,filter .15s}
+.nd:hover .card{stroke-width:2}
+.nd:hover .t{text-decoration:underline}
+.nd:focus{outline:none}
+.nd:focus .card{stroke-width:2}
+.flow-lbl{fill:var(--muted);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* 专题图折叠 */
+details.map{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+details.map>summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;align-items:center;gap:12px;user-select:none}
+details.map>summary::-webkit-details-marker{display:none}
+details.map[open]>summary{border-bottom:1px solid var(--line)}
+.sum-tag{font-size:12px;color:#fff;background:var(--teal);border-radius:6px;padding:2px 8px;font-weight:500;min-width:24px;text-align:center}
+.sum-t{font-size:16px;font-weight:500}
+.sum-s{font-size:12.5px;color:var(--dim);margin-left:auto}
+.chev{margin-left:8px;color:var(--dim);transition:transform .2s}
+details.map[open] .chev{transform:rotate(90deg)}
+.map-body{padding:14px 18px 18px}
+/* 原文 */
+.note{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 30px 30px}
+.md h1,.md h2,.md h3,.md h4{font-weight:500;line-height:1.4;scroll-margin-top:70px}
+.md h1{font-size:27px;margin:28px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--teal)}
+.md h2{font-size:22px;margin:32px 0 12px;padding-left:12px;border-left:4px solid var(--teal)}
+.md h3{font-size:18px;margin:24px 0 8px;color:var(--teal)}
+.md h4{font-size:16px;margin:18px 0 6px}
+.md p{margin:10px 0;font-size:15px;color:#26423f}
+.md ul,.md ol{margin:8px 0 8px 4px;padding-left:24px}
+.md li{margin:5px 0;font-size:15px;color:#26423f}
+.md li::marker{color:var(--teal)}
+.md blockquote{margin:14px 0;padding:8px 14px;background:var(--tealbg);border-left:3px solid var(--teal);border-radius:6px;color:var(--muted);font-size:13.5px}
+.md hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md mark{background:#fff3bf;color:inherit;padding:0 2px;border-radius:2px}
+.md code{background:var(--graybg);padding:1px 5px;border-radius:4px;font-size:13px}
+.md a{color:var(--teal)}
+.anchor{display:block;height:0;scroll-margin-top:76px}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,100%{background:transparent}20%{background:#fff3bf;border-radius:4px}}
+.flash-inline{animation:fl2 1.6s ease}
+@keyframes fl2{0%,100%{background:transparent}25%{background:#fff3bf;border-radius:4px;box-shadow:0 0 0 6px #fff3bf}}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+/* 编辑模式 */
+body.editing .ed-only{display:flex!important}
+.ed-only{display:none}
+.ed-bar{max-width:1080px;margin:0 auto;padding:10px 20px;background:#fff8e1;border-bottom:1px solid #f0dfa0;gap:10px;align-items:center;position:sticky;top:57px;z-index:29;flex-wrap:wrap}
+.ed-bar .st{font-size:13px;color:#7a5b12}
+.ed-bar .st b{color:#5a4207}
+.ed-bar button,.ed-bar .btn{font-size:13px;border:1px solid #d9c274;background:#fff;border-radius:8px;padding:5px 13px;cursor:pointer;color:#5a4207}
+.ed-bar button:hover{background:#fff5cf}
+.ed-bar button.pri{background:#5a4207;color:#fff;border-color:#5a4207}
+.ed-bar button:disabled{opacity:.5;cursor:default}
+.ed-bar .spacer{margin-left:auto}
+.edit-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edit-wrap textarea{width:100%;min-height:70vh;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:16px;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12.5px;line-height:1.6;background:#fff;color:#223;tab-size:2}
+.edit-label{font-size:12px;color:var(--dim);margin-bottom:6px}
+.edit-preview{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 20px 20px;max-height:70vh;overflow:auto}
+@media(max-width:820px){.edit-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.note{padding:6px 16px 22px}.hd nav a{display:none}}
+/* 弹窗/提示 */
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:420px;box-shadow:0 10px 40px rgba(20,60,55,.16)}
+dialog h3{margin:0 0 8px;font-weight:500;font-size:19px}
+dialog p{color:var(--muted);font-size:13px;margin:0 0 16px}
+dialog input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+dialog .err{color:#b3261e;font-size:12.5px;min-height:18px;margin-top:6px}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+dialog button{padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+dialog button.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+#edToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#183e3b;color:#fff;padding:10px 20px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#edToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="/">作品集</a>
+      <a href="#overview">总览</a>
+      <a href="#maps">图示</a>
+      <a href="#note">原文</a>
+      <a class="ed-link" href="/supply-chain/" title="先看刘宝红五本核心梳理">刘宝红五本 →</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">供应链 · 读书地图</div>
+    <h1>供应链读书地图<em>补充篇</em></h1>
+    <p class="sub">刘宝红五本讲“具体怎么做”，这三本补“为什么这么做、边界在哪、谁来做”：马士华给理论骨架，胡波给采购实战，莱克解释精益变革为什么落不了地。关键结论、常见误区、方法步骤提炼成可点击的图示，点任一节点跳到原文对应段落。</p>
+    <p class="src">原文来自资料库笔记 · <a href="https://www.workbuddy.cn/space/d/8wtlz1nerz7vm73GYuLqWI" target="_blank" rel="noopener">在资料库打开原文 ↗</a> · 全文照搬，一字未改</p>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="sec-h"><h2>总览 · 四套书怎么互补</h2><span class="hint">点任意卡片，跳到原文对应章节</span></div>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1000 248" role="img" aria-label="四套书关系：刘宝红五本回答具体怎么做，马士华给理论骨架，胡波给采购实战，莱克给精益领导力">
+        <text x="20" y="24" font-size="13" font-weight="500" fill="#183e3b">一条分工线：具体怎么做 → 为什么这么做 → 边界在哪 → 谁来做</text>
+        <g class="nd" data-jump="lrCqIM87gRFePJW8AIo7VS" tabindex="0" role="link">
+          <rect class="card" x="20" y="40" width="230" height="170" rx="11" fill="#e6f1fb" stroke="#185fa5"/>
+          <text class="t" x="36" y="66" font-size="15" font-weight="500" fill="#042c53">刘宝红五本 · 怎么做</text>
+          <text x="36" y="94" font-size="12" fill="#185fa5">蓝皮书：总框架</text>
+          <text x="36" y="116" font-size="12" fill="#185fa5">红皮书：供应商与采购</text>
+          <text x="36" y="138" font-size="12" fill="#185fa5">绿皮书：计划七分管理</text>
+          <text x="36" y="160" font-size="12" fill="#185fa5">预测库存：三分技术</text>
+          <text x="36" y="190" font-size="11" fill="#647770">短板：人和组织</text>
+        </g>
+        <g class="nd" data-jump="ZYByqP4QdkTvhAhYJwy2hx" tabindex="0" role="link">
+          <rect class="card" x="264" y="40" width="230" height="170" rx="11" fill="#e1f5ee" stroke="#0f6e56"/>
+          <text class="t" x="280" y="66" font-size="15" font-weight="500" fill="#04342c">马士华 · 理论骨架</text>
+          <text x="280" y="94" font-size="12" fill="#0f6e56">管什么：10 个关键要素</text>
+          <text x="280" y="116" font-size="12" fill="#0f6e56">为什么：集成、长鞭效应</text>
+          <text x="280" y="138" font-size="12" fill="#0f6e56">怎么评价：ROF / SCOR</text>
+          <text x="280" y="160" font-size="12" fill="#0f6e56">怎么组织：三层运作</text>
+          <text x="280" y="190" font-size="11" fill="#647770">《供应链管理（第7版）》</text>
+        </g>
+        <g class="nd" data-jump="XR3h01W98rnJ0ZHlm7OsH1" tabindex="0" role="link">
+          <rect class="card" x="508" y="40" width="230" height="170" rx="11" fill="#faeeda" stroke="#854f0b"/>
+          <text class="t" x="524" y="66" font-size="15" font-weight="500" fill="#412402">胡波 · 采购实战</text>
+          <text x="524" y="94" font-size="12" fill="#854f0b">从降成本到创造价值</text>
+          <text x="524" y="116" font-size="12" fill="#854f0b">卡拉杰克矩阵做品类分级</text>
+          <text x="524" y="138" font-size="12" fill="#854f0b">供需博弈力矩阵</text>
+          <text x="524" y="160" font-size="12" fill="#854f0b">TCO 与数字化沿流程走</text>
+          <text x="524" y="190" font-size="11" fill="#647770">华为实践者的管理笔记</text>
+        </g>
+        <g class="nd" data-jump="6DLFSucHmTSom813Eq3IU9" tabindex="0" role="link">
+          <rect class="card" x="752" y="40" width="228" height="170" rx="11" fill="#f1efe8" stroke="#5f5e5a"/>
+          <text class="t" x="768" y="66" font-size="15" font-weight="500" fill="#2c2c2a">莱克 · 精益领导力</text>
+          <text x="768" y="94" font-size="12" fill="#5f5e5a">现地现物是价值观</text>
+          <text x="768" y="116" font-size="12" fill="#5f5e5a">培养人是领导者首务</text>
+          <text x="768" y="138" font-size="12" fill="#5f5e5a">TBP 八步问题解决法</text>
+          <text x="768" y="160" font-size="12" fill="#5f5e5a">四阶段培养路径</text>
+          <text x="768" y="190" font-size="11" fill="#647770">《丰田模式（领导力篇）》</text>
+        </g>
+        <text x="20" y="228" font-size="12" fill="#647770">共同边界：马士华是教材，实操细节少；胡波是单一企业（华为）经验，中小企业要打折；莱克讲制造业大厂，服务业与互联网团队不能照搬。</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#e6f1fb;border:1px solid #185fa5"></i>方法：刘宝红五本</span>
+        <span><i style="background:#e1f5ee;border:1px solid #0f6e56"></i>理论骨架：马士华</span>
+        <span><i style="background:#faeeda;border:1px solid #854f0b"></i>采购实战：胡波</span>
+        <span><i style="background:#f1efe8;border:1px solid #5f5e5a"></i>领导力：莱克</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="maps">
+    <div class="sec-h"><h2>三张专题图示</h2><span class="hint">各自独立、可折叠；点任一节点跳进原文</span></div>
+    <details class="map" open>
+      <summary><span class="sum-tag" style="background:#0f6e56">A</span><span class="sum-t">马士华：供应链的理论骨架</span><span class="sum-s">集成是关键，长鞭效应是病根</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 290" role="img" aria-label="马士华理论骨架：集成、10要素、支持理由、常见误区与七步方法">
+        <g class="nd" data-jump="RB3fqsWOXB8Uo3CJbDQwNC" tabindex="0" role="link">
+<rect class="card" x="20" y="20" width="470" height="120" rx="11" fill="#e1f5ee" stroke="#0f6e56"/>
+<text class="t" x="38" y="50" font-size="15" font-weight="500" fill="#04342c">关键结论：关键是“集成”</text>
+<text x="38" y="78" font-size="12.5" fill="#0f6e56">定义三层，第三层最要紧：对所有相关企业采用集成的管理思想和方法</text>
+<text x="38" y="101" font-size="12.5" fill="#0f6e56">不是把节点资源简单连接起来，更不是把业务外包出去</text>
+<text x="38" y="124" font-size="12.5" fill="#0f6e56">“供应”影响甚至决定整条链的成本和市场占有份额</text>
+<text x="38" y="128" font-size="11" fill="#647770">从采购物流的事 → 决定成本与份额的事</text>
+</g>
+        <g class="nd" data-jump="l7Ad7yofGuuGhFAab2mfXl" tabindex="0" role="link">
+<rect class="card" x="506" y="20" width="474" height="120" rx="11" fill="#e6f1fb" stroke="#185fa5"/>
+<text class="t" x="524" y="50" font-size="15" font-weight="500" fill="#042c53">全部框架：10 个关键要素</text>
+<text x="524" y="78" font-size="12.5" fill="#185fa5">需求 / 生产计划 / 采购供应 / 网络设计 / 伙伴关系</text>
+<text x="524" y="101" font-size="12.5" fill="#185fa5">库存 / 物流 / 信息流 / 组织绩效 / 风险管理</text>
+<text x="524" y="124" font-size="12.5" fill="#185fa5">刘宝红覆盖 1、2、3、6；4、7、9、10 基本没碰</text>
+<text x="524" y="128" font-size="11" fill="#647770">两套书正好互补</text>
+</g>
+        <g class="nd" data-jump="of58tJvcNsajmH9Fdiv4EK" tabindex="0" role="link">
+<rect class="card" x="20" y="156" width="470" height="120" rx="11" fill="#faeeda" stroke="#854f0b"/>
+<text class="t" x="38" y="186" font-size="15" font-weight="500" fill="#412402">支持理由三</text>
+<text x="38" y="214" font-size="12.5" fill="#854f0b">协同效益大于单打独斗；各自最优拼不出整体最优</text>
+<text x="38" y="237" font-size="12.5" fill="#854f0b">长鞭效应：纸尿裤订单逐级放大，节点预测成为放大因子</text>
+<text x="38" y="260" font-size="12.5" fill="#854f0b">传统财务评价看不准：ROF / SCOR / ABC / 平衡计分卡</text>
+</g>
+        <g class="nd" data-jump="x6MBVPoqNOBd0HhhK6T8no" tabindex="0" role="link">
+<rect class="card" x="506" y="156" width="474" height="120" rx="11" fill="#fbeaf0" stroke="#993556"/>
+<text class="t" x="524" y="186" font-size="15" font-weight="500" fill="#4b1528">误区三 · 方法七步</text>
+<text x="524" y="214" font-size="12.5" fill="#993556">误区：外包就没事 / 只是采购部的事 / 绩效只看财务</text>
+<text x="524" y="237" font-size="12.5" fill="#993556">七步：产品匹配 → 简洁节点 → 内外集成 → 供应契约</text>
+<text x="524" y="260" font-size="12.5" fill="#993556">→ 消除长鞭 → 三层运作 → 风险管理体系</text>
+</g>
+        </svg>
+      </div>
+    </details>
+    <details class="map">
+      <summary><span class="sum-tag" style="background:#854f0b">B</span><span class="sum-t">胡波：采购的最高境界是创造价值</span><span class="sum-s">品类分级 · 博弈力矩阵 · TCO · 数字化沿流程走</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 290" role="img" aria-label="胡波采购实战：创造价值、支持理由、常见误区与八步方法">
+        <g class="nd" data-jump="vilJZG9XGD2YxbA4zIBaT0" tabindex="0" role="link">
+<rect class="card" x="20" y="20" width="470" height="120" rx="11" fill="#faeeda" stroke="#854f0b"/>
+<text class="t" x="38" y="50" font-size="15" font-weight="500" fill="#412402">关键结论：采购要创造价值</text>
+<text x="38" y="78" font-size="12.5" fill="#854f0b">长期稳定的供应商关系 + 合理利用博弈与竞争</text>
+<text x="38" y="101" font-size="12.5" fill="#854f0b">通过早期介入构建“人无我有、人有我优”的竞争优势</text>
+<text x="38" y="124" font-size="12.5" fill="#854f0b">“人无我有”：独家物料整进产品，形成差异化体验</text>
+</g>
+        <g class="nd" data-jump="5wIuGlD80vYFQ2orP6OLbx" tabindex="0" role="link">
+<rect class="card" x="506" y="20" width="474" height="120" rx="11" fill="#e1f5ee" stroke="#0f6e56"/>
+<text class="t" x="524" y="50" font-size="15" font-weight="500" fill="#04342c">支持理由三</text>
+<text x="524" y="78" font-size="12.5" fill="#0f6e56">成本驱动型采购断了自己的路：只压价 → 拿不到好技术</text>
+<text x="524" y="101" font-size="12.5" fill="#0f6e56">采购价不等于成本：TCO 含运营维护、物流、可创造价值</text>
+<text x="524" y="124" font-size="12.5" fill="#0f6e56">实际决策会偏离正确选择：组织管理与 KPI 让人选错</text>
+</g>
+        <g class="nd" data-jump="6CwMLKtwVseek5SyMKau6w" tabindex="0" role="link">
+<rect class="card" x="20" y="156" width="470" height="120" rx="11" fill="#fbeaf0" stroke="#993556"/>
+<text class="t" x="38" y="186" font-size="15" font-weight="500" fill="#4b1528">常见误区四</text>
+<text x="38" y="214" font-size="12.5" fill="#993556">把数字化等同于上一套 SRM；脱离业务流程是空中楼阁</text>
+<text x="38" y="237" font-size="12.5" fill="#993556">一味压价当降本；质量目标一刀切，忽视差异</text>
+<text x="38" y="260" font-size="12.5" fill="#993556">KPI 单一指标过度影响结果，缺乏监督与独立性</text>
+</g>
+        <g class="nd" data-jump="GAlfCHdWqCzi6QZvg9hL2D" tabindex="0" role="link">
+<rect class="card" x="506" y="156" width="474" height="120" rx="11" fill="#e6f1fb" stroke="#185fa5"/>
+<text class="t" x="524" y="186" font-size="15" font-weight="500" fill="#042c53">策略方法步骤八步</text>
+<text x="524" y="214" font-size="12.5" fill="#185fa5">品类分级 → 供需博弈力矩阵 → 定采购策略 → 寻源地图</text>
+<text x="524" y="237" font-size="12.5" fill="#185fa5">动组织（SQE 并列一级部门）→ 分级授权 → 数字化沿流程</text>
+<text x="524" y="260" font-size="12.5" fill="#185fa5">→ 给供应商设“高压线”；战略供应商像客户一样对待</text>
+<text x="524" y="264" font-size="11" fill="#647770">卡拉杰克矩阵 / TCO / SRM 与 ERP 分工</text>
+</g>
+        </svg>
+      </div>
+    </details>
+    <details class="map">
+      <summary><span class="sum-tag" style="background:#5f5e5a">C</span><span class="sum-t">莱克：精益失败的根子在领导</span><span class="sum-s">现地现物 · 培养人 · TBP 八步 · 四阶段成长</span><span class="chev">›</span></summary>
+      <div class="map-body">
+        <svg class="mapsvg" viewBox="0 0 1000 290" role="img" aria-label="丰田模式领导力篇：领导是根因、五个理由、四个误区、六个做法与 TBP 八步">
+        <g class="nd" data-jump="mSj7MwaawN1CP0usWp88qX" tabindex="0" role="link">
+<rect class="card" x="20" y="20" width="470" height="120" rx="11" fill="#f1efe8" stroke="#5f5e5a"/>
+<text class="t" x="38" y="50" font-size="15" font-weight="500" fill="#2c2c2a">关键结论：根子在领导，不在流程</text>
+<text x="38" y="78" font-size="12.5" fill="#5f5e5a">根本原因在于领导方式，而不是精益流程本身</text>
+<text x="38" y="101" font-size="12.5" fill="#5f5e5a">只在精益流程上投入，全公司不推行精益领导，不会见效</text>
+<text x="38" y="124" font-size="12.5" fill="#5f5e5a">包括辅助部门在内，都要纳入精益领导</text>
+</g>
+        <g class="nd" data-jump="u2hWUKyNmDe1zLnXoJLQDU" tabindex="0" role="link">
+<rect class="card" x="506" y="20" width="474" height="120" rx="11" fill="#e6f1fb" stroke="#185fa5"/>
+<text class="t" x="524" y="50" font-size="15" font-weight="500" fill="#042c53">支持理由五</text>
+<text x="524" y="78" font-size="12.5" fill="#185fa5">工具与闪电式活动植不进领导力；请顾问多数失败</text>
+<text x="524" y="101" font-size="12.5" fill="#185fa5">一周培训 ≠ 二十年一对一带；人才培养是数十年投入</text>
+<text x="524" y="124" font-size="12.5" fill="#185fa5">收获守不住，是因为没做维持性改善</text>
+</g>
+        <g class="nd" data-jump="v1fdrc32tfWkA3OoR8bWsf" tabindex="0" role="link">
+<rect class="card" x="20" y="156" width="470" height="120" rx="11" fill="#fbeaf0" stroke="#993556"/>
+<text class="t" x="38" y="186" font-size="15" font-weight="500" fill="#4b1528">常见误区四</text>
+<text x="38" y="214" font-size="12.5" fill="#993556">以为精益就是工具和黑带认证；以为靠引进人才就能精益</text>
+<text x="38" y="237" font-size="12.5" fill="#993556">以为成功了就到底了：永远无法到达真北</text>
+<text x="38" y="260" font-size="12.5" fill="#993556">以为丰田有标准答案照抄：当地情况不同可换路径</text>
+</g>
+        <g class="nd" data-jump="Bo9zR5t7UrI5lw5K03Kw84" tabindex="0" role="link">
+<rect class="card" x="506" y="156" width="474" height="120" rx="11" fill="#e1f5ee" stroke="#0f6e56"/>
+<text class="t" x="524" y="186" font-size="15" font-weight="500" fill="#04342c">策略方法六步 · TBP 八步</text>
+<text x="524" y="214" font-size="12.5" fill="#0f6e56">现地现物是价值观；培养人是领导者最重要的工作</text>
+<text x="524" y="237" font-size="12.5" fill="#0f6e56">TBP：定问题→分解→根因→目标→选方案→实施→监测→标准化</text>
+<text x="524" y="260" font-size="12.5" fill="#0f6e56">配套 FMDS / OJD；四阶段培养路径；标准化起步别停下</text>
+<text x="524" y="264" font-size="11" fill="#647770">第七第八步才是多数公司省略的那一半</text>
+</g>
+        </svg>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" id="note">
+    <div class="sec-h"><h2>笔记全文</h2><span class="hint">全文照搬 · 保留原有加粗与分节 · 可跳回图示</span><a class="back-top" id="backTop">回到顶部 ↑</a></div>
+    <div class="note"><article class="md" id="mdNote"></article></div>
+  </section>
+</main>
+
+<footer>Aegis Delve · 供应链管理案例 · 原文来源于得到大脑笔记，图示为基于原文逻辑的可视化整理</footer>
+
+<script id="sc-src" type="text/plain">---
+title: 供应链读书地图·补充篇：理论、采购实战与精益领导力三本梳理-2026年11月22日-来自【得到大脑】
+---
+<!--blk:1bPlJVD9MIgGJP3xM3fUba-->
+---
+
+<!--blk:bRdnLAVtIJKl9OMBUlmOdP-->
+## title: "供应链读书地图·补充篇：理论、采购实战与精益领导力三本梳理"<br>
+author: "Get达人"<br>
+date: "2026-11-22"
+
+<!--blk:vAX5PsNa5N8P59Ok8hqbll-->
+# 供应链读书地图·补充篇：理论、采购实战与精益领导力三本梳理
+
+<!--blk:CW4DaWvJGOK7qzXVzBuPr2-->
+这是刘宝红五本书核心梳理的补充篇。刘宝红那套讲"具体怎么做"，这三本补"为什么这么做、边界在哪、谁来做"。三本分别是理论骨架、采购实战、精益领导力。
+
+<!--blk:0noXBKwPcwmYM7xQK5ojEW-->
+选书说明：理论这本原定读霍宝锋《供应链管理》，但得到内文读不出来，只有简介，所以改用马士华《供应链管理（第7版）》，内容更全。
+
+<!--blk:8bLn8U8NitOhty8zsw7wvH-->
+---
+
+<!--blk:ZYByqP4QdkTvhAhYJwy2hx-->
+## 一、马士华《供应链管理（第7版）》——理论骨架
+
+<!--blk:RB3fqsWOXB8Uo3CJbDQwNC-->
+### 关键结论：供应链管理的关键是"集成"
+
+<!--blk:jHQymUOGCd9TjB3Cw23atH-->
+定义三层，第三层最要紧：关键是对所有相关企业采用集成的管理思想和方法，而不仅仅是把各节点企业的资源简单连接起来，或者把业务外包出去。
+
+<!--blk:7gtNgxNYoWyhgt0JGG8jNN-->
+第二层是战略属性。"供应"在任意两个节点之间都是供需关系，而且影响甚至决定整个供应链的成本和市场占有份额。
+
+<!--blk:u0061bSAnUeQY4A2N7kqnG-->
+这两句话把供应链从"采购物流的事"抬到"决定成本和市场份额的事"。
+
+<!--blk:of58tJvcNsajmH9Fdiv4EK-->
+### 支持理由三
+
+<!--blk:59o2NynZWrOwrJjfEQh0vx-->
+==理由一，协同产生的效益大于单打独斗。== 只有每个参与者的行动和整体目标协调一致，各独立个体产生的效益才会大于"大而全、小而全"的单一企业。这是供应链制胜的根本。
+
+<!--blk:nYlHml0s8JQrUIJoX4thC4-->
+==理由二，需求信息会被逐级放大。== 这就是长鞭效应。宝洁考察一次性纸尿裤：零售商销售波动不大，但分销中心向宝洁订货时波动明显变大，宝洁再向 3M 订货时变化更大。原因是每个节点的预测都成了上游的放大因子，而且有累积效应。
+
+<!--blk:k8scrKSGskJvcTLGM0WRJJ-->
+==理由三，传统财务评价看不准供应链。== 所以要 ROF 法（资源、产出、柔性）、SCOR 模型、ABC 成本法、平衡计分卡这几条替代路径。
+
+<!--blk:l7Ad7yofGuuGhFAab2mfXl-->
+### 全部框架：10 个关键要素
+
+<!--blk:3V4lQcUwy5k2iLEq4kFEKM-->
+需求管理、供应链生产与计划管理、采购与供应管理、供应链网络设计、供应链合作伙伴关系管理、供应链库存管理、物流管理、供应链信息流管理、供应链企业的组织与绩效管理、供应链风险管理。
+
+<!--blk:jvdMSMb0nPxwhcC7hQOegs-->
+对照刘宝红五本，他覆盖第 1、2、3、6 条，第 4、7、9、10 基本没碰。这是两套书互补的原因。
+
+<!--blk:Gi0rfdqPcAPbWuwmfmZUJh-->
+### 常见误区三
+
+<!--blk:WToZ0rbpCsuoanndEfx8Cj-->
+一，以为外包出去就没事了。定义里专门点了这句，外包不等于供应链管理。<br>
+二，以为供应链就是采购部的事。书里要求设供应链管理部、明确首席供应链官职责，还要做业务流程重构。组织结构不改，供应链管理推不动。<br>
+三，以为绩效主要看财务指标。传统财务评价有明显缺陷。
+
+<!--blk:x6MBVPoqNOBd0HhhK6T8no-->
+### 策略方法步骤七步
+
+<!--blk:6HRgX9nxY1EBHtjg7Axdmp-->
+1. 做供应链和产品的匹配。这是供应链构建里最重要的一环，不匹配会极大影响绩效。总体结构模型四个层面：产品与功能匹配、流程设计与优化、物流网络建立、合作伙伴选择、信息支持体系选择。
+
+<!--blk:V825c1wbbzRfENB4LXhaRg-->
+1. 按简洁性原则设计节点。每个节点要精简、有活力，能做业务流程的快速优化组合。
+
+<!--blk:URm3OH7pYSZa47yK8s1bR7-->
+1. 从内部集成走到外部集成。把企业内部供应链和外部供应商、用户集成起来，和主要供应商、用户建立战略合作伙伴关系，是"关键中的关键"。
+
+<!--blk:v266snTYpOD8KXuGuEauSl-->
+1. 建立协调机制和供应契约。用契约的激励条款让每个节点愿意配合，目标是整体利益最大化，同时不牺牲任何个体，还要让个体比单独行动获益更多。
+
+<!--blk:h7YBG8ywAR4e1FNlvVBuZI-->
+1. 消除长鞭效应。基本原则是每个节点在自身需求中排除下游订货决策的影响，需求信息必须透明共享，让每个节点按最终市场真实需求做预测。配套把条码、RFID、POS、EDI 集成起来。
+
+<!--blk:D7xosLpF8vli50DhozHirE-->
+1. 按三层做运作管理：战略合作决策层、运作管理层、执行控制层。集成化供应链管理还有三个循环：运作循环、策略循环、性能评价循环。
+
+<!--blk:I2hkn2FeSR6eKIQ2EG29ty-->
+1. 建风险管理体系。持续评估监控、定期识别风险、风险管理文化培训、设跨职能风险团队。风险源分需求风险和供应风险，需求风险来自季节变化、流行趋势、客户偏好变化、新品上市、新竞争者。
+
+<!--blk:Lvxe7SZ7DV4wtOfmkAGwn0-->
+---
+
+<!--blk:XR3h01W98rnJ0ZHlm7OsH1-->
+## 二、胡波《采购管理与数字化运营：华为实践者的管理笔记》——采购实战
+
+<!--blk:vilJZG9XGD2YxbA4zIBaT0-->
+### 关键结论：采购的最高境界是创造价值
+
+<!--blk:GUXHU2pADw70QtX5dYtftb-->
+战略采购管理以良好的供应商关系为基础，建立长期稳定合作，合理利用博弈和竞争，通过早期介入等一系列活动，构建出"人无我有、人有我优"的竞争优势。
+
+<!--blk:rgCWcLoxFTsECnxCjVyoLs-->
+"人无我有"指能独家采购到某些独特物料，整合进自己产品，给客户带来前所未有的体验，或者形成差异化优势。
+
+<!--blk:5wIuGlD80vYFQ2orP6OLbx-->
+### 支持理由三
+
+<!--blk:D0RmzDD9pPTVEWfdBb1RBn-->
+==理由一，成本驱动型采购断了自己的路。== 成本驱动型采购通常以更换供应商作为降本手段，双方缺乏稳固合作关系。因为对未来合作没有确定性预期，供应商不会提前把领先的产品或技术透露给你，于是你无法领先于竞争对手，也构筑不起"人无我有"。这条逻辑链要记住：只压价，拿不到好技术；拿不到好技术，就只能拼价格。
+
+<!--blk:5IbeMtlnPHeIucvaCJxvJ8-->
+==理由二，采购价不等于成本。== 讲总拥有成本 TCO，包括运营和维护费用如物流费，取决于三要素：物料本身成本、市场竞争、可创造的价值。书里有例子：某服务器 CPU 新 CPU 采购价更低，但从 TCO 看原 CPU 反而更优。
+
+<!--blk:sbNbr2kKBR34myGFpDZr3i-->
+==理由三，实际决策会偏离正确选择。== 用 8 元买合理成本 10 元的物品，或者用 50 元买合理成本 10 元的物料整合进产品、使售价提升 100 元、销量增 100 万件。确定性情况下大家都会选第二种，但实际中由于组织管理水平和 KPI 的影响，选第一种的可能不在少数。
+
+<!--blk:6CwMLKtwVseek5SyMKau6w-->
+### 常见误区四
+
+<!--blk:EdNojfAZjPc1pWdM5s7oZd-->
+一，把数字化等同于上一套 SRM 系统。业务流程是数字化的基石，业务产生数据、数据驱动业务优化，形成循环。脱离业务流程的数字化是空中楼阁。<br>
+二，一味压价当降本。<br>
+三，质量目标一刀切。不少企业盲目要求所有供应商在去年基础上提升 20%，忽视差异和实现可能性。<br>
+四，KPI 设计让单一指标过度影响考核结果。要平衡指标，还要有监督机制保证透明度和独立性。
+
+<!--blk:GAlfCHdWqCzi6QZvg9hL2D-->
+### 策略方法步骤八步
+
+<!--blk:0IpVtISfxd8H4EeBfm10TU-->
+1. 做品类分级。用卡拉杰克矩阵（Kraljic Matrix），按物料对质量、成本控制、市场竞争力、可持续性的贡献度分级。配一个量化动作：采购金额集中度分析，算占该品类总采购金额 80% 以上的物料编码数量占总编码数的比例。
+
+<!--blk:7wZC8HSyf9aTBbZvVh9q7n-->
+1. 做供需方博弈力矩阵。横坐标需求方博弈力，纵坐标供应方博弈力，据此识别战略供应商。有三类供应商战略潜力极大，是关系管理重点，要把资源尽量多投向它们。影响型供应商可能同时向多个地位相当的客户推荐创新技术，看谁反应快。
+
+<!--blk:xWXzpQLAQlJ3AcXb4fkGQy-->
+1. 定采购策略，三步走：先定目标，再确定关键控制点，最后形成策略。内容包括供应商资源规划、供应商发展战略、成本管理、质量管理、竞合管理（自制与外购）、人员能力提升。关键控制点可按目标选：供应、供应商关系、市场份额。
+
+<!--blk:9W0xTuWuBePgG8uLzvUcdy-->
+1. 画寻源地图再寻源。寻源地图综合物料品类和现有供应商组合管理结果，圈定寻源范围。第二步向候选供应商发物料需求规格书、RFP。书里提醒：制定年度品类采购策略时就要前瞻性分析扩充供应资源的需求，提前启动供应商导入准备。
+
+<!--blk:Hvspxzcwj7XqzKjw9LVXhU-->
+1. 动组织。把 SQE 和采购履行专员等并列置于一级采购部门下，在采购部门内部对创新、成本和质量形成统一意见，避免只追求低价而忽视质量或供应连续性。
+
+<!--blk:HARuHopjMjLTGQnUS7U261-->
+1. 做分级授权。需授权事项包括供应商导入淘汰、项目供应商选择、结果变更（涨价、份额调整）、关键品类采购策略、供应商分类组合结果、合同风险条款、向供应商赔偿、例外事项。设计时平衡业务风险和决策效率，同时考虑行业变化速度。
+
+<!--blk:Fjx7wkMxUeeo7SEKnfjpbw-->
+1. 让数字化沿业务流程走。先理清 SRM 和 ERP 分工，再做数据实时性和透明度。目标是把决策模式从"经验驱动"转成"数据为主、智慧为辅"。
+
+<!--blk:oTRwBTJpBMMohBTPQ8UVOK-->
+1. 给供应商设"高压线"。比如连续两次未按时交付或延迟超特定天数，交付绩效直接判低等级。另一条：像对待客户一样对待战略供应商。
+
+<!--blk:I8u9QpXZyIxhwTteIgN5Wb-->
+---
+
+<!--blk:6DLFSucHmTSom813Eq3IU9-->
+## 三、杰弗瑞·莱克《丰田模式（领导力篇）》——精益到底靠什么
+
+<!--blk:mSj7MwaawN1CP0usWp88qX-->
+### 关键结论：精益失败的根子在领导，不在流程
+
+<!--blk:oPIyNP2JGO4ddYBPriA1o7-->
+精益运动中表现出的巨大差距、很多精益项目最终失败，根本原因都在于领导。再进一步：问题发生的根本原因在于领导方式，而不是精益流程。无论哪个国家，如果不在全公司（包括辅助部门）推行精益领导，只在精益流程上投入，都不会获得预期效果。
+
+<!--blk:u2hWUKyNmDe1zLnXoJLQDU-->
+### 支持理由五
+
+<!--blk:mzq6ogbraoXVirHvMss5CA-->
+==理由一，工具和闪电式活动植不进领导力。== 它们无法在现有企业文化中通过植入所需领导力，来训练和保持大规模的流程改变。
+
+<!--blk:cooCo2oxai3LS9dhot7wtg-->
+==理由二，请顾问这条路基本走不通。== 典型模式：资深管理者宣布采用精益体制，引入顾问团重新设计几个流程，训练一些内部精益或六西格玛专家，期望产生效果——结果多数遭遇挫折甚至彻底失败。书里对顾问的话很尖锐：很多咨询师声称能消除浪费、带来快速经济利益，结果公司没取得什么学习成果。尤其要小心那些对答如流、从容自信、声称能实现激进价值主张的咨询师。
+
+<!--blk:WPwVWXoCDrvsmSr2EGGawi-->
+==理由三，一周培训和二十年培养不是一回事。== 有些公司让高层抽一周做日常改善训练，这一周过后就回办公室了，那一周学到的成了之后几年津津乐道的谈资。对比丰田：老师一对一带，连续几个月甚至几年。加里在丰田工作二十多年，管理协调员一直和他形影不离。
+
+<!--blk:4bjmqcs2MCKs1UPBV5R1Xb-->
+==理由四，人才培养是数十年投入。== 丰田决定培养某位潜在领导者时，就开始长达数十年的投入，而不是送他去 6 周课程或读两年在职 MBA。
+
+<!--blk:nyc4ZfjUZ6BnpzNxWy2cHm-->
+==理由五，收获守不住是因为没做维持性改善。== 人类行为像化学反应一样遵循能量法则，体系运转会变缓甚至停滞，除非不断注入新能量。
+
+<!--blk:v1fdrc32tfWkA3OoR8bWsf-->
+### 常见误区四
+
+<!--blk:SwpNFA33tGRz8cryTrjpHn-->
+一，以为精益就是工具和认证。很多公司投资精益认证打造黑带，内部专家喜欢这些证书，因为跳槽时能给履历增色。动机在这里已经偏了。<br>
+二，以为靠引进人才就能实现精益。引进顾问的领导者常错误地认为可以通过引进的人实现精益管理，不了解要想成功必须实现自我发展。<br>
+三，以为成功了就到底了。你永远无法到达真北。渡边捷昭任社长时对年轻领导者说：即使已经供职 43 年，仍然觉得没有完全理解"丰田之道"。<br>
+四，以为丰田有一套标准答案照抄。圣安东尼奥工厂建立之初，当地领导者认为流程诊断对典型当地组员太复杂而拒绝使用，加里同意让他们按自己的方向走。
+
+<!--blk:Bo9zR5t7UrI5lw5K03Kw84-->
+### 策略方法步骤六步
+
+<!--blk:Ux9j08r4t01dM4YQbuzEAH-->
+==第一，把现地现物当成价值观，不是方法。== 含义是尽可能让做决定的是那些在发生现场对情况了如指掌、能提出切实可行方案的人。领导者在从基层往管理职位晋升时，对深入现地有严格要求。它不只是实践问题，是领导者如何做决定的理念。执行到什么程度：每一位董事会成员都要定期到生产现场了解情况；未来一年的目标计划起始于对当年目标的检验。丰田章男 2009 年 6 月被任命为社长，此前几个月他会突然出现在销售部门、工厂和经销店里。
+
+<!--blk:S5mgwtuBW5xSnSevROVfgb-->
+==第二，让每个领导者把培养人当成最重要的工作。== 在丰田，每一位领导者都有责任培养下一代领导者，这也是他们最重要的工作。领导力培养人人有责，但员工没有发展，责任主要在老师或领导者。关于尊重他人有个反直觉说法：尊重他人就是要让他承受批评与反馈带来的痛苦。分享改善成效时，常问的第一句是"先告诉我们最坏的情况，你现在仍然没有解决的问题是什么"。
+
+<!--blk:Ah8GLQFZzhBovNPzBwv9ZN-->
+==第三，用丰田问题解决法（TBP）的 8 个步骤。== 这是全书的操作核心：
+
+<!--blk:Y6E6g9fzF3XXzlbB1vXQxI-->
+1. 依据理想状况确定问题（计划）
+
+<!--blk:aygF1ubVY14aXoxHKIrvKv-->
+1. 把问题分解成可操作的过程（计划）
+
+<!--blk:mc8WG5dCWu0E5ho8jcbgDV-->
+1. 确定问题的根本原因（计划）
+
+<!--blk:3J0KzqONByg1uNw6H6v9Tq-->
+1. 设置改善目标（计划）
+
+<!--blk:x8hSgwmkh7cfgpC5uH7zVw-->
+1. 在几个可选方案中选一种合适的解决方法（计划）
+
+<!--blk:H4ItKacHj5B61B9r2RoQBY-->
+1. 实施解决方案（实施）
+
+<!--blk:eZHMyYQIE9kHf1KHSUne0B-->
+1. 监测直到稳定：问题解决者不离开岗位，一直监测调试，直到机器性能明显稳定，通常要在几个月内实现无事故运行
+
+<!--blk:uLTHvPKyBmgK43VDtj0YQE-->
+1. 标准化，必要时在其他工厂推行
+
+<!--blk:1sGuanmFtw7waegCQwLYBj-->
+前六步是计划和实施，第七第八步才是大多数公司省略掉的那一半。很多人做到第六步就收工了。
+
+<!--blk:Mx5DusShZ9ldE71LsxE3Ui-->
+==第四，搭配套的三个系统。== TBP（问题解决）、车间管理发展系统 FMDS（把问题解决和 KPI 及目标连接起来）、岗位培养 OJD（以 TBP 为基础传授如何培养问题解决能力）。共同模式：少量教室培训之后，在指导下进行大量实际操练。
+
+<!--blk:3CN8BpNQVlClxW0ZY3mulg-->
+==第五，走四阶段培养路径。== 传统做法是"一锤定音"：选或雇一个有资历的领导者，指望他做出正确决定、果断行动。丰田是另一条路：领导者必须把自己发展到某个特定阶段，才能承担起用丰田方式培养他人的责任。书里也有加速版案例：达纳公司的加里把简化版模式引入，用数月而不是几十年建立贯穿 4 个阶段的快捷通道，关键是第一步以简单方式快速完成，同时为未来发展留余地，用一页纸 A3 报告作沟通工具。
+
+<!--blk:GsiZoiq7sIjX6KywRpeVD9-->
+==第六，从标准化管理起步，但别停在标准化。== 书里把标准化管理比喻成用辅助轮学骑自行车。它把力量集中在监督员工是否遵循正确流程，是必须的起点、非常有用，但目标是让领导者不再只用单纯的结果管理方法。
+
+<!--blk:J1QNWDVuAnodFI6WKUAwEK-->
+---
+
+<!--blk:Ex7NOFgrBlQQMVyVe2tT5K-->
+## 四、四套书的关系
+
+<!--blk:lrCqIM87gRFePJW8AIo7VS-->
+- 刘宝红五本：回答"具体怎么做"
+
+<!--blk:YaQLfy8VM77Z374Be8DFle-->
+- 马士华：给全景和理论——管什么（10 要素）、为什么（集成、长鞭效应）、怎么评价（ROF/SCOR）、怎么组织（三层运作、跨职能团队）
+
+<!--blk:Wfl82gPifYNkCPr3qI3X7x-->
+- 胡波：给采购职能的纵深——从降成本转向创造价值、品类分级、博弈力矩阵、TCO、数字化沿流程走
+
+<!--blk:dRvvGk6S03sFhNOZVR0fHB-->
+- 莱克：给变革能不能落地的解释——为什么工具和顾问救不了，只能靠领导力和长期培养
+
+<!--blk:hGszfSfbxHtFsV4iARGKyM-->
+刘宝红那套的短板是"人"和"组织"，莱克那本补得最准。
+
+<!--blk:GBQv1JaSYJ1EtJ2Z3yq1hl-->
+三本共同的边界：马士华是教材，实操细节少；胡波是单一企业（华为）经验，中小企业要打折；莱克讲的是制造业大厂，服务业和互联网团队不能照搬。
+
+<!--blk:6r67WVPpGTlQ9Do1zwGyRY-->
+---
+
+<!--blk:4Oo4KyUBqMGz21Chb9mMTK-->
+注：这份是梳理，不是原文摘录。具体数字、案例、图表要回原书。霍宝锋《供应链管理》未纳入，因为内文读不出来。
+</script>
+<script>
+
+(function(){
+  'use strict';
+  var KEY='supplychain.md', API='https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish';
+  var VER='1.1', K_DRAFT='aegisdelve.sc.draft.v1', K_CACHE='aegisdelve.sc.cache.v1', K_PASS='aegisdelve.sc.pass.v1';
+  var SALT='aegisdelve::sc', HASH='';
+  var srcEl=document.getElementById('sc-src'), noteEl=document.getElementById('mdNote');
+  var baked=srcEl.textContent;
+
+  /* ---------- 轻量 Markdown 渲染器 ---------- */
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function inline(t){
+    t=esc(t);
+    t=t.replace(/&lt;br&gt;/g,'<br>');
+    t=t.replace(/==([^=]+)==/g,'<mark>$1</mark>');
+    t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
+    t=t.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return t;
+  }
+  function render(md){
+    var lines=md.replace(/\r\n?/g,'\n').split('\n'), out=[], i=0, pending=null, list=null;
+    function closeList(){if(list){out.push('</'+list+'>');list=null;}}
+    function anchorHtml(id){return '<span class="anchor" id="blk-'+id+'"></span>';}
+    while(i<lines.length){
+      var ln=lines[i];
+      var am=ln.match(/^\s*<!--blk:([^>]+)-->\s*$/);
+      if(am){pending=am[1];i++;continue;}
+      if(/^\s*$/.test(ln)){closeList();i++;continue;}
+      var hm=ln.match(/^(#{1,4})\s+(.*)$/);
+      if(hm){closeList();var n=hm[1].length;out.push((pending?anchorHtml(pending):'')+'<h'+n+'>'+inline(hm[2])+'</h'+n+'>');pending=null;i++;continue;}
+      if(/^\s*---\s*$/.test(ln)){closeList();out.push((pending?anchorHtml(pending):'')+'<hr>');pending=null;i++;continue;}
+      var bm=ln.match(/^\s*-\s+(.*)$/);
+      if(bm){if(list!=='ul'){closeList();out.push('<ul>');list='ul';}
+        out.push('<li'+(pending?' id="blk-'+pending+'"':'')+'>'+inline(bm[1])+'</li>');pending=null;i++;continue;}
+      var om=ln.match(/^\s*\d+\.\s+(.*)$/);
+      if(om){if(list!=='ol'){closeList();out.push('<ol>');list='ol';}
+        out.push('<li'+(pending?' id="blk-'+pending+'"':'')+'>'+inline(om[1])+'</li>');pending=null;i++;continue;}
+      var qm=ln.match(/^\s*&?gt;|^\s*>\s?(.*)$/);
+      if(qm){closeList();var q=(qm[2]||'');out.push((pending?anchorHtml(pending):'')+'<blockquote>'+inline(q)+'</blockquote>');pending=null;i++;continue;}
+      closeList();
+      out.push((pending?anchorHtml(pending):'')+'<p>'+inline(ln)+'</p>');pending=null;i++;
+    }
+    closeList();
+    return out.join('\n');
+  }
+  function paint(md){noteEl.innerHTML=render(md);}
+
+  /* ---------- 图示节点跳转 ---------- */
+  function jump(id){
+    var t=document.getElementById('blk-'+id);
+    if(!t)return;
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    var target=t.classList&&t.classList.contains('anchor')?t.nextElementSibling:t;
+    if(target){target.classList.remove('flash','flash-inline');void target.offsetWidth;target.classList.add(target.tagName==='LI'?'flash-inline':'flash');}
+  }
+  document.querySelectorAll('.nd').forEach(function(g){
+    g.addEventListener('click',function(){var j=g.getAttribute('data-jump');if(j)jump(j);});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var j=g.getAttribute('data-jump');if(j)jump(j);}});
+  });
+  document.getElementById('backTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  // 带 hash 直达
+  if(location.hash&&/^#blk-/.test(location.hash)){setTimeout(function(){jump(location.hash.slice(5));},300);}
+
+paint(baked);
+})();
+</script>
+<a id="backhome" href="/" title="返回作品目录" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;color:#183e3b;background:rgba(250,251,246,.92);border:1px solid #d5dfd5">← 目录</a>
+</body>
+</html>
