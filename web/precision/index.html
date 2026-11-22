@@ -1,0 +1,663 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>精度的三层语言 · 公差 · 配合 · 表面粗糙度图鉴</title><link rel="canonical" href="https://aegisdelve.com/precision/"><style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--orange:#cb7136;--purple:#8271a1;--red:#a34e3e;--blue:#2a6389;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font);-webkit-font-smoothing:antialiased}button,select,input{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 11px;min-height:35px}button:hover{background:var(--light)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}button.primary:hover{background:var(--teal-dark)}button.on{background:var(--teal);border-color:var(--teal);color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0c98a;outline-offset:2px}a{color:var(--teal)}
+.app-header{max-width:1700px;margin:auto;padding:22px 26px 16px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}h1{font-family:serif;font-size:30px;line-height:1.3;margin:6px 0 5px}.sub{color:var(--muted);font-size:12.5px;max-width:900px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--teal);background:var(--light);margin-left:6px}
+nav.tabs{max-width:1700px;margin:auto;padding:0 26px;display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 15px;min-height:0}nav.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+main{max-width:1700px;margin:auto;padding:18px 26px 50px}.tab-panel{display:none}.tab-panel.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.panel h2{font-size:15px;margin:0 0 11px}.panel h2 .num{font-size:11px;color:var(--teal);letter-spacing:1px;margin-right:7px}.panel h3{font-size:13.5px;margin:0 0 7px}.hint{color:var(--muted);font-size:11.5px}.notice{background:#fbf4e8;border:1px solid #eddfc4;color:#715a2e;border-radius:8px;padding:9px 11px;font-size:11.5px}.danger{background:#fbeeee;border:1px solid #e6c4c0;color:#8a3b32;border-radius:8px;padding:9px 11px;font-size:11.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stack{display:flex;flex-direction:column;gap:14px}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid var(--line);border-radius:9px}figcaption{font-size:11.5px;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f7f3;color:var(--teal-dark);font-weight:600;white-space:nowrap}tbody tr:nth-child(even){background:#fafcf9}.scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:9px}.scroll table{border:0}.scroll th{position:sticky;top:0;z-index:2}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}label{display:block;font-size:11.5px;color:var(--muted)}select,input[type=number]{border:1px solid #d1ddd5;border-radius:7px;background:#fbfcfa;color:var(--ink);padding:6px 9px;min-height:34px;width:100%;margin-top:3px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-top:11px}.readout{background:#f7faf6;border:1px solid var(--line);border-radius:9px;padding:8px 10px}.readout .k{font-size:10.5px;color:var(--muted)}.readout .v{font-size:18px;font-variant-numeric:tabular-nums;font-weight:650;margin-top:2px;color:var(--teal-dark)}.readout .u{font-size:10px;color:var(--muted);font-weight:400}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f8f5;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12px}
+.pill{display:inline-block;border-radius:20px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0;background:var(--light);color:var(--teal-dark);border:1px solid #cfe3d7}.pill.r{background:#fbeeee;color:#8a3b32;border-color:#e6c4c0}.pill.o{background:#fbf4e8;color:#80581f;border-color:#eddfc4}.pill.b{background:#eef4fa;color:#1e5175;border-color:#d5e3ee}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfdfb}.card b{color:var(--teal-dark)}.card .t{font-weight:650;margin-bottom:5px}.card p{margin:5px 0;font-size:12.5px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:7px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.gdt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}.gdt-item{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px;cursor:pointer;transition:.15s}.gdt-item:hover{border-color:#a9d2bd;background:var(--light)}.gdt-item.on{border-color:var(--teal);background:var(--light);box-shadow:0 0 0 2px rgba(21,113,92,.15)}.gdt-item svg{display:block;width:100%;height:52px;background:#fbfcfa;border-radius:6px}.gdt-item .nm{font-size:12.5px;font-weight:650;margin-top:5px}.gdt-item .en{font-size:10px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 12px;margin-top:9px}summary{cursor:pointer;font-weight:600;color:var(--teal-dark);font-size:13px}
+footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18px 26px 30px;color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.grid3,.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.app-header{padding:18px 16px 14px}h1{font-size:24px}nav.tabs{padding:0 10px}nav.tabs button{padding:9px 10px;font-size:12px}main{padding:14px 12px 36px}.grid3,.grid4{grid-template-columns:1fr}.readouts{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="app-header">
+  <div class="eyebrow">AEGISDELVE · 机械设计概念图鉴</div>
+  <h1>精度的三层语言<span class="badge">公差 · 配合 · 表面粗糙度</span></h1>
+  <p class="sub">一张图纸上，尺寸公差管"多大"，形位公差管"正不正"，粗糙度管"光不光"。三者不是三张互不相干的标签，而是从宏观到微观层层收紧的精度体系。这里按国标数据把它们的数值、图符与选用逻辑拆开讲清楚，配可查、可算的图。</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="p1" class="active">01 总览</button><button data-tab="p2">02 尺寸公差</button><button data-tab="p3">03 形位公差</button><button data-tab="p4">04 配合</button><button data-tab="p5">05 表面粗糙度</button><button data-tab="p6">06 协同与经济性</button>
+</nav>
+<main>
+<!-- ============ 01 总览 ============ -->
+<section class="tab-panel active" id="p1">
+  <div class="grid2">
+    <figure class="panel"><h2><span class="num">01</span>三层包含关系</h2>
+      <svg viewBox="0 0 560 300" role="img" aria-label="尺寸公差包含形位公差、形位公差包含表面粗糙度的嵌套关系">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#a34e3e" stroke-width="1.5"/></marker></defs>
+        <rect x="20" y="20" width="330" height="260" rx="14" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.2"/>
+        <text x="40" y="48" font-size="14" font-weight="700" fill="#0b4e3e">第一层 · 尺寸公差（宏观）</text>
+        <text x="40" y="68" font-size="11.5" fill="#15715c">局部尺寸：这根轴径到底允许多大？</text>
+        <rect x="46" y="82" width="278" height="172" rx="11" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>
+        <text x="64" y="110" font-size="14" font-weight="700" fill="#0c447c">第二层 · 形位公差（形状位置）</text>
+        <text x="64" y="130" font-size="11.5" fill="#2a6389">整体轮廓：这根轴圆不圆、直不直？</text>
+        <rect x="72" y="144" width="226" height="88" rx="9" fill="#faeeda" stroke="#ba7517" stroke-width="1.2"/>
+        <text x="90" y="172" font-size="14" font-weight="700" fill="#633806">第三层 · 粗糙度 Ra（微观）</text>
+        <text x="90" y="193" font-size="11.5" fill="#854f0b">表面峰谷：放大后是刀痕还是镜面？</text>
+        <text x="90" y="215" font-size="11" fill="#854f0b">Ra 0.05 → 100 μm</text>
+        <path d="M346 150 H405" stroke="#a34e3e" stroke-width="1.5" marker-end="url(#ar1)" fill="none"/>
+        <text x="412" y="140" font-size="12" fill="#a34e3e">要求逐级</text>
+        <text x="412" y="158" font-size="12" fill="#a34e3e">收紧</text>
+        <text x="412" y="192" font-size="11" fill="#708278">尺寸公差 ⊃ 形位公差</text>
+        <text x="412" y="210" font-size="11" fill="#708278">⊃ 5~10 × Ra</text>
+        <text x="20" y="298" font-size="11" fill="#708278">图：内层的误差会"吃掉"外层的公差余量，故内层必须更严</text>
+      </svg>
+      <figcaption>三层不是并列关系。尺寸只管局部截面，形状误差能占满尺寸公差带；而微观峰谷又是形状的基底。所以数值上必须一层比一层小。</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="panel"><h2><span class="num">01</span>三者各管什么</h2>
+        <table><thead><tr><th>项目</th><th>控制对象</th><th>典型标注</th><th>失控后果</th></tr></thead><tbody>
+          <tr><td>尺寸公差</td><td>局部实际尺寸</td><td><span class="formula">φ40 H7</span></td><td>装不上或松动</td></tr>
+          <tr><td>形位公差</td><td>形状 / 方向 / 位置</td><td><span class="formula">⌭ 0.02 A</span></td><td>尺寸合格却装不进</td></tr>
+          <tr><td>表面粗糙度</td><td>微观峰谷高度</td><td><span class="formula">Ra 1.6</span></td><td>磨损、漏油、疲劳</td></tr>
+        </tbody></table>
+        <p class="hint" style="margin-top:9px">共同点：三者都是"允许变动量"，都写在一个零件图上，都直接影响加工成本。区别只在控制的尺度层级。</p>
+      </div>
+      <div class="panel"><h2><span class="num">01</span>两句话记住选用</h2>
+        <div class="card" style="margin-bottom:9px"><div class="t">配合选择</div><p><b>要运动选间隙，要定位选过渡，要牢固选过盈。</b> 间隙留油膜、过盈靠摩擦传扭，过渡兼顾对中与拆装。</p></div>
+        <div class="card"><div class="t">精度协同</div><p><b>宏观尺寸包容微观形状，微观形状包容表面纹理。</b> 尺寸公差 ≥ 形位公差 ≈ 5~10 × Ra，反了就是白花钱或装不上。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">01</span>建议阅读路线</h2>
+    <div class="grid4">
+      <div class="card"><div class="t">① 先看图</div><p>第 2–5 章每张图都对应一个标注符号，先建立"图—符号—数值"的直觉。</p></div>
+      <div class="card"><div class="t">② 再查数</div><p>用 IT 查询器和配合生成器，把 <span class="formula">H7/g6</span> 这类代号还原成微米数。</p></div>
+      <div class="card"><div class="t">③ 后选型</div><p>按功能倒推：先定配合类型，再定公差等级，最后定 Ra，而不是反过来。</p></div>
+      <div class="card"><div class="t">④ 做自检</div><p>第 6 章给了数值递进与经济性清单，出图前逐条扫一遍。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 尺寸公差 ============ -->
+<section class="tab-panel" id="p2">
+  <div class="panel"><h2><span class="num">02</span>公差带术语图解</h2>
+    <div class="grid2">
+      <figure><svg viewBox="0 0 520 280" role="img" aria-label="公差带与极限尺寸、上下偏差的关系">
+        <line x1="40" y1="140" x2="490" y2="140" stroke="#243b33" stroke-width="1.3"/>
+        <text x="44" y="133" font-size="11" fill="#243b33">零线 0（基本尺寸 φ40）</text>
+        <rect x="150" y="92" width="180" height="70" fill="#d6ecdf" stroke="#15715c" stroke-width="1.2"/>
+        <line x1="150" y1="92" x2="330" y2="92" stroke="#15715c" stroke-width="2"/>
+        <line x1="150" y1="162" x2="330" y2="162" stroke="#15715c" stroke-width="2"/>
+        <line x1="240" y1="70" x2="240" y2="190" stroke="#8271a1" stroke-width="1.2" stroke-dasharray="5,3"/>
+        <text x="248" y="66" font-size="11" fill="#8271a1">零线 / 基本尺寸线</text>
+        <text x="336" y="96" font-size="11.5" fill="#15715c">ES 上偏差（孔）</text>
+        <text x="336" y="166" font-size="11.5" fill="#15715c">EI 下偏差 = 0（H 基准孔）</text>
+        <text x="60" y="112" font-size="11.5" fill="#243b33">孔公差带</text>
+        <rect x="150" y="200" width="180" height="42" fill="#dbe9f5" stroke="#2a6389" stroke-width="1.2"/>
+        <text x="60" y="224" font-size="11.5" fill="#243b33">轴公差带</text>
+        <text x="336" y="210" font-size="11.5" fill="#185fa5">es 上偏差</text>
+        <text x="336" y="238" font-size="11.5" fill="#185fa5">ei 下偏差</text>
+        <path d="M340 88 V164" stroke="#a34e3e" stroke-width="1.4" marker-start="url(#ar1)" marker-end="url(#ar1)" fill="none"/>
+        <text x="350" y="128" font-size="11" fill="#a34e3e">T = ES − EI</text>
+        <text x="40" y="268" font-size="11" fill="#708278">公差 = 上极限尺寸 − 下极限尺寸，恒为正值；偏差可正可负</text>
+      </svg></figure>
+      <div class="stack">
+        <div class="card"><div class="t">两个易混概念</div><p><b>偏差</b>是某一尺寸减基本尺寸，有正负；<b>公差</b>是允许变动量，只有正值、没有符号。写 <span class="formula">φ40 +0.025/0</span> 时，+0.025 与 0 是偏差，公差 = 0.025 mm。</p></div>
+        <div class="card"><div class="t">标准公差 IT</div><p>国标把公差带大小标准化为 <b>20 级</b>：IT01、IT0、IT1…IT18。数字越大公差越松。同一等级的数值由<b>基本尺寸段</b>决定——不是按单个尺寸线性放大。</p></div>
+        <div class="notice">IT 数值取自 GB/T 1800.1—2009。≤500 mm 范围 IT01–IT11 单位为 μm；IT12–IT18 原表单位为 mm，本页查询器统一换算为 μm 显示。</div>
+      </div>
+    </div>
+  </figure>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">02</span>IT 等级查询器</h2>
+    <div class="ctrl">
+      <div><label>基本尺寸段</label><select id="itSeg"></select></div>
+      <div><label>公差等级</label><select id="itGrade"></select></div>
+      <div><label>快捷对比</label><select id="itCompare"><option value="it7">与 IT7 比</option><option value="it6">与 IT6 比</option><option value="it8">与 IT8 比</option><option value="it11">与 IT11 比</option></select></div>
+    </div>
+    <div class="readouts" id="itOut"></div>
+    <p class="hint" id="itNote" style="margin-top:10px"></p>
+    <details><summary>展开完整标准公差数值表（13 尺寸段 × 20 等级，单位 μm）</summary><div class="scroll" style="margin-top:9px" id="itTable"></div></details>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">02</span>等级—加工—应用对照</h2>
+    <table><thead><tr><th>等级区间</th><th>精度定位</th><th>典型加工</th><th>典型应用</th></tr></thead><tbody>
+      <tr><td>IT01–IT4</td><td>极高精度</td><td>研磨、精密磨削、量块研磨</td><td>标准量块、精密量仪、高精度齿轮基准孔、P4 级轴承轴颈</td></tr>
+      <tr><td>IT5–IT7</td><td>高精度</td><td>精磨、精铰、精拉</td><td>机床主轴、重要轴承孔、高速机械轴颈、高精度齿轮基准</td></tr>
+      <tr><td>IT8–IT9</td><td>中等精度</td><td>精车、精铣、精刨、粗铰</td><td>一般传动轴、低速轴承孔、箱体安装面、农机与纺机重要件</td></tr>
+      <tr><td>IT10–IT11</td><td>较低精度</td><td>粗车、粗铣、钻孔</td><td>非配合表面、紧固孔、粗糙支承面、机座端盖非配合尺寸</td></tr>
+      <tr><td>IT12–IT18</td><td>自由公差</td><td>铸、锻、焊接、毛坯</td><td>非加工表面、毛坯面、非功能结构尺寸</td></tr>
+    </tbody></table>
+    <p class="hint" style="margin-top:9px">经验：孔比轴难加工，同级配合常取"孔 IT7 / 轴 IT6"。精度每提高一级，加工成本大约增加 20%–50%。</p>
+  </div>
+</section>
+<!-- ============ 03 形位公差 ============ -->
+<section class="tab-panel" id="p3">
+  <div class="panel"><h2><span class="num">03</span>14 项符号 · 国标 5 类分法</h2>
+    <p class="hint">按 GB/T 1182，几何公差共 14 项。注意"轮廓度"有双重身份：无基准时归形状、有基准时归位置，因此单列为第 5 类。点任一项看控制对象与量具。</p>
+    <div class="gdt-grid" id="gdtGrid" style="margin-top:11px"></div>
+    <div class="card" id="gdtDetail" style="margin-top:11px"></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <figure class="panel"><h2><span class="num">03</span>框格三段怎么读</h2>
+      <svg viewBox="0 0 560 190" role="img" aria-label="形位公差框格的组成：符号、公差值、基准字母">
+        <rect x="40" y="50" width="70" height="54" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.4"/>
+        <text x="75" y="84" text-anchor="middle" font-size="22" fill="#0c447c">⊥</text>
+        <rect x="110" y="50" width="110" height="54" fill="#fff" stroke="#185fa5" stroke-width="1.4"/>
+        <text x="165" y="85" text-anchor="middle" font-size="17" font-family="monospace" fill="#243b33">0.05</text>
+        <rect x="220" y="50" width="70" height="54" fill="#faeeda" stroke="#ba7517" stroke-width="1.4"/>
+        <text x="255" y="85" text-anchor="middle" font-size="19" font-family="monospace" fill="#633806">A</text>
+        <text x="75" y="132" text-anchor="middle" font-size="11" fill="#185fa5">① 特征符号</text>
+        <text x="165" y="132" text-anchor="middle" font-size="11" fill="#185fa5">② 公差值（mm 默认不写单位）</text>
+        <text x="255" y="132" text-anchor="middle" font-size="11" fill="#ba7517">③ 基准字母</text>
+        <path d="M75 150 V168 H255" stroke="#708278" stroke-width="1" fill="none"/>
+        <path d="M165 150 V170" stroke="#708278" stroke-width="1" fill="none"/>
+        <text x="300" y="76" font-size="11.5" fill="#243b33">带 ⌀ → 圆柱形公差带，控轴线</text>
+        <text x="300" y="100" font-size="11.5" fill="#243b33">不带 ⌀ → 两平行平面，控表面</text>
+        <text x="300" y="128" font-size="11.5" fill="#a34e3e">Ⓜ 最大实体 / Ⓛ 最小实体 / Ⓔ 包容要求</text>
+        <text x="40" y="184" font-size="11" fill="#708278">基准顺序按约束先后排，不按字母顺序；A-B 表示公共基准，两要素都要实际可用</text>
+      </svg>
+      <figcaption>一框一符号。两项要求要分上下两格叠放，不能挤在一格里。公差值漏写 ⌀ 会让实测口径差一倍。</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="panel"><h2><span class="num">03</span>带不带基准，是分类关键</h2>
+        <table><thead><tr><th>类别</th><th>项目</th><th>基准</th></tr></thead><tbody>
+          <tr><td>形状</td><td>直线度、平面度、圆度、圆柱度</td><td>不需要</td></tr>
+          <tr><td>轮廓</td><td>线轮廓度、面轮廓度</td><td>有或无</td></tr>
+          <tr><td>方向</td><td>平行度、垂直度、倾斜度</td><td>需要</td></tr>
+          <tr><td>位置</td><td>位置度、同轴度、对称度</td><td>需要</td></tr>
+          <tr><td>跳动</td><td>圆跳动、全跳动</td><td>需要</td></tr>
+        </tbody></table>
+        <p class="hint" style="margin-top:9px">形状公差只约束要素自己，方向/位置/跳动都要拿基准当参照——基准格空着，这几项无法判定。</p>
+      </div>
+      <div class="danger"><b>现场六个高频错标：</b>① 同轴度漏 ⌀　② 设计基准与车间找正基准不一致　③ 写 A-B 但现场只有一个面　④ 公差值后面多余写 mm　⑤ 孔组标同轴度而非位置度　⑥ 端面要求高却只标圆跳动。</div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">03</span>公差带形状与检测量具</h2>
+    <div class="grid2">
+      <figure><svg viewBox="0 0 540 210" role="img" aria-label="四种典型公差带形状">
+        <circle cx="90" cy="70" r="34" fill="none" stroke="#15715c" stroke-width="1.4"/><circle cx="90" cy="70" r="28" fill="none" stroke="#15715c" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="90" y="125" text-anchor="middle" font-size="11.5" fill="#243b33">两同心圆（圆度）</text>
+        <rect x="176" y="42" width="128" height="56" fill="#d6ecdf" stroke="#15715c" stroke-width="1.2"/>
+        <text x="240" y="125" text-anchor="middle" font-size="11.5" fill="#243b33">两平行平面（平面度）</text>
+        <ellipse cx="390" cy="70" rx="28" ry="26" fill="none" stroke="#185fa5" stroke-width="1.4"/><ellipse cx="390" cy="70" rx="20" ry="18" fill="none" stroke="#185fa5" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="390" y="125" text-anchor="middle" font-size="11.5" fill="#243b33">两同轴圆柱（圆柱度）</text>
+        <circle cx="90" cy="172" r="16" fill="none" stroke="#ba7517" stroke-width="1.4"/><path d="M40 172 H140" stroke="#ba7517" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="170" y="176" font-size="11.5" fill="#243b33">圆形公差带（位置度 ⌀0.02）→ 面积利用率优于方形坐标公差</text>
+      </svg></figure>
+      <div class="scroll" style="max-height:230px"><table><thead><tr><th>项目</th><th>常用量具</th><th>现场注意</th></tr></thead><tbody>
+        <tr><td>直线度</td><td>刀口尺+塞尺、平板+百分表</td><td>贴到漏光均匀再读塞尺</td></tr>
+        <tr><td>平面度</td><td>平板+百分表打点、水平仪</td><td>打点覆盖整面，别只打四角</td></tr>
+        <tr><td>圆度</td><td>圆度仪、V 型块+千分表</td><td>V 型块角度影响放大倍数，只作比对</td></tr>
+        <tr><td>圆柱度</td><td>圆度仪带轴向进给</td><td>单截面圆度代替不了圆柱度</td></tr>
+        <tr><td>平行度</td><td>平板+百分表、千分尺</td><td>两个方向都测</td></tr>
+        <tr><td>垂直度</td><td>直角尺+塞尺、方箱+百分表</td><td>先找正基准面</td></tr>
+        <tr><td>倾斜度</td><td>正弦规、三坐标</td><td>角度块误差会进结果</td></tr>
+        <tr><td>位置度</td><td>三坐标、位置量规</td><td>理论正确尺寸取框内基本尺寸</td></tr>
+        <tr><td>同轴度</td><td>偏摆仪、V 型块+百分表</td><td>整周回转，跳动会混入读数</td></tr>
+        <tr><td>对称度</td><td>三坐标、平台+量块</td><td>中心平面要能定位</td></tr>
+        <tr><td>圆跳动</td><td>偏摆仪+百分表</td><td>一转之内最大最小差</td></tr>
+        <tr><td>全跳动</td><td>偏摆仪带轴向移动</td><td>整面走一遍</td></tr>
+      </tbody></table></div>
+    </div>
+    <p class="hint" style="margin-top:9px">标什么就用什么量。图上写同轴度却拿卡尺量外圆，得到的数与图样要求不是一回事；会签时把量具一并说清能省掉一半扯皮。</p>
+  </div>
+</section>
+
+<!-- ============ 04 配合 ============ -->
+<section class="tab-panel" id="p4">
+  <div class="panel"><h2><span class="num">04</span>配合代号生成器</h2>
+    <p class="hint">选孔轴公差带，实时算极限偏差与间隙/过盈，并画出公差带图。按 GB/T 1800.1—2009 基本偏差公式计算，基本尺寸段用几何平均值 D=√(D<sub>min</sub>×D<sub>max</sub>)，尾数按标准修约。</p>
+    <div class="ctrl">
+      <div><label>基本尺寸段</label><select id="fxSeg"></select></div>
+      <div><label>基准制</label><select id="fxBasis"><option value="hole">基孔制（孔 H）</option><option value="shaft">基轴制（轴 h）</option></select></div>
+      <div><label>孔公差等级</label><select id="fxHoleGrade"></select></div>
+      <div><label>孔基本偏差</label><select id="fxHoleDev"></select></div>
+      <div><label>轴公差等级</label><select id="fxShaftGrade"></select></div>
+      <div><label>轴基本偏差</label><select id="fxShaftDev"></select></div>
+    </div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button data-fit="H7/g6">H7/g6 精密滑动</button><button data-fit="H8/f7">H8/f7 一般滑动</button><button data-fit="H7/h6">H7/h6 定位</button><button data-fit="H7/k6">H7/k6 过渡</button><button data-fit="H7/p6">H7/p6 轻压入</button><button data-fit="H7/s6">H7/s6 重过盈</button>
+    </div>
+    <div class="grid2">
+      <figure><svg id="fxSvg" viewBox="0 0 540 300" role="img" aria-label="孔轴公差带位置示意"></svg>
+        <figcaption id="fxCap"></figcaption></figure>
+      <div class="stack"><div class="readouts" id="fxOut"></div><div class="card" id="fxVerdict"></div></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">04</span>三种配合的本质</h2>
+    <div class="grid3">
+      <div class="card"><div class="t">间隙配合 <span class="pill b">孔带在轴带之上</span></div><p>孔始终大于轴，装配必有间隙（最小可为零）。用于相对运动、储油、补偿误差。</p><p class="hint">滑动轴承／活塞缸套／导轨滑块　·　H7/g6、H8/f7</p></div>
+      <div class="card"><div class="t">过渡配合 <span class="pill o">两带重叠</span></div><p>可能微小间隙也可能轻微过盈。对中好、定位准，且便于拆卸维护。</p><p class="hint">定位销／主轴与轴承内圈／模具导柱　·　H7/k6、H7/js6、H7/m6</p></div>
+      <div class="card"><div class="t">过盈配合 <span class="pill r">轴带在孔带之上</span></div><p>轴始终大于孔，靠材料变形的接触应力抱紧，传递扭矩载荷，靠压装或热装装配。</p><p class="hint">齿轮与轮毂／高铁轮轴／联轴器　·　H7/p6、H7/s6、H7/u6</p></div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <figure class="panel"><h2><span class="num">04</span>基准制选择流程</h2>
+      <svg viewBox="0 0 560 320" role="img" aria-label="基孔制与基轴制的选择判定流程">
+        <rect x="190" y="18" width="180" height="40" rx="8" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/>
+        <text x="280" y="44" text-anchor="middle" font-size="12.5" fill="#2c2c2a">确定配合性质后，先判基准制</text>
+        <path d="M280 58 V82" stroke="#708278" stroke-width="1.2" fill="none"/>
+        <rect x="150" y="82" width="260" height="44" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+        <text x="280" y="101" text-anchor="middle" font-size="12" fill="#0c447c">① 是否配标准件？</text>
+        <text x="280" y="118" text-anchor="middle" font-size="11" fill="#185fa5">轴承内圈／衬套 → 孔基准　外圈／平键 → 轴基准</text>
+        <path d="M280 126 V148" stroke="#708278" stroke-width="1.2" fill="none"/>
+        <rect x="150" y="148" width="260" height="40" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+        <text x="280" y="173" text-anchor="middle" font-size="12" fill="#0c447c">② 轴是冷拉光圆、不再加工外圆？</text>
+        <path d="M280 188 V210" stroke="#708278" stroke-width="1.2" fill="none"/>
+        <rect x="150" y="210" width="260" height="40" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+        <text x="280" y="235" text-anchor="middle" font-size="12" fill="#0c447c">③ 一根轴上多个零件要求不同松紧？</text>
+        <path d="M280 250 V274" stroke="#708278" stroke-width="1.2" fill="none"/>
+        <rect x="70" y="274" width="210" height="36" rx="8" fill="#faeeda" stroke="#ba7517" stroke-width="1.2"/>
+        <text x="175" y="297" text-anchor="middle" font-size="12.5" fill="#633806">是 → 选基轴制 h</text>
+        <rect x="300" y="274" width="210" height="36" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.2"/>
+        <text x="405" y="297" text-anchor="middle" font-size="12.5" fill="#085041">否 → 默认选基孔制 H</text>
+      </svg>
+      <figcaption>基孔制占工业应用约 90%：孔要用定值刀具（铰刀、拉刀、塞规），固定孔带能大幅减少刀量具规格；轴用通用刀具微调即可。</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="panel"><h2><span class="num">04</span>基轴制的三种刚需场景</h2>
+        <div class="card" style="margin-bottom:8px"><div class="t">① 直接用工况合适的光轴型材</div><p>冷拉圆钢出厂即 IT7–IT9，省去外圆车磨工序，只加工各零件孔。</p></div>
+        <div class="card" style="margin-bottom:8px"><div class="t">② 一轴多配</div><p>同一根轴上齿轮要过盈、带轮要间隙、定位套要过渡。基孔制得做三段阶梯轴，基轴制只需改各件孔径。</p></div>
+        <div class="card"><div class="t">③ 与标准件配合</div><p>滚动轴承外圈外径上偏差固定为 0，等效基准轴，壳体孔只能基轴制；平键同理。</p></div>
+      </div>
+      <div class="notice"><b>轴承安装是双制并存：</b>内圈与轴颈 → 基孔制（k6/m6）；外圈与座孔 → 基轴制（K7/H7）。混淆会让游隙失控、发热异响。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 表面粗糙度 ============ -->
+<section class="tab-panel" id="p5">
+  <div class="panel"><h2><span class="num">05</span>Ra 阶梯与加工纹理</h2>
+    <p class="hint">选一个 Ra 等级，看它对应的表面纹理示意、典型工艺、成本量级和适用面。纹理为自绘波形示意，不同工艺的刀痕方向不同。</p>
+    <div class="ctrl">
+      <div><label>Ra 等级（μm）</label><select id="raPick"></select></div>
+      <div><label>纹理方向</label><select id="raDir"><option value="h">水平刀痕（铣／刨）</option><option value="v">垂直刀痕</option><option value="c">圆周刀痕（车／磨）</option></select></div>
+    </div>
+    <div class="grid2">
+      <figure><svg id="raSvg" viewBox="0 0 540 270" role="img" aria-label="不同 Ra 值下的表面微观纹理示意"></svg></figure>
+      <div class="stack"><div class="readouts" id="raOut"></div><div class="card" id="raUse"></div></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">05</span>Ra 与工艺、成本对照</h2>
+    <div class="scroll" style="max-height:340px"><table><thead><tr><th>Ra (μm)</th><th>表面特征</th><th>可达加工方法</th><th>成本量级</th><th>典型应用</th></tr></thead><tbody id="raTable"></tbody></table></div>
+    <p class="hint" style="margin-top:9px"><b>两条成本分界线：</b>Ra 3.2 是普通切削的天花板；Ra 0.8 以下基本必须上磨削／研磨／珩磨，属于独立工序，成本另计。Rz 通常约为 Ra 的 4–6 倍，两者不要混读。</p>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="panel"><h2><span class="num">05</span>按功能选 Ra，别按"好看"选</h2>
+      <table><thead><tr><th>表面用途</th><th>建议 Ra</th><th>理由</th></tr></thead><tbody>
+        <tr><td>毛坯面、非外观面</td><td>12.5–25</td><td>粗加工即可，最省</td></tr>
+        <tr><td>一般结构非配合面</td><td>6.3</td><td>半精加工</td></tr>
+        <tr><td>一般间隙配合面</td><td>3.2</td><td>普通加工天花板，性价比最好</td></tr>
+        <tr><td>有相对运动的配合面</td><td>1.6</td><td>减少磨损</td></tr>
+        <tr><td>静密封面（O 圈／垫片）</td><td>0.8–1.6</td><td>太粗会渗漏</td></tr>
+        <tr><td>动密封面／液压缸／导轨</td><td>0.4–0.8</td><td>形成并保住油膜</td></tr>
+        <tr><td>光学／镜面</td><td>0.05–0.1</td><td>特殊功能，成本极高</td></tr>
+      </tbody></table>
+    </div>
+    <div class="panel"><h2><span class="num">05</span>老图纸上的"光洁度"对照</h2>
+      <table><thead><tr><th>旧光洁度</th><th>Ra (μm)</th><th>新旧对照</th></tr></thead><tbody>
+        <tr><td>▽1–▽3</td><td>50–12.5</td><td>很粗</td></tr>
+        <tr><td>▽4</td><td>6.3</td><td>较粗</td></tr>
+        <tr><td>▽5</td><td>3.2</td><td>中等 · 最常用</td></tr>
+        <tr><td>▽6</td><td>1.6</td><td>较光</td></tr>
+        <tr><td>▽7</td><td>0.8</td><td>光</td></tr>
+        <tr><td>▽8</td><td>0.4</td><td>很光</td></tr>
+        <tr><td>▽9</td><td>0.2</td><td>极光</td></tr>
+        <tr><td>▽10</td><td>0.1</td><td>镜面级</td></tr>
+        <tr><td>▽11–▽14</td><td>0.05–0.006</td><td>超精加工</td></tr>
+      </tbody></table>
+      <p class="hint" style="margin-top:9px">遇到老图纸标 ▽7，就能立刻换算出要 Ra 0.8、上磨削工序。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 协同与经济性 ============ -->
+<section class="tab-panel" id="p6">
+  <div class="panel"><h2><span class="num">06</span>数值递进：尺寸 ⊃ 形位 ⊃ 纹理</h2>
+    <figure><svg viewBox="0 0 700 300" role="img" aria-label="尺寸公差、形位公差与表面粗糙度 Ra 的数值包含关系">
+      <line x1="70" y1="250" x2="670" y2="250" stroke="#708278" stroke-width="1"/>
+      <text x="70" y="272" font-size="11" fill="#708278">误差量级 →（横向示意，非等比）</text>
+      <rect x="80" y="60" width="540" height="52" rx="7" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.2"/>
+      <text x="96" y="82" font-size="13" font-weight="700" fill="#085041">尺寸公差</text>
+      <text x="96" y="101" font-size="11.5" fill="#15715c">例：φ40 H7 → IT7 = 25 μm（30~50 段）</text>
+      <text x="560" y="92" text-anchor="end" font-size="17" font-family="monospace" fill="#085041">25 μm</text>
+      <rect x="110" y="126" width="480" height="52" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>
+      <text x="126" y="148" font-size="13" font-weight="700" fill="#0c447c">形位公差</text>
+      <text x="126" y="167" font-size="11.5" fill="#2a6389">通常取尺寸公差的 1/3 ~ 1/2，且必须被尺寸带包容</text>
+      <text x="560" y="158" text-anchor="end" font-size="17" font-family="monospace" fill="#0c447c">8–12 μm</text>
+      <rect x="150" y="192" width="400" height="46" rx="7" fill="#faeeda" stroke="#ba7517" stroke-width="1.2"/>
+      <text x="166" y="213" font-size="13" font-weight="700" fill="#633806">表面粗糙度 Ra</text>
+      <text x="166" y="231" font-size="11.5" fill="#854f0b">形位公差的 1/5 ~ 1/10</text>
+      <text x="520" y="221" text-anchor="end" font-size="17" font-family="monospace" fill="#633806">1.6 μm</text>
+      <text x="80" y="36" font-size="14" font-weight="700" fill="#243b33">经验法则：尺寸公差 ≥ 形位公差 ≥ (5~10) × Ra</text>
+      <text x="80" y="54" font-size="11" fill="#708278">内层误差会吃掉外层余量，所以必须逐级收紧，否则"局部合格、装配失败"</text>
+    </svg></figure>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="panel"><h2><span class="num">06</span>两个反例</h2>
+      <div class="danger" style="margin-bottom:10px"><div class="t" style="font-weight:700">过度设计 · 白花钱</div><p>标注 Ra 0.2 μm 的超光表面，尺寸公差却给 IT11 自由级。微观精度远超宏观，要多上磨削／抛光工序，成本翻倍而功能毫无提升。</p></div>
+      <div class="danger"><div class="t" style="font-weight:700">设计不足 · 装不上或早失效</div><p>要求 IT6 高精度配合，粗糙度却标 Ra 12.5 μm。粗峰谷迅速磨掉，尺寸稳定性保持不住；或者圆度误差大于直径公差，局部尺寸合格却装不进。</p></div>
+    </div>
+    <div class="panel"><h2><span class="num">06</span>成本阶梯</h2>
+      <table><thead><tr><th>动作</th><th>成本影响</th><th>说明</th></tr></thead><tbody>
+        <tr><td>IT7 → IT6</td><td>+20%~50%</td><td>换加工手段／加精加工工序</td></tr>
+        <tr><td>Ra 3.2 → 1.6</td><td>+20%~50%</td><td>精铰、精车小进给或粗磨</td></tr>
+        <tr><td>Ra 0.8 → 0.4</td><td>+50%~100%</td><td>必须上磨削、研磨或珩磨</td></tr>
+        <tr><td>Ra 0.2 以下</td><td>+200% 以上</td><td>超精／抛光，依赖设备与人工</td></tr>
+      </tbody></table>
+      <p class="hint" style="margin-top:9px">原则：非关键部位（机座、端盖）放宽到 IT10–IT12、Ra 6.3–12.5；只有核心配合面才上 IT5–IT7 与 Ra 0.4–1.6。</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>出图前自检清单</h2>
+    <div class="grid3" id="checklist"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2><span class="num">06</span>依据与资料来源</h2>
+    <ul class="hint" style="line-height:1.9">
+      <li>GB/T 1800.1—2009《产品几何技术规范(GPS) 极限与配合 第1部分：公差、偏差和配合的基础》—— IT 数值、基本偏差公式、基准制</li>
+      <li>GB/T 1182—2008《产品几何技术规范(GPS) 几何公差》—— 14 项特征符号与框格标注</li>
+      <li>GB/T 1184《形状和位置公差 未注公差值》—— 图上未注形位公差时的执行依据</li>
+      <li>GB/T 275—2015《滚动轴承与轴和外壳的配合》—— 轴承双基准制应用</li>
+      <li>清华大学出版社《互换性与技术测量》教材：公差数值表、基本偏差公式表；科普中国与机械加工企业公开工艺对照表：Ra 与加工方法、光洁度新旧对照</li>
+    </ul>
+    <p class="hint" style="margin-top:8px">本页数值按国标表格／公式整理，用于概念教学与快速估算；正式设计请以现行标准原文与具体设备能力为准。</p>
+  </div>
+</section>
+
+<script>
+'use strict';
+/* ================= 数据（GB/T 1800.1-2009 / GB/T 1182-2008） ================= */
+var GRADES=['IT01','IT0','IT1','IT2','IT3','IT4','IT5','IT6','IT7','IT8','IT9','IT10','IT11','IT12','IT13','IT14','IT15','IT16','IT17','IT18'];
+/* 每条 20 个值，单位统一 μm；IT12–IT18 原表 mm 已 ×1000 */
+var SEGS=[
+ {k:'≤3',    d:1.73,  v:[0.3,0.5,0.8,1.2,2,3,4,6,10,14,25,40,60,100,140,250,400,600,1000,1400]},
+ {k:'>3~6',  d:4.24,  v:[0.4,0.6,1,1.5,2.5,4,5,8,12,18,30,48,75,120,180,300,480,750,1200,1800]},
+ {k:'>6~10', d:7.75,  v:[0.4,0.6,1,1.5,2.5,4,6,9,15,22,36,58,90,150,220,360,580,900,1500,2200]},
+ {k:'>10~18',d:13.42, v:[0.5,0.8,1.2,2,3,5,8,11,18,27,43,70,110,180,270,430,700,1100,1800,2700]},
+ {k:'>18~30',d:23.24, v:[0.6,1,1.5,2.5,4,6,9,13,21,33,52,84,130,210,330,520,840,1300,2100,3300]},
+ {k:'>30~50',d:38.73, v:[0.6,1,1.5,2.5,4,7,11,16,25,39,62,100,160,250,390,620,1000,1600,2500,3900]},
+ {k:'>50~80',d:63.25, v:[0.8,1.2,2,3,5,8,13,19,30,46,74,120,190,300,460,740,1200,1900,3000,4600]},
+ {k:'>80~120',d:97.98,v:[1,1.5,2.5,4,6,10,15,22,35,54,87,140,220,350,540,870,1400,2200,3500,5400]},
+ {k:'>120~180',d:146.97,v:[1.2,2,3.5,5,8,12,18,25,40,63,100,160,250,400,630,1000,1600,2500,4000,6300]},
+ {k:'>180~250',d:212.13,v:[2,3,4.5,7,10,14,20,29,46,72,115,185,290,460,720,1150,1850,2900,4600,7200]},
+ {k:'>250~315',d:280.62,v:[2.5,4,6,8,12,16,23,32,52,81,130,210,320,520,810,1300,2100,3200,5200,8100]},
+ {k:'>315~400',d:354.96,v:[3,5,7,9,13,18,25,36,57,89,140,230,360,570,890,1400,2300,3600,5700,8900]},
+ {k:'>400~500',d:447.21,v:[4,6,8,10,15,20,27,40,63,97,155,250,400,630,970,1550,2500,4000,6300,9700]}
+];
+/* 轴基本偏差表（μm），列顺序 a b c d e f g h j5/6 j7 k m n p */
+var DEV=[
+ [-270,-140,-60,-20,-14,-6,-2,0,-2,-4,0,0,0,0],
+ [-270,-140,-70,-30,-20,-10,-4,0,-2,-4,1,4,8,12],
+ [-280,-150,-80,-40,-25,-13,-5,0,-2,-5,1,6,10,15],
+ [-290,-150,-95,-50,-32,-16,-6,0,-3,-6,1,7,12,18],
+ [-300,-160,-110,-65,-40,-20,-7,0,-4,-8,2,8,15,22],
+ [-310,-170,-120,-80,-50,-25,-9,0,-5,-10,2,9,17,26],
+ [-340,-190,-140,-100,-60,-30,-10,0,-7,-12,2,11,20,32],
+ [-380,-220,-170,-120,-72,-36,-12,0,-9,-15,3,13,23,37],
+ [-460,-260,-200,-145,-85,-43,-14,0,-11,-18,3,15,27,44],
+ [-580,-310,-230,-170,-100,-50,-15,0,-13,-21,4,17,31,50],
+ [-660,-340,-240,-190,-110,-56,-17,0,-16,-26,4,20,34,56],
+ [-740,-380,-260,-210,-125,-62,-18,0,-18,-28,4,21,37,62],
+ [-820,-420,-280,-230,-135,-68,-20,0,-20,-32,5,23,40,66]
+];
+/* DEV 表列位：a0 b1 c2 d3 e4 f5 g6 h7 j(5/6)=8 j(IT7)=9 k10 m11 n12 p13 */
+var DEVMAP={a:0,b:1,c:2,d:3,e:4,f:5,g:6,h:7,k:10,m:11,n:12,p:13};
+var DEVSELECT=['a','b','c','d','e','f','g','h','js','j','k','m','n','p','r','s','t','u'];
+/* 表面粗糙度 */
+var RADATA=[
+ {r:100,  f:'明显可见刀痕',   p:'粗车、粗刨、锯断',        c:'最低',  u:'毛坯面、非结合面'},
+ {r:50,   f:'明显可见刀痕',   p:'粗车、粗刨、锯断',        c:'最低',  u:'毛坯面、焊接前焊缝'},
+ {r:25,   f:'明显可见刀痕',   p:'粗车、粗刨、粗铣、钻孔',  c:'最低',  u:'粗钻孔壁、非配合面'},
+ {r:12.5, f:'微见刀痕',       p:'半精车、粗铣、扩孔',      c:'低',    u:'一般结构面、紧固件通孔'},
+ {r:6.3,  f:'微见刀痕',       p:'半精车、半精铣、粗铰',    c:'低',    u:'支架外壳端面、非配合面'},
+ {r:3.2,  f:'微见加工痕迹',   p:'精车、精铣、铰孔、拉削',  c:'基准',  u:'最常见普通配合面、齿轮端面、轴肩'},
+ {r:1.6,  f:'看不清痕迹方向', p:'精铰、精车小进给、粗磨',  c:'+20~50%',u:'液压阀芯、精密轴颈、有相对运动面'},
+ {r:0.8,  f:'可辨加工方向',   p:'磨削、精铰、粗研磨',      c:'+50~100%',u:'静密封面、与 G 级轴承配合轴颈'},
+ {r:0.4,  f:'暗光泽面',       p:'精磨、研磨、珩磨',        c:'+100~200%',u:'动密封、液压缸、导轨、滑动轴承'},
+ {r:0.2,  f:'暗光泽面',       p:'研磨、珩磨、超精加工',    c:'+200~300%',u:'量块、精密仪器主轴、高密封摩擦面'},
+ {r:0.1,  f:'极光滑',         p:'精密研磨、抛光',          c:'数倍',  u:'镜面、光学面'},
+ {r:0.05, f:'极光滑',         p:'超精磨、抛光',            c:'数倍',  u:'极高精度配合、光学件'}
+];
+/* 形位公差 14 项 */
+function gsvg(s){return '<svg viewBox="0 0 40 40" aria-hidden="true">'+s+'</svg>';}
+var GDT=[
+ {n:'直线度',en:'Straightness',g:'形状',b:0,s:gsvg('<path d="M6 20 H34" stroke="#185fa5" stroke-width="3" stroke-linecap="round"/>'),c:'一条线的弯曲程度',t:'导轨、轴心线',m:'刀口尺+塞尺、平板+百分表'},
+ {n:'平面度',en:'Flatness',g:'形状',b:0,s:gsvg('<path d="M6 27 L14 13 H34 L26 27 Z" fill="#dbe9f5" stroke="#185fa5" stroke-width="1.8"/>'),c:'一个面的起伏',t:'工作台、基准面',m:'平板+百分表打点、水平仪'},
+ {n:'圆度',en:'Roundness',g:'形状',b:0,s:gsvg('<circle cx="20" cy="20" r="12" fill="none" stroke="#185fa5" stroke-width="2.6"/>'),c:'同一截面圆不圆',t:'轴承滚道、轴颈',m:'圆度仪、V 型块+千分表'},
+ {n:'圆柱度',en:'Cylindricity',g:'形状',b:0,s:gsvg('<ellipse cx="20" cy="11" rx="12" ry="5" fill="none" stroke="#185fa5" stroke-width="1.8"/><ellipse cx="20" cy="29" rx="12" ry="5" fill="none" stroke="#185fa5" stroke-width="1.8"/><path d="M8 11V29 M32 11V29" stroke="#185fa5" stroke-width="1.8"/>'),c:'整个圆柱面的形状（含锥度、鼓形）',t:'液压缸、主轴',m:'圆度仪带轴向进给'},
+ {n:'线轮廓度',en:'Profile of a line',g:'轮廓',b:2,s:gsvg('<path d="M5 28 Q20 4 35 28" fill="none" stroke="#185fa5" stroke-width="2.4"/>'),c:'曲线相对理论轮廓的偏差',t:'凸轮、叶片',m:'样板、三坐标'},
+ {n:'面轮廓度',en:'Profile of a surface',g:'轮廓',b:2,s:gsvg('<path d="M5 28 Q20 4 35 28 L35 34 H5 Z" fill="#dbe9f5" stroke="#185fa5" stroke-width="1.8"/>'),c:'曲面相对理论轮廓的偏差',t:'模具型腔、叶片曲面',m:'三坐标、扫描'},
+ {n:'平行度',en:'Parallelism',g:'方向',b:1,s:gsvg('<path d="M6 12 H34 M6 28 H34" stroke="#185fa5" stroke-width="2.2"/>'),c:'被测要素相对基准的平行程度',t:'导轨面、安装面',m:'平板+百分表、千分尺全长'},
+ {n:'垂直度',en:'Perpendicularity',g:'方向',b:1,s:gsvg('<path d="M20 5 V35 M6 35 H34" stroke="#185fa5" stroke-width="2.4"/>'),c:'被测要素相对基准成 90° 的偏差',t:'立柱与底座、法兰端面',m:'直角尺+塞尺、方箱+百分表'},
+ {n:'倾斜度',en:'Angularity',g:'方向',b:1,s:gsvg('<path d="M7 33 H33 M9 31 L30 9" stroke="#185fa5" stroke-width="2.2"/>'),c:'相对基准成理论正确角度的偏差',t:'斜面、楔块',m:'正弦规、三坐标'},
+ {n:'位置度',en:'Position',g:'位置',b:1,s:gsvg('<circle cx="20" cy="20" r="11" fill="none" stroke="#185fa5" stroke-width="2"/><path d="M20 5V35 M5 20H35" stroke="#185fa5" stroke-width="1.4"/>'),c:'孔、槽相对理论位置的偏移',t:'孔组、螺纹孔',m:'三坐标、位置量规'},
+ {n:'同轴度',en:'Concentricity',g:'位置',b:1,s:gsvg('<circle cx="20" cy="20" r="13" fill="none" stroke="#185fa5" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="none" stroke="#185fa5" stroke-width="2"/>'),c:'被测轴线与基准轴线的重合程度',t:'阶梯轴、套筒',m:'偏摆仪、三坐标'},
+ {n:'对称度',en:'Symmetry',g:'位置',b:1,s:gsvg('<path d="M20 5V35 M7 13H33 M7 27H33" stroke="#185fa5" stroke-width="2"/>'),c:'中心平面相对基准的对称偏差',t:'键槽、对称结构',m:'三坐标、平台+量块'},
+ {n:'圆跳动',en:'Circular runout',g:'跳动',b:1,s:gsvg('<path d="M7 31 H33 M14 24 L24 12 M24 12 L18 13 M24 12 L23 18" stroke="#185fa5" stroke-width="2" fill="none"/>'),c:'绕基准轴旋转一周内截面的最大变动',t:'端面、外圆',m:'偏摆仪+百分表（一转）'},
+ {n:'全跳动',en:'Total runout',g:'跳动',b:1,s:gsvg('<path d="M7 32 H33 M12 25 L22 11 M22 11 L16 12 M22 11 L21 17 M20 25 L30 11 M30 11 L24 12 M30 11 L29 17" stroke="#185fa5" stroke-width="1.8" fill="none"/>'),c:'整个表面连续旋转的最大变动',t:'整段圆柱、端面',m:'偏摆仪带轴向移动'}
+];
+var CHECKS=[
+ {t:'① 配合性质先定',d:'先判运动/定位/牢固，再选配合代号；别先拍脑袋定 IT 等级。'},
+ {t:'② 基准制别混',d:'轴承内圈按基孔制、外圈按基轴制；一轴多配优先基轴制。'},
+ {t:'③ 孔轴等级搭配',d:'同级配合常取孔 IT7 / 轴 IT6；孔比轴难加工。'},
+ {t:'④ 形位带 ⌀ 了吗',d:'控轴线要带 ⌀，控表面不带；漏一个实测口径差一倍。'},
+ {t:'⑤ 基准找得到吗',d:'基准字母与车间实际找正的面一致；写 A-B 现场要有两个要素。'},
+ {t:'⑥ 公差带形状对吗',d:'圆柱带与两平行平面带的实测数据不能互换。'},
+ {t:'⑦ 数值递进成立吗',d:'尺寸公差 ≥ 形位公差 ≥ 5~10 × Ra；内层不能吃掉外层。'},
+ {t:'⑧ Ra 按功能选',d:'密封、滑动、配合面单独标；非配合面放宽到 Ra 6.3~12.5。'},
+ {t:'⑨ 标什么用什么量',d:'会签时把量具一并写清，三坐标报告注明基准建立方式。'},
+ {t:'⑩ 未注公差交代了吗',d:'配合面、密封面、导向面必须单项注出，不能靠未注公差糊。'}
+];
+
+/* ================= 通用工具 ================= */
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs){if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(text!==undefined)e.textContent=text;return e;}
+function fmt(v){return (Math.round(v*100)/100).toLocaleString('zh-CN',{maximumFractionDigits:2});}
+function selFill(node,items,def){items.forEach(function(x){var o=document.createElement('option');o.value=x.v;o.textContent=x.t;node.appendChild(o);});if(def!==undefined)node.value=def;}
+function fmtIT(n){return n>=1000?fmt(n)+' μm':fmt(n)+' μm';}
+function readIT(si,gi){var s=SEGS[si],v=s.v[gi];return {v:v,label:(v>=1000?(v/1000)+' mm ('+fmt(v)+' μm)':fmt(v)+' μm')};}
+function initTabs(){
+ var bs=[].slice.call(document.querySelectorAll('#tabs button'));
+ bs.forEach(function(b){b.addEventListener('click',function(){
+  bs.forEach(function(x){x.classList.remove('active');});b.classList.add('active');
+  [].forEach.call(document.querySelectorAll('.tab-panel'),function(p){p.classList.toggle('active',p.id===b.dataset.tab);});
+ });});
+}
+/* ================= 02 IT 查询 ================= */
+function initIT(){
+ selFill($('itSeg'),SEGS.map(function(s,i){return{v:i,t:s.k+' mm'};}),5);
+ selFill($('itGrade'),GRADES.map(function(g,i){return{v:i,t:g};}),8);
+ function draw(){
+  var si=+$('itSeg').value,gi=+$('itGrade').value,cur=readIT(si,gi);
+  var cg=$('itCompare').value,ci={it6:5,it7:6,it8:7,it11:10}[cg],cmp=readIT(si,ci);
+  var ratio=cur.v/cmp.v;
+  $('itOut').innerHTML=
+   '<div class="readout"><div class="k">基本尺寸段</div><div class="v">'+SEGS[si].k+'<span class="u"> mm</span></div></div>'+
+   '<div class="readout"><div class="k">公差等级</div><div class="v">'+GRADES[gi]+'</div></div>'+
+   '<div class="readout"><div class="k">标准公差 T</div><div class="v">'+fmt(cur.v)+'<span class="u"> μm</span></div></div>'+
+   '<div class="readout"><div class="k">对比 '+GRADES[ci]+'</div><div class="v">'+fmt(cmp.v)+'<span class="u"> μm · ×'+fmt(ratio).replace(/\.00$/,'')+'</span></div></div>';
+  var note='该尺寸段 '+GRADES[gi]+' 的公差带宽度为 '+cur.label+'。';
+  note+=(gi<=4?'　属于极高精度，通常只有量块、精密量仪与高等级轴承相关面才用。':gi<=7?'　属于高精度配合级，机床主轴、重要轴承孔常用。':gi<=9?'　中等精度，一般传动轴、箱体安装面常用。':gi<=11?'　较低精度，非配合表面、紧固孔常用。':'　自由公差级，多为铸锻毛坯面与非功能尺寸。');
+  if(Math.abs(ratio-1)>0.001)note+='　相对 '+GRADES[ci]+'，公差'+(ratio<1?'收紧到 ':'放宽到 ')+fmt(ratio)+' 倍。';
+  $('itNote').textContent=note;
+ }
+ ['itSeg','itGrade','itCompare'].forEach(function(id){$(id).addEventListener('change',draw);});
+ draw();
+ var h='<table><thead><tr><th>尺寸段</th>'+GRADES.map(function(g){return '<th>'+g+'</th>';}).join('')+'</tr></thead><tbody>';
+ SEGS.forEach(function(s,si){h+='<tr><th>'+s.k+'</th>'+s.v.map(function(v){return '<td>'+fmt(v)+'</td>';}).join('')+'</tr>';});
+ $('itTable').innerHTML=h+'</tbody></table>';
+}
+/* ================= 03 形位 ================= */
+function initGDT(){
+ var box=$('gdtGrid');
+ GDT.forEach(function(g,i){
+  var d=el('div',{class:'gdt-item','data-i':i});
+  d.innerHTML=g.s+'<div class="nm">'+g.n+'</div><div class="en">'+g.en+' · '+g.g+'</div>';
+  box.appendChild(d);
+ });
+ function show(i){var g=GDT[i];
+  [].forEach.call(box.children,function(x,j){x.classList.toggle('on',j===i);});
+  $('gdtDetail').innerHTML='<div class="t">'+g.n+'　<span class="pill">'+g.g+'</span>　<span class="pill b">'+(g.b?(g.b===2?'基准可有可无':'需要基准'):'不带基准')+'</span></div>'+
+   '<p><b>控制：</b>'+g.c+'</p><p><b>典型应用：</b>'+g.t+'</p><p><b>常用量具：</b>'+g.m+'</p>'+
+   '<p class="hint">分类注：线/面轮廓度无基准时属形状公差，有基准时属位置公差，故在国标中单列"轮廓"一类。</p>';
+ }
+ box.addEventListener('click',function(e){var d=e.target.closest('.gdt-item');if(d)show(+d.dataset.i);});
+ show(0);
+}
+/* ================= 04 配合计算 ================= */
+/* 轴基本偏差：DEV 表存的单值对 a~h 是上偏差 es，对 k~u 是下偏差 ei；另一端由 Ts 推出 */
+function shaftDev(si,key,gi){
+ var row=DEV[si],ts=SEGS[si].v[gi];
+ if(key==='h')return {es:0,ei:-ts};
+ if(key==='js')return {es:ts/2,ei:-ts/2};
+ if(key==='j'){var base=gi<=5?row[8]:gi===6?row[9]:(gi===7?row[9]*1.5:row[9]*2);return {es:base,ei:base-ts};}
+ if(key==='r'){var pv=row[13],sv=shaftDev(si,'s',gi).ei,ei=Math.round(Math.sqrt(Math.abs(pv*sv)));return {es:ei+ts,ei:ei};}
+ if(key==='s'){var D=SEGS[si].d,t8=SEGS[si].v[9],t7=SEGS[si].v[8],ei=D<=50?Math.round(t8+3):Math.round(t7+0.4*D);return {es:ei+ts,ei:ei};}
+ if(key==='t'){var D=SEGS[si].d,t7=SEGS[si].v[8],ei=D>24?Math.round(t7+0.63*D):Math.round(t7+2);return {es:ei+ts,ei:ei};}
+ if(key==='u'){var ei=Math.round(SEGS[si].v[8]+SEGS[si].d);return {es:ei+ts,ei:ei};}
+ if(DEVMAP[key]!==undefined&&row[DEVMAP[key]]!==undefined){
+  var e0=row[DEVMAP[key]];
+  if(e0<=0)return {es:e0,ei:e0-ts};
+  return {es:e0+ts,ei:e0};
+ }
+ return {es:0,ei:-ts};
+}
+function holeDev(si,key,gi){
+ var t=SEGS[si].v[gi];
+ if(key==='H')return {EI:0,ES:t};
+ if(key==='JS')return {EI:-t/2,ES:t/2};
+ var map={'G':'g','F':'f','E':'e','D':'d','C':'c','B':'b','A':'a','K':'k','M':'m','N':'n','P':'p','R':'r','S':'s','T':'t','U':'u'};
+ var s=shaftDev(si,map[key]||'h',gi);
+ return {EI:-s.es,ES:-s.ei};
+}
+function fitCalc(si,hs,hg,ss,sg){
+ var h=holeDev(si,hs,hg),s=shaftDev(si,ss,sg),th=SEGS[si].v[hg],ts=SEGS[si].v[sg];
+ var EIh=h.EI,ESh=EIh+th,eis=s.ei,ess=eis+ts;
+ var xmax=ESh-eis,xmin=EIh-ess;
+ var type=xmin>=0?'clear':(xmax<=0?'inter':'trans');
+ return {h:h,s:s,th:th,ts:ts,EIh:EIh,ESh:ESh,eis:eis,ess:ess,xmax:xmax,xmin:xmin,type:type,
+  code:hs+GRADES[hg].replace('IT','')+'/'+ss+GRADES[sg].replace('IT','')};
+}
+function fitDraw(f){
+ var vals=[f.ESh,f.EIh,f.ess,f.eis],mx=Math.max.apply(null,vals.map(Math.abs)),V=Math.max(10,Math.ceil(mx*1.2/10)*10);
+ var cx=270,cy=150,k=105/V,W=200;
+ var s='<line x1="50" y1="'+cy+'" x2="490" y2="'+cy+'" stroke="#243b33" stroke-width="1.2"/>';
+ s+='<text x="54" y="'+(cy-6)+'" font-size="11" fill="#243b33">零线 0</text>';
+ function band(es,ei,col,fill,label,x){
+  var y1=cy-es*k,y2=cy-ei*k,t=Math.min(y1,y2),hgt=Math.max(2,Math.abs(y2-y1));
+  s+='<rect x="'+x+'" y="'+t.toFixed(1)+'" width="'+W+'" height="'+hgt.toFixed(1)+'" fill="'+fill+'" stroke="'+col+'" stroke-width="1.4"/>';
+  s+='<text x="'+(x+W+8)+'" y="'+(t+Math.min(hgt/2+4,16)).toFixed(1)+'" font-size="11.5" fill="'+col+'">'+label+'</text>';
+ }
+ band(f.ESh,f.EIh,'#0f6e56','#d6ecdf','孔 '+f.code.split('/')[0],70);
+ band(f.ess,f.eis,'#185fa5','#dbe9f5','轴 '+f.code.split('/')[1],70);
+ s+='<text x="70" y="34" font-size="12" font-weight="700" fill="#243b33">'+f.code+'　公差带对比（纵向放大，单格 '+V+' μm）</text>';
+ s+='<text x="70" y="282" font-size="11.5" fill="#708278">绿色=孔公差带（上 ES='+fmt(f.ESh)+' / 下 EI='+fmt(f.EIh)+' μm）　蓝色=轴公差带（上 es='+fmt(f.ess)+' / 下 ei='+fmt(f.eis)+' μm）</text>';
+ s+='<text x="70" y="298" font-size="11.5" fill="#a34e3e">'+f.code+': '+(f.type==='clear'?'孔带在轴带之上 → 间隙':f.type==='inter'?'轴带在孔带之上 → 过盈':'两带重叠 → 过渡')+'</text>';
+ return s;
+}
+function fitText(f){
+ var o=[
+  ['孔 ES / EI',fmt(f.ESh)+' / '+fmt(f.EIh),'μm'],
+  ['轴 es / ei',fmt(f.ess)+' / '+fmt(f.eis),'μm'],
+  ['孔公差 Th',fmt(f.th),'μm'],
+  ['轴公差 Ts',fmt(f.ts),'μm'],
+  ['配合公差',fmt(f.th+f.ts),'μm']
+ ];
+ if(f.type==='clear')o.push(['最小间隙 Xmin',fmt(f.xmin),'μm'],['最大间隙 Xmax',fmt(f.xmax),'μm']);
+ else if(f.type==='inter')o.push(['最小过盈 Ymin',fmt(-f.xmax),'μm'],['最大过盈 Ymax',fmt(-f.xmin),'μm']);
+ else o.push(['最大间隙',fmt(f.xmax),'μm'],['最大过盈',fmt(-f.xmin),'μm']);
+ $('fxOut').innerHTML=o.map(function(x){return '<div class="readout"><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'<span class="u"> '+x[2]+'</span></div></div>';}).join('');
+ var t={clear:'间隙配合',inter:'过盈配合',trans:'过渡配合'}[f.type];
+ var pill={clear:'pill b',inter:'pill r',trans:'pill o'}[f.type];
+ var txt='<div class="t">'+t+' <span class="'+pill+'">'+f.code+'</span></div>';
+ if(f.type==='clear')txt+='<p>孔最小 '+fmt(f.xmin)+' μm 小于轴最大，始终有间隙。孔带整体在轴带上方，可相对运动、储油、补偿误差。</p>';
+ else if(f.type==='inter')txt+='<p>轴最小比孔最大还大 '+fmt(-f.xmax)+' μm，必然过盈。靠接触应力抱紧传扭，需压装或热装。</p>';
+ else txt+='<p>两带重叠：可能最大间隙 '+fmt(f.xmax)+' μm，也可能最大过盈 '+fmt(-f.xmin)+' μm。对中好且便于拆卸。</p>';
+ txt+='<p class="hint">配合公差 Tf = Th + Ts = '+fmt(f.th)+' + '+fmt(f.ts)+' = '+fmt(f.th+f.ts)+' μm，等于最大间隙与最大过盈之差。</p>';
+ txt+='<p class="hint">本页偏差按国标表格/公式计算，个别字母尾数修约可能与标准表差 1–2 μm；正式设计请查 GB/T 1800.2 原表。</p>';
+ $('fxVerdict').innerHTML=txt;
+}
+function initFit(){
+ selFill($('fxSeg'),SEGS.map(function(s,i){return{v:i,t:s.k+' mm'};}),5);
+ selFill($('fxHoleGrade'),GRADES.map(function(g,i){return{v:i,t:g};}),8);
+ selFill($('fxShaftGrade'),GRADES.map(function(g,i){return{v:i,t:g};}),7);
+ function fillDev(){
+  var basis=$('fxBasis').value;
+  var hList=basis==='hole'?['H','JS','G','F','E','D','K','M','N','P','R','S','T','U']:DEVSELECT.map(function(x){return x.toUpperCase();});
+  var sList=basis==='hole'?DEVSELECT:['h','js','g','f','e','d','k','m','n','p','r','s','t','u'];
+  var hv=$('fxHoleDev').value,sv=$('fxShaftDev').value;
+  $('fxHoleDev').innerHTML='';$('fxShaftDev').innerHTML='';
+  hList.forEach(function(d){var o=document.createElement('option');o.value=d;o.textContent=d;$('fxHoleDev').appendChild(o);});
+  sList.forEach(function(d){var o=document.createElement('option');o.value=d;o.textContent=d;$('fxShaftDev').appendChild(o);});
+  if(hList.indexOf(hv)>=0)$('fxHoleDev').value=hv;else $('fxHoleDev').value='H';
+  if(sList.indexOf(sv)>=0)$('fxShaftDev').value=sv;else $('fxShaftDev').value='g';
+ }
+ fillDev();
+ function draw(){
+  var f=fitCalc(+$('fxSeg').value,$('fxHoleDev').value,+$('fxHoleGrade').value,$('fxShaftDev').value,+$('fxShaftGrade').value);
+  $('fxSvg').innerHTML=fitDraw(f);
+  $('fxCap').textContent='按基本尺寸段 '+SEGS[+$('fxSeg').value].k+' mm 计算，孔 '+GRADES[+$('fxHoleGrade').value]+' / 轴 '+GRADES[+$('fxShaftGrade').value]+'。';
+  fitText(f);
+ }
+ ['fxSeg','fxHoleGrade','fxShaftGrade','fxHoleDev','fxShaftDev'].forEach(function(id){$(id).addEventListener('change',draw);});
+ $('fxBasis').addEventListener('change',function(){fillDev();draw();});
+ [].forEach.call(document.querySelectorAll('[data-fit]'),function(b){
+  b.addEventListener('click',function(){
+   var p=b.dataset.fit.split('/'),hd=p[0].replace(/\d+$/,''),sd=p[1].replace(/\d+$/,'');
+   $('fxBasis').value='hole';fillDev();
+   $('fxHoleDev').value=hd;$('fxShaftDev').value=sd;
+   var hg=GRADES.indexOf('IT'+p[0].replace(/[A-Za-z]/g,'')),sg=GRADES.indexOf('IT'+p[1].replace(/[A-Za-z]/g,''));
+   $('fxHoleGrade').value=hg>=0?hg:8;
+   $('fxShaftGrade').value=sg>=0?sg:7;
+   draw();
+  });
+ });
+ draw();
+}
+/* ================= 05 粗糙度 ================= */
+function raTexture(ra,dir){
+ var mx=Math.log10(100),mn=Math.log10(0.05),t=(Math.log10(ra)-mn)/(mx-mn);
+ var amp=2+t*15,period=Math.max(8,26-t*18),s='';
+ var rnd=function(i){var x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x);};
+ for(var row=0;row<5;row++){
+  var y=60+row*36,pts=[];
+  for(var x=20;x<=520;x+=6){
+   var ph=x/period+row*0.7;
+   var dy=(Math.sin(ph)*0.6+Math.sin(ph*2.3+1)*0.28+(rnd(x+row)-0.5)*0.35)*amp;
+   pts.push(x.toFixed(1)+','+(y+dy).toFixed(1));
+  }
+  if(dir==='h')s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#15715c" stroke-width="1.6"/>';
+  else if(dir==='v')s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#15715c" stroke-width="1.6" transform="rotate(90 270 135)"/>';
+  else s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#15715c" stroke-width="1.6" transform="translate(270 0) scale(-1 1) translate(-270 0)"/>';
+ }
+ var line={h:'水平刀痕 · 铣／刨',v:'垂直刀痕',c:'圆周刀痕 · 车／磨（镜像示意）'}[dir];
+ s='<rect x="0" y="0" width="540" height="270" fill="#fbfcfa"/>'+s+
+  '<text x="20" y="28" font-size="13" font-weight="700" fill="#243b33">Ra '+ra+' μm · '+line+'</text>'+
+  '<text x="20" y="256" font-size="11" fill="#708278">纵向量级为示意放大；同一 Ra 值不同工艺的刀痕方向不同，密封/滑动面需在图上注明纹理方向</text>';
+ return s;
+}
+function initRa(){
+ selFill($('raPick'),RADATA.map(function(x,i){return{v:i,t:'Ra '+x.r+' μm'};}),5);
+ function draw(){
+  var x=RADATA[+$('raPick').value];
+  $('raSvg').innerHTML=raTexture(x.r,$('raDir').value);
+  $('raOut').innerHTML=
+   '<div class="readout"><div class="k">Ra</div><div class="v">'+x.r+'<span class="u"> μm</span></div></div>'+
+   '<div class="readout"><div class="k">表面特征</div><div class="v" style="font-size:13px">'+x.f+'</div></div>'+
+   '<div class="readout"><div class="k">成本量级</div><div class="v" style="font-size:14px">'+x.c+'</div></div>';
+  $('raUse').innerHTML='<div class="t">典型加工</div><p>'+x.p+'</p><div class="t" style="margin-top:9px">典型应用</div><p>'+x.u+'</p>';
+ }
+ ['raPick','raDir'].forEach(function(id){$(id).addEventListener('change',draw);});
+ draw();
+ $('raTable').innerHTML=RADATA.map(function(x){return '<tr><td>'+x.r+'</td><td>'+x.f+'</td><td>'+x.p+'</td><td>'+x.c+'</td><td>'+x.u+'</td></tr>';}).join('');
+}
+function initCheck(){
+ $('checklist').innerHTML=CHECKS.map(function(c){return '<div class="card"><div class="t">'+c.t+'</div><p>'+c.d+'</p></div>';}).join('');
+}
+initTabs();initIT();initGDT();initFit();initRa();initCheck();
+window.__PRECISION__={SEGS:SEGS,GRADES:GRADES,RADATA:RADATA,GDT:GDT,DEV:DEV,
+ itVal:readIT,shaftDev:shaftDev,holeDev:holeDev,fitCalc:fitCalc,fitDraw:fitDraw,fitText:fitText,
+ raTexture:raTexture,CHECKS:CHECKS};
+</script>
+</main>
+</body></html>

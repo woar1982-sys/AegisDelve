@@ -347,9 +347,9 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>14</i></span>
+<span class="chip on" data-f="all">全部目录 <i>15</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
-<span class="chip" data-f="mech">机械设计 <i>01</i></span>
+<span class="chip" data-f="mech">机械设计 <i>02</i></span>
 <span class="chip" data-f="theory">工程力学 <i>02</i></span>
 <span class="chip" data-f="mat">材料 <i>01</i></span>
 <span class="chip" data-f="chip">半导体 <i>01</i></span>
@@ -400,7 +400,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">01 ENTRY</span></div>
+        <div class="cat-band" id="cat-mech"><span class="no">02</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mech" href="/bolt-lab/" data-w="w2">
         <div class="work-cover" style="background:#e8ece5">
@@ -433,7 +433,32 @@
           <div class="work-foot"><span class="seed" data-edit="w2.seed">源于 · 装配线上的第一课</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
-        
+          <a class="work" data-cat="mech" href="/precision/" data-w="w15">
+        <div class="work-cover" style="background:#eef3ee">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="公差带、配合与表面粗糙度三层精度示意">
+            <rect width="300" height="220" fill="#eef3ee"/>
+            <line x1="24" y1="118" x2="276" y2="118" stroke="#708278" stroke-width="1" stroke-dasharray="5 4"/>
+            <rect x="52" y="86" width="150" height="30" fill="#d6ecdf" stroke="#15715c" stroke-width="1.6"/>
+            <rect x="72" y="126" width="150" height="24" fill="#dbe9f5" stroke="#2a6389" stroke-width="1.6"/>
+            <text x="24" y="78" font-size="10" font-family="monospace" fill="#0b4e3e">孔公差带 IT7</text>
+            <text x="24" y="168" font-size="10" font-family="monospace" fill="#185fa5">轴公差带 IT6</text>
+            <path d="M210 74 V135" stroke="#a34e3e" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="214" y="102" font-size="10" fill="#a34e3e">配合</text>
+            <text x="28" y="200" font-size="13" font-family="serif" fill="#243b33">Ra 1.6</text>
+            <text x="104" y="200" font-size="13" font-family="serif" fill="#243b33">⌭ 0.02 A</text>
+            <text x="212" y="200" font-size="13" font-family="serif" fill="#243b33">φ40 H7/g6</text>
+            <text x="24" y="26" font-size="9.5" fill="#708278" letter-spacing="1">PRECISION · TOLERANCE · FIT</text>
+          </svg>
+          <span class="cat" data-edit="w15.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">机械设计 · 精度体系</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w15.meta">No.15 · Precision</div>
+          <h3 data-edit="w15.title">精度的三层语言 · 公差 · 配合 · 表面粗糙度</h3>
+          <p class="lead" data-edit="w15.lead">尺寸管多大、形位管正不正、粗糙度管光不光——用国标数据把三张标签拆成层层收紧的精度体系，配可查可算的公差带图。</p>
+          <p class="story" data-edit="w15.story">做机械设计，图纸上那几个不起眼的代号最容易被新人跳过去：H7/g6 到底是松还是紧，圆度 0.02 前面那个圈⌀能不能省，Ra 1.6 要上什么机床。当年在装配线上，配合差一丝就是装不上或者松垮；做计划物流时，零件超差又是停线的常客。这一页按 GB/T 1800 与 GB/T 1182 把数值、符号、量具和选用逻辑摆在一起：IT 等级随手查，配合代号输入就算出极限偏差与间隙过盈，公差带图跟着变。精度这件事，看得见才记得住。</p>
+          <div class="work-foot"><span class="seed" data-edit="w15.seed">源于 · 装配线上那几丝的配合间隙</span><span class="go">进入图鉴 →</span></div>
+        </div>
+      </a>
         </div>
         <div class="cat-band" id="cat-theory"><span class="no">03</span><span class="zh">工程力学</span><span class="en">ENGINEERING MECHANICS</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
@@ -994,7 +1019,7 @@ var AegisOrder=(function(){
     cats:['aero','mech','theory','mat','chip','ev','fuel','supply','water'],
     cards:{
       aero:['w1'],
-      mech:['w2'],
+      mech:['w2','w15'],
       theory:['w8','w9'],
       mat:['w4'],
       chip:['w7'],
