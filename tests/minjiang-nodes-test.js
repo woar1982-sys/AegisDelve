@@ -67,8 +67,8 @@ M.state.route='north';M.tourGo(7);
 ok(M.NODEMAP['hejiang'].no===before,'切换路线后合江亭全局编号不变');
 const northIdx=routes.north.indexOf('hejiang');
 M.tourGo(northIdx);
-ok(d.getElementById('tourStep').textContent.indexOf('全局 '+M.NODEMAP['hejiang'].no)>=0,
-  '导览进度显示全局编号：'+d.getElementById('tourStep').textContent);
+ok(d.getElementById('tourNavLabel').textContent.indexOf(M.NODEMAP['hejiang'].no)>=0,
+  '导览标签显示全局编号：'+d.getElementById('tourNavLabel').textContent);
 
 // 3. 全链分叉图：20 站全部上树，五组虚线框，连线与分支正确
 const tnodes=[...d.querySelectorAll('.tnode')];
@@ -95,16 +95,24 @@ ok(d.querySelectorAll('.tnode.on').length===1&&d.querySelector('.tnode.on').getA
 M.selectNode('pihe');
 ok(d.querySelector('.tnode.on').getAttribute('data-node')==='pihe','速览/沙盘选择也回写分叉图高亮');
 
-// 5. 速览下拉：20 项，文本带全局编号，选择联动
-const opts=d.querySelectorAll('#nodePick option');
-ok(opts.length===20,'速览下拉 20 项');
-ok(opts[0].textContent.startsWith('01 '),'首项带编号：'+opts[0].textContent);
-ok(opts[19].textContent.startsWith('20 '),'末项带编号：'+opts[19].textContent);
-ok([...opts].every((o,i)=>o.textContent.startsWith(N[i].no+' ')),'下拉每项编号与 NODES 一一对应');
-const sel=d.getElementById('nodePick');
-sel.value='pihe';sel.dispatchEvent(new w.Event('change',{bubbles:true}));
-ok(M.state.sel==='pihe','速览选择可跳到支流站');
-ok(d.getElementById('infoNo').textContent===M.NODEMAP['pihe'].no,'支流站信息卡编号同步（09）');
+// 5. 导览控制：默认每站 8 秒 / 可设 x 秒 / 上一站下一站 / 站名标签
+ok(M.tour.dwell===8,'默认每站停留 8 秒，实际 '+M.tour.dwell);
+const dwell=d.getElementById('tourDwell');
+ok(!!dwell&&dwell.value==='8','速度输入框默认显示 8');
+dwell.value='12';dwell.dispatchEvent(new w.Event('input',{bubbles:true}));
+ok(M.tour.dwell===12,'每站 12 秒设置生效，实际 '+M.tour.dwell);
+dwell.value='3';dwell.dispatchEvent(new w.Event('change',{bubbles:true}));
+ok(M.tour.dwell===3,'change 事件同样生效');
+dwell.value='8';dwell.dispatchEvent(new w.Event('change',{bubbles:true}));
+M.state.route='south';M.tourGo(4);
+const at4=M.state.sel;
+d.getElementById('tourNext').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ok(M.state.sel===routes.south[5],'下一站按钮前进一站，实际 '+M.state.sel);
+d.getElementById('tourPrev').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ok(M.state.sel===at4,'上一站按钮退回原站，实际 '+M.state.sel);
+ok(!M.tour.playing,'手动切站会暂停自动导览');
+ok(d.getElementById('tourNavLabel').textContent===M.NODEMAP[at4].no+' · '+M.NODEMAP[at4].name,
+  '标签显示具体编号和站名：'+d.getElementById('tourNavLabel').textContent);
 
 // 6. 页面说明文案与新布局结构
 const note=d.querySelector('.viewNote');
@@ -112,7 +120,6 @@ ok(!!note&&/01–20/.test(note.textContent),'页面含编号说明段');
 ok(/20 站全部画出/.test(note.textContent)&&/14 \/ 12 站/.test(note.textContent),'说明段覆盖分叉图 20 站与导览 14/12 站');
 ok(/五组/.test(note.textContent),'说明段点明五组虚线框');
 ok(/全链分叉图 · 20 站/.test(d.querySelector('.treeCard .sectionHead b').textContent),'分叉图标题标明 20 站');
-ok(/20 站（全局编号）/.test(d.querySelector('label[for="nodePick"]').textContent),'速览标签标明 20 站全局编号');
 
 console.log('===== 岷江页 · 布局改版 =====');
 // 7. 目录入口只保留左下角悬浮；工具栏注释与页头/页脚链接删除
@@ -129,8 +136,11 @@ ok(!!stageEl&&!!sideCol,'沙盘与右栏并存');
 ok(stageEl.parentElement.classList.contains('workbench'),'沙盘在左栏（workbench 直接子级）');
 ok(sideCol.children.length===2,'右栏两张卡片（追踪一滴水 / 顺着水走一遍）');
 ok(!!sideCol.querySelector('.tourCard')&&!!sideCol.querySelector('.sideInfo'),'右栏为导览卡+信息卡');
-ok(!!sideCol.querySelector('#tourPlay')&&!!sideCol.querySelector('#nodePick'),'导览按钮与速览下拉随卡入右栏');
+ok(!!sideCol.querySelector('#tourPlay')&&!!sideCol.querySelector('#tourPrev')&&!!sideCol.querySelector('#tourNext'),'开始/上一站/下一站按钮随导览卡入右栏');
+ok(!!sideCol.querySelector('#tourDwell')&&!!sideCol.querySelector('#tourNavLabel'),'每站秒数设置与站名标签在导览卡');
 ok(d.querySelector('.sideInfo .jiKicker')&&/当前节点/.test(d.querySelector('.sideInfo .jiKicker').textContent),'「03 顺着水走一遍」信息卡在右栏');
+ok(!d.getElementById('nodePick')&&!d.getElementById('infoRoute')&&!d.getElementById('tourName')&&!d.getElementById('tourStep'),'03 速览下拉/上一站下一站/点击开始导览均已删除');
+ok(!!d.querySelector('.tourCard #tourBar'),'进度条随导览卡归入 01');
 
 // 9. 沙盘悬浮面板：视角/开关/水流按钮入图
 ok(!!d.getElementById('ovPanel'),'「02 换个角度看」悬浮面板在沙盘上');

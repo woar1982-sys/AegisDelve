@@ -108,6 +108,22 @@ setTimeout(function(){
   d.querySelector('[data-route="north"]').dispatchEvent(new w.Event('click',{bubbles:true}));
   w.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight'}));
   ok(d.querySelector('.tnode.on').getAttribute('data-node')==='fuling','切嘉陵江线后按 → 高亮走北线下一站涪陵');
+  /* 导览控制：默认每站 8 秒 / 可设 x 秒 / 上一站下一站 / 站名标签 / 03 精简 */
+  const MM=w.__CQ__;
+  ok(!!MM&&MM.tour.dwell===8,'默认每站停留 8 秒');
+  const dwell=d.getElementById('tourDwell');
+  ok(!!dwell&&dwell.value==='8','速度输入框默认 8');
+  dwell.value='15';dwell.dispatchEvent(new w.Event('input',{bubbles:true}));
+  ok(MM.tour.dwell===15,'每站 15 秒设置生效');
+  dwell.value='8';dwell.dispatchEvent(new w.Event('change',{bubbles:true}));
+  const sel2=d.querySelector('[data-route="south"]');
+  sel2.dispatchEvent(new w.Event('click',{bubbles:true}));
+  d.getElementById('tourNext').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok(d.querySelector('.tourCard #tourNavLabel').textContent.indexOf(' · ')>0,'下一站按钮更新站名标签：'+d.querySelector('.tourCard #tourNavLabel').textContent);
+  d.getElementById('tourPrev').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok(!MM.tour.playing,'手动切站暂停自动导览');
+  ok(!!d.querySelector('.tourCard #tourBar'),'进度条归入 01 导览卡');
+  ok(!d.getElementById('nodePick')&&!d.getElementById('infoRoute')&&!d.getElementById('tourName')&&!d.getElementById('tourStep'),'03 速览/上一站下一站/点击开始导览全部删除');
   /* 图例右移与脚注等高 */
   const rules=[...d.querySelector('style').sheet.cssRules];
   const lgCss=rules.some(r=>r.selectorText==='.stageLegend'&&r.style.right==='14px'&&r.style.bottom==='12px');

@@ -57,6 +57,12 @@ select{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px
 .tourCard h2{margin:0;font-size:13.5px}
 .tourbar{display:flex;gap:6px}
 .tourbar button{flex:1;font-size:12px;padding:8px 4px}
+.dwellRow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dwellRow input{width:52px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:12.5px;text-align:center}
+.navRow{display:flex;align-items:center;gap:6px}
+.navRow button{flex:0 0 auto;font-size:12px;padding:7px 9px;white-space:nowrap}
+.navLabel{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);line-height:1.5}
+.navLabel b{display:block;font-size:12.5px;color:var(--ink);font-weight:600}
 .tourCard .hint{margin:0;font-size:11.5px;line-height:1.55}
 .sideInfo{flex:1;padding:12px 14px;min-height:0;overflow:auto}
 .sideInfo h2{margin:0 0 10px;font-size:13.5px}
@@ -226,7 +232,14 @@ footer a{text-decoration:none}
         <h2><span class="stepno">01</span>追踪一滴水</h2>
         <div class="presets"><button data-route="south" class="active">长江线</button><button data-route="north">嘉陵江线</button></div>
         <div class="tourbar"><button id="tourPlay">▶ 开始导览</button><button id="tourReset">重置</button></div>
-        <p class="hint">导览沿当前路线逐站点亮解说；路线只选其中一条走法。也可点沙盘地名、下方分叉图或「全部节点速览」任一站。</p>
+        <div class="navRow">
+          <button id="tourPrev" title="上一站">◀ 上一站</button>
+          <button id="tourNext" title="下一站">下一站 ▶</button>
+          <span class="navLabel" id="tourNavLabel">01 · 朝天门</span>
+        </div>
+        <div class="dwellRow"><label for="tourDwell">每站停留</label><input id="tourDwell" type="number" min="1" max="60" step="1" value="8"><span>秒 / 站（默认 8 秒）</span></div>
+        <div class="progress"><i id="tourBar"></i></div>
+        <p class="hint">导览沿当前路线逐站点亮解说，每站停留秒数可调；路线只选其中一条走法。也可用上一站/下一站、点沙盘地名或下方分叉图逐站查看。</p>
       </section>
       <section class="card sideInfo">
         <h2><span class="stepno">03</span>顺着水走一遍</h2>
@@ -235,13 +248,6 @@ footer a{text-decoration:none}
         <div><span class="infoSub" id="infoSub">两江汇流</span></div>
         <p class="jiRegion" id="infoRegion"></p>
         <p class="infoDesc" id="infoDesc"></p>
-        <div class="infoRoute" id="infoRoute"></div>
-        <label class="selectlabel" for="nodePick">全部节点速览 · 18 站（全局编号）</label>
-        <select id="nodePick"></select>
-        <div class="journeyProgress">
-          <div class="progress"><i id="tourBar"></i></div>
-          <div class="tourstate"><span id="tourStep">未开始</span><b id="tourName">点击「开始导览」</b></div>
-        </div>
       </section>
     </div>
   </div>
@@ -249,7 +255,7 @@ footer a{text-decoration:none}
   <section class="section treeCard">
     <div class="sectionHead"><b><span class="stepno">04</span>全链分叉图 · 18 站</b><span>全局编号 01–18 全部展示 · 虚线框为同一河段分组 · 点任一站 → 沙盘同步高亮并显示解说 · 可左右滚动</span></div>
     <div class="treeWrap" id="treeWrap"></div>
-    <p class="viewNote">编号说明：<b>01–18</b> 是全部节点的全局编号，三处通用——上方分叉图把 18 站全部画出（虚线框出嘉陵江上游 / 下游 / 涪江 / 渠江 / 长江干流 / 乌江六组），导览按所选路线走 9 / 13 站，速览下拉可直达全部 18 站。切路线、点节点都不会改变编号。</p>
+    <p class="viewNote">编号说明：<b>01–18</b> 是全部节点的全局编号，两处通用——分叉图把 18 站全部画出（虚线框出嘉陵江上游 / 下游 / 涪江 / 渠江 / 长江干流 / 乌江六组），导览按所选路线走 9 / 13 站，可用上一站 / 下一站或点分叉图直达任一站。切路线、点节点都不会改变编号。</p>
   </section>
 
   <main>
@@ -401,7 +407,7 @@ var VIEWS = {iso:{yaw:-0.46,pitch:0.66,zoom:1}, top:{yaw:0,pitch:1.36,zoom:1}, a
 /* 当前视角下全部河道的投影包围盒，用来保证默认视角完整显示全图 */
 var BASE = {cx:0,cy:0,w:35,h:24};
 var state = {paused:false,time:0,flow:true,labels:true,rnames:true,grid:true,out:true,route:'south',focus:null,sel:'chaotianmen',pulse:null};
-var tour = {playing:false,idx:0,t:0};
+var tour = {playing:false,idx:0,t:0,dwell:8};
 var W=0,H=0,S=1,DPR=1;
 var cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
 var labelsBox=document.getElementById('labels');
@@ -725,14 +731,14 @@ function syncTimeline(id){
 }
 function syncTourAt(id){
   var list=ROUTES[state.route],i=list.indexOf(id);
-  var step=document.getElementById('tourStep'),name=document.getElementById('tourName'),bar=document.getElementById('tourBar');
+  var bar=document.getElementById('tourBar'),lab=document.getElementById('tourNavLabel');
   if(i>=0){
     tour.idx=i;tour.t=0;
-    step.textContent=(i+1)+' / '+list.length;
-    name.textContent=TOUR_TEXT[id]||NODEMAP[id].name;
+    lab.textContent=NODEMAP[id].no+' · '+NODEMAP[id].name;
     bar.style.width=((i+1)/list.length*100)+'%';
   }else{
-    step.textContent='自由查看';name.textContent=NODEMAP[id].name;bar.style.width='0%';
+    lab.textContent=NODEMAP[id].no+' · '+NODEMAP[id].name;
+    bar.style.width='0%';
   }
 }
 function jumpToNode(id){
@@ -750,8 +756,6 @@ function selectNode(id,silent){
   sub.textContent=n.sub;sub.className='infoSub'+(n.type==='merge'?' merge':n.type==='split'?' split':'');
   document.getElementById('infoRegion').textContent=n.full?('所在地：'+n.full):'';
   document.getElementById('infoDesc').textContent=n.desc;
-  document.getElementById('infoRoute').innerHTML='<b>上一站</b> '+n.prev+' <span style="color:#b0c0b8">→</span> <b>下一站</b> '+n.next;
-  document.getElementById('nodePick').value=id;
   [...labelsBox.children].forEach(function(el){el.classList.toggle('on',el.dataset.id===id);});
   syncTimeline(id);
   state.pulse={id:id,t:performance.now()};
@@ -759,9 +763,6 @@ function selectNode(id,silent){
   if(!silent&&tour.playing){tour.playing=false;syncTourButtons();}
 }
 function buildUI(){
-  var sel=document.getElementById('nodePick');
-  NODES.forEach(function(n){var o=document.createElement('option');o.value=n.id;o.textContent=n.no+' '+n.name;sel.appendChild(o);});
-  sel.addEventListener('change',function(){selectNode(this.value);});
   NODES.filter(function(n){return n.show;}).forEach(function(n){
     var d=document.createElement('div');
     d.className='lab'+(n.type==='merge'?' merge':n.type==='split'?' split':'');
@@ -878,18 +879,28 @@ function syncTourButtons(){
 }
 function resetTour(msg){
   tour.playing=false;tour.idx=0;tour.t=0;syncTourButtons();
-  document.getElementById('tourStep').textContent='未开始';
-  document.getElementById('tourName').textContent=msg||'点击「开始导览」';
   document.getElementById('tourBar').style.width='0%';
   selectNode('chaotianmen',true);state.focus=null;
+  document.getElementById('tourNavLabel').textContent=NODEMAP['chaotianmen'].no+' · '+NODEMAP['chaotianmen'].name;
 }
 function tourGo(i){
   var list=ROUTES[state.route];i=Math.max(0,Math.min(list.length-1,i));
   tour.idx=i;var id=list[i];selectNode(id,true);
-  document.getElementById('tourStep').textContent=(i+1)+' / '+list.length;
-  document.getElementById('tourName').textContent=TOUR_TEXT[id]||NODEMAP[id].name;
+  document.getElementById('tourNavLabel').textContent=NODEMAP[id].no+' · '+NODEMAP[id].name;
   document.getElementById('tourBar').style.width=((i+1)/list.length*100)+'%';
   if(i===list.length-1){tour.playing=false;syncTourButtons();}
+}
+/* 上一站/下一站：按当前路线的相邻站点走，手动操作会暂停自动导览 */
+function tourStep(dir){
+  var list=ROUTES[state.route],i=list.indexOf(state.sel);
+  if(i<0)i=tour.idx;
+  tour.playing=false;syncTourButtons();
+  tourGo(i+dir);
+}
+function setDwell(){
+  var el=document.getElementById('tourDwell'),v=parseInt(el.value,10);
+  if(!isFinite(v)||v<1)v=1;if(v>60)v=60;
+  el.value=v;tour.dwell=v;tour.t=0;
 }
 
 /* ---------------- 交互 ---------------- */
@@ -963,14 +974,15 @@ document.getElementById('tourPlay').addEventListener('click',function(){
   tour.playing=true;tour.t=0;tourGo(tour.idx);syncTourButtons();
 });
 document.getElementById('tourReset').addEventListener('click',function(){resetTour();});
+document.getElementById('tourPrev').addEventListener('click',function(){tourStep(-1);});
+document.getElementById('tourNext').addEventListener('click',function(){tourStep(1);});
+['change','input'].forEach(function(ev){
+  document.getElementById('tourDwell').addEventListener(ev,setDwell);
+});
 window.addEventListener('keydown',function(e){
   if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
-  var list=ROUTES[state.route],i=list.indexOf(state.sel);
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-    tour.playing=false;syncTourButtons();
-    var j=Math.max(0,Math.min(list.length-1,i+(e.key==='ArrowRight'?1:-1)));
-    tour.idx=j;tourGo(j);e.preventDefault();
-  }
+  if(e.key==='ArrowRight'){tourStep(1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'){tourStep(-1);e.preventDefault();}
 });
 window.addEventListener('resize',resize);
 
@@ -1029,10 +1041,11 @@ function frame(now){
   if(!state.paused)state.time+=dt;
   if(tour.playing){
     tour.t+=dt;
-    if(tour.t>2.3){tour.t=0;tourGo(tour.idx+1);}
+    if(tour.t>tour.dwell){tour.t=0;tourGo(tour.idx+1);}
   }
   draw();requestAnimationFrame(frame);
 }
+window.__CQ__={NODES:NODES,NODEMAP:NODEMAP,ROUTES:ROUTES,state:state,tour:tour,selectNode:selectNode,tourGo:tourGo,tourStep:tourStep,setDwell:setDwell};
 try{
   buildUI();refit();resize();resetTour();updateCompass();requestAnimationFrame(frame);
 }catch(err){
