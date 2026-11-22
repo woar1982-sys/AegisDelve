@@ -68,11 +68,11 @@ console.log('===== 3. 布局放宽 =====');
  const {w,d,errs}=load('web/supply-chain-reading-map/index.html');
  ok(errs.length===0,'布局改动后零 JS 错误 '+JSON.stringify(errs.slice(0,2)));
  const css=[...d.querySelectorAll('style')].map(s=>s.textContent).join('\n');
- ok(/--wide:\s*min\(1520px/.test(css),'定义自适应宽变量 --wide: min(1520px, ...)');
+ ok(/--wide:\s*min\(1760px,calc\(100vw - 40px\)\)/.test(css),'自适应宽变量 --wide: min(1760px,calc(100vw - 40px))');
  ok(/main\{max-width:var\(--wide\)/.test(css),'main 用 --wide 放宽（原 1080px）');
  ok(/\.hd\{max-width:var\(--wide\)/.test(css),'页头用 --wide 放宽');
  ok(!/main\{max-width:1080px/.test(css),'main 不再是 1080px 固定宽');
- ok(/\.note \.md\{max-width:900px;margin:0 auto\}/.test(css),'正文限 900px 居中保证阅读');
+ ok(/\.note \.md\{max-width:none\}/.test(css),'正文去掉 900px 限宽、铺满主容器');
  ok(/\.mapsvg\{width:100%;height:auto/.test(css),'图示 width:100% 随容器等比放大（含字体）');
 }
 

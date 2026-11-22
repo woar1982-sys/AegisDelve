@@ -89,5 +89,16 @@ ok(d2.querySelector('#cat-supply .num').textContent.trim()==='03 ENTRY','cat-ban
 ok(d2.querySelector('[data-edit="w21.title"]').textContent.includes('供应链模型资源地图'),'w21 卡片标题正确');
 ok(d2.querySelectorAll('[data-edit^="w21."]').length>=6,'w21 卡片 6 个可编辑字段齐备');
 
+console.log('== 三页响应式满宽（1080p / MBA 13 自适应） ==');
+['web/scm-resources/index.html','web/supply-chain/index.html','web/supply-chain-reading-map/index.html'].forEach(function(f){
+  const css=[].slice.call(new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{url:'https://aegisdelve.com/'}).window.document.querySelectorAll('style')).map(s=>s.textContent).join('\n');
+  const name=f.split('/')[1];
+  ok(/--wide:\s*min\(1760px,calc\(100vw - 40px\)\)/.test(css),name+' 定义 --wide:min(1760px,calc(100vw - 40px))');
+  ok(/main\{max-width:var\(--wide\)/.test(css),name+' main 用 --wide 自适应宽');
+  ok(/\.hd\{max-width:var\(--wide\)/.test(css),name+' 页头用 --wide');
+  ok(!/max-width:1080px/.test(css),name+' 不再有 1080px 固定宽');
+  ok(/\.mapsvg\{width:100%;height:auto/.test(css),name+' 图示 100% 宽等比放大');
+});
+
 console.log('\n通过 '+pass+' 项，失败 '+fail+' 项');
 process.exit(fail?1:0);

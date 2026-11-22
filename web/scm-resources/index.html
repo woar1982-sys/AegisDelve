@@ -6,19 +6,19 @@
 <title>供应链模型资源地图 — Aegis Delve</title>
 <style>
 
-:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--pink:#993556;--pinkbg:#fbeaf0;--gray:#5f5e5a;--graybg:#f1efe8;--green:#3b6d11;--greenbg:#eaf3de;--purple:#534ab7;--purplebg:#eeedfe}
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--pink:#993556;--pinkbg:#fbeaf0;--gray:#5f5e5a;--graybg:#f1efe8;--green:#3b6d11;--greenbg:#eaf3de;--purple:#534ab7;--purplebg:#eeedfe;--wide:min(1760px,calc(100vw - 40px))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-.hd{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px}
 .brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
 .hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
 .hd nav a:hover{color:var(--teal)}
 .hd nav a.hot{font-size:13px;color:var(--teal);border:1px solid #b7ddd6;background:var(--tealbg);padding:5px 13px;border-radius:999px;white-space:nowrap}
-main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
 .hero{padding:44px 0 18px}
 .hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
 .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
