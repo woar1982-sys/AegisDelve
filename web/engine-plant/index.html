@@ -141,7 +141,7 @@ footer a:hover{text-decoration:underline}
 </section>
 </main>
 <footer>
-  <span style="display:inline-block;font:600 11px/1.4 var(--font);color:#0f6e56;background:#eaf4ed;border:1px solid #b9d8c9;border-radius:999px;padding:3px 9px;margin-right:8px">v1.3 · 线级取景</span><b>布局对标与资料来源</b> —— 厂房级布局对标江淮 2.0CTI 发动机项目竣工环保验收报告所载「同一联合厂房自东向西一字排开」形态：毛坯缓存 → 缸盖线 → 缸体线 → 装配线 → 热试线，机加平行、机加与装配同厂房分区；工位序列参考一汽轿车 H 平台动力总成装配试验项目环评报告（缸盖分装 U 形线、环形摩擦滚道主线、冷热试配置），并参考一汽-大众 EA211 / 4GC 三代环评的环形总装与分装汇入点；工艺细节综合汽车制造网、AMTS、对钩网、雅博智能装备、太平洋汽车百科等多源交叉。本页为典型乘用车四缸汽油机产线的通用化重绘：不对应任何工厂的实际设备外形与坐标，不同厂家在工序合并、纵切线数量、自动化率与冷热试比例上存在差异；拧紧/压装等工艺参数以各厂工艺卡为准。<br>
+  <span style="display:inline-block;font:600 11px/1.4 var(--font);color:#0f6e56;background:#eaf4ed;border:1px solid #b9d8c9;border-radius:999px;padding:3px 9px;margin-right:8px">v1.4 · 完整整线</span><b>布局对标与资料来源</b> —— 厂房级布局对标江淮 2.0CTI 发动机项目竣工环保验收报告所载「同一联合厂房自东向西一字排开」形态：毛坯缓存 → 缸盖线 → 缸体线 → 装配线 → 热试线，机加平行、机加与装配同厂房分区；工位序列参考一汽轿车 H 平台动力总成装配试验项目环评报告（缸盖分装 U 形线、环形摩擦滚道主线、冷热试配置），并参考一汽-大众 EA211 / 4GC 三代环评的环形总装与分装汇入点；工艺细节综合汽车制造网、AMTS、对钩网、雅博智能装备、太平洋汽车百科等多源交叉。本页为典型乘用车四缸汽油机产线的通用化重绘：不对应任何工厂的实际设备外形与坐标，不同厂家在工序合并、纵切线数量、自动化率与冷热试比例上存在差异；拧紧/压装等工艺参数以各厂工艺卡为准。<br>
   <a href="https://www.jac.com.cn/" target="_blank" rel="noopener">江淮 2.0CTI 验收报告（一字流布局）</a>
   <a href="https://sthjt.jl.gov.cn/ywdt/gkgs/gszx/slgs/201708/P020230109667973685000.pdf" target="_blank" rel="noopener">一汽环评报告（工位级）</a>
   <a href="https://www.auto-made.com/news/show-2555.html" target="_blank" rel="noopener">汽车制造网 · 制造过程</a>
@@ -375,6 +375,22 @@ function focusBox(pts,pad){
  var xs=pts.map(function(p){return P(p[0],p[1],3.6);});
  var x0=Math.min.apply(null,xs.map(function(p){return p[0];}))-pad,x1=Math.max.apply(null,xs.map(function(p){return p[0];}))+pad;
  var y0=Math.min.apply(null,xs.map(function(p){return p[1];}))-pad*1.4,y1=Math.max.apply(null,xs.map(function(p){return p[1];}))+pad*0.6;
+ var w=x1-x0,h=y1-y0,AR=FIT.w/FIT.h;
+ if(w/h<AR)w=h*AR;else h=w/AR;
+ return{x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w:w,h:h};}
+/* 整线取景：按真实绘制范围取包围盒（立方体底座 + 工位牌顶 + 路径端点），
+   四边等距留白，确保首尾工位完整入画；比单站跟随缩小约 30% */
+function focusLineFull(l){
+ var pts=[];
+ l.st.forEach(function(s){
+  var d=closestSeg(l.path,s[1],s[2],l.closed),px=-d[1],py=d[0],D1=1.5,D2=1.1;
+  [[D1,D2],[D1,-D2],[-D1,-D2],[-D1,D2]].forEach(function(c){
+   pts.push(P(s[1]+d[0]*c[0]+px*c[1],s[2]+d[1]*c[0]+py*c[1],0));});
+  pts.push(P(s[1],s[2],5.2));});
+ (l.closed?l.path.concat([l.path[0]]):l.path).forEach(function(p){pts.push(P(p[0],p[1],0));});
+ var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+ var pad=130,x0=Math.min.apply(null,xs)-pad,x1=Math.max.apply(null,xs)+pad,
+     y0=Math.min.apply(null,ys)-pad,y1=Math.max.apply(null,ys)+pad;
  var w=x1-x0,h=y1-y0,AR=FIT.w/FIT.h;
  if(w/h<AR)w=h*AR;else h=w/AR;
  return{x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w:w,h:h};}
@@ -1147,7 +1163,7 @@ function demoShow(l,s,cam){
  var ct=el('text',{x:22,y:H-11,'font-size':10.5,fill:'#0f6e56','font-weight':600});ct.textContent=d[2];g.appendChild(ct);
  figB.appendChild(g);
  /* 手动点工位：整条产线完整入画并轻放大；跟单巡游继续逐站跟随 */
- var tb=cam==='line'?focusBox(l.st.map(function(x){return[x[1],x[2]];}),78):focusBox([[s[1],s[2]]],150);
+ var tb=cam==='line'?focusLineFull(l):focusBox([[s[1],s[2]]],150);
  animateVB(tb);
 }
 

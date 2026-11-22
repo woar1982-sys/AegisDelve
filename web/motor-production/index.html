@@ -179,7 +179,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
   <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
 </section>
 </main>
-<footer><span style="display:inline-block;font:600 11px/1.4 var(--font);color:#0f6e56;background:#eaf4ed;border:1px solid #b9d8c9;border-radius:999px;padding:3px 9px;margin-right:8px">v1.3 · 线级取景</span>驱动电机制造工艺与产线布局 · v1.3 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
+<footer><span style="display:inline-block;font:600 11px/1.4 var(--font);color:#0f6e56;background:#eaf4ed;border:1px solid #b9d8c9;border-radius:999px;padding:3px 9px;margin-right:8px">v1.4 · 完整整线</span>驱动电机制造工艺与产线布局 · v1.4 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <script>
 /* ===== 工艺数据（工位世界坐标 + 专业文案） ===== */
@@ -335,6 +335,22 @@ function focusBox(pts,pad){
  var xs=pts.map(function(p){return P(p[0],p[1],3.6);});
  var x0=Math.min.apply(null,xs.map(function(p){return p[0];}))-pad,x1=Math.max.apply(null,xs.map(function(p){return p[0];}))+pad;
  var y0=Math.min.apply(null,xs.map(function(p){return p[1];}))-pad*1.4,y1=Math.max.apply(null,xs.map(function(p){return p[1];}))+pad*0.6;
+ var w=x1-x0,h=y1-y0,AR=FIT.w/FIT.h;
+ if(w/h<AR)w=h*AR;else h=w/AR;
+ return{x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w:w,h:h};}
+/* 整线取景：按真实绘制范围取包围盒（立方体底座 z=0 + 工位牌顶 z≈5.2 + 路径端点），
+   四边留等距边距，避免最末工位底座被截断；比单站跟随缩小约 30% */
+function focusLineFull(l){
+ var pts=[];
+ l.st.forEach(function(s){
+  var d=closestSeg(l.path,s[1],s[2],l.closed),px=-d[1],py=d[0],D1=1.5,D2=1.1;
+  [[D1,D2],[D1,-D2],[-D1,-D2],[-D1,D2]].forEach(function(c){
+   pts.push(P(s[1]+d[0]*c[0]+px*c[1],s[2]+d[1]*c[0]+py*c[1],0));});
+  pts.push(P(s[1],s[2],5.2));});
+ (l.closed?l.path.concat([l.path[0]]):l.path).forEach(function(p){pts.push(P(p[0],p[1],0));});
+ var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+ var pad=92,x0=Math.min.apply(null,xs)-pad,x1=Math.max.apply(null,xs)+pad,
+     y0=Math.min.apply(null,ys)-pad,y1=Math.max.apply(null,ys)+pad;
  var w=x1-x0,h=y1-y0,AR=FIT.w/FIT.h;
  if(w/h<AR)w=h*AR;else h=w/AR;
  return{x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w:w,h:h};}
@@ -1164,7 +1180,7 @@ function demoShow(l,s,cam){
  var ct=el('text',{x:22,y:H-11,'font-size':10.5,fill:'#0f6e56','font-weight':600});ct.textContent=d[2];g.appendChild(ct);
  figB.appendChild(g);
  /* 手动点工位：把整条产线完整放进画布，只轻放大到线级别；跟单巡游仍逐站跟随 */
- animateVB(cam==='line'?focusBox(l.st.map(function(x){return[x[1],x[2]];}),78):focusBox([[s[1],s[2]]],110));
+ animateVB(cam==='line'?focusLineFull(l):focusBox([[s[1],s[2]]],110));
 }
 
 /* ===== 巡游：范围随导航选择（全厂全线 / 单线），站点由 LINES 动态生成 ===== */

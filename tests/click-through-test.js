@@ -59,12 +59,33 @@ async function testPage(rel, label, expectFirst) {
     const line = P.LINES.filter(l => l.st.some(s => s[0] === sid))[0];
     await new Promise(r => setTimeout(r, 520));
     const v = P.getVB();
-    const proj = s => [(s[1] - s[2]) * 20, (s[1] + s[2]) * 10 - 3.6 * 16];
-    const inside = line.st.every(s => {
-      const p = proj(s);
-      return p[0] >= v.x && p[0] <= v.x + v.w && p[1] >= v.y && p[1] <= v.y + v.h;
+    /* 按真实绘制范围校验：立方体四角底座 + 工位牌顶 + 路径端点，不能只看工位中心 */
+    const dirOf = s => {
+      const arr = line.closed ? line.path.concat([line.path[0]]) : line.path;
+      let best = null, bd = 1e9;
+      arr.slice(0, -1).forEach((a, i) => {
+        const b = arr[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
+        const t = Math.max(0, Math.min(1, ((s[1] - a[0]) * dx + (s[2] - a[1]) * dy) / l2));
+        const px = a[0] + dx * t, py = a[1] + dy * t;
+        const d = (s[1] - px) ** 2 + (s[2] - py) ** 2;
+        if (d < bd) { bd = d; best = [dx, dy, l2]; }
+      });
+      const L = Math.sqrt(best[2]) || 1;
+      return [best[0] / L, best[1] / L];
+    };
+    const pts = [];
+    line.st.forEach(s => {
+      const d = dirOf(s), px = -d[1], py = d[0];
+      [[1.5, 1.1], [1.5, -1.1], [-1.5, -1.1], [-1.5, 1.1]].forEach(c => {
+        const x = s[1] + d[0] * c[0] + px * c[1], y = s[2] + d[1] * c[0] + py * c[1];
+        pts.push([(x - y) * 20, (x + y) * 10]);
+      });
+      pts.push([(s[1] - s[2]) * 20, (s[1] + s[2]) * 10 - 5.2 * 16]);
     });
-    ok(inside, '整条产线完整入画，可看清选中工位在线上的位置');
+    (line.closed ? line.path.concat([line.path[0]]) : line.path)
+      .forEach(q => pts.push([(q[0] - q[1]) * 20, (q[0] + q[1]) * 10]));
+    const inside = pts.every(p => p[0] >= v.x && p[0] <= v.x + v.w && p[1] >= v.y && p[1] <= v.y + v.h);
+    ok(inside, '整条产线从首到尾完整入画（含立方体底座与工位牌，无截断）');
     const fullW = label.indexOf('电机') >= 0 ? 1620 : 3020;
     ok(v.w > 300 && v.w < fullW * 0.7,
        '镜头只到产线级，不再放大单工位（viewBox 宽 ' + v.w.toFixed(0) + ' / 全厂 ' + fullW + '）');
