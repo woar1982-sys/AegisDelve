@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="zh-CN" data-content-ver="1.0">
+<html lang="zh-CN" data-content-ver="1.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>供应链读书地图 · 补充篇 — Aegis Delve</title>
 <style>
 
-:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--pink:#993556;--pinkbg:#fbEAF0;--gray:#5f5e5a;--graybg:#f1efe8}
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--pink:#993556;--pinkbg:#fbEAF0;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1520px,calc(100vw - 72px))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-.hd{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px}
 .brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
 .hd nav{margin-left:auto;display:flex;gap:16px;align-items:center}
 .hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
 .hd nav a:hover{color:var(--teal)}
 .ed-link{font-size:13px;color:var(--teal);border:1px solid #b7ddd6;background:var(--tealbg);padding:5px 13px;border-radius:999px;cursor:pointer;user-select:none;white-space:nowrap}
-main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
 .hero{padding:44px 0 18px}
 .hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
 .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
@@ -32,6 +32,9 @@ main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
 .sec-h .hint{font-size:12.5px;color:var(--dim)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 /* SVG 图示 */
+.zoom-wrap{position:relative}
+.zoom-btn{position:absolute;right:6px;top:-40px;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--teal);border:1px solid #b7ddd6;background:var(--tealbg);padding:5px 11px;border-radius:999px;cursor:pointer;user-select:none;z-index:2}
+.zoom-btn:hover{background:#cdeee5}
 .mapsvg{width:100%;height:auto;display:block}
 .mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .nd{cursor:pointer}
@@ -56,6 +59,7 @@ details.map[open] .chev{transform:rotate(90deg)}
 .map-body{padding:14px 18px 18px}
 /* 原文 */
 .note{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 30px 30px}
+.note .md{max-width:900px;margin:0 auto}
 .md h1,.md h2,.md h3,.md h4{font-weight:500;line-height:1.4;scroll-margin-top:70px}
 .md h1{font-size:27px;margin:28px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--teal)}
 .md h2{font-size:22px;margin:32px 0 12px;padding-left:12px;border-left:4px solid var(--teal)}
@@ -79,7 +83,7 @@ details.map[open] .chev{transform:rotate(90deg)}
 /* 编辑模式 */
 body.editing .ed-only{display:flex!important}
 .ed-only{display:none}
-.ed-bar{max-width:1080px;margin:0 auto;padding:10px 20px;background:#fff8e1;border-bottom:1px solid #f0dfa0;gap:10px;align-items:center;position:sticky;top:57px;z-index:29;flex-wrap:wrap}
+.ed-bar{max-width:var(--wide);margin:0 auto;padding:10px 8px;background:#fff8e1;border-bottom:1px solid #f0dfa0;gap:10px;align-items:center;position:sticky;top:57px;z-index:29;flex-wrap:wrap}
 .ed-bar .st{font-size:13px;color:#7a5b12}
 .ed-bar .st b{color:#5a4207}
 .ed-bar button,.ed-bar .btn{font-size:13px;border:1px solid #d9c274;background:#fff;border-radius:8px;padding:5px 13px;cursor:pointer;color:#5a4207}
@@ -91,7 +95,20 @@ body.editing .ed-only{display:flex!important}
 .edit-wrap textarea{width:100%;min-height:70vh;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:16px;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12.5px;line-height:1.6;background:#fff;color:#223;tab-size:2}
 .edit-label{font-size:12px;color:var(--dim);margin-bottom:6px}
 .edit-preview{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 20px 20px;max-height:70vh;overflow:auto}
-@media(max-width:820px){.edit-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.note{padding:6px 16px 22px}.hd nav a{display:none}}
+@media(max-width:820px){.edit-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.note{padding:6px 16px 22px}.hd nav a{display:none}.zoom-btn{top:4px;right:4px}}
+/* 全屏放大查看器 */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(9,26,24,.96);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#dcece7;border-bottom:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
+.lb-bar .lb-t{font-size:14px;font-weight:500;margin-right:auto}
+.lb-bar button{font-size:13px;color:#eaf6f2;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 12px;cursor:pointer;user-select:none}
+.lb-bar button:hover{background:rgba(255,255,255,.18)}
+.lb-bar .lb-pct{font-size:12.5px;color:#9fc4ba;min-width:48px;text-align:center}
+.lb-stage{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 0) 0 0/22px 22px}
+.lb-stage.drag{cursor:grabbing}
+.lb-stage svg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:var(--paper);box-shadow:0 12px 48px rgba(0,0,0,.4)}
+.lb-tip{text-align:center;font-size:12px;color:#8fb3aa;padding:9px 12px 14px;border-top:1px solid rgba(255,255,255,.1)}
 /* 弹窗/提示 */
 dialog{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:420px;box-shadow:0 10px 40px rgba(20,60,55,.16)}
 dialog h3{margin:0 0 8px;font-weight:500;font-size:19px}
@@ -301,6 +318,19 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 </main>
 
 <footer>Aegis Delve · 供应链管理案例 · 原文来源于得到大脑笔记，图示为基于原文逻辑的可视化整理</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图示全屏放大">
+  <div class="lb-bar">
+    <span class="lb-t" id="lbTitle">图示</span>
+    <button type="button" data-act="out" title="缩小">−</button>
+    <span class="lb-pct" id="lbPct">100%</span>
+    <button type="button" data-act="in" title="放大">＋</button>
+    <button type="button" data-act="reset" title="复位">复位</button>
+    <button type="button" data-act="close" title="关闭">✕ 关闭</button>
+  </div>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-tip">滚轮 / 双指缩放 · 拖拽移动 · 双击复位 · ESC 关闭 · 点节点跳原文</div>
+</div>
 
 <script id="sc-src" type="text/plain">---
 title: 供应链读书地图·补充篇：理论、采购实战与精益领导力三本梳理-2026年11月22日-来自【得到大脑】
@@ -637,6 +667,133 @@ date: "2026-11-22"
   document.getElementById('backTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
   // 带 hash 直达
   if(location.hash&&/^#blk-/.test(location.hash)){setTimeout(function(){jump(location.hash.slice(5));},300);}
+
+  /* ---------- 图示全屏放大查看器 ---------- */
+  (function(){
+    var lb=document.getElementById('lb'), stage=document.getElementById('lbStage');
+    var pct=document.getElementById('lbPct'), titleEl=document.getElementById('lbTitle');
+    if(!lb||!stage)return;
+    var clip=null, tx=0, ty=0, k=1, base=1, MIN=0.5, MAX=8;
+
+    // 给每张图包一层并加全屏按钮
+    var titles=['总览 · 四套书怎么互补','专题 A · 马士华理论骨架','专题 B · 胡波采购实战','专题 C · 莱克精益领导力'];
+    var svgs=[].slice.call(document.querySelectorAll('.mapsvg'));
+    svgs.forEach(function(svg,i){
+      var wrap=document.createElement('div');wrap.className='zoom-wrap';
+      svg.parentNode.insertBefore(wrap,svg);wrap.appendChild(svg);
+      var btn=document.createElement('button');btn.type='button';btn.className='zoom-btn';
+      btn.setAttribute('data-zoom',String(i));btn.textContent='⛶ 全屏放大';
+      wrap.insertBefore(btn,svg);
+    });
+
+    function rect(el){var r=el.getBoundingClientRect&&el.getBoundingClientRect();return {w:(r&&r.width)||el.clientWidth||800,h:(r&&r.height)||el.clientHeight||560};}
+    function apply(){
+      if(!clip)return;
+      clip.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';
+      pct.textContent=Math.round(k/base*100)+'%';
+    }
+    function fit(){
+      if(!clip)return;
+      var view=clip.getAttribute('viewBox')||'0 0 1000 290';
+      var vb=view.split(/[\s,]+/).map(Number), vw=vb[2]||1000, vh=vb[3]||290;
+      var s=rect(stage), pad=24;
+      var kFit=Math.min((s.w-pad*2)/vw,(s.h-pad*2)/vh);
+      if(!isFinite(kFit)||kFit<=0)kFit=0.7;
+      base=kFit;k=kFit;
+      clip.style.width=vw+'px';clip.style.height=vh+'px';
+      tx=(s.w-vw*k)/2;ty=(s.h-vh*k)/2;apply();
+    }
+    function open(svg,title){
+      stage.innerHTML='';clip=svg.cloneNode(true);clip.removeAttribute('class');
+      clip.style.width='1000px';stage.appendChild(clip);
+      titleEl.textContent=title||'图示';lb.classList.add('on');
+      document.body.style.overflow='hidden';fit();
+      // 克隆图内节点仍可跳原文
+      [].slice.call(clip.querySelectorAll('.nd')).forEach(function(g){
+        g.addEventListener('click',function(){var j=g.getAttribute('data-jump');if(j){close();setTimeout(function(){jump(j);},30);}});
+      });
+    }
+    function close(){
+      lb.classList.remove('on');document.body.style.overflow='';
+      if(clip&&clip.parentNode)clip.parentNode.removeChild(clip);clip=null;stage.classList.remove('drag');
+    }
+    function zoomAt(cx,cy,factor){
+      if(!clip)return;
+      var nk=Math.max(base*MIN,Math.min(base*MAX,k*factor));
+      if(nk===k)return;
+      var wx=(cx-tx)/k, wy=(cy-ty)/k;
+      tx=cx-wx*nk;ty=cy-wy*nk;k=nk;apply();
+    }
+    function centerZoom(f){var s=rect(stage);zoomAt(s.w/2,s.h/2,f);}
+
+    // 按钮：打开 / 缩放 / 复位 / 关闭
+    document.addEventListener('click',function(e){
+      var zb=e.target.closest&&e.target.closest('[data-zoom]');
+      if(zb){var i=+zb.getAttribute('data-zoom');open(svgs[i]||svgs[0],titles[i]||titles[0]);return;}
+      var ab=e.target.closest&&e.target.closest('.lb-bar button');
+      if(!ab)return;
+      var act=ab.getAttribute('data-act');
+      if(act==='in')centerZoom(1.25);
+      else if(act==='out')centerZoom(0.8);
+      else if(act==='reset')fit();
+      else if(act==='close')close();
+    });
+    lb.addEventListener('click',function(e){if(e.target===lb||e.target===stage){/* 点空白不关闭，避免误触；用关闭按钮/ESC */}});
+    document.addEventListener('keydown',function(e){
+      if(!lb.classList.contains('on'))return;
+      if(e.key==='Escape'){close();e.preventDefault();}
+      else if(e.key==='+'||e.key==='='){centerZoom(1.25);e.preventDefault();}
+      else if(e.key==='-'||e.key==='_'){centerZoom(0.8);e.preventDefault();}
+      else if(e.key==='0'){fit();e.preventDefault();}
+    });
+    // 滚轮缩放（以指针为锚点）
+    stage.addEventListener('wheel',function(e){
+      if(!clip)return;e.preventDefault();
+      var r=stage.getBoundingClientRect?stage.getBoundingClientRect():{left:0,top:0};
+      var cx=(e.clientX||0)-(r.left||0), cy=(e.clientY||0)-(r.top||0);
+      zoomAt(cx,cy,e.deltaY<0?1.12:1/1.12);
+    },{passive:false});
+    // 拖拽平移（鼠标 + 触摸），双指捏合缩放
+    var pointers={}, drag=null, pinch=null;
+    function dist(a,b){return Math.sqrt((a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y));}
+    function local(e){var r=stage.getBoundingClientRect?stage.getBoundingClientRect():{left:0,top:0};return {x:(e.clientX||0)-(r.left||0),y:(e.clientY||0)-(r.top||0)};}
+    stage.addEventListener('pointerdown',function(e){
+      if(!clip)return;
+      pointers[e.pointerId]={x:e.clientX||0,y:e.clientY||0};
+      var ids=Object.keys(pointers);
+      if(e.pointerType==='touch'&&ids.length>=2){
+        var p1=pointers[ids[0]],p2=pointers[ids[1]];
+        pinch={d0:dist(p1,p2)||1,k0:k};drag=null;
+      }else{
+        drag={id:e.pointerId,x:e.clientX||0,y:e.clientY||0,tx:tx,ty:ty};
+        if(e.pointerType!=='touch')stage.classList.add('drag');
+      }
+      if(stage.setPointerCapture&&e.pointerId!=null){try{stage.setPointerCapture(e.pointerId);}catch(err){}}
+    });
+    stage.addEventListener('pointermove',function(e){
+      if(!clip)return;
+      if(pointers[e.pointerId])pointers[e.pointerId]={x:e.clientX||0,y:e.clientY||0};
+      if(pinch&&Object.keys(pointers).length>=2){
+        var ids=Object.keys(pointers),p1=pointers[ids[0]],p2=pointers[ids[1]];
+        var d=dist(p1,p2);
+        var nk=Math.max(base*MIN,Math.min(base*MAX,pinch.k0*d/pinch.d0));
+        var c=local(e);zoomAt(c.x,c.y,nk/k);return;
+      }
+      if(drag&&e.pointerId===drag.id){
+        tx=drag.tx+((e.clientX||0)-drag.x);ty=drag.ty+((e.clientY||0)-drag.y);apply();
+      }
+    });
+    function endPtr(e){
+      delete pointers[e.pointerId];
+      if(pinch)pinch=null;
+      if(drag&&e.pointerId===drag.id){drag=null;stage.classList.remove('drag');}
+    }
+    stage.addEventListener('pointerup',endPtr);
+    stage.addEventListener('pointercancel',endPtr);
+    stage.addEventListener('dblclick',function(e){if(e.target===stage||e.target===clip)fit();});
+
+    window.__RMLB__={svgs:svgs,open:open,close:close,fit:fit,zoomAt:zoomAt,state:function(){return {on:lb.classList.contains('on'),k:k,tx:tx,ty:ty,base:base,hasClip:!!clip};}};
+  })();
 
 paint(baked);
 })();
