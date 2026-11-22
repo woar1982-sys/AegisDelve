@@ -78,15 +78,26 @@ setTimeout(function(){
   ok(lbs.includes('嘉陵江上游')&&lbs.includes('涪江')&&lbs.includes('渠江')&&lbs.includes('长江干流')&&lbs.includes('乌江'),'分组名齐全');
   ok(d.querySelectorAll('.tedge').length===17,'连线 17 条，实际 '+d.querySelectorAll('.tedge').length);
   ok(d.querySelectorAll('.tnode.merge').length===3,'汇合站三处金色样式（合川/朝天门/涪陵）');
-  /* 04 布局紧凑化：06/08/09 右移到 col2-4、04/05 收拢为相邻 col0-1、朝天门左移到 col2。
-     POS 通过列坐标体现：同一行内按编号从左到右递增排列，不再为磁器口-朝天门垂直对齐让路。 */
+  /* 04 布局：按地理方位自北向南分 6 行；干流右移到 col4-12（宽图滚动），
+     磁器口 09 与朝天门 10 恢复同列垂直对齐；六组组名统一放框顶上方，无标签重叠。 */
   function nodeX(id){const g=d.querySelector('.tnode[data-node="'+id+'"] .box');return +g.getAttribute('x');}
   function nodeY(id){const g=d.querySelector('.tnode[data-node="'+id+'"] .box');return +g.getAttribute('y');}
-  ok(nodeX('hechuan')>nodeX('fujiang_n')&&nodeX('hechuan')>nodeX('qujiang_n'),'合川在涪江/渠江右侧，三条北翼来水收拢紧凑');
-  ok(nodeX('beibei')>nodeX('hechuan')&&nodeX('ciqikou')>nodeX('beibei'),'嘉陵江下游 06→08→09 从左到右递增右移');
-  ok(nodeX('chaotianmen')<nodeX('ciqikou'),'朝天门已左移，不再与磁器口同列垂直对齐');
-  ok(Math.abs(nodeX('fujiang_n')-nodeX('qujiang_n'))<150,'涪江/渠江为相邻列，位置从容');
+  /* 地理方位：嘉陵江上游(行0) < 涪江/渠江(行1) < 合川(行2) < 嘉陵江下游(行3) < 长江干流(行4) < 乌江(行5) */
+  ok(nodeY('bailong_n')<nodeY('fujiang_n')&&nodeY('fujiang_n')===nodeY('qujiang_n'),'嘉陵江上游在北翼双流之上，涪江/渠江同行');
+  ok(nodeY('fujiang_n')<nodeY('hechuan')&&nodeY('hechuan')<nodeY('beibei'),'合川在双流之南、嘉陵江下游在合川之南');
+  ok(nodeY('ciqikou')<nodeY('chaotianmen')&&nodeY('chaotianmen')<nodeY('wujiang_n'),'长江干流在嘉陵江下游之南，乌江(南岸)最南');
+  ok(nodeX('fujiang_n')<nodeX('hechuan')&&nodeX('hechuan')<nodeX('qujiang_n'),'涪江(西)—合川—渠江(东)按东西方位排布，合川居中汇流');
+  ok(nodeX('ciqikou')===nodeX('chaotianmen'),'磁器口 09 与朝天门 10 同列垂直对齐');
+  ok(nodeX('jiangjin')>nodeX('hechuan')&&nodeX('yichang')>nodeX('fuling'),'长江干流整体右移：江津在合川右侧、宜昌在涪陵右侧');
+  ok(nodeX('yichang')+104<1524,'宽图右缘在 viewBox 内，超出部分靠滚动条展示');
   ok(nodeY('chaotianmen')===nodeY('jiangjin')&&nodeY('chaotianmen')===nodeY('fuling'),'长江干流共行，编号 01/10/13 同基准');
+  /* 组标签纵向无重叠：统一放框顶上方，y 值两两间距 >= 14px（字号 10px） */
+  const glys=[...d.querySelectorAll('.tgroupLb')].map(t=>+t.getAttribute('y')).sort((a,b)=>a-b);
+  let glOverlap=0,glMin=999;
+  for(let gi=1;gi<glys.length;gi++){const gap=glys[gi]-glys[gi-1];if(gap<14)glOverlap++;glMin=Math.min(glMin,gap);}
+  ok(glOverlap===0,'六组标签纵向零重叠（渠江/长江干流不再叠字），最小间距 '+glMin+'px');
+  const glSrc=fs.readFileSync(path.join(__dirname,'../web/chongqing/index.html'),'utf8');
+  ok(!/ly:ROWS\[2\]\+NH/.test(glSrc),'不再有把组标签放框下方的写法（重叠根源）');
   /* 几何校验：连线不穿框、端点在框边缘 */
   const svg=d.querySelector('#treeWrap svg');
   const boxes=[...d.querySelectorAll('.tnode .box')].map(r=>({x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height')}));

@@ -255,7 +255,7 @@ footer a{text-decoration:none}
   <section class="section treeCard">
     <div class="sectionHead"><b><span class="stepno">04</span>全链分叉图 · 18 站</b><span>全局编号 01–18 全部展示 · 虚线框为同一河段分组 · 点任一站 → 沙盘同步高亮并显示解说 · 可左右滚动</span></div>
     <div class="treeWrap" id="treeWrap"></div>
-    <p class="viewNote">编号说明：<b>01–18</b> 是全部节点的全局编号，两处通用——分叉图把 18 站全部画出（虚线框出嘉陵江上游 / 下游 / 涪江 / 渠江 / 长江干流 / 乌江六组），导览按所选路线走 9 / 13 站，可用上一站 / 下一站或点分叉图直达任一站。切路线、点节点都不会改变编号。</p>
+    <p class="viewNote">编号说明：<b>01–18</b> 是全部节点的全局编号，两处通用——分叉图把 18 站全部画出，按地理方位自北向南分为嘉陵江上游 / 涪江·渠江 / 合川汇流 / 嘉陵江下游 / 长江干流 / 乌江六组虚线框，磁器口 09 与朝天门 10 垂直对齐，干流向右展开、可左右滚动查看。导览按所选路线走 9 / 13 站，可用上一站 / 下一站或点分叉图直达任一站。切路线、点节点都不会改变编号。</p>
   </section>
 
   <main>
@@ -339,7 +339,7 @@ var NODES = [
   {id:'yichang',    name:'宜昌 · 出三峡', sub:'奔向东海', x:5, z:23, river:'cj_gorge', type:'normal', show:1, prev:'巫峡 → 西陵峡', next:'长江中游 → 东海', desc:'湖北宜昌。长江过西陵峡南津关后出三峡，江面展宽，进入长江中游平原，经荆州、武汉、湖口一路东去。源自秦岭与青藏高原的众水，至此合成一条大江奔向大海。'}
 ];
 var NODEMAP = {}; NODES.forEach(function(n){NODEMAP[n.id]=n;});
-/* 全局编号 01–18：分叉图 / 速览 / 导览三处通用，不随路线改变 */
+/* 全局编号 01–18：分叉图 / 导览两处通用，不随路线改变 */
 NODES.forEach(function(n,i){n.no=('0'+(i+1)).slice(-2);});
 /* 节点所属「市 · 区县」：图示标签用简写，解说里给全称与沿革 */
 var REG = {
@@ -801,34 +801,37 @@ function buildUI(){
 /* ---------------- 全链分叉树：18 站全部上树，六组虚线框 ---------------- */
 function buildTree(){
   var NS='http://www.w3.org/2000/svg';
-  var NW=104,NH=48,STEP=116,MX=14,HT=412;
-  var ROWS=[26,104,182,260,338];/* 行：0 嘉陵江上游 / 1 嘉陵江下游 / 2 两翼来水 / 3 长江干流 / 4 乌江 */
-  /* 布局原则：编号大体按行递增，空间紧凑；不再为「磁器口→朝天门垂直对齐」牺牲布局。
-     嘉陵江下游 06/08/09 右移一列占 col2–4，涪江/渠江 04/05 收拢为相邻 col0–1，
-     朝天门左移到 col2 与长江干流对齐，汇入线改走行间通道。 */
-  var POS={bailong_n:[0,0],guangyuan:[1,0],nanchong:[2,0],
-    hechuan:[2,1],beibei:[3,1],ciqikou:[4,1],
-    fujiang_n:[0,2],qujiang_n:[1,2],
-    jiangjin:[1,3],chaotianmen:[2,3],cuntan:[3,3],changshou:[4,3],
-    fuling:[5,3],wanzhou:[6,3],fengjie:[7,3],wushan:[8,3],yichang:[9,3],
-    wujiang_n:[5,4]};
+  var NW=104,NH=48,STEP=116,MX=14,HT=480;
+  /* 行按实际地理方位从北到南：0 嘉陵江上游(秦岭) / 1 北翼双流(涪江·渠江) / 2 合川汇流 /
+     3 嘉陵江下游 / 4 长江干流 / 5 乌江(南岸)。行距 78px 给汇入线留足行间通道。 */
+  var ROWS=[26,104,182,260,338,416];
+  /* 布局原则：干流整体右移到 col4–12（宽图随容器滚动，与成都页一致），磁器口 09 与朝天门 10
+     恢复同列垂直对齐；其余支线按地理方位从北到南分层，六组组名统一放各自框顶上方，杜绝跨行标签重叠。 */
+  var POS={bailong_n:[1,0],guangyuan:[2,0],nanchong:[3,0],
+    fujiang_n:[2,1],qujiang_n:[4,1],
+    hechuan:[3,2],
+    beibei:[4,3],ciqikou:[5,3],
+    jiangjin:[4,4],chaotianmen:[5,4],cuntan:[6,4],changshou:[7,4],
+    fuling:[8,4],wanzhou:[9,4],fengjie:[10,4],wushan:[11,4],yichang:[12,4],
+    wujiang_n:[8,5]};
   function CX(c){return MX+c*STEP;}
   function P(pts){return 'M'+pts.map(function(p){return p[0]+' '+p[1];}).join(' L ');}
   var mk=function(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;};
-  var Wt=MX+9*STEP+NW+MX;
-  var svg=mk('svg',{viewBox:'0 0 '+Wt+' '+HT,width:Wt,height:HT,role:'img','aria-label':'嘉陵江与长江汇流全链 18 站分叉图：嘉陵江上游/下游、涪江、渠江、长江干流、乌江六组虚线框，点任一站沙盘同步高亮并显示解说'});
+  var Wt=MX+12*STEP+NW+MX;
+  var svg=mk('svg',{viewBox:'0 0 '+Wt+' '+HT,width:Wt,height:HT,role:'img','aria-label':'嘉陵江与长江汇流全链 18 站分叉图：按地理方位自北向南排布嘉陵江上游、涪江、渠江、合川汇流、嘉陵江下游、长江干流、乌江六组虚线框，点任一站沙盘同步高亮并显示解说'});
   var defs=mk('defs',{});
   var mkr=mk('marker',{id:'tarr',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
   mkr.appendChild(mk('path',{d:'M2 1L8 5L2 9',fill:'none',stroke:'#9fb4aa','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'}));
   defs.appendChild(mkr);svg.appendChild(defs);
-  /* 六组虚线框（先画，节点覆盖其上；大组名放框上方，小组名放框内节点下方） */
+  /* 六组虚线框（先画，节点覆盖其上）；组名一律放各自框顶上方，杜绝跨行标签重叠。
+     行距 78px、框高 NH+16，上一组框底到下一组标签基线有 14px 净空。 */
   var groups=[
-    {x:CX(0)-8,y:ROWS[0]-8,w:2*STEP+NW+16,h:NH+16,lb:'嘉陵江上游 · 秦岭来水',ly:ROWS[0]-12,lx:CX(0)-2},
-    {x:CX(2)-8,y:ROWS[1]-8,w:2*STEP+NW+16,h:NH+16,lb:'嘉陵江下游 · 穿小三峡入渝',ly:ROWS[1]-12,lx:CX(4)+NW+8,anchor:'end'},
-    {x:CX(0)-8,y:ROWS[2]-8,w:NW+16,h:NH+26,lb:'涪江 · 源自岷山',ly:ROWS[2]+NH+12,lx:CX(0)-2},
-    {x:CX(1)-8,y:ROWS[2]-8,w:NW+16,h:NH+26,lb:'渠江 · 源自米仓山',ly:ROWS[2]+NH+12,lx:CX(1)-2},
-    {x:CX(1)-8,y:ROWS[3]-8,w:8*STEP+NW+16,h:NH+16,lb:'长江干流 · 江津入渝 → 宜昌出三峡',ly:ROWS[3]-12,lx:CX(1)-2},
-    {x:CX(5)-8,y:ROWS[4]-8,w:NW+16,h:NH+26,lb:'乌江 · 南岸最大支流',ly:ROWS[4]+NH+12,lx:CX(5)-2}
+    {x:CX(1)-8,y:ROWS[0]-8,w:2*STEP+NW+16,h:NH+16,lb:'嘉陵江上游 · 秦岭来水',ly:ROWS[0]-12,lx:CX(1)-2},
+    {x:CX(2)-8,y:ROWS[1]-8,w:3*STEP+NW+16,h:NH+16,lb:'北翼双流 · 涪江源自岷山 / 渠江源自米仓山',ly:ROWS[1]-12,lx:CX(2)-2},
+    {x:CX(2)-8,y:ROWS[2]-8,w:2*STEP+NW+16,h:NH+16,lb:'合川 · 三江汇流',ly:ROWS[2]-12,lx:CX(2)-2},
+    {x:CX(4)-8,y:ROWS[3]-8,w:2*STEP+NW+16,h:NH+16,lb:'嘉陵江下游 · 穿小三峡、磁器口入渝',ly:ROWS[3]-12,lx:CX(4)-2},
+    {x:CX(4)-8,y:ROWS[4]-8,w:8*STEP+NW+16,h:NH+16,lb:'长江干流 · 江津入渝 → 宜昌出三峡',ly:ROWS[4]-12,lx:CX(4)-2},
+    {x:CX(8)-8,y:ROWS[5]-8,w:NW+16,h:NH+16,lb:'乌江 · 南岸最大支流',ly:ROWS[5]-12,lx:CX(8)-2}
   ];
   groups.forEach(function(g){
     var rg=mk('g',{});
@@ -840,19 +843,21 @@ function buildTree(){
   var B={};NODES.forEach(function(n){var p=POS[n.id];if(!p)return;B[n.id]={l:CX(p[0]),t:ROWS[p[1]]};});
   Object.keys(B).forEach(function(k){var b=B[k];b.r=b.l+NW;b.b=b.t+NH;b.cx=b.l+NW/2;b.cy=b.t+NH/2;});
   function hh(a,b){return [[B[a].r,B[a].cy],[B[b].l,B[b].cy]];}/* 同行相邻：右中 → 左中 */
+  var R12=(ROWS[1]+NH+ROWS[2])/2, R23=(ROWS[2]+NH+ROWS[3])/2;/* 行间通道中线 */
   var ROUTES=[
     ['bailong_n','guangyuan',hh('bailong_n','guangyuan')],
     ['guangyuan','nanchong',hh('guangyuan','nanchong')],
-    /* 南充 → 合川：同列，底中直落入顶中 */
+    /* 南充 → 合川：同列 col3，穿行1空档直落合川顶中（两条北翼支流在其左右汇入） */
     ['nanchong','hechuan',[[B.nanchong.cx,B.nanchong.b],[B.hechuan.cx,B.hechuan.t]]],
-    /* 涪江 → 合川：出顶中，走两行间通道，从合川底中上行汇入 */
-    ['fujiang_n','hechuan',[[B.fujiang_n.cx,B.fujiang_n.t],[B.fujiang_n.cx,B.hechuan.b+15],[B.hechuan.cx,B.hechuan.b+15],[B.hechuan.cx,B.hechuan.b]]],
-    /* 渠江 → 合川：出顶中，走稍低一条通道，从合川底中偏左汇入（与涪江线错开） */
-    ['qujiang_n','hechuan',[[B.qujiang_n.cx,B.qujiang_n.t],[B.qujiang_n.cx,B.hechuan.b+22],[B.hechuan.cx-24,B.hechuan.b+22],[B.hechuan.cx-24,B.hechuan.b]]],
-    ['hechuan','beibei',hh('hechuan','beibei')],
+    /* 涪江 → 合川：出底中走行间通道，从合川顶中偏左汇入 */
+    ['fujiang_n','hechuan',[[B.fujiang_n.cx,B.fujiang_n.b],[B.fujiang_n.cx,R12],[B.hechuan.cx-24,R12],[B.hechuan.cx-24,B.hechuan.t]]],
+    /* 渠江 → 合川：出底中走行间通道，从合川顶中偏右汇入（与涪江线错开 48px） */
+    ['qujiang_n','hechuan',[[B.qujiang_n.cx,B.qujiang_n.b],[B.qujiang_n.cx,R12],[B.hechuan.cx+24,R12],[B.hechuan.cx+24,B.hechuan.t]]],
+    /* 合川 → 北碚：出底中走行间通道，从北碚顶中落入 */
+    ['hechuan','beibei',[[B.hechuan.cx,B.hechuan.b],[B.hechuan.cx,R23],[B.beibei.cx,R23],[B.beibei.cx,B.beibei.t]]],
     ['beibei','ciqikou',hh('beibei','ciqikou')],
-    /* 磁器口 → 朝天门：不再强求同列，从底中下行穿行间空档，折向朝天门顶中 */
-    ['ciqikou','chaotianmen',[[B.ciqikou.cx,B.ciqikou.b],[B.ciqikou.cx,B.chaotianmen.t-15],[B.chaotianmen.cx,B.chaotianmen.t-15],[B.chaotianmen.cx,B.chaotianmen.t]]],
+    /* 磁器口 → 朝天门：同列 col5，底中垂直落入顶中（恢复地理方位对齐） */
+    ['ciqikou','chaotianmen',[[B.ciqikou.cx,B.ciqikou.b],[B.chaotianmen.cx,B.chaotianmen.t]]],
     ['jiangjin','chaotianmen',hh('jiangjin','chaotianmen')],
     ['chaotianmen','cuntan',hh('chaotianmen','cuntan')],
     ['cuntan','changshou',hh('cuntan','changshou')],
@@ -861,7 +866,7 @@ function buildTree(){
     ['wanzhou','fengjie',hh('wanzhou','fengjie')],
     ['fengjie','wushan',hh('fengjie','wushan')],
     ['wushan','yichang',hh('wushan','yichang')],
-    /* 乌江 → 涪陵：同列，顶中直上入底中 */
+    /* 乌江 → 涪陵：同列 col8，从南岸垂直上行汇入底中 */
     ['wujiang_n','fuling',[[B.wujiang_n.cx,B.wujiang_n.t],[B.fuling.cx,B.fuling.b]]]
   ];
   ROUTES.forEach(function(e){
