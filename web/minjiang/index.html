@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一江水分了又合 · 岷江分流与汇合</title>
+<title>成都：一江水分了又合 · 岷江分流与汇合</title>
 <link rel="canonical" href="https://aegisdelve.com/minjiang/">
 <meta name="description" content="岷江分流与汇合：从鱼嘴分水，到走马河、柏条河、清水河、府河、南河、锦江，再到彭山江口镇重回岷江。可旋转的三维流域沙盘与逐节点解说。">
 <style>
@@ -82,7 +82,8 @@ select{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px
 .stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 30% 0%,#f2f6ec 0%,#dfe9e1 55%,#cfded8 100%);height:clamp(560px,82vh,900px);touch-action:none;cursor:grab}
 .stage:focus{outline:none}
 .stage:focus-visible{outline:3px solid #db9b38;outline-offset:-3px}
-.stageLegend{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:rgba(250,251,246,.88);border:1px solid #d3e0d6;border-radius:8px;padding:5px 11px;font-size:10.5px;color:#4d6b64;white-space:nowrap;pointer-events:none}
+.stageLegend{position:absolute;right:14px;bottom:12px;display:flex;gap:12px;align-items:center;background:rgba(250,251,246,.82);border:1px solid #d3e0d6;border-radius:8px;padding:5px 10px;font-size:11.5px;color:#4d6b64;white-space:nowrap;pointer-events:none}
+body.fs-on .stageLegend{bottom:56px}
 .stageLegend span{display:inline-flex;align-items:center;gap:5px}
 .stageLegend i{width:13px;height:5px;border-radius:9px;display:inline-block}
 .fsExit{position:absolute;right:14px;bottom:12px;z-index:6;display:none;font-size:12px;padding:7px 13px;box-shadow:0 2px 8px rgba(24,62,59,.14)}
@@ -96,6 +97,8 @@ main{min-width:0;display:flex;flex-direction:column;gap:16px}
 .journeyProgress{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap}
 .journeyProgress .progress{flex:1 1 120px;margin:0}
 .journeyProgress .tourstate{margin:0;gap:10px;white-space:normal}
+.jiKicker{font-size:11px;letter-spacing:1.5px;color:var(--teal);font-weight:700;margin-bottom:8px}
+.jiRegion{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0 0 8px}
 .stage:active{cursor:grabbing}
 .stage canvas{display:block;width:100%;height:100%}
 .labels{position:absolute;inset:0;pointer-events:none}
@@ -173,7 +176,7 @@ footer a{text-decoration:none}
   <div class="headerMain">
     <div>
       <div class="eyebrow">水利工程 · 兴趣 / MINJIANG BASIN</div>
-      <h1>一江水分了又合</h1>
+      <h1>成都：一江水分了又合</h1>
     </div>
     <div class="headNote"><b>岷江分流与汇合 · 可旋转三维沙盘</b>完全离线 · 可旋转 · 可逐节点追踪<br>水系与高程均为教学示意，不作地图使用</div>
   </div>

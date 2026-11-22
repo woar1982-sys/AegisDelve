@@ -1,0 +1,119 @@
+'use strict';
+/* 重庆页（众水汇成一江）改版测试：双栏布局 + 悬浮面板 + 全链分叉图 18 站 + 全局编号 */
+const fs=require('fs'),path=require('path');
+const {JSDOM}=require('jsdom');
+let pass=0,fail=0;
+function ok(c,m){if(c){pass++;}else{fail++;console.log('✗ '+m);}}
+
+function ctxStub(){const cache={};return new Proxy({canvas:{width:1200,height:800}},{
+  get(t,k){if(k in t)return t[k];
+    if(k==='measureText')return()=>({width:12});
+    if(k==='createLinearGradient'||k==='createRadialGradient')return()=>({addColorStop(){}});
+    if(k==='getImageData')return()=>({data:new Uint8ClampedArray(4)});
+    if(!(k in cache))cache[k]=function(){};return cache[k];},
+  set(t,k,v){t[k]=v;return true;}});}
+
+function load(rel){
+  const cap=[];
+  const dom=new JSDOM(fs.readFileSync(path.join(__dirname,'..',rel),'utf8'),{
+    runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/chongqing/',
+    beforeParse(w){
+      w.HTMLCanvasElement.prototype.getContext=function(){return ctxStub();};
+      w.Element.prototype.scrollIntoView=function(){};
+      w.Element.prototype.setPointerCapture=function(id){cap.push(id);};
+    }});
+  return {w:dom.window,d:dom.window.document,cap};
+}
+
+const {w,d,cap}=load('web/chongqing/index.html');
+
+setTimeout(function(){
+  /* 标题 */
+  ok(d.title.startsWith('重庆：众水汇成一江'),'页面标题带「重庆：」前缀，实际 '+d.title);
+  ok(d.querySelector('h1').textContent.startsWith('重庆：'),'h1 带「重庆：」前缀');
+  /* 作品目录入口只留左下角悬浮 */
+  const links=[...d.querySelectorAll('a')].filter(a=>a.textContent.includes('作品目录'));
+  ok(links.length===0,'页内无「← 作品目录」链接（悬浮 backhome 保留）');
+  ok(!!d.getElementById('backhome'),'左下角悬浮目录保留');
+  /* 双栏布局 */
+  ok(!!d.querySelector('.app .workbench .stage'),'沙盘在 workbench 左栏');
+  ok(!!d.querySelector('.workbench .sideCol .tourCard'),'01 追踪一滴水在右栏');
+  ok(!!d.querySelector('.workbench .sideCol .sideInfo'),'03 顺着水走一遍在右栏');
+  ok(!d.querySelector('.toolbar')&&!d.querySelector('.viewBar'),'旧工具栏与视角条已移除');
+  ok(!d.querySelector('.timeline')&&!d.querySelector('.branchRow'),'旧时间轴与 branchRow 已移除');
+  /* 悬浮面板 */
+  ok(!!d.getElementById('ovPanel')&&d.getElementById('ovPanel').querySelector('[data-view=iso]'),'02 视角面板悬浮沙盘内');
+  ok(d.querySelectorAll('#ovPanel .toggle input').length===5,'面板 5 个显示开关');
+  ok(!!d.getElementById('ovBtns')||d.querySelector('.ovBtns'),'面板含暂停/重置/全屏按钮');
+  const fold=d.getElementById('ovFold');
+  fold.dispatchEvent(new w.Event('click',{bubbles:true}));
+  ok(d.getElementById('ovPanel').classList.contains('folded'),'折叠按钮生效');
+  fold.dispatchEvent(new w.Event('click',{bubbles:true}));
+  ok(!d.getElementById('ovPanel').classList.contains('folded'),'再点展开');
+  /* pointerdown 守卫：面板内按下不捕获指针 */
+  const capLen=cap.length;
+  d.getElementById('swFlow').dispatchEvent(new w.Event('click',{bubbles:true}));
+  ok(cap.length===capLen,'面板内 pointerdown 不被沙盘 setPointerCapture 捕获');
+  const topBtn=d.querySelector('[data-view="top"]');
+  topBtn.dispatchEvent(new w.Event('click',{bubbles:true}));
+  ok(topBtn.classList.contains('active'),'视角切换生效');
+  /* 走向说明悬浮卡 */
+  const bo=[...d.querySelectorAll('.boItem')];
+  ok(bo.length===4,'四条走向说明悬浮沙盘内，实际 '+bo.length);
+  ok(d.querySelector('.boItem[data-go="jiangjin"]')&&d.querySelector('.boItem[data-go="guangyuan"]')&&d.querySelector('.boItem[data-go="wujiang_n"]')&&d.querySelector('.boItem[data-go="yichang"]'),'四条目标为长江线/嘉陵江线/南岸支流/出图去向首站');
+  d.querySelector('.boItem[data-go="wujiang_n"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok(d.getElementById('infoName').textContent.includes('乌江'),'点南岸支流跳到乌江节点');
+  /* 全局编号 */
+  const M=w.__CQ__||null;
+  ok(d.getElementById('infoNo').textContent.length===2,'infoNo 显示全局两位编号');
+  const nos=[...d.querySelectorAll('.tnode .tno')].map(t=>t.textContent);
+  ok(nos.length===18&&new Set(nos).size===18,'分叉图 18 站编号唯一');
+  ok(nos[0]==='01'&&nos[nos.length-1]==='18','编号 01–18 覆盖');
+  /* 分叉图 */
+  const tnodes=[...d.querySelectorAll('.tnode')];
+  ok(tnodes.length===18,'分叉图渲染 18 个节点');
+  ok(new Set(tnodes.map(g=>g.getAttribute('data-node'))).size===18,'分叉图节点与 NODES 一一同源');
+  ok(d.querySelectorAll('.tgroup').length===6,'虚线分组框 6 个，实际 '+d.querySelectorAll('.tgroup').length);
+  const lbs=[...d.querySelectorAll('.tgroupLb')].map(t=>t.textContent).join('|');
+  ok(lbs.includes('嘉陵江上游')&&lbs.includes('涪江')&&lbs.includes('渠江')&&lbs.includes('长江干流')&&lbs.includes('乌江'),'分组名齐全');
+  ok(d.querySelectorAll('.tedge').length===17,'连线 17 条，实际 '+d.querySelectorAll('.tedge').length);
+  ok(d.querySelectorAll('.tnode.merge').length===3,'汇合站三处金色样式（合川/朝天门/涪陵）');
+  /* 几何校验：连线不穿框、端点在框边缘 */
+  const svg=d.querySelector('#treeWrap svg');
+  const boxes=[...d.querySelectorAll('.tnode .box')].map(r=>({x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height')}));
+  const EPS=0.6;
+  function onBorder(px,py,b){const onV=Math.abs(px-b.x)<EPS||Math.abs(px-(b.x+b.w))<EPS;const onH=Math.abs(py-b.y)<EPS||Math.abs(py-(b.y+b.h))<EPS;const inX=px>b.x-EPS&&px<b.x+b.w+EPS;const inY=py>b.y-EPS&&py<b.y+b.h+EPS;return inX&&inY&&((onV&&inY)||(onH&&inX));}
+  let bad=0;
+  [...svg.querySelectorAll('.tedge')].forEach(function(p){
+    const segs=p.getAttribute('d').slice(1).split(' L ').map(function(s){return s.split(' ').map(Number);});
+    segs.forEach(function(a,si){
+      const b2=segs[si+1];if(!b2)return;
+      boxes.forEach(function(b){
+        for(let t=0.05;t<1;t+=0.05){
+          const px=a[0]+(b2[0]-a[0])*t,py=a[1]+(b2[1]-a[1])*t;
+          if(px>b.x+EPS&&px<b.x+b.w-EPS&&py>b.y+EPS&&py<b.y+b.h-EPS&&!onBorder(px,py,b)){bad++;t=9;}
+        }
+      });
+    });
+    const s0=segs[0],se=segs[segs.length-1];
+    if(!boxes.some(function(b){return onBorder(s0[0],s0[1],b);})||!boxes.some(function(b){return onBorder(se[0],se[1],b);}))bad++;
+  });
+  ok(bad===0,'连线零穿框且端点都在框边缘，违规 '+bad);
+  /* 高亮联动 */
+  d.querySelector('.tnode[data-node="hechuan"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok(d.querySelectorAll('.tnode.on').length===1&&d.querySelector('.tnode.on').getAttribute('data-node')==='hechuan','点分叉图高亮唯一');
+  ok(d.getElementById('infoName').textContent.includes('合川'),'信息卡同步合川');
+  ok(d.getElementById('infoNo').textContent==='06','全局编号 06 同步');
+  /* 导览跟随：切北线后 resetTour 回朝天门（北线第 8 站），按 → 走下一站涪陵 */
+  d.querySelector('[data-route="north"]').dispatchEvent(new w.Event('click',{bubbles:true}));
+  w.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight'}));
+  ok(d.querySelector('.tnode.on').getAttribute('data-node')==='fuling','切嘉陵江线后按 → 高亮走北线下一站涪陵');
+  /* 图例右移与脚注等高 */
+  const rules=[...d.querySelector('style').sheet.cssRules];
+  const lgCss=rules.some(r=>r.selectorText==='.stageLegend'&&r.style.right==='14px'&&r.style.bottom==='12px');
+  ok(lgCss,'图例右下定位与脚注同高');
+  ok(rules.some(r=>r.selectorText==='.stageFoot'&&r.style.bottom==='12px'),'脚注 bottom 12px');
+  ok(!rules.some(r=>r.selectorText==='.stageLegend'&&r.style.left==='50%'),'图例不再居中');
+  console.log('结果：'+pass+' 通过 / '+fail+' 失败');
+  process.exit(fail?1:0);
+},400);
