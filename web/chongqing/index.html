@@ -414,17 +414,23 @@ var labelsBox=document.getElementById('labels');
 var riverLabelsBox=document.getElementById('riverLabels');
 
 function ground(x,z){ return 3.4 - 0.055*(z+20) - 0.012*(x+10); }
+/* 图示整体右移量：02 悬浮面板固定在左上，把沙盘投影右移让它避让；
+   随视口宽度自适应——面板宽 212px，右移约面板半宽即可明显减少遮挡，又不切掉右侧长江下游。
+   移动端面板窄且 branchOverlay 隐藏，不移。 */
+function shiftX(){ return W<620?0:Math.max(0,Math.min(96,W*0.072)); }
 function proj(x,y,z){
   var cy=Math.cos(V.yaw), sy=Math.sin(V.yaw);
   var x1=x*cy-z*sy, z1=x*sy+z*cy;
   var cp=Math.cos(V.pitch), sp=Math.sin(V.pitch);
   var y2=y*cp-z1*sp, z2=y*sp+z1*cp;
-  return {x:W/2+(x1-BASE.cx)*S, y:H/2-(y2-BASE.cy)*S, d:z2};
+  return {x:W/2+shiftX()+(x1-BASE.cx)*S, y:H/2-(y2-BASE.cy)*S, d:z2};
 }
-/* 四周留出标签与浮标的余量，按当前视角的包围盒自适应缩放 */
+/* 四周留出标签与浮标的余量，按当前视角的包围盒自适应缩放。
+   右移后左侧余量增大、右侧减小，故可用宽度按左 pad + 右 (pad - shift) 计算，避免右侧出界。 */
 function fitScale(){
-  var padX=W<620?34:70, padY=W<620?38:56;
-  S=Math.min(Math.max(60,W-2*padX)/BASE.w, Math.max(60,H-2*padY)/BASE.h)*V.zoom;
+  var padX=W<620?34:70, padY=W<620?38:56, sh=shiftX();
+  var availX=Math.max(60, W-padX-(padX-sh));
+  S=Math.min(availX/BASE.w, Math.max(60,H-2*padY)/BASE.h)*V.zoom;
 }
 function resize(){
   var r=stage.getBoundingClientRect();
@@ -797,15 +803,19 @@ function buildTree(){
   var NS='http://www.w3.org/2000/svg';
   var NW=104,NH=48,STEP=116,MX=14,HT=412;
   var ROWS=[26,104,182,260,338];/* 行：0 嘉陵江上游 / 1 嘉陵江下游 / 2 两翼来水 / 3 长江干流 / 4 乌江 */
+  /* 布局原则：编号大体按行递增，空间紧凑；不再为「磁器口→朝天门垂直对齐」牺牲布局。
+     嘉陵江下游 06/08/09 右移一列占 col2–4，涪江/渠江 04/05 收拢为相邻 col0–1，
+     朝天门左移到 col2 与长江干流对齐，汇入线改走行间通道。 */
   var POS={bailong_n:[0,0],guangyuan:[1,0],nanchong:[2,0],
-    fujiang_n:[0,2],hechuan:[1,1],beibei:[2,1],ciqikou:[3,1],
-    qujiang_n:[2,2],jiangjin:[1,3],chaotianmen:[3,3],cuntan:[4,3],changshou:[5,3],
-    fuling:[6,3],wanzhou:[7,3],fengjie:[8,3],wushan:[9,3],yichang:[10,3],
-    wujiang_n:[6,4]};
+    hechuan:[2,1],beibei:[3,1],ciqikou:[4,1],
+    fujiang_n:[0,2],qujiang_n:[1,2],
+    jiangjin:[1,3],chaotianmen:[2,3],cuntan:[3,3],changshou:[4,3],
+    fuling:[5,3],wanzhou:[6,3],fengjie:[7,3],wushan:[8,3],yichang:[9,3],
+    wujiang_n:[5,4]};
   function CX(c){return MX+c*STEP;}
   function P(pts){return 'M'+pts.map(function(p){return p[0]+' '+p[1];}).join(' L ');}
   var mk=function(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;};
-  var Wt=MX+10*STEP+NW+MX;
+  var Wt=MX+9*STEP+NW+MX;
   var svg=mk('svg',{viewBox:'0 0 '+Wt+' '+HT,width:Wt,height:HT,role:'img','aria-label':'嘉陵江与长江汇流全链 18 站分叉图：嘉陵江上游/下游、涪江、渠江、长江干流、乌江六组虚线框，点任一站沙盘同步高亮并显示解说'});
   var defs=mk('defs',{});
   var mkr=mk('marker',{id:'tarr',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
@@ -814,11 +824,11 @@ function buildTree(){
   /* 六组虚线框（先画，节点覆盖其上；大组名放框上方，小组名放框内节点下方） */
   var groups=[
     {x:CX(0)-8,y:ROWS[0]-8,w:2*STEP+NW+16,h:NH+16,lb:'嘉陵江上游 · 秦岭来水',ly:ROWS[0]-12,lx:CX(0)-2},
-    {x:CX(1)-8,y:ROWS[1]-8,w:2*STEP+NW+16,h:NH+16,lb:'嘉陵江下游 · 穿小三峡入渝',ly:ROWS[1]-12,lx:CX(3)+NW+8,anchor:'end'},
+    {x:CX(2)-8,y:ROWS[1]-8,w:2*STEP+NW+16,h:NH+16,lb:'嘉陵江下游 · 穿小三峡入渝',ly:ROWS[1]-12,lx:CX(4)+NW+8,anchor:'end'},
     {x:CX(0)-8,y:ROWS[2]-8,w:NW+16,h:NH+26,lb:'涪江 · 源自岷山',ly:ROWS[2]+NH+12,lx:CX(0)-2},
-    {x:CX(2)-8,y:ROWS[2]-8,w:NW+16,h:NH+26,lb:'渠江 · 源自米仓山',ly:ROWS[2]+NH+12,lx:CX(2)-2},
-    {x:CX(1)-8,y:ROWS[3]-8,w:9*STEP+NW+16,h:NH+16,lb:'长江干流 · 江津入渝 → 宜昌出三峡',ly:ROWS[3]-12,lx:CX(1)-2},
-    {x:CX(6)-8,y:ROWS[4]-8,w:NW+16,h:NH+26,lb:'乌江 · 南岸最大支流',ly:ROWS[4]+NH+12,lx:CX(6)-2}
+    {x:CX(1)-8,y:ROWS[2]-8,w:NW+16,h:NH+26,lb:'渠江 · 源自米仓山',ly:ROWS[2]+NH+12,lx:CX(1)-2},
+    {x:CX(1)-8,y:ROWS[3]-8,w:8*STEP+NW+16,h:NH+16,lb:'长江干流 · 江津入渝 → 宜昌出三峡',ly:ROWS[3]-12,lx:CX(1)-2},
+    {x:CX(5)-8,y:ROWS[4]-8,w:NW+16,h:NH+26,lb:'乌江 · 南岸最大支流',ly:ROWS[4]+NH+12,lx:CX(5)-2}
   ];
   groups.forEach(function(g){
     var rg=mk('g',{});
@@ -833,16 +843,16 @@ function buildTree(){
   var ROUTES=[
     ['bailong_n','guangyuan',hh('bailong_n','guangyuan')],
     ['guangyuan','nanchong',hh('guangyuan','nanchong')],
-    /* 南充 → 合川：出底中，经行间通道折入顶中偏左 */
-    ['nanchong','hechuan',[[B.nanchong.cx,B.nanchong.b],[B.nanchong.cx,B.hechuan.t-15],[B.hechuan.cx-22,B.hechuan.t-15],[B.hechuan.cx-22,B.hechuan.t]]],
-    /* 涪江 → 合川：出顶中上行，从合川左中入 */
-    ['fujiang_n','hechuan',[[B.fujiang_n.cx,B.fujiang_n.t],[B.fujiang_n.cx,B.hechuan.cy],[B.hechuan.l,B.hechuan.cy]]],
-    /* 渠江 → 合川：出左中走行间通道，从合川底中上行汇入（正上方是北碚，顶中通道不可用） */
-    ['qujiang_n','hechuan',[[B.qujiang_n.l,B.qujiang_n.cy],[B.hechuan.cx,B.qujiang_n.cy],[B.hechuan.cx,B.hechuan.b]]],
+    /* 南充 → 合川：同列，底中直落入顶中 */
+    ['nanchong','hechuan',[[B.nanchong.cx,B.nanchong.b],[B.hechuan.cx,B.hechuan.t]]],
+    /* 涪江 → 合川：出顶中，走两行间通道，从合川底中上行汇入 */
+    ['fujiang_n','hechuan',[[B.fujiang_n.cx,B.fujiang_n.t],[B.fujiang_n.cx,B.hechuan.b+15],[B.hechuan.cx,B.hechuan.b+15],[B.hechuan.cx,B.hechuan.b]]],
+    /* 渠江 → 合川：出顶中，走稍低一条通道，从合川底中偏左汇入（与涪江线错开） */
+    ['qujiang_n','hechuan',[[B.qujiang_n.cx,B.qujiang_n.t],[B.qujiang_n.cx,B.hechuan.b+22],[B.hechuan.cx-24,B.hechuan.b+22],[B.hechuan.cx-24,B.hechuan.b]]],
     ['hechuan','beibei',hh('hechuan','beibei')],
     ['beibei','ciqikou',hh('beibei','ciqikou')],
-    /* 磁器口 → 朝天门：同列，底中直落入顶中 */
-    ['ciqikou','chaotianmen',[[B.ciqikou.cx,B.ciqikou.b],[B.chaotianmen.cx,B.chaotianmen.t]]],
+    /* 磁器口 → 朝天门：不再强求同列，从底中下行穿行间空档，折向朝天门顶中 */
+    ['ciqikou','chaotianmen',[[B.ciqikou.cx,B.ciqikou.b],[B.ciqikou.cx,B.chaotianmen.t-15],[B.chaotianmen.cx,B.chaotianmen.t-15],[B.chaotianmen.cx,B.chaotianmen.t]]],
     ['jiangjin','chaotianmen',hh('jiangjin','chaotianmen')],
     ['chaotianmen','cuntan',hh('chaotianmen','cuntan')],
     ['cuntan','changshou',hh('cuntan','changshou')],
@@ -851,7 +861,7 @@ function buildTree(){
     ['wanzhou','fengjie',hh('wanzhou','fengjie')],
     ['fengjie','wushan',hh('fengjie','wushan')],
     ['wushan','yichang',hh('wushan','yichang')],
-    /* 乌江 → 涪陵：同列，底中直上入底中 */
+    /* 乌江 → 涪陵：同列，顶中直上入底中 */
     ['wujiang_n','fuling',[[B.wujiang_n.cx,B.wujiang_n.t],[B.fuling.cx,B.fuling.b]]]
   ];
   ROUTES.forEach(function(e){
@@ -1045,7 +1055,7 @@ function frame(now){
   }
   draw();requestAnimationFrame(frame);
 }
-window.__CQ__={NODES:NODES,NODEMAP:NODEMAP,ROUTES:ROUTES,state:state,tour:tour,selectNode:selectNode,tourGo:tourGo,tourStep:tourStep,setDwell:setDwell};
+window.__CQ__={NODES:NODES,NODEMAP:NODEMAP,ROUTES:ROUTES,state:state,tour:tour,selectNode:selectNode,tourGo:tourGo,tourStep:tourStep,setDwell:setDwell,shiftX:shiftX};
 try{
   buildUI();refit();resize();resetTour();updateCompass();requestAnimationFrame(frame);
 }catch(err){

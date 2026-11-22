@@ -78,6 +78,15 @@ setTimeout(function(){
   ok(lbs.includes('嘉陵江上游')&&lbs.includes('涪江')&&lbs.includes('渠江')&&lbs.includes('长江干流')&&lbs.includes('乌江'),'分组名齐全');
   ok(d.querySelectorAll('.tedge').length===17,'连线 17 条，实际 '+d.querySelectorAll('.tedge').length);
   ok(d.querySelectorAll('.tnode.merge').length===3,'汇合站三处金色样式（合川/朝天门/涪陵）');
+  /* 04 布局紧凑化：06/08/09 右移到 col2-4、04/05 收拢为相邻 col0-1、朝天门左移到 col2。
+     POS 通过列坐标体现：同一行内按编号从左到右递增排列，不再为磁器口-朝天门垂直对齐让路。 */
+  function nodeX(id){const g=d.querySelector('.tnode[data-node="'+id+'"] .box');return +g.getAttribute('x');}
+  function nodeY(id){const g=d.querySelector('.tnode[data-node="'+id+'"] .box');return +g.getAttribute('y');}
+  ok(nodeX('hechuan')>nodeX('fujiang_n')&&nodeX('hechuan')>nodeX('qujiang_n'),'合川在涪江/渠江右侧，三条北翼来水收拢紧凑');
+  ok(nodeX('beibei')>nodeX('hechuan')&&nodeX('ciqikou')>nodeX('beibei'),'嘉陵江下游 06→08→09 从左到右递增右移');
+  ok(nodeX('chaotianmen')<nodeX('ciqikou'),'朝天门已左移，不再与磁器口同列垂直对齐');
+  ok(Math.abs(nodeX('fujiang_n')-nodeX('qujiang_n'))<150,'涪江/渠江为相邻列，位置从容');
+  ok(nodeY('chaotianmen')===nodeY('jiangjin')&&nodeY('chaotianmen')===nodeY('fuling'),'长江干流共行，编号 01/10/13 同基准');
   /* 几何校验：连线不穿框、端点在框边缘 */
   const svg=d.querySelector('#treeWrap svg');
   const boxes=[...d.querySelectorAll('.tnode .box')].map(r=>({x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height')}));
@@ -130,6 +139,13 @@ setTimeout(function(){
   ok(lgCss,'图例右下定位与脚注同高');
   ok(rules.some(r=>r.selectorText==='.stageFoot'&&r.style.bottom==='12px'),'脚注 bottom 12px');
   ok(!rules.some(r=>r.selectorText==='.stageLegend'&&r.style.left==='50%'),'图例不再居中');
+  /* 图示右移避让 02 面板：proj 的 x 基准含 shiftX()，02 面板自身定位不动 */
+  ok(typeof MM.shiftX==='function','暴露 shiftX 右移钩子');
+  const ovCss=rules.find(r=>r.selectorText==='.ovPanel');
+  ok(ovCss&&ovCss.style.left==='12px'&&ovCss.style.top==='12px','02 悬浮面板仍在左上原定位（未改动）');
+  ok(ovCss&&ovCss.style.width==='212px','02 面板宽度保持 212px');
+  const shiftSrc=fs.readFileSync(path.join(__dirname,'../web/chongqing/index.html'),'utf8');
+  ok(/W\/2\+shiftX\(\)\+\(x1-BASE\.cx\)\*S/.test(shiftSrc),'沙盘投影 x 基准已加入右移偏移');
   console.log('结果：'+pass+' 通过 / '+fail+' 失败');
   process.exit(fail?1:0);
 },400);
