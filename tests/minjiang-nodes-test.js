@@ -1,4 +1,4 @@
-/* 岷江页：三套节点统一为「NODES 全局编号 01–20」的一致性测试 */
+/* 岷江页：三套节点统一为「NODES 全局编号 01–20」+ 布局改版一致性测试 */
 'use strict';
 const assert=require('assert');
 const fs=require('fs');
@@ -49,14 +49,9 @@ ok(N.every((n,i)=>n.no===String(i+1).padStart(2,'0')),'全局编号 01–20 连�
 ok(new Set(N.map(n=>n.no)).size===20,'全局编号唯一无重复');
 ok(N.every(n=>M.NODEMAP[n.id]===n),'NODEMAP 与 NODES 同源');
 
-// 2. 主线视图：9 站，编号沿用全局（跳号）
+// 2. 主线索引与导览路线：站点全部来自 NODES，编号稳定不随路线重排
 const MAIN=M.MAIN;
-ok(MAIN.length===9,'主线视图 9 站');
-const globalNos=MAIN.map(id=>M.NODEMAP[id].no);
-ok(globalNos.join(',')==='01,02,05,12,14,16,17,19,20','主线编号沿用全局并跳号：'+globalNos.join(','));
-ok(MAIN.every(id=>M.NODEMAP[id]),'主线每一站都能在 NODES 中找到（无孤儿节点）');
-
-// 3. 导览路线：站点全部来自 NODES，编号稳定不随路线重排
+ok(MAIN.length===9,'主线索引 9 站保留（旧时间轴对照）');
 const routes=M.ROUTES;
 ok(routes.south.length===14,'南线导览 14 站');
 ok(routes.north.length===12,'北线导览 12 站');
@@ -75,16 +70,30 @@ M.tourGo(northIdx);
 ok(d.getElementById('tourStep').textContent.indexOf('全局 '+M.NODEMAP['hejiang'].no)>=0,
   '导览进度显示全局编号：'+d.getElementById('tourStep').textContent);
 
-// 4. 时间轴渲染：9 张卡片，编号=全局号，点击联动信息卡编号
-const cards=d.querySelectorAll('.tlNode');
-ok(cards.length===9,'时间轴渲染 9 张卡片');
-ok([...d.querySelectorAll('.tlNode .n')].map(x=>x.textContent).join(',')===globalNos.join(','),
-  '时间轴卡片编号与全局编号一致');
-ok(cards[0].title.indexOf('全局节点 01')>=0,'卡片提示说明全局编号');
-cards[2].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-ok(M.state.sel===MAIN[2],'点时间轴卡片选中对应站点');
-ok(d.getElementById('infoNo').textContent===M.NODEMAP[MAIN[2]].no,
-  '信息卡同步显示该站全局编号 '+d.getElementById('infoNo').textContent);
+// 3. 全链分叉图：20 站全部上树，五组虚线框，连线与分支正确
+const tnodes=[...d.querySelectorAll('.tnode')];
+ok(tnodes.length===20,'分叉图渲染 20 个节点，实际 '+tnodes.length);
+ok(new Set(tnodes.map(g=>g.getAttribute('data-node'))).size===20,'分叉图节点与 NODES 一一同源不重复');
+const treeNos=tnodes.map(g=>g.querySelector('.tno').textContent).sort();
+ok(treeNos.join(',')===N.map(n=>n.no).join(','),'分叉图编号与全局 01–20 完全一致');
+ok(d.querySelectorAll('.tgroup').length===5,'虚线分组框 5 个，实际 '+d.querySelectorAll('.tgroup').length);
+const lbs=[...d.querySelectorAll('.tgroupLb')].map(t=>t.textContent).join('|');
+ok(/外江/.test(lbs)&&/出流域/.test(lbs)&&/北线/.test(lbs)&&/南线/.test(lbs)&&/汇合/.test(lbs),'分组标签齐全：'+lbs);
+ok(d.querySelectorAll('.tnode.out').length===2,'出流域两站（蒲阳河/毗河）虚线样式，实际 '+d.querySelectorAll('.tnode.out').length);
+ok(d.querySelectorAll('.tnode.merge').length===3,'汇合站三处金色样式，实际 '+d.querySelectorAll('.tnode.merge').length);
+ok(d.querySelectorAll('.tedge').length===22,'连线 22 条（含江安河虚线支流），实际 '+d.querySelectorAll('.tedge').length);
+ok(d.querySelectorAll('.tedge.feed').length===1,'江安河支流虚线 1 条');
+ok(d.querySelector('.tedge.feed')&&d.querySelector('.tedge.feed').getAttribute('d').indexOf('L')>=0,'支流连线为折线路径');
+ok(!!d.querySelector('#treeWrap svg'),'分叉图 SVG 挂载于 treeWrap');
+
+// 4. 分叉图交互：点节点联动信息卡与沙盘，高亮唯一
+const target=d.querySelector('.tnode[data-node="songxian"]');
+target.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ok(M.state.sel==='songxian','点分叉图节点选中对应站点');
+ok(d.getElementById('infoNo').textContent==='14','信息卡同步显示全局编号 14，实际 '+d.getElementById('infoNo').textContent);
+ok(d.querySelectorAll('.tnode.on').length===1&&d.querySelector('.tnode.on').getAttribute('data-node')==='songxian','高亮唯一且落在送仙桥');
+M.selectNode('pihe');
+ok(d.querySelector('.tnode.on').getAttribute('data-node')==='pihe','速览/沙盘选择也回写分叉图高亮');
 
 // 5. 速览下拉：20 项，文本带全局编号，选择联动
 const opts=d.querySelectorAll('#nodePick option');
@@ -97,13 +106,56 @@ sel.value='pihe';sel.dispatchEvent(new w.Event('change',{bubbles:true}));
 ok(M.state.sel==='pihe','速览选择可跳到支流站');
 ok(d.getElementById('infoNo').textContent===M.NODEMAP['pihe'].no,'支流站信息卡编号同步（09）');
 
-// 6. 页面说明文案：三套视图层级讲清楚
+// 6. 页面说明文案与新布局结构
 const note=d.querySelector('.viewNote');
 ok(!!note&&/01–20/.test(note.textContent),'页面含编号说明段');
-ok(/9 站/.test(note.textContent)&&/14 \/ 12 站/.test(note.textContent)&&/20 站/.test(note.textContent),
-  '说明段覆盖 9 / 14·12 / 20 三层视图');
-ok(/主线 9 站/.test(d.querySelector('.journeyCard .sectionHead b').textContent),'时间轴标题标明主线 9 站');
+ok(/20 站全部画出/.test(note.textContent)&&/14 \/ 12 站/.test(note.textContent),'说明段覆盖分叉图 20 站与导览 14/12 站');
+ok(/五组/.test(note.textContent),'说明段点明五组虚线框');
+ok(/全链分叉图 · 20 站/.test(d.querySelector('.treeCard .sectionHead b').textContent),'分叉图标题标明 20 站');
 ok(/20 站（全局编号）/.test(d.querySelector('label[for="nodePick"]').textContent),'速览标签标明 20 站全局编号');
+
+console.log('===== 岷江页 · 布局改版 =====');
+// 7. 目录入口只保留左下角悬浮；工具栏注释与页头/页脚链接删除
+const links=[...d.querySelectorAll('a')].filter(a=>/作品目录/.test(a.textContent));
+ok(links.length===0,'「← 作品目录」链接全部移除，实际残留 '+links.length);
+ok(!!d.getElementById('backhome'),'左下角悬浮「← 目录」保留');
+ok(!d.querySelector('.toolbar')&&!d.querySelector('.backlink')&&!d.querySelector('.help'),'旧工具栏与注释整体移除');
+ok(!/水分开，绕城一圈，又回来/.test(d.body.textContent),'「水分开绕一圈又回来」注释已删除');
+
+// 8. 左右布局：沙盘占主 + 右栏两卡
+ok(!!d.querySelector('.workbench'),'新双栏布局 workbench 存在');
+const stageEl=d.getElementById('stage'),sideCol=d.querySelector('.sideCol');
+ok(!!stageEl&&!!sideCol,'沙盘与右栏并存');
+ok(stageEl.parentElement.classList.contains('workbench'),'沙盘在左栏（workbench 直接子级）');
+ok(sideCol.children.length===2,'右栏两张卡片（追踪一滴水 / 顺着水走一遍）');
+ok(!!sideCol.querySelector('.tourCard')&&!!sideCol.querySelector('.sideInfo'),'右栏为导览卡+信息卡');
+ok(!!sideCol.querySelector('#tourPlay')&&!!sideCol.querySelector('#nodePick'),'导览按钮与速览下拉随卡入右栏');
+ok(d.querySelector('.sideInfo .jiKicker')&&/当前节点/.test(d.querySelector('.sideInfo .jiKicker').textContent),'「03 顺着水走一遍」信息卡在右栏');
+
+// 9. 沙盘悬浮面板：视角/开关/水流按钮入图
+ok(!!d.getElementById('ovPanel'),'「02 换个角度看」悬浮面板在沙盘上');
+ok(d.querySelectorAll('#ovPanel [data-view]').length===3,'视角预设 3 键入面板');
+ok(d.querySelectorAll('#ovPanel .toggle input').length===5,'5 个显示开关入面板');
+ok(!!d.getElementById('pause')&&!!d.getElementById('resetView')&&!!d.getElementById('fsToggle'),'暂停/重置视角/全屏按钮在沙盘面板内');
+const fold=d.getElementById('ovFold');
+fold.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ok(d.getElementById('ovPanel').classList.contains('folded'),'面板可收起');
+fold.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ok(!d.getElementById('ovPanel').classList.contains('folded'),'面板可再展开');
+
+// 10. 四条走向说明入沙盘：点按跳该线第一站
+const bo=[...d.querySelectorAll('.boItem')];
+ok(bo.length===4,'沙盘内 4 条走向说明，实际 '+bo.length);
+ok(bo.every(el=>el.getAttribute('data-go')),'每条说明带跳转目标');
+ok(d.querySelector('.boItem[data-go="juma"]')&&d.querySelector('.boItem[data-go="baitiao"]')&&d.querySelector('.boItem[data-go="puyang"]')&&d.querySelector('.boItem[data-go="waijiang"]'),'四条目标为南/北/出流域/外江首站');
+bo[1].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+ok(M.state.sel==='juma','点「南线」说明跳到走马河');
+ok(!d.querySelector('.branchRow')&&!d.querySelector('.timeline'),'旧 branchRow 标签行已从页面移除');
+
+// 11. 既有联动回归：导览推进→沙盘与分叉图同步
+M.state.route='south';M.tourGo(3);
+ok(M.state.sel===routes.south[3],'导览第 4 站选中正确');
+ok(d.querySelector('.tnode.on').getAttribute('data-node')===routes.south[3],'分叉图高亮跟随导览');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);
