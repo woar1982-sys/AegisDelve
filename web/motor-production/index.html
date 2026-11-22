@@ -38,6 +38,9 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 #hint{position:absolute;right:12px;top:10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:6px;pointer-events:none}
 .stn{cursor:pointer}.stn circle{transition:stroke-width .15s}.stn:hover circle{stroke-width:2.5}
 .stn.sel circle{stroke-width:2.5;fill:currentColor}.stn.sel text{fill:#fff}
+/* 当前产线标签随整线取景同比放大，便于一眼看出选中工位在哪条线 */
+.stn.line-focus text{font-size:11.5px;font-weight:700}
+.line-lbl.line-focus text{font-size:15.5px}
 .line-lbl{cursor:pointer}.line-lbl:hover text{fill:var(--teal-dark)}
 .zone-lbl{cursor:pointer}.zone-lbl:hover text{fill:var(--teal-dark)}
 #panel{position:static;max-height:330px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 17px;overflow-y:auto}
@@ -176,7 +179,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
   <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
 </section>
 </main>
-<footer>驱动电机制造工艺与产线布局 · v1.2 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
+<footer>驱动电机制造工艺与产线布局 · v1.3 · 2026　/　分开还是共线，拆到工序这一层才看得清</footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <script>
 /* ===== 工艺数据（工位世界坐标 + 专业文案） ===== */
@@ -277,7 +280,7 @@ ARROWS.forEach(function(a){var p1=P(a[0],a[1]),p2=P(a[2],a[3]);
  gArrow.appendChild(el('path',{d:d,fill:'none',stroke:'#8a9a90','stroke-width':1.4,'stroke-dasharray':'5,4','marker-end':'url(#ar)'}));});
 
 /* 产线 + 工位 */
-var stMap={};
+var stMap={},lineLblMap={};
 LINES.forEach(function(l){
  (l.closed?l.path.concat([l.path[0]]):l.path).forEach(function(p,i,arr){if(i)band(arr[i-1],p,0.8);});
  l.st.forEach(function(s){
@@ -288,11 +291,12 @@ LINES.forEach(function(l){
   g.appendChild(el('circle',{cx:top[0],cy:top[1]-13,r:9.5,fill:'#fff',stroke:l.color,'stroke-width':1.3}));
   var t=el('text',{x:top[0],y:top[1]-9.5,'text-anchor':'middle','font-size':9.5,'font-weight':600,fill:l.color});
   t.textContent=s[0];g.appendChild(t);
-  g.addEventListener('click',function(){if(dragMoved)return;tSyncM(s[0]);selectStation(g);showStation(l,s);});
+  g.addEventListener('click',function(){if(dragMoved)return;tSyncM(s[0]);selectStation(g);showStation(l,s,'line');});
   gEq.appendChild(g);stMap[s[0]]=g;});
  var p0=l.st[0],s0=P(p0[1],p0[2],3.4),g2=el('g',{'class':'line-lbl'});
  var t2=el('text',{x:s0[0],y:s0[1]-10,'text-anchor':'middle','font-size':13,'font-weight':600,fill:l.color});
  t2.textContent=l.no+' '+l.name;g2.appendChild(t2);gLbl.appendChild(g2);
+ lineLblMap[l.id]=g2;
  g2.addEventListener('click',function(){if(dragMoved)return;focusLine(l);showLine(l);});});
 
 /* 工件流动 */
@@ -374,7 +378,13 @@ cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endP
 
 /* ===== 信息面板 ===== */
 var panel=document.getElementById('panel'),pTitle=document.getElementById('pTitle'),pTag=document.getElementById('pTag'),pBody=document.getElementById('pBody'),pChips=document.getElementById('pChips');
-function clearSel(){Object.keys(stMap).forEach(function(k){stMap[k].classList.remove('sel');});}
+function clearSel(){Object.keys(stMap).forEach(function(k){stMap[k].classList.remove('sel');stMap[k].classList.remove('line-focus');});
+ Object.keys(lineLblMap).forEach(function(k){lineLblMap[k].classList.remove('line-focus');});}
+function clearLineFocus(){Object.keys(stMap).forEach(function(k){stMap[k].classList.remove('line-focus');});
+ Object.keys(lineLblMap).forEach(function(k){lineLblMap[k].classList.remove('line-focus');});}
+function markLine(l){clearLineFocus();
+ l.st.forEach(function(s){if(stMap[s[0]])stMap[s[0]].classList.add('line-focus');});
+ if(lineLblMap[l.id])lineLblMap[l.id].classList.add('line-focus');}
 function selectStation(g){clearSel();g.classList.add('sel');}
 function rowDic(rows){return rows.map(function(r){return '<div class="row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');}
 function chipList(l,cur){
@@ -382,16 +392,16 @@ function chipList(l,cur){
  l.st.forEach(function(s){
   var b=document.createElement('button');b.type='button';b.textContent=s[0]+' '+s[3];
   if(cur===s[0])b.classList.add('on');
-  b.addEventListener('click',function(){selectStation(stMap[s[0]]);showStation(l,s);});
+  b.addEventListener('click',function(){selectStation(stMap[s[0]]);showStation(l,s,'line');});
   pChips.appendChild(b);});}
-function showLine(l){panel.hidden=false;
+function showLine(l){panel.hidden=false;markLine(l);
  pTitle.textContent=l.no+' '+l.name;pTag.textContent='产线介绍 · '+l.st.length+' 个工位';
  pBody.innerHTML='<p>'+l.desc+'</p>';chipList(l,null);pChips.scrollIntoView&&0;}
-function showStation(l,s){panel.hidden=false;
+function showStation(l,s,cam){panel.hidden=false;markLine(l);
  pTitle.textContent=s[0]+' · '+s[3];pTag.textContent=l.name;
  pBody.innerHTML=rowDic([['设备',s[4]],['要点',s[5]],['质检',s[6]]])+(DEMO[s[0]]?'<p class="demo-hint">▶ 本工位过程演示已在右侧固定画布展开</p>':'');chipList(l,s[0]);
  panel.scrollTop=0;
- if(DEMO[s[0]])demoShow(l,s);else demoHide();
+ if(DEMO[s[0]])demoShow(l,s,cam);else demoHide();
  if(tIdx<0)mPreview(l,s);}
 /* 自由浏览时状态卡常驻 */
 function mPreview(l,s){
@@ -422,7 +432,7 @@ function mDrawInto(g,p,idx){
  if(p['合装']){g.appendChild(el('circle',{cx:62,cy:39,r:6,fill:'#9fd6bf',stroke:'#0f6e56','stroke-width':1}));}
  if(p['合格']){g.appendChild(el('circle',{cx:106,cy:60,r:8,fill:'#e1f5ee',stroke:'#0f6e56','stroke-width':1.2}));g.appendChild(el('path',{d:'M102 60 L105 63 L110 57',fill:'none',stroke:'#0f6e56','stroke-width':1.7}));}
 }
-function showZone(zid){var z=ZONES[zid];panel.hidden=false;
+function showZone(zid){var z=ZONES[zid];panel.hidden=false;clearSel();
  pTitle.textContent=z.name;pTag.textContent='分区介绍';
  pBody.innerHTML='<p>'+z.desc+'</p>';
  pChips.innerHTML='';
@@ -1144,7 +1154,7 @@ function demoHatch(g,x,y,w,h){
  var sw=el('rect',{x:x,y:y,width:w,height:14,fill:'#1d9e75',opacity:.22});
  var an=el('animate',{attributeName:'y',values:y+';'+(y+h-14)+';'+y,dur:'3.4s',repeatCount:'indefinite'});sw.appendChild(an);
  g.appendChild(sw);}
-function demoShow(l,s){
+function demoShow(l,s,cam){
  demoHide();
  var d=DEMO[s[0]];if(!d)return;
  var sc=SC[d[0]];if(!sc)return;
@@ -1153,7 +1163,8 @@ function demoShow(l,s){
  sc.f(g,d);beatAlign(g,d[0]);
  var ct=el('text',{x:22,y:H-11,'font-size':10.5,fill:'#0f6e56','font-weight':600});ct.textContent=d[2];g.appendChild(ct);
  figB.appendChild(g);
- animateVB(focusBox([[s[1],s[2]]],110));
+ /* 手动点工位：把整条产线完整放进画布，只轻放大到线级别；跟单巡游仍逐站跟随 */
+ animateVB(cam==='line'?focusBox(l.st.map(function(x){return[x[1],x[2]];}),58):focusBox([[s[1],s[2]]],110));
 }
 
 /* ===== 巡游：范围随导航选择（全厂全线 / 单线），站点由 LINES 动态生成 ===== */
@@ -1354,7 +1365,7 @@ function balShow(lid,activeId){
 window.__BAL__={stats:balStats,show:balShow,ctOf:ctOf};
 (function(){
  var _ss=showStation,_sl=showLine,_sts=setTourScope;
- showStation=function(l,s){_ss(l,s);balShow(l.id,s[0]);};
+ showStation=function(l,s,cam){_ss(l,s,cam);balShow(l.id,s[0]);};
  showLine=function(l){_sl(l);balShow(l.id,null);};
  setTourScope=function(scope){_sts(scope);balShow(scope==='all'?LINES[0].id:scope,null);};
  window.__TOUR__.setScope=setTourScope;

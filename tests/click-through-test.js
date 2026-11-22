@@ -54,6 +54,23 @@ async function testPage(rel, label, expectFirst) {
   ok(fig.childNodes.length > 0 && !!fig.querySelector('text'), '右侧固定图示 figB 已绘制过程演示');
   ok(doc.getElementById('pBody').textContent.indexOf('右侧固定画布展开') >= 0, '面板提示右侧图示已展开');
 
+  /* 1b. 电机页：手动点击按整条产线取景，而不是怼到单个立方体 */
+  if (label.indexOf('电机') >= 0) {
+    const line = P.LINES.filter(l => l.st.some(s => s[0] === sid))[0];
+    await new Promise(r => setTimeout(r, 520));
+    const v = P.getVB();
+    const proj = s => [(s[1] - s[2]) * 20, (s[1] + s[2]) * 10 - 3.6 * 16];
+    const inside = line.st.every(s => {
+      const p = proj(s);
+      return p[0] >= v.x && p[0] <= v.x + v.w && p[1] >= v.y && p[1] <= v.y + v.h;
+    });
+    ok(inside, '整条产线完整入画，可看清选中工位在线上的位置');
+    ok(v.w > 400 && v.w < 700, '镜头轻放大到产线级，不再放大单工位（viewBox 宽 ' + v.w.toFixed(0) + '）');
+    ok(doc.querySelectorAll('.stn.line-focus').length === line.st.length,
+       '该线全部工位标签同比放大高亮（' + line.st.length + ' 个）');
+    ok(!!doc.querySelector('.line-lbl.line-focus'), '产线名标签同步放大高亮');
+  }
+
   /* 2. 拖拽不应误触工位：移动超过阈值后，随后的 click 被 dragMoved 拦下 */
   P.demoHide(); panel.hidden = true;
   pointer(w, 'pointerdown', g, 400, 300);
@@ -66,6 +83,10 @@ async function testPage(rel, label, expectFirst) {
   /* 3. 巡游仍按代码路径正常绘制，且点击可随时接管 */
   T.enter(); T.go(1);
   ok(fig.childNodes.length > 0, '巡游第 2 站自动出演示（原路径不受影响）');
+  if (label.indexOf('电机') >= 0) {
+    await new Promise(r => setTimeout(r, 520));
+    ok(P.getVB().w < 420, '巡游仍逐站跟随，取景比手动点选更近（viewBox 宽 ' + P.getVB().w.toFixed(0) + '）');
+  }
   T.stop();
   pointer(w, 'pointerdown', g, 400, 300);
   pointer(w, 'pointerup', g, 400, 300);
