@@ -13,14 +13,50 @@ const d=w.document;
 ok(d.title.includes('主生产计划')&&d.title.includes('物料需求'),'标题含 MPS 与 MRP');
 ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/mps-mrp/"]'),'canonical 指向新页');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
-['hierarchy','mps','engine','line','pitfalls','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
+['hierarchy','mps','engine','line','benchmark','pitfalls','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
 ok(d.querySelectorAll('svg.mapsvg').length===5,'五张主图（体系/围栏/运算/链路/BOM），实际 mapsvg '+d.querySelectorAll('svg.mapsvg').length);
 ok(d.querySelectorAll('svg').length>=5,'SVG 图示总数 ≥5，实际 '+d.querySelectorAll('svg').length);
 const txt=d.body.textContent.replace(/\s+/g,'');
 ['S&OP','时间围栏','粗能力','毛需求','净需求','提前期','低层码','MRP 紧张症','工位'].forEach(k=>{
   ok(txt.indexOf(k.replace(/\s/g,''))>=0,'正文含关键概念 '+k);
 });
-ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本号');
+ok(d.querySelector('footer').textContent.includes('v1.1'),'页脚有可见版本号 v1.1');
+
+console.log('== 双 Tab：概念主线 / 计算可选 ==');
+const tabs=[].slice.call(d.querySelectorAll('#engineTabs .tab'));
+ok(tabs.length===2,'MRP 节有 2 个 Tab，实际 '+tabs.length);
+ok(tabs[0].getAttribute('data-tab')==='method'&&tabs[0].classList.contains('on'),'默认选中「方法与步骤」');
+ok(tabs[1].getAttribute('data-tab')==='calc'&&!tabs[1].classList.contains('on'),'「展开计算」默认未选中');
+ok(d.getElementById('tab-method').classList.contains('on'),'默认显示方法面板');
+ok(!d.getElementById('tab-calc').classList.contains('on'),'计算面板默认隐藏');
+ok(!!d.querySelector('#tab-method .panel'),'方法面板有内容区块');
+const methodText=d.getElementById('tab-method').textContent.replace(/\s+/g,'');
+['毛需求从哪来','可用库存怎么算','净需求逐周滚动','批量与提前期一起定','落地五步','清主数据','定口径','滚动运算','下发执行','闭环回报'].forEach(k=>{
+  ok(methodText.indexOf(k)>=0,'方法面板含描述性步骤 '+k);
+});
+ok(methodText.indexOf('√')<0&&methodText.indexOf('ceil(')<0,'方法面板不放数学公式，公式留在计算 Tab');
+ok(!!d.querySelector('#tab-calc .calc-wrap')&&!!d.querySelector('#tab-calc #mrpTable'),'参数与展开表位于计算 Tab 内');
+ok(!!d.querySelector('#tab-calc .fml'),'批量公式位于计算 Tab 内');
+ok(!d.querySelector('#tab-method #mrpTable'),'方法 Tab 内没有计算表');
+tabs[1].dispatchEvent(new w.Event('click',{bubbles:true}));
+ok(d.getElementById('tab-calc').classList.contains('on')&&!d.getElementById('tab-method').classList.contains('on'),'点击切到计算 Tab');
+ok(tabs[1].classList.contains('on')&&!tabs[0].classList.contains('on'),'Tab 按钮高亮同步切换');
+tabs[0].dispatchEvent(new w.Event('click',{bubbles:true}));
+ok(d.getElementById('tab-method').classList.contains('on')&&!d.getElementById('tab-calc').classList.contains('on'),'点击切回方法 Tab');
+ok(typeof w.__MRP__.switchTab==='function','暴露 switchTab 钩子');
+
+console.log('== 行业标杆做法 ==');
+const bm=d.getElementById('benchmark');
+ok(!!bm,'存在行业做法章节');
+ok(bm.textContent.includes('平准化')&&bm.textContent.includes('稳定节拍'),'含丰田平准化与节拍');
+ok(bm.textContent.includes('延迟差异化')&&bm.textContent.includes('模块化 BOM'),'含延迟差异化与模块化 BOM');
+ok(bm.textContent.includes('S&OP')&&bm.textContent.includes('时间围栏'),'含计划分层与时间围栏');
+ok(bm.textContent.includes('完美订单履行率'),'含 SCOR 绩效反向校验');
+ok(bm.textContent.includes('日滚动')&&bm.textContent.includes('执行实时回写'),'含日滚动闭环');
+ok(bm.querySelectorAll('.icard').length===6,'行业做法共 6 张卡，实际 '+bm.querySelectorAll('.icard').length);
+ok(!!d.querySelector('.hd nav a[href="#benchmark"]'),'导航含行业做法入口');
+const bmSecs=[].slice.call(d.querySelectorAll('.sec-h .no')).map(x=>x.textContent.trim());
+ok(bmSecs.join(',')==='01,02,03,04,05,06,07','七节编号连续：'+bmSecs.join(','));
 
 console.log('== 默认 MRP 计算 ==');
 ok(w.__MRP__&&typeof w.__MRP__.calc==='function','暴露 __MRP__ 测试钩子');

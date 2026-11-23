@@ -48,6 +48,21 @@ main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
 .fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:14px}
 .fml .eq{font:15px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);margin:4px 0}
 .fml .ex{font-size:12px;color:var(--dim)}
+.tabs{display:flex;gap:6px;margin:16px 0 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{font-size:13px;border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 16px;border-radius:8px 8px 0 0;margin-bottom:-1px}
+.tab:hover{color:var(--teal)}
+.tab.on{background:var(--paper);border-color:var(--line);border-bottom-color:var(--paper);color:var(--teal);font-weight:500}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.tabpane h3{font-size:16px;font-weight:500;margin:0 0 10px}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .sn{flex:0 0 40px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--teal)}
+.step .sb{font-size:12.5px;color:var(--muted)}
+.step .sb b{color:var(--ink);font-weight:500}
+.steps-ol{margin:0;padding-left:22px;font-size:12.5px;color:var(--muted)}
+.steps-ol li{margin:7px 0}
+.steps-ol b{color:var(--ink);font-weight:500}
 .calc-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
 .calcpane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .calcpane h3{font-size:15px;font-weight:500;margin:0 0 12px}
@@ -94,6 +109,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
       <a href="#mps">MPS</a>
       <a href="#engine">MRP 运算</a>
       <a href="#line">接产线</a>
+      <a href="#benchmark">行业做法</a>
       <a href="#pitfalls">误区</a>
       <a href="#source">口径</a>
     </nav>
@@ -107,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     <p class="sub">供应链分类里已有的三页把预测、库存、采购讲透了，但 MPS 与 MRP 只作为名词出现。这一页把它们落地：四层计划体系、时间围栏、净需求展开与提前期偏置，并把结果与站内四缸发动机产线的节拍接起来。</p>
     <p class="sub"><b>一句话：MPS 决定「做什么、什么时候做」，MRP 回答「要什么料、什么时候到」——中间隔着一张 BOM 和一本库存账。</b></p>
     <div class="meta">
-      <span>零依赖单文件</span><span>图示全部自绘 SVG</span><span>参数可改的 MRP 展开示例</span><span>接站内四缸产线</span><span>v1.0</span>
+      <span>零依赖单文件</span><span>图示全部自绘 SVG</span><span>参数可改的 MRP 展开示例</span><span>接站内四缸产线</span><span>v1.1</span>
     </div>
   </section>
 
@@ -216,8 +232,8 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
   </section>
 
   <section class="sec" id="engine">
-    <div class="sec-h"><span class="no">03</span><h2>MRP 运算引擎 · 四步算出计划订单</h2><span class="hint">下面参数可以直接改，表格与图会重算</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
-    <p class="lead">MRP 的输入是 MPS、BOM 和库存台账，输出是「计划订单下达」。中间只有四步，但每一步都有人为口径——参数改一下，结果就完全不一样。</p>
+    <div class="sec-h"><span class="no">03</span><h2>MRP 运算 · 方法、策略与步骤</h2><span class="hint">重点是口径与做法；逐周计算在「展开计算」Tab</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">MRP 的输入是 MPS、BOM 和库存台账，输出是「计划订单下达」。中间只有四步，但每步的口径怎么定，比公式本身更决定结果。</p>
     <div class="panel" style="padding:10px">
       <svg class="mapsvg" viewBox="0 0 1400 236" role="img" aria-label="MRP 四步运算：毛需求、扣减库存与在途得净需求、批量规则、提前期偏置为计划订单下达">
         <rect x="0" y="0" width="1400" height="236" fill="#ffffff"/>
@@ -249,12 +265,39 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
           <text x="1240" y="124" font-size="11.5" fill="#5f5e5a" text-anchor="middle">提前 L 周 → 下单时间</text>
         </g>
         <rect x="30" y="166" width="1340" height="46" rx="8" fill="#f4f6f2" stroke="#d5dfd5" stroke-width="0.7"/>
-        <text x="50" y="194" font-size="13" fill="#183e3b">净需求 NR(t) = max( 0, 毛需求 GR(t) + 安全库存 SS − 上期预计可用库存 PAB(t−1) − 计划接收 SR(t) )</text>
-        <text x="50" y="222" font-size="11.5" fill="#88938a">计划订单下达 POR(t) = 计划订单接收 PORc(t+L)：接收日往前推一个提前期，才是真正该下单的日子。</text>
+        <text x="50" y="194" font-size="13" fill="#183e3b">四步的关键不是算术，而是口径：BOM 用量含不含损耗、库存账准不准、提前期怎么定、批量按什么取整。</text>
+        <text x="50" y="222" font-size="11.5" fill="#88938a">下面先用描述性语言讲清方法与步骤；公式与逐周展开表放在「展开计算」Tab。</text>
       </svg>
     </div>
 
-    <div class="calc-wrap" style="margin-top:14px">
+    <div class="tabs" id="engineTabs">
+      <button type="button" class="tab on" data-tab="method">方法与步骤</button>
+      <button type="button" class="tab" data-tab="calc">展开计算（可选）</button>
+    </div>
+
+    <div class="tabpane on" id="tab-method">
+      <div class="panel">
+        <h3>四步方法 · 每步的口径比公式重要</h3>
+        <div class="step"><div class="sn">01</div><div class="sb"><b>毛需求从哪来：</b>用 MPS 的成品数量乘 BOM 用量。要先说清用量是制造 BOM 的净用量还是含损耗的毛用量、替代料怎么折算；共用件按低层码合并后一次算清，否则上层先扣库存会导致下层重复计算。</div></div>
+        <div class="step"><div class="sn">02</div><div class="sb"><b>可用库存怎么算：</b>现有库存加上已下达但还没到的计划接收。库存账要排除冻结品、待检品和不合格品；在途只算确定会到的订单，不能把预测收货当在途，否则缺口会被系统性低估。</div></div>
+        <div class="step"><div class="sn">03</div><div class="sb"><b>净需求逐周滚动：</b>拿本周毛需求减去上期留下的可用库存和在途，不足的部分才补，并按安全库存策略兜底。关键在「上期」——必须逐周滚动，每期都用固定期初库存重算是典型错误。安全库存是应对波动的缓冲，不是补货批量。</div></div>
+        <div class="step"><div class="sn">04</div><div class="sb"><b>批量与提前期一起定：</b>净需求先按批量规则取整成计划订单接收，再按提前期往前移，才是真正该下单的日期。批量由物料特性决定——对齐包装容器、最小起订量或订货与持有成本的平衡；提前期要用实际交期的移动平均加波动，不用采购口头报的「大概两周」。</div></div>
+        <div class="tip"><b>顺序不能反：</b>先把主数据清干净，再谈算法。BOM 不准、库存账不实的情况下，算得再快也是把错误放大。</div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3>落地五步 · 从准备到闭环</h3>
+        <ol class="steps-ol">
+          <li><b>清主数据：</b>BOM 用量与层级、库存台账、在途订单逐项核对，工程 BOM 与制造 BOM 分开维护。</li>
+          <li><b>定口径：</b>安全库存策略、提前期取值、批量规则、时间围栏——这些口径一旦定下就别每周改。</li>
+          <li><b>滚动运算：</b>按周或按日跑 MRP；冻结区内不因系统建议而改单，只处理真实需求变化。</li>
+          <li><b>下发执行：</b>采购拿计划订单下达，车间拿派工单；同一张订单不要在两套系统里重复下单。</li>
+          <li><b>闭环回报：</b>收货、完工、报废、替代料回写库存账，下一轮运算才有可信输入。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tab-calc">
+    <div class="calc-wrap" style="margin-top:0">
       <div class="calcpane">
         <h3>参数输入 · 改完自动重算</h3>
         <label for="pInit">期初库存</label><input id="pInit" type="number" min="0" value="60">
@@ -298,6 +341,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
       <div class="ex">口径说明：LFL 库存最干净但订单多；FOQ 便于包装/容器取整；EOQ 平衡订货与持有成本；POQ 适合需求相对平稳的品类。示例中的 EOQ 用当前毛需求年化估算，仅用于展示算法差异。</div>
     </div>
     <div class="note"><b>别只看表格：</b>净需求为零不等于不缺料——如果提前期是 2 周，第 3 周的需求必须在第 1 周就下单。表中「计划订单下达」那一行已经把提前期扣掉了，那才是采购与车间真正拿到的指令。</div>
+    </div>
   </section>
 
   <section class="sec" id="line">
@@ -381,8 +425,22 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     </div>
   </section>
 
+  <section class="sec" id="benchmark">
+    <div class="sec-h"><span class="no">05</span><h2>行业标杆做法 · 别人怎么把计划做稳</h2><span class="hint">公开可查的实践逻辑，不是内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">工具都是同一套，差别在流程纪律和产品设计。下面五条是不同行业公开讲得最多的做法——它们共同解决的是同一件事：让 MPS 稳定、让 MRP 的输入可信。</p>
+    <div class="g2" style="margin-top:12px">
+      <div class="icard"><div class="tag">LEAN / 丰田</div><h3>平准化 + 稳定节拍</h3><p>在 MPS 层把品种和数量波动摊平（平准化），产线节拍保持稳定，物料用看板按消耗拉动。<b>节拍一乱，MRP 算出的下单日就失去意义</b>。适合品种多但需求相对可预测、供应链响应快的场景。</p></div>
+      <div class="icard"><div class="tag">MODULARITY / 戴尔</div><h3>延迟差异化 + 模块化 BOM</h3><p>通用件先按预测做，差异配置等订单来了再完成；BOM 做成模块化，通用层用 MRP 推、差异层按订单拉。<b>把预测点后移</b>，成品库存下降，通用件的预测反而更准。前提是产品设计可模块化。</p></div>
+      <div class="icard"><div class="tag">PROCESS / 华为式计划分层</div><h3>S&amp;OP 先对齐，再往下拆</h3><p>需求与产能在 S&amp;OP 层先对齐，再往下拆 MPS、MRP；变更走评审而不是销售直接插单。<b>核心是时间围栏有评审机制兜底</b>，否则冻结期只是纸面规定。需要跨部门流程与统一数据。</p></div>
+      <div class="icard"><div class="tag">STANDARD / ASCM SCOR</div><h3>时间围栏 + 绩效反向校验</h3><p>用时间围栏约束变更，用完美订单履行率、预测准确率、库存天数等指标反向校验计划质量。<b>没有指标闭环，MRP 就只是每天跑一次算术</b>。指标要落到责任部门才有意义。</p></div>
+      <div class="icard"><div class="tag">DIGITAL / 日滚动闭环</div><h3>执行实时回写，计划日滚动</h3><p>收货、完工、报废、替代料实时回写库存账，MRP 从月度跑一次变成日滚动。<b>输入数据的新鲜度决定输出可用性</b>；需要 MES / WMS 与计划系统打通，否则滚动越快错误传播越快。</p></div>
+      <div class="icard"><div class="tag">COMMON / 共同规律</div><h3>先稳计划，再谈算法</h3><p>五条做法落到同一句话：<b>先把需求波动挡在计划层之外，再让库存账真实反映现场</b>。算法只在输入可信时才创造价值——这也是为什么主数据治理永远排在项目第一位。</p></div>
+    </div>
+    <div class="tip"><b>选型提示：</b>这些做法不是都要上。产品可模块化就先做延迟差异化；插单频繁就先把时间围栏和评审立起来；数据不实时就先做执行回写。先解决自己最痛的那一条。</div>
+  </section>
+
   <section class="sec" id="pitfalls">
-    <div class="sec-h"><span class="no">05</span><h2>常见误区 · 为什么 MRP 上线了还是乱</h2><span class="hint">这六条比公式本身更容易决定成败</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">06</span><h2>常见误区 · 为什么 MRP 上线了还是乱</h2><span class="hint">这六条比公式本身更容易决定成败</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <div class="g2" style="margin-top:12px">
       <div class="icard"><div class="tag"><span class="pri hi">高</span> 计划纪律</div><h3>MPS 频繁改单</h3><p>时间围栏形同虚设，采购刚下单就改型号，结果是<b>在途与呆滞同时上涨</b>。先守冻结期，再谈柔性。</p></div>
       <div class="icard"><div class="tag"><span class="pri hi">高</span> 主数据</div><h3>BOM 不准</h3><p>工程 BOM 与制造 BOM 混用，用量、损耗、替代料没维护。<b>MRP 的输入错一位，输出全错</b>。</p></div>
@@ -394,17 +452,18 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
   </section>
 
   <section class="sec" id="source">
-    <div class="sec-h"><span class="no">06</span><h2>口径与来源</h2></div>
+    <div class="sec-h"><span class="no">07</span><h2>口径与来源</h2></div>
     <div class="panel" style="font-size:13px">
       <p style="margin:0 0 10px"><b style="color:var(--teal)">术语口径：</b>MPS、MRP、毛需求、净需求、计划订单下达、低层码、时间围栏均采用 APICS / ASCM 的通行定义；不同软件的字段名（如 PORc、Scheduled Receipts）可能有差异，本页用通用中文名并括注英文缩写。</p>
       <p style="margin:0 0 10px"><b style="color:var(--teal)">算法边界：</b>示例按单层 MRP 逻辑计算，未展开多层 BOM 的逐级扣减，也未考虑替代料、损耗率与产能约束；它用于讲清算法结构，不能替代实际 ERP 系统的运算结果。</p>
       <p style="margin:0 0 10px"><b style="color:var(--teal)">与站内页的关系：</b><a href="/scm-resources/">模型资源地图 w21</a> 提供 EOQ / 动态批量的公式卡与出处；本页负责把这些公式放进完整的 MPS → MRP 流程里。<a href="/scm-framework/">领域框架总览 w24</a> 把本页放在 Transform 格。</p>
-      <p style="margin:0"><b style="color:var(--teal)">数字说明：</b>周产 240 台、节拍 200 秒、BOM 用量均为演示口径；站内产线页的 CT 与 ATT 已声明为示意值，两者不互相校验，仅说明换算关系与衔接位置。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">数字说明：</b>周产 240 台、节拍 200 秒、BOM 用量均为演示口径；站内产线页的 CT 与 ATT 已声明为示意值，两者不互相校验，仅说明换算关系与衔接位置。</p>
+      <p style="margin:0"><b style="color:var(--teal)">行业做法边界：</b>05 节归纳的是公开可查的管理实践逻辑，不引用任何企业的内部计划数据或专有流程；具体落地效果取决于产品结构、需求特征与组织成熟度，不能照搬。</p>
     </div>
   </section>
 </main>
 
-<footer>供应链管理 · 主生产计划 MPS 与物料需求 MRP · v1.0 · 2026　/　把公式放到流程里，再把流程落到工位上　·　<a href="/">← 作品目录</a></footer>
+<footer>供应链管理 · 主生产计划 MPS 与物料需求 MRP · v1.1 · 2026　/　概念与方法是主线，计算是可选展开　·　<a href="/">← 作品目录</a></footer>
 
 <script>
 (function(){
@@ -572,7 +631,17 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
   var bs=document.querySelectorAll('.btnrow button');
   for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].id==='btn'+k);
  }
+ function switchTab(name){
+  var tabs=document.querySelectorAll('#engineTabs .tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i].getAttribute('data-tab')===name);
+  var panes=document.querySelectorAll('#engine .tabpane');
+  for(var j=0;j<panes.length;j++)panes[j].classList.toggle('on',panes[j].id==='tab-'+name);
+ }
  function bind(){
+  var tabs=document.querySelectorAll('#engineTabs .tab');
+  for(var t=0;t<tabs.length;t++){
+   tabs[t].addEventListener('click',function(){switchTab(this.getAttribute('data-tab'));});
+  }
   var ids=['pInit','pSS','pLT','pRule','pQ','pPOQ','pGR','pSR'];
   for(var i=0;i<ids.length;i++){
    var e=$(ids[i]);
@@ -600,6 +669,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
   setParam:function(k,v){params[k]=v;render();},
   preset:setPreset,
   setPreset:setPreset,
+  switchTab:switchTab,
   render:render,
   parseSR:parseSR
  };
