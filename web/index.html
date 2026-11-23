@@ -347,7 +347,7 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>25</i></span>
+<span class="chip on" data-f="all">全部目录 <i>26</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
@@ -355,7 +355,7 @@
 <span class="chip" data-f="chip">半导体 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>02</i></span>
 <span class="chip" data-f="fuel">燃油汽车 <i>02</i></span>
-<span class="chip" data-f="supply">供应链管理 <i>05</i></span>
+<span class="chip" data-f="supply">供应链管理 <i>06</i></span>
 <span class="chip" data-f="water">中国地理 <i>04</i></span>
 </div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
@@ -887,7 +887,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-supply"><span class="no">08</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">05 ENTRY</span></div>
+        <div class="cat-band" id="cat-supply"><span class="no">08</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">06 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="supply" href="/scm-framework/" data-w="w24">
         <div class="work-cover" style="background:#eef4f2">
@@ -952,6 +952,50 @@
           <p class="lead" data-edit="w25.lead">从 S&amp;OP 到 MPS、MRP 再到车间排程，把四层计划体系拆开，用一张可改参数的展开表算清净需求与下单时间。</p>
           <p class="story" data-edit="w25.story">时间围栏决定哪些还能改，BOM 决定要什么料，库存账决定还缺多少，提前期决定什么时候下单。这页把四步写成了一张能动手改的表：期初库存、安全库存、批量规则和六周毛需求都能改，表格和图立刻重算；最后把结果接到站内四缸发动机产线，从周产 240 台推到工位节拍。</p>
           <div class="work-foot"><span class="seed" data-edit="w25.seed">源于 · 三页里只有名词的那块缺口</span><span class="go">进入落地 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="supply" href="/logistics-distribution/" data-w="w26">
+        <div class="work-cover" style="background:#f5f8f4">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="工厂仓经区域配送中心到前置仓的三层物流网络，点卡片进入物流网络与仓储配送页">
+            <rect width="300" height="220" fill="#f5f8f4"/>
+            <g font-family="sans-serif">
+              <rect x="14" y="14" width="272" height="26" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="1"/>
+              <text x="150" y="31" font-size="9.5" fill="#004d4b" text-anchor="middle" font-weight="700">工厂仓 → RDC 区域配送 → 前置仓 → 客户</text>
+              <g>
+                <rect x="18" y="86" width="56" height="60" rx="7" fill="#eaf3de" stroke="#3b6d11" stroke-width="1"/>
+                <text x="46" y="112" font-size="9" fill="#173404" text-anchor="middle" font-weight="700">工厂仓</text>
+                <text x="46" y="128" font-size="7.5" fill="#3b6d11" text-anchor="middle">FG</text>
+              </g>
+              <path d="M78 116 L112 116" stroke="#007d7b" stroke-width="1.4" marker-end="url(#a26)"/>
+              <g>
+                <rect x="116" y="72" width="68" height="88" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+                <text x="150" y="100" font-size="9" fill="#042c53" text-anchor="middle" font-weight="700">RDC</text>
+                <text x="150" y="116" font-size="7.5" fill="#185fa5" text-anchor="middle">区域配送中心</text>
+                <text x="150" y="134" font-size="7.5" fill="#185fa5" text-anchor="middle">分拨 · 分拣</text>
+              </g>
+              <path d="M188 116 L218 116" stroke="#007d7b" stroke-width="1.4" marker-end="url(#a26)"/>
+              <g>
+                <rect x="222" y="86" width="56" height="60" rx="7" fill="#e1f5ee" stroke="#007d7b" stroke-width="1"/>
+                <text x="250" y="112" font-size="9" fill="#004d4b" text-anchor="middle" font-weight="700">前置仓</text>
+                <text x="250" y="128" font-size="7.5" fill="#007d7b" text-anchor="middle">末端</text>
+              </g>
+              <path d="M46 152 C120 196 220 196 250 156" stroke="#993c1d" stroke-width="1" stroke-dasharray="4 3" fill="none" marker-end="url(#r26)"/>
+              <text x="150" y="192" font-size="7.5" fill="#993c1d" text-anchor="middle">逆向回收沿原链回卷</text>
+              <text x="20" y="212" font-size="8.5" fill="#88938a" letter-spacing="1">SCOR · FULFILL · NETWORK PLANNING</text>
+              <defs>
+                <marker id="a26" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#007d7b"/></marker>
+                <marker id="r26" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#993c1d"/></marker>
+              </defs>
+            </g>
+          </svg>
+          <span class="cat" data-edit="w26.cat" style="color:#0c447c;border:1px solid #9fc4e6;background:#e9f2fb">供应链管理 · 履约物流</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w26.meta">No.26 · Fulfill / Logistics</div>
+          <h3 data-edit="w26.title">货怎么动起来：仓网、仓储与配送的那半壁江山</h3>
+          <p class="lead" data-edit="w26.lead">从工厂成品仓到区域配送中心再到前置仓，讲清仓网为什么要分层、库存怎么落位、配送怎么跑；重心法与节约法收在可选展开里。</p>
+          <p class="story" data-edit="w26.story">这一页补的是供应链版图里 Fulfill 那格——三页读书笔记里"物流"只被顺带提到，运输、仓储、配送都没有独立章节。主线用描述性语言讲网络结构、规划六步、行业做法和常见误区；只有少数人会看的重心法选址与配送路径计算，放进了可选的展开页签。最后接上站内的 MPS/MRP 页与两条产线，把"计划—制造—履约"三段串成一条链。</p>
+          <div class="work-foot"><span class="seed" data-edit="w26.seed">源于 · 物流规划是我的专业主场</span><span class="go">进入物流 →</span></div>
         </div>
       </a>
           <a class="work" data-cat="supply" href="/scm-resources/" data-w="w21">
@@ -1313,7 +1357,7 @@ var AegisOrder=(function(){
       chip:['w7'],
       ev:['w10','w11'],
       fuel:['w13','w14'],
-      supply:['w24','w25','w21','w12','w20'],
+      supply:['w24','w25','w26','w21','w12','w20'],
       water:['w3','w5','w6']
     }
   };

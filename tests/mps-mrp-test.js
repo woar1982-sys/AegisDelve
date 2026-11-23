@@ -146,8 +146,9 @@ if(card){
  const edits=card.querySelectorAll('[data-edit^="w25."]');
  ok(edits.length>=4,'w25 卡片含 '+edits.length+' 个可编辑字段');
 }
-ok(hd.querySelector('[data-f=supply] i').textContent==='05','供应链分类计数 05');
-ok(hd.querySelector('#cat-supply .num').textContent.trim()==='05 ENTRY','cat-band 显示 05 ENTRY');
+const supplyCount=hd.querySelectorAll('.work[data-cat=supply]').length;
+ok(parseInt(hd.querySelector('[data-f=supply] i').textContent,10)===supplyCount,'供应链分类计数与实际卡片数一致（'+supplyCount+'）');
+ok(hd.querySelector('#cat-supply .num').textContent.trim().indexOf(String(supplyCount).padStart(2,'0'))>=0,'cat-band 计数与卡片数一致');
 ok(hd.querySelector('[data-f=all] i').textContent===String(hd.querySelectorAll('.catalog .work').length),'全部目录计数与实际卡片数一致');
 const om=hd.documentElement.textContent.match(/supply:\[([^\]]+)\]/);
 ok(!!om&&om[1].indexOf("'w25'")>=0,'顺序引擎 supply 数组含 w25：'+(om&&om[1]));
@@ -156,7 +157,7 @@ if(order){
  ok(order[0]==='w24'&&order[1]==='w25','框架页在前、MPS/MRP 紧随其后');
 }
 const works=[].slice.call(hd.querySelectorAll('.work[data-cat=supply]'));
-ok(works.length===5,'供应链共 5 张卡片，实际 '+works.length);
+ok(works.length===supplyCount,'供应链卡片数与分类计数一致，实际 '+works.length);
 ok(works[1]===card||works[1].getAttribute('data-w')==='w25','w25 在 DOM 中排第二位');
 
 console.log('\n通过 '+pass+' 项，失败 '+fail+' 项');
