@@ -27,9 +27,9 @@ ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本
 console.log('== 定位与结构形态 ==');
 const posText=d.getElementById('position').textContent.replace(/\s+/g,'');
 ['战略层','战术层','执行层'].forEach(k=>ok(posText.indexOf(k)>=0,'定位节含决策层次 '+k));
-ok(posText.indexOf('w30')>=0,'定位节标注本页 w30');
-ok(posText.indexOf('w12')>=0&&posText.indexOf('w20')>=0,'定位节关联 w12/w20 理论来源');
-ok(posText.indexOf('w26')>=0,'定位节声明与 w26 分工');
+ok(posText.indexOf('本页·战略网络')>=0,'定位节标注本页战略网络');
+ok(posText.indexOf('五本书')>=0&&posText.indexOf('读书地图')>=0,'定位节关联五本书/读书地图理论来源');
+ok(posText.indexOf('物流网络')>=0,'定位节声明与物流网络分工');
 const stText=d.getElementById('structure').textContent.replace(/\s+/g,'');
 ['集中式','分散式','延迟差异化'].forEach(k=>ok(stText.indexOf(k)>=0,'结构形态节含 '+k));
 ok(stText.indexOf('资产轻重')>=0&&stText.indexOf('复杂度')>=0,'结构形态节含资产与复杂度概念');
@@ -88,9 +88,9 @@ ok(d.getElementById('pitfalls').textContent.indexOf('组织架构')>=0,'误区�
 ok(d.getElementById('benchmark').textContent.indexOf('复杂度')>=0,'行业做法关联复杂度');
 
 console.log('== 接站内 ==');
-ok(d.getElementById('link').textContent.indexOf('w12')>=0,'关联五本书 w12');
-ok(d.getElementById('link').textContent.indexOf('w25')>=0,'关联 MPS/MRP w25');
-ok(d.getElementById('link').textContent.indexOf('w29')>=0,'关联风险韧性 w29');
+ok(d.getElementById('link').textContent.indexOf('五本书')>=0,'关联五本书');
+ok(d.getElementById('link').textContent.indexOf('MPS/MRP')>=0,'关联 MPS/MRP');
+ok(d.getElementById('link').textContent.indexOf('风险韧性')>=0,'关联风险韧性');
 ok(d.querySelector('#link a[href="/scm-framework/"]')!==null,'链接框架页');
 
 console.log('== 首页挂载 ==');

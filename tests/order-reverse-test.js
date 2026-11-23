@@ -24,8 +24,8 @@ ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本
 console.log('== 主干六流程归位 ==');
 const posText=d.getElementById('position').textContent.replace(/\s+/g,'');
 ['Plan','Order','Source','Transform','Fulfill','Return'].forEach(k=>ok(posText.indexOf(k)>=0,'定位节含 SCOR 流程 '+k));
-ok(posText.indexOf('本页w28')>=0,'定位节标注本页补 Order / Return');
-ok(posText.indexOf('框架页')>=0||posText.indexOf('w24')>=0,'定位节关联框架页');
+ok(posText.indexOf('本页·履约逆向')>=0,'定位节标注本页补 Order / Return');
+ok(posText.indexOf('框架页')>=0,'定位节关联框架页');
 
 console.log('== 双 Tab：方法主线 / 计算可选 ==');
 const tabs=[].slice.call(d.querySelectorAll('#methodTabs .tab'));
@@ -104,9 +104,9 @@ ok(d.getElementById('pitfalls').textContent.indexOf('逆向')>=0,'误区覆盖�
 ok(d.getElementById('benchmark').textContent.indexOf('ATP')>=0,'行业做法关联承诺口径');
 
 console.log('== 接站内 ==');
-ok(d.getElementById('link').textContent.indexOf('w25')>=0,'关联 MPS/MRP w25');
-ok(d.getElementById('link').textContent.indexOf('w26')>=0,'关联物流 w26');
-ok(d.getElementById('link').textContent.indexOf('w27')>=0,'关联包装 w27');
+ok(d.getElementById('link').textContent.indexOf('MPS/MRP')>=0,'关联 MPS/MRP');
+ok(d.getElementById('link').textContent.indexOf('物流网络')>=0,'关联物流网络');
+ok(d.getElementById('link').textContent.indexOf('包装单元化')>=0,'关联包装单元化');
 ok(d.querySelector('#link a[href="/scm-framework/"]')!==null,'链接框架页');
 
 console.log('== 首页挂载 ==');

@@ -81,7 +81,7 @@ ok(rows.some(r=>r.innerHTML.indexOf('/risk-resilience/')>=0),'风险韧性已挂
 ok(rows.some(r=>r.innerHTML.indexOf('/supply-network-design/')>=0),'战略网络设计已挂 w30 链接');
 const rt=d.getElementById('roadmap').textContent;
 ok(rt.includes('MPS')&&rt.includes('物流')&&rt.includes('包装')&&rt.includes('逆向')&&rt.includes('韧性'),'路线图含五大补页方向');
-ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById('source').textContent.includes('w22'),'口径节声明 SCOR 骨架与 w22 边界');
+ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById('source').textContent.includes('材料选型'),'口径节声明 SCOR 骨架与材料选型边界');
 
 /* 首页挂载 */
 console.log('== 首页挂载 ==');

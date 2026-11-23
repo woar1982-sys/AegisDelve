@@ -27,7 +27,7 @@ ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本
 console.log('== 定位与风险地图 ==');
 const posText=d.getElementById('position').textContent.replace(/\s+/g,'');
 ['Plan','Order','Source','Transform','Fulfill','Return'].forEach(k=>ok(posText.indexOf(k)>=0,'定位节含 SCOR 流程 '+k));
-ok(posText.indexOf('w29')>=0,'定位节标注本页 w29');
+ok(posText.indexOf('本页·风险韧性')>=0,'定位节标注本页风险韧性');
 ok(posText.indexOf('横切')>=0,'定位节声明横切属性');
 const mapText=d.getElementById('riskmap').textContent.replace(/\s+/g,'');
 ['供应中断','运营故障','需求波动','物流受阻','外部事件','合规与信息'].forEach(k=>ok(mapText.indexOf(k)>=0,'风险地图含风险源 '+k));
@@ -91,9 +91,9 @@ ok(d.getElementById('pitfalls').textContent.indexOf('库存')>=0,'误区覆盖�
 ok(d.getElementById('benchmark').textContent.indexOf('可见性')>=0,'行业做法关联可见性');
 
 console.log('== 接站内 ==');
-ok(d.getElementById('link').textContent.indexOf('w21')>=0,'关联资源地图 w21');
-ok(d.getElementById('link').textContent.indexOf('w25')>=0,'关联 MPS/MRP w25');
-ok(d.getElementById('link').textContent.indexOf('w28')>=0,'关联履约逆向 w28');
+ok(d.getElementById('link').textContent.indexOf('资源地图')>=0,'关联资源地图');
+ok(d.getElementById('link').textContent.indexOf('MPS/MRP')>=0,'关联 MPS/MRP');
+ok(d.getElementById('link').textContent.indexOf('履约逆向')>=0,'关联履约逆向');
 ok(d.querySelector('#link a[href="/scm-framework/"]')!==null,'链接框架页');
 
 console.log('== 首页挂载 ==');
