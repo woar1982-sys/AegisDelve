@@ -12,7 +12,7 @@ const w=load('web/scm-framework/index.html');
 w.Element.prototype.scrollIntoView=function(){};
 const d=w.document;
 ok(d.title.includes('领域框架总览'),'标题含页面名');
-['overview','domains','pages','roadmap','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
+['overview','domains','pages','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
 ok(w.__SCF__&&typeof w.__SCF__.render==='function','暴露 __SCF__ 测试钩子');
 
 /* 领域数据：10 块、状态分布、SCOR 六流程映射 */
@@ -43,7 +43,7 @@ ok(gotos.indexOf('d-4')>=0&&gotos.indexOf('d-5')>=0,'Transform/Fulfill 指向生
 /* SVG 状态色：绿/琥珀/灰虚线都要出现 */
 const svg=d.querySelector('#overview svg');
 ok(svg&&svg.innerHTML.includes('#3b6d11'),'SVG 有已覆盖绿');
-ok(svg&&svg.innerHTML.includes('#854f0b'),'SVG 有部分覆盖琥珀');
+ok(svg&&!svg.textContent.includes('已覆盖')&&!svg.textContent.includes('待建'),'总览图无覆盖状态字样');
 ok(svg&&!svg.innerHTML.includes('stroke-dasharray'),'SVG 主干六格已无灰虚线待建框');
 ok(svg&&svg.innerHTML.includes('#534ab7'),'SVG 有统筹层紫');
 ok(svg&&svg.getAttribute('viewBox')==='0 0 1400 700','总览图 viewBox 固定');
@@ -54,34 +54,21 @@ w.Element.prototype.scrollIntoView=function(){scrolled++;};
 nodes[0].dispatchEvent(new w.Event('click',{bubbles:true}));
 ok(scrolled>=1,'点总览节点触发 scrollIntoView');
 
-/* 筛选 chip */
-const chips=[].slice.call(d.querySelectorAll('.fchip'));
-ok(chips.length===4,'筛选 4 档，实际 '+chips.length);
+/* 领域卡：无开发态标记，十块一次列全 */
+ok(d.querySelectorAll('.fchip').length===0,'覆盖状态筛选器已移除');
+ok(!d.getElementById('dcnt'),'覆盖计数文案已移除');
 function cards(){return [].slice.call(d.querySelectorAll('.dcard'));}
-ok(cards().length===10,'默认渲染 10 块领域卡，实际 '+cards().length);
-const chipGap=d.querySelector('.fchip[data-f=gap]');
-chipGap.dispatchEvent(new w.Event('click',{bubbles:true}));
-ok(cards().length===0,'筛选 gap 后渲染 0 块（无待建），实际 '+cards().length);
-d.querySelector('.fchip[data-f=full]').dispatchEvent(new w.Event('click',{bubbles:true}));
-ok(cards().length===10&&cards().every(c=>c.getAttribute('data-state')==='full'),'full 筛选 10 块全为已覆盖');
-d.querySelector('.fchip[data-f=all]').dispatchEvent(new w.Event('click',{bubbles:true}));
-ok(cards().length===10,'恢复全部 10 块');
-ok(d.getElementById('dcnt').textContent.includes('待建 0'),'计数文案含待建 0');
+ok(cards().length===10,'渲染 10 块领域卡，实际 '+cards().length);
+ok(d.querySelectorAll('.dcard .st').length===0,'领域卡无覆盖状态徽章');
+ok(!d.querySelector('.dcard .gapnote'),'领域卡无「缺口」标注');
+ok(!!d.querySelector('.dcard .tip'),'保留阅读提示块');
 
-/* 三页归位 + 路线图 */
+/* 参考资料 */
 const pcs=[].slice.call(d.querySelectorAll('#pages .pcard'));
-ok(pcs.length===4,'三页归位 4 张卡（含本页），实际 '+pcs.length);
+ok(pcs.length===4,'参考资料 4 张卡（含本页），实际 '+pcs.length);
 const links=pcs.map(p=>p.querySelector('a.go').getAttribute('href'));
-ok(links.includes('/supply-chain/')&&links.includes('/supply-chain-reading-map/')&&links.includes('/scm-resources/'),'三张已有页链接齐全');
-const rows=[].slice.call(d.querySelectorAll('#roadmap table.rt tbody tr'));
-ok(rows.length===6,'路线图 6 条建议，实际 '+rows.length);
-ok(rows.filter(r=>r.querySelector('.pri.done')).length===6,'六项建议全部标为已完成');
-ok(rows.filter(r=>r.querySelector('.pri.p2')).length===0,'无剩余待建建议');
-ok(rows.some(r=>r.innerHTML.indexOf('/risk-resilience/')>=0),'风险韧性已挂 w29 链接');
-ok(rows.some(r=>r.innerHTML.indexOf('/supply-network-design/')>=0),'战略网络设计已挂 w30 链接');
-const rt=d.getElementById('roadmap').textContent;
-ok(rt.includes('MPS')&&rt.includes('物流')&&rt.includes('包装')&&rt.includes('逆向')&&rt.includes('韧性'),'路线图含五大补页方向');
-ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById('source').textContent.includes('材料选型'),'口径节声明 SCOR 骨架与材料选型边界');
+ok(links.includes('/supply-chain/')&&links.includes('/supply-chain-reading-map/')&&links.includes('/scm-resources/'),'三份参考资料链接齐全');
+ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById('source').textContent.includes('材料选型')&&!d.getElementById('source').textContent.includes('覆盖判断'),'口径节保留来源与边界、去掉覆盖判断记录');
 
 /* 首页挂载 */
 console.log('== 首页挂载 ==');

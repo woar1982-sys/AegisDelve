@@ -20,7 +20,7 @@ const txt=d.body.textContent.replace(/\s+/g,'');
 ['S&OP','时间围栏','粗能力','毛需求','净需求','提前期','低层码','MRP 紧张症','工位'].forEach(k=>{
   ok(txt.indexOf(k.replace(/\s/g,''))>=0,'正文含关键概念 '+k);
 });
-ok(d.querySelector('footer').textContent.includes('v1.1'),'页脚有可见版本号 v1.1');
+ok(!/v\\d+\\.\\d+/.test(d.querySelector('footer').textContent),'页脚无开发版本号');
 
 console.log('== 双 Tab：概念主线 / 计算可选 ==');
 const tabs=[].slice.call(d.querySelectorAll('#engineTabs .tab'));

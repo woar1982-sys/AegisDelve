@@ -22,7 +22,7 @@ const txt=d.body.textContent.replace(/\s+/g,'');
 ['风险','韧性','业务连续性','中断','冗余','可见性','柔性','恢复','压力测试','单点','业务影响分析','恢复时间'].forEach(k=>{
   ok(txt.indexOf(k)>=0,'正文含关键概念 '+k);
 });
-ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本号 v1.0');
+ok(!/v\\d+\\.\\d+/.test(d.querySelector('footer').textContent),'页脚无开发版本号');
 
 console.log('== 定位与风险地图 ==');
 const posText=d.getElementById('position').textContent.replace(/\s+/g,'');

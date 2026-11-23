@@ -22,7 +22,7 @@ const txt=d.body.textContent.replace(/\s+/g,'');
 ['战略','网络设计','集中','分散','延迟差异化','资产','复杂度','选址','产能','压力测试','前端防杂','后端减重'].forEach(k=>{
   ok(txt.indexOf(k)>=0,'正文含关键概念 '+k);
 });
-ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本号 v1.0');
+ok(!/v\\d+\\.\\d+/.test(d.querySelector('footer').textContent),'页脚无开发版本号');
 
 console.log('== 定位与结构形态 ==');
 const posText=d.getElementById('position').textContent.replace(/\s+/g,'');

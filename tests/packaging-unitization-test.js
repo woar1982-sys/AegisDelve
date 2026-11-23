@@ -19,7 +19,7 @@ const txt=d.body.textContent.replace(/\s+/g,'');
 ['单元化','尺寸链','装载率','周转箱','托盘','一次性','循环容器','回本','全成本','看板'].forEach(k=>{
   ok(txt.indexOf(k.replace(/\s/g,''))>=0,'正文含关键概念 '+k);
 });
-ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本号 v1.0');
+ok(!/v\\d+\\.\\d+/.test(d.querySelector('footer').textContent),'页脚无开发版本号');
 
 console.log('== 与 w22 边界 ==');
 ok(d.getElementById('position').textContent.includes('不重复材料知识'),'定位节声明不重复材料知识');

@@ -19,7 +19,7 @@ const txt=d.body.textContent.replace(/\s+/g,'');
 ['ATP','CTP','订单承诺','履约','逆向物流','退货','回收','ATP','分级','RMA','净回收价值'].forEach(k=>{
   ok(txt.indexOf(k.replace(/\s/g,''))>=0,'正文含关键概念 '+k);
 });
-ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本号 v1.0');
+ok(!/v\\d+\\.\\d+/.test(d.querySelector('footer').textContent),'页脚无开发版本号');
 
 console.log('== 主干六流程归位 ==');
 const posText=d.getElementById('position').textContent.replace(/\s+/g,'');

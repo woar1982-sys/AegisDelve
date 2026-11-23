@@ -19,7 +19,7 @@ const txt=d.body.textContent.replace(/\s+/g,'');
 ['SCOR DS','Fulfill','工厂成品仓','区域配送中心','前置仓','重心法','节约法','越库','Milk Run','装载率','逆向物流'].forEach(k=>{
   ok(txt.indexOf(k.replace(/\s/g,''))>=0,'正文含关键概念 '+k);
 });
-ok(d.querySelector('footer').textContent.includes('v1.0'),'页脚有可见版本号 v1.0');
+ok(!/v\\d+\\.\\d+/.test(d.querySelector('footer').textContent),'页脚无开发版本号');
 
 console.log('== 双 Tab：方法主线 / 计算可选 ==');
 const tabs=[].slice.call(d.querySelectorAll('#methodTabs .tab'));
