@@ -347,7 +347,7 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>29</i></span>
+<span class="chip on" data-f="all">全部目录 <i>30</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
@@ -355,7 +355,7 @@
 <span class="chip" data-f="chip">半导体 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>02</i></span>
 <span class="chip" data-f="fuel">燃油汽车 <i>02</i></span>
-<span class="chip" data-f="supply">供应链管理 <i>09</i></span>
+<span class="chip" data-f="supply">供应链管理 <i>10</i></span>
 <span class="chip" data-f="water">中国地理 <i>04</i></span>
 </div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
@@ -887,7 +887,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-supply"><span class="no">09</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">09 ENTRY</span></div>
+        <div class="cat-band" id="cat-supply"><span class="no">10</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">10 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="supply" href="/scm-framework/" data-w="w24">
         <div class="work-cover" style="background:#eef4f2">
@@ -1121,6 +1121,43 @@
           <p class="lead" data-edit="w29.lead">从风险源到韧性能力，讲清中断应对、业务影响分析、恢复目标与预案演练；冗余投入与缓冲库存的计算放在可选展开里。</p>
           <p class="story" data-edit="w29.story">效率最优的链条往往最脆。主线用描述性语言讲清六类风险源、可见性/冗余/柔性/恢复四种能力、韧性规划六步、行业做法与常见误区；中断损失权衡与缓冲库存测算收进可选展开。补上框架页三条横切里最后一块偏薄的区域。</p>
           <div class="work-foot"><span class="seed" data-edit="w29.seed">源于 · 看得早、切得动、回得快</span><span class="go">进入韧性 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="supply" href="/supply-network-design/" data-w="w30">
+        <div class="work-cover" style="background:#f3f0f8">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="中央节点连接四个区域节点的网络结构图，点卡片进入供应链战略与网络设计页">
+            <rect width="300" height="220" fill="#f3f0f8"/>
+            <g font-family="sans-serif">
+              <rect x="14" y="12" width="272" height="26" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+              <text x="150" y="29" font-size="9.5" fill="#26215c" text-anchor="middle" font-weight="700">战略 → 结构 → 产能 → 库位</text>
+              <g stroke="#a9a0d8" stroke-width="1.1" fill="none">
+                <line x1="146" y1="94" x2="56" y2="126"/><line x1="154" y1="94" x2="244" y2="126"/>
+                <line x1="150" y1="100" x2="100" y2="146"/><line x1="150" y1="100" x2="200" y2="146"/>
+              </g>
+              <circle cx="150" cy="88" r="26" fill="#eeedfe" stroke="#534ab7" stroke-width="1.6"/>
+              <text x="150" y="85" font-size="8" fill="#26215c" text-anchor="middle" font-weight="700">中央</text>
+              <text x="150" y="97" font-size="8" fill="#534ab7" text-anchor="middle">工厂/仓</text>
+              <g fill="#eaf3de" stroke="#3b6d11" stroke-width="0.9">
+                <rect x="28" y="124" width="56" height="24" rx="5"/><rect x="216" y="124" width="56" height="24" rx="5"/>
+                <rect x="72" y="144" width="56" height="24" rx="5"/><rect x="172" y="144" width="56" height="24" rx="5"/>
+              </g>
+              <g font-size="7.5" fill="#3b6d11" text-anchor="middle">
+                <text x="56" y="140">北区</text><text x="244" y="140">东区</text>
+                <text x="100" y="160">南区</text><text x="200" y="160">西区</text>
+              </g>
+              <rect x="20" y="180" width="260" height="18" rx="4" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.7"/>
+              <text x="150" y="192" font-size="7.5" fill="#185fa5" text-anchor="middle">先看结构，再谈选址与算法</text>
+              <text x="20" y="212" font-size="8" fill="#88938a" letter-spacing="1">NETWORK DESIGN · COMPLEXITY · TOTAL COST</text>
+            </g>
+          </svg>
+          <span class="cat" data-edit="w30.cat" style="color:#534ab7;border:1px solid #c9c4ec;background:#eeedfe">供应链管理 · 战略网络</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w30.meta">No.30 · Strategy / Network Design</div>
+          <h3 data-edit="w30.title">供应链的骨架怎么搭：战略与网络设计</h3>
+          <p class="lead" data-edit="w30.lead">厂放哪、仓设几层、产能多重、资产轻重、复杂度控在哪——顶层结构决定后面几年的成本上限与服务能力。</p>
+          <p class="story" data-edit="w30.story">主线用描述性语言讲清三层决策体系、集中/分散/延迟差异化三种结构、网络设计七步、行业做法与误区；结构总成本对比与节点数曲线收进可选展开。补上框架页十块领域里最后一块「部分覆盖」，与 w26 的操作层仓网明确分工。</p>
+          <div class="work-foot"><span class="seed" data-edit="w30.seed">源于 · 结构决定上限</span><span class="go">进入网络 →</span></div>
         </div>
       </a>
           <a class="work" data-cat="supply" href="/scm-resources/" data-w="w21">
@@ -1482,7 +1519,7 @@ var AegisOrder=(function(){
       chip:['w7'],
       ev:['w10','w11'],
       fuel:['w13','w14'],
-      supply:['w24','w25','w26','w27','w28','w29','w21','w12','w20'],
+      supply:['w24','w25','w26','w27','w28','w29','w30','w21','w12','w20'],
       water:['w3','w5','w6']
     }
   };

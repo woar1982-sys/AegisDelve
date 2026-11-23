@@ -19,8 +19,8 @@ ok(w.__SCF__&&typeof w.__SCF__.render==='function','暴露 __SCF__ 测试钩子'
 const DM=w.__SCF__.DOMAINS;
 ok(DM.length===10,'领域卡 10 块，实际 '+DM.length);
 const byState=s=>DM.filter(x=>x.state===s).length;
-ok(byState('full')===9,'已覆盖 9 块（主干与横切补齐后），实际 '+byState('full'));
-ok(byState('part')===1,'部分覆盖 1 块，实际 '+byState('part'));
+ok(byState('full')===10,'已覆盖 10 块（十块领域全齐），实际 '+byState('full'));
+ok(byState('part')===0,'部分覆盖 0 块，实际 '+byState('part'));
 ok(byState('gap')===0,'待建 0 块（主干六格已补齐），实际 '+byState('gap'));
 ok(DM.map(x=>x.id).join()==='d-1,d-2,d-3,d-4,d-5,d-6,d-7,d-8,d-9,d-10','领域编号 d-1..d-10 连续');
 ['MPS / MRP','物流','包装','逆向'].forEach(k=>{
@@ -32,12 +32,13 @@ ok(DM.map(x=>x.id).join()==='d-1,d-2,d-3,d-4,d-5,d-6,d-7,d-8,d-9,d-10','领域�
   ok(x&&x.state==='full'&&x.links.length>0,'补页领域 '+id+' 标为已覆盖且挂了链接');
 });
 
-/* 总览图：6 流程 + 3 横切，共 9 个可点节点，目标都存在 */
+/* 总览图：统筹层 + 6 流程 + 3 横切，共 10 个可点节点，目标都存在 */
 const nodes=[].slice.call(d.querySelectorAll('#overview .nd[data-goto]'));
-ok(nodes.length===9,'总览图 9 个可点节点，实际 '+nodes.length);
+ok(nodes.length===10,'总览图 10 个可点节点，实际 '+nodes.length);
 const gotos=nodes.map(n=>n.getAttribute('data-goto'));
 ok(gotos.every(id=>!!d.getElementById(id)),'所有总览节点都有对应领域卡：'+gotos.join(','));
-ok(gotos[0]==='d-2','Plan 计划指向 d-2 预测计划库存（非 d-1）');
+ok(gotos[0]==='d-1','统筹层指向 d-1 战略与网络设计');
+ok(gotos[1]==='d-2','Plan 计划指向 d-2 预测计划库存（非 d-3）');
 ok(gotos.indexOf('d-4')>=0&&gotos.indexOf('d-5')>=0,'Transform/Fulfill 指向生产与物流缺口');
 /* SVG 状态色：绿/琥珀/灰虚线都要出现 */
 const svg=d.querySelector('#overview svg');
@@ -62,7 +63,7 @@ const chipGap=d.querySelector('.fchip[data-f=gap]');
 chipGap.dispatchEvent(new w.Event('click',{bubbles:true}));
 ok(cards().length===0,'筛选 gap 后渲染 0 块（无待建），实际 '+cards().length);
 d.querySelector('.fchip[data-f=full]').dispatchEvent(new w.Event('click',{bubbles:true}));
-ok(cards().length===9&&cards().every(c=>c.getAttribute('data-state')==='full'),'full 筛选 9 块全为已覆盖');
+ok(cards().length===10&&cards().every(c=>c.getAttribute('data-state')==='full'),'full 筛选 10 块全为已覆盖');
 d.querySelector('.fchip[data-f=all]').dispatchEvent(new w.Event('click',{bubbles:true}));
 ok(cards().length===10,'恢复全部 10 块');
 ok(d.getElementById('dcnt').textContent.includes('待建 0'),'计数文案含待建 0');
@@ -73,10 +74,11 @@ ok(pcs.length===4,'三页归位 4 张卡（含本页），实际 '+pcs.length);
 const links=pcs.map(p=>p.querySelector('a.go').getAttribute('href'));
 ok(links.includes('/supply-chain/')&&links.includes('/supply-chain-reading-map/')&&links.includes('/scm-resources/'),'三张已有页链接齐全');
 const rows=[].slice.call(d.querySelectorAll('#roadmap table.rt tbody tr'));
-ok(rows.length===5,'路线图 5 条建议，实际 '+rows.length);
-ok(rows.filter(r=>r.querySelector('.pri.done')).length===5,'五项建议全部标为已完成');
+ok(rows.length===6,'路线图 6 条建议，实际 '+rows.length);
+ok(rows.filter(r=>r.querySelector('.pri.done')).length===6,'六项建议全部标为已完成');
 ok(rows.filter(r=>r.querySelector('.pri.p2')).length===0,'无剩余待建建议');
-ok(rows.some(r=>r.innerHTML.indexOf('/risk-resilience/')>=0),'P2 风险韧性已挂 w29 链接');
+ok(rows.some(r=>r.innerHTML.indexOf('/risk-resilience/')>=0),'风险韧性已挂 w29 链接');
+ok(rows.some(r=>r.innerHTML.indexOf('/supply-network-design/')>=0),'战略网络设计已挂 w30 链接');
 const rt=d.getElementById('roadmap').textContent;
 ok(rt.includes('MPS')&&rt.includes('物流')&&rt.includes('包装')&&rt.includes('逆向')&&rt.includes('韧性'),'路线图含五大补页方向');
 ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById('source').textContent.includes('w22'),'口径节声明 SCOR 骨架与 w22 边界');

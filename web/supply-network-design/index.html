@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>供应链战略与网络设计 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/supply-network-design/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--purple:#534ab7;--purplebg:#eeedfe;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);max-width:1100px;margin:8px 0}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .meta span{font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px;max-width:1300px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
+.note b{color:var(--amber)}
+.tip{background:var(--tealbg);border-left:3px solid var(--teal);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#155e5c}
+.tip b{color:var(--teal)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.icard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.icard .tag{font:11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--teal)}
+.icard h3{font-size:16px;font-weight:500;margin:7px 0}
+.icard p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.icard b{color:var(--ink);font-weight:500}
+.tabs{display:flex;gap:6px;margin:16px 0 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{font-size:13px;border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 16px;border-radius:8px 8px 0 0;margin-bottom:-1px}
+.tab:hover{color:var(--teal)}
+.tab.on{background:var(--paper);border-color:var(--line);border-bottom-color:var(--paper);color:var(--teal);font-weight:500}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.tabpane h3{font-size:16px;font-weight:500;margin:0 0 10px}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .sn{flex:0 0 40px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--teal)}
+.step .sb{font-size:12.5px;color:var(--muted)}
+.step .sb b{color:var(--ink);font-weight:500}
+.calc-wrap{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}
+.calcpane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.calcpane h3{font-size:15px;font-weight:500;margin:0 0 12px}
+.calcpane label{display:block;font-size:12px;color:var(--muted);margin:9px 0 3px}
+.calcpane input,.calcpane select{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.calcpane .hintline{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5}
+.calcpane .divider{height:1px;background:var(--line);margin:12px 0 4px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.btnrow button{font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px}
+.btnrow button:hover{border-color:var(--teal);color:var(--teal)}
+.btnrow button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-primary{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+.resultpane{min-width:0}
+.tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table.mt{width:100%;border-collapse:collapse;font:12.5px/1.5 ui-monospace,Menlo,monospace;min-width:460px}
+table.mt th,table.mt td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.mt th:first-child,table.mt td:first-child{text-align:left}
+table.mt th{background:var(--tealbg);font-weight:500;color:var(--ink);font-size:11.5px}
+table.mt tr:last-child td{border-bottom:0}
+table.mt tr.best td{background:#eaf3de}
+table.mt td.hit{color:var(--green);font-weight:600}
+table.mt td.warn{color:var(--coral);font-weight:600}
+.chart{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.chart svg{width:100%;height:auto;display:block}
+.rulebox{font-size:12px;color:var(--muted);margin-top:12px}
+.rulebox b{color:var(--ink);font-weight:500}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt tr:last-child td{border-bottom:0}
+.pri{font:11px/1.4 ui-monospace,monospace;color:#fff;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.pri.hi{background:var(--coral)}.pri.md{background:var(--amber)}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+.cardlink{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:4px 12px;margin:6px 6px 0 0}
+.cardlink:hover{background:#cdeee5}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav a{display:none}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#position">定位</a>
+      <a href="#structure">结构形态</a>
+      <a href="#method">规划方法</a>
+      <a href="#link">接站内</a>
+      <a href="#benchmark">行业做法</a>
+      <a href="#pitfalls">误区</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kick">SUPPLY CHAIN · STRATEGY &amp; NETWORK DESIGN</div>
+    <h1>供应链的 <em>骨架</em>该怎么搭</h1>
+    <p class="sub">工厂放哪、仓设几层、产能多重、资产轻重、复杂度控制在什么范围——这些决策一旦定下来，后面几年的成本结构和服务上限就基本锁死了。主线讲清网络设计的层次、结构形态与决策步骤；结构成本对比与节点数测算放在可选展开里。</p>
+    <div class="meta"><span>SCOR DS · 统筹 Orchestrate</span><span>战略 / 网络 / 资产 / 复杂度</span><span>集中 · 分散 · 延迟差异化</span><span>结构成本与节点数 · 可选展开</span><span>v1.0</span></div>
+  </div>
+
+  <!-- 01 定位 -->
+  <section class="sec" id="position">
+    <div class="sec-h"><span class="no">01</span><h2>定位 · 框架里最后一块「部分覆盖」</h2><span class="hint">十块领域的顶层骨架，决定其余九块的活动边界</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">框架页 w24 的十块领域里，战略与网络设计此前只有 w12 蓝皮书的"前端防杂、后端减重"和 w20 马士华的网络设计要素，没有独立页面。本页把它收拢成一条线：从战略层的结构选择，到战术层的计划与库存，再到执行层的订单与交付，越往上越难改、影响越久。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 420" role="img" aria-label="供应链三层决策体系：战略层网络与资产、战术层计划与库存、执行层订单与交付，标注决策周期、不可逆程度与对应站内页面">
+        <rect x="0" y="0" width="1400" height="420" fill="#ffffff"/>
+        <text x="36" y="36" font-size="15" font-weight="600" fill="#183e3b">三层决策体系 · 越往上越难改，越往下越频繁</text>
+        <text x="36" y="58" font-size="12" fill="#647770">本页管最上面一层：结构定了，下面两层的玩法和成本上限也就定了</text>
+
+        <rect x="36" y="82" width="1050" height="104" rx="11" fill="#eeedfe" stroke="#534ab7" stroke-width="0.9"/>
+        <text x="58" y="110" font-size="15" font-weight="600" fill="#26215c">战略层 · 供应链战略与网络设计</text>
+        <text x="58" y="136" font-size="12.5" fill="#534ab7">厂/仓布局 · 层级数 · 产能规模 · 资产轻重 · 复杂度边界 · 自制/外购</text>
+        <text x="58" y="162" font-size="11.5" fill="#534ab7">决策周期：年级 · 一旦定下难逆转 · 本页 w30</text>
+        <rect x="1106" y="82" width="258" height="104" rx="10" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.6"/>
+        <text x="1126" y="110" font-size="12.5" font-weight="600" fill="#183e3b">上游依据</text>
+        <text x="1126" y="136" font-size="11.5" fill="#647770">w12 蓝皮书：前端防杂</text>
+        <text x="1126" y="160" font-size="11.5" fill="#647770">w20 马士华：网络设计要素</text>
+
+        <rect x="36" y="206" width="1050" height="104" rx="11" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.8"/>
+        <text x="58" y="234" font-size="15" font-weight="600" fill="#042c53">战术层 · 计划与库存策略</text>
+        <text x="58" y="260" font-size="12.5" fill="#185fa5">S&amp;OP · MPS/MRP · 库存落位 · 补货策略 · 供应分区</text>
+        <text x="58" y="286" font-size="11.5" fill="#185fa5">决策周期：月/周 · 在既定网络里分配产能与库存</text>
+        <rect x="1106" y="206" width="258" height="104" rx="10" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.6"/>
+        <text x="1126" y="234" font-size="12.5" font-weight="600" fill="#183e3b">对应页面</text>
+        <text x="1126" y="260" font-size="11.5" fill="#185fa5">w24 框架 · w25 MPS/MRP</text>
+        <text x="1126" y="284" font-size="11.5" fill="#647770">w12 计划与库存篇</text>
+
+        <rect x="36" y="330" width="1050" height="70" rx="11" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+        <text x="58" y="358" font-size="15" font-weight="600" fill="#0f6e56">执行层 · 订单、仓配与逆向</text>
+        <text x="58" y="382" font-size="12.5" fill="#007d7b">交期承诺 · 仓网配送 · 包装单元 · 退件回流 · 异常恢复（w26 / w27 / w28 / w29）</text>
+        <rect x="1106" y="330" width="258" height="70" rx="10" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.6"/>
+        <text x="1126" y="358" font-size="12.5" font-weight="600" fill="#183e3b">决策周期</text>
+        <text x="1126" y="382" font-size="11.5" fill="#647770">日到小时 · 高频、可调整</text>
+
+        <g stroke="#9aaba2" stroke-width="1.2" fill="none"><line x1="560" y1="186" x2="560" y2="204"/><line x1="560" y1="310" x2="560" y2="328"/></g>
+        <g fill="#9aaba2"><path d="M560 204 l-4 -6 l8 0 z"/><path d="M560 328 l-4 -6 l8 0 z"/></g>
+      </svg>
+    </div>
+    <div class="note"><b>与 w26 的分工：</b>w26 讲仓网三层怎么运作、怎么选址与排路径（战术与执行）；本页讲更上层的结构选择——几个厂、几层仓、资产多重、复杂度放到哪，以及这些选择怎么把成本和服务上限锁死。两页不互相替代。</div>
+  </section>
+
+  <!-- 02 结构形态 -->
+  <section class="sec" id="structure">
+    <div class="sec-h"><span class="no">02</span><h2>结构形态 · 集中、分散，还是延迟差异化</h2><span class="hint">没有最优结构，只有和目标匹配的结构</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">网络设计最核心的一个选择，是把能力和库存放在少数几个点，还是摊到靠近客户的多个点。前者吃规模经济，后者吃响应速度；延迟差异化则把共性环节集中、差异环节后置，是两者之间的折中。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 400" role="img" aria-label="集中式、分散式与延迟差异化三种供应链网络结构对比">
+        <rect x="0" y="0" width="1400" height="400" fill="#ffffff"/>
+        <text x="36" y="36" font-size="15" font-weight="600" fill="#183e3b">三种基本结构 · 规模经济与响应速度的取舍</text>
+
+        <rect x="36" y="62" width="430" height="304" rx="11" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.8"/>
+        <text x="58" y="92" font-size="14" font-weight="600" fill="#185fa5">① 集中式</text>
+        <text x="58" y="114" font-size="11.5" fill="#647770">少数大节点 + 长途配送</text>
+        <rect x="166" y="146" width="98" height="52" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+        <text x="215" y="177" font-size="12" fill="#185fa5" text-anchor="middle">中央工厂/仓</text>
+        <g stroke="#9aaba2" stroke-width="1.1" fill="none"><line x1="190" y1="198" x2="86" y2="248"/><line x1="215" y1="198" x2="215" y2="248"/><line x1="240" y1="198" x2="344" y2="248"/></g>
+        <g fill="#5f5e5a"><rect x="58" y="248" width="56" height="34" rx="5" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.7"/><rect x="187" y="248" width="56" height="34" rx="5" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.7"/><rect x="316" y="248" width="56" height="34" rx="5" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.7"/></g>
+        <text x="58" y="306" font-size="11.5" fill="#185fa5">优势：固定成本低、规模效应强、库存集中</text>
+        <text x="58" y="330" font-size="11.5" fill="#993c1d">代价：响应慢、长途运输、单点风险集中</text>
+        <text x="58" y="354" font-size="11" fill="#88938a">适合：品种少、价值高、时效要求宽</text>
+
+        <rect x="486" y="62" width="430" height="304" rx="11" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.8"/>
+        <text x="508" y="92" font-size="14" font-weight="600" fill="#3b6d11">② 分散式</text>
+        <text x="508" y="114" font-size="11.5" fill="#647770">多个区域节点 + 短途配送</text>
+        <g fill="#eaf3de" stroke="#3b6d11" stroke-width="0.9">
+          <rect x="512" y="150" width="66" height="40" rx="7"/><rect x="668" y="150" width="66" height="40" rx="7"/>
+          <rect x="512" y="228" width="66" height="40" rx="7"/><rect x="668" y="228" width="66" height="40" rx="7"/>
+        </g>
+        <g font-size="11" fill="#3b6d11" text-anchor="middle">
+          <text x="545" y="175">北区</text><text x="701" y="175">东区</text>
+          <text x="545" y="253">南区</text><text x="701" y="253">西区</text>
+        </g>
+        <g stroke="#9aaba2" stroke-width="1" fill="none"><line x1="578" y1="170" x2="666" y2="170"/><line x1="545" y1="190" x2="545" y2="226"/><line x1="701" y1="190" x2="701" y2="226"/><line x1="578" y1="248" x2="666" y2="248"/></g>
+        <text x="508" y="306" font-size="11.5" fill="#3b6d11">优势：响应快、运距短、区域可独立运作</text>
+        <text x="508" y="330" font-size="11.5" fill="#993c1d">代价：固定成本重复、库存分散、管理复杂</text>
+        <text x="508" y="354" font-size="11" fill="#88938a">适合：量大、时效敏感、区域需求稳定</text>
+
+        <rect x="936" y="62" width="428" height="304" rx="11" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.8"/>
+        <text x="958" y="92" font-size="14" font-weight="600" fill="#007d7b">③ 延迟差异化 / 混合</text>
+        <text x="958" y="114" font-size="11.5" fill="#647770">共性集中、差异后置</text>
+        <rect x="1024" y="148" width="110" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+        <text x="1079" y="172" font-size="11.5" fill="#26215c" text-anchor="middle">共性制造</text>
+        <text x="1079" y="190" font-size="10.5" fill="#534ab7" text-anchor="middle">大批量、低成本</text>
+        <g stroke="#9aaba2" stroke-width="1.1" fill="none"><line x1="1134" y1="176" x2="1202" y2="176"/></g>
+        <g fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9">
+          <rect x="1202" y="146" width="66" height="56" rx="8"/><rect x="1202" y="216" width="66" height="56" rx="8"/>
+        </g>
+        <g font-size="11" fill="#007d7b" text-anchor="middle"><text x="1235" y="168">区域</text><text x="1235" y="184">差异化</text><text x="1235" y="238">区域</text><text x="1235" y="254">差异化</text></g>
+        <g stroke="#9aaba2" stroke-width="1" fill="none"><line x1="1134" y1="176" x2="1202" y2="244"/></g>
+        <text x="958" y="306" font-size="11.5" fill="#007d7b">优势：共性吃规模、差异贴近客户</text>
+        <text x="958" y="330" font-size="11.5" fill="#993c1d">代价：要能拆出通用模块、工艺可后置</text>
+        <text x="958" y="354" font-size="11" fill="#88938a">适合：多品种、差异化集中在后段</text>
+        <text x="36" y="390" font-size="11.5" fill="#647770">读图：结构没有绝对优劣——先定"成本优先还是响应优先"，再选形态；中间路线要靠产品与工艺的可拆解能力支撑。</text>
+      </svg>
+    </div>
+    <div class="g2" style="margin-top:12px">
+      <div class="icard"><div class="tag">ASSET · 资产轻重</div><h3>资产轻重决定控制力与弹性</h3><p>自建厂仓投入重、控制强、退出慢；外包与租赁投入轻、弹性大，但关键产能过度依赖外部会失去主动权。<b>轻不等于好，关键是哪一段必须自控。</b></p></div>
+      <div class="icard"><div class="tag">COMPLEXITY · 复杂度</div><h3>复杂度是隐形的固定成本</h3><p>每多一个 SKU、一个节点、一种包装规格，组合数就往上翻。w12 的"前端防杂、后端减重"说的正是这件事：把多样性挡在链条后段，前置环节才跑得动。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 规划方法（双 Tab） -->
+  <section class="sec" id="method">
+    <div class="sec-h"><span class="no">03</span><h2>规划方法 · 从需求分层到压力测试的七步</h2><span class="hint">主线是决策逻辑；结构成本对比与节点数测算在页签里可选展开</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">网络设计不是画一张漂亮的地图，而是把服务承诺拆成层级、产能与库存位置。七步里最容易被跳过的是第 2 步（目标排序）和第 7 步（压力测试）——前者决定后面所有取舍，后者决定这张网能不能扛住意外。</p>
+
+    <div class="tabs" id="methodTabs">
+      <button type="button" class="tab on" data-tab="steps">方法与步骤</button>
+      <button type="button" class="tab" data-tab="calc">展开计算（可选）</button>
+    </div>
+
+    <div class="tabpane on" id="tab-steps">
+      <div class="panel">
+        <h3 style="font-size:15px;color:var(--teal);margin:0 0 6px">网络设计 · 七步</h3>
+        <div class="step"><div class="sn">01</div><div class="sb"><b>读需求与约束。</b>按产品、客户与区域把需求拆开，逐层看量与波动；列出服务时效、政策、资金、土地与产能约束。只拿一个年度总数做规划，必然掩盖区域差异与长尾。</div></div>
+        <div class="step"><div class="sn">02</div><div class="sb"><b>定目标并排优先级。</b>在成本、响应、韧性、资产轻重、复杂度五项里明确排序，目标冲突时写清谁让谁。比如"次日达优先"就意味着接受更高库存与更多节点，不能既要又要。</div></div>
+        <div class="step"><div class="sn">03</div><div class="sb"><b>划需求区域与供应分区。</b>按交付时效和物流成本把需求聚成区域，按供应稳定性把供应商分区，避免同一区域被多个仓重复覆盖、也避免一个断点影响整张网。</div></div>
+        <div class="step"><div class="sn">04</div><div class="sb"><b>选结构形态与层级数。</b>集中、分散还是延迟差异化；设几层仓、几级配送。用订单密度、时效要求与品种差异决定层级，而不是按组织架构画框。</div></div>
+        <div class="step"><div class="sn">05</div><div class="sb"><b>选址与产能配置。</b>在候选点里比较运输可达性、人工与土地、政策与产业集群；按需求分布定每个节点的产能与冗余，不搞平均分配。</div></div>
+        <div class="step"><div class="sn">06</div><div class="sb"><b>定库位与流路。</b>把 SKU 按周转速度和差异化程度放到合适层级：高周转前置、长尾集中、通用件留后段;明确补货、直发与越库路径，让结构真正落到货的走向上。</div></div>
+        <div class="step"><div class="sn">07</div><div class="sb"><b>压力测试与滚动复评。</b>用需求暴涨、关键供应商断供、运力中断三套场景压一遍，看服务与成本是否还在可接受范围；业务或需求结构变化时重算，不把一次规划当成十年不变。</div></div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <svg class="mapsvg" viewBox="0 0 1400 300" role="img" aria-label="网络设计七步流程，从读需求到压力测试，每步标注主要输出物">
+          <rect x="0" y="0" width="1400" height="300" fill="#ffffff"/>
+          <text x="36" y="36" font-size="15" font-weight="600" fill="#183e3b">七步流程 · 每一步都要留下可复核的输出物</text>
+          <g font-size="11" fill="#5f5e5a">
+            <rect x="36" y="70" width="178" height="96" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.8"/>
+            <text x="125" y="98" font-size="12.5" font-weight="600" fill="#185fa5" text-anchor="middle">01 读需求约束</text>
+            <text x="125" y="124" text-anchor="middle">输出：分层需求图</text>
+            <text x="125" y="146" text-anchor="middle">与约束清单</text>
+            <rect x="226" y="70" width="178" height="96" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.8"/>
+            <text x="315" y="98" font-size="12.5" font-weight="600" fill="#185fa5" text-anchor="middle">02 定目标排序</text>
+            <text x="315" y="124" text-anchor="middle">输出：目标优先级</text>
+            <text x="315" y="146" text-anchor="middle">与取舍规则</text>
+            <rect x="416" y="70" width="178" height="96" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+            <text x="505" y="98" font-size="12.5" font-weight="600" fill="#007d7b" text-anchor="middle">03 划区域分区</text>
+            <text x="505" y="124" text-anchor="middle">输出：需求区域</text>
+            <text x="505" y="146" text-anchor="middle">与供应分区</text>
+            <rect x="606" y="70" width="178" height="96" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+            <text x="695" y="98" font-size="12.5" font-weight="600" fill="#007d7b" text-anchor="middle">04 选结构层级</text>
+            <text x="695" y="124" text-anchor="middle">输出：结构形态</text>
+            <text x="695" y="146" text-anchor="middle">与仓层数</text>
+            <rect x="796" y="70" width="178" height="96" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+            <text x="885" y="98" font-size="12.5" font-weight="600" fill="#007d7b" text-anchor="middle">05 选址配产能</text>
+            <text x="885" y="124" text-anchor="middle">输出：候选点评分</text>
+            <text x="885" y="146" text-anchor="middle">与产能表</text>
+            <rect x="986" y="70" width="178" height="96" rx="9" fill="#faeeda" stroke="#854f0b" stroke-width="0.8"/>
+            <text x="1075" y="98" font-size="12.5" font-weight="600" fill="#854f0b" text-anchor="middle">06 定库位流路</text>
+            <text x="1075" y="124" text-anchor="middle">输出：SKU 分层</text>
+            <text x="1075" y="146" text-anchor="middle">与流向图</text>
+            <rect x="1176" y="70" width="188" height="96" rx="9" fill="#faece7" stroke="#993c1d" stroke-width="1.4"/>
+            <text x="1270" y="98" font-size="12.5" font-weight="600" fill="#993c1d" text-anchor="middle">07 压力测试复评</text>
+            <text x="1270" y="124" text-anchor="middle">输出：场景结论</text>
+            <text x="1270" y="146" text-anchor="middle">与复评周期</text>
+          </g>
+          <g stroke="#9aaba2" stroke-width="1.2" fill="none">
+            <line x1="214" y1="118" x2="224" y2="118"/><line x1="404" y1="118" x2="414" y2="118"/><line x1="594" y1="118" x2="604" y2="118"/>
+            <line x1="784" y1="118" x2="794" y2="118"/><line x1="974" y1="118" x2="984" y2="118"/><line x1="1164" y1="118" x2="1174" y2="118"/>
+          </g>
+          <g fill="#9aaba2"><path d="M224 118 l-5 -3 v6 z"/><path d="M414 118 l-5 -3 v6 z"/><path d="M604 118 l-5 -3 v6 z"/><path d="M794 118 l-5 -3 v6 z"/><path d="M984 118 l-5 -3 v6 z"/><path d="M1174 118 l-5 -3 v6 z"/></g>
+          <rect x="36" y="196" width="1328" height="82" rx="10" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.6"/>
+          <text x="56" y="222" font-size="12.5" font-weight="600" fill="#183e3b">两个最容易跳过的环节</text>
+          <text x="56" y="246" font-size="12" fill="#5f5e5a">第 2 步不排目标优先级：后面每个选择都在摇摆，最后变成"谁声音大听谁的"。</text>
+          <text x="56" y="268" font-size="12" fill="#5f5e5a">第 7 步不做压力测试：结构在顺境里看着漂亮，一次断供或需求暴涨就暴露单点。</text>
+        </svg>
+      </div>
+      <div class="tip" style="margin-bottom:0"><b>一句话：</b>先定"成本优先还是响应优先"，再谈几个厂几层仓；没有目标排序，任何选址算法都只是把一个没想清楚的问题算得更快。</div>
+    </div>
+
+    <div class="tabpane" id="tab-calc">
+      <div class="note"><b>可选展开：</b>下面两块是少数人关心的计算——集中式与分散式的总成本对比、以及节点数变化时的总成本曲线。它们只用来理解结构取舍，主线步骤不需要用到。</div>
+
+      <div class="calc-wrap">
+        <div class="calcpane">
+          <h3>集中 vs 分散 · 总成本对比</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 8px">把固定、运输、库存与响应价值放到一张账里，看结构选择到底差在哪。</p>
+          <label>年需求量（件）</label><input id="cD" type="number" value="120000">
+          <label>单件价值（元）</label><input id="cV" type="number" value="200">
+          <label>年库存持有率（%）</label><input id="cH" type="number" value="25">
+          <label>每提前一天的服务价值（元/件·天）</label><input id="cQ" type="number" value="0.05" step="0.01">
+          <div class="divider"></div>
+          <label>集中：节点数</label><input id="cN1" type="number" value="1">
+          <label>集中：单点年固定成本（元）</label><input id="cF1" type="number" value="600000">
+          <label>集中：运输单价（元/件）</label><input id="cT1" type="number" value="1.6" step="0.1">
+          <label>集中：交付天数 / 安全库存天数</label><input id="cL1" type="number" value="6"><input id="cS1" type="number" value="30">
+          <div class="divider"></div>
+          <label>分散：节点数</label><input id="cN2" type="number" value="4">
+          <label>分散：单点年固定成本（元）</label><input id="cF2" type="number" value="150000">
+          <label>分散：运输单价（元/件）</label><input id="cT2" type="number" value="0.7" step="0.1">
+          <label>分散：交付天数 / 安全库存天数</label><input id="cL2" type="number" value="2"><input id="cS2" type="number" value="15">
+          <div class="btnrow"><button type="button" class="btn-primary" id="calcStructBtn">对比两种结构</button></div>
+          <div class="hintline">总成本 = 节点数 × 单点固定成本 + 年需求 × 运输单价 + 安全库存占用 × 库存持有率 − 提前交付的服务价值。安全库存天数按全链合计口径。</div>
+        </div>
+        <div class="resultpane">
+          <div class="tbl-wrap">
+            <table class="mt" id="structTable">
+              <thead><tr><th>成本项（元/年）</th><th>集中式</th><th>分散式</th><th>差额（分散−集中）</th></tr></thead>
+              <tbody id="structBody"></tbody>
+            </table>
+          </div>
+          <div class="chart" id="structChart"></div>
+          <div class="rulebox" id="structRule"></div>
+        </div>
+      </div>
+
+      <div class="calc-wrap" style="margin-top:14px">
+        <div class="calcpane">
+          <h3>节点数 · 总成本曲线</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 8px">固定成本随节点线性上升，运距与库存随节点增加按平方根下降；找总成本最低的那一点。</p>
+          <label>年需求量（件）</label><input id="nD" type="number" value="120000">
+          <label>单件价值（元）</label><input id="nV" type="number" value="200">
+          <label>年库存持有率（%）</label><input id="nH" type="number" value="25">
+          <label>单点年固定成本（元）</label><input id="nF" type="number" value="60000">
+          <label>单点基准运输费（元/件）</label><input id="nT" type="number" value="3" step="0.1">
+          <label>基准安全库存天数</label><input id="nS" type="number" value="30">
+          <label>最大比较节点数</label><input id="nMax" type="number" value="12">
+          <div class="btnrow"><button type="button" class="btn-primary" id="calcNodesBtn">计算最优节点数</button></div>
+          <div class="hintline">简化口径：运输费与库存占用均按 1 ÷ √节点数 缩放，表示覆盖半径缩小带来的平均运距与安全库存下降。</div>
+        </div>
+        <div class="resultpane">
+          <div class="tbl-wrap" style="max-height:330px;overflow:auto">
+            <table class="mt" id="nodeTable">
+              <thead><tr><th>节点数</th><th>固定成本</th><th>运输成本</th><th>库存持有</th><th>总成本</th></tr></thead>
+              <tbody id="nodeBody"></tbody>
+            </table>
+          </div>
+          <div class="chart" id="nodeChart"></div>
+          <div class="rulebox" id="nodeRule"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 接站内 -->
+  <section class="sec" id="link">
+    <div class="sec-h"><span class="no">04</span><h2>接站内 · 顶层结构怎么接到下面几层</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">本页是框架里最后补齐的一块领域。它给下面几页设定边界：</p>
+    <div class="g2">
+      <div class="icard"><div class="tag">↑ 框架</div><h3>领域框架总览 w24</h3><p>十块领域至此全部有独立页面。本页补的是统筹层与战略网络设计那一块，框架页的领域状态由「部分」改「已覆盖」。</p></div>
+      <div class="icard"><div class="tag">← 理论</div><h3>五本书 w12 / 读书地图 w20</h3><p>w12 蓝皮书的"前端防杂、后端减重"是本页复杂度口径的来源；w20 马士华的网络设计要素补上战略层的理论骨架。</p></div>
+      <div class="icard"><div class="tag">↓ 计划</div><h3>MPS/MRP w25</h3><p>本页定的产能与层级，是 w25 计划体系的边界条件；结构定了，计划只能在里面分配与滚动。</p></div>
+      <div class="icard"><div class="tag">↓ 流转</div><h3>w26 / w27 / w28 / w29</h3><p>仓网选址与配送、包装单元、交期承诺、异常恢复，都是结构落地后的执行动作；结构不合理，执行层再努力也只能补救。</p></div>
+    </div>
+    <div style="margin-top:12px">
+      <a class="cardlink" href="/scm-framework/">领域框架总览 w24</a>
+      <a class="cardlink" href="/supply-chain/">五本书 w12</a>
+      <a class="cardlink" href="/supply-chain-reading-map/">读书地图 w20</a>
+      <a class="cardlink" href="/mps-mrp/">MPS/MRP w25</a>
+      <a class="cardlink" href="/logistics-distribution/">物流网络 w26</a>
+      <a class="cardlink" href="/risk-resilience/">风险韧性 w29</a>
+    </div>
+  </section>
+
+  <!-- 05 行业做法 -->
+  <section class="sec" id="benchmark">
+    <div class="sec-h"><span class="no">05</span><h2>行业标杆做法 · 公开实践里的共性</h2><span class="hint">只讲公开的通用做法，不引用企业内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">不同行业的网络形态差别很大，但共同点都是先把结构与复杂度定住，再谈选址和算法。下面六条是公开资料中反复出现的做法。</p>
+    <div class="g3">
+      <div class="icard"><div class="tag">制造 · 结构</div><h3>共性件集中、区域做差异化组装</h3><p>把通用零部件集中到大批量产线，靠近客户的区域只做配置与差异化组装，兼顾规模经济与交付时效。</p></div>
+      <div class="icard"><div class="tag">电商 · 分层</div><h3>按订单密度决定前置仓层级</h3><p>订单密度高的城市才设前置仓，低密度区域用区域仓覆盖；层级由订单密度与时效目标共同决定，而不是统一铺开。</p></div>
+      <div class="icard"><div class="tag">汽车 · 复杂度</div><h3>平台化与共用件压住组合爆炸</h3><p>用平台与共用件减少 SKU 组合，把多样性留在最后装配环节；复杂度降下来，网络节点才能少而稳。</p></div>
+      <div class="icard"><div class="tag">快消 · 流路</div><h3>高周转直发、长尾进区域中心</h3><p>大单高周转商品从工厂直发，长尾低周转集中到区域中心；不同商品走不同流路，避免一张网服务所有品类。</p></div>
+      <div class="icard"><div class="tag">高价值制造 · 资产</div><h3>关键产能自控、非关键环节轻资产</h3><p>对瓶颈工艺与关键技术保持自控，其余环节用合作与外包换取弹性；轻重资产按"哪一段失去就致命"来分。</p></div>
+      <div class="icard"><div class="tag">共识 · 顺序</div><h3>先定结构，再谈选址与算法</h3><p>结构、层级、复杂度这些顶层选择先拍板，选址模型和排程算法才有明确目标；顺序反了，算得再精也是局部最优。</p></div>
+    </div>
+  </section>
+
+  <!-- 06 误区 -->
+  <section class="sec" id="pitfalls">
+    <div class="sec-h"><span class="no">06</span><h2>常见误区 · 为什么图画得漂亮却落不了地</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel">
+      <table class="rt">
+        <thead><tr><th style="width:230px">误区</th><th>为什么错</th><th>正确口径</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pri hi">01</span> 把网络设计当画地图</td><td>图上只有节点和连线，没有服务时效、库存与产能口径，方案没法执行也无法复核。</td><td>每个节点写清覆盖区域、产能、库存层级与时效承诺。</td></tr>
+          <tr><td><span class="pri md">02</span> 按组织架构定仓数</td><td>层级和节点跟着部门划分走，结果区域重复覆盖、长距离调拨，成本与时效两头吃亏。</td><td>层级由订单密度、时效要求与品种差异决定，不由汇报关系决定。</td></tr>
+          <tr><td><span class="pri hi">03</span> 只比运输费</td><td>运输省了，固定成本、库存占用与缺货损失却涨上去，总成本反而更高。</td><td>用总成本口径：固定 + 运输 + 库存 + 服务损失/收益。</td></tr>
+          <tr><td><span class="pri md">04</span> 需求只看一个总数</td><td>年度总量掩盖了区域分布、品种差异与波动，节点容量与库位全配错。</td><td>按产品、区域、时效分层看需求，再定网络。</td></tr>
+          <tr><td><span class="pri md">05</span> 资产越轻越好</td><td>关键产能与关键技术过度外包，表面轻资产，实则失去控制力与恢复能力。</td><td>按"失去就致命"判断：关键环节自控，其余才谈轻资产。</td></tr>
+          <tr><td><span class="pri hi">06</span> 一次规划十年不变</td><td>需求结构、渠道和供应格局都在变，静态网络会逐渐偏离最优，最后靠人工救火维持。</td><td>设复评周期，用断供与需求暴涨场景做压力测试，滚动调整。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 07 口径 -->
+  <section class="sec" id="source">
+    <div class="sec-h"><span class="no">07</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel" style="font-size:12.5px;color:var(--muted)">
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>战略与网络设计归入 SCOR DS 的统筹（Orchestrate）视角；"前端防杂、后端减重"口径来自 <a href="/supply-chain/">w12 五本书梳理</a>蓝皮书，网络设计要素来自 <a href="/supply-chain-reading-map/">w20 读书地图</a>马士华部分。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">方法口径：</b>集中/分散/延迟差异化、节点数权衡、资产轻重与复杂度控制，均为供应链战略与网络规划领域的公开通用做法；只讲通用方法，不引用企业内部数据。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">数字说明：</b>两块计算均为简化教学模型：总成本对比把服务价值线性化，节点数曲线用平方根缩放运距与库存，参数取自示例而非任何真实项目；用于理解权衡方向，不用于真实选址决策。</p>
+      <p style="margin:0"><b style="color:var(--teal)">边界声明：</b>仓网层级运作、具体选址与配送路径见 <a href="/logistics-distribution/">w26</a>；本页只做顶层结构与复杂度判断。</p>
+    </div>
+  </section>
+</main>
+<footer>供应链管理 · 战略与网络设计 · v1.0 · 2026　/　结构决定上限，算法只能在上限里优化　·　<a href="/">← 作品目录</a></footer>
+
+<script>
+(function(){
+ 'use strict';
+ var $ = function(id){return document.getElementById(id);};
+ var num = function(id){var v=parseFloat($(id)&&$(id).value);return isFinite(v)?v:0;};
+ var structR=null, nodeR=null;
+
+ function fmt(x){return (Math.round(x*100)/100).toLocaleString('zh-CN');}
+
+ /* ---------- 集中 vs 分散 ---------- */
+ function calcStruct(){
+  var D=Math.max(0,num('cD')), v=Math.max(0,num('cV')), h=Math.max(0,num('cH'))/100;
+  var q=Math.max(0,num('cQ'));
+  var n1=Math.max(0,num('cN1')), f1=Math.max(0,num('cF1')), t1=Math.max(0,num('cT1'));
+  var l1=Math.max(0,num('cL1')), s1=Math.max(0,num('cS1'));
+  var n2=Math.max(0,num('cN2')), f2=Math.max(0,num('cF2')), t2=Math.max(0,num('cT2'));
+  var l2=Math.max(0,num('cL2')), s2=Math.max(0,num('cS2'));
+  function item(n,f,t,l,s){
+   var fixed=n*f, transport=D*t;
+   var inventory=D/365*s*v*h;
+   return {fixed:fixed,transport:transport,inventory:inventory,service:0,lead:l};
+  }
+  var a=item(n1,f1,t1,l1,s1), b=item(n2,f2,t2,l2,s2);
+  var faster=Math.max(0,a.lead-b.lead);
+  a.service=0;
+  b.service=D*faster*q;
+  a.total=a.fixed+a.transport+a.inventory-a.service;
+  b.total=b.fixed+b.transport+b.inventory-b.service;
+  structR={central:a,distributed:b,diff:b.total-a.total,
+           winner:Math.abs(b.total-a.total)<1?'持平':(b.total<a.total?'分散式':'集中式')};
+  renderStruct();
+  return structR;
+ }
+
+ function renderStruct(){
+  var r=structR, body=$('structBody');
+  body.innerHTML='';
+  function row(k,a,b,c,cls){
+   var tr=document.createElement('tr');
+   var x=document.createElement('td');x.textContent=k;
+   var y=document.createElement('td');y.textContent=a;
+   var z=document.createElement('td');z.textContent=b;
+   var w=document.createElement('td');w.textContent=c;if(cls)w.className=cls;
+   tr.appendChild(x);tr.appendChild(y);tr.appendChild(z);tr.appendChild(w);body.appendChild(tr);
+  }
+  var dFix=r.distributed.fixed-r.central.fixed;
+  var dTr=r.distributed.transport-r.central.transport;
+  var dInv=r.distributed.inventory-r.central.inventory;
+  var dSvc=r.central.service-r.distributed.service;
+  row('固定成本',fmt(r.central.fixed),fmt(r.distributed.fixed),fmt(dFix),'');
+  row('运输成本',fmt(r.central.transport),fmt(r.distributed.transport),fmt(dTr),'');
+  row('库存持有成本',fmt(r.central.inventory),fmt(r.distributed.inventory),fmt(dInv),'');
+  row('提前交付价值（抵减）',fmt(r.central.service),fmt(r.distributed.service),fmt(dSvc),'hit');
+  row('总成本',fmt(r.central.total),fmt(r.distributed.total),fmt(r.diff),r.diff<0?'hit':'warn');
+  var chart=$('structChart');
+  var W=900,H=180,baseY=132,plotH=86;
+  var maxV=Math.max(r.central.total,r.distributed.total,1);
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="集中式与分散式网络总成本对比">'+
+          '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#ffffff"/>'+
+          '<text x="36" y="26" font-size="13" font-weight="600" fill="#183e3b">总成本对比（元/年，柱内为构成）</text>';
+  [['集中式',r.central,'#185fa5'],['分散式',r.distributed,'#007d7b']].forEach(function(it,i){
+   var x=110+i*400,w=170,h=(it[1].total/maxV)*plotH;
+   var parts=[it[1].fixed,it[1].transport,it[1].inventory],cols=['#eeedfe','#e6f1fb','#e1f5ee'];
+   var y=baseY;
+   for(var k=0;k<parts.length;k++){
+    var ph=(parts[k]/it[1].total)*h;
+    svg+='<rect x="'+x+'" y="'+(y-ph)+'" width="'+w+'" height="'+ph+'" fill="'+cols[k]+'" stroke="'+it[2]+'" stroke-width="0.6"/>';
+    y-=ph;
+   }
+   svg+='<text x="'+(x+w/2)+'" y="'+(baseY-h-7)+'" font-size="12" fill="'+it[2]+'" text-anchor="middle">'+fmt(it[1].total)+'</text>'+
+        '<text x="'+(x+w/2)+'" y="'+(baseY+19)+'" font-size="12" fill="#5f5e5a" text-anchor="middle">'+it[0]+'</text>';
+  });
+  svg+='<line x1="60" y1="'+baseY+'" x2="'+(W-20)+'" y2="'+baseY+'" stroke="#d5dfd5" stroke-width="1"/>'+
+       '<text x="60" y="166" font-size="11" fill="#647770">柱内自下而上：固定成本 / 运输 / 库存持有；提前交付价值已从总成本中抵减。</text></svg>';
+  chart.innerHTML=svg;
+  var rule=$('structRule');
+  if(Math.abs(r.diff)<1){
+   rule.innerHTML='<b>结论：</b>两种结构总成本几乎持平（差 '+fmt(Math.abs(r.diff))+' 元），这时该看非成本因素：服务上限、风险控制与组织能力。';
+  }else if(r.diff<0){
+   rule.innerHTML='<b>结论：</b>本组参数下分散式年成本低约 '+fmt(Math.abs(r.diff))+' 元，主要来自运输与库存占用下降；前提是区域需求足够稳定，能撑住各节点的固定投入。';
+  }else{
+   rule.innerHTML='<b>结论：</b>本组参数下集中式年成本低约 '+fmt(r.diff)+' 元。要改判分散，需降低单点固定成本、提高运输成本，或提高提前交付的服务价值。';
+  }
+ }
+
+ /* ---------- 节点数曲线 ---------- */
+ function calcNodes(){
+  var D=Math.max(0,num('nD')), v=Math.max(0,num('nV')), h=Math.max(0,num('nH'))/100;
+  var F=Math.max(0,num('nF')), T=Math.max(0,num('nT')), S=Math.max(0,num('nS'));
+  var maxN=Math.max(1,Math.min(30,Math.floor(num('nMax'))||1));
+  var rows=[],best=0;
+  for(var n=1;n<=maxN;n++){
+   var k=Math.sqrt(n);
+   var fixed=n*F, transport=D*T/k, inventory=D/365*S/k*v*h;
+   var total=fixed+transport+inventory;
+   rows.push({n:n,fixed:fixed,transport:transport,inventory:inventory,total:total});
+   if(!best||total<rows[best-1].total)best=n;
+  }
+  nodeR={rows:rows,best:best,maxN:maxN};
+  renderNodes();
+  return nodeR;
+ }
+
+ function renderNodes(){
+  var r=nodeR, body=$('nodeBody');
+  body.innerHTML='';
+  r.rows.forEach(function(x){
+   var tr=document.createElement('tr');
+   if(x.n===r.best)tr.className='best';
+   [x.n,fmt(x.fixed),fmt(x.transport),fmt(x.inventory),fmt(x.total)].forEach(function(v){
+    var td=document.createElement('td');td.textContent=v;tr.appendChild(td);
+   });
+   body.appendChild(tr);
+  });
+  var chart=$('nodeChart');
+  var W=900,H=200,L=54,R=24,Tp=26,B=40;
+  var maxV=0;r.rows.forEach(function(x){maxV=Math.max(maxV,x.total);});
+  maxV=maxV||1;
+  var plotW=W-L-R, plotH=H-Tp-B;
+  var X=function(n){return L+(r.maxN===1?plotW/2:(n-1)/(r.maxN-1)*plotW);};
+  var Y=function(v){return Tp+plotH-(v/maxV)*plotH;};
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="节点数与总成本关系曲线">'+
+          '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#ffffff"/>'+
+          '<text x="36" y="20" font-size="13" font-weight="600" fill="#183e3b">节点数 → 总成本（最低点即本模型下的最优节点数）</text>'+
+          '<line x1="'+L+'" y1="'+(Tp+plotH)+'" x2="'+(W-R)+'" y2="'+(Tp+plotH)+'" stroke="#d5dfd5" stroke-width="1"/>'+
+          '<line x1="'+L+'" y1="'+Tp+'" x2="'+L+'" y2="'+(Tp+plotH)+'" stroke="#d5dfd5" stroke-width="1"/>';
+  var pts=r.rows.map(function(x){return X(x.n)+','+Y(x.total);}).join(' ');
+  svg+='<polyline points="'+pts+'" fill="none" stroke="#007d7b" stroke-width="2.2"/>';
+  r.rows.forEach(function(x){
+   svg+='<circle cx="'+X(x.n)+'" cy="'+Y(x.total)+'" r="'+(x.n===r.best?5:2.8)+'" fill="'+(x.n===r.best?'#993c1d':'#007d7b')+'"/>';
+  });
+  var b=r.rows[r.best-1];
+  svg+='<text x="'+X(b.n)+'" y="'+(Y(b.total)-12)+'" font-size="11.5" fill="#993c1d" text-anchor="middle">最优 '+b.n+' 个节点 · '+fmt(b.total)+' 元</text>';
+  svg+='<text x="'+L+'" y="'+(H-8)+'" font-size="11" fill="#647770">节点 1 → '+r.maxN+'；横轴为节点数，纵轴为年总成本。固定成本线性上升，运距与库存按平方根下降。</text></svg>';
+  chart.innerHTML=svg;
+  var best=b;
+  $('nodeRule').innerHTML='<b>结论：</b>本组参数下最优节点数为 '+r.best+' 个，总成本约 '+fmt(best.total)+' 元'+
+   (r.best===1?'（固定成本相对运输与库存更贵，集中更划算）':(r.best===r.maxN?'（已到比较上限，可继续扩大节点数再试）':'（再增加节点，固定成本上升会吃掉运距与库存的节省）'))+
+   '。模型只给方向，真实选址还要看区域需求、政策与服务承诺。';
+ }
+
+ function switchTab(name){
+  var tabs=document.querySelectorAll('#methodTabs .tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i].getAttribute('data-tab')===name);
+  var panes=document.querySelectorAll('#method .tabpane');
+  for(var j=0;j<panes.length;j++)panes[j].classList.toggle('on',panes[j].id==='tab-'+name);
+ }
+
+ function bind(){
+  $('calcStructBtn').addEventListener('click',calcStruct);
+  $('calcNodesBtn').addEventListener('click',calcNodes);
+  var tabs=document.querySelectorAll('#methodTabs .tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].addEventListener('click',function(){switchTab(this.getAttribute('data-tab'));});
+  calcStruct();
+  calcNodes();
+ }
+
+ bind();
+
+ window.__SND__={
+  calcStruct:calcStruct,
+  calcNodes:calcNodes,
+  switchTab:switchTab,
+  getStruct:function(){return structR?{centralTotal:structR.central.total,distributedTotal:structR.distributed.total,diff:structR.diff,winner:structR.winner}:null;},
+  getNodes:function(){return nodeR?{best:nodeR.best,rows:nodeR.rows.length,bestTotal:nodeR.rows[nodeR.best-1].total}:null;}
+ };
+})();
+</script>
+</body>
+</html>
