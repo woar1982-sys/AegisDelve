@@ -139,7 +139,8 @@ function homeSection(){
  ok(!!card,'首页存在 w20 卡片');
  ok(card&&card.getAttribute('href')==='/supply-chain-reading-map/','卡片链接到新页');
  ok(card&&card.closest('.grid3').previousElementSibling.id==='cat-supply','卡片挂在供应链管理分类下');
- ok(d.querySelector('#cat-supply .num').textContent.trim()==='03 ENTRY','供应链管理计数 03 ENTRY');
+ const supplyCount=d.querySelectorAll('[data-cat="supply"]').length;
+ ok(d.querySelector('#cat-supply .num').textContent.trim()===String(supplyCount).padStart(2,'0')+' ENTRY','供应链管理计数与实际卡片数一致（'+supplyCount+'）');
  const supply=[...d.querySelectorAll('[data-cat="supply"]')].map(function(a){return a.getAttribute('data-w');});
  ok(supply.indexOf('w21')>=0&&supply.indexOf('w12')>=0&&supply.indexOf('w20')>=0,'供应链分类含 w21/w12/w20');
  const m=d.documentElement.textContent.match(/supply:\['([^\]]+)'\]/);

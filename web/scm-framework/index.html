@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>供应链管理 · 领域框架总览 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/scm-framework/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--pink:#993556;--pinkbg:#fbeaf0;--gray:#5f5e5a;--graybg:#f1efe8;--green:#3b6d11;--greenbg:#eaf3de;--purple:#534ab7;--purplebg:#eeedfe;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);max-width:1000px;margin:8px 0}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .meta span{font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px;max-width:1200px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.nd{cursor:pointer}.nd .card{transition:stroke-width .15s}.nd:hover .card{stroke-width:2}.nd:hover .t{text-decoration:underline}.nd:focus{outline:none}.nd:focus .card{stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.fchip{font-size:12.5px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 15px;color:var(--muted);user-select:none}
+.fchip:hover{border-color:var(--teal);color:var(--teal)}
+.fchip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.filters .fcnt{font-size:12px;color:var(--dim);margin-left:auto}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px;transition:opacity .2s}
+.dcard.dim{opacity:.24;pointer-events:none}
+.dcard .dh{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.dcard .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.dcard h3{font-size:16px;font-weight:500;margin:0}
+.dcard .en{font-size:11px;color:var(--dim);letter-spacing:.04em}
+.st{font-size:11px;border-radius:999px;padding:2px 9px;margin-left:auto;border:1px solid;white-space:nowrap}
+.st.full{color:var(--green);border-color:#a9c98a;background:var(--greenbg)}
+.st.part{color:var(--amber);border-color:#e5c78d;background:var(--amberbg)}
+.st.gap{color:var(--gray);border-color:#c9cec5;background:var(--graybg)}
+.dcard .def{font-size:13px;color:#26423f;margin:9px 0}
+.dcard .row{font-size:12px;margin:6px 0;color:var(--muted)}
+.dcard .row b{color:var(--ink);font-weight:500;margin-right:6px}
+.dcard .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dcard .links a{font-size:12px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:3px 11px}
+.dcard .links a:hover{background:#cdeee5}
+.dcard .gapnote{font-size:12px;color:var(--coral);background:var(--coralbg);border-radius:8px;padding:7px 11px;margin-top:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+.pcard .pn{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.pcard h3{font-size:16px;font-weight:500;margin:6px 0}
+.pcard .role{font-size:12.5px;color:var(--teal);margin-bottom:8px}
+.pcard p{font-size:12.5px;color:var(--muted);margin:0}
+.pcard a.go{display:inline-block;font-size:12.5px;text-decoration:none;margin-top:12px;border-bottom:1px solid var(--teal)}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt tr:last-child td{border-bottom:0}
+.pri{font:11px/1.4 ui-monospace,monospace;color:#fff;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.pri.p0{background:var(--coral)}.pri.p1{background:var(--amber)}.pri.p2{background:var(--gray)}
+.note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
+.note b{color:var(--amber)}
+.flash-sec{animation:fls 1.6s ease}@keyframes fls{0%,100%{background:transparent}20%{background:#fff3bf}}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+@media(max-width:820px){.hero h1{font-size:27px}.hd nav a{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#overview">总览</a>
+      <a href="#domains">领域</a>
+      <a href="#pages">三页归位</a>
+      <a href="#roadmap">路线图</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">供应链 · 领域框架总览</div>
+    <h1>供应链管理，<em>一整套框架</em>长什么样</h1>
+    <p class="sub">已有的三个案例——五本书梳理、读书地图补充篇、模型资源地图——各自都是好地图，但它们是「按书」和「按资源」切的，拼起来缺了半壁江山。这页不改动它们，而是给一个总框架：用 SCOR DS 的六类流程做主干，把三页归位，把缺口亮出来。</p>
+    <p class="sub">一句话：<b>框架是骨架，三页是已挂上去的肉，灰虚线的格子是还空着的位置。</b></p>
+    <div class="meta">
+      <span>零依赖单文件</span><span>图示全部自绘 SVG</span><span>骨架口径 SCOR DS</span><span>覆盖判断核于 2026-11-23</span><span>v1.0</span>
+    </div>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="sec-h"><span class="no">01</span><h2>框架总览 · 六流程 + 三横切</h2><span class="hint">点任意方块，跳到下方对应领域或已有页面</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">主干借 SCOR DS 的六类执行流程（Plan / Order / Source / Transform / Fulfill / Return），上方统筹层横向贯穿；下方三条横切是这版图里独立于流程的三块知识。绿色=已有页面覆盖，琥珀=部分覆盖，灰虚线=目前空白。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 700" role="img" aria-label="供应链领域框架：统筹层贯穿六类流程，下接绩效、风险、组织三条横切领域，标注已覆盖与待建状态">
+        <text x="30" y="30" font-size="15" font-weight="500" fill="#183e3b">供应链知识版图 · 用 SCOR DS 六流程做骨架，颜色标注当前覆盖状态</text>
+        <text x="30" y="52" font-size="12" fill="#647770">灰虚线格子 = 三页拼起来后的真实缺口</text>
+
+        <rect x="30" y="70" width="1340" height="56" rx="12" fill="#eeedfe" stroke="#534ab7" stroke-width="0.6"/>
+        <text x="50" y="96" font-size="14" font-weight="500" fill="#26215c">统筹 Orchestrate · 战略 / 流程 / 技术 / 人力 / 项目 / 合规与 ESG</text>
+        <text x="50" y="116" font-size="11.5" fill="#534ab7">跨全部流程的顶层视角 —— 三页里 w12 蓝皮书「复杂度/资产」与 w20 马士华「集成」各覆盖一角，尚无独立总纲页</text>
+
+        <g class="nd" data-goto="d-2">
+          <rect class="card" x="30" y="150" width="205" height="184" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.6"/>
+          <text class="t" x="46" y="178" font-size="15" font-weight="500" fill="#173404">01 Plan 计划</text>
+          <text x="46" y="202" font-size="12" fill="#3b6d11">需求预测 · S&amp;OP · 库存计划</text>
+          <text x="46" y="222" font-size="12" fill="#3b6d11">三道防线 · 长鞭效应</text>
+          <circle cx="46" cy="254" r="5" fill="#3b6d11"/>
+          <text x="60" y="259" font-size="12" font-weight="500" fill="#27500a">已覆盖 · w12 核心</text>
+          <text x="46" y="284" font-size="11" fill="#647770">预测库存讲得最透的一块</text>
+          <text x="46" y="304" font-size="11" fill="#647770">w21 公式卡补了教材底稿</text>
+          <text x="46" y="326" font-size="10.5" fill="#88938a">点看 02</text>
+        </g>
+
+        <g class="nd" data-goto="d-7">
+          <rect class="card" x="248" y="150" width="205" height="184" rx="10" fill="#f1efe8" stroke="#888780" stroke-width="0.6" stroke-dasharray="5 4"/>
+          <text class="t" x="264" y="178" font-size="15" font-weight="500" fill="#2c2c2a">02 Order 订购</text>
+          <text x="264" y="202" font-size="12" fill="#5f5e5a">订单承诺 · 订单排程</text>
+          <text x="264" y="222" font-size="12" fill="#5f5e5a">交付周期 · ATP/CTP</text>
+          <circle cx="264" cy="254" r="5" fill="#b4b2a9"/>
+          <text x="278" y="259" font-size="12" font-weight="500" fill="#5f5e5a">待建 · 空白</text>
+          <text x="264" y="284" font-size="11" fill="#647770">三页几乎未单独展开</text>
+          <text x="264" y="304" font-size="11" fill="#647770">仅在 SCOR 流程表挂名</text>
+          <text x="264" y="326" font-size="10.5" fill="#88938a">点看 07</text>
+        </g>
+
+        <g class="nd" data-goto="d-3">
+          <rect class="card" x="466" y="150" width="205" height="184" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.6"/>
+          <text class="t" x="482" y="178" font-size="15" font-weight="500" fill="#173404">03 Source 寻源</text>
+          <text x="482" y="202" font-size="12" fill="#3b6d11">采购策略 · 供应商管理</text>
+          <text x="482" y="222" font-size="12" fill="#3b6d11">品类分级 · TCO · 降本</text>
+          <circle cx="482" cy="254" r="5" fill="#3b6d11"/>
+          <text x="496" y="259" font-size="12" font-weight="500" fill="#27500a">已覆盖 · 略重叠</text>
+          <text x="482" y="284" font-size="11" fill="#647770">w12 红皮书 + w20 胡波</text>
+          <text x="482" y="304" font-size="11" fill="#647770">两块视角互补、主题交叉</text>
+          <text x="482" y="326" font-size="10.5" fill="#88938a">点看 03</text>
+        </g>
+
+        <g class="nd" data-goto="d-4">
+          <rect class="card" x="684" y="150" width="205" height="184" rx="10" fill="#f1efe8" stroke="#888780" stroke-width="0.6" stroke-dasharray="5 4"/>
+          <text class="t" x="700" y="178" font-size="15" font-weight="500" fill="#2c2c2a">04 Transform 转化</text>
+          <text x="700" y="202" font-size="12" fill="#5f5e5a">主生产计划 MPS</text>
+          <text x="700" y="222" font-size="12" fill="#5f5e5a">物料需求 MRP · 车间作业</text>
+          <circle cx="700" cy="254" r="5" fill="#b4b2a9"/>
+          <text x="714" y="259" font-size="12" font-weight="500" fill="#5f5e5a">待建 · P0 缺口</text>
+          <text x="700" y="284" font-size="11" fill="#647770">用户的老本行却没独立页</text>
+          <text x="700" y="304" font-size="11" fill="#647770">w21 只有 2 处名词提及</text>
+          <text x="700" y="326" font-size="10.5" fill="#88938a">点看 04</text>
+        </g>
+
+        <g class="nd" data-goto="d-5">
+          <rect class="card" x="902" y="150" width="205" height="184" rx="10" fill="#f1efe8" stroke="#888780" stroke-width="0.6" stroke-dasharray="5 4"/>
+          <text class="t" x="918" y="178" font-size="15" font-weight="500" fill="#2c2c2a">05 Fulfill 履约</text>
+          <text x="918" y="202" font-size="12" fill="#5f5e5a">仓储 · 配送 · 运输</text>
+          <text x="918" y="222" font-size="12" fill="#5f5e5a">包装与单元化 · 装载</text>
+          <circle cx="918" cy="254" r="5" fill="#b4b2a9"/>
+          <text x="932" y="259" font-size="12" font-weight="500" fill="#5f5e5a">待建 · P0 缺口</text>
+          <text x="918" y="284" font-size="11" fill="#647770">物流规划是专业主场</text>
+          <text x="918" y="304" font-size="11" fill="#647770">三页合计仅顺带提及</text>
+          <text x="918" y="326" font-size="10.5" fill="#88938a">点看 05 · 06</text>
+        </g>
+
+        <g class="nd" data-goto="d-7">
+          <rect class="card" x="1120" y="150" width="205" height="184" rx="10" fill="#f1efe8" stroke="#888780" stroke-width="0.6" stroke-dasharray="5 4"/>
+          <text class="t" x="1136" y="178" font-size="15" font-weight="500" fill="#2c2c2a">06 Return 退货</text>
+          <text x="1136" y="202" font-size="12" fill="#5f5e5a">逆向物流 · 回收</text>
+          <text x="1136" y="222" font-size="12" fill="#5f5e5a">退货处理 · 循环包装</text>
+          <circle cx="1136" cy="254" r="5" fill="#b4b2a9"/>
+          <text x="1150" y="259" font-size="12" font-weight="500" fill="#5f5e5a">待建 · 空白</text>
+          <text x="1136" y="284" font-size="11" fill="#647770">SCOR 清单里挂名</text>
+          <text x="1136" y="304" font-size="11" fill="#647770">w22 材料页另有视角</text>
+          <text x="1136" y="326" font-size="10.5" fill="#88938a">点看 07</text>
+        </g>
+
+        <path d="M235 242 L246 242" stroke="#88938a" stroke-width="1" fill="none"/>
+        <path d="M453 242 L464 242" stroke="#88938a" stroke-width="1" fill="none"/>
+        <path d="M671 242 L682 242" stroke="#88938a" stroke-width="1" fill="none"/>
+        <path d="M889 242 L900 242" stroke="#88938a" stroke-width="1" fill="none"/>
+        <path d="M1107 242 L1118 242" stroke="#88938a" stroke-width="1" fill="none"/>
+
+        <text x="30" y="382" font-size="14" font-weight="500" fill="#183e3b">三条横切 · 独立于流程、贯穿全链的知识</text>
+
+        <g class="nd" data-goto="d-10">
+          <rect class="card" x="30" y="398" width="435" height="150" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.6"/>
+          <text class="t" x="50" y="426" font-size="15" font-weight="500" fill="#042c53">A · 绩效度量 SCOR / ROF</text>
+          <text x="50" y="452" font-size="12" fill="#185fa5">流程参考模型 · 五类绩效属性 · 指标口径</text>
+          <text x="50" y="474" font-size="12" fill="#185fa5">可靠 / 响应 / 敏捷 / 成本 / 资产利用</text>
+          <circle cx="50" cy="506" r="5" fill="#185fa5"/>
+          <text x="64" y="511" font-size="12" font-weight="500" fill="#0c447c">已覆盖 · w21 核心</text>
+          <text x="50" y="534" font-size="11" fill="#647770">w12 / w20 用到 ROF，源头在 w21</text>
+        </g>
+
+        <g class="nd" data-goto="d-8">
+          <rect class="card" x="482" y="398" width="435" height="150" rx="12" fill="#faeeda" stroke="#854f0b" stroke-width="0.6"/>
+          <text class="t" x="502" y="426" font-size="15" font-weight="500" fill="#412402">B · 风险与韧性</text>
+          <text x="502" y="452" font-size="12" fill="#854f0b">中断应对 · 冗余设计 · 压力测试</text>
+          <text x="502" y="474" font-size="12" fill="#854f0b">供应可见性 · 韧性指标</text>
+          <circle cx="502" cy="506" r="5" fill="#854f0b"/>
+          <text x="516" y="511" font-size="12" font-weight="500" fill="#633806">部分覆盖</text>
+          <text x="502" y="534" font-size="11" fill="#647770">w20 风险管理、w21 韧性指标各一角</text>
+        </g>
+
+        <g class="nd" data-goto="d-9">
+          <rect class="card" x="934" y="398" width="435" height="150" rx="12" fill="#fbeaf0" stroke="#993556" stroke-width="0.6"/>
+          <text class="t" x="954" y="426" font-size="15" font-weight="500" fill="#4b1528">C · 人与组织</text>
+          <text x="954" y="452" font-size="12" fill="#993556">专家成长 · 精益领导 · 跨职能</text>
+          <text x="954" y="474" font-size="12" fill="#993556">组织分工 · 人才培养路径</text>
+          <circle cx="954" cy="506" r="5" fill="#993556"/>
+          <text x="968" y="511" font-size="12" font-weight="500" fill="#72243e">已覆盖 · 略重叠</text>
+          <text x="954" y="534" font-size="11" fill="#647770">w12 黄皮书 + w20 莱克，视角不同</text>
+        </g>
+
+        <rect x="30" y="576" width="1339" height="94" rx="12" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.6"/>
+        <text x="50" y="604" font-size="13" font-weight="500" fill="#183e3b">读图结论</text>
+        <text x="50" y="630" font-size="12.5" fill="#5f5e5a">六类流程里，只有 Plan 与 Source 有厚实页面；Order / Transform / Fulfill / Return 四格为空——而它们恰好是 MPS、MRP、物流、包装这些「动手的硬内容」。</text>
+        <text x="50" y="654" font-size="12.5" fill="#5f5e5a">三条横切里绩效已实、风险偏薄、组织略重叠。所以三页不是拼得不好，而是拼出来就长这样：会算账、懂采购计划，缺的是「货怎么动起来」那一半。</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#3b6d11"></i>已覆盖</span>
+        <span><i style="background:#854f0b"></i>部分覆盖</span>
+        <span><i style="background:#b4b2a9"></i>待建（灰虚线框）</span>
+        <span>骨架借自 ASCM SCOR DS，领域划分为本页自制，非官方分类</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="domains">
+    <div class="sec-h"><span class="no">02</span><h2>领域地图 · 十块逐一归位</h2><span class="hint">每块写明：已有哪页覆盖、还缺什么</span></div>
+    <p class="lead">这是把评估矩阵展开成可点的卡片。绿=已有页面能顶上，琥珀=只沾了一角，灰=空白。点标签可跳到对应页面。</p>
+    <div class="filters" role="toolbar" aria-label="按覆盖状态筛选领域">
+      <button class="fchip on" data-f="all" type="button">全部</button>
+      <button class="fchip" data-f="full" type="button">已覆盖</button>
+      <button class="fchip" data-f="part" type="button">部分覆盖</button>
+      <button class="fchip" data-f="gap" type="button">待建缺口</button>
+      <span class="fcnt" id="dcnt"></span>
+    </div>
+    <div class="dgrid" id="dgrid"></div>
+  </section>
+
+  <section class="sec" id="pages">
+    <div class="sec-h"><span class="no">03</span><h2>三页归位 · 谁管哪一块</h2><span class="hint">它们不是三份重复的书摘，是三种不同的素材</span></div>
+    <p class="lead">现有三页各管一层，关系清楚后就不会觉得「又讲了一遍」。本页是第四块——导航与框架，不替代任何一页。</p>
+    <div class="pgrid">
+      <div class="pcard">
+        <div class="pn">W12 · 专业梳理</div>
+        <h3>五本书，一张图看懂供应链管理</h3>
+        <div class="role">管「具体怎么做」——实操方法层</div>
+        <p>刘宝红五本：复杂度与资产（框架）、供应商与采购（执行）、计划七分管理、预测与库存三分技术、人的专家之路。<b>强在计划与库存</b>，是全站讲得最透的一块。</p>
+        <a class="go" href="/supply-chain/">进入五本书梳理 →</a>
+      </div>
+      <div class="pcard">
+        <div class="pn">W20 · 读书地图补充篇</div>
+        <h3>理论骨架 · 采购实战 · 精益领导力</h3>
+        <div class="role">管「为什么、边界在哪、谁来做」——理论与领导力层</div>
+        <p>马士华补理论骨架（10 要素、长鞭、ROF/SCOR），胡波补采购实战（矩阵、TCO），莱克补精益领导（TBP、培养人）。<b>与 w12 在采购和「人」上有主题交叉</b>，但视角不同。</p>
+        <a class="go" href="/supply-chain-reading-map/">进入读书地图 →</a>
+      </div>
+      <div class="pcard">
+        <div class="pn">W21 · 资源地图</div>
+        <h3>模型资源地图 · 十项权威公开资源</h3>
+        <div class="role">管「用什么标准、什么工具、什么数据」——工具与口径层</div>
+        <p>SCOR DS 标准、MIT 建模五步与公式卡、行业标杆、啤酒游戏与数字孪生、公开数据集。<b>它是工具底座</b>，不是知识页——里面有 MRP 公式，但没有 MPS/MRP 怎么落地。</p>
+        <a class="go" href="/scm-resources/">进入资源地图 →</a>
+      </div>
+      <div class="pcard" style="border-color:#9fd2bd;background:var(--tealbg)">
+        <div class="pn">W24 · 本页</div>
+        <h3>领域框架总览</h3>
+        <div class="role">管「全局在哪、缺什么、先补哪块」——导航与框架层</div>
+        <p>不改上面三页，只给骨架、把三页挂上去、把空格标出来。将来每补一页，就往这个框架里多挂一块——<b>框架不用推倒重来</b>。</p>
+        <a class="go" href="#overview">回到框架总览 ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <div class="sec-h"><span class="no">04</span><h2>补页路线图 · 建议，尚未动手</h2><span class="hint">按「缺口大小 × 你的主场 × 与现有页的衔接」排序</span></div>
+    <p class="lead">下面是建议清单，本页不实施。等你点头后再一页页做——每页仍按零依赖单文件、自绘 SVG 的口径来。</p>
+    <div class="tbl-wrap" style="overflow-x:auto">
+      <table class="rt" style="min-width:860px">
+        <thead><tr><th style="width:74px">优先级</th><th style="width:210px">建议页</th><th>为什么先做它</th><th style="width:250px">可以怎么接</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pri p0">P0</span></td><td><b>主生产计划 MPS 与物料需求 MRP</b><br><span style="font-size:11.5px;color:var(--dim)">Transform 流程核心缺口</span></td><td>你的老本行；三页里 MPS/MRP 只在资源页出现 2/4 次且只是名词。站点已有内燃机/电机产线，可把 MRP 展开与产线节拍接起来。</td><td>借 w21 的 EOQ / 动态批量公式卡，做一张可改参数的 MRP 展开示例。</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>物流网络与仓储配送</b><br><span style="font-size:11.5px;color:var(--dim)">Fulfill 流程核心缺口</span></td><td>物流规划是专业主场；三页「物流」合计仅 16 次且全是顺带提及，运输/仓储/配送无独立章节。</td><td>按 SCOR 的 Fulfill 流程分层，配仓网选址与配送路径的小模型。</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>包装与单元化（供应链视角）</b><br><span style="font-size:11.5px;color:var(--dim)">Fulfill / Return 交叉</span></td><td>三页「包装」检索为 0。注意与 w22 区分：w22 是包装<b>材料</b>选型，这里是运输包装、循环容器、装载率与包装成本。</td><td>做装载率与循环次数盈亏平衡的交互计算器，外链 w22 作材料补充。</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>履约订单与逆向物流</b><br><span style="font-size:11.5px;color:var(--dim)">Order / Return 缺口</span></td><td>六流程中另外两格空白，SCOR 流程表里挂名但无内容页；补上后主干六格才齐。</td><td>围绕 ATP/CTP、退货处理、回收路径做一页浅而全的科普。</td></tr>
+          <tr><td><span class="pri p2">P2</span></td><td><b>风险与韧性专题</b><br><span style="font-size:11.5px;color:var(--dim)">横切 B 偏薄</span></td><td>w20 的风险管理、w21 的韧性指标分散在两页，值得收拢成一页；但优先级低于主干流程缺口。</td><td>把中断应对、冗余、压力测试串成一条线，引用 w21 的 MIT 案例。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>顺序理由：</b>先把主干六格填满（P0/P1 前四项），再补横切。因为你现在的问题不是「读得不够」，而是「货怎么动起来的那一半完全没有」——先补这块，版图才立得住。</div>
+  </section>
+
+  <section class="sec" id="source">
+    <div class="sec-h"><span class="no">05</span><h2>口径与来源</h2></div>
+    <div class="panel" style="font-size:13px">
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0），六类执行流程 Orchestrate / Plan / Order / Source / Transform / Fulfill / Return 与五类绩效属性。标准原文与许可见 <a href="/scm-resources/">模型资源地图 01 节</a>。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">领域划分：</b>本页自制的十块领域，是为组织已有内容与缺口服务的导航口径，<b>不是 SCOR 官方分类</b>，也不与任何教材的分类一一对应。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">覆盖判断：</b>2026-11-23 对三页正文与 SVG 文案逐词检索（物流/包装/MPS/MRP/风险/SCOR 等）后给出；「部分」= 有提及但无独立章节，「已覆盖」= 有一整块图示与原文支撑。</p>
+      <p style="margin:0"><b style="color:var(--teal)">与 w22 的边界：</b><a href="/plastic-packaging/">常用塑料包装选型</a>归在材料分类，讲材料本身；本页建议的包装页归供应链，讲包装在物流链里的作用。两页不合并、不互相替代。</p>
+    </div>
+  </section>
+</main>
+
+<footer>供应链 · 领域框架总览 · v1.0 · 2026　/　骨架借 SCOR DS，版图为本页自制　·　<a href="/">← 作品目录</a></footer>
+
+<script>
+(function(){
+ 'use strict';
+ var DOMAINS=[
+  {id:'d-1',no:'01',name:'战略与网络设计',en:'Strategy & Network Design',state:'part',
+   def:'决定供应链的骨架：工厂与仓库放哪、资产多重、复杂度怎么控。',
+   has:'w12 蓝皮书（前端防杂/后端减重）、w20 马士华（网络设计、10 要素）',
+   links:[['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
+   gap:'有零散结论，但没有一页把选址、网络设计单独讲透。'},
+  {id:'d-2',no:'02',name:'预测 · 计划 · 库存',en:'Forecast / Planning / Inventory',state:'full',
+   def:'需求预测、S&OP、安全库存与补货策略——三页里讲得最系统的一块。',
+   has:'w12 绿皮书与预测库存篇（三道防线、模型择优、库存四分类）、w21 五张公式卡',
+   links:[['/supply-chain/','五本书'],['/scm-resources/','资源地图']],
+   gap:''},
+  {id:'d-3',no:'03',name:'采购 · 供应商',en:'Sourcing & Supplier',state:'full',
+   def:'品类分级、寻源、供应商绩效与降本路径，是执行载体。',
+   has:'w12 红皮书（五步流程、降本三台阶）、w20 胡波（矩阵、TCO、创造价值）',
+   links:[['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
+   gap:'两页主题交叉，视角互补；读者可能觉得重复，实际一个讲体系、一个讲华为实战。'},
+  {id:'d-4',no:'04',name:'生产运作 MPS / MRP',en:'Manufacturing Planning',state:'gap',
+   def:'从主生产计划到物料需求展开，再到车间作业排程。',
+   has:'—',links:[],
+   gap:'核心缺口。w21 仅 2 处 MPS、4 处 MRP 且只是名词；与站内内燃机/电机产线尚未打通。'},
+  {id:'d-5',no:'05',name:'物流 · 仓储 · 配送',en:'Logistics & Distribution',state:'gap',
+   def:'仓网布局、运输方式、仓储作业与配送路径。',
+   has:'—',links:[],
+   gap:'核心缺口。三页「物流」合计 16 次均为顺带提及，运输/仓储无独立章节。'},
+  {id:'d-6',no:'06',name:'包装与循环包装',en:'Packaging & Unitization',state:'gap',
+   def:'运输包装、装载率、循环容器与包装成本——供应链视角。',
+   has:'—',links:[['/plastic-packaging/','材料页 w22（视角不同）']],
+   gap:'三页「包装」检索为 0。w22 讲材料选型，不能替代供应链视角的包装与单元化。'},
+  {id:'d-7',no:'07',name:'履约 · 逆向物流',en:'Order Fulfillment & Reverse',state:'gap',
+   def:'订单承诺与排程、交付周期，以及退货与回收路径。',
+   has:'—',links:[],
+   gap:'SCOR 流程表里挂名，但三页都无独立内容；六流程中另两格空白。'},
+  {id:'d-8',no:'08',name:'风险 · 韧性',en:'Risk & Resilience',state:'part',
+   def:'中断应对、冗余设计、供应可见性与韧性指标。',
+   has:'w20 马士华（风险管理 10 要素之一）、w21（韧性指标、MIT 压力测试）',
+   links:[['/supply-chain-reading-map/','读书地图'],['/scm-resources/','资源地图']],
+   gap:'分散在两页各一角，没有一页把它串成线。'},
+  {id:'d-9',no:'09',name:'组织 · 领导力',en:'Organization & Leadership',state:'full',
+   def:'专家成长路径、精益领导、跨职能协同与人才培养。',
+   has:'w12 黄皮书（专家三部曲、三阶段）、w20 莱克（现地现物、TBP 八步、四阶段）',
+   links:[['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
+   gap:'两页主题相近但视角不同：一个讲个体成长，一个讲领导者带人。'},
+  {id:'d-10',no:'10',name:'绩效 SCOR / ROF',en:'Performance Measurement',state:'full',
+   def:'流程参考模型、绩效属性与指标口径，是全链的度量底座。',
+   has:'w21（SCOR DS 全图、五绩效属性、Level-1 指标）、w12/w20 用到 ROF',
+   links:[['/scm-resources/','资源地图'],['/supply-chain-reading-map/','读书地图']],
+   gap:''}
+ ];
+ var ST={full:['已覆盖','full'],part:['部分覆盖','part'],gap:['待建缺口','gap']};
+ var grid=document.getElementById('dgrid'),cnt=document.getElementById('dcnt');
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ function render(f){
+  var list=DOMAINS.filter(function(d){return f==='all'||d.state===f;}),h='';
+  list.forEach(function(d){
+   var t=ST[d.state];
+   var links=d.links.map(function(a){return '<a href="'+a[0]+'">'+esc(a[1])+' →</a>';}).join('');
+   h+='<article class="dcard" data-state="'+d.state+'" id="'+d.id+'">'
+    +'<div class="dh"><span class="no">'+d.no+'</span><h3>'+esc(d.name)+'</h3>'
+    +'<span class="st '+t[1]+'">'+t[0]+'</span></div>'
+    +'<div class="en">'+esc(d.en)+'</div>'
+    +'<div class="def">'+esc(d.def)+'</div>'
+    +'<div class="row"><b>已有覆盖</b>'+esc(d.has)+'</div>'
+    +(links?'<div class="links">'+links+'</div>':'')
+    +(d.gap?'<div class="gapnote">缺口：'+esc(d.gap)+'</div>':'')
+    +'</article>';
+  });
+  grid.innerHTML=h;
+  cnt.textContent='显示 '+list.length+' / '+DOMAINS.length+' 块 · 已覆盖 '
+   +DOMAINS.filter(function(d){return d.state==='full';}).length
+   +' · 部分 '+DOMAINS.filter(function(d){return d.state==='part';}).length
+   +' · 待建 '+DOMAINS.filter(function(d){return d.state==='gap';}).length;
+ }
+ var chips=[].slice.call(document.querySelectorAll('.fchip'));
+ chips.forEach(function(c){
+  c.addEventListener('click',function(){
+   chips.forEach(function(x){x.classList.remove('on');});c.classList.add('on');render(c.getAttribute('data-f'));
+  });
+ });
+ function flash(el){
+  el.classList.remove('flash-sec');void el.offsetWidth;el.classList.add('flash-sec');
+  setTimeout(function(){el.classList.remove('flash-sec');},1700);
+ }
+ document.querySelectorAll('.nd[data-goto]').forEach(function(g){
+  function go(){
+   var id=g.getAttribute('data-goto'),t=document.getElementById(id);
+   if(!t)return;
+   var active=document.querySelector('.fchip.on');
+   if(active&&active.getAttribute('data-f')!=='all'&&t.getAttribute('data-state')!==active.getAttribute('data-f')){
+    chips[0].click();
+   }
+   t.scrollIntoView({behavior:'smooth',block:'center'});flash(t);
+  }
+  g.addEventListener('click',go);
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  g.setAttribute('tabindex','0');g.setAttribute('role','link');
+ });
+ render('all');
+ window.__SCF__={DOMAINS:DOMAINS,render:render,flash:flash};
+})();
+</script>
+</body>
+</html>

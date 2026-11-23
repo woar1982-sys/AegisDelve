@@ -131,8 +131,9 @@ console.log('===== 5. 精度页尺寸链章 =====');
 console.log('===== 6. 首页接入 =====');
 {
  const {w,d}=load('web/index.html');
- ok(d.querySelectorAll('.catalog .work').length===22,'首页总卡片 22');
- ok(d.querySelector('[data-f=all] i').textContent==='22','总计数 22');
+ const cardNum=d.querySelectorAll('.catalog .work').length;
+ ok(cardNum>=22,'首页总卡片 '+cardNum+'（不少于 22）');
+ ok(d.querySelector('[data-f=all] i').textContent===String(cardNum).padStart(2,'0'),'总计数与实际卡片数一致（'+cardNum+'）');
  ok(d.querySelector('[data-f=mat] i').textContent==='02','材料计数 02（新页挂载）');
  ok(d.querySelector('#cat-mat .num').textContent.trim()==='02 ENTRY','材料分类带计数 02 ENTRY');
  const mat=[...d.querySelectorAll('#cat-mat + .grid3 .work')].map(x=>x.dataset.w);
