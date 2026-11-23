@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>包装与单元化 · 供应链视角 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/packaging-unitization/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);max-width:1100px;margin:8px 0}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .meta span{font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px;max-width:1300px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
+.note b{color:var(--amber)}
+.tip{background:var(--tealbg);border-left:3px solid var(--teal);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#155e5c}
+.tip b{color:var(--teal)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.icard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.icard .tag{font:11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--teal)}
+.icard h3{font-size:16px;font-weight:500;margin:7px 0}
+.icard p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.icard b{color:var(--ink);font-weight:500}
+.tabs{display:flex;gap:6px;margin:16px 0 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{font-size:13px;border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 16px;border-radius:8px 8px 0 0;margin-bottom:-1px}
+.tab:hover{color:var(--teal)}
+.tab.on{background:var(--paper);border-color:var(--line);border-bottom-color:var(--paper);color:var(--teal);font-weight:500}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.tabpane h3{font-size:16px;font-weight:500;margin:0 0 10px}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .sn{flex:0 0 40px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--teal)}
+.step .sb{font-size:12.5px;color:var(--muted)}
+.step .sb b{color:var(--ink);font-weight:500}
+.steps-ol{margin:0;padding-left:22px;font-size:12.5px;color:var(--muted)}
+.steps-ol li{margin:7px 0}
+.steps-ol b{color:var(--ink);font-weight:500}
+.calc-wrap{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}
+.calcpane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.calcpane h3{font-size:15px;font-weight:500;margin:0 0 12px}
+.calcpane label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.calcpane input,.calcpane select{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.calcpane .hintline{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.btnrow button{font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px}
+.btnrow button:hover{border-color:var(--teal);color:var(--teal)}
+.btnrow button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-primary{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+.resultpane{min-width:0}
+.tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table.mt{width:100%;border-collapse:collapse;font:12.5px/1.5 ui-monospace,Menlo,monospace;min-width:460px}
+table.mt th,table.mt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.mt th:first-child,table.mt td:first-child{text-align:left}
+table.mt th{background:var(--tealbg);font-weight:500;color:var(--ink);font-size:11.5px}
+table.mt tr:last-child td{border-bottom:0}
+table.mt td.hit{color:var(--green);font-weight:600}
+table.mt td.warn{color:var(--coral);font-weight:600}
+.chart{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.chart svg{width:100%;height:auto;display:block}
+.rulebox{font-size:12px;color:var(--muted);margin-top:12px}
+.rulebox b{color:var(--ink);font-weight:500}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt tr:last-child td{border-bottom:0}
+.pri{font:11px/1.4 ui-monospace,monospace;color:#fff;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.pri.hi{background:var(--coral)}.pri.md{background:var(--amber)}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+.cardlink{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:4px 12px;margin:6px 6px 0 0}
+.cardlink:hover{background:#cdeee5}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav a{display:none}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#position">定位</a>
+      <a href="#layers">包装层次</a>
+      <a href="#method">规划方法</a>
+      <a href="#link">接站内</a>
+      <a href="#benchmark">行业做法</a>
+      <a href="#pitfalls">误区</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kick">SUPPLY CHAIN · PACKAGING &amp; UNITIZATION</div>
+    <h1>包装与单元化 · <em>供应链视角</em></h1>
+    <p class="sub">同样一个零件，装在什么箱里、按什么尺寸链码到托盘上、这只箱子跑完一圈要花多少钱——这就是供应链视角的包装。主线讲包装层次、尺寸链、装载率与成本全景；装载率与循环容器回本的计算放在可选展开里。</p>
+    <div class="meta"><span>SCOR DS · Fulfill / Return 交叉</span><span>运输包装三层</span><span>单元化尺寸链</span><span>装载率 · 循环回本 · 可选展开</span><span>v1.0</span></div>
+  </div>
+
+  <!-- 01 定位 -->
+  <section class="sec" id="position">
+    <div class="sec-h"><span class="no">01</span><h2>定位 · 本页和材料选型页的分工</h2><span class="hint">一个是"用什么做"，一个是"在物流链里怎么用"</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">站内已有一页<a href="/plastic-packaging/">常用塑料包装选型（w22）</a>，讲 PP / PE / EPP / PET 等材料怎么按零件和性能选。本页不重复材料知识，而是站在供应链角度回答另一个问题：包装如何作为一个物流单元，影响装载率、仓储、运输成本和循环回路。两页互补、不互相替代。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 268" role="img" aria-label="材料选型页与供应链包装页的分工">
+        <rect x="0" y="0" width="1400" height="268" fill="#ffffff"/>
+        <text x="36" y="42" font-size="15" font-weight="600" fill="#183e3b">同一个包装问题，两页看的是不同层</text>
+        <!-- w22 -->
+        <rect x="48" y="76" width="600" height="150" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.9"/>
+        <text x="348" y="108" font-size="15" font-weight="600" fill="#185fa5" text-anchor="middle">w22 · 材料选型页</text>
+        <text x="348" y="136" font-size="12.5" fill="#5f5e5a" text-anchor="middle">回答"这只箱子/托盘用什么材料做"</text>
+        <text x="348" y="162" font-size="12" fill="#647770" text-anchor="middle">PP / HDPE / EPP / PET / 中空板 · 性能对比 · 成本吨价</text>
+        <text x="348" y="190" font-size="12" fill="#647770" text-anchor="middle">按零件类型反查推荐组合 · 材料的防静电/耐温等级</text>
+        <text x="348" y="212" font-size="11.5" fill="#88938a" text-anchor="middle">颗粒层：材料本身的属性与选择</text>
+        <!-- w27 -->
+        <rect x="752" y="76" width="600" height="150" rx="12" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/>
+        <text x="1052" y="108" font-size="15" font-weight="600" fill="#007d7b" text-anchor="middle">w27 · 本页 · 供应链视角</text>
+        <text x="1052" y="136" font-size="12.5" fill="#5f5e5a" text-anchor="middle">回答"包装在物流链里怎么运转、花多少钱"</text>
+        <text x="1052" y="162" font-size="12" fill="#647770" text-anchor="middle">包装层次 · 单元化尺寸链 · 装载率 · 包装成本全景</text>
+        <text x="1052" y="190" font-size="12" fill="#647770" text-anchor="middle">循环容器运营回路 · 年化成本与回本 · 标准化推进</text>
+        <text x="1052" y="212" font-size="11.5" fill="#88938a" text-anchor="middle">系统层：包装作为物流单元的效率与成本</text>
+        <path d="M656 150 L744 150" stroke="#88938a" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <text x="700" y="136" font-size="11" fill="#647770" text-anchor="middle">材料 → 系统</text>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#88938a"/></marker></defs>
+      </svg>
+    </div>
+    <div class="tip"><b>口径：</b>w22 也提到了"一次性 vs 循环"的每次成本例题（那是单一零件的入门级演示）；本页把循环放进系统视角——整条回路的运营成本、年化回本与标准化推进，两者角度不同。需要具体材料参数时请回到 w22。</div>
+  </section>
+
+  <!-- 02 包装层次 -->
+  <section class="sec" id="layers">
+    <div class="sec-h"><span class="no">02</span><h2>包装层次与单元化尺寸链</h2><span class="hint">从零件到集装箱，每一级都要匹配上一级模数</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">供应链看包装，重点是"层次"和"模数"：零件先装进内托，若干内托组成搬运单元，若干单元码上托盘，托盘再装进运输车辆或集装箱。单元化的核心是让每一级的尺寸能高效整除上一级，减少空隙、避免重复搬运。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 340" role="img" aria-label="从零件到集装箱的包装层次与尺寸链">
+        <rect x="0" y="0" width="1400" height="340" fill="#ffffff"/>
+        <text x="36" y="42" font-size="15" font-weight="600" fill="#183e3b">包装层次：零件 → 内托 → 周转单元 → 托盘 → 运输单元</text>
+        <!-- level 1 -->
+        <rect x="40" y="92" width="200" height="150" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="0.8"/>
+        <text x="140" y="122" font-size="13" font-weight="600" fill="#993c1d" text-anchor="middle">一级 · 内包装</text>
+        <text x="140" y="150" font-size="11.5" fill="#5f5e5a" text-anchor="middle">吸塑托 / EPP 内衬</text>
+        <text x="140" y="174" font-size="11.5" fill="#5f5e5a" text-anchor="middle">单件定位与防护</text>
+        <text x="140" y="206" font-size="11" fill="#88938a" text-anchor="middle">贴合零件外形</text>
+        <text x="140" y="226" font-size="11" fill="#88938a" text-anchor="middle">防划伤 / 防碰撞</text>
+        <!-- level 2 -->
+        <rect x="300" y="92" width="200" height="150" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="0.8"/>
+        <text x="400" y="122" font-size="13" font-weight="600" fill="#854f0b" text-anchor="middle">二级 · 单元包装</text>
+        <text x="400" y="150" font-size="11.5" fill="#5f5e5a" text-anchor="middle">周转箱 / 料盒 / 纸箱</text>
+        <text x="400" y="174" font-size="11.5" fill="#5f5e5a" text-anchor="middle">若干内托组成一个</text>
+        <text x="400" y="206" font-size="11" fill="#88938a" text-anchor="middle">可人工搬运的单元</text>
+        <text x="400" y="226" font-size="11" fill="#88938a" text-anchor="middle">抓取方便、可堆叠</text>
+        <!-- level 3 -->
+        <rect x="560" y="92" width="200" height="150" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.8"/>
+        <text x="660" y="122" font-size="13" font-weight="600" fill="#3b6d11" text-anchor="middle">三级 · 托盘单元</text>
+        <text x="660" y="150" font-size="11.5" fill="#5f5e5a" text-anchor="middle">1200×1000 标准托盘</text>
+        <text x="660" y="174" font-size="11.5" fill="#5f5e5a" text-anchor="middle">码垛 / 缠绕 / 加盖</text>
+        <text x="660" y="206" font-size="11" fill="#88938a" text-anchor="middle">叉车搬运的基本单元</text>
+        <text x="660" y="226" font-size="11" fill="#88938a" text-anchor="middle">尺寸链的基准模数</text>
+        <!-- level 4 -->
+        <rect x="820" y="92" width="200" height="150" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.8"/>
+        <text x="920" y="122" font-size="13" font-weight="600" fill="#185fa5" text-anchor="middle">四级 · 运输单元</text>
+        <text x="920" y="150" font-size="11.5" fill="#5f5e5a" text-anchor="middle">货车 / 集装箱 / 笼车</text>
+        <text x="920" y="174" font-size="11.5" fill="#5f5e5a" text-anchor="middle">干线运输的装载单元</text>
+        <text x="920" y="206" font-size="11" fill="#88938a" text-anchor="middle">按容积与载重双限</text>
+        <text x="920" y="226" font-size="11" fill="#88938a" text-anchor="middle">决定单趟运输成本</text>
+        <!-- level 5 -->
+        <rect x="1080" y="92" width="280" height="150" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+        <text x="1220" y="122" font-size="13" font-weight="600" fill="#007d7b" text-anchor="middle">单元化的目标</text>
+        <text x="1220" y="150" font-size="11.5" fill="#5f5e5a" text-anchor="middle">每一级尺寸整除上一级</text>
+        <text x="1220" y="174" font-size="11.5" fill="#5f5e5a" text-anchor="middle">减少空隙 → 提高装载率</text>
+        <text x="1220" y="206" font-size="11.5" fill="#5f5e5a" text-anchor="middle">减少倒箱 → 降低破损与人工</text>
+        <text x="1220" y="228" font-size="11" fill="#88938a" text-anchor="middle">统一规格 → 便于循环共用</text>
+        <path d="M246 167 L294 167" stroke="#88938a" stroke-width="1.6" marker-end="url(#a2)"/>
+        <path d="M506 167 L554 167" stroke="#88938a" stroke-width="1.6" marker-end="url(#a2)"/>
+        <path d="M766 167 L814 167" stroke="#88938a" stroke-width="1.6" marker-end="url(#a2)"/>
+        <path d="M1026 167 L1074 167" stroke="#88938a" stroke-width="1.6" marker-end="url(#a2)"/>
+        <text x="40" y="286" font-size="12" fill="#647770">尺寸链示例：若周转箱外形 400×300mm 能整除 1200×1000 托盘，单层即可整齐排满；若尺寸不匹配，空隙会一路放大到整车。</text>
+        <text x="40" y="314" font-size="11.5" fill="#88938a">工业场景中托盘规格需与行业/客户标准一致；常见 1200×1000 与 1100×1100 各有体系，本页数字为演示口径。</text>
+        <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#88938a"/></marker></defs>
+      </svg>
+    </div>
+    <div class="g3" style="margin-top:12px">
+      <div class="icard"><div class="tag">METRIC 01</div><h3>装载率</h3><p>托盘或车辆被货物<b>实际占用的比例</b>，分体积利用率与重量利用率。包装尺寸不匹配是装载率损失的主要来源之一。</p></div>
+      <div class="icard"><div class="tag">METRIC 02</div><h3>搬运单元数</h3><p>同样的货，组合成更大的标准单元能<b>减少搬运次数</b>；但单元过大又会牺牲抓取便利与订单灵活性。</p></div>
+      <div class="icard"><div class="tag">METRIC 03</div><h3>回路次数</h3><p>循环容器一年能跑多少趟、空箱能否随车回流，决定它是省钱还是更贵——这是运营问题，不只是采购问题。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 规划方法（双 Tab） -->
+  <section class="sec" id="method">
+    <div class="sec-h"><span class="no">03</span><h2>规划方法 · 包装怎么一步步定下来</h2><span class="hint">主线是决策逻辑；装载率与回本计算在右侧页签可选展开</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">包装方案不是"挑个结实的箱子"就完了。它要从产品特性和物流链条同时出发，把尺寸、成本、回路一并定下来。下面六步是常见的规划骨架，每一步的口径都比公式更影响最终效果。</p>
+
+    <div class="tabs" id="methodTabs">
+      <button type="button" class="tab on" data-tab="steps">方法与步骤</button>
+      <button type="button" class="tab" data-tab="calc">展开计算（可选）</button>
+    </div>
+
+    <div class="tabpane on" id="tab-steps">
+      <div class="panel">
+        <div class="step"><div class="sn">01</div><div class="sb"><b>读产品与物流条件。</b>先看零件的尺寸、重量、易损与防护要求，再看它要走什么路：厂内搬运、干线运输还是出口海运，是否经过多次装卸。条件不同，包装层级完全不一样。</div></div>
+        <div class="step"><div class="sn">02</div><div class="sb"><b>定层级与单元。</b>决定用几级包装、每级装多少：内托负责定位防护，周转单元负责人工搬运，托盘负责机械搬运。单元大小要和操作动作、订单批量匹配。</div></div>
+        <div class="step"><div class="sn">03</div><div class="sb"><b>对齐尺寸链。</b>以托盘模数为基准反推周转箱与内托尺寸，让每层尽量整除、排满。尺寸链一旦定型，改动成本很高，要在产品包装设计阶段就介入。</div></div>
+        <div class="step"><div class="sn">04</div><div class="sb"><b>算装载率与运输成本。</b>把排满后的单元放进车辆/集装箱，分别看体积与重量是否用足。装载率每提升一点，摊到单件上的运输成本就下降一块——这是包装最容易被忽略的价值。</div></div>
+        <div class="step"><div class="sn">05</div><div class="sb"><b>定一次性还是循环。</b>循环容器只在"有稳定回路、周转够快、有人负责计数回收"时才划算；开放回路、生命周期短的零件往往一次性更合适。材料本身怎么选见 w22，这里定的是运营模式。</div></div>
+        <div class="step"><div class="sn">06</div><div class="sb"><b>算全成本并闭环。</b>把材料、模具、仓储、运输、人工、破损、回收与处置一起算总账；上线后用破损率、装载率、空箱回流率与单件包装成本反向校准。</div></div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <svg class="mapsvg" viewBox="0 0 1400 250" role="img" aria-label="包装成本全景：不只是材料费">
+          <rect x="0" y="0" width="1400" height="250" fill="#ffffff"/>
+          <text x="36" y="40" font-size="15" font-weight="600" fill="#183e3b">包装成本全景：材料只是其中一块</text>
+          <g font-size="12" fill="#5f5e5a">
+            <rect x="48" y="76" width="180" height="120" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.8"/>
+            <text x="138" y="106" font-size="13" font-weight="600" fill="#185fa5" text-anchor="middle">材料成本</text>
+            <text x="138" y="132" text-anchor="middle">箱/托/内托采购</text>
+            <text x="138" y="154" text-anchor="middle">看得见、常被单独盯</text>
+            <text x="138" y="178" font-size="11" fill="#88938a" text-anchor="middle">w22 讲这块怎么选</text>
+            <rect x="260" y="76" width="180" height="120" rx="9" fill="#faeeda" stroke="#854f0b" stroke-width="0.8"/>
+            <text x="350" y="106" font-size="13" font-weight="600" fill="#854f0b" text-anchor="middle">模具 / 一次性投入</text>
+            <text x="350" y="132" text-anchor="middle">吸塑模 / 专用内托</text>
+            <text x="350" y="154" text-anchor="middle">摊到批量里</text>
+            <rect x="472" y="76" width="180" height="120" rx="9" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.8"/>
+            <text x="562" y="106" font-size="13" font-weight="600" fill="#3b6d11" text-anchor="middle">仓储占用</text>
+            <text x="562" y="132" text-anchor="middle">空箱/成品占体积</text>
+            <text x="562" y="154" text-anchor="middle">影响库容与周转</text>
+            <rect x="684" y="76" width="180" height="120" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+            <text x="774" y="106" font-size="13" font-weight="600" fill="#007d7b" text-anchor="middle">运输成本</text>
+            <text x="774" y="132" text-anchor="middle">装载率决定车次</text>
+            <text x="774" y="154" text-anchor="middle">常被漏算的大头</text>
+            <rect x="896" y="76" width="180" height="120" rx="9" fill="#faece7" stroke="#993c1d" stroke-width="0.8"/>
+            <text x="986" y="106" font-size="13" font-weight="600" fill="#993c1d" text-anchor="middle">人工 / 破损</text>
+            <text x="986" y="132" text-anchor="middle">装箱拆箱 / 损耗</text>
+            <text x="986" y="154" text-anchor="middle">保护不足反增成本</text>
+            <rect x="1108" y="76" width="244" height="120" rx="9" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.8"/>
+            <text x="1230" y="106" font-size="13" font-weight="600" fill="#5f5e5a" text-anchor="middle">回收 / 清洗 / 处置</text>
+            <text x="1230" y="132" text-anchor="middle">循环容器的隐性成本</text>
+            <text x="1230" y="154" text-anchor="middle">没人管就会失控</text>
+          </g>
+          <text x="48" y="230" font-size="12" fill="#647770">比较方案时要看总成本：便宜的材料若导致低装载率、高破损或无法回收，整体反而更贵。</text>
+        </svg>
+      </div>
+      <div class="tip" style="margin-bottom:0"><b>一句话：</b>包装的报价是材料商给的，但包装的成本是整条物流链付的。只看前者就会做出"单价最低、总成本最高"的方案。</div>
+    </div>
+
+    <div class="tabpane" id="tab-calc">
+      <div class="note"><b>可选展开：</b>下面两块是少数人关心的计算——托盘装载率与循环容器年化回本。公式与结果收在这里，主线页不受影响；理解方法不需要用到它们。</div>
+      <div class="calc-wrap">
+        <div class="calcpane">
+          <h3>装载率 · 托盘排列</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 8px">输入周转箱外形与堆码高度，算单层排数、层数、总箱数与体积利用率；自动比较横放/竖放两种摆法。</p>
+          <label>托盘规格</label>
+          <select id="pPallet">
+            <option value="1200,1000">1200×1000 mm</option>
+            <option value="1100,1100">1100×1100 mm</option>
+            <option value="1200,800">1200×800 mm</option>
+          </select>
+          <label>箱体长 L（mm）</label><input type="number" id="pL" value="400" min="1">
+          <label>箱体宽 W（mm）</label><input type="number" id="pW" value="300" min="1">
+          <label>箱体高 H（mm）</label><input type="number" id="pH" value="200" min="1">
+          <label>堆码高度上限（mm）</label><input type="number" id="pHmax" value="1200" min="1">
+          <div class="btnrow"><button type="button" class="btn-primary" id="calcLoad">算装载率</button></div>
+          <div class="hintline">只算规则长方体规则码放，不含间隙、缠绕膜与托盘自身高度；结果用于方案比较。</div>
+        </div>
+        <div class="resultpane">
+          <div class="tbl-wrap">
+            <table class="mt" id="loadTable">
+              <thead><tr><th>指标</th><th>结果</th><th>说明</th></tr></thead>
+              <tbody id="loadBody"></tbody>
+            </table>
+          </div>
+          <div class="chart">
+            <svg class="mapsvg" id="loadChart" viewBox="0 0 660 250" role="img" aria-label="托盘单层排列示意" style="border:0">
+              <rect x="0" y="0" width="660" height="250" fill="#ffffff"/>
+              <text x="20" y="28" font-size="12" fill="#647770">俯视：托盘平面与箱体排列（自动选排数更多的摆法）</text>
+              <rect id="palletRect" x="60" y="46" width="480" height="180" fill="#fafbf6" stroke="#185fa5" stroke-width="1.5"/>
+              <g id="loadCells"></g>
+              <g id="loadNote"></g>
+            </svg>
+          </div>
+          <div class="rulebox"><b>怎么读：</b>体积利用率 = 可装箱数×单箱体积 ÷ (托盘面积×堆高)。利用率低不一定是箱子不好，也可能是托盘规格与尺寸链没对齐。</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h3>循环容器 · 年化成本与回本</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">和 w22 的"每次成本例题"不同，这里看整年的账：一次性年成本、循环年成本、初始投入与回本周期。数字沿用 w22 的公开教学示例，便于两页对读。</p>
+        <div class="calc-wrap" style="grid-template-columns:300px 1fr">
+          <div>
+            <label>年用量（件）</label><input type="number" id="rN" value="10000" min="1">
+            <label>一次性包装单价（元/件）</label><input type="number" id="rC1" value="8" min="0" step="0.1">
+            <label>循环容器采购价（元/个）</label><input type="number" id="rP" value="120" min="0">
+            <label>循环容器寿命（次）</label><input type="number" id="rLife" value="300" min="1">
+            <label>每次清洗/回收/损耗（元）</label><input type="number" id="rC2" value="0.7" min="0" step="0.1">
+            <label>年周转次数（次/年）</label><input type="number" id="rTurn" value="50" min="1">
+            <div class="btnrow"><button type="button" class="btn-primary" id="calcROI">算年化回本</button></div>
+          </div>
+          <div>
+            <div class="tbl-wrap"><table class="mt" style="min-width:0">
+              <thead><tr><th>指标</th><th>结果</th><th>说明</th></tr></thead>
+              <tbody id="roiBody"></tbody>
+            </table></div>
+            <div class="rulebox" id="roiRule">填入参数后点"算年化回本"，对比两种方案的年成本与初始投入。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 接站内 -->
+  <section class="sec" id="link">
+    <div class="sec-h"><span class="no">04</span><h2>接站内 · 和相关页怎么串</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">本页是框架里 Fulfill / Return 交叉的一格。它和站内几页有明确边界：</p>
+    <div class="g2">
+      <div class="icard"><div class="tag">材料层 →</div><h3>常用塑料包装选型 w22</h3><p>本页说"用什么形态、多大单元、怎么循环"，材料本身的性能、吨价、防静电等级回到 w22。<b>本页不替代材料选型</b>。</p></div>
+      <div class="icard"><div class="tag">← 上游</div><h3>物流网络与仓储配送 w26</h3><p>w26 定仓网与配送，本页定被配送的货物以什么单元形态进入仓网。装载率直接影响 w26 里的运输成本与车辆装载方案。</p></div>
+      <div class="icard"><div class="tag">← 制造</div><h3>内燃机 / 电机产线</h3><p>零件下线的包装形态决定线边取料方式与厂内搬运单元；循环容器随 Milk Run 回流，衔接产线物流。</p></div>
+      <div class="icard"><div class="tag">↑ 全局</div><h3>供应链领域框架总览 w24</h3><p>本页补 Fulfill / Return 交叉的包装维度。框架页的待建标记待主干补齐后统一更新。</p></div>
+    </div>
+    <div style="margin-top:12px">
+      <a class="cardlink" href="/plastic-packaging/">塑料包装选型 w22</a>
+      <a class="cardlink" href="/logistics-distribution/">物流网络与仓储配送 w26</a>
+      <a class="cardlink" href="/mps-mrp/">MPS/MRP 落地 w25</a>
+      <a class="cardlink" href="/engine-plant/">四缸内燃机产线</a>
+      <a class="cardlink" href="/scm-framework/">领域框架总览 ↑</a>
+    </div>
+  </section>
+
+  <!-- 05 行业做法 -->
+  <section class="sec" id="benchmark">
+    <div class="sec-h"><span class="no">05</span><h2>行业标杆做法 · 公开实践里的共性</h2><span class="hint">只讲公开的通用做法，不引用企业内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">不同行业的包装形态差别很大，但推进逻辑高度一致：先统一单元、再按模数对齐尺寸、最后把回路和成本算清楚。下面六条是公开资料中反复出现的做法。</p>
+    <div class="g3">
+      <div class="icard"><div class="tag">汽车 · 单元化</div><h3>标准周转箱 + 看板取料</h3><p>用小规格标准料盒配合看板拉动，零件按固定单元配送到线边；空箱随循环取货回卷，减少一次性包装。</p></div>
+      <div class="icard"><div class="tag">制造 · 尺寸链</div><h3>以托盘为基准反推包装</h3><p>先定托盘模数，再让周转箱与内托尺寸整除它；让"设计包装"变成"设计尺寸链"，避免先天浪费。</p></div>
+      <div class="icard"><div class="tag">电商 · 减量</div><h3>去除过度包装 / 直发包装</h3><p>让运输包装兼顾销售包装，省掉二次拆装；用"发送到手完好"作为验收口径，而非单纯增加填充物。</p></div>
+      <div class="icard"><div class="tag">家具 · 装载率</div><h3>平板化设计换装载</h3><p>把产品拆成可平叠的模块，牺牲组装步骤换体积大幅下降；这是"产品设计阶段就考虑物流"的典型。</p></div>
+      <div class="icard"><div class="tag">循环 · 第三方</div><h3>共享托盘 / 容器池</h3><p>由第三方运营容器池，负责回收、清洗与调度；使用方按次付费，把"管回路"变成可外包的服务。</p></div>
+      <div class="icard"><div class="tag">共识 · 全成本</div><h3>按总成本而非单价选型</h3><p>把破损、人工、仓储、运输与回收一起算；性能指标达标后，用总成本而不是材料单价做最终决策。</p></div>
+    </div>
+  </section>
+
+  <!-- 06 误区 -->
+  <section class="sec" id="pitfalls">
+    <div class="sec-h"><span class="no">06</span><h2>常见误区 · 为什么包装越省越贵</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel">
+      <table class="rt">
+        <thead><tr><th style="width:230px">误区</th><th>为什么错</th><th>正确口径</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pri hi">01</span> 只比材料单价</td><td>便宜材料若导致低装载率、高破损或无法回收，总成本反而更高。</td><td>按材料+仓储+运输+人工+破损+回收的全成本比较。</td></tr>
+          <tr><td><span class="pri hi">02</span> 尺寸不按托盘模数</td><td>周转箱内托排不满托盘，空隙一路放大到整车，运费白花。</td><td>先定托盘模数，再反推内托与周转箱尺寸。</td></tr>
+          <tr><td><span class="pri md">03</span> 循环只看采购价贵</td><td>忽略寿命内摊薄与回路条件，误判循环方案的可行性。</td><td>算年化成本与回本周期，同时确认回路稳定有人管。</td></tr>
+          <tr><td><span class="pri md">04</span> 空箱回收没设计</td><td>循环箱送出去回不来，前端省了后端更贵，甚至污染现场。</td><td>把空箱回流纳入配送路线，落实计数与责任。</td></tr>
+          <tr><td><span class="pri md">05</span> 保护过度或不足</td><td>过度包装浪费材料与容积，不足则破损率上升，两头都亏。</td><td>用实际运输带的跌落/振动验证，按破损率校准。</td></tr>
+          <tr><td><span class="pri hi">06</span> 产品定型后才想包装</td><td>尺寸已经定死，包装只能将就，损失无法弥补。</td><td>包装与单元化在产品设计阶段就介入，做尺寸链规划。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 07 口径 -->
+  <section class="sec" id="source">
+    <div class="sec-h"><span class="no">07</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel" style="font-size:12.5px;color:var(--muted)">
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>Fulfill / Return 流程取自 ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）；标准原文与许可见 <a href="/scm-resources/">模型资源地图 01 节</a>。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">方法口径：</b>包装层次、单元化尺寸链、装载率、循环容器运营与全成本口径为物流与包装工程的通用做法，见常规教材与行业公开资料；只讲通用方法，不引用企业内部数据。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">数字说明：</b>托盘规格、箱体尺寸与循环成本沿用公开教学示例，仅用于理解计算方法与权衡关系，不代表供应商报价或任何企业标准。</p>
+      <p style="margin:0"><b style="color:var(--teal)">边界声明：</b>材料选型见 <a href="/plastic-packaging/">w22</a>；本页与 MPS/MRP、物流网络页的衔接见第 04 节。</p>
+    </div>
+  </section>
+</main>
+<footer>供应链管理 · 包装与单元化 · v1.0 · 2026　/　包装的报价是材料商给的，成本是整条物流链付的　·　<a href="/">← 作品目录</a></footer>
+
+<script>
+(function(){
+ 'use strict';
+ var $ = function(id){return document.getElementById(id);};
+ var loadResult=null, roiResult=null;
+
+ function pad(n){return (n<10?'0':'')+n;}
+
+ function calcLoad(){
+  var pv=($('pPallet').value||'1200,1000').split(',');
+  var PL=parseFloat(pv[0])||1200, PW=parseFloat(pv[1])||1000;
+  var L=parseFloat($('pL').value)||0, W=parseFloat($('pW').value)||0;
+  var H=parseFloat($('pH').value)||0, Hmax=parseFloat($('pHmax').value)||0;
+  if(L<=0||W<=0||H<=0||Hmax<=0){loadResult=null;renderLoad();return null;}
+  var a=Math.floor(PL/L)*Math.floor(PW/W);
+  var b=Math.floor(PL/W)*Math.floor(PW/L);
+  var perLayer=Math.max(a,b), layers=Math.floor(Hmax/H), total=perLayer*layers;
+  var usedVol=total*L*W*H, palletVol=PL*PW*Hmax;
+  var util=palletVol>0?usedVol/palletVol*100:0;
+  loadResult={PL:PL,PW:PW,L:L,W:W,H:H,Hmax:Hmax,a:a,b:b,perLayer:perLayer,layers:layers,total:total,util:util,rotated:b>a};
+  renderLoad();drawLoad();
+  return loadResult;
+ }
+
+ function renderLoad(){
+  var tb=$('loadBody'); if(!tb) return;
+  tb.innerHTML='';
+  function row(k,v,note,cls){var tr=document.createElement('tr');[k,v,note].forEach(function(x,i){var td=document.createElement('td');td.textContent=x;if(i===1&&cls)td.className=cls;tr.appendChild(td);});tb.appendChild(tr);}
+  if(!loadResult){row('—','—','请填入有效的箱体尺寸与堆高');return;}
+  var r=loadResult;
+  row('摆法A（不旋转）',r.a+' 箱/层','⌊托盘长÷箱长⌋ × ⌊托盘宽÷箱宽⌋');
+  row('摆法B（旋转90°）',r.b+' 箱/层','⌊托盘长÷箱宽⌋ × ⌊托盘宽÷箱长⌋');
+  row('单层最多',r.perLayer+' 箱',r.rotated?'旋转摆放更优':'正向摆放更优','hit');
+  row('可堆层数',r.layers+' 层','⌊堆高上限 ÷ 箱高⌋');
+  row('单托总箱数',r.total+' 箱','单层 × 层数','hit');
+  row('体积利用率',r.util.toFixed(1)+'%',r.util>=70?'较高':'偏低，检查尺寸链',r.util>=70?'hit':'warn');
+ }
+
+ function drawLoad(){
+  var cells=$('loadCells'),note=$('loadNote'),rect=$('palletRect');
+  if(!cells||!note||!rect||!loadResult) return;
+  cells.innerHTML='';note.innerHTML='';
+  var r=loadResult;
+  var PL=r.PL,PW=r.PW;
+  var cols=Math.floor(PL/(r.rotated?r.W:r.L));
+  var rowsN=Math.floor(PW/(r.rotated?r.L:r.W));
+  var bw=480/PL, bh=180/PW;
+  var cw=(r.rotated?r.W:r.L)*bw, ch=(r.rotated?r.L:r.W)*bh;
+  var ox=60, oy=46;
+  for(var i=0;i<cols;i++)for(var j=0;j<rowsN;j++){
+   var rc=document.createElementNS('http://www.w3.org/2000/svg','rect');
+   rc.setAttribute('x',ox+i*cw+1);rc.setAttribute('y',oy+j*ch+1);
+   rc.setAttribute('width',Math.max(0,cw-2));rc.setAttribute('height',Math.max(0,ch-2));
+   rc.setAttribute('fill',(i+j)%2?'#e1f5ee':'#cdeee5');
+   rc.setAttribute('stroke','#007d7b');rc.setAttribute('stroke-width','0.6');
+   cells.appendChild(rc);
+  }
+  var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.setAttribute('x',ox);t.setAttribute('y',248);t.setAttribute('font-size','11.5');t.setAttribute('fill','#647770');
+  t.textContent='俯视 '+(r.rotated?'旋转90°':'正向')+'：单层 '+cols+' × '+rowsN+' = '+r.perLayer+' 箱；托盘 '+PL+'×'+PW+' mm';
+  note.appendChild(t);
+ }
+
+ function calcROI(){
+  var N=parseFloat($('rN').value)||0;
+  var c1=parseFloat($('rC1').value)||0;
+  var P=parseFloat($('rP').value)||0;
+  var life=parseFloat($('rLife').value)||0;
+  var c2=parseFloat($('rC2').value)||0;
+  var turn=parseFloat($('rTurn').value)||0;
+  if(N<=0||life<=0||turn<=0){roiResult=null;renderROI();return null;}
+  var oneCost=N*c1;
+  var perUse=P/life+c2;
+  var circCost=N*perUse;
+  var containers=N/turn;
+  var invest=containers*P;
+  var saving=oneCost-circCost;
+  var payback=saving>0?invest/saving*12:null;
+  roiResult={N:N,c1:c1,P:P,life:life,c2:c2,turn:turn,oneCost:oneCost,perUse:perUse,circCost:circCost,containers:containers,invest:invest,saving:saving,payback:payback};
+  renderROI();
+  return roiResult;
+ }
+
+ function renderROI(){
+  var tb=$('roiBody'); if(!tb) return;
+  tb.innerHTML='';
+  function row(k,v,note,cls){var tr=document.createElement('tr');[k,v,note].forEach(function(x,i){var td=document.createElement('td');td.textContent=x;if(i===1&&cls)td.className=cls;tr.appendChild(td);});tb.appendChild(tr);}
+  if(!roiResult){row('—','—','请填入有效参数');return;}
+  var r=roiResult;
+  row('一次性年成本',r.oneCost.toFixed(0)+' 元','年用量 × 一次性单价');
+  row('循环每次成本',r.perUse.toFixed(2)+' 元','采购价÷寿命 + 每次清洗回收','hit');
+  row('循环年成本',r.circCost.toFixed(0)+' 元','年用量 × 每次成本','hit');
+  row('年节省',r.saving.toFixed(0)+' 元',r.saving>0?'循环更省':'一次性更省',r.saving>0?'hit':'warn');
+  row('需备容器数',r.containers.toFixed(0)+' 个','年用量 ÷ 年周转次数');
+  row('初始投入',r.invest.toFixed(0)+' 元','容器数 × 采购价');
+  row('回本周期',r.payback===null?'—':r.payback.toFixed(1)+' 个月',r.payback===null?'当前参数下无法回本':'初始投入 ÷ 年节省 × 12',r.payback!==null&&r.payback<12?'hit':'warn');
+  var rule=$('roiRule');
+  if(rule) rule.innerHTML = r.saving>0
+    ? '<b>结论：</b>循环方案每年省 '+r.saving.toFixed(0)+' 元，约 '+r.payback.toFixed(1)+' 个月回本。前提是回路稳定、空箱可随车回流且有人计数——否则隐性成本会吃掉节省。'
+    : '<b>结论：</b>当前参数下循环不划算。要成立需提高周转次数、延长寿命或降低清洗回收成本。';
+ }
+
+ function switchTab(name){
+  var tabs=document.querySelectorAll('#methodTabs .tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i].getAttribute('data-tab')===name);
+  var panes=document.querySelectorAll('#method .tabpane');
+  for(var j=0;j<panes.length;j++)panes[j].classList.toggle('on',panes[j].id==='tab-'+name);
+ }
+
+ function bind(){
+  $('calcLoad').addEventListener('click',calcLoad);
+  $('calcROI').addEventListener('click',calcROI);
+  var tabs=document.querySelectorAll('#methodTabs .tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].addEventListener('click',function(){switchTab(this.getAttribute('data-tab'));});
+  calcLoad();
+  calcROI();
+ }
+
+ bind();
+
+ window.__PU__={
+  calcLoad:calcLoad,
+  calcROI:calcROI,
+  switchTab:switchTab,
+  getLoad:function(){return loadResult?{a:loadResult.a,b:loadResult.b,perLayer:loadResult.perLayer,layers:loadResult.layers,total:loadResult.total,util:loadResult.util}:null;},
+  getROI:function(){return roiResult?{oneCost:roiResult.oneCost,circCost:roiResult.circCost,saving:roiResult.saving,invest:roiResult.invest,payback:roiResult.payback}:null;}
+ };
+})();
+</script>
+</body>
+</html>

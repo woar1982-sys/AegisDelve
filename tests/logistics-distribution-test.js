@@ -90,11 +90,12 @@ if(card){
   ok(card.textContent.includes('物流'),'w26 卡片标题含物流');
 }
 const allChip=hd.querySelector('.chip[data-f="all"] i');
-ok(allChip&&parseInt(allChip.textContent,10)===26,'全部目录计数 26，实际 '+(allChip&&allChip.textContent));
+ok(allChip&&parseInt(allChip.textContent,10)===hd.querySelectorAll('.catalog .work').length,'全部目录计数与实际卡片数一致');
 const supplyChip=hd.querySelector('.chip[data-f="supply"] i');
-ok(supplyChip&&parseInt(supplyChip.textContent,10)===6,'供应链计数 06，实际 '+(supplyChip&&supplyChip.textContent));
+const supplyN=hd.querySelectorAll('.work[data-cat=supply]').length;
+ok(supplyChip&&parseInt(supplyChip.textContent,10)===supplyN,'供应链计数与实际卡片数一致（'+supplyN+'）');
 const band=hd.querySelector('#cat-supply .num');
-ok(band&&band.textContent.includes('06 ENTRY'),'cat-band 显示 06 ENTRY');
+ok(band&&band.textContent.includes(String(supplyN).padStart(2,'0')),'cat-band 计数与卡片数一致');
 const order=hd.documentElement.textContent.match(/supply:\[([^\]]+)\]/);
 ok(order&&order[1].indexOf("'w26'")>=0,'顺序数组含 w26');
 ok(order&&order[1].indexOf("'w24'")===0&&order[1].indexOf("'w25'")>0,'w24/w25 仍在框架页之后');
