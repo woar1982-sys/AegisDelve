@@ -347,7 +347,7 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>24</i></span>
+<span class="chip on" data-f="all">全部目录 <i>25</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
@@ -355,7 +355,7 @@
 <span class="chip" data-f="chip">半导体 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>02</i></span>
 <span class="chip" data-f="fuel">燃油汽车 <i>02</i></span>
-<span class="chip" data-f="supply">供应链管理 <i>04</i></span>
+<span class="chip" data-f="supply">供应链管理 <i>05</i></span>
 <span class="chip" data-f="water">中国地理 <i>04</i></span>
 </div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
@@ -887,7 +887,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-supply"><span class="no">08</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">04 ENTRY</span></div>
+        <div class="cat-band" id="cat-supply"><span class="no">08</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">05 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="supply" href="/scm-framework/" data-w="w24">
         <div class="work-cover" style="background:#eef4f2">
@@ -918,6 +918,40 @@
           <p class="lead" data-edit="w24.lead">用 SCOR DS 的六类流程做骨架，把已有的三张供应链地图逐一归位，再灰掉那些还空着的格子——先看全局，再决定往哪补。</p>
           <p class="story" data-edit="w24.story">五本书讲怎么做，读书地图讲为什么，资源地图讲用什么工具——三页都好，但都是按书和按资源切的，拼起来缺了「货怎么动起来」那一半。这页不改动它们，而是画一张总图：六类流程横向铺开，三条横切贯穿，绿色是已有页面顶得住的，灰虚线是空白的。看完就知道 MPS、MRP、物流、包装、逆向这些位置空在哪，以及先补哪块。</p>
           <div class="work-foot"><span class="seed" data-edit="w24.seed">源于 · 三页拼起来缺了半壁江山</span><span class="go">进入框架 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="supply" href="/mps-mrp/" data-w="w25">
+        <div class="work-cover" style="background:#f2f6f2">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="四层计划体系与 MRP 毛需求、计划订单下达柱状图，点卡片进入 MPS 与 MRP 落地页">
+            <rect width="300" height="220" fill="#f2f6f2"/>
+            <g font-family="sans-serif">
+              <rect x="16" y="16" width="268" height="28" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+              <text x="150" y="34" font-size="9.5" fill="#042c53" text-anchor="middle" font-weight="700">S&amp;OP → MPS → MRP → 工位排程</text>
+              <line x1="30" y1="160" x2="270" y2="160" stroke="#aeb9ad" stroke-width="1"/>
+              <g>
+                <rect x="38" y="130" width="11" height="30" fill="#993c1d" opacity="0.85"/><rect x="51" y="146" width="11" height="14" fill="#3b6d11" opacity="0.9"/>
+                <rect x="78" y="115" width="11" height="45" fill="#993c1d" opacity="0.85"/><rect x="91" y="130" width="11" height="30" fill="#3b6d11" opacity="0.9"/>
+                <rect x="118" y="105" width="11" height="55" fill="#993c1d" opacity="0.85"/><rect x="131" y="118" width="11" height="42" fill="#3b6d11" opacity="0.9"/>
+                <rect x="158" y="118" width="11" height="42" fill="#993c1d" opacity="0.85"/><rect x="171" y="124" width="11" height="36" fill="#3b6d11" opacity="0.9"/>
+                <rect x="198" y="124" width="11" height="36" fill="#993c1d" opacity="0.85"/><rect x="211" y="124" width="11" height="36" fill="#3b6d11" opacity="0.9"/>
+                <rect x="238" y="124" width="11" height="36" fill="#993c1d" opacity="0.85"/><rect x="251" y="124" width="11" height="36" fill="#3b6d11" opacity="0.9"/>
+              </g>
+              <g font-size="8" fill="#7d8c7c" text-anchor="middle">
+                <text x="49" y="173">W1</text><text x="89" y="173">W2</text><text x="129" y="173">W3</text>
+                <text x="169" y="173">W4</text><text x="209" y="173">W5</text><text x="249" y="173">W6</text>
+              </g>
+              <text x="20" y="198" font-size="9" fill="#5f5e5a">净需求 = 毛需求 + SS − 上期库存 − 在途；下达日期 = 需求日期 − 提前期</text>
+              <text x="20" y="212" font-size="8.5" fill="#88938a" letter-spacing="1">PARAMETERS EDITABLE · LIVE RECALC</text>
+            </g>
+          </svg>
+          <span class="cat" data-edit="w25.cat" style="color:#0c447c;border:1px solid #9fc4e6;background:#e9f2fb">供应链管理 · 生产运作</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w25.meta">No.25 · MPS / MRP</div>
+          <h3 data-edit="w25.title">主生产计划与物料需求，怎么一层层算下去</h3>
+          <p class="lead" data-edit="w25.lead">从 S&amp;OP 到 MPS、MRP 再到车间排程，把四层计划体系拆开，用一张可改参数的展开表算清净需求与下单时间。</p>
+          <p class="story" data-edit="w25.story">时间围栏决定哪些还能改，BOM 决定要什么料，库存账决定还缺多少，提前期决定什么时候下单。这页把四步写成了一张能动手改的表：期初库存、安全库存、批量规则和六周毛需求都能改，表格和图立刻重算；最后把结果接到站内四缸发动机产线，从周产 240 台推到工位节拍。</p>
+          <div class="work-foot"><span class="seed" data-edit="w25.seed">源于 · 三页里只有名词的那块缺口</span><span class="go">进入落地 →</span></div>
         </div>
       </a>
           <a class="work" data-cat="supply" href="/scm-resources/" data-w="w21">
@@ -1279,7 +1313,7 @@ var AegisOrder=(function(){
       chip:['w7'],
       ev:['w10','w11'],
       fuel:['w13','w14'],
-      supply:['w24','w21','w12','w20'],
+      supply:['w24','w25','w21','w12','w20'],
       water:['w3','w5','w6']
     }
   };

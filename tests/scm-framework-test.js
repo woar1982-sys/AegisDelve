@@ -90,11 +90,14 @@ if(card){
   ok(order&&order[1].includes('w24'),'顺序引擎 supply 数组含 w24');
   ok(order&&order[1].indexOf("'w24'")===0,'w24 置于供应链分类首位（框架先行）');
   const supplyChip=hd.querySelector('.rail .chip[data-f="supply"]');
-  ok(supplyChip&&supplyChip.textContent.includes('04'),'供应链 chip 计数 04');
+  const supplyCount=hd.querySelectorAll('.work[data-cat="supply"]').length;
+  ok(supplyChip&&supplyChip.textContent.indexOf(String(supplyCount).padStart(2,'0'))>=0,'供应链 chip 计数与实际卡片数一致（'+supplyCount+'）');
   const band=hd.querySelector('#cat-supply .num');
-  ok(band&&band.textContent.includes('04 ENTRY'),'供应链 band 04 ENTRY');
+  ok(band&&band.textContent.indexOf(String(supplyCount).padStart(2,'0')+' ENTRY')>=0,'供应链 band 计数与卡片数一致');
   const allChip=hd.querySelector('.chip[data-f="all"]');
-  ok(allChip&&allChip.textContent.includes('24'),'全部目录计数 24');
+  const allCount=hd.querySelectorAll('.catalog .work').length;
+  ok(allChip&&allChip.textContent.indexOf(String(allCount))>=0,'全部目录计数与实际卡片数一致（'+allCount+'）');
+  ok(order&&order[1].indexOf("'w25'")>order[1].indexOf("'w24'"),'w25 紧随框架页之后（P0 补页先落地）');
 }
 
 console.log('\n通过 '+pass+' / 失败 '+fail);
