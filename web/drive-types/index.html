@@ -17,6 +17,8 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid 
 footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18px 26px 30px;color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:980px){.grid3,.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 @media(max-width:640px){.app-header{padding:18px 16px 14px}h1{font-size:24px}nav.tabs{padding:0 10px}nav.tabs button{padding:9px 10px;font-size:12px}main{padding:14px 12px 36px}.grid3,.grid4{grid-template-columns:1fr}}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
 </style></head><body>
 <header class="app-header">
   <div class="eyebrow">AEGISDELVE · 机械设计概念图鉴</div>
@@ -154,6 +156,8 @@ footer{max-width:1700px;margin:auto;border-top:1px solid var(--line);padding:18p
 
 </main>
 <footer><span>AegisDelve · 机械设计概念图鉴</span><span>传动方式选型 · 带 / 链 / 蜗杆 / 丝杠</span></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
 <script>
 function $(id){return document.getElementById(id);}
 function initTabs(){var b=document.querySelectorAll('#tabs button');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){var p=this.dataset.tab;for(var j=0;j<b.length;j++)b[j].classList.remove('active');this.classList.add('active');var s=document.querySelectorAll('.tab-panel');for(var j=0;j<s.length;j++)s[j].classList.toggle('active',s[j].id===p);});}
