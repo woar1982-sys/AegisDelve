@@ -22,37 +22,23 @@ main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
 .hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
 .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--teal)}
-.hero .sub{font-size:15px;color:var(--muted);max-width:1000px;margin:8px 0}
-.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.hero .meta span{font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0}
 .sec{margin-top:34px}
 .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
 .sec-h h2{font-size:20px;font-weight:500;margin:0}
 .sec-h .hint{font-size:12.5px;color:var(--dim)}
 .sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
-.lead{font-size:13px;color:var(--muted);margin:4px 0 16px;max-width:1200px}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .nd{cursor:pointer}.nd .card{transition:stroke-width .15s}.nd:hover .card{stroke-width:2}.nd:hover .t{text-decoration:underline}.nd:focus{outline:none}.nd:focus .card{stroke-width:2}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:var(--muted)}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
-.fchip{font-size:12.5px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 15px;color:var(--muted);user-select:none}
-.fchip:hover{border-color:var(--teal);color:var(--teal)}
-.fchip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-.filters .fcnt{font-size:12px;color:var(--dim);margin-left:auto}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .dcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px;transition:opacity .2s}
-.dcard.dim{opacity:.24;pointer-events:none}
 .dcard .dh{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
 .dcard .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
 .dcard h3{font-size:16px;font-weight:500;margin:0}
 .dcard .en{font-size:11px;color:var(--dim);letter-spacing:.04em}
-.st{font-size:11px;border-radius:999px;padding:2px 9px;margin-left:auto;border:1px solid;white-space:nowrap}
-.st.full{color:var(--green);border-color:#a9c98a;background:var(--greenbg)}
-.st.part{color:var(--amber);border-color:#e5c78d;background:var(--amberbg)}
-.st.gap{color:var(--gray);border-color:#c9cec5;background:var(--graybg)}
 .dcard .def{font-size:13px;color:#26423f;margin:9px 0}
 .dcard .row{font-size:12px;margin:6px 0;color:var(--muted)}
 .dcard .row b{color:var(--ink);font-weight:500;margin-right:6px}
@@ -71,9 +57,6 @@ table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--p
 table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
 table.rt tr:last-child td{border-bottom:0}
-.pri{font:11px/1.4 ui-monospace,monospace;color:#fff;border-radius:6px;padding:2px 7px;white-space:nowrap}
-.pri.p0{background:var(--coral)}.pri.p1{background:var(--amber)}.pri.p2{background:var(--gray)}
-.pri.done{background:var(--green)}
 .note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
 .note b{color:var(--amber)}
 .flash-sec{animation:fls 1.6s ease}@keyframes fls{0%,100%{background:transparent}20%{background:#fff3bf}}
@@ -100,18 +83,14 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     <div class="kick">供应链 · 领域框架总览</div>
     <h1>供应链管理，<em>一整套框架</em>长什么样</h1>
     <p class="sub">供应链管理从战略网络到计划、订单、履约、逆向与风险，是一条完整的链。这页给出一张总图：以 SCOR DS 的六类流程为主干、三条横切贯穿全链，十块领域各归其位，点任意方块就能跳到对应内容。</p>
-    <p class="sub">一句话：<b>框架是骨架，十块领域都有对应的案例页面，点图即可进入。</b></p>
-    <div class="meta">
-      <span>零依赖单文件</span><span>图示全部自绘 SVG</span><span>骨架口径 SCOR DS</span>
-    </div>
   </section>
 
   <section class="sec" id="overview">
     <div class="sec-h"><span class="no">01</span><h2>框架总览 · 六流程 + 三横切</h2><span class="hint">点任意方块，跳到下方对应领域或已有页面</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
-    <p class="lead">主干借 SCOR DS 的六类执行流程（Plan / Order / Source / Transform / Fulfill / Return），上方统筹层横向贯穿；下方三条横切是独立于流程的三块知识。点任意方块，可跳到下方对应领域或直接进入案例页面。</p>
+    <p class="lead">主干借 SCOR DS 的六类执行流程（Plan / Order / Source / Transform / Fulfill / Return），上方统筹层横向贯穿；下方三条横切是独立于流程的三块知识。</p>
     <div class="panel">
       <svg class="mapsvg" viewBox="0 0 1400 700" role="img" aria-label="供应链领域框架：统筹层贯穿六类流程，下接绩效、风险、组织三条横切领域，点方块查看对应内容">
-        <text x="30" y="30" font-size="15" font-weight="500" fill="#183e3b">供应链知识版图 · 用 SCOR DS 六流程做骨架，串起十块领域</text>
+        <text x="30" y="30" font-size="15" font-weight="500" fill="#183e3b">供应链知识版图 · 六类流程串起十块领域</text>
 
         <g class="nd" data-goto="d-1">
           <rect class="card" x="30" y="70" width="1340" height="56" rx="12" fill="#eeedfe" stroke="#534ab7" stroke-width="0.6"/>
@@ -215,14 +194,11 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         <text x="50" y="630" font-size="12.5" fill="#5f5e5a">六类执行流程各有独立页面：从计划、订购、寻源，到转化、履约与退货，构成供应链的主干。</text>
         <text x="50" y="654" font-size="12.5" fill="#5f5e5a">三条横切——绩效、风险韧性、人与组织——贯穿全链；顶层是战略与网络设计，为其余活动划定边界。</text>
       </svg>
-      <div class="legend">
-        <span>骨架借自 ASCM SCOR DS，领域划分为本页自制，非官方分类</span>
-      </div>
     </div>
   </section>
 
   <section class="sec" id="domains">
-    <div class="sec-h"><span class="no">02</span><h2>领域地图 · 十块逐一归位</h2><span class="hint">每块写明对应页面与要点</span></div>
+    <div class="sec-h"><span class="no">02</span><h2>领域地图 · 十块逐一归位</h2></div>
     <p class="lead">十块领域逐一对应到站内页面：点标签可直达，点上方总览图可跳到对应卡片。</p>
     <div class="dgrid" id="dgrid"></div>
   </section>
@@ -232,21 +208,21 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     <p class="lead">三份参考资料各管一层：实操方法、理论与领导力、工具与口径。理清分工，就不会觉得「又讲了一遍」。</p>
     <div class="pgrid">
       <div class="pcard">
-        <div class="pn">W12 · 专业梳理</div>
+        <div class="pn">专业梳理</div>
         <h3>五本书，一张图看懂供应链管理</h3>
         <div class="role">管「具体怎么做」——实操方法层</div>
         <p>刘宝红五本：复杂度与资产（框架）、供应商与采购（执行）、计划七分管理、预测与库存三分技术、人的专家之路。<b>强在计划与库存</b>，是全站讲得最透的一块。</p>
         <a class="go" href="/supply-chain/">进入五本书梳理 →</a>
       </div>
       <div class="pcard">
-        <div class="pn">W20 · 读书地图补充篇</div>
+        <div class="pn">读书地图补充篇</div>
         <h3>理论骨架 · 采购实战 · 精益领导力</h3>
         <div class="role">管「为什么、边界在哪、谁来做」——理论与领导力层</div>
         <p>马士华补理论骨架（10 要素、长鞭、ROF/SCOR），胡波补采购实战（矩阵、TCO），莱克补精益领导（TBP、培养人）。<b>与五本书在采购和「人」上有主题交叉</b>，但视角不同。</p>
         <a class="go" href="/supply-chain-reading-map/">进入读书地图 →</a>
       </div>
       <div class="pcard">
-        <div class="pn">W21 · 资源地图</div>
+        <div class="pn">资源地图</div>
         <h3>模型资源地图 · 十项权威公开资源</h3>
         <div class="role">管「用什么标准、什么工具、什么数据」——工具与口径层</div>
         <p>SCOR DS 标准、MIT 建模五步与公式卡、行业标杆、啤酒游戏与数字孪生、公开数据集。<b>它是工具底座</b>，不是知识页——里面有 MRP 公式，但没有 MPS/MRP 怎么落地。</p>
@@ -263,16 +239,15 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
   </section>
 
   <section class="sec" id="source">
-    <div class="sec-h"><span class="no">05</span><h2>口径与来源</h2></div>
+    <div class="sec-h"><span class="no">04</span><h2>口径与来源</h2></div>
     <div class="panel" style="font-size:13px">
       <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0），六类执行流程 Orchestrate / Plan / Order / Source / Transform / Fulfill / Return 与五类绩效属性。标准原文与许可见 <a href="/scm-resources/">模型资源地图 01 节</a>。</p>
-      <p style="margin:0 0 10px"><b style="color:var(--teal)">领域划分：</b>本页自制的十块领域，是为组织已有内容与缺口服务的导航口径，<b>不是 SCOR 官方分类</b>，也不与任何教材的分类一一对应。</p>
       <p style="margin:0"><b style="color:var(--teal)">与材料选型的边界：</b><a href="/plastic-packaging/">常用塑料包装选型</a>归在材料分类，讲材料本身；本页建议的包装页归供应链，讲包装在物流链里的作用。两页不合并、不互相替代。</p>
     </div>
   </section>
 </main>
 
-<footer>供应链 · 领域框架总览 · 2026　/　骨架借 SCOR DS，十块领域逐一对应　·　<a href="/">← 作品目录</a></footer>
+<footer>供应链 · 领域框架总览 · 2026　·　<a href="/">← 作品目录</a></footer>
 
 <script>
 (function(){
