@@ -30,9 +30,6 @@ h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:33px;letter-spaci
 h2{font-size:15px;line-height:1.4;margin:0 0 13px;font-weight:650;letter-spacing:.3px}
 .stepno{font-size:11px;letter-spacing:1px;color:var(--teal);margin-right:7px;font-weight:700}
 .hint{font-size:12px;color:var(--muted);margin:11px 0 0;line-height:1.7}
-.workbenchBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 2px}
-.workbenchBar button{font-size:12px;padding:7px 15px;white-space:nowrap}
-.workbenchBar span{font-size:11px;color:var(--muted)}
 .workbench{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:16px;align-items:start}
 .sideCol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .sideCol>.card{margin:0}
@@ -67,6 +64,8 @@ main{min-width:0;display:flex;flex-direction:column;gap:16px}
 .heroHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .heroHead b{font-size:15.5px;letter-spacing:.4px}
 .heroSub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.heroHeadRight{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.heroHeadRight button{font-size:11.5px;padding:6px 11px;white-space:nowrap}
 .heroBadge{font-size:11px;letter-spacing:.5px;padding:4px 11px;border-radius:99px;background:#e8f2ef;border:1px solid #c9e0d9;color:#005e5c;font-weight:600}
 .heroChart{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px;background:#fbfcf7}
 .heroFoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px}
@@ -113,13 +112,8 @@ body.pseudo-fs .stage{position:fixed;inset:0;z-index:2147482000;width:100vw;heig
 .miniBar{position:absolute;left:8px;right:8px;bottom:7px;display:flex;gap:4px;z-index:6;background:rgba(250,251,246,.92);border:1px solid #c9d9cf;border-radius:8px;padding:4px}
 .miniBar button{flex:1;font-size:10.5px;padding:5px 2px;border-radius:6px;white-space:nowrap}
 .miniBar button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
-/* 布局互换：把主视图与沙盘对调后的适配 */
+/* 布局互换：只让沙盘尺寸随主列自适应，按钮/标签样式一律不变 */
 body.swapped .stage{height:min(76vh,720px)}
-body.swapped .miniStage .ovPanel{width:224px;top:12px;left:12px}
-body.swapped .miniStage .lab{font-size:11px;padding:3px 8px}
-body.swapped .miniStage .lab .e{display:inline}
-body.swapped .miniBar button{font-size:12px;padding:7px 2px}
-body.swapped .heroCard .heroChart{width:100%;height:auto}
 /* 下方分区 */
 .section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
 .sectionHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
@@ -160,16 +154,15 @@ footer a{text-decoration:none}
 </header>
 
 <div class="app">
-  <div class="workbenchBar">
-    <button id="swapLayout" type="button" title="把二维剖面主视图与三维沙盘左右对调">⇄ 交换主视图位置</button>
-    <span>点此把「剖面主视图」与「三维沙盘」左右对调</span>
-  </div>
   <div class="workbench">
     <main id="mainCol">
       <section class="card heroCard" id="heroCard">
         <div class="heroHead">
           <div><b><span class="stepno">01</span>西高东低 · 剖面主视图</b><div class="heroSub" id="chartSub">北纬 32° · 自西向东 · 纵轴 0–9000 m 真实刻度</div></div>
-          <div class="heroBadge">真实海拔比例</div>
+          <div class="heroHeadRight">
+            <button id="swapLayout" type="button" title="把二维剖面主视图与三维沙盘左右对调">⇄ 交换主视图位置</button>
+            <div class="heroBadge">真实海拔比例</div>
+          </div>
         </div>
         <div class="profileTabs" id="profileTabs"></div>
         <canvas class="heroChart" id="profileChart" width="1000" height="480"></canvas>
@@ -622,20 +615,15 @@ function init(){
   // 已按要求取消滚轮放大缩小
   // 布局互换：剖面主视图 ⇄ 三维沙盘
   const heroCard=document.getElementById('heroCard');
-  const mainCol=document.getElementById('mainCol');
-  const sideCol=document.getElementById('sideCol');
   const swapBtn=document.getElementById('swapLayout');
   swapBtn.onclick=()=>{
     const swapped=document.body.classList.toggle('swapped');
-    if(swapped){
-      mainCol.appendChild(stage);
-      sideCol.insertBefore(heroCard,sideCol.firstChild);
-      swapBtn.textContent='⇄ 恢复默认布局';
-    }else{
-      sideCol.insertBefore(stage,sideCol.firstChild);
-      mainCol.insertBefore(heroCard,mainCol.firstChild);
-      swapBtn.textContent='⇄ 交换主视图位置';
-    }
+    // 对称交换：把每个视图放到对方原来的位置（用对方原位置的下一个元素作锚点），正反两个方向可逆
+    const hNext=heroCard.nextElementSibling, sNext=stage.nextElementSibling;
+    const hParent=heroCard.parentNode, sParent=stage.parentNode;
+    sParent.insertBefore(heroCard,sNext);
+    hParent.insertBefore(stage,hNext);
+    swapBtn.textContent=swapped?'⇄ 恢复默认布局':'⇄ 交换主视图位置';
     requestAnimationFrame(()=>{resize();render();});
   };
   // 全屏
