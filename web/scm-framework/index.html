@@ -69,6 +69,10 @@ table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--p
 table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
 table.rt tr:last-child td{border-bottom:0}
+.term-h{font-size:14px;font-weight:500;color:var(--teal);margin:16px 0 8px}
+.term-h:first-child{margin-top:0}
+table.rt td.bad{color:var(--coral)}
+.term-note{font-size:12px;color:var(--muted);margin:10px 0 0}
 .note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
 .note b{color:var(--amber)}
 .flash-sec{animation:fls 1.6s ease}@keyframes fls{0%,100%{background:transparent}20%{background:#fff3bf}}
@@ -86,6 +90,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
       <a href="#domains">领域</a>
       <a href="#pages">参考资料</a>
       <a href="#source">口径</a>
+      <a href="#terms">用语</a>
     </nav>
   </div>
 </header>
@@ -211,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         <div class="flow"><span>战略 · 搭链</span><span>计划 · 配资源</span><span>执行 · 每天干</span></div>
         <p><b>战略层：</b>网络设计、产能布局、资产与复杂度——回答「链怎么搭」，对应统筹 Orchestrate 与网络设计。</p>
         <p><b>计划层：</b>S&amp;OP、MPS/MRP、需求预测与库存——回答「资源怎么配」，对应 Plan 计划。</p>
-        <p><b>执行层：</b>订单、寻源、生产、履约、退货——回答「每天怎么干」，对应其余五类执行流程。</p>
+        <p><b>执行层：</b>订购、寻源、转化、履约、退货——回答「每天怎么干」，对应其余五类执行流程。</p>
         <p class="ind"><b>要点：</b>三层不是三套分类，是同一条链从粗到细的三个粒度。</p>
       </div>
       <div class="slice">
@@ -272,6 +277,53 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     <div class="panel" style="font-size:13px">
       <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）。主干为七类顶层要素：统筹 Orchestrate 与六类执行流程 Plan / Order / Source / Transform / Fulfill / Return；OE1–OE13 是统筹层下的二级流程，五类绩效属性用于评估全流程。标准原文与许可见 <a href="/scm-resources/">模型资源地图 01 节</a>。</p>
       <p style="margin:0"><b style="color:var(--teal)">与材料选型的边界：</b><a href="/plastic-packaging/">常用塑料包装选型</a>归在材料分类，讲材料本身；本页建议的包装页归供应链，讲包装在物流链里的作用。两页不合并、不互相替代。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="terms">
+    <div class="sec-h"><span class="no">05</span><h2>标准用语对照 · 全站名词口径</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">站内所有供应链页面，凡出现下列英文与中文，一律以本表为准。流程名按 SCOR DS 顶层要素固定译法；「请勿写成」列标出容易混淆的旧译，避免同一个流程在不同页被叫成两个名字。</p>
+    <div class="panel">
+      <div class="term-h">主干七要素（SCOR DS 顶层 · 固定译法）</div>
+      <table class="rt">
+        <thead><tr><th>英文</th><th>标准中文</th><th>一句话定义</th><th>请勿写成</th></tr></thead>
+        <tbody>
+          <tr><td>Orchestrate</td><td>统筹</td><td>统管全链的顶层视角，下设 OE1–OE13 二级流程</td><td class="bad">协调层 / 统筹层流程</td></tr>
+          <tr><td>Plan</td><td>计划</td><td>供需平衡基线：需求预测、S&amp;OP、库存计划</td><td class="bad">规划</td></tr>
+          <tr><td>Order</td><td>订购</td><td>客户订单的承诺与排程，回答「能不能答应、何时送到」</td><td class="bad">订单（订单是单据，订购是流程）</td></tr>
+          <tr><td>Source</td><td>寻源</td><td>选择供应源，并管理采购与供应商</td><td class="bad">采购（采购是寻源下的动作）</td></tr>
+          <tr><td>Transform</td><td>转化</td><td>把物料变成产品的生产与工艺执行</td><td class="bad">生产 / 制造</td></tr>
+          <tr><td>Fulfill</td><td>履约</td><td>把成品送达需求点的仓储、配送与运输</td><td class="bad">交付 / 配送（配送是履约下的动作）</td></tr>
+          <tr><td>Return</td><td>退货</td><td>退货处理与逆向回收</td><td class="bad">逆向 / 回收（是退货流程的环节）</td></tr>
+        </tbody>
+      </table>
+
+      <div class="term-h">五类绩效属性（SCOR DS 评估口径）</div>
+      <table class="rt">
+        <thead><tr><th>英文</th><th>标准中文</th><th>看什么</th></tr></thead>
+        <tbody>
+          <tr><td>Reliability</td><td>可靠性</td><td>完美订单履行的准确与完整</td></tr>
+          <tr><td>Responsiveness</td><td>响应性</td><td>从下单到交付的周期与速度</td></tr>
+          <tr><td>Agility</td><td>敏捷性</td><td>应对需求波动与中断的灵活适应力</td></tr>
+          <tr><td>Cost</td><td>成本</td><td>供应链管理总成本</td></tr>
+          <tr><td>Asset Management</td><td>资产管理</td><td>现金周转、库存周转与资产利用效率</td></tr>
+        </tbody>
+      </table>
+
+      <div class="term-h">高频业务缩写（全站统一写法）</div>
+      <table class="rt">
+        <thead><tr><th>缩写</th><th>标准中文</th><th>一句话定义</th></tr></thead>
+        <tbody>
+          <tr><td>S&amp;OP</td><td>销售与运营计划</td><td>供需平衡的中周期计划机制</td></tr>
+          <tr><td>MPS</td><td>主生产计划</td><td>按具体产品与时间段排产</td></tr>
+          <tr><td>MRP</td><td>物料需求计划</td><td>由 MPS 与 BOM 展开的物料需求</td></tr>
+          <tr><td>BOM</td><td>物料清单</td><td>产品的层级结构表</td></tr>
+          <tr><td>ATP / CTP</td><td>可承诺量 / 可承诺产能</td><td>现货可答的量 / 需追加产能物料才能答的量</td></tr>
+          <tr><td>TCO</td><td>总拥有成本</td><td>采购全周期成本，不只是买价</td></tr>
+          <tr><td>ROF</td><td>资源—产出—柔性</td><td>书本里的绩效评价法，区别于 SCOR DS 五类属性</td></tr>
+        </tbody>
+      </table>
+      <p class="term-note">约定：「订单、采购、生产、制造、交付」等词在正文中作为业务通用词使用（如订单承诺、采购动作、生产排程、制造业）；当它们指代上表七要素时，一律改用标准中文，不再混用。</p>
     </div>
   </section>
 </main>
