@@ -73,6 +73,17 @@ table.rt tr:last-child td{border-bottom:0}
 .term-h:first-child{margin-top:0}
 table.rt td.bad{color:var(--coral)}
 .term-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+table.rt td.en{font-size:12px;color:var(--blue);white-space:normal;min-width:150px}
+details.deep{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+details.deep summary{cursor:pointer;padding:13px 16px;font-size:13.5px;font-weight:500;color:var(--teal);list-style:none;-webkit-tap-highlight-color:transparent}
+details.deep summary::-webkit-details-marker{display:none}
+details.deep summary::before{content:'\25B8 ';color:var(--teal);margin-right:6px}
+details.deep[open] summary::before{content:'\25BE '}
+details.deep .deep-b{padding:2px 16px 16px;border-top:1px solid var(--line)}
+details.deep p{font-size:12.5px;color:var(--muted);margin:8px 0}
+details.deep .term-h{margin:16px 0 4px}
+details.deep .term-h:first-child{margin-top:6px}
+details.deep .ev{font-size:12px;color:var(--ink);background:var(--bg);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:6px 10px;margin:6px 0}
 .note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
 .note b{color:var(--amber)}
 .flash-sec{animation:fls 1.6s ease}@keyframes fls{0%,100%{background:transparent}20%{background:#fff3bf}}
@@ -310,21 +321,53 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         </tbody>
       </table>
 
-      <div class="term-h">高频业务缩写（全站统一写法）</div>
+      <div class="term-h">高频业务缩写（全站统一写法 · 英文全称取自权威来源）</div>
       <table class="rt">
-        <thead><tr><th>缩写</th><th>标准中文</th><th>一句话定义</th></tr></thead>
+        <thead><tr><th>缩写</th><th>英文全称</th><th>标准中文</th><th>一句话定义</th></tr></thead>
         <tbody>
-          <tr><td>S&amp;OP</td><td>销售与运营计划</td><td>供需平衡的中周期计划机制</td></tr>
-          <tr><td>MPS</td><td>主生产计划</td><td>按具体产品与时间段排产</td></tr>
-          <tr><td>MRP</td><td>物料需求计划</td><td>由 MPS 与 BOM 展开的物料需求</td></tr>
-          <tr><td>BOM</td><td>物料清单</td><td>产品的层级结构表</td></tr>
-          <tr><td>ATP / CTP</td><td>可承诺量 / 可承诺产能</td><td>现货可答的量 / 需追加产能物料才能答的量</td></tr>
-          <tr><td>TCO</td><td>总拥有成本</td><td>采购全周期成本，不只是买价</td></tr>
-          <tr><td>ROF</td><td>资源—产出—柔性</td><td>书本里的绩效评价法，区别于 SCOR DS 五类属性</td></tr>
+          <tr><td>S&amp;OP</td><td class="en">Sales and Operations Planning</td><td>销售与运营计划</td><td>供需平衡的中周期计划机制</td></tr>
+          <tr><td>MPS</td><td class="en">Master Production Schedule</td><td>主生产计划</td><td>按具体产品与时间段排产</td></tr>
+          <tr><td>MRP</td><td class="en">Material Requirements Planning</td><td>物料需求计划</td><td>由 MPS 与 BOM 展开毛需求，扣库存与在途已订量得净需求，按批量与提前期倒排，生成采购与生产订单建议及后续预测</td></tr>
+          <tr><td>BOM</td><td class="en">Bill of Materials</td><td>物料清单</td><td>产品的层级结构表</td></tr>
+          <tr><td>ATP</td><td class="en">Available-to-Promise</td><td>可承诺量</td><td>用现有库存与已排产现货，可答的量</td></tr>
+          <tr><td>CTP</td><td class="en">Capable-to-Promise</td><td>可承诺产能</td><td>现货不足时，追加产能与物料后才能答的量</td></tr>
+          <tr><td>TCO</td><td class="en">Total Cost of Ownership</td><td>总拥有成本</td><td>采购全周期成本，不只是买价</td></tr>
+          <tr><td>ROF</td><td class="en">Resources, Output, Flexibility</td><td>资源—产出—柔性</td><td>Beamon 1999 绩效评价法，出自教材；非国际通用缩写，区别于 SCOR DS 五类属性</td></tr>
         </tbody>
       </table>
-      <p class="term-note">约定：「寻源、订单、交付、制造」等词在正文中作为业务通用词或动作使用（如寻源是采购流程里选供应商的动作、订单承诺、交付周期）；上表七要素统一用标准中文，不再混用。</p>
+      <p class="term-note">约定：「寻源、订单、交付、制造」等词在正文中作为业务通用词或动作使用（如寻源是采购流程里选供应商的动作、订单承诺、交付周期）；上表七要素统一用标准中文，不再混用。英文全称按权威来源拼写，不按中文字面回译。</p>
     </div>
+
+    <details class="deep" id="deepdive">
+      <summary>名词深度解读 · 求证过程与关键证据（点开查看）</summary>
+      <div class="deep-b">
+        <div class="term-h">一、寻源与采购：两套维度，不是同一层</div>
+        <p>分歧的根源是把「企业职能」和「SCOR 流程」两个维度混在了一起。同一件事在两套维度里，谁包含谁的方向正好相反。</p>
+        <p><b style="color:var(--ink)">企业组织职能维度（以汽车行业为例）：</b>采购 Procurement 是伞形部门，下分寻源 Sourcing（选供应商、谈框架协议）与下单 Purchasing（下 PO、收货、付款）。而且很多制造企业把「下单」这一支又从采购划给工厂物流部门——同一个「采购」词在不同公司指的范围不同，这正是行业里更容易混淆的原因。</p>
+        <p class="ev">Automotive Fleet（汽车行业刊物）：“procurement is the umbrella under which purchasing and sourcing are two separate components”；“sourcing is a subset of procurement”。</p>
+        <p class="ev">采购平台 newbuyingagent：“Procurement encompasses sourcing but extends well beyond it.”</p>
+        <p><b style="color:var(--ink)">SCOR DS 流程维度：</b>Source 是六类执行流程之一，覆盖的是采购全过程，不是狭义的寻源。</p>
+        <p class="ev">ASCM SCOR DS 对 Source 的定义：“procuring, ordering, scheduling, delivery, receipt, and transfer of products and services”——从寻源、下单、排程到收货与转移。</p>
+        <p><b style="color:var(--ink)">中文侧佐证：</b>HeadSCM、大数跨境等资料直接把 Source 译为「采购」；马士华《供应链管理》教材讲 SCOR 五过程时也写作「采购（Source）、计划（Plan）、生产（Make）」。本站据此定名：Source = 采购（全过程），寻源降为采购里选供应商那一步；术语表原先那句「采购是寻源下的动作」已按此修正。</p>
+
+        <div class="term-h">二、Transform：为什么定名「生产」</div>
+        <p>SCOR 12.0 之前这一类叫 Make（制造）。2022 年 SCOR DS 改名 Transform，意在把外延从制造业扩展到服务业、流通业与循环经济。</p>
+        <p class="ev">联韬咨询摘译 ASCM Insights：制造「演变为涵盖服务与循环经济活动的转化」——中文圈主流译法是「转化」，HeadSCM、ebpm 等也这么译。</p>
+        <p>但中文圈自己并不统一：同一篇摘译后文又写成「加工与退货（Transform and Return）」。而在制造业语境里，把物料变成总成没有人说「转化」，只说生产或制造。站在中文制造业读者一边，本站主译「生产」，英文 Transform 保留，术语表注明标准常译「转化」。</p>
+
+        <div class="term-h">三、缩写全称的权威出处</div>
+        <p>下表全称按原始权威来源拼写，不按中文字面回译：</p>
+        <p class="ev">S&amp;OP = Sales and Operations Planning — APICS《S&amp;OP Performance Folio》。注意 MPS 全称是 Master Production <b>Schedule</b>，不是 Plan。</p>
+        <p class="ev">MRP = Material <b>Requirements</b> Planning — APICS / 行业通用，复数 Requirements + 动名词 Planning。</p>
+        <p class="ev">BOM = Bill of Materials；ATP / CTP = Available-to-Promise / Capable-to-Promise；TCO = Total Cost of Ownership（CIPS 等通用）。</p>
+        <p class="ev">ROF = Resources, Output, Flexibility — Beamon（1999）提出的绩效评价体系，见于供应链教材与 MBA 智库；它是中文教材常用的分析框架，并非国际通用缩写，与 SCOR DS 的五类绩效属性属于不同体系。</p>
+
+        <div class="term-h">四、MRP 定义为什么改</div>
+        <p>旧写法「由 MPS 与 BOM 展开的物料需求」只说了毛需求，那只是 MRP 的第一步。完整逻辑是分步推进的：</p>
+        <p class="ev">MPS × BOM → <b>毛需求</b>；扣减现有库存与在途已订量（scheduled receipts）、计及安全库存 → <b>净需求</b>；再按批量策略与提前期倒排 → <b>计划订单下达</b>；输出采购与生产建议，并生成后续需求预测。</p>
+        <p>这一步扣减与倒排正是 MRP 的核心：算出「要向供应商下多少单、什么时候下单、后续缺口怎么预测」。多来源（WorkCell、Supply Chain Today、CIPS 转述）一致。</p>
+      </div>
+    </details>
   </section>
 </main>
 
