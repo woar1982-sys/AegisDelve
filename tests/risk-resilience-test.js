@@ -28,7 +28,7 @@ console.log('== 定位与风险地图 ==');
 const posText=d.getElementById('position').textContent.replace(/\s+/g,'');
 ['Plan','Order','Source','Transform','Fulfill','Return'].forEach(k=>ok(posText.indexOf(k)>=0,'定位节含 SCOR 流程 '+k));
 ok(posText.indexOf('本页·风险韧性')>=0,'定位节标注本页风险韧性');
-ok(posText.indexOf('横切')>=0,'定位节声明横切属性');
+ok(posText.indexOf('统筹层')>=0,'定位节声明统筹层视角属性（SCOR DS 口径）');
 const mapText=d.getElementById('riskmap').textContent.replace(/\s+/g,'');
 ['供应中断','运营故障','需求波动','物流受阻','外部事件','合规与信息'].forEach(k=>ok(mapText.indexOf(k)>=0,'风险地图含风险源 '+k));
 ['可见性','冗余','柔性','恢复'].forEach(k=>ok(mapText.indexOf(k)>=0,'风险地图含韧性能力 '+k));
