@@ -135,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         </g>
         <g class="nd" data-goto="d-3">
           <rect class="card" x="466" y="132" width="205" height="150" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.6"/>
-          <text class="t" x="482" y="160" font-size="15" font-weight="500" fill="#173404">03 Source 寻源</text>
+          <text class="t" x="482" y="160" font-size="15" font-weight="500" fill="#173404">03 Source 采购</text>
           <text x="482" y="184" font-size="12" fill="#3b6d11">采购策略 · 供应商管理</text>
           <text x="482" y="204" font-size="12" fill="#3b6d11">品类分级 · TCO · 降本</text>
           <text x="482" y="240" font-size="11" fill="#647770">挂靠：采购 · 供应商</text>
@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         </g>
         <g class="nd" data-goto="d-4">
           <rect class="card" x="684" y="132" width="205" height="150" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.6"/>
-          <text class="t" x="700" y="160" font-size="15" font-weight="500" fill="#173404">04 Transform 转化</text>
+          <text class="t" x="700" y="160" font-size="15" font-weight="500" fill="#173404">04 Transform 生产</text>
           <text x="700" y="184" font-size="12" fill="#3b6d11">主生产计划 MPS</text>
           <text x="700" y="204" font-size="12" fill="#3b6d11">物料需求 MRP · 车间作业</text>
           <text x="700" y="240" font-size="11" fill="#647770">挂靠：生产运作 MPS/MRP</text>
@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         <div class="flow"><span>战略 · 搭链</span><span>计划 · 配资源</span><span>执行 · 每天干</span></div>
         <p><b>战略层：</b>网络设计、产能布局、资产与复杂度——回答「链怎么搭」，对应统筹 Orchestrate 与网络设计。</p>
         <p><b>计划层：</b>S&amp;OP、MPS/MRP、需求预测与库存——回答「资源怎么配」，对应 Plan 计划。</p>
-        <p><b>执行层：</b>订购、寻源、转化、履约、退货——回答「每天怎么干」，对应其余五类执行流程。</p>
+        <p><b>执行层：</b>订购、采购、生产、履约、退货——回答「每天怎么干」，对应其余五类执行流程。</p>
         <p class="ind"><b>要点：</b>三层不是三套分类，是同一条链从粗到细的三个粒度。</p>
       </div>
       <div class="slice">
@@ -291,8 +291,8 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
           <tr><td>Orchestrate</td><td>统筹</td><td>统管全链的顶层视角，下设 OE1–OE13 二级流程</td><td class="bad">协调层 / 统筹层流程</td></tr>
           <tr><td>Plan</td><td>计划</td><td>供需平衡基线：需求预测、S&amp;OP、库存计划</td><td class="bad">规划</td></tr>
           <tr><td>Order</td><td>订购</td><td>客户订单的承诺与排程，回答「能不能答应、何时送到」</td><td class="bad">订单（订单是单据，订购是流程）</td></tr>
-          <tr><td>Source</td><td>寻源</td><td>选择供应源，并管理采购与供应商</td><td class="bad">采购（采购是寻源下的动作）</td></tr>
-          <tr><td>Transform</td><td>转化</td><td>把物料变成产品的生产与工艺执行</td><td class="bad">生产 / 制造</td></tr>
+          <tr><td>Source</td><td>采购</td><td>采购全过程：选供应商、下单、收货、付款；寻源是其中选供应商那一步</td><td class="bad">寻源（只是采购里的一个动作，不等于整个流程）</td></tr>
+          <tr><td>Transform</td><td>生产</td><td>把输入变成产出的活动：制造、组装、拆解、维修、服务交付；SCOR 标准中文常译「转化」</td><td class="bad">转化（标准直译，但制造业语境生硬）</td></tr>
           <tr><td>Fulfill</td><td>履约</td><td>把成品送达需求点的仓储、配送与运输</td><td class="bad">交付 / 配送（配送是履约下的动作）</td></tr>
           <tr><td>Return</td><td>退货</td><td>退货处理与逆向回收</td><td class="bad">逆向 / 回收（是退货流程的环节）</td></tr>
         </tbody>
@@ -323,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
           <tr><td>ROF</td><td>资源—产出—柔性</td><td>书本里的绩效评价法，区别于 SCOR DS 五类属性</td></tr>
         </tbody>
       </table>
-      <p class="term-note">约定：「订单、采购、生产、制造、交付」等词在正文中作为业务通用词使用（如订单承诺、采购动作、生产排程、制造业）；当它们指代上表七要素时，一律改用标准中文，不再混用。</p>
+      <p class="term-note">约定：「寻源、订单、交付、制造」等词在正文中作为业务通用词或动作使用（如寻源是采购流程里选供应商的动作、订单承诺、交付周期）；上表七要素统一用标准中文，不再混用。</p>
     </div>
   </section>
 </main>
@@ -347,14 +347,14 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
    links:[['/supply-chain/','五本书'],['/scm-resources/','资源地图']],
    gap:''},
   {id:'d-3',no:'03',name:'采购 · 供应商',en:'Sourcing & Supplier',state:'full',
-   def:'品类分级、寻源、供应商绩效与降本路径，是执行载体。',
-   scope:'Source 寻源 + Orchestrate · OE6 合同协议',sector:'汽车：层级深、定点长；消费电子：交易型、按成本快速换源',
+   def:'品类分级、供应商开发与绩效、降本路径，是执行载体。',
+   scope:'Source 采购 + Orchestrate · OE6 合同协议',sector:'汽车：层级深、定点长；消费电子：交易型、按成本快速换源',
    has:'五本书的红皮书（五步流程、降本三台阶）、读书地图的胡波（矩阵、TCO、创造价值）',
    links:[['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
    gap:'两页主题交叉，视角互补；读者可能觉得重复，实际一个讲体系、一个讲华为实战。'},
   {id:'d-4',no:'04',name:'生产运作 MPS / MRP',en:'Manufacturing Planning',state:'full',
    def:'从主生产计划到物料需求展开，再到车间作业排程。',
-   scope:'Transform 转化',sector:'汽车：混线节拍、序列供货；消费电子：高周转、快速换型',
+   scope:'Transform 生产',sector:'汽车：混线节拍、序列供货；消费电子：高周转、快速换型',
    has:'MPS/MRP 落地页（四层计划体系、时间围栏、MRP 展开），接内燃机/电机产线节拍',
    links:[['/mps-mrp/','MPS/MRP 落地'],['/engine-plant/','内燃机产线']],
    gap:''},
