@@ -15,3 +15,9 @@ web.bak-*/
 # 构建产物（works/ 内的离线 zip 与备份保留，属站点资产）
 __pycache__/
 .venv/
+
+# 视频媒体文件：单独托管于云端 videos/，不进 Git 仓库（页面只保留 URL）
+*.mp4
+*.mov
+*.m4v
+*.webm

@@ -136,6 +136,20 @@ body.swapped .stage{height:min(76vh,720px)}
 .tier .line b{color:var(--ink)}
 .viewNote{font-size:11.5px;color:var(--muted);margin:11px 0 0;line-height:1.65}
 .viewNote b{color:var(--teal)}
+/* 04 视频区块：封面点击才加载，视频单独托管于云端 */
+.videoWrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+.videoBox{position:relative;aspect-ratio:2/3;width:100%;max-width:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0c1116;cursor:pointer}
+.videoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.videoBox:hover img{transform:scale(1.03)}
+.videoPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,94,92,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s}
+.videoBox:hover .videoPlay{transform:translate(-50%,-50%) scale(1.08)}
+.videoBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.videoInfo h4{font-size:15px;margin:2px 0 10px;font-weight:650}
+.videoInfo p{font-size:12.5px;color:#465e59;line-height:1.9;margin:0 0 10px}
+.videoInfo .vTags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.videoInfo .vTags span{font-size:11px;padding:4px 10px;border-radius:99px;background:#eef3ef;border:1px solid #d5e2da;color:#33665e}
+.videoInfo .vNote{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;line-height:1.75}
+.videoInfo .vNote b{color:var(--teal)}
 details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:12.5px;color:#465e59}
 details+details{margin-top:10px}
 summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:13px}
@@ -144,7 +158,7 @@ details ul{margin:10px 0 0;padding-left:19px;line-height:1.9}
 details a{text-decoration:none;border-bottom:1px solid #b9d5c8}
 footer{border-top:1px solid var(--line);padding:20px 32px 30px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}
-@media(max-width:1200px){.workbench{grid-template-columns:1fr}.introGrid{grid-template-columns:1fr}.tierGrid{grid-template-columns:1fr}}
+@media(max-width:1200px){.workbench{grid-template-columns:1fr}.introGrid{grid-template-columns:1fr}.tierGrid{grid-template-columns:1fr}.videoWrap{grid-template-columns:1fr}.videoBox{max-width:340px;margin:0 auto}}
 @media(max-width:700px){header{padding:18px 16px 16px}.headerMain{flex-direction:column;gap:10px}h1{font-size:26px}.headNote{max-width:none;text-align:left;border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.app{padding:14px 12px 22px;gap:12px}.stage{height:360px}.ovPanel{width:190px;max-height:46vh;overflow:auto}.tierLegend{display:none}.compass{max-width:150px;font-size:10px}.scaleOverlay{font-size:10px;bottom:8px}.lab{font-size:10px;padding:2px 6px}.lab .e{display:none}footer{padding:16px 18px 24px}}
 </style></head><body>
 <header>
@@ -190,6 +204,22 @@ footer a{text-decoration:none}
           <div class="tier" style="--tc:#2f6f8f"><div class="no">TIER 01</div><h4>第一级阶梯</h4><div class="alt">平均海拔 4000 米以上</div><p>青藏高原与柴达木盆地，号称「世界屋脊」。南缘喜马拉雅山平均 6000 米，珠峰 8848.86 米。</p><div class="line">北东界：<b>昆仑山—祁连山—横断山</b></div></div>
           <div class="tier" style="--tc:#4f8f74"><div class="no">TIER 02</div><h4>第二级阶梯</h4><div class="alt">海拔 1000—2000 米</div><p>内蒙古、黄土、云贵三大高原，塔里木、准噶尔、四川三大盆地。吐鲁番盆地最低处 −154 米。</p><div class="line">东界：<b>大兴安岭—太行山—巫山—雪峰山</b></div></div>
           <div class="tier" style="--tc:#b08a4a"><div class="no">TIER 03</div><h4>第三级阶梯</h4><div class="alt">海拔多在 500 米以下</div><p>东北、华北、长江中下游三大平原与东南丘陵，向东延伸为浅海大陆架。</p><div class="line">终点：<b>渤海 · 黄海 · 东海 · 南海</b></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead"><b><span class="stepno">04</span>视频 · 从空中看三级阶梯</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+        <div class="videoWrap">
+          <div class="videoBox" id="videoBox" role="button" tabindex="0" aria-label="点击播放三级阶梯视频">
+            <img src="https://aegisdelve.com/videos/china-geo-poster.jpg" alt="三级阶梯视频封面：青藏高原第一级阶梯">
+            <div class="videoPlay" id="videoPlay">▶</div>
+          </div>
+          <div class="videoInfo">
+            <h4>2 分 30 秒，跟着剖面从西往东走一遍</h4>
+            <p>视频把中国的三级阶梯立体抬高，沿剖面线自西向东「切」过去：从青藏高原的世界屋脊，到黄色高原与盆地，再到东部低平的冲积平原。配合本页上方的剖面主视图一起看，起伏与分界会更直观。</p>
+            <div class="vTags"><span>真实地形晕渲</span><span>剖面切开演示</span><span>三级台阶逐级高亮</span></div>
+            <p class="vNote"><b>关于加载：</b>封面只是静态图片，只有你点击播放时才会去云端取视频文件。视频存放在站点静态托管的 <b>videos/</b> 目录，通过本站已备案域名调用；网站代码与 Git 仓库里只保留这条链接，不含视频本体。</p>
+          </div>
         </div>
       </section>
     </main>
@@ -653,6 +683,23 @@ function init(){
   document.getElementById('fsExit').onclick=()=>{document.body.classList.remove('pseudo-fs','fs-on');if(document.fullscreenElement)document.exitFullscreen();};
   document.addEventListener('fullscreenchange',afterFs);
   window.addEventListener('resize',()=>{resize();render();});
+  // 04 视频：点击封面才创建 video 并加载，首屏不下载视频（poster 为静态图）
+  const videoBox=document.getElementById('videoBox');
+  const playVideo=()=>{
+    if(!videoBox || videoBox.dataset.loaded) return;
+    videoBox.dataset.loaded='1';
+    const v=document.createElement('video');
+    v.src='https://aegisdelve.com/videos/china-geo-steps.mp4';
+    v.poster='https://aegisdelve.com/videos/china-geo-poster.jpg';
+    v.controls=true;v.playsInline=true;v.preload='auto';
+    videoBox.innerHTML='';videoBox.appendChild(v);
+    videoBox.style.cursor='default';
+    v.play().catch(()=>{});
+  };
+  if(videoBox){
+    videoBox.addEventListener('click',playVideo);
+    videoBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playVideo();}});
+  }
 }
 window.addEventListener('DOMContentLoaded',init);
 </script>
