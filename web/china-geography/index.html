@@ -138,7 +138,7 @@ body.swapped .stage{height:min(76vh,720px)}
 .viewNote b{color:var(--teal)}
 /* 04 视频区块：封面点击才加载，视频单独托管于云端 */
 .videoWrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
-.videoBox{position:relative;aspect-ratio:2/3;width:100%;max-width:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0c1116;cursor:pointer}
+.videoBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0c1116;cursor:pointer}
 .videoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .videoBox:hover img{transform:scale(1.03)}
 .videoPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,94,92,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s}
@@ -158,7 +158,7 @@ details ul{margin:10px 0 0;padding-left:19px;line-height:1.9}
 details a{text-decoration:none;border-bottom:1px solid #b9d5c8}
 footer{border-top:1px solid var(--line);padding:20px 32px 30px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}
-@media(max-width:1200px){.workbench{grid-template-columns:1fr}.introGrid{grid-template-columns:1fr}.tierGrid{grid-template-columns:1fr}.videoWrap{grid-template-columns:1fr}.videoBox{max-width:340px;margin:0 auto}}
+@media(max-width:1200px){.workbench{grid-template-columns:1fr}.introGrid{grid-template-columns:1fr}.tierGrid{grid-template-columns:1fr}.videoWrap{grid-template-columns:1fr}.videoBox{max-width:none}}
 @media(max-width:700px){header{padding:18px 16px 16px}.headerMain{flex-direction:column;gap:10px}h1{font-size:26px}.headNote{max-width:none;text-align:left;border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.app{padding:14px 12px 22px;gap:12px}.stage{height:360px}.ovPanel{width:190px;max-height:46vh;overflow:auto}.tierLegend{display:none}.compass{max-width:150px;font-size:10px}.scaleOverlay{font-size:10px;bottom:8px}.lab{font-size:10px;padding:2px 6px}.lab .e{display:none}footer{padding:16px 18px 24px}}
 </style></head><body>
 <header>
@@ -209,15 +209,16 @@ footer a{text-decoration:none}
 
       <section class="section">
         <div class="sectionHead"><b><span class="stepno">04</span>视频 · 从空中看三级阶梯</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
-        <div class="videoWrap">
+        <div class="videoWrap" style="grid-template-columns:1fr">
           <div class="videoBox" id="videoBox" role="button" tabindex="0" aria-label="点击播放三级阶梯视频">
-            <img src="https://aegisdelve.com/videos/china-geo-poster.jpg" alt="三级阶梯视频封面：青藏高原第一级阶梯">
+            <img src="https://aegisdelve.com/videos/china-geo-3d-poster.jpg" alt="视频封面：中国的地面是一座三级阶梯，真实DEM三维地形横版画面">
             <div class="videoPlay" id="videoPlay">▶</div>
           </div>
           <div class="videoInfo">
-            <h4>2 分 30 秒，跟着剖面从西往东走一遍</h4>
+            <h4>1 分 48 秒，跟着剖面从西往东走一遍</h4>
             <p>视频把中国的三级阶梯立体抬高，沿剖面线自西向东「切」过去：从青藏高原的世界屋脊，到黄色高原与盆地，再到东部低平的冲积平原。配合本页上方的剖面主视图一起看，起伏与分界会更直观。</p>
-            <div class="vTags"><span>真实地形晕渲</span><span>剖面切开演示</span><span>三级台阶逐级高亮</span></div>
+            <div class="vTags"><span>横版 16:9</span><span>真实 DEM 高程</span><span>海水上涨演示</span><span>剖面切开三级台阶</span></div>
+            <p class="vNote"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>YouTube 频道 <b>Ather Shu</b>，视频《海水涨到4000米，中国只剩哪里？| China's Three-Step Terrain, in Real 3D》（2026-10-11 发布）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=x7r83HfQ-k8" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=x7r83HfQ-k8</a> · <a href="https://www.youtube.com/channel/UCN54lmk5GXWviQiZGGenyCg" target="_blank" rel="noopener noreferrer">作者频道</a>。<b>特别感谢原作者 Ather Shu</b> 用真实高程数据做出如此直观的三维地形演示，让三级阶梯一眼可辨；本页剖面主视图与其思路一脉相承。视频未作画面压缩，仅修正了封装时基。</p>
             <p class="vNote"><b>关于加载：</b>封面只是静态图片，只有你点击播放时才会去云端取视频文件。视频存放在站点静态托管的 <b>videos/</b> 目录，通过本站已备案域名调用；网站代码与 Git 仓库里只保留这条链接，不含视频本体。</p>
           </div>
         </div>
@@ -689,8 +690,8 @@ function init(){
     if(!videoBox || videoBox.dataset.loaded) return;
     videoBox.dataset.loaded='1';
     const v=document.createElement('video');
-    v.src='https://aegisdelve.com/videos/china-geo-steps.mp4';
-    v.poster='https://aegisdelve.com/videos/china-geo-poster.jpg';
+    v.src='https://aegisdelve.com/videos/china-geo-3d-steps.mp4';
+    v.poster='https://aegisdelve.com/videos/china-geo-3d-poster.jpg';
     v.controls=true;v.playsInline=true;v.preload='auto';
     videoBox.innerHTML='';videoBox.appendChild(v);
     videoBox.style.cursor='default';
