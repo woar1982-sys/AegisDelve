@@ -70,6 +70,15 @@ const links=pcs.map(p=>p.querySelector('a.go').getAttribute('href'));
 ok(links.includes('/supply-chain/')&&links.includes('/supply-chain-reading-map/')&&links.includes('/scm-resources/'),'三份参考资料链接齐全');
 ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById('source').textContent.includes('材料选型')&&!d.getElementById('source').textContent.includes('覆盖判断'),'口径节保留来源与边界、去掉覆盖判断记录');
 
+/* SCOR DS 英文全称：首屏、术语表、深度解读出处 */
+const SCOR_FULL='Supply Chain Operations Reference Digital Standard';
+ok(d.querySelector('.hero .sub').textContent.includes('SCOR DS（'+SCOR_FULL+'）'),'首屏首次出现 SCOR DS 已补官方英文全称');
+const abbrevTable=[].slice.call(d.querySelectorAll('#terms .rt')).pop();
+const scordsRow=[].slice.call(abbrevTable.querySelectorAll('tbody tr')).filter(r=>r.cells[0].textContent.trim()==='SCOR DS')[0];
+ok(!!scordsRow&&scordsRow.cells[1].textContent.trim()===SCOR_FULL,'缩写术语表补 SCOR DS 官方英文全称');
+ok(!!scordsRow&&scordsRow.cells[2].textContent.trim()==='供应链运营参考数字化标准','缩写术语表补 SCOR DS 标准中文');
+ok(d.getElementById('deepdive').textContent.includes('The purpose and structure of the Supply Chain Operations Reference Digital Standard (SCOR DS) framework.'),'深度解读附 ASCM 官网原句');
+
 /* 首页挂载 */
 console.log('== 首页挂载 ==');
 const hd=new JSDOM(fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8'),{url:'https://aegisdelve.com/'}).window.document;

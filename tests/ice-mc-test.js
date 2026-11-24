@@ -30,6 +30,8 @@ const els = {};
 global.document = {
   getElementById(id) { return els[id] || (els[id] = elStub(id)); },
   querySelectorAll() { return []; },
+  createElementNS() { return elStub('svg'); },
+  addEventListener() {},
   body: { fontFamily: 'sans' }
 };
 global.getComputedStyle = () => ({ fontFamily: 'sans' });
