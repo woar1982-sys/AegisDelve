@@ -106,12 +106,19 @@ body.pseudo-fs{overflow:hidden}
 body.pseudo-fs .stage{position:fixed;inset:0;z-index:2147482000;width:100vw;height:100vh;border:0;border-radius:0}
 /* 三维小窗：精简覆盖层 */
 .miniStage .compass,.miniStage .stageFoot,.miniStage .tierLegend,.miniStage .scaleOverlay{display:none}
-.miniStage .ovPanel{width:214px;top:8px;left:8px;padding:7px 9px}
 .miniStage .lab{font-size:9.5px;padding:2px 6px}
 .miniStage .lab .e{display:none}
-.miniBar{position:absolute;left:8px;right:8px;bottom:7px;display:flex;gap:4px;z-index:6;background:rgba(250,251,246,.92);border:1px solid #c9d9cf;border-radius:8px;padding:4px}
+/* 图槽位：只交换槽内内容，按钮留在各自框里 */
+.viewSlot{min-width:0}
+/* 02 沙盘卡：图在内、按钮在图外 */
+.stageCard{padding:14px}
+.stageCardHead{margin-bottom:10px}
+.stageCardHead b{font-size:14px;letter-spacing:.3px}
+.stageBtns{margin-top:9px;display:flex;flex-direction:column;gap:8px}
+.miniBar{display:flex;gap:4px;background:#f4f7f1;border:1px solid var(--line);border-radius:8px;padding:4px}
 .miniBar button{flex:1;font-size:10.5px;padding:5px 2px;border-radius:6px;white-space:nowrap}
 .miniBar button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.stageBtns .ovPanel{position:static;width:auto;top:auto;left:auto;padding:7px 9px;background:#f4f7f1;border:1px solid var(--line)}
 /* 布局互换：只让沙盘尺寸随主列自适应，按钮/标签样式一律不变 */
 body.swapped .stage{height:min(76vh,720px)}
 /* 下方分区 */
@@ -165,7 +172,9 @@ footer a{text-decoration:none}
           </div>
         </div>
         <div class="profileTabs" id="profileTabs"></div>
-        <canvas class="heroChart" id="profileChart" width="1000" height="480"></canvas>
+        <div class="viewSlot" id="slotProfile">
+          <canvas class="heroChart" id="profileChart" width="1000" height="480"></canvas>
+        </div>
         <div class="heroFoot">
           <div class="chartLegend">
             <span><i style="background:#2f6f8f"></i>一级 ≥4000m</span><span><i style="background:#4f8f74"></i>二级 1000–2000m</span><span><i style="background:#c2a059"></i>三级 &lt;500m</span>
@@ -186,28 +195,35 @@ footer a{text-decoration:none}
     </main>
 
     <div class="sideCol" id="sideCol">
-      <div class="stage miniStage" id="stage" tabindex="0" aria-label="中国三级阶梯三维方位沙盘，可拖动旋转">
-        <canvas id="cv"></canvas>
-        <div class="labels" id="labels"></div>
-        <div class="ovPanel folded" id="ovPanel">
-          <div class="ovHead"><b><span class="stepno">02</span>三维沙盘 · 显示</b><button id="ovFold" type="button">展开</button></div>
-          <div class="ovBody" id="ovBody">
-            <label class="toggle"><input id="swWall" type="checkbox" checked>显示剖面切墙</label>
-            <label class="toggle"><input id="swLabel" type="checkbox" checked>显示地标与海拔</label>
-            <label class="toggle"><input id="swTint" type="checkbox" checked>按海拔分层设色</label>
-            <label class="toggle"><input id="swGrid" type="checkbox" checked>显示经纬度网格</label>
-            <div class="ovBtns"><button id="resetView">重置视角</button><button id="fsToggle">⛶ 全屏</button></div>
+      <section class="card stageCard" id="stageCard">
+        <div class="stageCardHead"><b><span class="stepno">02</span>三维沙盘 · 方位参考</b></div>
+        <div class="viewSlot" id="slotStage">
+          <div class="stage miniStage" id="stage" tabindex="0" aria-label="中国三级阶梯三维方位沙盘，可拖动旋转">
+            <canvas id="cv"></canvas>
+            <div class="labels" id="labels"></div>
+            <button id="fsExit" class="fsExit">⤢ 退出全屏</button>
+            <div class="errbox" id="errbox" style="display:none"></div>
           </div>
         </div>
-        <div class="miniBar">
-          <button data-view="iso" class="active">斜视</button>
-          <button data-view="top">俯视</button>
-          <button data-view="stairs">阶梯侧视</button>
-          <button id="miniFs" title="全屏">⛶</button>
+        <div class="stageBtns">
+          <div class="miniBar">
+            <button data-view="iso" class="active">斜视</button>
+            <button data-view="top">俯视</button>
+            <button data-view="stairs">阶梯侧视</button>
+            <button id="miniFs" title="全屏">⛶</button>
+          </div>
+          <div class="ovPanel folded" id="ovPanel">
+            <div class="ovHead"><b>显示选项</b><button id="ovFold" type="button">展开</button></div>
+            <div class="ovBody" id="ovBody">
+              <label class="toggle"><input id="swWall" type="checkbox" checked>显示剖面切墙</label>
+              <label class="toggle"><input id="swLabel" type="checkbox" checked>显示地标与海拔</label>
+              <label class="toggle"><input id="swTint" type="checkbox" checked>按海拔分层设色</label>
+              <label class="toggle"><input id="swGrid" type="checkbox" checked>显示经纬度网格</label>
+              <div class="ovBtns"><button id="resetView">重置视角</button><button id="fsToggle">⛶ 全屏</button></div>
+            </div>
+          </div>
         </div>
-        <button id="fsExit" class="fsExit">⤢ 退出全屏</button>
-        <div class="errbox" id="errbox" style="display:none"></div>
-      </div>
+      </section>
 
       <section class="card" id="infoCard">
         <h2><span class="stepno">03</span>沿剖面读地形</h2>
@@ -613,17 +629,21 @@ function init(){
   stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;yaw-=dx*.0022;pitch=Math.max(.08,Math.min(1.5,pitch+dy*.0018));render();});
   stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
   // 已按要求取消滚轮放大缩小
-  // 布局互换：剖面主视图 ⇄ 三维沙盘
-  const heroCard=document.getElementById('heroCard');
+  // 布局互换：只交换两个图槽位里的「图」，所有按钮留在各自框里不动
   const swapBtn=document.getElementById('swapLayout');
+  const slotProfile=document.getElementById('slotProfile'), slotStage=document.getElementById('slotStage');
+  const profileChart=document.getElementById('profileChart');
   swapBtn.onclick=()=>{
     const swapped=document.body.classList.toggle('swapped');
-    // 对称交换：把每个视图放到对方原来的位置（用对方原位置的下一个元素作锚点），正反两个方向可逆
-    const hNext=heroCard.nextElementSibling, sNext=stage.nextElementSibling;
-    const hParent=heroCard.parentNode, sParent=stage.parentNode;
-    sParent.insertBefore(heroCard,sNext);
-    hParent.insertBefore(stage,hNext);
-    swapBtn.textContent=swapped?'⇄ 恢复默认布局':'⇄ 交换主视图位置';
+    if(swapped){
+      slotStage.appendChild(profileChart);
+      slotProfile.appendChild(stage);
+      swapBtn.textContent='⇄ 恢复默认布局';
+    }else{
+      slotProfile.appendChild(profileChart);
+      slotStage.appendChild(stage);
+      swapBtn.textContent='⇄ 交换主视图位置';
+    }
     requestAnimationFrame(()=>{resize();render();});
   };
   // 全屏
