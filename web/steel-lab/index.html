@@ -9,7 +9,55 @@
 <section class="card"><div class="lead"><div><h2><span class="number">03</span>同成分，四种结局</h2><p class="sub">以下四格共享左侧成分，使用各工艺的推荐教学参数。展示最终状态，不跟随播放进度。</p></div></div><div id="comparison" class="comparison" style="margin-top:14px"></div><p class="hint">性能条只表示同一成分、充分处理条件下的相对趋势；不是 HRC、冲击功或经验证的性能数值。韧性受晶粒、缺陷、温度等影响，本例不能用于安全评估。</p></section>
 <section class="card"><h2><span class="number">04</span>三张图，回答三个不同问题</h2><div class="tabs"><button class="active" data-ref="equilibrium">平衡相图</button><button data-ref="ttt">TTT · 等温</button><button data-ref="cct">CCT · 连续冷却</button></div><div class="refs"><div><h3 id="refTitle"></h3><p class="refCaption" id="refCaption"></p><svg id="refChart" class="chart" viewBox="0 0 550 280" role="img" aria-label="相图或转变曲线教学示意"></svg></div><div id="refText"></div></div></section>
 <section class="card"><h2><span class="number">05</span>表面硬化：把“外皮”和“内芯”分开</h2><div class="surface"><svg viewBox="0 0 200 160" role="img" aria-label="硬化表层包裹韧性心部的截面示意"><rect x="16" y="15" width="166" height="130" rx="30" fill="#234f50"/><rect x="37" y="36" width="124" height="88" rx="18" fill="#d2decb"/><text x="100" y="23" fill="white" font-size="11" text-anchor="middle">硬化表层（厚度不按比例）</text><text x="100" y="85" fill="#183e3b" font-size="14" text-anchor="middle">较软、较韧的心部</text></svg><div><p><b>感应 / 火焰淬火：</b>只加热表层再淬火，适用性依赖钢的碳含量与淬透性；不改变整体成分。</p><p><b>渗碳后淬火：</b>先使表层富碳，随后淬火。表层和心部的碳含量不同。</p><p class="hint">这里只解释结构思路，不模拟扩散、硬化层深度、残余应力、变形或裂纹。表面工艺与上方均匀试样模型分开。厚截面淬火时表层先冷、心部后冷，心部更可能混入扩散型产物；薄截面温差通常较小。上方有效冷速只代表一个材料点，不代表整个截面。</p></div></div></section>
-<details class="card source"><summary>模型边界、术语与资料来源</summary><p>本作品是原创、规则驱动的定性演示。临界温度、冷速分档、转变时机、图案面积、性能条均为教学设定，未经试验或 CALPHAD / 动力学模型标定。不能输出生产工艺、组织分数、真实晶粒尺寸或精确硬度。</p><p>相是具有特定结构与成分范围的物质状态；组织是这些相的形态和组合。珠光体由铁素体和渗碳体组成，不是单独的相。马氏体是过饱和固溶体；回火使碳析出、应力降低，结果随温度、时间及合金而变。真实淬火后可有残余奥氏体。</p><p>成分控件并不代表每一元素都接入了完整动力学：C 影响教学参考温度、组织图案及淬硬倾向；Mn、Cr、Ni、Mo 只用于淬透性方向分档；Si 仅记录成分，不预测其动力学效应。回火时长、等温温度主要更新路径与解释，未计算连续时间效应。<br>未建模：试样尺寸与位置、加热速率、炉温与芯温差、偏析、残余元素、晶粒长大动力学、回火脆性、二次硬化、脱碳、氧化、应力及开裂。适用范围之外包括不锈钢、高速钢、铸铁、高合金钢及任意自由配比。</p><ul><li><a href="https://www.phase-trans.msm.cam.ac.uk/2008/Steel_Microstructure/SM.html" target="_blank" rel="noreferrer">Cambridge · Steel Microstructure</a>：铁素体、珠光体、贝氏体、马氏体等组织的形态与物理解释。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2004/Tempered.Martensite/tempered.martensite.html" target="_blank" rel="noreferrer">Cambridge · Tempered Martensite</a>：回火马氏体与碳化物析出。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2002/martensite.html" target="_blank" rel="noreferrer">Cambridge · Martensite</a>：马氏体转变机制。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2008/092.pdf" target="_blank" rel="noreferrer">Gómez 等 · Strong bainitic steels by continuous cooling transformation</a>：合金元素、淬透性及碳化物析出的材料相关影响。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/map/steel/programs/mucg83.html" target="_blank" rel="noreferrer">Cambridge · MUCG 程序说明</a>：成分相关的转变起始预测是另一类专业模型。本作品没有集成该程序，也没有将起始预测冒充完整组织分数。</li></ul><p>资料链接需联网打开；所有实验、图案和图表均可完全离线运行。图示仅为教学重绘，不是资料中的实验曲线。</p></details></main></div><footer class="foot">钢的第二次生命 · v1.0 · 2026　/　先认识变化的方向，再理解真实材料的复杂性。</footer>
+<details class="card source"><summary>模型边界、术语与资料来源</summary><p>本作品是原创、规则驱动的定性演示。临界温度、冷速分档、转变时机、图案面积、性能条均为教学设定，未经试验或 CALPHAD / 动力学模型标定。不能输出生产工艺、组织分数、真实晶粒尺寸或精确硬度。</p><p>相是具有特定结构与成分范围的物质状态；组织是这些相的形态和组合。珠光体由铁素体和渗碳体组成，不是单独的相。马氏体是过饱和固溶体；回火使碳析出、应力降低，结果随温度、时间及合金而变。真实淬火后可有残余奥氏体。</p><p>成分控件并不代表每一元素都接入了完整动力学：C 影响教学参考温度、组织图案及淬硬倾向；Mn、Cr、Ni、Mo 只用于淬透性方向分档；Si 仅记录成分，不预测其动力学效应。回火时长、等温温度主要更新路径与解释，未计算连续时间效应。<br>未建模：试样尺寸与位置、加热速率、炉温与芯温差、偏析、残余元素、晶粒长大动力学、回火脆性、二次硬化、脱碳、氧化、应力及开裂。适用范围之外包括不锈钢、高速钢、铸铁、高合金钢及任意自由配比。</p><ul><li><a href="https://www.phase-trans.msm.cam.ac.uk/2008/Steel_Microstructure/SM.html" target="_blank" rel="noreferrer">Cambridge · Steel Microstructure</a>：铁素体、珠光体、贝氏体、马氏体等组织的形态与物理解释。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2004/Tempered.Martensite/tempered.martensite.html" target="_blank" rel="noreferrer">Cambridge · Tempered Martensite</a>：回火马氏体与碳化物析出。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2002/martensite.html" target="_blank" rel="noreferrer">Cambridge · Martensite</a>：马氏体转变机制。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/2008/092.pdf" target="_blank" rel="noreferrer">Gómez 等 · Strong bainitic steels by continuous cooling transformation</a>：合金元素、淬透性及碳化物析出的材料相关影响。</li><li><a href="https://www.phase-trans.msm.cam.ac.uk/map/steel/programs/mucg83.html" target="_blank" rel="noreferrer">Cambridge · MUCG 程序说明</a>：成分相关的转变起始预测是另一类专业模型。本作品没有集成该程序，也没有将起始预测冒充完整组织分数。</li></ul><p>资料链接需联网打开；所有实验、图案和图表均可完全离线运行。图示仅为教学重绘，不是资料中的实验曲线。</p></details></main></div>
+<!-- AegisDelve 视频补充区块 · 自带样式，整行全宽 -->
+<section class="adVideo" id="adVideo_steel-lab">
+  <div class="adVideoHead"><b>视频 · 钢的热处理 · 组织转变动画</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+  <div class="adVideoBox" data-video="steel-lab" role="button" tabindex="0" aria-label="点击播放视频">
+    <img src="https://aegisdelve.com/videos/geo-steel-lab-poster.jpg" alt="视频封面：钢的热处理 · 组织转变动画">
+    <div class="adPlay">▶</div>
+  </div>
+  <p class="adVideoInfo">退火、正火、淬火、回火的显微组织变化动画，与页面四种工艺联动完全对应。</p>
+  <p class="adVideoCredit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>The Engineerist。<b>原视频：</b><a href="https://www.youtube.com/watch?v=o0IoD-ePIjI" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=o0IoD-ePIjI</a>。特别感谢原作者对知识的公开分享。</p>
+</section>
+<style>
+.adVideo{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
+.adVideoHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adVideoHead b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
+.adVideoHead span{font-size:11.5px;color:var(--muted,#647770)}
+.adVideoBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVideoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVideoBox:hover img{transform:scale(1.02)}
+.adVideoBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVideoBox:hover .adPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVideoBox.playing .adPlay{display:none}
+.adVideoInfo{font-size:12.5px;color:#465e59;line-height:1.85;margin:11px 0 6px}
+.adVideoCredit{font-size:11.5px;color:var(--muted,#647770);line-height:1.8;margin:8px 0 0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVideoCredit b{color:var(--teal,#007d7b)}
+.adVideoCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('adVideo_steel-lab');
+  if(!box) return;
+  var vb=box.querySelector('.adVideoBox');
+  var load=function(){
+    if(vb.dataset.loaded) return;
+    vb.dataset.loaded='1';
+    var v=document.createElement('video');
+    v.src='https://aegisdelve.com/videos/geo-steel-lab.mp4';
+    v.poster='https://aegisdelve.com/videos/geo-steel-lab-poster.jpg';
+    v.controls=true;v.playsInline=true;v.preload='auto';
+    vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
+    v.play().catch(function(){});
+  };
+  vb.addEventListener('click',load);
+  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+})();
+</script>
+
+<footer class="foot">钢的第二次生命 · v1.0 · 2026　/　先认识变化的方向，再理解真实材料的复杂性。</footer>
 <script>
 'use strict';
 const GRADES={low:{name:'低碳钢 · 约 0.20%C',base:{C:.20,Mn:.50,Si:.20,Cr:0,Ni:0,Mo:0},bounds:{C:[.12,.25],Mn:[.3,.7],Si:[.1,.35]},a:880},medium:{name:'中碳钢 · 约 0.45%C',base:{C:.45,Mn:.65,Si:.25,Cr:0,Ni:0,Mo:0},bounds:{C:[.35,.55],Mn:[.4,.9],Si:[.1,.4]},a:840},high:{name:'高碳钢 · 约 0.80%C',base:{C:.8,Mn:.5,Si:.2,Cr:0,Ni:0,Mo:0},bounds:{C:[.7,.95],Mn:[.3,.8],Si:[.1,.35]},a:830},alloy:{name:'低合金 Cr–Mo 钢 · 约 0.40%C',base:{C:.4,Mn:.75,Si:.25,Cr:1,Ni:0,Mo:.2},bounds:{C:[.35,.45],Mn:[.6,.9],Si:[.15,.35],Cr:[.8,1.1],Mo:[.15,.25]},a:860},nickel:{name:'低合金 Ni–Cr–Mo 钢 · 约 0.40%C',base:{C:.4,Mn:.7,Si:.25,Cr:.8,Ni:1.7,Mo:.25},bounds:{C:[.35,.45],Mn:[.5,.9],Si:[.15,.35],Cr:[.65,.95],Ni:[1.4,2],Mo:[.2,.3]},a:860}};

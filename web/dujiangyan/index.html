@@ -63,7 +63,55 @@
 <div class="teach"><button data-lesson="fish"><b>① 鱼嘴：先把水分开</b><span>枯水时，保留分水堤和移除分水堤，进入内江的水有何不同？</span><em>开始这个实验 ↗</em></button><button data-lesson="weir"><b>② 飞沙堰：给多余的水一条路</b><span>同样的洪水，正常低堰和堵住侧向通道，水位会怎样？</span><em>开始这个实验 ↗</em></button><button data-lesson="bottle"><b>③ 宝瓶口：入口宽度很重要</b><span>扩大口门，是否会让更多水和泥沙进入灌区？</span><em>开始这个实验 ↗</em></button></div>
 <details><summary>模型怎么计算？哪些地方做了简化？</summary><p>这是一个原创建模的教学沙盘，地形、长度、宽度和高程均经过夸张与简化；不是实测数字孪生，也不是计算流体力学（CFD）仿真。不包含现代闸门、全部附属工程、河床演变与岁修。</p><p>模型将外江视为自由泄流出路，未计算外江尾水顶托与洪水倒灌。每侧先按来水强度与分水堤状态估计进入内江的份额，再求一个满足“内江来水 = 宝瓶口引水 + 侧向泄流”的水位。宝瓶口流量随水头及开口宽度增加；正常飞沙堰只在水位高于堰顶后泄流。移除堰体会降低侧向泄流门槛，堵住通道则取消这条出路。若同时封闭宝瓶口与飞沙堰，模型会另示超出岸顶的无控漫溢，不能解释为安全蓄水。</p><p>近底沙粒表示较粗的推移质趋势，不表示所有泥沙。分水、弯道环流及泄流共同影响泥沙去向；细颗粒悬移质可能随水进入内江。排沙不等于完全无淤积，真实系统仍需要清淤、岁修等维护。此视图主要展示沙粒去向，并未完整演示弯道螺旋环流。沙粒路径和“灌区沙量”是定性教学参数，非通用排沙率。移除鱼嘴后的分流也仅是一种保留周围河床条件的假设，不是确定历史结论。</p><p>画面粒子数量与速度经视觉缩放，不能直接换算成流量。面板显示稳态指标；动画用于辨认流向。“四六分水”等概括不应当作任何来水和河床条件下都成立的固定比例。</p><p>技术：Three.js r160（MIT 许可，已嵌入文件）；不使用联网脚本、贴图或字体。离线直接打开本 HTML 即可。若浏览器禁用 WebGL，请换用支持 WebGL 的桌面浏览器。</p></details>
 <details><summary>参考资料与阅读顺序</summary><p>先看三大工程如何协作，再看流体力学解释。以下资料用于原理核对，模型数值系数并非引自论文；打开外部资料需要联网。</p><p><a href="https://pubs.cstam.org.cn/article/doi/10.6052/1000-0879-2008-292" target="_blank" rel="noopener">刘玉泉、朱克勤：《浅谈都江堰工程中流体力学原理的运用》，力学与实践，2008（题录与摘要）</a></p><p><a href="https://openjicareport.jica.go.jp/pdf/11836848_03.pdf#page=182" target="_blank" rel="noopener">JICA：中国水权制度建设研究项目最终报告，都江堰渠首工程与维护</a></p><p><a href="https://www.neac.gov.cn/seac/c103391/202308/1166522.shtml" target="_blank" rel="noopener">国家民委 · 道中华：三大工程的分流、排洪泄沙与引水协作</a> · <a href="https://slj.linyi.gov.cn/info/1205/18210.htm" target="_blank" rel="noopener">临沂市水利局：都江堰水利工程</a></p></details>
-</main></div><div class="footer">都江堰 · 看懂协作，而不只记住三个名字　｜　离线互动教学 · 2026</div>
+</main>
+<!-- AegisDelve 视频补充区块 · 自带样式，整行全宽 -->
+<section class="adVideo" id="adVideo_dujiangyan">
+  <div class="adVideoHead"><b>视频 · 都江堰 · 两千年仍在工作的水系</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+  <div class="adVideoBox" data-video="dujiangyan" role="button" tabindex="0" aria-label="点击播放视频">
+    <img src="https://aegisdelve.com/videos/geo-dujiangyan-poster.jpg" alt="视频封面：都江堰 · 两千年仍在工作的水系">
+    <div class="adPlay">▶</div>
+  </div>
+  <p class="adVideoInfo">实景加动画讲清无坝引水：鱼嘴分水、飞沙堰泄洪排沙、宝瓶口引水，与页面「让水自己找到路」一脉相承。</p>
+  <p class="adVideoCredit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>ZJ × cc · China Stories 中国故事。<b>原视频：</b><a href="https://www.youtube.com/watch?v=hudH41HXKYQ" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=hudH41HXKYQ</a>。特别感谢原作者对知识的公开分享。</p>
+</section>
+<style>
+.adVideo{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
+.adVideoHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adVideoHead b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
+.adVideoHead span{font-size:11.5px;color:var(--muted,#647770)}
+.adVideoBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVideoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVideoBox:hover img{transform:scale(1.02)}
+.adVideoBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVideoBox:hover .adPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVideoBox.playing .adPlay{display:none}
+.adVideoInfo{font-size:12.5px;color:#465e59;line-height:1.85;margin:11px 0 6px}
+.adVideoCredit{font-size:11.5px;color:var(--muted,#647770);line-height:1.8;margin:8px 0 0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVideoCredit b{color:var(--teal,#007d7b)}
+.adVideoCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('adVideo_dujiangyan');
+  if(!box) return;
+  var vb=box.querySelector('.adVideoBox');
+  var load=function(){
+    if(vb.dataset.loaded) return;
+    vb.dataset.loaded='1';
+    var v=document.createElement('video');
+    v.src='https://aegisdelve.com/videos/geo-dujiangyan.mp4';
+    v.poster='https://aegisdelve.com/videos/geo-dujiangyan-poster.jpg';
+    v.controls=true;v.playsInline=true;v.preload='auto';
+    vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
+    v.play().catch(function(){});
+  };
+  vb.addEventListener('click',load);
+  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+})();
+</script>
+
+</div><div class="footer">都江堰 · 看懂协作，而不只记住三个名字　｜　离线互动教学 · 2026</div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license

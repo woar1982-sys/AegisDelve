@@ -78,6 +78,54 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <p class="hint">边界：① 双电机的“高效区更宽、能量回收更强”是一般规律，实际增益取决于控制策略与标定；② 蔚来早期车型曾有“前永磁+后异步”方案，2026 款 ES8 已改为“前异步+后永磁”，本页按在售款归类并在此说明；③ 宝马新世代 iX3 采用“前异步 + 后励磁同步 EESM”，属第三条技术路线，不在五类之内；④ 断电拖拽损耗与轴承、风阻仍有关，文中“无永磁拖拽”仅指无永磁体励磁带来的那部分损耗。</p>
 </section>
 </main>
+
+<!-- AegisDelve 视频补充区块 · 自带样式，整行全宽 -->
+<section class="adVideo" id="adVideo_ev-motor">
+  <div class="adVideoHead"><b>视频 · 永磁同步电机 · 结构与磁场原理</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+  <div class="adVideoBox" data-video="ev-motor" role="button" tabindex="0" aria-label="点击播放视频">
+    <img src="https://aegisdelve.com/videos/geo-ev-motor-poster.jpg" alt="视频封面：永磁同步电机 · 结构与磁场原理">
+    <div class="adPlay">▶</div>
+  </div>
+  <p class="adVideoInfo">厂商官方动画讲永磁同步电机的结构与旋转磁场，配合页面对比感应异步电机一起看。</p>
+  <p class="adVideoCredit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>Škoda Group 斯柯达集团（厂商官方）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=NRxo5aDGG8M" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=NRxo5aDGG8M</a>。特别感谢原作者对知识的公开分享。</p>
+</section>
+<style>
+.adVideo{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
+.adVideoHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adVideoHead b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
+.adVideoHead span{font-size:11.5px;color:var(--muted,#647770)}
+.adVideoBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVideoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVideoBox:hover img{transform:scale(1.02)}
+.adVideoBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVideoBox:hover .adPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVideoBox.playing .adPlay{display:none}
+.adVideoInfo{font-size:12.5px;color:#465e59;line-height:1.85;margin:11px 0 6px}
+.adVideoCredit{font-size:11.5px;color:var(--muted,#647770);line-height:1.8;margin:8px 0 0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVideoCredit b{color:var(--teal,#007d7b)}
+.adVideoCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('adVideo_ev-motor');
+  if(!box) return;
+  var vb=box.querySelector('.adVideoBox');
+  var load=function(){
+    if(vb.dataset.loaded) return;
+    vb.dataset.loaded='1';
+    var v=document.createElement('video');
+    v.src='https://aegisdelve.com/videos/geo-ev-motor.mp4';
+    v.poster='https://aegisdelve.com/videos/geo-ev-motor-poster.jpg';
+    v.controls=true;v.playsInline=true;v.preload='auto';
+    vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
+    v.play().catch(function(){});
+  };
+  vb.addEventListener('click',load);
+  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+})();
+</script>
+
 <footer>电动汽车驱动电机对比 · v1.0 · 2026　/　看得见转子，也分得清永磁与感应</footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a><div id="toast" aria-live="polite"></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
