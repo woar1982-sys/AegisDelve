@@ -140,6 +140,128 @@ footer a:hover{text-decoration:underline}
   <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
 </section>
 </main>
+
+<section class="adVideo2" id="adVideo_engine-plant">
+<style>
+.adVideo2{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
+.adVideo2 *{box-sizing:border-box}
+.adVideo2 .v2head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adVideo2 .v2head b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
+.adVideo2 .v2head span{font-size:11.5px;color:var(--muted,#647770)}
+.adVideo2 .v2layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px;align-items:start}
+.adVideo2 .v2mainBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVideo2 .v2mainBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVideo2 .v2mainBox:hover img{transform:scale(1.02)}
+.adVideo2 .v2mainBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVideo2 .v2play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVideo2 .v2mainBox:hover .v2play{transform:translate(-50%,-50%) scale(1.08)}
+.adVideo2 .v2mainBox.playing .v2play{display:none}
+.adVideo2 .v2side{display:flex;flex-direction:column;gap:10px}
+.adVideo2 .v2desc{font-size:12.5px;color:#465e59;line-height:1.8;margin:0}
+.adVideo2 .v2altBtn{appearance:none;border:1px solid #007d7b;background:#e8f2ee;color:#006360;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s}
+.adVideo2 .v2altBtn:hover{background:#d5e9e0}
+.adVideo2 .v2altBtn .arw{font-size:16px}
+.adVideo2 .v2credit{font-size:11px;color:var(--muted,#647770);line-height:1.75;margin:0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVideo2 .v2credit b{color:var(--teal,#007d7b)}
+.adVideo2 .v2credit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.adModal{position:fixed;inset:0;z-index:99999;background:rgba(10,20,20,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.adModal.open{display:flex}
+.adModal .adModalCard{background:var(--paper,#fff);border:1px solid var(--line,#d5dfd5);border-radius:14px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.adModal .adModalTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#d5dfd5);position:sticky;top:0;background:var(--paper,#fff)}
+.adModal .adModalTop b{font-size:14px;color:var(--ink,#183e3b)}
+.adModal .adModalClose{appearance:none;border:1px solid var(--line,#d5dfd5);background:#f1f4ef;color:#183e3b;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.adModal .adModalBody{padding:16px 18px}
+.adModal .adAlt{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line,#d5dfd5)}
+.adModal .adAlt:last-child{border-bottom:0}
+.adModal .adAltVid{position:relative;flex:0 0 240px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adModal .adAltVid img{width:100%;height:100%;object-fit:cover;display:block}
+.adModal .adAltVid video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adModal .adAltVid .miniPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.adModal .adAltVid.playing .miniPlay{display:none}
+.adModal .adAltInfo{flex:1;min-width:0}
+.adModal .adAltInfo h5{font-size:12.5px;margin:0 0 5px;color:var(--ink,#183e3b);line-height:1.5}
+.adModal .adAltInfo p{font-size:11px;color:var(--muted,#647770);line-height:1.7;margin:0 0 5px}
+.adModal .adAltInfo a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf;font-size:11px}
+@media(max-width:900px){.adVideo2 .v2layout{grid-template-columns:1fr}.adModal .adAlt{flex-direction:column}.adModal .adAltVid{flex:0 0 auto;width:100%}}
+</style>
+  <div class="v2head"><b>视频 · 四缸内燃机生产制造 · 2.5D 产线</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+  <div class="v2layout">
+    <div class="v2mainBox" data-src="https://aegisdelve.com/videos/b2-engine-plant-main.mp4" data-poster="https://aegisdelve.com/videos/b2-engine-plant-main-poster.jpg" role="button" tabindex="0" aria-label="点击播放主视频">
+      <img src="https://aegisdelve.com/videos/b2-engine-plant-main-poster.jpg" alt="视频封面：四缸内燃机生产制造 · 2.5D 产线">
+      <div class="v2play">▶</div>
+    </div>
+    <div class="v2side">
+      <p class="v2desc">发动机整机从铸造、机加工到装配测试的完整流水线，与「产线全景」高度契合；下载用 720p。</p>
+      <button class="v2altBtn" type="button"><span>▶ 看其他备选视频（2 支）</span><span class="arw">›</span></button>
+      <p class="v2credit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>Discovery UK（英国科普媒体）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=1sC2QynIs60" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=1sC2QynIs60</a>。特别感谢原作者对知识的公开分享。</p>
+    </div>
+  </div>
+</section>
+<div class="adModal" id="adModal_engine-plant" role="dialog" aria-modal="true" aria-label="备选视频">
+  <div class="adModalCard">
+    <div class="adModalTop"><b>备选视频 · 四缸内燃机生产制造 · 2.5D 产线（点击播放）</b><button class="adModalClose" aria-label="关闭">×</button></div>
+    <div class="adModalBody">
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-engine-plant-alt1.mp4" data-poster="https://aegisdelve.com/videos/b2-engine-plant-alt1-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b2-engine-plant-alt1-poster.jpg" alt="封面：Engine cylinder block automatic production line">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>Engine cylinder block automatic production line</h5>
+    <p>缸体自动生产线实地实拍，直击缸体加工工位。</p>
+    <p>来源：TilTul（设备/个人频道）</p>
+    <a href="https://www.youtube.com/watch?v=rmnHROPz2ps" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-engine-plant-alt2.mp4" data-poster="https://aegisdelve.com/videos/b2-engine-plant-alt2-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b2-engine-plant-alt2-poster.jpg" alt="封面：17+ Years Engine Factory: Premium Long Block &amp; Cylinder Head Manufacturing">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>17+ Years Engine Factory: Premium Long Block &amp; Cylinder Head Manufacturing</h5>
+    <p>长缸体与缸盖制造工厂实拍，对应缸体/缸盖加工。</p>
+    <p>来源：Leading Auto Technology（发动机部件厂商）</p>
+    <a href="https://www.youtube.com/watch?v=GQTML1j-NcA" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <p style="font-size:11px;color:#647770;line-height:1.7;margin:12px 0 0">以上视频均为引用，版权与原作者所有，仅作学习交流展示。点标题下方可打开原视频页面查看完整信息与署名。</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var sec=document.getElementById('adVideo_engine-plant');
+  if(!sec) return;
+  function bindPlay(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  }
+  bindPlay(sec.querySelector('.v2mainBox'));
+  var modal=document.getElementById('adModal_engine-plant');
+  var btn=sec.querySelector('.v2altBtn');
+  var close=modal.querySelector('.adModalClose');
+  if(btn) btn.addEventListener('click',function(){modal.classList.add('open');document.body.style.overflow='hidden';});
+  function shut(){modal.classList.remove('open');document.body.style.overflow='';}
+  if(close) close.addEventListener('click',shut);
+  modal.addEventListener('click',function(e){if(e.target===modal) shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) shut();});
+  modal.querySelectorAll('.adAltVid').forEach(bindPlay);
+})();
+</script>
+
+
+
+
 <footer>
   <span style="display:inline-block;font:600 11px/1.4 var(--font);color:#0f6e56;background:#eaf4ed;border:1px solid #b9d8c9;border-radius:999px;padding:3px 9px;margin-right:8px">v1.4 · 完整整线</span><b>布局对标与资料来源</b> —— 厂房级布局对标江淮 2.0CTI 发动机项目竣工环保验收报告所载「同一联合厂房自东向西一字排开」形态：毛坯缓存 → 缸盖线 → 缸体线 → 装配线 → 热试线，机加平行、机加与装配同厂房分区；工位序列参考一汽轿车 H 平台动力总成装配试验项目环评报告（缸盖分装 U 形线、环形摩擦滚道主线、冷热试配置），并参考一汽-大众 EA211 / 4GC 三代环评的环形总装与分装汇入点；工艺细节综合汽车制造网、AMTS、对钩网、雅博智能装备、太平洋汽车百科等多源交叉。本页为典型乘用车四缸汽油机产线的通用化重绘：不对应任何工厂的实际设备外形与坐标，不同厂家在工序合并、纵切线数量、自动化率与冷热试比例上存在差异；拧紧/压装等工艺参数以各厂工艺卡为准。<br>
   <a href="https://www.jac.com.cn/" target="_blank" rel="noopener">江淮 2.0CTI 验收报告（一字流布局）</a>

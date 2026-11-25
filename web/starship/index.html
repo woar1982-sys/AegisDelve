@@ -28,7 +28,129 @@ body:not(.closeMode) .detail-foot{flex:0 0 38px;padding:3px 11px 7px;font-size:9
 @media(max-width:812px){body.v6-timeline .controlrow{top:187px;right:10px;gap:6px;height:30px;padding-left:4px}body.v6-timeline .controlrow button{font-size:10px;padding:6px 9px}body.v6-timeline #play{min-width:65px}body.v6-timeline .notes{position:absolute;left:10px;bottom:4px;right:10px;font-size:6px;margin:0}}
 @media(max-width:600px){body:not(.closeMode) .caption{top:10px;right:10px;width:150px}body:not(.closeMode) .caption .eyebrow,body:not(.closeMode) .caption .legend,body:not(.closeMode) .caption p{display:none}body:not(.closeMode) .caption h2{font-size:12px;letter-spacing:0}body:not(.closeMode) .telemetry{top:47px;right:10px;width:140px;padding:8px}body:not(.closeMode) .telemetry .time{font-size:16px}body:not(.closeMode) .detail{left:8px;top:10px;bottom:32px;width:173px}body:not(.closeMode) .detail-head{flex-basis:31px;padding:7px;font-size:9px}body:not(.closeMode) .detail-head span{display:none}body:not(.closeMode) .detail-foot{flex-basis:38px;padding:4px 7px;font-size:8px;display:block}body:not(.closeMode) .teaching{right:10px;bottom:32px;width:178px;padding:8px}body:not(.closeMode) .teaching h3{font-size:11px}body:not(.closeMode) .teaching p{font-size:8px;line-height:1.4}body:not(.closeMode) .teaching .hint{display:none}body:not(.closeMode) .cameraHud{display:none}body:not(.closeMode) #routeHint{bottom:7px}}
 @media(max-height:800px) and (min-width:813px){body:not(.closeMode) .caption{top:10px}body:not(.closeMode) .caption .eyebrow,body:not(.closeMode) .caption p{display:none}body:not(.closeMode) .caption h2{font-size:16px;margin:3px 0}body:not(.closeMode) .caption .legend{margin-top:6px}body:not(.closeMode) .telemetry{top:78px;padding:9px 12px}body:not(.closeMode) .telemetry .time{font-size:21px;margin:5px 0 7px}body:not(.closeMode) .telemetry .number{font-size:20px}body:not(.closeMode) .telemetry .bar{margin:8px 0}body:not(.closeMode) .teaching{bottom:12px;padding:9px 12px}body:not(.closeMode) .teaching h3{font-size:13px;margin:4px 0}body:not(.closeMode) .teaching p{font-size:10px;line-height:1.45}body:not(.closeMode) .teaching .hint{display:none}}
-body.closeMode #globalAuto{display:none} #globalAuto{font-size:10px;padding:7px} </style></head><body><header><h1>星舰任务实验室<span>STARSHIP MISSION LAB</span></h1><div class="head-right"><a href="economics/" title="星舰经济性实验室：成本结构、燃料账本与复用计算器">经济性分析 ↗</a><span class="badge">概念任务 · 两级塔架捕获</span><button id="resetView">重置视角</button><button id="fullscreen">全屏 ↗</button></div></header><main id="viewport"><div id="space"></div><canvas id="overlay"></canvas><div class="caption"><div class="eyebrow">MISSION 01 / GLOBAL FLIGHT OVERVIEW</div><h2>从地面，到轨道，再回家</h2><p>太空俯瞰 · 双飞行器同屏 · 地球无云层</p><div class="legend"><span><i></i>星舰 Ship</span><span><i class="booster"></i>助推器 Booster</span><span><i class="planned"></i>计划路径</span></div></div><div id="fallbackNotice">WebGL 不可用 · 已切换二维教学视图</div><aside class="telemetry"><div class="label">MISSION ELAPSED / 模拟任务时间</div><div class="time" id="clock">T+ 00:00:00</div><div class="numbers"><div><div class="label">星舰高度</div><div class="number"><span id="alt">0</span> <small>km</small></div></div><div><div class="label">地面相对水平速度</div><div class="number"><span id="vel">0.00</span> <small>km/s</small></div></div></div><div class="bar"><i id="speedbar" style="width:0"></i></div><div id="boosterState">SUPER HEAVY · 与星舰连接</div></aside><section class="detail"><div class="detail-head"><b id="detailTitle">发射塔 · 局部放大</b><span>局部示意 / 非同一比例</span></div><canvas id="detailCanvas"></canvas><div class="detail-foot" id="detailFoot">塔架、箭体与捕获臂的关系</div></section><section class="teaching"><div class="kicker" id="lessonKicker">01 / LIFTOFF</div><h3 id="lessonTitle">起飞：先离开稠密大气</h3><p id="lessonBody"></p><div class="hint">点击或拖动轨迹轴定位并播放</div></section><div id="toast" class="toast" role="status" aria-live="polite"></div><div class="viewhint">拖动地球调整空间视角 · 箭体 / 高度放大，保留全程总览</div></main><footer><div class="controlrow"><button id="play">▶ 播放</button><button id="reset">↺ 重来</button><select id="speed" aria-label="播放速度"><option value="0.5">0.5× 慢放</option><option value="1" selected>1× 教学</option><option value="2">2× 快进</option><option value="4">4× 快进</option></select><span id="progressText">0%</span></div><nav class="timeline" id="timeline" aria-label="任务里程碑"></nav><div class="notes"><span>概念性成功任务，非历史航次复现 · 同源轨迹/姿态 · 发射与回收慢放 · 轨道高度视觉放大约 8 倍</span><button id="about">教学假设 / 来源 / MIT 许可 ↗</button></div></footer><dialog id="aboutDialog"><button class="close" id="closeDialog">关闭</button><h2>双视角 · 同一条任务时间轴</h2><p>V7 可随时切换太空总览与满画幅近景；切换不会改变进度或播放状态。时间轴只改变任务时刻与选中飞行器，始终保留当前视图。总览可自动拉近起飞与回收、拉远轨道段；关闭自动缩放后，拖动调整角度、滚轮调整远近，播放和定位均保持手动构图。重来会回到起飞并恢复自动镜头。自动导演在分离后短暂跟随助推器返回，之后切回星舰，也可手动指定目标。近景箭体采用统一米制比例：Starship V3 星舰约 52 m、Super Heavy 约 72 m、直径 9 m、组合约 124 m。塔架高度 150 m 是场景示意值，不是官方精确尺寸。</p><p>外形参考已试飞 Starship V3：4 片襟翼、3 片栅格翼、33 台助推器发动机和 6 台星舰发动机（3 海平面 + 3 真空），开放三角热分离环随助推器保留。黑瓦/银钢分区、翼形、三片栅格翼约 90/90/180° 布置等细节按官方照片近似，非工程模型。无着陆腿、客舱窗或新增发动机。照片仅供建模参考，未内嵌。</p><p>尺寸与外形来源：<a href="https://new.spacex.com/vehicles/starship" target="_blank" rel="noopener">SpaceX Starship 尺寸</a> · <a href="https://www.spacex.com/updates#starship-v3" target="_blank" rel="noopener">Starship V3 官方说明</a> · <a href="https://www.spacex.com/launches/starship-flight-13" target="_blank" rel="noopener">Flight 13 / 四襟翼</a> · <a href="https://x.com/SpaceX/status/2056946171386462451" target="_blank" rel="noopener">官方外形照片</a></p><p>本模型将起飞、热分离、助推器返回捕获、星舰入轨、载荷部署、离轨再入与星舰塔架捕获组合成一次未来概念任务。两级捕获是本演示的设定，不代表某次历史任务已完整实现。</p><p>轨道高度约 300 km；轨道段约每 90 分钟绕地一圈。地球按任务时间自转；返回目标随地球移动。近景的地面设施与相机观察点是教学场景，不代表真实观众位置。轨道倾角、精确地理位置、气动力、轨道面交会、热防护和捕获制导都被简化，不能用于工程设计。本模拟使用连续速度的同一条位置曲线，正常上升姿态对齐忽略风的空气相对速度。近景辅助线在当前地固参考系中重投影；太空示意高度放大8倍，姿态相应按视觉比例调整。返程逆推、离轨、再入大攻角与末段翻转采用单独姿态模式。捕获后由肩部承力点落在臂梁上，臂架同步下降至发射台后卸载松臂，此步骤有实飞依据；之后用明确转场省略地面转运。未来V3完整周转流程尚未公布，运输支架位置与时间仅为情景示意。载荷以Starlink V3窄侧口平板逐颗释放为例，仅展示3颗；不表示真实装载数量、精确机构或时间，未演示太阳翼立即展开。主视图水平速度以地面为参考；轨道教学文字中的约 7.7 km/s 以地心惯性系为参考。主视图高度放大约 8 倍，箭体与载荷大幅放大；捕获细节使用独立比例。喷流采用轻量三维体积示意：亮核连接喷口，高空低压时外扩并透明衰减，外观不表示精确温度或推力。遥测为教学插值，不是实际飞行数据。</p><p>核心概念：入轨需要足够大的水平速度。Max Q 是动压最大，而非速度最大；热分离表示上面级发动机先点火再分离；减速离轨后，稠密大气承担大部分减速，再执行翻转和着陆点火。</p><p>动作参考：<a href="https://www.spacex.com/launches/starship-flight-14" target="_blank" rel="noopener">Flight 14 官方回放</a> · <a href="https://x.com/Starlink/status/2107486879935545743" target="_blank" rel="noopener">Starlink V3 部署后画面</a> · <a href="https://www.spacex.com/vehicles/starship/assets/media/Starbase%20Overview.pdf" target="_blank" rel="noopener">SpaceX 塔架与落台说明</a>。上述画面提供动作结构参考，本演示的时刻、数量和转运转场均为教学安排。</p><p>资料：<a href="https://www.spacex.com/updates/reusability" target="_blank" rel="noopener">SpaceX 官方更新</a> · <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure-2/" target="_blank" rel="noopener">NASA 动压解释</a> · <a href="https://github.com/chenhunghan/starship-first-orbital-fight" target="_blank" rel="noopener">MIT 开源参考</a></p><p>技术复用：Three.js r160（MIT），以及 Hung-Han (Henry) Chen 项目的 atmosphere() 标准大气近似。未复用其任务脚本、云层、模型或音效。地形、局部图与任务场景均为程序化绘制，文件内嵌资源，可离线使用。</p><details><summary>开源许可全文</summary><pre id="licenses">The MIT License
+body.closeMode #globalAuto{display:none} #globalAuto{font-size:10px;padding:7px} </style></head><body><header><h1>星舰任务实验室<span>STARSHIP MISSION LAB</span></h1><div class="head-right"><a href="economics/" title="星舰经济性实验室：成本结构、燃料账本与复用计算器">经济性分析 ↗</a><span class="badge">概念任务 · 两级塔架捕获</span><button id="resetView">重置视角</button><button id="fullscreen">全屏 ↗</button></div></header><main id="viewport"><div id="space"></div><canvas id="overlay"></canvas><div class="caption"><div class="eyebrow">MISSION 01 / GLOBAL FLIGHT OVERVIEW</div><h2>从地面，到轨道，再回家</h2><p>太空俯瞰 · 双飞行器同屏 · 地球无云层</p><div class="legend"><span><i></i>星舰 Ship</span><span><i class="booster"></i>助推器 Booster</span><span><i class="planned"></i>计划路径</span></div></div><div id="fallbackNotice">WebGL 不可用 · 已切换二维教学视图</div><aside class="telemetry"><div class="label">MISSION ELAPSED / 模拟任务时间</div><div class="time" id="clock">T+ 00:00:00</div><div class="numbers"><div><div class="label">星舰高度</div><div class="number"><span id="alt">0</span> <small>km</small></div></div><div><div class="label">地面相对水平速度</div><div class="number"><span id="vel">0.00</span> <small>km/s</small></div></div></div><div class="bar"><i id="speedbar" style="width:0"></i></div><div id="boosterState">SUPER HEAVY · 与星舰连接</div></aside><section class="detail"><div class="detail-head"><b id="detailTitle">发射塔 · 局部放大</b><span>局部示意 / 非同一比例</span></div><canvas id="detailCanvas"></canvas><div class="detail-foot" id="detailFoot">塔架、箭体与捕获臂的关系</div></section><section class="teaching"><div class="kicker" id="lessonKicker">01 / LIFTOFF</div><h3 id="lessonTitle">起飞：先离开稠密大气</h3><p id="lessonBody"></p><div class="hint">点击或拖动轨迹轴定位并播放</div></section><div id="toast" class="toast" role="status" aria-live="polite"></div><div class="viewhint">拖动地球调整空间视角 · 箭体 / 高度放大，保留全程总览</div></main>
+<section class="adVideo2" id="adVideo_starship">
+<style>
+.adVideo2{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
+.adVideo2 *{box-sizing:border-box}
+.adVideo2 .v2head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adVideo2 .v2head b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
+.adVideo2 .v2head span{font-size:11.5px;color:var(--muted,#647770)}
+.adVideo2 .v2layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px;align-items:start}
+.adVideo2 .v2mainBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVideo2 .v2mainBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVideo2 .v2mainBox:hover img{transform:scale(1.02)}
+.adVideo2 .v2mainBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVideo2 .v2play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVideo2 .v2mainBox:hover .v2play{transform:translate(-50%,-50%) scale(1.08)}
+.adVideo2 .v2mainBox.playing .v2play{display:none}
+.adVideo2 .v2side{display:flex;flex-direction:column;gap:10px}
+.adVideo2 .v2desc{font-size:12.5px;color:#465e59;line-height:1.8;margin:0}
+.adVideo2 .v2altBtn{appearance:none;border:1px solid #007d7b;background:#e8f2ee;color:#006360;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s}
+.adVideo2 .v2altBtn:hover{background:#d5e9e0}
+.adVideo2 .v2altBtn .arw{font-size:16px}
+.adVideo2 .v2credit{font-size:11px;color:var(--muted,#647770);line-height:1.75;margin:0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVideo2 .v2credit b{color:var(--teal,#007d7b)}
+.adVideo2 .v2credit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.adModal{position:fixed;inset:0;z-index:99999;background:rgba(10,20,20,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.adModal.open{display:flex}
+.adModal .adModalCard{background:var(--paper,#fff);border:1px solid var(--line,#d5dfd5);border-radius:14px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.adModal .adModalTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#d5dfd5);position:sticky;top:0;background:var(--paper,#fff)}
+.adModal .adModalTop b{font-size:14px;color:var(--ink,#183e3b)}
+.adModal .adModalClose{appearance:none;border:1px solid var(--line,#d5dfd5);background:#f1f4ef;color:#183e3b;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.adModal .adModalBody{padding:16px 18px}
+.adModal .adAlt{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line,#d5dfd5)}
+.adModal .adAlt:last-child{border-bottom:0}
+.adModal .adAltVid{position:relative;flex:0 0 240px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adModal .adAltVid img{width:100%;height:100%;object-fit:cover;display:block}
+.adModal .adAltVid video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adModal .adAltVid .miniPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.adModal .adAltVid.playing .miniPlay{display:none}
+.adModal .adAltInfo{flex:1;min-width:0}
+.adModal .adAltInfo h5{font-size:12.5px;margin:0 0 5px;color:var(--ink,#183e3b);line-height:1.5}
+.adModal .adAltInfo p{font-size:11px;color:var(--muted,#647770);line-height:1.7;margin:0 0 5px}
+.adModal .adAltInfo a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf;font-size:11px}
+@media(max-width:900px){.adVideo2 .v2layout{grid-template-columns:1fr}.adModal .adAlt{flex-direction:column}.adModal .adAltVid{flex:0 0 auto;width:100%}}
+</style>
+  <div class="v2head"><b>视频 · 星舰任务实验室</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+  <div class="v2layout">
+    <div class="v2mainBox" data-src="https://aegisdelve.com/videos/b2-starship-main.mp4" data-poster="https://aegisdelve.com/videos/b2-starship-main-poster.jpg" role="button" tabindex="0" aria-label="点击播放主视频">
+      <img src="https://aegisdelve.com/videos/b2-starship-main-poster.jpg" alt="视频封面：星舰任务实验室">
+      <div class="v2play">▶</div>
+    </div>
+    <div class="v2side">
+      <p class="v2desc">逐阶段任务剖面动画：起飞、入轨、Starlink 部署、再入与塔架捕获，对应页面时间轴。</p>
+      <button class="v2altBtn" type="button"><span>▶ 看其他备选视频（2 支）</span><span class="arw">›</span></button>
+      <p class="v2credit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>VideoFromSpace / Space.com（素材署名 SpaceX）（商业媒体二次编辑 · 素材 SpaceX）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=mnlTgYM7E3k" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=mnlTgYM7E3k</a>。特别感谢原作者对知识的公开分享。</p>
+    </div>
+  </div>
+</section>
+<div class="adModal" id="adModal_starship" role="dialog" aria-modal="true" aria-label="备选视频">
+  <div class="adModalCard">
+    <div class="adModalTop"><b>备选视频 · 星舰任务实验室（点击播放）</b><button class="adModalClose" aria-label="关闭">×</button></div>
+    <div class="adModalBody">
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-starship-alt1.mp4" data-poster="https://aegisdelve.com/videos/b2-starship-alt1-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b2-starship-alt1-poster.jpg" alt="封面：SpaceX Interplanetary Transport System">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>SpaceX Interplanetary Transport System</h5>
+    <p>星际运输系统官方概念动画：发射、助推器塔架回收、在轨加注与火星转移（2016 概念构型）。</p>
+    <p>来源：SpaceX 官方频道（厂商官方）</p>
+    <a href="https://www.youtube.com/watch?v=0qo78R_yYFA" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-starship-alt2.mp4" data-poster="https://aegisdelve.com/videos/b2-starship-alt2-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b2-starship-alt2-poster.jpg" alt="封面：SpaceX Starship Orbital Refueling">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>SpaceX Starship Orbital Refueling</h5>
+    <p>在轨对接与甲烷/液氧转移 3D 动画，对应页面「在轨加注」剖面。</p>
+    <p>来源：Evan Karen（个人 3D 动画创作者）</p>
+    <a href="https://www.youtube.com/watch?v=Srlr54ud3u4" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <p style="font-size:11px;color:#647770;line-height:1.7;margin:12px 0 0">以上视频均为引用，版权与原作者所有，仅作学习交流展示。点标题下方可打开原视频页面查看完整信息与署名。</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var sec=document.getElementById('adVideo_starship');
+  if(!sec) return;
+  function bindPlay(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  }
+  bindPlay(sec.querySelector('.v2mainBox'));
+  var modal=document.getElementById('adModal_starship');
+  var btn=sec.querySelector('.v2altBtn');
+  var close=modal.querySelector('.adModalClose');
+  if(btn) btn.addEventListener('click',function(){modal.classList.add('open');document.body.style.overflow='hidden';});
+  function shut(){modal.classList.remove('open');document.body.style.overflow='';}
+  if(close) close.addEventListener('click',shut);
+  modal.addEventListener('click',function(e){if(e.target===modal) shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) shut();});
+  modal.querySelectorAll('.adAltVid').forEach(bindPlay);
+})();
+</script>
+
+
+
+
+<footer><div class="controlrow"><button id="play">▶ 播放</button><button id="reset">↺ 重来</button><select id="speed" aria-label="播放速度"><option value="0.5">0.5× 慢放</option><option value="1" selected>1× 教学</option><option value="2">2× 快进</option><option value="4">4× 快进</option></select><span id="progressText">0%</span></div><nav class="timeline" id="timeline" aria-label="任务里程碑"></nav><div class="notes"><span>概念性成功任务，非历史航次复现 · 同源轨迹/姿态 · 发射与回收慢放 · 轨道高度视觉放大约 8 倍</span><button id="about">教学假设 / 来源 / MIT 许可 ↗</button></div></footer><dialog id="aboutDialog"><button class="close" id="closeDialog">关闭</button><h2>双视角 · 同一条任务时间轴</h2><p>V7 可随时切换太空总览与满画幅近景；切换不会改变进度或播放状态。时间轴只改变任务时刻与选中飞行器，始终保留当前视图。总览可自动拉近起飞与回收、拉远轨道段；关闭自动缩放后，拖动调整角度、滚轮调整远近，播放和定位均保持手动构图。重来会回到起飞并恢复自动镜头。自动导演在分离后短暂跟随助推器返回，之后切回星舰，也可手动指定目标。近景箭体采用统一米制比例：Starship V3 星舰约 52 m、Super Heavy 约 72 m、直径 9 m、组合约 124 m。塔架高度 150 m 是场景示意值，不是官方精确尺寸。</p><p>外形参考已试飞 Starship V3：4 片襟翼、3 片栅格翼、33 台助推器发动机和 6 台星舰发动机（3 海平面 + 3 真空），开放三角热分离环随助推器保留。黑瓦/银钢分区、翼形、三片栅格翼约 90/90/180° 布置等细节按官方照片近似，非工程模型。无着陆腿、客舱窗或新增发动机。照片仅供建模参考，未内嵌。</p><p>尺寸与外形来源：<a href="https://new.spacex.com/vehicles/starship" target="_blank" rel="noopener">SpaceX Starship 尺寸</a> · <a href="https://www.spacex.com/updates#starship-v3" target="_blank" rel="noopener">Starship V3 官方说明</a> · <a href="https://www.spacex.com/launches/starship-flight-13" target="_blank" rel="noopener">Flight 13 / 四襟翼</a> · <a href="https://x.com/SpaceX/status/2056946171386462451" target="_blank" rel="noopener">官方外形照片</a></p><p>本模型将起飞、热分离、助推器返回捕获、星舰入轨、载荷部署、离轨再入与星舰塔架捕获组合成一次未来概念任务。两级捕获是本演示的设定，不代表某次历史任务已完整实现。</p><p>轨道高度约 300 km；轨道段约每 90 分钟绕地一圈。地球按任务时间自转；返回目标随地球移动。近景的地面设施与相机观察点是教学场景，不代表真实观众位置。轨道倾角、精确地理位置、气动力、轨道面交会、热防护和捕获制导都被简化，不能用于工程设计。本模拟使用连续速度的同一条位置曲线，正常上升姿态对齐忽略风的空气相对速度。近景辅助线在当前地固参考系中重投影；太空示意高度放大8倍，姿态相应按视觉比例调整。返程逆推、离轨、再入大攻角与末段翻转采用单独姿态模式。捕获后由肩部承力点落在臂梁上，臂架同步下降至发射台后卸载松臂，此步骤有实飞依据；之后用明确转场省略地面转运。未来V3完整周转流程尚未公布，运输支架位置与时间仅为情景示意。载荷以Starlink V3窄侧口平板逐颗释放为例，仅展示3颗；不表示真实装载数量、精确机构或时间，未演示太阳翼立即展开。主视图水平速度以地面为参考；轨道教学文字中的约 7.7 km/s 以地心惯性系为参考。主视图高度放大约 8 倍，箭体与载荷大幅放大；捕获细节使用独立比例。喷流采用轻量三维体积示意：亮核连接喷口，高空低压时外扩并透明衰减，外观不表示精确温度或推力。遥测为教学插值，不是实际飞行数据。</p><p>核心概念：入轨需要足够大的水平速度。Max Q 是动压最大，而非速度最大；热分离表示上面级发动机先点火再分离；减速离轨后，稠密大气承担大部分减速，再执行翻转和着陆点火。</p><p>动作参考：<a href="https://www.spacex.com/launches/starship-flight-14" target="_blank" rel="noopener">Flight 14 官方回放</a> · <a href="https://x.com/Starlink/status/2107486879935545743" target="_blank" rel="noopener">Starlink V3 部署后画面</a> · <a href="https://www.spacex.com/vehicles/starship/assets/media/Starbase%20Overview.pdf" target="_blank" rel="noopener">SpaceX 塔架与落台说明</a>。上述画面提供动作结构参考，本演示的时刻、数量和转运转场均为教学安排。</p><p>资料：<a href="https://www.spacex.com/updates/reusability" target="_blank" rel="noopener">SpaceX 官方更新</a> · <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure-2/" target="_blank" rel="noopener">NASA 动压解释</a> · <a href="https://github.com/chenhunghan/starship-first-orbital-fight" target="_blank" rel="noopener">MIT 开源参考</a></p><p>技术复用：Three.js r160（MIT），以及 Hung-Han (Henry) Chen 项目的 atmosphere() 标准大气近似。未复用其任务脚本、云层、模型或音效。地形、局部图与任务场景均为程序化绘制，文件内嵌资源，可离线使用。</p><details><summary>开源许可全文</summary><pre id="licenses">The MIT License
 
 Copyright © 2010-2023 three.js authors
 

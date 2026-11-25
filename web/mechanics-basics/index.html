@@ -74,7 +74,129 @@ footer{max-width:1700px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
   <div class="grid4" id="exp-grid" style="margin-top:14px"></div>
   <section class="panel" style="margin-top:14px"><h2>资料来源与边界</h2><ul><li>机构运动简图的图形符号依据<a href="https://std.samr.gov.cn/gb/search/gbDetailed?mode=p&amp;id=tXKXKyOkC%2BI%3D" target="_blank" rel="noopener noreferrer">GB/T 4460-2013《机械制图 机构运动简图用图形符号》</a>（现行，2025-12-08 复审继续有效，全部代替 GB/T 4460-1984）；剖面线机架、空心圆转动副、双线移动副导路、转向弧箭头与构件编号均按该标准绘制，动图下方「绘图标准速查」逐条对照。官方平台偶有维护，备用查询见<a href="https://cssn.net.cn/cssn/productDetail/2f7acd940e108edb2d64d8ee19003810" target="_blank" rel="noopener noreferrer">中国标准服务网</a>。</li><li>理论力学术语与约束分类：超星《工程力学-静力学》课程资料；机构选型参考<a href="https://mechanics-animation-site.xyz/" target="_blank" rel="noopener noreferrer">力拔·理力创见</a>与<a href="https://web.tnu.edu.tw/me/study/moodle/tutor/mech/ani/index.html" target="_blank" rel="noopener noreferrer">台南大学机构学动画目录</a>。</li><li>物理仿真思路参考<a href="https://www.myphysicslab.com/" target="_blank" rel="noopener noreferrer">myPhysicsLab</a>；实验项目与目的参考同济大学力学实验中心、武汉大学力学实验教学中心、烟台大学工程力学虚拟仿真中心、信阳师范大学《材料力学实验》教学大纲。</li><li>计算器组织方式参考<a href="https://elysiatools.com/zh/tags/mechanics-of-materials" target="_blank" rel="noopener noreferrer">Elysia Tools</a>、Chenguangwu 工程计算工具与<a href="https://novasolver.jp/en/tools/statics-2d.html" target="_blank" rel="noopener noreferrer">NovaSolver 静力学求解器</a>。更多可点击资源见顶部「参考资源」标签。</li></ul><div class="notice">所有示意图为矢量重绘的教学简化图，不直接引用网络图片；公式与数值只用于建立概念，不能用于选材、验收或结构设计。</div></section>
 </section>
-</main><footer>力学基础图鉴 · v1.6 · 2026　/　按 GB/T 4460-2013 运动简图符号绘制 · 把公式、机构与实验放在同一张桌面上</footer>
+</main>
+<section class="adVideo2" id="adVideo_mechanics-basics">
+<style>
+.adVideo2{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
+.adVideo2 *{box-sizing:border-box}
+.adVideo2 .v2head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adVideo2 .v2head b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
+.adVideo2 .v2head span{font-size:11.5px;color:var(--muted,#647770)}
+.adVideo2 .v2layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px;align-items:start}
+.adVideo2 .v2mainBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVideo2 .v2mainBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVideo2 .v2mainBox:hover img{transform:scale(1.02)}
+.adVideo2 .v2mainBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVideo2 .v2play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVideo2 .v2mainBox:hover .v2play{transform:translate(-50%,-50%) scale(1.08)}
+.adVideo2 .v2mainBox.playing .v2play{display:none}
+.adVideo2 .v2side{display:flex;flex-direction:column;gap:10px}
+.adVideo2 .v2desc{font-size:12.5px;color:#465e59;line-height:1.8;margin:0}
+.adVideo2 .v2altBtn{appearance:none;border:1px solid #007d7b;background:#e8f2ee;color:#006360;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s}
+.adVideo2 .v2altBtn:hover{background:#d5e9e0}
+.adVideo2 .v2altBtn .arw{font-size:16px}
+.adVideo2 .v2credit{font-size:11px;color:var(--muted,#647770);line-height:1.75;margin:0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVideo2 .v2credit b{color:var(--teal,#007d7b)}
+.adVideo2 .v2credit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.adModal{position:fixed;inset:0;z-index:99999;background:rgba(10,20,20,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.adModal.open{display:flex}
+.adModal .adModalCard{background:var(--paper,#fff);border:1px solid var(--line,#d5dfd5);border-radius:14px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.adModal .adModalTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#d5dfd5);position:sticky;top:0;background:var(--paper,#fff)}
+.adModal .adModalTop b{font-size:14px;color:var(--ink,#183e3b)}
+.adModal .adModalClose{appearance:none;border:1px solid var(--line,#d5dfd5);background:#f1f4ef;color:#183e3b;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.adModal .adModalBody{padding:16px 18px}
+.adModal .adAlt{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line,#d5dfd5)}
+.adModal .adAlt:last-child{border-bottom:0}
+.adModal .adAltVid{position:relative;flex:0 0 240px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adModal .adAltVid img{width:100%;height:100%;object-fit:cover;display:block}
+.adModal .adAltVid video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adModal .adAltVid .miniPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.adModal .adAltVid.playing .miniPlay{display:none}
+.adModal .adAltInfo{flex:1;min-width:0}
+.adModal .adAltInfo h5{font-size:12.5px;margin:0 0 5px;color:var(--ink,#183e3b);line-height:1.5}
+.adModal .adAltInfo p{font-size:11px;color:var(--muted,#647770);line-height:1.7;margin:0 0 5px}
+.adModal .adAltInfo a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf;font-size:11px}
+@media(max-width:900px){.adVideo2 .v2layout{grid-template-columns:1fr}.adModal .adAlt{flex-direction:column}.adModal .adAltVid{flex:0 0 auto;width:100%}}
+</style>
+  <div class="v2head"><b>视频 · 力与材料的语言 · 力学基础</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+  <div class="v2layout">
+    <div class="v2mainBox" data-src="https://aegisdelve.com/videos/b2-mechanics-basics-main.mp4" data-poster="https://aegisdelve.com/videos/b2-mechanics-basics-main-poster.jpg" role="button" tabindex="0" aria-label="点击播放主视频">
+      <img src="https://aegisdelve.com/videos/b2-mechanics-basics-main-poster.jpg" alt="视频封面：力与材料的语言 · 力学基础">
+      <div class="v2play">▶</div>
+    </div>
+    <div class="v2side">
+      <p class="v2desc">用拉伸试验完整推导应力应变曲线，直击页面「经典实验图鉴」。</p>
+      <button class="v2altBtn" type="button"><span>▶ 看其他备选视频（2 支）</span><span class="arw">›</span></button>
+      <p class="v2credit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>technoworks（个人教育频道）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=RY9X_O8is-k" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=RY9X_O8is-k</a>。特别感谢原作者对知识的公开分享。</p>
+    </div>
+  </div>
+</section>
+<div class="adModal" id="adModal_mechanics-basics" role="dialog" aria-modal="true" aria-label="备选视频">
+  <div class="adModalCard">
+    <div class="adModalTop"><b>备选视频 · 力与材料的语言 · 力学基础（点击播放）</b><button class="adModalClose" aria-label="关闭">×</button></div>
+    <div class="adModalBody">
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-mechanics-basics-alt1.mp4" data-poster="https://aegisdelve.com/videos/b2-mechanics-basics-alt1-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b2-mechanics-basics-alt1-poster.jpg" alt="封面：Stress vs Strain: Mechanical Engineering Made Simple!">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>Stress vs Strain: Mechanical Engineering Made Simple!</h5>
+    <p>用日常例子讲应力、应变与材料受力，覆盖「力与材料的语言」主线。</p>
+    <p>来源：CADMech（个人教育频道）</p>
+    <a href="https://www.youtube.com/watch?v=GogQaJJX4mY" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-mechanics-basics-alt2.mp4" data-poster="https://aegisdelve.com/videos/b2-mechanics-basics-alt2-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b2-mechanics-basics-alt2-poster.jpg" alt="封面：Stress, Strain &amp; Elasticity (Hooke's Law + Modulus)">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>Stress, Strain &amp; Elasticity (Hooke's Law + Modulus)</h5>
+    <p>火柴人风格动画讲应力/应变/弹性与胡克定律，轻快好读。</p>
+    <p>来源：Stick Mechanics（个人动画频道）</p>
+    <a href="https://www.youtube.com/watch?v=5XVg2VbQp8o" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <p style="font-size:11px;color:#647770;line-height:1.7;margin:12px 0 0">以上视频均为引用，版权与原作者所有，仅作学习交流展示。点标题下方可打开原视频页面查看完整信息与署名。</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var sec=document.getElementById('adVideo_mechanics-basics');
+  if(!sec) return;
+  function bindPlay(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  }
+  bindPlay(sec.querySelector('.v2mainBox'));
+  var modal=document.getElementById('adModal_mechanics-basics');
+  var btn=sec.querySelector('.v2altBtn');
+  var close=modal.querySelector('.adModalClose');
+  if(btn) btn.addEventListener('click',function(){modal.classList.add('open');document.body.style.overflow='hidden';});
+  function shut(){modal.classList.remove('open');document.body.style.overflow='';}
+  if(close) close.addEventListener('click',shut);
+  modal.addEventListener('click',function(e){if(e.target===modal) shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) shut();});
+  modal.querySelectorAll('.adAltVid').forEach(bindPlay);
+})();
+</script>
+
+
+
+
+<footer>力学基础图鉴 · v1.6 · 2026　/　按 GB/T 4460-2013 运动简图符号绘制 · 把公式、机构与实验放在同一张桌面上</footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a><div id="toast" aria-live="polite"></div>
 <script>
 'use strict';
