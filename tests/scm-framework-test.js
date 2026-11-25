@@ -73,11 +73,24 @@ ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById(
 /* SCOR DS 英文全称：首屏、术语表、深度解读出处 */
 const SCOR_FULL='Supply Chain Operations Reference Digital Standard';
 ok(d.querySelector('.hero .sub').textContent.includes('SCOR DS（'+SCOR_FULL+'）'),'首屏首次出现 SCOR DS 已补官方英文全称');
-const abbrevTable=[].slice.call(d.querySelectorAll('#terms .rt')).pop();
-const scordsRow=[].slice.call(abbrevTable.querySelectorAll('tbody tr')).filter(r=>r.cells[0].textContent.trim()==='SCOR DS')[0];
+const scordsRow=[].slice.call(d.querySelectorAll('#terms .rt tbody tr')).filter(r=>r.cells[0]&&r.cells[0].textContent.trim()==='SCOR DS')[0];
 ok(!!scordsRow&&scordsRow.cells[1].textContent.trim()===SCOR_FULL,'缩写术语表补 SCOR DS 官方英文全称');
 ok(!!scordsRow&&scordsRow.cells[2].textContent.trim()==='供应链运营参考数字化标准','缩写术语表补 SCOR DS 标准中文');
 ok(d.getElementById('deepdive').textContent.includes('The purpose and structure of the Supply Chain Operations Reference Digital Standard (SCOR DS) framework.'),'深度解读附 ASCM 官网原句');
+
+/* 名词深度解读第五节：全球供应链权威组织速查（国际 7 + 国内 5） */
+const deep=d.getElementById('deepdive'),deepTxt=deep.textContent;
+ok(deepTxt.includes('五、全球供应链权威组织速查'),'深度解读新增第五节「全球供应链权威组织速查」');
+const orgTable=[].slice.call(deep.querySelectorAll('table.rt')).pop();
+ok(!!orgTable,'第五节含权威组织速查表');
+const orgRows=orgTable?[].slice.call(orgTable.querySelectorAll('tbody tr')):[];
+ok(orgRows.length===14,'组织表 2 个分组行 + 12 家组织，实际 '+orgRows.length);
+ok(deepTxt.includes('国际组织 · 7 家')&&deepTxt.includes('中国组织 · 5 家'),'分组标题标出 7 家国际 + 5 家国内');
+['ISO 国际标准化组织','ITU 国际电信联盟','GS1','ASCM','CSCMP','WCO 世界海关组织','UN/CEFACT（UNECE）','市场监管总局 / 国家标准委（SAMR/SAC）','中国物流与采购联合会 CFLP','中国物品编码中心（GS1 China）','SAC/TC 573 现代供应链标准工作组','中国标准化研究院 / SAC/TC 151'].forEach(n=>ok(deepTxt.includes(n),'组织表含 '+n));
+ok(deepTxt.includes('ISO/IEC 19987:2024')&&deepTxt.includes('ITU-T Y.4910'),'表内标准带可核验编号');
+ok(deepTxt.includes('国际秘书处设在中国国家标准委（SAC）')&&deepTxt.includes('国内技术对口'),'ISO/TC 344 秘书处口径正确（SAC 国际 / 中物联国内对口）');
+ok(deepTxt.includes('没有一个统一的「全国供应链管理标准化技术委员会」'),'纠正「全国统一供应链标委会」误传');
+ok(!deepTxt.includes('GB/T 24420-2026'),'未写入未核实的 GB/T 24420-2026');
 
 /* 首页挂载 */
 console.log('== 首页挂载 ==');
