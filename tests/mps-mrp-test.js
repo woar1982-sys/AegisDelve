@@ -154,13 +154,13 @@ const om=hd.documentElement.textContent.match(/supply:\[([^\]]+)\]/);
 ok(!!om&&om[1].indexOf("'w25'")>=0,'顺序引擎 supply 数组含 w25：'+(om&&om[1]));
 const order=om&&om[1].split(',').map(s=>s.trim().replace(/'/g,''));
 if(order){
- const expect=['w24','w30','w25','w28','w26','w27','w29','w21','w12','w20'];
+ const expect=['w24','w30','w25','w28','w26','w31','w27','w29','w21','w12','w20'];
  ok(order.join(',')===expect.join(','),'供应链顺序为总纲→战略→计划→订单→物流→包装→风险→参考资料：'+order.join(','));
 }
 const works=[].slice.call(hd.querySelectorAll('.work[data-cat=supply]'));
 ok(works.length===supplyCount,'供应链卡片数与分类计数一致，实际 '+works.length);
 ok(works[2]===card||works[2].getAttribute('data-w')==='w25','w25 在 DOM 中排第三位（总纲、战略之后）');
-ok(works.map(w=>w.getAttribute('data-w')).join(',')==='w24,w30,w25,w28,w26,w27,w29,w21,w12,w20','DOM 顺序与逻辑顺序一致，参考资料三页置底');
+ok(works.map(w=>w.getAttribute('data-w')).join(',')==='w24,w30,w25,w28,w26,w31,w27,w29,w21,w12,w20','DOM 顺序与逻辑顺序一致，参考资料三页置底');
 
 console.log('\n通过 '+pass+' 项，失败 '+fail+' 项');
 process.exit(fail?1:0);

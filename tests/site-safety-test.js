@@ -18,7 +18,7 @@ const pages=walk(path.join(ROOT,'web'));
 const videoPages=pages.filter(p=>fs.readFileSync(p,'utf8').includes('v.controls=true'));
 
 console.log('== 视频下载限制属性 ==');
-ok(videoPages.length===27,'含视频的页面 27 个，实际 '+videoPages.length);
+ok(videoPages.length===28,'含视频的页面 28 个，实际 '+videoPages.length);
 let missing=[];
 for(const p of videoPages){
   const s=fs.readFileSync(p,'utf8');
@@ -27,7 +27,7 @@ for(const p of videoPages){
   const hasCtx=s.includes("v.addEventListener('contextmenu',function(e){e.preventDefault();})");
   if(!(hasCl&&hasPip&&hasCtx)) missing.push(path.relative(ROOT,p));
 }
-ok(missing.length===0,'27 页齐备 controlsList/disablePictureInPicture/contextmenu'+(missing.length?'，缺:'+missing.join(','):''));
+ok(missing.length===0,videoPages.length+' 页齐备 controlsList/disablePictureInPicture/contextmenu'+(missing.length?'，缺:'+missing.join(','):''));
 ok(!fs.readFileSync(path.join(ROOT,'web/starship/economics/index.html'),'utf8').includes('v.controls=true;v.playsInline=true;v.preload=\'auto\';\n      box'),
   '样例页替换后无残留写法');
 
