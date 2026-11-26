@@ -399,6 +399,125 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     </div>
   </section>
 </main>
+
+<section class="adVideo2" id="adVideo_risk-resilience">
+<style>
+.adVideo2{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
+.adVideo2 *{box-sizing:border-box}
+.adVideo2 .v2head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.adVideo2 .v2head b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
+.adVideo2 .v2head span{font-size:11.5px;color:var(--muted,#647770)}
+.adVideo2 .v2layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px;align-items:start}
+.adVideo2 .v2mainBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVideo2 .v2mainBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVideo2 .v2mainBox:hover img{transform:scale(1.02)}
+.adVideo2 .v2mainBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVideo2 .v2play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVideo2 .v2mainBox:hover .v2play{transform:translate(-50%,-50%) scale(1.08)}
+.adVideo2 .v2mainBox.playing .v2play{display:none}
+.adVideo2 .v2side{display:flex;flex-direction:column;gap:10px}
+.adVideo2 .v2desc{font-size:12.5px;color:#465e59;line-height:1.8;margin:0}
+.adVideo2 .v2altBtn{appearance:none;border:1px solid #007d7b;background:#e8f2ee;color:#006360;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s}
+.adVideo2 .v2altBtn:hover{background:#d5e9e0}
+.adVideo2 .v2altBtn .arw{font-size:16px}
+.adVideo2 .v2credit{font-size:11px;color:var(--muted,#647770);line-height:1.75;margin:0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVideo2 .v2credit b{color:var(--teal,#007d7b)}
+.adVideo2 .v2credit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.adModal{position:fixed;inset:0;z-index:99999;background:rgba(10,20,20,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.adModal.open{display:flex}
+.adModal .adModalCard{background:var(--paper,#fff);border:1px solid var(--line,#d5dfd5);border-radius:14px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.adModal .adModalTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#d5dfd5);position:sticky;top:0;background:var(--paper,#fff)}
+.adModal .adModalTop b{font-size:14px;color:var(--ink,#183e3b)}
+.adModal .adModalClose{appearance:none;border:1px solid var(--line,#d5dfd5);background:#f1f4ef;color:#183e3b;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+.adModal .adModalBody{padding:16px 18px}
+.adModal .adAlt{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line,#d5dfd5)}
+.adModal .adAlt:last-child{border-bottom:0}
+.adModal .adAltVid{position:relative;flex:0 0 240px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adModal .adAltVid img{width:100%;height:100%;object-fit:cover;display:block}
+.adModal .adAltVid video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adModal .adAltVid .miniPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.adModal .adAltVid.playing .miniPlay{display:none}
+.adModal .adAltInfo{flex:1;min-width:0}
+.adModal .adAltInfo h5{font-size:12.5px;margin:0 0 5px;color:var(--ink,#183e3b);line-height:1.5}
+.adModal .adAltInfo p{font-size:11px;color:var(--muted,#647770);line-height:1.7;margin:0 0 5px}
+.adModal .adAltInfo a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf;font-size:11px}
+@media(max-width:900px){.adVideo2 .v2layout{grid-template-columns:1fr}.adModal .adAlt{flex-direction:column}.adModal .adAltVid{flex:0 0 auto;width:100%}}
+</style>
+  <div class="v2head"><b>视频 · 供应链风险与业务连续性</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
+  <div class="v2layout">
+    <div class="v2mainBox" data-src="https://aegisdelve.com/videos/b3-risk-resilience-main.mp4" data-poster="https://aegisdelve.com/videos/b3-risk-resilience-main-poster.jpg" role="button" tabindex="0" aria-label="点击播放主视频">
+      <img src="https://aegisdelve.com/videos/b3-risk-resilience-main-poster.jpg" alt="视频封面：供应链风险与业务连续性">
+      <div class="v2play">▶</div>
+    </div>
+    <div class="v2side">
+      <p class="v2desc">8 分钟直击「韧性」核心问题，行业媒体出品，最适合做页面开场视频。</p>
+      <button class="v2altBtn" type="button"><span>▶ 看其他备选视频（2 支）</span><span class="arw">›</span></button>
+      <p class="v2credit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>SupplyChainBrain（供应链专业媒体）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=gtiRs9pqT5k" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=gtiRs9pqT5k</a>。特别感谢原作者对知识的公开分享。</p>
+    </div>
+  </div>
+</section>
+<div class="adModal" id="adModal_risk-resilience" role="dialog" aria-modal="true" aria-label="备选视频">
+  <div class="adModalCard">
+    <div class="adModalTop"><b>备选视频 · 供应链风险与业务连续性（点击播放）</b><button class="adModalClose" aria-label="关闭">×</button></div>
+    <div class="adModalBody">
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b3-risk-resilience-alt1.mp4" data-poster="https://aegisdelve.com/videos/b3-risk-resilience-alt1-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b3-risk-resilience-alt1-poster.jpg" alt="封面：未雨绸缪？动荡与韧性势在必行">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>未雨绸缪？动荡与韧性势在必行</h5>
+    <p>ASCM 行业协会背书，讲韧性必要性，契合 SCRM/BCM 战略叙事。</p>
+    <p>来源：Association for Supply Chain Management (ASCM)（行业协会官方）</p>
+    <a href="https://www.youtube.com/watch?v=MvYnE4RfuBU" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <div class="adAlt">
+  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b3-risk-resilience-alt2.mp4" data-poster="https://aegisdelve.com/videos/b3-risk-resilience-alt2-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
+    <img src="https://aegisdelve.com/videos/b3-risk-resilience-alt2-poster.jpg" alt="封面：构建韧性：有效的供应链风险管理策略">
+    <div class="miniPlay">▶</div>
+  </div>
+  <div class="adAltInfo">
+    <h5>构建韧性：有效的供应链风险管理策略</h5>
+    <p>高校研究机构系统讲解 SCRM 策略，学术深度强，适合深度阅读区。</p>
+    <p>来源：Georgia Tech 供应链与物流研究所（高校研究机构）</p>
+    <a href="https://www.youtube.com/watch?v=_dIwKlePe0Q" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
+  </div>
+</div>
+      <p style="font-size:11px;color:#647770;line-height:1.7;margin:12px 0 0">以上视频均为引用，版权与原作者所有，仅作学习交流展示。点标题下方可打开原视频页面查看完整信息与署名。</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var sec=document.getElementById('adVideo_risk-resilience');
+  if(!sec) return;
+  function bindPlay(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  }
+  bindPlay(sec.querySelector('.v2mainBox'));
+  var modal=document.getElementById('adModal_risk-resilience');
+  var btn=sec.querySelector('.v2altBtn');
+  var close=modal.querySelector('.adModalClose');
+  if(btn) btn.addEventListener('click',function(){modal.classList.add('open');document.body.style.overflow='hidden';});
+  function shut(){modal.classList.remove('open');document.body.style.overflow='';}
+  if(close) close.addEventListener('click',shut);
+  modal.addEventListener('click',function(e){if(e.target===modal) shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) shut();});
+  modal.querySelectorAll('.adAltVid').forEach(bindPlay);
+})();
+</script>
+
 <footer>供应链管理 · 风险与业务连续性 · 2026　/　韧性不是不中断，是看得早、切得动、回得快　·　<a href="/">← 作品目录</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 
