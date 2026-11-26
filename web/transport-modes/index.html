@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>货怎么走：从厢式货车到多式联运 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/transport-modes/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
+.note b{color:var(--amber)}
+.tip{background:var(--tealbg);border-left:3px solid var(--teal);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#155e5c}
+.tip b{color:var(--teal)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.icard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.icard .tag{font:11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--teal)}
+.icard h3{font-size:16px;font-weight:500;margin:7px 0}
+.icard p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.icard b{color:var(--ink);font-weight:500}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+.cardlink{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:4px 12px;margin:6px 6px 0 0}
+.cardlink:hover{background:#cdeee5}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+/* 车型切换器 */
+.vehbar{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.vehbtn{font-size:12.5px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 13px}
+.vehbtn:hover{border-color:var(--teal);color:var(--teal)}
+.vehbtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.vehview{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:14px;align-items:start}
+.vehcanvas{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.vehcanvas svg{width:100%;height:auto;display:block}
+.vehinfo{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.vehinfo h3{font-size:17px;font-weight:500;margin:2px 0 8px}
+.vehinfo .vtag{font:11px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:var(--teal)}
+.vehinfo p{font-size:12.5px;color:var(--muted);margin:8px 0}
+.spec{display:grid;grid-template-columns:62px 1fr;gap:5px 10px;font-size:12.5px;margin:12px 0 0}
+.spec dt{color:var(--dim)}
+.spec dd{margin:0;color:var(--ink)}
+/* 对比表 */
+.tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);min-width:720px}
+table.rt th,table.rt td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr:last-child td{border-bottom:0}
+table.rt td b{color:var(--ink);font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px}
+.d5{background:#007d7b}.d4{background:#3b6d11}.d3{background:#854f0b}.d2{background:#993c1d}.d1{background:#88938a}
+/* 链路图节点 */
+.chainbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.chainbox svg{width:100%;height:auto;display:block}
+.chainbox .nd{cursor:pointer}
+.chainbox .nd:hover .nrect{stroke-width:2.5}
+.ndetail{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:10px;font-size:12.5px;color:var(--muted);min-height:58px}
+.ndetail b{color:var(--ink);font-weight:500}
+/* 选型器 */
+.calc-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+.calcpane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.calcpane h3{font-size:15px;font-weight:500;margin:0 0 10px}
+.calcpane label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.calcpane select{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.btn-primary{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important;width:100%;margin-top:14px;border:1px solid var(--teal);border-radius:8px;padding:9px}
+.resultpane{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.resultpane .route{font-size:15px;font-weight:500;color:var(--teal);margin:6px 0 12px;line-height:1.6}
+.resultpane h4{font-size:12.5px;font-weight:500;color:var(--ink);margin:14px 0 4px}
+.resultpane ul{margin:0;padding-left:20px;font-size:12.5px;color:var(--muted)}
+.resultpane li{margin:4px 0}
+.risk{background:var(--amberbg);border-left:3px solid var(--amber);padding:8px 12px;border-radius:6px;font-size:12px;color:#5b4a2c;margin-top:12px}
+@media(max-width:900px){.calc-wrap,.vehview{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav a{display:none}}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#position">定位</a>
+      <a href="#road">公路载具</a>
+      <a href="#inland">内河</a>
+      <a href="#sea">海运集装箱</a>
+      <a href="#railair">铁路航空</a>
+      <a href="#multi">多式联运</a>
+      <a href="#chooser">选型器</a>
+      <a href="#link">接站内</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kick">供应链 · 运输方式</div>
+    <h1>货怎么走：从厢式货车到<em>多式联运</em></h1>
+    <p class="sub">不是车辆图鉴，也不是运价教材。站在供应链视角回答四个问题：什么货、走什么方式、在哪换装、谁对全程负责。底层看载具，往上是要走的通道和换装节点，最上层才是把各段串起来的多式联运。</p>
+  </div>
+
+  <!-- 01 定位 -->
+  <section class="sec" id="position">
+    <div class="sec-h"><span class="no">01</span><h2>定位 · 四层看运输</h2><span class="hint">载具 → 通道 → 节点 → 组织方式，右侧选型维度贯穿全部</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">运输是 SCOR DS 里 Fulfill（履约）的物理执行段：计划决定"该发什么"，运输决定"怎么把它挪到"。把它拆成四层，才不会在多式联运那一段只剩口号。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 420" role="img" aria-label="运输方式四层骨架：载具层、通道层、节点层、组织层，右侧选型维度贯穿">
+        <rect x="0" y="0" width="1400" height="420" fill="#ffffff"/>
+        <text x="34" y="36" font-size="16" font-weight="600" fill="#183e3b">运输方式体系 · 四层骨架</text>
+        <text x="34" y="58" font-size="12" fill="#647770">从下往上：能装什么 → 走哪条道 → 在哪换手 → 谁来总负责</text>
+        <!-- 层4 组织 -->
+        <rect x="34" y="76" width="1080" height="66" rx="10" fill="#eeedfe" stroke="#534ab7"/>
+        <text x="50" y="100" font-size="12" font-weight="700" fill="#26215c">04 组织方式</text>
+        <text x="50" y="124" font-size="12" fill="#534ab7">一次委托 · 一份单证 · 一次保险 · 全程责任</text>
+        <g font-size="12" text-anchor="middle">
+          <rect x="400" y="88" width="150" height="42" rx="7" fill="#ffffff" stroke="#534ab7"/><text x="475" y="114" fill="#26215c" font-weight="600">海铁联运</text>
+          <rect x="562" y="88" width="150" height="42" rx="7" fill="#ffffff" stroke="#534ab7"/><text x="637" y="114" fill="#26215c" font-weight="600">江海联运</text>
+          <rect x="724" y="88" width="150" height="42" rx="7" fill="#ffffff" stroke="#534ab7"/><text x="799" y="114" fill="#26215c" font-weight="600">公铁联运</text>
+          <rect x="886" y="88" width="200" height="42" rx="7" fill="#ffffff" stroke="#534ab7"/><text x="986" y="114" fill="#26215c" font-weight="600">空陆 / 海空联运</text>
+        </g>
+        <!-- 层3 节点 -->
+        <rect x="34" y="152" width="1080" height="66" rx="10" fill="#faeeda" stroke="#854f0b"/>
+        <text x="50" y="176" font-size="12" font-weight="700" fill="#5b3a08">03 换装节点</text>
+        <text x="50" y="200" font-size="12" fill="#854f0b">货物换手、责任切换的地方</text>
+        <g font-size="12" text-anchor="middle">
+          <rect x="400" y="164" width="120" height="42" rx="7" fill="#ffffff" stroke="#854f0b"/><text x="460" y="190" fill="#5b3a08">场站 / 货站</text>
+          <rect x="532" y="164" width="120" height="42" rx="7" fill="#ffffff" stroke="#854f0b"/><text x="592" y="190" fill="#5b3a08">港口 / 码头</text>
+          <rect x="664" y="164" width="120" height="42" rx="7" fill="#ffffff" stroke="#854f0b"/><text x="724" y="190" fill="#5b3a08">铁路中心站</text>
+          <rect x="796" y="164" width="120" height="42" rx="7" fill="#ffffff" stroke="#854f0b"/><text x="856" y="190" fill="#5b3a08">机场货站</text>
+          <rect x="928" y="164" width="158" height="42" rx="7" fill="#ffffff" stroke="#854f0b"/><text x="1007" y="190" fill="#5b3a08">堆场 CY / 货运站 CFS</text>
+        </g>
+        <!-- 层2 通道 -->
+        <rect x="34" y="228" width="1080" height="66" rx="10" fill="#e6f1fb" stroke="#185fa5"/>
+        <text x="50" y="252" font-size="12" font-weight="700" fill="#042c53">02 通道网络</text>
+        <text x="50" y="276" font-size="12" fill="#185fa5">路网、航道、航线、铁路线与空域</text>
+        <g font-size="12" text-anchor="middle">
+          <rect x="400" y="240" width="120" height="42" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="460" y="266" fill="#042c53">公路网</text>
+          <rect x="532" y="240" width="120" height="42" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="592" y="266" fill="#042c53">内河航道</text>
+          <rect x="664" y="240" width="120" height="42" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="724" y="266" fill="#042c53">远洋航线</text>
+          <rect x="796" y="240" width="120" height="42" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="856" y="266" fill="#042c53">铁路线</text>
+          <rect x="928" y="240" width="158" height="42" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="1007" y="266" fill="#042c53">航空航线</text>
+        </g>
+        <!-- 层1 载具 -->
+        <rect x="34" y="304" width="1080" height="66" rx="10" fill="#eaf3de" stroke="#3b6d11"/>
+        <text x="50" y="328" font-size="12" font-weight="700" fill="#173404">01 载具单元</text>
+        <text x="50" y="352" font-size="12" fill="#3b6d11">真正装货的那个东西</text>
+        <g font-size="12" text-anchor="middle">
+          <rect x="400" y="316" width="120" height="42" rx="7" fill="#ffffff" stroke="#3b6d11"/><text x="460" y="342" fill="#173404">厢式 / 平板 / 罐式</text>
+          <rect x="532" y="316" width="120" height="42" rx="7" fill="#ffffff" stroke="#3b6d11"/><text x="592" y="342" fill="#173404">驳船 / 江海船</text>
+          <rect x="664" y="316" width="120" height="42" rx="7" fill="#ffffff" stroke="#3b6d11"/><text x="724" y="342" fill="#173404">集装箱 / 散货船</text>
+          <rect x="796" y="316" width="120" height="42" rx="7" fill="#ffffff" stroke="#3b6d11"/><text x="856" y="342" fill="#173404">铁路货车</text>
+          <rect x="928" y="316" width="158" height="42" rx="7" fill="#ffffff" stroke="#3b6d11"/><text x="1007" y="342" fill="#173404">腹舱 / 全货机</text>
+        </g>
+        <!-- 右侧选型维度 -->
+        <rect x="1136" y="76" width="230" height="294" rx="10" fill="#f1efe8" stroke="#5f5e5a"/>
+        <text x="1152" y="102" font-size="12" font-weight="700" fill="#3b3a37">贯穿全部：选型五维</text>
+        <g font-size="12" fill="#5f5e5a">
+          <text x="1152" y="134">① 货：什么货、什么包装</text>
+          <text x="1152" y="168">② 量：零担 / 整箱 / 大宗</text>
+          <text x="1152" y="202">③ 距：短途 / 中途 / 长途</text>
+          <text x="1152" y="236">④ 时：时效与波动容忍</text>
+          <text x="1152" y="270">⑤ 险：中断与货损暴露</text>
+        </g>
+        <line x1="1152" y1="288" x2="1350" y2="288" stroke="#d5dfd5"/>
+        <text x="1152" y="312" font-size="11" fill="#88938a">越往上，组织成本越高</text>
+        <text x="1152" y="332" font-size="11" fill="#88938a">越往下，单点效率越高</text>
+        <text x="1152" y="354" font-size="11" fill="#88938a">真正难的是层与层的交接</text>
+      </svg>
+    </div>
+    <div class="note"><b>口径提醒：</b>这里讲的是通用做法与典型区间，不引用任何企业实际运价或合同数据；数字只用于建立量级感，实际以承运方与现场条件为准。</div>
+  </section>
+
+  <!-- 02 公路载具 -->
+  <section class="sec" id="road">
+    <div class="sec-h"><span class="no">02</span><h2>公路载具谱系</h2><span class="hint">点车型切换 · 侧视示意 · 看适配货类与常见误用</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">公路是唯一能"门到门"的方式，其余方式两头都得靠它集疏。选车型的本质是把货的物理属性（尺寸、重量、温区、形态）匹配到车厢约束上。</p>
+    <div class="vehbar" id="vehbar"></div>
+    <div class="vehview">
+      <div class="vehcanvas" id="vehcanvas"></div>
+      <div class="vehinfo" id="vehinfo"></div>
+    </div>
+    <div class="tip"><b>一个常被忽略的点：</b>厢式车按"容积"计费还是按"重量"计费，取决于货是泡货还是重货。泡货把车装满但达不到核载，重货反之。装载率要同时看两个维度，只看一个就会算错成本。</div>
+  </section>
+
+  <!-- 03 内河 -->
+  <section class="sec" id="inland">
+    <div class="sec-h"><span class="no">03</span><h2>内河运输</h2><span class="hint">便宜、慢、受自然与航道条件硬约束</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">内河适合大宗、低值、不急的货物——砂石、煤炭、粮食、化工原料。单位成本极低，但航道、水位、船闸、桥梁净空决定了它不是想走就能走。</p>
+    <div class="g3">
+      <div class="icard"><div class="tag">DIV 01</div><h3>驳船队</h3><p>由拖轮顶推或拖带多条驳船，<b>运量大、单位成本低</b>，适合长江、西江等干线大宗运输；缺点是航速慢、调度刚性。</p></div>
+      <div class="icard"><div class="tag">DIV 02</div><h3>自航船</h3><p>自带动力，机动性比驳船队好，<b>适合中小批量与支线</b>；单位成本高于顶推船队，但换港灵活。</p></div>
+      <div class="icard"><div class="tag">DIV 03</div><h3>江海直达</h3><p>内河船直接出海或海船进江，<b>省掉中转换装</b>；受船型、航道等级与口岸条件限制，不是所有港口都具备。</p></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <svg class="mapsvg" viewBox="0 0 1200 250" role="img" aria-label="内河运输的四类硬约束：水位枯汛、船闸通过能力、桥梁净空、航道等级">
+        <rect x="0" y="0" width="1200" height="250" fill="#ffffff"/>
+        <text x="30" y="34" font-size="15" font-weight="600" fill="#183e3b">内河的四类硬约束：不是有河就能跑船</text>
+        <rect x="30" y="56" width="1140" height="40" fill="#e6f1fb"/>
+        <text x="46" y="82" font-size="12" fill="#042c53">航道</text>
+        <path d="M120 76 C260 64 340 92 500 76 C660 60 760 92 1140 76" stroke="#185fa5" stroke-width="2" fill="none"/>
+        <g font-size="11.5">
+          <rect x="60" y="118" width="255" height="104" rx="9" fill="#faeeda" stroke="#854f0b"/>
+          <text x="78" y="142" font-size="12.5" font-weight="600" fill="#5b3a08">① 水位枯汛</text>
+          <text x="78" y="166" fill="#854f0b">枯水减载、汛期停航</text>
+          <text x="78" y="188" fill="#854f0b">直接影响配载与船期</text>
+          <text x="78" y="210" fill="#854f0b">→ 要有备用运输方案</text>
+          <rect x="330" y="118" width="255" height="104" rx="9" fill="#faeeda" stroke="#854f0b"/>
+          <text x="348" y="142" font-size="12.5" font-weight="600" fill="#5b3a08">② 船闸通过能力</text>
+          <text x="348" y="166" fill="#854f0b">排队过闸、按序放行</text>
+          <text x="348" y="188" fill="#854f0b">闸次就是时间成本</text>
+          <text x="348" y="210" fill="#854f0b">→ 丰水季也可能堵闸</text>
+          <rect x="600" y="118" width="255" height="104" rx="9" fill="#faeeda" stroke="#854f0b"/>
+          <text x="618" y="142" font-size="12.5" font-weight="600" fill="#5b3a08">③ 桥梁净空</text>
+          <text x="618" y="166" fill="#854f0b">限高决定船型上限</text>
+          <text x="618" y="188" fill="#854f0b">高箱船过不去就绕行</text>
+          <text x="618" y="210" fill="#854f0b">→ 选型前先查净空</text>
+          <rect x="870" y="118" width="270" height="104" rx="9" fill="#faeeda" stroke="#854f0b"/>
+          <text x="888" y="142" font-size="12.5" font-weight="600" fill="#5b3a08">④ 航道等级</text>
+          <text x="888" y="166" fill="#854f0b">决定可通行吨级</text>
+          <text x="888" y="188" fill="#854f0b">上游支线常需换小船</text>
+          <text x="888" y="210" fill="#854f0b">→ 天然形成中转节点</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 04 海运集装箱 -->
+  <section class="sec" id="sea">
+    <div class="sec-h"><span class="no">04</span><h2>海运与集装箱</h2><span class="hint">箱型 · TEU · CY/CFS · 班轮与租船 · 港口节点风险</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">海运承担全球贸易绝大部分的实物量。集装箱把"杂货"变成"标准单元"，让船、场站、铁路、公路能共用一套界面——这是多式联运真正能成立的前提。</p>
+    <div class="tbl-wrap">
+      <table class="rt">
+        <thead><tr><th>箱型</th><th>大致内尺寸</th><th>典型用途</th><th>选用要点</th></tr></thead>
+        <tbody>
+          <tr><td><b>20GP</b></td><td>约 5.9 × 2.35 × 2.39 m</td><td>重货、建材、金属件</td><td>皮重轻、单箱成本较低，重货优先按 20 尺配</td></tr>
+          <tr><td><b>40GP</b></td><td>约 12.0 × 2.35 × 2.39 m</td><td>泡货、家具、家电</td><td>容积翻倍，适合按体积计费的轻货</td></tr>
+          <tr><td><b>40HC</b></td><td>约 12.0 × 2.35 × 2.69 m</td><td>高货、轻泡货</td><td>比 40GP 高约 30 cm，注意目的港内陆限高</td></tr>
+          <tr><td><b>冷藏箱</b></td><td>20 / 40 尺为主</td><td>食品、药品、化工</td><td>需插电与温控记录，全程冷链不能断链</td></tr>
+          <tr><td><b>开顶 / 框架</b></td><td>20 / 40 尺为主</td><td>超尺寸机械、设备</td><td>从顶部或侧面装载，加固与防雨单独做</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g2" style="margin-top:12px">
+      <div class="icard"><div class="tag">TERM 01</div><h3>TEU 与装载单元</h3><p>TEU = 20 英尺标准箱，是海运量的通用计量单位。40 尺箱按 2 TEU 计。<b>标准箱的意义在于界面统一</b>，船、堆场、吊具、铁路平车都按它设计。</p></div>
+      <div class="icard"><div class="tag">TERM 02</div><h3>CY 与 CFS</h3><p><b>CY（集装箱堆场）</b>交接整箱，<b>CFS（货运站）</b>交接拼箱。整箱货走 CY，拼箱货在 CFS 装箱/拆箱，责任界面和费用结构完全不同。</p></div>
+      <div class="icard"><div class="tag">TERM 03</div><h3>班轮与租船</h3><p><b>班轮</b>按固定航线船期公开揽货，适合常规货；<b>租船</b>按航次或期租谈整船，适合大宗货。前者买的是确定性，后者买的是规模与议价。</p></div>
+      <div class="icard"><div class="tag">TERM 04</div><h3>港口节点风险</h3><p>塞港、台风停作业、罢工、海关查验，都会让船期表失真。<b>关键在缓冲</b>：安全库存、备选港口、提前期余量，三样至少留一样。</p></div>
+    </div>
+    <div class="note"><b>单证别漏：</b>提单（B/L）是物权凭证，装箱单与发票是清关基础，危险品还需 MSDS 与危险品申报。多式联运下这些单证要能覆盖全程，否则"一单到底"只是口头说法。</div>
+  </section>
+
+  <!-- 05 铁路与航空 -->
+  <section class="sec" id="railair">
+    <div class="sec-h"><span class="no">05</span><h2>铁路与航空</h2><span class="hint">补上主干之外的两条腿 · 管道一句带过</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">只讲陆运和水运，多式联运会缺一半。铁路补上内陆长距离的大运量通道，航空补上高值急件的时效通道；管道是特殊品类（油品、天然气）的专用方式，不展开。</p>
+    <div class="g2">
+      <div class="icard"><div class="tag">RAIL · 01</div><h3>整车与集装箱班列</h3><p>整车适合大宗单一货主，<b>班列适合拼箱集货后的常态化开行</b>。中欧班列是典型代表：比海运快、比空运便宜，但受口岸能力与境外段协调影响。</p></div>
+      <div class="icard"><div class="tag">RAIL · 02</div><h3>铁路的硬约束</h3><p>轨道定线，<b>不能门到门</b>，两端必须公路短驳；装车计划与编组站作业带来固定的时间颗粒度，计划性比公路强、灵活性比公路弱。</p></div>
+      <div class="icard"><div class="tag">AIR · 01</div><h3>腹舱与全货机</h3><p><b>腹舱</b>搭客机顺风带货，运力随客班走、成本低些；<b>全货机</b>专运货物、可控性强。高值电子、医药、生鲜急件靠这两条。</p></div>
+      <div class="icard"><div class="tag">AIR · 02</div><h3>航空的账怎么算</h3><p>运费高，但能把<b>在途库存与缺货成本</b>一起降下来。决策时别只比每公斤运价，要比"总成本 + 到货时效带来的销售机会"。</p></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:14px">
+      <table class="rt">
+        <thead><tr><th>方式</th><th>单位成本</th><th>时效</th><th>可靠性</th><th>网络覆盖</th><th>最适合的货</th></tr></thead>
+        <tbody>
+          <tr><td><b>公路</b></td><td><span class="dot d3"></span>中</td><td><span class="dot d4"></span>快</td><td><span class="dot d4"></span>较好</td><td><span class="dot d5"></span>门到门</td><td>日用、成品、短中批</td></tr>
+          <tr><td><b>内河</b></td><td><span class="dot d5"></span>最低</td><td><span class="dot d2"></span>慢</td><td><span class="dot d3"></span>受水文影响</td><td><span class="dot d2"></span>沿江局部</td><td>大宗低值、不急</td></tr>
+          <tr><td><b>海运</b></td><td><span class="dot d5"></span>极低</td><td><span class="dot d2"></span>最慢</td><td><span class="dot d3"></span>受港口影响</td><td><span class="dot d5"></span>全球主干</td><td>大宗贸易、整箱</td></tr>
+          <tr><td><b>铁路</b></td><td><span class="dot d4"></span>较低</td><td><span class="dot d3"></span>中</td><td><span class="dot d4"></span>计划性强</td><td><span class="dot d3"></span>沿干线</td><td>内陆长距、班列</td></tr>
+          <tr><td><b>航空</b></td><td><span class="dot d1"></span>最高</td><td><span class="dot d5"></span>最快</td><td><span class="dot d4"></span>高但受天气</td><td><span class="dot d3"></span>枢纽到枢纽</td><td>高值急件、医药</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.5px;color:var(--dim);margin:8px 0 0">圆点为相对量级示意（5 格最高、1 格最低），仅用于横向比较，非实测数据。</p>
+  </section>
+
+  <!-- 06 多式联运 -->
+  <section class="sec" id="multi">
+    <div class="sec-h"><span class="no">06</span><h2>多式联运</h2><span class="hint">点链路节点看细节 · 关键不是各段多快，而是交接多稳</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">两种及以上运输方式衔接、由一方对全程负责，才叫多式联运。它的价值不在某一段更快，而在于<b>一次委托、一份单证、一次保险、全程责任</b>——把交接处的责任真空填掉。</p>
+    <div class="chainbox">
+      <svg id="chainsvg" viewBox="0 0 1320 220" role="img" aria-label="门到门多式联运链路：工厂、短驳、场站、港口、航线、目的港、配送，可点击节点">
+        <rect x="0" y="0" width="1320" height="220" fill="#ffffff"/>
+        <text x="28" y="32" font-size="14" font-weight="600" fill="#183e3b">门到门链路 · 点节点看这一段在干什么</text>
+        <g id="chainnodes"></g>
+      </svg>
+    </div>
+    <div class="ndetail" id="ndetail">点上方任一节点，看这一段的作业内容与常见风险点。</div>
+    <div class="g2" style="margin-top:14px">
+      <div class="icard"><div class="tag">COMBO 01</div><h3>海铁联运</h3><p>远洋到港后转铁路深入内陆，<b>比全公路更省成本、更稳定</b>，适合港口腹地纵深长的区域。瓶颈在铁路中心站能力与班列密度。</p></div>
+      <div class="icard"><div class="tag">COMBO 02</div><h3>江海联运</h3><p>海船与江船在河口港换装，<b>把远洋干线延伸到内河腹地</b>。适合长江、西江沿线；江海直达可省一次换装但受船型限制。</p></div>
+      <div class="icard"><div class="tag">COMBO 03</div><h3>公铁联运</h3><p>公路短驳进铁路场站、铁路干线、末端再公路配送，<b>是内陆长距最常见的组合</b>。关键是两端短驳与班列时刻要咬合。</p></div>
+      <div class="icard"><div class="tag">COMBO 04</div><h3>空陆 / 海空联运</h3><p>航空加公路解决高值急件的两端，或海空组合平衡成本与时效。<b>贵但能把在途库存压到最低</b>，适合缺货代价极高的品类。</p></div>
+    </div>
+    <div class="note"><b>最容易出事的地方：</b>不是运输本身，而是换装接口——箱体不兼容、单证断裂、责任人互相推。判断一个多式联运方案靠不靠谱，先问"出问题找谁"，再问"每段多少钱"。</div>
+  </section>
+
+  <!-- 07 选型器 -->
+  <section class="sec" id="chooser">
+    <div class="sec-h"><span class="no">07</span><h2>选型器 · 什么货走什么方式</h2><span class="hint">四个输入 → 推荐组合 + 理由 + 风险提醒，纯规则判断</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">这不是运价计算模型，而是一套可解释的规则：先按货的物理属性排除不可行方式，再按批量、距离、时效收敛到推荐组合。结果只作决策起点。</p>
+    <div class="calc-wrap">
+      <div class="calcpane">
+        <h3>输入条件</h3>
+        <label for="cargo">货物属性</label>
+        <select id="cargo">
+          <option value="general">普通干货（家电/日化/机械件）</option>
+          <option value="cold">温控货（食品/药品）</option>
+          <option value="bulky">超限大件（设备/工程机械）</option>
+          <option value="highvalue">高值急件（电子/医药）</option>
+          <option value="bulk">大宗散货（矿石/粮食/建材）</option>
+        </select>
+        <label for="lot">批量</label>
+        <select id="lot">
+          <option value="lcl">零担 / 拼箱</option>
+          <option value="fcl" selected>整箱 / 整车</option>
+          <option value="bulkqty">大批量持续发运</option>
+        </select>
+        <label for="dist">距离</label>
+        <select id="dist">
+          <option value="short">短途（300 km 内）</option>
+          <option value="mid" selected>中途（300–1000 km）</option>
+          <option value="long">长途（1000 km 以上）</option>
+          <option value="ocean">跨国 / 跨洋</option>
+        </select>
+        <label for="lead">时效要求</label>
+        <select id="lead">
+          <option value="urgent">急（缺货代价高）</option>
+          <option value="normal" selected>一般（按计划走）</option>
+          <option value="low">不急（越省越好）</option>
+        </select>
+        <button class="btn-primary" id="doPick">生成推荐 →</button>
+      </div>
+      <div class="resultpane" id="result"></div>
+    </div>
+  </section>
+
+  <!-- 08 接站内 -->
+  <section class="sec" id="link">
+    <div class="sec-h"><span class="no">08</span><h2>接站内 · 这一页挂在哪条链上</h2><span class="hint">运输不是孤立的，它接计划、接仓网、接包装、接风险</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">本站供应链分类里，这一页负责"货走什么通道"，前后都有衔接页：</p>
+    <div>
+      <a class="cardlink" href="/scm-framework/">← 供应链框架总览</a>
+      <a class="cardlink" href="/supply-network-design/">战略与网络设计</a>
+      <a class="cardlink" href="/logistics-distribution/">仓网与仓储配送 →</a>
+      <a class="cardlink" href="/packaging-unitization/">包装与单元化</a>
+      <a class="cardlink" href="/order-reverse/">履约与逆向物流</a>
+      <a class="cardlink" href="/risk-resilience/">风险与业务连续性</a>
+    </div>
+    <div class="tip"><b>读的顺序建议：</b>先看框架页知道全局，再看网络设计定结构，然后本页看通道，接着物流配送页看节点与库存，最后风险页看断链怎么办。</div>
+  </section>
+
+  <!-- 09 口径与来源 -->
+  <section class="sec" id="source">
+    <div class="sec-h"><span class="no">09</span><h2>口径与来源</h2><span class="hint">讲通用做法，不引用企业数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel">
+      <p class="lead" style="margin:0">本文按公开的物流与供应链管理通用做法整理，箱型尺寸、载重区间、成本与时效等级均为<b>典型示意区间</b>，用于建立量级感和横向比较，不构成选型依据。实际决策需结合承运方能力、现场条件、货物特性与合同条款。</p>
+      <p class="lead" style="margin:8px 0 0">术语口径参考行业通行用法：TEU、CY/CFS、提单、班轮/租船、多式联运"一次委托、一份单证、一次保险、全程责任"。示意图形为原创绘制，不对应任何具体企业或产品。</p>
+    </div>
+  </section>
+</main>
+<footer>© Aegis Delve · 货怎么走：从厢式货车到多式联运 · 页面内容仅作学习交流</footer>
+<a id="backhome" href="/">← 目录</a>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id);};
+
+ /* ---------- 车型切换 ---------- */
+ var TRUCKS=[
+  {name:'厢式货车',tag:'BOX VAN',desc:'封闭式箱体防雨防盗，城市配送与干线零担的主力车型。按容积还是按重量计费，取决于货是泡货还是重货。',
+   spec:[['载重','约 0.5–8 t（按轴型）'],['容积','约 8–60 m³'],['适配','家电、日化、电子、食品'],['误用','重泡混装、尺寸超限']],
+   svg:'<rect x="0" y="0" width="480" height="180" fill="#ffffff"/><text x="16" y="26" font-size="12" fill="#88938a">侧视示意 · 非按比例</text><rect x="140" y="42" width="288" height="92" rx="6" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/><rect x="58" y="76" width="82" height="58" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><path d="M66 82 L120 82 L132 100 L66 100 Z" fill="#ffffff" stroke="#007d7b"/><rect x="140" y="42" width="288" height="10" fill="#185fa5"/><circle cx="118" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="370" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="118" cy="140" r="6" fill="#5f5e5a"/><circle cx="370" cy="140" r="6" fill="#5f5e5a"/><text x="284" y="96" font-size="14" fill="#042c53" text-anchor="middle" font-weight="600">封闭货厢</text>'},
+  {name:'平板车',tag:'FLATBED',desc:'无箱无栏，从侧面或上方吊装，适合尺寸不规则、需要叉车/吊机直接作业的货。货物固定与防雨要单独做。',
+   spec:[['载重','约 5–30 t'],['尺寸','常见 13 m 板长'],['适配','钢构、机械、托盘货'],['误用','散货未苫盖、捆绑不足']],
+   svg:'<rect x="0" y="0" width="480" height="180" fill="#ffffff"/><text x="16" y="26" font-size="12" fill="#88938a">侧视示意 · 非按比例</text><rect x="140" y="104" width="292" height="14" rx="3" fill="#f1efe8" stroke="#5f5e5a" stroke-width="2"/><rect x="60" y="80" width="80" height="52" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><path d="M68 86 L120 86 L132 104 L68 104 Z" fill="#ffffff" stroke="#007d7b"/><rect x="180" y="72" width="100" height="32" rx="3" fill="#faeeda" stroke="#854f0b"/><text x="230" y="93" font-size="11" fill="#5b3a08" text-anchor="middle">吊装件</text><circle cx="118" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="370" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="118" cy="140" r="6" fill="#5f5e5a"/><circle cx="370" cy="140" r="6" fill="#5f5e5a"/>'},
+  {name:'高栏车',tag:'STAKE BED',desc:'平板加可拆栏板，兼顾散装与托盘货，装卸灵活。栏板高度有限，超高货仍要另作固定方案。',
+   spec:[['载重','约 8–30 t'],['栏高','约 0.6–1.2 m'],['适配','袋装、箱装、轻泡货'],['误用','堆高超过栏板未加固']],
+   svg:'<rect x="0" y="0" width="480" height="180" fill="#ffffff"/><text x="16" y="26" font-size="12" fill="#88938a">侧视示意 · 非按比例</text><rect x="140" y="104" width="292" height="14" rx="3" fill="#f1efe8" stroke="#5f5e5a" stroke-width="2"/><g stroke="#854f0b" stroke-width="3"><line x1="150" y1="104" x2="150" y2="62"/><line x1="200" y1="104" x2="200" y2="62"/><line x1="250" y1="104" x2="250" y2="62"/><line x1="300" y1="104" x2="300" y2="62"/><line x1="350" y1="104" x2="350" y2="62"/><line x1="420" y1="104" x2="420" y2="62"/><line x1="150" y1="62" x2="420" y2="62"/></g><rect x="60" y="80" width="80" height="52" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><path d="M68 86 L120 86 L132 104 L68 104 Z" fill="#ffffff" stroke="#007d7b"/><circle cx="118" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="370" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="118" cy="140" r="6" fill="#5f5e5a"/><circle cx="370" cy="140" r="6" fill="#5f5e5a"/>'},
+  {name:'冷藏车',tag:'REEFER',desc:'带独立制冷机组与保温厢，全程温区可控。关键是装车前预冷、途中温度记录、卸货交接不断链。',
+   spec:[['温区','冷冻 / 冷藏 / 恒温'],['载重','约 2–12 t'],['适配','生鲜、医药、巧克力'],['误用','未预冷、开门频繁']],
+   svg:'<rect x="0" y="0" width="480" height="180" fill="#ffffff"/><text x="16" y="26" font-size="12" fill="#88938a">侧视示意 · 非按比例</text><rect x="140" y="42" width="288" height="92" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><rect x="140" y="42" width="288" height="10" fill="#007d7b"/><rect x="146" y="24" width="52" height="20" rx="3" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/><text x="172" y="38" font-size="11" fill="#042c53" text-anchor="middle">制冷机</text><rect x="60" y="76" width="82" height="58" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><path d="M68 82 L120 82 L132 100 L68 100 Z" fill="#ffffff" stroke="#007d7b"/><text x="290" y="94" font-size="13" fill="#004d4b" text-anchor="middle" font-weight="600">保温厢 · 温区可控</text><circle cx="118" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="370" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="118" cy="140" r="6" fill="#5f5e5a"/><circle cx="370" cy="140" r="6" fill="#5f5e5a"/>'},
+  {name:'罐式车',tag:'TANKER',desc:'圆柱罐体运输液体、粉粒与气体类货物。按介质分食品级、化工级、危化品级，清洗与残液处理是隐性成本。',
+   spec:[['容积','约 10–40 m³'],['介质','液体 / 粉粒 / 气体'],['适配','油品、化工、水泥、乳品'],['误用','介质混装、清洗不彻底']],
+   svg:'<rect x="0" y="0" width="480" height="180" fill="#ffffff"/><text x="16" y="26" font-size="12" fill="#88938a">侧视示意 · 非按比例</text><rect x="140" y="56" width="288" height="76" rx="38" fill="#f1efe8" stroke="#5f5e5a" stroke-width="2"/><path d="M160 62 L410 62" stroke="#ffffff" stroke-width="3"/><rect x="60" y="80" width="80" height="52" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><path d="M68 86 L120 86 L132 104 L68 104 Z" fill="#ffffff" stroke="#007d7b"/><circle cx="118" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="350" cy="140" r="20" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="118" cy="140" r="6" fill="#5f5e5a"/><circle cx="350" cy="140" r="6" fill="#5f5e5a"/><text x="280" y="101" font-size="13" fill="#3b3a37" text-anchor="middle">罐体</text>'},
+  {name:'集装箱拖车',tag:'CONTAINER CHASSIS',desc:'半挂底盘承载标准箱，是港口集疏运与海铁联运两端的主角。箱体与底盘匹配、超限称重与还箱时限要注意。',
+   spec:[['适配箱','20 / 40 尺标准箱'],['载重','按箱型与轴数'],['适配','港口集疏、码头短驳'],['误用','超期还箱、超限未申报']],
+   svg:'<rect x="0" y="0" width="480" height="180" fill="#ffffff"/><text x="16" y="26" font-size="12" fill="#88938a">侧视示意 · 非按比例</text><rect x="152" y="44" width="280" height="76" rx="3" fill="#faeeda" stroke="#854f0b" stroke-width="2"/><g stroke="#854f0b" stroke-width="1"><line x1="180" y1="44" x2="180" y2="120"/><line x1="220" y1="44" x2="220" y2="120"/><line x1="260" y1="44" x2="260" y2="120"/><line x1="300" y1="44" x2="300" y2="120"/><line x1="340" y1="44" x2="340" y2="120"/><line x1="380" y1="44" x2="380" y2="120"/><line x1="420" y1="44" x2="420" y2="120"/></g><rect x="144" y="122" width="296" height="8" fill="#5f5e5a"/><rect x="58" y="84" width="82" height="46" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><circle cx="116" cy="140" r="18" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="300" cy="140" r="18" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="340" cy="140" r="18" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="380" cy="140" r="18" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/>'},
+  {name:'甩挂运输',tag:'DROP & PULL',desc:'牵引车到站甩下挂车、挂上另一挂继续跑，人停车不停。提升牵引车利用率，前提是货源稳定、场站有挂车位。',
+   spec:[['核心收益','减少等待、提高车头周转'],['前提','稳定双向货源 + 挂车位'],['适配','干线往返、港口短驳'],['误用','单程货源、场站无挂车位']],
+   svg:'<rect x="0" y="0" width="480" height="180" fill="#ffffff"/><text x="16" y="26" font-size="12" fill="#88938a">侧视示意 · 非按比例</text><rect x="60" y="84" width="86" height="46" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><circle cx="118" cy="140" r="18" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><rect x="146" y="104" width="36" height="8" fill="#854f0b"/><text x="164" y="100" font-size="10" fill="#854f0b" text-anchor="middle">牵引座</text><rect x="182" y="50" width="260" height="72" rx="3" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/><rect x="182" y="124" width="260" height="8" fill="#5f5e5a"/><circle cx="300" cy="140" r="18" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><circle cx="400" cy="140" r="18" fill="#f1efe8" stroke="#5f5e5a" stroke-width="3"/><text x="312" y="92" font-size="13" fill="#042c53" text-anchor="middle" font-weight="600">可分离挂车</text>'}
+ ];
+ function renderVehicle(i){
+  var t=TRUCKS[i];
+  $('vehcanvas').innerHTML='<svg viewBox="0 0 480 180" role="img" aria-label="'+t.name+'侧视示意">'+t.svg+'</svg>';
+  var h='<div class="vtag">'+t.tag+'</div><h3>'+t.name+'</h3><p>'+t.desc+'</p><dl class="spec">';
+  for(var k=0;k<t.spec.length;k++)h+='<dt>'+t.spec[k][0]+'</dt><dd>'+t.spec[k][1]+'</dd>';
+  $('vehinfo').innerHTML=h+'</dl>';
+  var bs=document.querySelectorAll('#vehbar .vehbtn');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',j===i);
+ }
+ function buildVehicleBar(){
+  var h='';
+  for(var i=0;i<TRUCKS.length;i++)h+='<button class="vehbtn'+(i===0?' on':'')+'" data-i="'+i+'">'+TRUCKS[i].name+'</button>';
+  $('vehbar').innerHTML=h;
+  var bs=document.querySelectorAll('#vehbar .vehbtn');
+  for(var j=0;j<bs.length;j++)bs[j].addEventListener('click',function(){renderVehicle(parseInt(this.getAttribute('data-i'),10));});
+ }
+
+ /* ---------- 可点链路图 ---------- */
+ var NODES=[
+  {x:40,t:'工厂',s:'FG',d:'成品下线、包装单元化、贴标与集货。这里的装载单元决定后面能不能一路不换箱。'},
+  {x:225,t:'短驳',s:'ROAD',d:'公路把货从厂门送到场站或码头。短驳看着简单，却是整个链路最容易被忽略的成本与时效来源。'},
+  {x:410,t:'场站 / CFS',s:'HUB',d:'拼箱货在货运站装箱、集货、报关；整箱货多半直接进堆场。这里发生第一次责任交接。'},
+  {x:595,t:'港口 / CY',s:'PORT',d:'堆场堆放、装船配载、离港。塞港、台风停作业、查验都会在这里吞掉船期缓冲。'},
+  {x:780,t:'干线运输',s:'MAIN',d:'远洋航线、铁路班列或内河干线。这一段单位成本最低，但计划刚性强、改起来最贵。'},
+  {x:965,t:'目的港 / 站',s:'DEST',d:'到港卸船、清关、提箱。单证不齐或查验滞留，常常在最后一公里前把时效吃光。'},
+  {x:1150,t:'末端配送',s:'LAST',d:'拆箱、分拨、送到客户门口。门到门的最后一环只能靠公路，也是客户唯一能感知的一段。'}
+ ];
+ function buildChain(){
+  var h='<line x1="130" y1="104" x2="1320" y2="104" stroke="#d5dfd5" stroke-width="3"/>';
+  for(var i=0;i<NODES.length;i++){
+   var n=NODES[i];
+   h+='<g class="nd" data-i="'+i+'" role="button" tabindex="0" aria-label="查看'+n.t+'节点"><rect class="nrect" x="'+n.x+'" y="66" width="126" height="76" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.6"/>'+
+      '<text x="'+(n.x+63)+'" y="92" font-size="12.5" font-weight="600" fill="#004d4b" text-anchor="middle">'+n.t+'</text>'+
+      '<text x="'+(n.x+63)+'" y="114" font-size="10.5" fill="#007d7b" text-anchor="middle" letter-spacing="1">'+n.s+'</text></g>';
+   if(i<NODES.length-1)h+='<path d="M'+(n.x+126)+' 104 L'+(NODES[i+1].x-6)+' 104" stroke="#007d7b" stroke-width="1.6" marker-end="url(#arrowch)"/>';
+  }
+  h+='<defs><marker id="arrowch" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#007d7b"/></marker></defs>';
+  $('chainnodes').innerHTML=h;
+  var gs=document.querySelectorAll('#chainnodes .nd');
+  for(var j=0;j<gs.length;j++){
+   (function(g){var show=function(){var n=NODES[parseInt(g.getAttribute('data-i'),10)];$('ndetail').innerHTML='<b>'+n.t+'：</b>'+n.d;};g.addEventListener('click',show);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')show();});})(gs[j]);
+  }
+ }
+
+ /* ---------- 规则选型器 ---------- */
+ function pick(){
+  var cargo=$('cargo').value,lot=$('lot').value,dist=$('dist').value,lead=$('lead').value;
+  var route,why=[],risk='';
+  if(cargo==='cold'){
+   route='冷藏车短驳 → 冷藏箱（海运 / 铁路冷链班列）→ 冷藏车配送';
+   why.push('温控货全程需要不断链，运输方式必须能持续供电控温。');
+   why.push(dist==='short'||dist==='mid'?'此距离下优先公路冷藏直达，少一次换装就少一次温度暴露。':'长距离或跨洋用冷藏箱走干线，两端仍用冷藏车集疏。');
+   if(lead==='urgent')why.push('时效急时优先航空冷链腹舱，虽然贵但能压住在途时间。');
+   risk='装车前预冷与途中温度记录是硬要求；一旦某段无法插电或交接超时，温区break比运费更贵。';
+  }else if(cargo==='bulky'){
+   route='低平板 / 吊装车 → 江海驳船或铁路整车 → 大件运输车末端';
+   why.push('超限大件先看通行可行性：桥梁限高、道路限宽、场站吊装能力，比成本更优先。');
+   why.push(dist==='short'?'短途尽量公路直达，避免不必要的吊装换装。':'长途优先水运或铁路整车，公路只负责两端。');
+   risk='路线勘察、加固方案与通行许可要提前办；临时改道往往整趟重来。';
+  }else if(cargo==='highvalue'){
+   route='公路保安短驳 → 航空腹舱 / 全货机 → 公路急送';
+   why.push('高值急件的决策变量是缺货成本，不是每公斤运价。');
+   why.push(lead==='normal'?'时效一般时可考虑铁路快运或高铁快件，成本明显低于航空。':'时效急时航空是首选，把在途库存和断货风险一起降下来。');
+   risk='安检、申报与交接环节多，任何一个节点卡住都会抵消航空的时间优势。';
+  }else if(cargo==='bulk'){
+   route='公路 / 皮带短驳 → 内河驳船或海运散货船 → 铁路或公路分流';
+   why.push('大宗散货对成本极敏感、对时效不敏感，优先单位成本最低的水运。');
+   why.push(dist==='short'?'短途可公路直达，但要有稳定回程货摊薄成本。':'长距离走水运或铁路，水运受水位与船期约束，要留缓冲。');
+   risk='枯水期减载、船闸排队、港口堆存费是常见隐性成本；散货损耗与环保要求也要计进去。';
+  }else{
+   if(dist==='ocean'){
+    route=lot==='lcl'?'拼箱 CFS 装箱 → 海运班轮 → 目的港 CFS 拆箱 → 公路配送':'整箱 CY 交箱 → 海运班轮 → 目的港提箱 → 海铁 / 公路分流';
+    why.push('跨国跨洋以海运为主干，单位成本远低于空运。');
+    why.push(lot==='lcl'?'零担拼箱在 CFS 交接，要算清拼箱服务费与拆箱等待。':'整箱走 CY，责任界面清楚，适合有稳定量的发运。');
+    if(lead==='urgent')why.push('若确实急，可改海空联运或空运，但成本会跳一个量级。');
+   }else if(dist==='long'){
+    route='公路短驳 → 铁路班列 / 内河干线 → 公路配送';
+    why.push('千公里以上，铁路或水运的单位成本优势明显，公路只做两端集疏。');
+    why.push(lot==='bulkqty'?'发运量大且稳定，可谈班列或整船，计划性更强。':'量不够整列时走拼箱班列，注意编组与到站时间。');
+   }else if(dist==='mid'){
+    route=lot==='lcl'?'零担专线 / 拼车 → 分拨中心 → 末端配送':'整车干线 → 区域分拨 → 末端配送';
+    why.push('中途以公路为主，门到门优势最大、交接最少。');
+    why.push(lead==='low'?'不急时可考虑公铁联运压成本，但要接受班列时刻约束。':'时效一般就走公路整车/专线，性价比最高。');
+   }else{
+    route='厢式货车直达（门到门）';
+    why.push('短途只有公路能做到真正门到门，换装反而更慢更贵。');
+    why.push('装载率要同时看容积与核载，泡货重货的计费逻辑不同。');
+    if(lead==='urgent')why.push('急件可走同城即时配送或专车，牺牲单位成本换时间。');
+   }
+   risk='常规货真正的风险在交接：单证是否齐全、包装单元是否统一、到货窗口能否兑现。运费省下来的钱，常被一次滞期或返工吃掉。';
+  }
+  $('result').innerHTML='<div style="font-size:12px;color:var(--dim)">推荐组合</div><div class="route">'+route+'</div>'+
+   '<h4>为什么这么走</h4><ul>'+why.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+   '<div class="risk"><b>风险提醒：</b>'+risk+'</div>'+
+   '<p style="font-size:11.5px;color:var(--dim);margin:12px 0 0">规则推演仅作决策起点，不是运价报价或作业方案。</p>';
+ }
+
+ buildVehicleBar();
+ renderVehicle(0);
+ buildChain();
+ $('doPick').addEventListener('click',pick);
+ pick();
+
+ window.__TM__={renderVehicle:renderVehicle,pick:pick,getVehicleCount:function(){return TRUCKS.length;},getNodeCount:function(){return NODES.length;}};
+})();
+</script>
+</body>
+</html>

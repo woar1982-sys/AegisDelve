@@ -355,7 +355,7 @@
 <span class="chip" data-f="chip">半导体 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>02</i></span>
 <span class="chip" data-f="fuel">燃油汽车 <i>02</i></span>
-<span class="chip" data-f="supply">供应链管理 <i>10</i></span>
+<span class="chip" data-f="supply">供应链管理 <i>11</i></span>
 <span class="chip" data-f="water">中国地理 <i>04</i></span>
 </div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
@@ -887,7 +887,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-supply"><span class="no">10</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">10 ENTRY</span></div>
+        <div class="cat-band" id="cat-supply"><span class="no">10</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">11 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="supply" href="/scm-framework/" data-w="w24">
         <div class="work-cover" style="background:#eef4f2">
@@ -1084,6 +1084,58 @@
           <p class="lead" data-edit="w26.lead">从工厂成品仓到区域配送中心再到前置仓，讲清仓网为什么要分层、库存怎么落位、配送怎么跑；重心法与节约法收在可选展开里。</p>
           <p class="story" data-edit="w26.story">主线用描述性语言讲网络结构、规划六步、行业做法和常见误区；只有少数人会看的重心法选址与配送路径计算，放进了可选的展开页签。最后接上站内的 MPS/MRP 页与两条产线，把"计划—制造—履约"三段串成一条链。</p>
           <div class="work-foot"><span class="seed" data-edit="w26.seed">源于 · 物流规划是我的专业主场</span><span class="go">进入物流 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="supply" href="/transport-modes/" data-w="w31">
+        <div class="work-cover" style="background:#f5f8f4">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="厢式货车、内河驳船、海运集装箱与多式联运链路，点卡片进入运输方式页">
+            <rect width="300" height="220" fill="#f5f8f4"/>
+            <g font-family="sans-serif">
+              <rect x="14" y="14" width="272" height="26" rx="6" fill="#eaf3de" stroke="#3b6d11" stroke-width="1"/>
+              <text x="150" y="31" font-size="9.5" fill="#173404" text-anchor="middle" font-weight="700">载具 → 通道 → 节点 → 多式联运</text>
+              <!-- 厢式货车 -->
+              <g>
+                <rect x="24" y="66" width="64" height="34" rx="4" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+                <rect x="88" y="76" width="20" height="24" rx="3" fill="#e1f5ee" stroke="#007d7b" stroke-width="1"/>
+                <path d="M91 79 L103 79 L107 86 L91 86 Z" fill="#fff"/>
+                <circle cx="38" cy="102" r="6" fill="#f1efe8" stroke="#5f5e5a"/><circle cx="82" cy="102" r="6" fill="#f1efe8" stroke="#5f5e5a"/>
+                <text x="66" y="58" font-size="8.5" fill="#042c53" text-anchor="middle">厢式货车</text>
+              </g>
+              <!-- 内河驳船 -->
+              <g>
+                <path d="M118 96 L200 96 L192 110 L126 110 Z" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+                <rect x="130" y="74" width="22" height="22" fill="#e6f1fb" stroke="#185fa5"/><rect x="154" y="74" width="22" height="22" fill="#eaf3de" stroke="#3b6d11"/>
+                <text x="158" y="58" font-size="8.5" fill="#5b3a08" text-anchor="middle">内河驳船</text>
+              </g>
+              <!-- 海运集装箱 -->
+              <g>
+                <path d="M212 100 L282 100 L274 112 L220 112 Z" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+                <rect x="218" y="70" width="58" height="30" rx="2" fill="#faeeda" stroke="#854f0b"/>
+                <g stroke="#854f0b" stroke-width=".6"><line x1="230" y1="70" x2="230" y2="100"/><line x1="242" y1="70" x2="242" y2="100"/><line x1="254" y1="70" x2="254" y2="100"/><line x1="266" y1="70" x2="266" y2="100"/></g>
+                <text x="247" y="58" font-size="8.5" fill="#5b3a08" text-anchor="middle">海运集装箱</text>
+              </g>
+              <!-- 串联链 -->
+              <line x1="24" y1="136" x2="282" y2="136" stroke="#007d7b" stroke-width="1.2" marker-end="url(#tm31)"/>
+              <g fill="#fff" stroke="#007d7b" stroke-width="1">
+                <circle cx="34" cy="136" r="5"/><circle cx="106" cy="136" r="5"/><circle cx="178" cy="136" r="5"/><circle cx="250" cy="136" r="5"/>
+              </g>
+              <g font-size="7.5" fill="#007d7b" text-anchor="middle">
+                <text x="34" y="154">工厂</text><text x="106" y="154">短驳</text><text x="178" y="154">换装</text><text x="250" y="154">到货</text>
+              </g>
+              <rect x="24" y="170" width="258" height="24" rx="5" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+              <text x="153" y="186" font-size="9" fill="#26215c" text-anchor="middle" font-weight="700">一次委托 · 一份单证 · 一次保险 · 全程责任</text>
+              <text x="20" y="212" font-size="8.5" fill="#88938a" letter-spacing="1">TRANSPORT MODES · INTERMODAL</text>
+              <defs><marker id="tm31" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#007d7b"/></marker></defs>
+            </g>
+          </svg>
+          <span class="cat" data-edit="w31.cat" style="color:#0b4e3e;border:1px solid #9fd2bd;background:#e7f4ee">供应链管理 · 运输方式</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w31.meta">No.31 · Transport / Intermodal</div>
+          <h3 data-edit="w31.title">货怎么走：从厢式货车到多式联运</h3>
+          <p class="lead" data-edit="w31.lead">从厢式、平板、罐式车讲到内河驳船与海运集装箱，补上铁路航空，最后用多式联运把各段串成一次委托、一份单证、全程责任。</p>
+          <p class="story" data-edit="w31.story">按载具、通道、换装节点、组织方式四层搭骨架：七种公路车型点选切换、五种运输方式对比、可点的门到门链路图，还有一个按货物属性与距离给推荐组合的规则选型器。</p>
+          <div class="work-foot"><span class="seed" data-edit="w31.seed">源于 · 运输是把计划兑现成实物的那一段</span><span class="go">进入运输 →</span></div>
         </div>
       </a>
           <a class="work" data-cat="supply" href="/packaging-unitization/" data-w="w27">
@@ -1519,7 +1571,7 @@ var AegisOrder=(function(){
       chip:['w7'],
       ev:['w10','w11'],
       fuel:['w13','w14'],
-      supply:['w24','w30','w25','w28','w26','w27','w29','w21','w12','w20'],
+      supply:['w24','w30','w25','w28','w26','w31','w27','w29','w21','w12','w20'],
       water:['w3','w5','w6']
     }
   };
