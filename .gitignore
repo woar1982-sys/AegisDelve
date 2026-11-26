@@ -12,9 +12,12 @@ package-lock.json.bak
 # 临时备份目录（事故恢复时生成，非站点内容）
 web.bak-*/
 
-# 构建产物（works/ 内的离线 zip 与备份保留，属站点资产）
+# 构建产物 / 环境缓存
 __pycache__/
 .venv/
+
+# 离线大包：本地保留，不进源码仓库（GitHub 仓库体积控制；视频等媒体同理见下）
+works/*.zip
 
 # 视频媒体文件：单独托管于云端 videos/，不进 Git 仓库（页面只保留 URL）
 *.mp4
