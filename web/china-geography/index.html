@@ -694,6 +694,9 @@ function init(){
     v.src='https://aegisdelve.com/videos/china-geo-3d-steps.mp4';
     v.poster='https://aegisdelve.com/videos/china-geo-3d-poster.jpg';
     v.controls=true;v.playsInline=true;v.preload='auto';
+    v.setAttribute('controlsList','nodownload noremoteplayback');
+    v.disablePictureInPicture=true;
+    v.addEventListener('contextmenu',function(e){e.preventDefault();});
     videoBox.innerHTML='';videoBox.appendChild(v);
     videoBox.style.cursor='default';
     v.play().catch(()=>{});

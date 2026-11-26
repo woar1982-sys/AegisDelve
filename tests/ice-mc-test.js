@@ -19,6 +19,7 @@ function elStub(id) {
     clientWidth: 320, clientHeight: 200, width: 320, height: 200,
     style: {}, dataset: {}, hidden: false, textContent: '', innerHTML: '',
     setAttribute() {}, getAttribute() { return null; },
+    querySelector() { return elStub('sub'); },
     classList: { add() {}, remove() {}, toggle() {} },
     addEventListener(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); },
     _listeners: listeners,

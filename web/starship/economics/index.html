@@ -464,6 +464,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;color:#5f7890;font-
       var v=document.createElement('video');
       v.src=box.dataset.src;v.poster=box.dataset.poster||'';
       v.controls=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.disablePictureInPicture=true;
+      v.addEventListener('contextmenu',function(e){e.preventDefault();});
       box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
       v.play().catch(function(){});
     };

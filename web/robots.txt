@@ -1,0 +1,13 @@
+# AegisDelve — https://aegisdelve.com
+# 欢迎正常访问与收录页面内容；视频文件仅供站内播放，不开放搜索引擎索引。
+# 站点内容版权归作者所有，未经许可不得整体复制、镜像或转载。
+
+User-agent: *
+Allow: /
+Disallow: /videos/
+
+# 明确拒绝已知的低质批量抓取工具（遵守 robots 的客户端才会生效）
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+Disallow: /

@@ -80,6 +80,9 @@ footer{max-width:1700px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
     v.src='https://aegisdelve.com/videos/geo-tensile-lab.mp4';
     v.poster='https://aegisdelve.com/videos/geo-tensile-lab-poster.jpg';
     v.controls=true;v.playsInline=true;v.preload='auto';
+    v.setAttribute('controlsList','nodownload noremoteplayback');
+    v.disablePictureInPicture=true;
+    v.addEventListener('contextmenu',function(e){e.preventDefault();});
     vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
     v.play().catch(function(){});
   };

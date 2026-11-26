@@ -128,6 +128,9 @@ body.closeMode #globalAuto{display:none} #globalAuto{font-size:10px;padding:7px}
       var v=document.createElement('video');
       v.src=box.dataset.src;v.poster=box.dataset.poster||'';
       v.controls=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.disablePictureInPicture=true;
+      v.addEventListener('contextmenu',function(e){e.preventDefault();});
       box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
       v.play().catch(function(){});
     };

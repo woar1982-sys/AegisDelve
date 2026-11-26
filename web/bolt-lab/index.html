@@ -205,6 +205,9 @@
     v.src='https://aegisdelve.com/videos/geo-bolt-lab.mp4';
     v.poster='https://aegisdelve.com/videos/geo-bolt-lab-poster.jpg';
     v.controls=true;v.playsInline=true;v.preload='auto';
+    v.setAttribute('controlsList','nodownload noremoteplayback');
+    v.disablePictureInPicture=true;
+    v.addEventListener('contextmenu',function(e){e.preventDefault();});
     vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
     v.play().catch(function(){});
   };
