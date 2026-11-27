@@ -45,6 +45,8 @@ cd web && python3 -m http.server 8000
 # 浏览器访问 http://localhost:8000/
 ```
 
+> 注意：`bolt-lab`（螺栓紧固虚拟实验台）的有限元数据是独立文件（`web/bolt-lab/data/`，约 23MB，运行时强制 SHA256 校验），**必须经 HTTP 方式打开**（方式二）；直接双击 file:// 会提示需要本地服务。
+
 ## 测试
 
 ```bash
