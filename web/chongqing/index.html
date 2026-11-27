@@ -297,55 +297,75 @@ footer a{text-decoration:none}
 </div>
 
 
-<!-- AegisDelve 视频补充区块 · 自带样式，整行全宽 -->
-<section class="adVideo" id="adVideo_chongqing">
-  <div class="adVideoHead"><b>视频 · 重庆 · 两江交汇的清浊分明</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
-  <div class="adVideoBox" data-video="chongqing" role="button" tabindex="0" aria-label="点击播放视频">
-    <img src="https://aegisdelve.com/videos/geo-chongqing-poster.jpg" alt="视频封面：重庆 · 两江交汇的清浊分明">
-    <div class="adPlay">▶</div>
-  </div>
-  <p class="adVideoInfo">朝天门嘉陵江与长江交汇，一清一浊泾渭分明，正对页面「夹马水」主题。</p>
-  <p class="adVideoCredit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>CGTN 中国国际电视台。<b>原视频：</b><a href="https://www.youtube.com/watch?v=Xf4YR73ZQ6U" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=Xf4YR73ZQ6U</a>。特别感谢原作者对知识的公开分享。</p>
-</section>
+<section class="adVidGrid" id="adVidGrid_chongqing">
 <style>
-.adVideo{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
-.adVideoHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.adVideoHead b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
-.adVideoHead span{font-size:11.5px;color:var(--muted,#647770)}
-.adVideoBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
-.adVideoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.adVideoBox:hover img{transform:scale(1.02)}
-.adVideoBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
-.adPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
-.adVideoBox:hover .adPlay{transform:translate(-50%,-50%) scale(1.08)}
-.adVideoBox.playing .adPlay{display:none}
-.adVideoInfo{font-size:12.5px;color:#465e59;line-height:1.85;margin:11px 0 6px}
-.adVideoCredit{font-size:11.5px;color:var(--muted,#647770);line-height:1.8;margin:8px 0 0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
-.adVideoCredit b{color:var(--teal,#007d7b)}
-.adVideoCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.adVidGrid{margin:18px 0;padding:17px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink,#183e3b);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgBox.playing .vgPlay{display:none}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted,#647770);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
+.adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
 </style>
+<div class="vgTitle">视频 · 重庆：众水汇成一江</div>
+<div class="vgRow">
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-chongqing-1.mp4" data-poster="https://aegisdelve.com/videos/b4-chongqing-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-chongqing-1-poster.jpg" alt="视频封面：重庆朝天门码头，两江交汇界限分明，嘉陵江碧绿长江浊黄">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">实拍朝天门码头两江交汇，嘉陵江碧绿、长江浊黄，清浊分界线一目了然。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-chongqing-2.mp4" data-poster="https://aegisdelve.com/videos/b4-chongqing-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-chongqing-2-poster.jpg" alt="视频封面：重庆朝天门两江交汇，好似鸳鸯火锅，一边清汤一边红汤">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">用“鸳鸯火锅”的比喻讲清两江颜色差异，顺带解释水温、含沙量与汇流形态。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-chongqing-3.mp4" data-poster="https://aegisdelve.com/videos/b4-chongqing-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-chongqing-3-poster.jpg" alt="视频封面：高空俯瞰重庆两江四岸，这视角绝了">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">航拍重庆两江四岸，从高空看清朝天门、渝中半岛与城市山水格局。</p>
+  </div>
+</div>
+<p class="vgCredit"><b>引用声明：</b>以下视频为引用，版权归原作者所有，此处仅作学习交流展示。来源：1. <a href="https://www.youtube.com/watch?v=vjac_D7TffY" target="_blank" rel="noopener noreferrer">重庆朝天门码头，两江交汇界限分明，嘉陵江碧绿长江浊黄</a> — Cheshire喵在旅途；2. <a href="https://www.youtube.com/watch?v=bhgYxNskfjw" target="_blank" rel="noopener noreferrer">重庆朝天门两江交汇，好似鸳鸯火锅，一边清汤一边红汤</a> — 渝哥阿林；3. <a href="https://www.youtube.com/watch?v=n2yOZZnyxyU" target="_blank" rel="noopener noreferrer">高空俯瞰重庆两江四岸，这视角绝了</a> — The best of China。感谢原作者对知识的公开分享。</p>
+</section>
 <script>
 (function(){
-  var box=document.getElementById('adVideo_chongqing');
-  if(!box) return;
-  var vb=box.querySelector('.adVideoBox');
-  var load=function(){
-    if(vb.dataset.loaded) return;
-    vb.dataset.loaded='1';
-    var v=document.createElement('video');
-    v.src='https://aegisdelve.com/videos/geo-chongqing.mp4';
-    v.poster='https://aegisdelve.com/videos/geo-chongqing-poster.jpg';
-    v.controls=true;v.playsInline=true;v.preload='auto';
-    v.setAttribute('controlsList','nodownload noremoteplayback');
-    v.disablePictureInPicture=true;
-    v.addEventListener('contextmenu',function(e){e.preventDefault();});
-    vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
-    v.play().catch(function(){});
-  };
-  vb.addEventListener('click',load);
-  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  var sec=document.getElementById('adVidGrid_chongqing');
+  if(!sec||!sec.querySelectorAll) return;
+  sec.querySelectorAll('.vgBox').forEach(function(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.disablePictureInPicture=true;
+      v.addEventListener('contextmenu',function(e){e.preventDefault();});
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  });
 })();
 </script>
+
 
 <footer><span>嘉陵江与长江汇流　｜　看懂一城两江，才看懂众水东去　｜　离线互动教学 · 2026</span></footer>
 <a id="backhome" href="/" title="返回作品目录" style="position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;color:#183e3b;background:rgba(250,251,246,.90);border:1px solid #d5dfd5;box-shadow:none">← 目录</a>

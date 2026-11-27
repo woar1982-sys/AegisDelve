@@ -174,55 +174,75 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
   </section>
 </main>
 
-<!-- AegisDelve 视频补充区块 · 自带样式，整行全宽 -->
-<section class="adVideo" id="adVideo_ice-engine">
-  <div class="adVideoHead"><b>视频 · 四冲程内燃机 · 三维剖视</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
-  <div class="adVideoBox" data-video="ice-engine" role="button" tabindex="0" aria-label="点击播放视频">
-    <img src="https://aegisdelve.com/videos/geo-ice-engine-poster.jpg" alt="视频封面：四冲程内燃机 · 三维剖视">
-    <div class="adPlay">▶</div>
-  </div>
-  <p class="adVideoInfo">三维爆炸剖视逐程演示进气、压缩、做功、排气，与页面二维三维联动解剖台直接对应。</p>
-  <p class="adVideoCredit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>How It Works US（科普杂志出版社）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=TfxNpAkq3dY" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=TfxNpAkq3dY</a>。特别感谢原作者对知识的公开分享。</p>
-</section>
+<section class="adVidGrid" id="adVidGrid_ice-engine">
 <style>
-.adVideo{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
-.adVideoHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.adVideoHead b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
-.adVideoHead span{font-size:11.5px;color:var(--muted,#647770)}
-.adVideoBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
-.adVideoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.adVideoBox:hover img{transform:scale(1.02)}
-.adVideoBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
-.adPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
-.adVideoBox:hover .adPlay{transform:translate(-50%,-50%) scale(1.08)}
-.adVideoBox.playing .adPlay{display:none}
-.adVideoInfo{font-size:12.5px;color:#465e59;line-height:1.85;margin:11px 0 6px}
-.adVideoCredit{font-size:11.5px;color:var(--muted,#647770);line-height:1.8;margin:8px 0 0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
-.adVideoCredit b{color:var(--teal,#007d7b)}
-.adVideoCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.adVidGrid{margin:18px 0;padding:17px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink,#183e3b);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgBox.playing .vgPlay{display:none}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted,#647770);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
+.adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
 </style>
+<div class="vgTitle">视频 · 四冲程内燃机</div>
+<div class="vgRow">
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-ice-engine-1.mp4" data-poster="https://aegisdelve.com/videos/b4-ice-engine-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-ice-engine-1-poster.jpg" alt="视频封面：揭秘引擎心脏：四行程引擎如何把汽油变成动力">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">图解四行程循环，看汽油如何在气缸里完成进气、压缩、做功与排气。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-ice-engine-2.mp4" data-poster="https://aegisdelve.com/videos/b4-ice-engine-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-ice-engine-2-poster.jpg" alt="视频封面：把发动机切开给你看，3分钟全明白">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">把真实发动机切开，对照部件讲工作原理，三分钟建立整机结构的直观认识。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-ice-engine-3.mp4" data-poster="https://aegisdelve.com/videos/b4-ice-engine-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-ice-engine-3-poster.jpg" alt="视频封面：一口气看完汽车发动机原理，从进气到排气完整冲程">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">用 3D 动画贯通进气到排气的完整冲程，并串讲发动机六大系统的配合关系。</p>
+  </div>
+</div>
+<p class="vgCredit"><b>引用声明：</b>以下视频为引用，版权归原作者所有，此处仅作学习交流展示。来源：1. <a href="https://www.youtube.com/watch?v=Pqy_msZvSqg" target="_blank" rel="noopener noreferrer">揭秘引擎心脏：四行程引擎如何把汽油变成动力</a> — S.L. Chiang；2. <a href="https://www.youtube.com/watch?v=2H-GT-wZwmw" target="_blank" rel="noopener noreferrer">把发动机切开给你看，3分钟全明白</a> — 小韩修车；3. <a href="https://www.youtube.com/watch?v=urKPcVVEBns" target="_blank" rel="noopener noreferrer">一口气看完汽车发动机原理，从进气到排气完整冲程</a> — 解构万象。感谢原作者对知识的公开分享。</p>
+</section>
 <script>
 (function(){
-  var box=document.getElementById('adVideo_ice-engine');
-  if(!box) return;
-  var vb=box.querySelector('.adVideoBox');
-  var load=function(){
-    if(vb.dataset.loaded) return;
-    vb.dataset.loaded='1';
-    var v=document.createElement('video');
-    v.src='https://aegisdelve.com/videos/geo-ice-engine.mp4';
-    v.poster='https://aegisdelve.com/videos/geo-ice-engine-poster.jpg';
-    v.controls=true;v.playsInline=true;v.preload='auto';
-    v.setAttribute('controlsList','nodownload noremoteplayback');
-    v.disablePictureInPicture=true;
-    v.addEventListener('contextmenu',function(e){e.preventDefault();});
-    vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
-    v.play().catch(function(){});
-  };
-  vb.addEventListener('click',load);
-  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  var sec=document.getElementById('adVidGrid_ice-engine');
+  if(!sec||!sec.querySelectorAll) return;
+  sec.querySelectorAll('.vgBox').forEach(function(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.disablePictureInPicture=true;
+      v.addEventListener('contextmenu',function(e){e.preventDefault();});
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  });
 })();
 </script>
+
 
 <footer>AegisDelve · 机械原理可视化 · 二维三维共享曲轴转角的联动解剖台</footer>
 

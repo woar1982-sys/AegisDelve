@@ -166,55 +166,75 @@
 <header class="ls-header"><h1 class="ls-brand">螺栓紧固 · 联动观察</h1><span id="ls-identity" class="ls-identity"></span><div class="ls-status"><span id="ls-program" class="ls-badge"></span><span id="ls-material" class="ls-badge"></span><span id="ls-terminal" class="ls-badge"></span></div><button id="ls-exit" class="ls-exit"><img class="ls-icon" data-ls-icon="arrows-in" alt=""><span class="ls-exit-copy"><strong id="ls-screen-mode">窗口内演示</strong><span id="ls-exit-label">退出观察 · 查看数据</span></span></button><div id="ls-message" class="ls-live-message" role="status" aria-live="polite"></div></header>
 <div id="ls-metrics" class="ls-metrics"></div><div class="ls-grid"><section class="ls-card ls-assembly"><div class="ls-card-heading"><h2 id="ls-assembly-title">装配与等效截面示意</h2><span id="ls-figure-identity" class="ls-figure-identity"></span></div><canvas id="ls-assembly" class="ls-assembly-canvas" role="img" aria-label="当前状态的科学示意"></canvas><div class="ls-elongation"><div class="ls-elongation-head"><span id="ls-deformation-label">轴向总伸长</span><strong id="ls-deformation"></strong></div><div class="ls-elongation-track" aria-hidden="true"><div id="ls-elastic-part" class="ls-elastic-part">弹性部分</div><div id="ls-plastic-part" class="ls-plastic-part">当前塑性部分</div></div><div class="ls-elongation-values"><span id="ls-elastic-value"></span><span id="ls-plastic-value"></span></div></div></section><div class="ls-plots"><section class="ls-card ls-plot"><h2 id="ls-chart-title-0"></h2><canvas id="ls-chart-0" class="ls-chart" role="img" tabindex="0"></canvas><div id="ls-chart-note-0" class="ls-chart-note"></div></section><section class="ls-card ls-plot"><h2 id="ls-chart-title-1"></h2><canvas id="ls-chart-1" class="ls-chart" role="img" tabindex="0"></canvas><div id="ls-chart-note-1" class="ls-chart-note"></div></section></div></div>
 <div class="ls-history"><div class="ls-transport"><button id="ls-prev" aria-label="上一帧 / 前一加载位置"><img class="ls-icon" data-ls-icon="skip-back" alt=""></button><button id="ls-play" class="ls-primary" aria-label="回放"><img id="ls-play-icon" class="ls-icon" data-ls-icon="play" alt=""></button><button id="ls-next" aria-label="下一帧 / 后一加载位置"><img class="ls-icon" data-ls-icon="skip-forward" alt=""></button></div><div class="ls-timeline"><input id="ls-cursor" type="range" min="0" max="0" step="1" value="0" aria-label="共享历史帧 / 解析加载位置"><div class="ls-history-label"><span id="ls-history-kind"></span><span id="ls-frame-note"></span></div></div><button id="ls-latest" class="ls-latest">回到最新</button></div><p id="ls-disclosure" class="ls-disclosure"></p></section>
-<!-- AegisDelve 视频补充区块 · 自带样式，整行全宽 -->
-<section class="adVideo" id="adVideo_bolt-lab">
-  <div class="adVideoHead"><b>视频 · 螺栓防松 · Junker 振动试验</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
-  <div class="adVideoBox" data-video="bolt-lab" role="button" tabindex="0" aria-label="点击播放视频">
-    <img src="https://aegisdelve.com/videos/geo-bolt-lab-poster.jpg" alt="视频封面：螺栓防松 · Junker 振动试验">
-    <div class="adPlay">▶</div>
-  </div>
-  <p class="adVideoInfo">厂商官方试验对比楔形锁紧垫圈与锁线的防松效果，直击页面「防松」板块。</p>
-  <p class="adVideoCredit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>Nord-Lock Group（厂商官方）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=GZnFLEZHbIg" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=GZnFLEZHbIg</a>。特别感谢原作者对知识的公开分享。</p>
-</section>
+<section class="adVidGrid" id="adVidGrid_bolt-lab">
 <style>
-.adVideo{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
-.adVideoHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.adVideoHead b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
-.adVideoHead span{font-size:11.5px;color:var(--muted,#647770)}
-.adVideoBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
-.adVideoBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.adVideoBox:hover img{transform:scale(1.02)}
-.adVideoBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
-.adPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
-.adVideoBox:hover .adPlay{transform:translate(-50%,-50%) scale(1.08)}
-.adVideoBox.playing .adPlay{display:none}
-.adVideoInfo{font-size:12.5px;color:#465e59;line-height:1.85;margin:11px 0 6px}
-.adVideoCredit{font-size:11.5px;color:var(--muted,#647770);line-height:1.8;margin:8px 0 0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
-.adVideoCredit b{color:var(--teal,#007d7b)}
-.adVideoCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.adVidGrid{margin:18px 0;padding:17px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink,#183e3b);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgBox.playing .vgPlay{display:none}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted,#647770);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
+.adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
 </style>
+<div class="vgTitle">视频 · 螺栓紧固虚拟实验台</div>
+<div class="vgRow">
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-bolt-lab-1.mp4" data-poster="https://aegisdelve.com/videos/b4-bolt-lab-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-bolt-lab-1-poster.jpg" alt="视频封面：螺母防松方式拆解：常见防松原理一次讲清楚">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">从预紧力衰减讲起，拆解摩擦防松与机械锁止的常见做法，搞清螺母为什么会松。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-bolt-lab-2.mp4" data-poster="https://aegisdelve.com/videos/b4-bolt-lab-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-bolt-lab-2-poster.jpg" alt="视频封面：Nord-Lock 楔形防松垫圈 - Junker 振动试验">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">用 Junker 振动试验演示楔形防松垫圈的抗振表现，看懂 DIN 65151 测试怎么判定。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-bolt-lab-3.mp4" data-poster="https://aegisdelve.com/videos/b4-bolt-lab-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-bolt-lab-3-poster.jpg" alt="视频封面：螺栓螺纹摩擦系数怎么测｜确定螺栓扭矩系数">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">实测螺纹摩擦系数，解释为什么拧紧力矩有八成以上消耗在摩擦上，并给出扭矩系数确定方法。</p>
+  </div>
+</div>
+<p class="vgCredit"><b>引用声明：</b>以下视频为引用，版权归原作者所有，此处仅作学习交流展示。来源：1. <a href="https://www.youtube.com/watch?v=LfVyM7kGqwk" target="_blank" rel="noopener noreferrer">螺母防松方式拆解：常见防松原理一次讲清楚</a> — 科普主理人；2. <a href="https://www.youtube.com/watch?v=4KED0v2aE_g" target="_blank" rel="noopener noreferrer">Nord-Lock 楔形防松垫圈 - Junker 振动试验</a> — Ching Blue；3. <a href="https://www.bilibili.com/video/BV1oe411V7D8" target="_blank" rel="noopener noreferrer">螺栓螺纹摩擦系数怎么测｜确定螺栓扭矩系数</a> — Bossard柏中。感谢原作者对知识的公开分享。</p>
+</section>
 <script>
 (function(){
-  var box=document.getElementById('adVideo_bolt-lab');
-  if(!box) return;
-  var vb=box.querySelector('.adVideoBox');
-  var load=function(){
-    if(vb.dataset.loaded) return;
-    vb.dataset.loaded='1';
-    var v=document.createElement('video');
-    v.src='https://aegisdelve.com/videos/geo-bolt-lab.mp4';
-    v.poster='https://aegisdelve.com/videos/geo-bolt-lab-poster.jpg';
-    v.controls=true;v.playsInline=true;v.preload='auto';
-    v.setAttribute('controlsList','nodownload noremoteplayback');
-    v.disablePictureInPicture=true;
-    v.addEventListener('contextmenu',function(e){e.preventDefault();});
-    vb.innerHTML='';vb.appendChild(v);vb.classList.add('playing');vb.style.cursor='default';
-    v.play().catch(function(){});
-  };
-  vb.addEventListener('click',load);
-  vb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  var sec=document.getElementById('adVidGrid_bolt-lab');
+  if(!sec||!sec.querySelectorAll) return;
+  sec.querySelectorAll('.vgBox').forEach(function(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.disablePictureInPicture=true;
+      v.addEventListener('contextmenu',function(e){e.preventDefault();});
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  });
 })();
 </script>
+
 
 <footer><span>螺栓紧固虚拟实验台 · 中文离线教学版</span><span>面向学习与试验设计，不用于直接制定生产紧固规范</span></footer><div id="toast" role="status" aria-live="polite"></div>
 <script>

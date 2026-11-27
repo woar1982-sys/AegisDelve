@@ -29,99 +29,57 @@ body:not(.closeMode) .detail-foot{flex:0 0 38px;padding:3px 11px 7px;font-size:9
 @media(max-width:600px){body:not(.closeMode) .caption{top:10px;right:10px;width:150px}body:not(.closeMode) .caption .eyebrow,body:not(.closeMode) .caption .legend,body:not(.closeMode) .caption p{display:none}body:not(.closeMode) .caption h2{font-size:12px;letter-spacing:0}body:not(.closeMode) .telemetry{top:47px;right:10px;width:140px;padding:8px}body:not(.closeMode) .telemetry .time{font-size:16px}body:not(.closeMode) .detail{left:8px;top:10px;bottom:32px;width:173px}body:not(.closeMode) .detail-head{flex-basis:31px;padding:7px;font-size:9px}body:not(.closeMode) .detail-head span{display:none}body:not(.closeMode) .detail-foot{flex-basis:38px;padding:4px 7px;font-size:8px;display:block}body:not(.closeMode) .teaching{right:10px;bottom:32px;width:178px;padding:8px}body:not(.closeMode) .teaching h3{font-size:11px}body:not(.closeMode) .teaching p{font-size:8px;line-height:1.4}body:not(.closeMode) .teaching .hint{display:none}body:not(.closeMode) .cameraHud{display:none}body:not(.closeMode) #routeHint{bottom:7px}}
 @media(max-height:800px) and (min-width:813px){body:not(.closeMode) .caption{top:10px}body:not(.closeMode) .caption .eyebrow,body:not(.closeMode) .caption p{display:none}body:not(.closeMode) .caption h2{font-size:16px;margin:3px 0}body:not(.closeMode) .caption .legend{margin-top:6px}body:not(.closeMode) .telemetry{top:78px;padding:9px 12px}body:not(.closeMode) .telemetry .time{font-size:21px;margin:5px 0 7px}body:not(.closeMode) .telemetry .number{font-size:20px}body:not(.closeMode) .telemetry .bar{margin:8px 0}body:not(.closeMode) .teaching{bottom:12px;padding:9px 12px}body:not(.closeMode) .teaching h3{font-size:13px;margin:4px 0}body:not(.closeMode) .teaching p{font-size:10px;line-height:1.45}body:not(.closeMode) .teaching .hint{display:none}}
 body.closeMode #globalAuto{display:none} #globalAuto{font-size:10px;padding:7px} </style></head><body><header><h1>星舰任务实验室<span>STARSHIP MISSION LAB</span></h1><div class="head-right"><a href="economics/" title="星舰经济性实验室：成本结构、燃料账本与复用计算器">经济性分析 ↗</a><span class="badge">概念任务 · 两级塔架捕获</span><button id="resetView">重置视角</button><button id="fullscreen">全屏 ↗</button></div></header><main id="viewport"><div id="space"></div><canvas id="overlay"></canvas><div class="caption"><div class="eyebrow">MISSION 01 / GLOBAL FLIGHT OVERVIEW</div><h2>从地面，到轨道，再回家</h2><p>太空俯瞰 · 双飞行器同屏 · 地球无云层</p><div class="legend"><span><i></i>星舰 Ship</span><span><i class="booster"></i>助推器 Booster</span><span><i class="planned"></i>计划路径</span></div></div><div id="fallbackNotice">WebGL 不可用 · 已切换二维教学视图</div><aside class="telemetry"><div class="label">MISSION ELAPSED / 模拟任务时间</div><div class="time" id="clock">T+ 00:00:00</div><div class="numbers"><div><div class="label">星舰高度</div><div class="number"><span id="alt">0</span> <small>km</small></div></div><div><div class="label">地面相对水平速度</div><div class="number"><span id="vel">0.00</span> <small>km/s</small></div></div></div><div class="bar"><i id="speedbar" style="width:0"></i></div><div id="boosterState">SUPER HEAVY · 与星舰连接</div></aside><section class="detail"><div class="detail-head"><b id="detailTitle">发射塔 · 局部放大</b><span>局部示意 / 非同一比例</span></div><canvas id="detailCanvas"></canvas><div class="detail-foot" id="detailFoot">塔架、箭体与捕获臂的关系</div></section><section class="teaching"><div class="kicker" id="lessonKicker">01 / LIFTOFF</div><h3 id="lessonTitle">起飞：先离开稠密大气</h3><p id="lessonBody"></p><div class="hint">点击或拖动轨迹轴定位并播放</div></section><div id="toast" class="toast" role="status" aria-live="polite"></div><div class="viewhint">拖动地球调整空间视角 · 箭体 / 高度放大，保留全程总览</div></main>
-<section class="adVideo2" id="adVideo_starship">
+<section class="adVidGrid" id="adVidGrid_starship">
 <style>
-.adVideo2{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
-.adVideo2 *{box-sizing:border-box}
-.adVideo2 .v2head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.adVideo2 .v2head b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
-.adVideo2 .v2head span{font-size:11.5px;color:var(--muted,#647770)}
-.adVideo2 .v2layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px;align-items:start}
-.adVideo2 .v2mainBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
-.adVideo2 .v2mainBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.adVideo2 .v2mainBox:hover img{transform:scale(1.02)}
-.adVideo2 .v2mainBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
-.adVideo2 .v2play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
-.adVideo2 .v2mainBox:hover .v2play{transform:translate(-50%,-50%) scale(1.08)}
-.adVideo2 .v2mainBox.playing .v2play{display:none}
-.adVideo2 .v2side{display:flex;flex-direction:column;gap:10px}
-.adVideo2 .v2desc{font-size:12.5px;color:#465e59;line-height:1.8;margin:0}
-.adVideo2 .v2altBtn{appearance:none;border:1px solid #007d7b;background:#e8f2ee;color:#006360;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s}
-.adVideo2 .v2altBtn:hover{background:#d5e9e0}
-.adVideo2 .v2altBtn .arw{font-size:16px}
-.adVideo2 .v2credit{font-size:11px;color:var(--muted,#647770);line-height:1.75;margin:0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
-.adVideo2 .v2credit b{color:var(--teal,#007d7b)}
-.adVideo2 .v2credit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
-.adModal{position:fixed;inset:0;z-index:99999;background:rgba(10,20,20,.72);display:none;align-items:center;justify-content:center;padding:20px}
-.adModal.open{display:flex}
-.adModal .adModalCard{background:var(--paper,#fff);border:1px solid var(--line,#d5dfd5);border-radius:14px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.adModal .adModalTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#d5dfd5);position:sticky;top:0;background:var(--paper,#fff)}
-.adModal .adModalTop b{font-size:14px;color:var(--ink,#183e3b)}
-.adModal .adModalClose{appearance:none;border:1px solid var(--line,#d5dfd5);background:#f1f4ef;color:#183e3b;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
-.adModal .adModalBody{padding:16px 18px}
-.adModal .adAlt{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line,#d5dfd5)}
-.adModal .adAlt:last-child{border-bottom:0}
-.adModal .adAltVid{position:relative;flex:0 0 240px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0c1116;cursor:pointer}
-.adModal .adAltVid img{width:100%;height:100%;object-fit:cover;display:block}
-.adModal .adAltVid video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
-.adModal .adAltVid .miniPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.adModal .adAltVid.playing .miniPlay{display:none}
-.adModal .adAltInfo{flex:1;min-width:0}
-.adModal .adAltInfo h5{font-size:12.5px;margin:0 0 5px;color:var(--ink,#183e3b);line-height:1.5}
-.adModal .adAltInfo p{font-size:11px;color:var(--muted,#647770);line-height:1.7;margin:0 0 5px}
-.adModal .adAltInfo a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf;font-size:11px}
-@media(max-width:900px){.adVideo2 .v2layout{grid-template-columns:1fr}.adModal .adAlt{flex-direction:column}.adModal .adAltVid{flex:0 0 auto;width:100%}}
+.adVidGrid{margin:18px 0;padding:17px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink,#183e3b);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgBox.playing .vgPlay{display:none}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted,#647770);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
+.adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
 </style>
-  <div class="v2head"><b>视频 · 星舰任务实验室</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
-  <div class="v2layout">
-    <div class="v2mainBox" data-src="https://aegisdelve.com/videos/b2-starship-main.mp4" data-poster="https://aegisdelve.com/videos/b2-starship-main-poster.jpg" role="button" tabindex="0" aria-label="点击播放主视频">
-      <img src="https://aegisdelve.com/videos/b2-starship-main-poster.jpg" alt="视频封面：星舰任务实验室">
-      <div class="v2play">▶</div>
+<div class="vgTitle">视频 · 星舰任务实验室</div>
+<div class="vgRow">
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-starship-1.mp4" data-poster="https://aegisdelve.com/videos/b4-starship-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-starship-1-poster.jpg" alt="视频封面：SpaceX星舰是什么物体？成功意味着什么？">
+      <div class="vgPlay">▶</div>
     </div>
-    <div class="v2side">
-      <p class="v2desc">逐阶段任务剖面动画：起飞、入轨、Starlink 部署、再入与塔架捕获，对应页面时间轴。</p>
-      <button class="v2altBtn" type="button"><span>▶ 看其他备选视频（2 支）</span><span class="arw">›</span></button>
-      <p class="v2credit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>VideoFromSpace / Space.com（素材署名 SpaceX）（商业媒体二次编辑 · 素材 SpaceX）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=mnlTgYM7E3k" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=mnlTgYM7E3k</a>。特别感谢原作者对知识的公开分享。</p>
-    </div>
+    <p class="vgDesc">解释星舰到底是什么、强在哪里，并串起到轨加注、登月与火星转移的任务图景。</p>
   </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-starship-2.mp4" data-poster="https://aegisdelve.com/videos/b4-starship-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-starship-2-poster.jpg" alt="视频封面：什么是可重复使用火箭？原理其实很简单">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">讲清垂直降落与复用的基本原理，理解火箭从一次性消耗走向反复使用的关键一步。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-starship-3.mp4" data-poster="https://aegisdelve.com/videos/b4-starship-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-starship-3-poster.jpg" alt="视频封面：22小时后，星舰被接住了｜Starship第15飞完整复盘">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">按时间线复盘星舰第 15 飞：起飞、热分离、入轨部署 26 颗星链、绕地 14 圈后再入并被塔臂捕获。</p>
+  </div>
+</div>
+<p class="vgCredit"><b>引用声明：</b>以下视频为引用，版权归原作者所有，此处仅作学习交流展示。来源：1. <a href="https://www.youtube.com/watch?v=yLkLDG4DUKc" target="_blank" rel="noopener noreferrer">SpaceX星舰是什么物体？成功意味着什么？</a> — 百科频道Luca；2. <a href="https://www.youtube.com/watch?v=Ank3iy6sosA" target="_blank" rel="noopener noreferrer">什么是可重复使用火箭？原理其实很简单</a> — 极客小冷；3. <a href="https://www.youtube.com/watch?v=CQ83Y0RRheM" target="_blank" rel="noopener noreferrer">22小时后，星舰被接住了｜Starship第15飞完整复盘</a> — 高老师。感谢原作者对知识的公开分享。</p>
 </section>
-<div class="adModal" id="adModal_starship" role="dialog" aria-modal="true" aria-label="备选视频">
-  <div class="adModalCard">
-    <div class="adModalTop"><b>备选视频 · 星舰任务实验室（点击播放）</b><button class="adModalClose" aria-label="关闭">×</button></div>
-    <div class="adModalBody">
-      <div class="adAlt">
-  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-starship-alt1.mp4" data-poster="https://aegisdelve.com/videos/b2-starship-alt1-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
-    <img src="https://aegisdelve.com/videos/b2-starship-alt1-poster.jpg" alt="封面：SpaceX Interplanetary Transport System">
-    <div class="miniPlay">▶</div>
-  </div>
-  <div class="adAltInfo">
-    <h5>SpaceX Interplanetary Transport System</h5>
-    <p>星际运输系统官方概念动画：发射、助推器塔架回收、在轨加注与火星转移（2016 概念构型）。</p>
-    <p>来源：SpaceX 官方频道（厂商官方）</p>
-    <a href="https://www.youtube.com/watch?v=0qo78R_yYFA" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
-  </div>
-</div>
-      <div class="adAlt">
-  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b2-starship-alt2.mp4" data-poster="https://aegisdelve.com/videos/b2-starship-alt2-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
-    <img src="https://aegisdelve.com/videos/b2-starship-alt2-poster.jpg" alt="封面：SpaceX Starship Orbital Refueling">
-    <div class="miniPlay">▶</div>
-  </div>
-  <div class="adAltInfo">
-    <h5>SpaceX Starship Orbital Refueling</h5>
-    <p>在轨对接与甲烷/液氧转移 3D 动画，对应页面「在轨加注」剖面。</p>
-    <p>来源：Evan Karen（个人 3D 动画创作者）</p>
-    <a href="https://www.youtube.com/watch?v=Srlr54ud3u4" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
-  </div>
-</div>
-      <p style="font-size:11px;color:#647770;line-height:1.7;margin:12px 0 0">以上视频均为引用，版权与原作者所有，仅作学习交流展示。点标题下方可打开原视频页面查看完整信息与署名。</p>
-    </div>
-  </div>
-</div>
 <script>
 (function(){
-  var sec=document.getElementById('adVideo_starship');
-  if(!sec) return;
-  function bindPlay(box){
+  var sec=document.getElementById('adVidGrid_starship');
+  if(!sec||!sec.querySelectorAll) return;
+  sec.querySelectorAll('.vgBox').forEach(function(box){
     var load=function(){
       if(box.dataset.loaded) return;
       box.dataset.loaded='1';
@@ -136,19 +94,10 @@ body.closeMode #globalAuto{display:none} #globalAuto{font-size:10px;padding:7px}
     };
     box.addEventListener('click',load);
     box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
-  }
-  bindPlay(sec.querySelector('.v2mainBox'));
-  var modal=document.getElementById('adModal_starship');
-  var btn=sec.querySelector('.v2altBtn');
-  var close=modal.querySelector('.adModalClose');
-  if(btn) btn.addEventListener('click',function(){modal.classList.add('open');document.body.style.overflow='hidden';});
-  function shut(){modal.classList.remove('open');document.body.style.overflow='';}
-  if(close) close.addEventListener('click',shut);
-  modal.addEventListener('click',function(e){if(e.target===modal) shut();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) shut();});
-  modal.querySelectorAll('.adAltVid').forEach(bindPlay);
+  });
 })();
 </script>
+
 
 
 

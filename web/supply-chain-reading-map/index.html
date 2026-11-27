@@ -316,99 +316,57 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 </main>
 
 
-<section class="adVideo2" id="adVideo_supply-chain-reading-map">
+<section class="adVidGrid" id="adVidGrid_supply-chain-reading-map">
 <style>
-.adVideo2{margin:18px 0;padding:16px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px;max-width:1800px}
-.adVideo2 *{box-sizing:border-box}
-.adVideo2 .v2head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.adVideo2 .v2head b{font-size:15px;letter-spacing:.3px;color:var(--ink,#183e3b)}
-.adVideo2 .v2head span{font-size:11.5px;color:var(--muted,#647770)}
-.adVideo2 .v2layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px;align-items:start}
-.adVideo2 .v2mainBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:10px;overflow:hidden;background:#0c1116;cursor:pointer}
-.adVideo2 .v2mainBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.adVideo2 .v2mainBox:hover img{transform:scale(1.02)}
-.adVideo2 .v2mainBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
-.adVideo2 .v2play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
-.adVideo2 .v2mainBox:hover .v2play{transform:translate(-50%,-50%) scale(1.08)}
-.adVideo2 .v2mainBox.playing .v2play{display:none}
-.adVideo2 .v2side{display:flex;flex-direction:column;gap:10px}
-.adVideo2 .v2desc{font-size:12.5px;color:#465e59;line-height:1.8;margin:0}
-.adVideo2 .v2altBtn{appearance:none;border:1px solid #007d7b;background:#e8f2ee;color:#006360;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:11px 14px;border-radius:9px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .2s}
-.adVideo2 .v2altBtn:hover{background:#d5e9e0}
-.adVideo2 .v2altBtn .arw{font-size:16px}
-.adVideo2 .v2credit{font-size:11px;color:var(--muted,#647770);line-height:1.75;margin:0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
-.adVideo2 .v2credit b{color:var(--teal,#007d7b)}
-.adVideo2 .v2credit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
-.adModal{position:fixed;inset:0;z-index:99999;background:rgba(10,20,20,.72);display:none;align-items:center;justify-content:center;padding:20px}
-.adModal.open{display:flex}
-.adModal .adModalCard{background:var(--paper,#fff);border:1px solid var(--line,#d5dfd5);border-radius:14px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.adModal .adModalTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#d5dfd5);position:sticky;top:0;background:var(--paper,#fff)}
-.adModal .adModalTop b{font-size:14px;color:var(--ink,#183e3b)}
-.adModal .adModalClose{appearance:none;border:1px solid var(--line,#d5dfd5);background:#f1f4ef;color:#183e3b;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
-.adModal .adModalBody{padding:16px 18px}
-.adModal .adAlt{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line,#d5dfd5)}
-.adModal .adAlt:last-child{border-bottom:0}
-.adModal .adAltVid{position:relative;flex:0 0 240px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0c1116;cursor:pointer}
-.adModal .adAltVid img{width:100%;height:100%;object-fit:cover;display:block}
-.adModal .adAltVid video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
-.adModal .adAltVid .miniPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.adModal .adAltVid.playing .miniPlay{display:none}
-.adModal .adAltInfo{flex:1;min-width:0}
-.adModal .adAltInfo h5{font-size:12.5px;margin:0 0 5px;color:var(--ink,#183e3b);line-height:1.5}
-.adModal .adAltInfo p{font-size:11px;color:var(--muted,#647770);line-height:1.7;margin:0 0 5px}
-.adModal .adAltInfo a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf;font-size:11px}
-@media(max-width:900px){.adVideo2 .v2layout{grid-template-columns:1fr}.adModal .adAlt{flex-direction:column}.adModal .adAltVid{flex:0 0 auto;width:100%}}
+.adVidGrid{margin:18px 0;padding:17px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink,#183e3b);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgBox.playing .vgPlay{display:none}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted,#647770);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
+.adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
 </style>
-  <div class="v2head"><b>视频 · 供应链读书地图 · 补充篇</b><span>点封面播放 · 视频单独存放于云端，不随本页加载</span></div>
-  <div class="v2layout">
-    <div class="v2mainBox" data-src="https://aegisdelve.com/videos/b3-supply-chain-reading-map-main.mp4" data-poster="https://aegisdelve.com/videos/b3-supply-chain-reading-map-main-poster.jpg" role="button" tabindex="0" aria-label="点击播放主视频">
-      <img src="https://aegisdelve.com/videos/b3-supply-chain-reading-map-main-poster.jpg" alt="视频封面：供应链读书地图 · 补充篇">
-      <div class="v2play">▶</div>
+<div class="vgTitle">视频 · 供应链读书地图·补充篇</div>
+<div class="vgRow">
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-supply-chain-reading-map-1.mp4" data-poster="https://aegisdelve.com/videos/b4-supply-chain-reading-map-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-supply-chain-reading-map-1-poster.jpg" alt="视频封面：【全站第一】TOC专题书籍01-目标-读书笔记">
+      <div class="vgPlay">▶</div>
     </div>
-    <div class="v2side">
-      <p class="v2desc">供应链专业频道的「每周一书」讲《目标》，与读书地图契合度最高，非泛泛书评。</p>
-      <button class="v2altBtn" type="button"><span>▶ 看其他备选视频（2 支）</span><span class="arw">›</span></button>
-      <p class="v2credit"><b>引用声明：</b>本视频为<b>引用</b>，版权与原作者所有，此处仅作学习交流展示。<b>来源：</b>The Planning Desk（供应链计划与设计频道）。<b>原视频：</b><a href="https://www.youtube.com/watch?v=HrKGPq01Y4I" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=HrKGPq01Y4I</a>。特别感谢原作者对知识的公开分享。</p>
-    </div>
+    <p class="vgDesc">精读高德拉特《目标》，讲清约束理论 TOC 的出发点与工厂改善的推进逻辑。</p>
   </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-supply-chain-reading-map-2.mp4" data-poster="https://aegisdelve.com/videos/b4-supply-chain-reading-map-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-supply-chain-reading-map-2-poster.jpg" alt="视频封面：精益思想">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">梳理精益思想的核心：价值流、消除浪费与持续改善，并解释丰田屋的结构。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b4-supply-chain-reading-map-3.mp4" data-poster="https://aegisdelve.com/videos/b4-supply-chain-reading-map-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b4-supply-chain-reading-map-3-poster.jpg" alt="视频封面：优思学院｜丰田模式与精益生产">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">归纳丰田模式的关键要素，把精益生产从工具层面提升到管理原则层面。</p>
+  </div>
+</div>
+<p class="vgCredit"><b>引用声明：</b>以下视频为引用，版权归原作者所有，此处仅作学习交流展示。来源：1. <a href="https://www.bilibili.com/video/BV1zS4y1z7DH" target="_blank" rel="noopener noreferrer">【全站第一】TOC专题书籍01-目标-读书笔记</a> — 沪上小黄；2. <a href="https://www.bilibili.com/video/BV1GZ4y1r7d3" target="_blank" rel="noopener noreferrer">精益思想</a> — 精益高手eason；3. <a href="https://www.bilibili.com/video/BV1Kr421b7xE" target="_blank" rel="noopener noreferrer">优思学院｜丰田模式与精益生产</a> — 优思学苑六西格玛。感谢原作者对知识的公开分享。</p>
 </section>
-<div class="adModal" id="adModal_supply-chain-reading-map" role="dialog" aria-modal="true" aria-label="备选视频">
-  <div class="adModalCard">
-    <div class="adModalTop"><b>备选视频 · 供应链读书地图 · 补充篇（点击播放）</b><button class="adModalClose" aria-label="关闭">×</button></div>
-    <div class="adModalBody">
-      <div class="adAlt">
-  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b3-supply-chain-reading-map-alt1.mp4" data-poster="https://aegisdelve.com/videos/b3-supply-chain-reading-map-alt1-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
-    <img src="https://aegisdelve.com/videos/b3-supply-chain-reading-map-alt1-poster.jpg" alt="封面：Eli Goldratt 谈：什么是约束理论（TOC）？">
-    <div class="miniPlay">▶</div>
-  </div>
-  <div class="adAltInfo">
-    <h5>Eli Goldratt 谈：什么是约束理论（TOC）？</h5>
-    <p>作者本人讲核心理论，5 分钟短片，适合作为「理论科普」补充点。</p>
-    <p>来源：TOCICO（约束理论国际认证机构）</p>
-    <a href="https://www.youtube.com/watch?v=W18n8m97uuk" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
-  </div>
-</div>
-      <div class="adAlt">
-  <div class="adAltVid" data-src="https://aegisdelve.com/videos/b3-supply-chain-reading-map-alt2.mp4" data-poster="https://aegisdelve.com/videos/b3-supply-chain-reading-map-alt2-poster.jpg" role="button" tabindex="0" aria-label="播放备选视频">
-    <img src="https://aegisdelve.com/videos/b3-supply-chain-reading-map-alt2-poster.jpg" alt="封面：《目标：持续改进的过程》book summary">
-    <div class="miniPlay">▶</div>
-  </div>
-  <div class="adAltInfo">
-    <h5>《目标：持续改进的过程》book summary</h5>
-    <p>经典著作完整摘要，信息密度高，适合读书地图的深度补充阅读区。</p>
-    <p>来源：Summary Secrets（书评摘要频道）</p>
-    <a href="https://www.youtube.com/watch?v=6eGJZDHnmw4" target="_blank" rel="noopener noreferrer">打开原视频页面 ↗</a>
-  </div>
-</div>
-      <p style="font-size:11px;color:#647770;line-height:1.7;margin:12px 0 0">以上视频均为引用，版权与原作者所有，仅作学习交流展示。点标题下方可打开原视频页面查看完整信息与署名。</p>
-    </div>
-  </div>
-</div>
 <script>
 (function(){
-  var sec=document.getElementById('adVideo_supply-chain-reading-map');
-  if(!sec) return;
-  function bindPlay(box){
+  var sec=document.getElementById('adVidGrid_supply-chain-reading-map');
+  if(!sec||!sec.querySelectorAll) return;
+  sec.querySelectorAll('.vgBox').forEach(function(box){
     var load=function(){
       if(box.dataset.loaded) return;
       box.dataset.loaded='1';
@@ -423,19 +381,10 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     };
     box.addEventListener('click',load);
     box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
-  }
-  bindPlay(sec.querySelector('.v2mainBox'));
-  var modal=document.getElementById('adModal_supply-chain-reading-map');
-  var btn=sec.querySelector('.v2altBtn');
-  var close=modal.querySelector('.adModalClose');
-  if(btn) btn.addEventListener('click',function(){modal.classList.add('open');document.body.style.overflow='hidden';});
-  function shut(){modal.classList.remove('open');document.body.style.overflow='';}
-  if(close) close.addEventListener('click',shut);
-  modal.addEventListener('click',function(e){if(e.target===modal) shut();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) shut();});
-  modal.querySelectorAll('.adAltVid').forEach(bindPlay);
+  });
 })();
 </script>
+
 
 <footer>Aegis Delve · 供应链管理案例 · 原文来源于得到大脑笔记，图示为基于原文逻辑的可视化整理</footer>
 
