@@ -113,16 +113,25 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 .tree-b b{color:var(--teal);font-weight:500;margin-right:4px}
 .lab-lg{font-size:11px;color:var(--dim);line-height:1.8;margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
 .lab-lg em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
-.iso-btn{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:7px 13px;font-size:12px;margin-top:12px}
+.iso-btn{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:7px 13px;font-size:12px;margin-top:12px;cursor:pointer}
 .iso-btn:hover{background:var(--tealbg)}
 .iso-box{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
-.iso-box.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.iso-box svg{width:100%;height:auto;display:block;background:#f7faf8;border:1px solid var(--line);border-radius:9px}
+.iso-box.on{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}
+.iso-stage{position:relative;min-height:360px;background:#f4f7f5;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.iso-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.iso-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:12px;line-height:1.8;text-align:center;padding:16px}
+.iso-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.iso-tools button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:5px 9px;font-size:11.5px;cursor:pointer}
+.iso-tools button:hover{border-color:var(--teal);color:var(--teal)}
+.iso-tools button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
+.iso-hint{font-size:10.5px;color:var(--dim);margin-top:7px;line-height:1.7}
 .iso-list{margin:0;padding:0;list-style:none}
 .iso-list li{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:11.5px;color:var(--muted);line-height:1.7;cursor:pointer}
 .iso-list li.on{border-color:var(--teal);background:var(--tealbg)}
 .iso-list li b{display:block;color:var(--ink);font-weight:500;font-size:12.5px}
-@media(max-width:900px){.lab-grid{grid-template-columns:1fr}.iso-box.on{grid-template-columns:1fr}}
+.iso-list li .part{display:block;color:var(--dim);font-size:10.5px;margin-top:2px}
+.iso-src{font-size:10.5px;color:var(--dim);line-height:1.8;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}.iso-box.on{grid-template-columns:1fr}.iso-stage{min-height:300px}}
 @media(max-width:520px){.lab-ctl{grid-template-columns:1fr}.bw-n{width:74px}.bw-ax{margin-left:82px}}
 </style>
 </head>
@@ -198,8 +207,9 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="lab-grid">
         <div>
           <div class="lab-view" id="labView"></div>
-          <button class="iso-btn" id="isoBtn" type="button">展开 2.5D 等距拆解（点击后加载）</button>
+          <button class="iso-btn" id="isoBtn" type="button">展开 3D 三层爆炸拆解 · 极氪 7X（点击后加载）</button>
           <div class="iso-box" id="isoBox"></div>
+          <p class="iso-hint">3D 模型以极氪 7X（SEA 架构）为原型程序化重建，车长 4800 / 轴距 2900 / 宽 1920 / 高 1650 mm 取自极氪官方参数；结构层为教学示意，不是厂家工程数模。点击后加载 three.js，拖拽旋转、滚轮缩放、点层名高亮。</p>
         </div>
         <div class="lab-side">
           <h3 class="lab-h" id="labTitle">—</h3>
@@ -523,35 +533,82 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 
   var isoBtn=document.getElementById('isoBtn'),isoBox=document.getElementById('isoBox');
   if(isoBtn&&isoBox){
-    isoBtn.addEventListener('click',function(){
-      if(isoBox.dataset.loaded){isoBox.className='iso-box'+(isoBox.className.indexOf('on')>=0?'':' on');return;}
-      isoBox.dataset.loaded='1';isoBox.className='iso-box on';isoBtn.textContent='收起 / 展开 2.5D 等距拆解';
-      var a=D[cur];
-      var layers=[
-        ['车身骨架与覆盖件','决定车长、车高与外形级别；硬点在这一层锁定。'],
-        [(a.k==='sea'?'电池包与地板平台':(a.k==='gta'?'一体式大梁与电池包':'地板通道与电池/油箱安装面')),a.hard],
-        ['前后电驱、悬架与轮组','轴距变化时轮组位置随之移动，安装点保持在带宽内。']
-      ];
-      var cols=['#e1f5ee','#9fe1cb','#5dcaa5'],ys=[92,164,236],w=118,d=58;
-      var sv='<svg viewBox="0 0 400 300" role="img" aria-label="2.5D 等距底盘分层拆解示意">';
-      ys.forEach(function(cy,i){
-        sv+='<g data-layer="'+i+'"><title>'+esc(layers[i][0])+'</title>';
-        sv+='<polygon points="'+f(150)+' '+f(cy-d/2)+' '+f(150+w)+' '+f(cy)+' '+f(150)+' '+f(cy+d/2)+' '+f(150-w)+' '+f(cy)+'" fill="'+cols[i]+'" stroke="#0f6e56" stroke-width="1"/>';
-        sv+='<line x1="'+f(150-w)+'" y1="'+f(cy)+'" x2="'+f(150)+'" y2="'+f(cy+d/2)+'" stroke="#0f6e56" stroke-width="0.6"/>';
-        sv+='<line x1="'+f(150)+'" y1="'+f(cy+d/2)+'" x2="'+f(150+w)+'" y2="'+f(cy)+'" stroke="#0f6e56" stroke-width="0.6"/>';
-        sv+='<text x="292" y="'+f(cy-3)+'" font-size="12" fill="#183e3b">'+esc('0'+(i+1)+' '+layers[i][0])+'</text></g>';
+    var layers=[
+      {t:'车身结构层',d:'穹甲车身、A/B/C 柱、门槛梁与一体压铸后车身；决定车长、车高与碰撞安全。',p:'A/B/C 柱 · 门槛梁 · 地板横梁 · 压铸后车身'},
+      {t:'电池底盘层',d:'第二代金砖电池平铺于地板下方，电芯阵列 + 底护板 + 田字格框架；SEA 的电池包安装平面是架构硬点之一。',p:'电芯阵列 · 冷却板 · 底护板 · 田字格框架'},
+      {t:'电驱悬架层',d:'前后双电机 + 双叉臂前悬 / 五连杆后悬，轮组随轴距在带宽内前后移动，安装点保持锁定。',p:'前后电机 · 减速器 · 双叉臂 · 五连杆 · 四轮'}
+    ];
+    function loadScript(src){
+      return new Promise(function(res,rej){
+        var el=document.createElement('script');el.src=src;
+        el.onload=function(){res();};el.onerror=function(){rej(new Error('load '+src));};
+        document.head.appendChild(el);
       });
-      sv+='<text x="30" y="288" font-size="10.5" fill="#88938a">点击后加载 · 纯 SVG 等距投影，无 WebGL</text></svg>';
-      isoBox.innerHTML=sv+'<ul class="iso-list">'+layers.map(function(l,i){return '<li data-l="'+i+'"><b>0'+(i+1)+' · '+esc(l[0])+'</b>'+esc(l[1])+'</li>';}).join('')+'</ul>';
-      var list=isoBox.querySelector('.iso-list'),svg=isoBox.querySelector('svg');
+    }
+    function shell(){
+      isoBox.innerHTML='<div><ul class="iso-list" id="isoList">'+layers.map(function(l,i){
+        return '<li data-l="'+i+'"><b>0'+(i+1)+' · '+esc(l.t)+'</b>'+esc(l.d)+'<span class="part">'+esc(l.p)+'</span></li>';
+      }).join('')+'</ul><div class="iso-tools"><button type="button" id="isoExplode">合拢</button><button type="button" id="isoSpin">自动旋转</button><button type="button" id="isoReset">复位视角</button></div>'+
+      '<div class="iso-src"><b>模型口径：</b>极氪 7X（SEA 架构）为原型，车长 4800 / 轴距 2900 / 宽 1920 / 高 1650 mm 取自极氪官方；结构为程序化教学示意，非厂家工程数模。结构参考：ZEEKR 7X 官方产品手册（穹甲车身、透明底盘、一体压铸后车身、双腔空悬）。<br><a href="https://zeekrlife.com/zh-hk/models/7x" target="_blank" rel="noopener">极氪 7X 官方参数 ↗</a></div></div>'+
+      '<div><div class="iso-stage" id="isoStage"><div class="iso-loading" id="isoLoading">正在加载 three.js 与 3D 模型…<br>首次需下载约 670 KB，之后走浏览器缓存。</div></div></div>';
+      var list=document.getElementById('isoList');
       list.addEventListener('click',function(e){
         var li=e.target&&e.target.closest&&e.target.closest('li');if(!li)return;
-        var idx=li.dataset.l;
+        var idx=Number(li.dataset.l);
         [].forEach.call(list.querySelectorAll('li'),function(x){x.className=x===li?'on':'';});
-        [].forEach.call(svg.querySelectorAll('g[data-layer]'),function(g){g.setAttribute('opacity',g.dataset.layer===idx?'1':'0.35');});
+        if(window.GeelyExplode3D)window.GeelyExplode3D.focus(idx);
       });
+      var btnX=document.getElementById('isoExplode'),btnS=document.getElementById('isoSpin'),btnR=document.getElementById('isoReset');
+      var merged=false;
+      btnX.addEventListener('click',function(){
+        merged=!merged;
+        if(window.GeelyExplode3D)window.GeelyExplode3D.explode(!merged);
+        btnX.textContent=merged?'展开爆炸':'合拢';
+        btnX.className=merged?'on':'';
+      });
+      btnS.addEventListener('click',function(){
+        var on=btnS.className!=='on';
+        btnS.className=on?'on':'';
+        if(window.GeelyExplode3D)window.GeelyExplode3D.spin(on);
+      });
+      btnR.addEventListener('click',function(){
+        if(window.GeelyExplode3D)window.GeelyExplode3D.reset();
+      });
+    }
+    function start(){
+      isoBox.dataset.loaded='1';isoBox.className='iso-box on';
+      isoBtn.textContent='收起 3D 拆解';
+      shell();
+      if(!window.THREE){
+        loadScript('/assets/three.r160.min.js').catch(function(){
+          var ld=document.getElementById('isoLoading');if(ld)ld.textContent='three.js 加载失败，请检查网络后重试。';
+        }).then(function(){
+          if(!window.THREE)return;
+          return loadScript('/assets/geely-explode3d.js');
+        }).then(function(){
+          var ld=document.getElementById('isoLoading');if(ld)ld.parentNode.removeChild(ld);
+          var st=document.getElementById('isoStage');
+          if(window.GeelyExplode3D&&st)window.GeelyExplode3D.init(st);
+        }).catch(function(){
+          var ld=document.getElementById('isoLoading');if(ld)ld.textContent='3D 模型加载失败，请刷新重试。';
+        });
+      }else{
+        var ld=document.getElementById('isoLoading');if(ld)ld.parentNode.removeChild(ld);
+        var st=document.getElementById('isoStage');
+        if(window.GeelyExplode3D&&st)window.GeelyExplode3D.init(st);
+      }
+    }
+    isoBtn.addEventListener('click',function(){
+      if(isoBox.dataset.loaded){
+        var on=isoBox.className.indexOf('on')>=0;
+        isoBox.className=on?'iso-box':'iso-box on';
+        isoBtn.textContent=on?'展开 3D 三层爆炸拆解 · 极氪 7X（点击后加载）':'收起 3D 拆解';
+        return;
+      }
+      start();
     });
   }
+
 })();
 </script>
 
