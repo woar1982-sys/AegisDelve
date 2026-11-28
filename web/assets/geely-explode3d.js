@@ -35,6 +35,30 @@
     if (rot) mesh.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0);
     return mesh;
   }
+  /* 封闭截面梁：截面 w(横向)×h(竖向)，沿 a→b 拉伸；端面法向由 makeBasis 固定，
+     不会像 lookAt 那样让竖梁截面翻转。用于白车身骨架的"矩形管"。*/
+  function beam(a, b, w, h, m) {
+    var va = new T.Vector3(a[0], a[1], a[2]);
+    var vb = new T.Vector3(b[0], b[1], b[2]);
+    var dir = vb.clone().sub(va);
+    var len = dir.length();
+    if (len < 1e-6) return null;
+    dir.normalize();
+    var up = new T.Vector3(0, 1, 0);
+    if (Math.abs(dir.dot(up)) > 0.93) up.set(0, 0, 1);
+    var right = new T.Vector3().crossVectors(up, dir).normalize();
+    var trueUp = new T.Vector3().crossVectors(dir, right).normalize();
+    var mesh = new T.Mesh(new T.BoxGeometry(w, h, len), m);
+    mesh.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right, trueUp, dir));
+    mesh.position.copy(va.clone().add(vb).multiplyScalar(0.5));
+    return mesh;
+  }
+  /* 焊接/压铸节点：盖住梁与梁的接头，避免出现"细杆搭积木"的缝。*/
+  function node(p, s, m) {
+    var mesh = new T.Mesh(new T.BoxGeometry(s, s, s), m);
+    mesh.position.set(p[0], p[1], p[2]);
+    return mesh;
+  }
   function label(text, color, x, y, z) {
     var c = document.createElement('canvas'); c.width = 512; c.height = 96;
     var g = c.getContext('2d');
@@ -56,55 +80,152 @@
     return sp;
   }
 
+  /* 加强板/冲压节点：白车身不是"杆焊接"，A/B/C 柱根部与塔顶都有大面积
+     冲压加强板。用 Shape 在车辆侧视平面(X,Y)勾勒，沿 Z 拉出薄板。 */
+  function gusset(pts, z, m, thickness) {
+    var sh = new T.Shape();
+    sh.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
+    sh.closePath();
+    var geo = new T.ExtrudeGeometry(sh, { depth: thickness || 0.022, bevelEnabled: false });
+    geo.translate(0, 0, z - (thickness || 0.022) / 2);
+    return new T.Mesh(geo, m);
+  }
+  /* 轮拱：半环梁，TorusGeometry 默认在 XY 平面，arc=PI 即上半圆。*/
+  function arch(x, y, z, radius, tube, m) {
+    var mesh = new T.Mesh(new T.TorusGeometry(radius, tube, 8, 24, Math.PI), m);
+    mesh.position.set(x, y, z);
+    return mesh;
+  }
+
   function buildBody() {
     var g = new T.Group();
-    var frame = mat(0x0f6e56, { roughness: 0.5, metalness: 0.25 });
-    var pillar = mat(0x15715c);
-    var shell = mat(0x8fc5b6, { transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false });
-    var cast = mat(0x1b8a6d, { roughness: 0.45, metalness: 0.35 });
-    // 门槛梁（左右）
-    g.add(boxMesh(3.55, 0.14, 0.12, frame, 0, 0.02, 0.86));
-    g.add(boxMesh(3.55, 0.14, 0.12, frame, 0, 0.02, -0.86));
-    // 地板横梁
-    [-1.35, -0.5, 0.45, 1.25].forEach(function (x) {
-      g.add(boxMesh(0.09, 0.1, 1.72, frame, x, 0.02, 0));
+    // 配色参考用户提供的五大架构官方白车身实拍：热成型钢安全笼为深青灰，
+    // 铝压铸件为银灰，高强钢传力件为中灰。不再用单一绿色细杆。
+    var cage = mat(0x748e93, { roughness: 0.44, metalness: 0.58 });
+    var cage2 = mat(0x8ba2a6, { roughness: 0.46, metalness: 0.52 });
+    var alu = mat(0xc6d1d3, { roughness: 0.36, metalness: 0.72 });
+    var steel = mat(0x9aabb0, { roughness: 0.46, metalness: 0.6 });
+    var sub = mat(0x667c82, { roughness: 0.5, metalness: 0.58 });
+    var plate = mat(0x88a0a6, { roughness: 0.5, metalness: 0.5, side: T.DoubleSide });
+    var skin = mat(0xa9c0c4, { transparent: true, opacity: 0.12, side: T.DoubleSide, depthWrite: false });
+    var panel = mat(0xc3d0d2, { transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false });
+
+    // ── 1. 门槛梁：贯穿式封闭截面矩形管（安全笼下边）──
+    [-1, 1].forEach(function (s) {
+      var z = s * 0.85;
+      g.add(beam([1.68, 0.29, z], [-1.66, 0.29, z], 0.14, 0.19, cage));
+      g.add(node([1.68, 0.29, z], 0.19, cage));
+      g.add(node([-1.66, 0.29, z], 0.19, cage));
     });
-    // A/B/C 柱（左右）
-    [[1.42, 1.02, -0.32], [0.15, 1.02, 0], [-1.18, 1.0, 0.28]].forEach(function (p) {
-      [-1, 1].forEach(function (s) {
-        g.add(rodMesh(0.055, Math.sqrt(p[1] * p[1] + p[2] * p[2]), pillar,
-          p[0], p[1] / 2, s * 0.85,
-          [s * Math.atan2(p[2], p[1]), 0, 0]));
+
+    // ── 2. A/B/C/D 柱：封闭截面变截面梁 + 根部冲压加强板 ──
+    var pillars = [
+      { base: [1.62, 0.31, 0.85], top: [0.86, 1.42, 0.80], w: 0.13, h: 0.16 }, // A
+      { base: [0.10, 0.29, 0.85], top: [0.05, 1.50, 0.80], w: 0.15, h: 0.14 }, // B
+      { base: [-1.30, 0.30, 0.84], top: [-1.55, 1.42, 0.78], w: 0.13, h: 0.14 }, // C
+      { base: [-2.06, 0.32, 0.78], top: [-1.92, 1.30, 0.72], w: 0.11, h: 0.12 }  // D
+    ];
+    [-1, 1].forEach(function (s) {
+      pillars.forEach(function (p, idx) {
+        var b = [p.base[0], p.base[1], s * p.base[2]];
+        var t = [p.top[0], p.top[1], s * p.top[2]];
+        g.add(beam(b, t, p.w, p.h, idx === 0 ? cage2 : cage));
+        g.add(node(b, 0.19, cage));
+        g.add(node(t, 0.15, cage));
       });
+      // A 柱下加强板（三角冲压件，连接 A 柱与门槛，消除"杆感"）
+      g.add(gusset([[1.68, 0.29], [1.62, 0.76], [1.02, 0.29]], s * 0.855, plate, 0.028));
+      // B 柱加强板（竖向长条，带减重孔轮廓）
+      g.add(gusset([[0.10, 0.29], [0.05, 1.46], [-0.09, 1.44], [-0.03, 0.29]], s * 0.858, plate, 0.026));
+      // C 柱下加强板
+      g.add(gusset([[-1.30, 0.30], [-1.35, 0.74], [-1.72, 0.31]], s * 0.845, plate, 0.026));
+      // 车门防撞梁（门框内斜置高强钢梁）
+      g.add(beam([1.38, 0.58, s * 0.87], [0.26, 0.70, s * 0.87], 0.055, 0.075, steel));
+      g.add(beam([-0.02, 0.70, s * 0.87], [-1.18, 0.60, s * 0.87], 0.055, 0.075, steel));
     });
-    // 车顶纵梁 + 横梁
-    [-1, 1].forEach(function (s) { g.add(boxMesh(2.7, 0.08, 0.09, frame, -0.05, 0.99, s * 0.8)); });
-    [1.2, 0.2, -0.95].forEach(function (x) { g.add(boxMesh(0.08, 0.07, 1.6, frame, x, 1.0, 0)); });
-    // 前舱与后部的防撞梁
-    g.add(boxMesh(0.1, 0.16, 1.7, frame, 2.28, 0.12, 0));
-    g.add(boxMesh(0.14, 0.22, 1.72, cast, -2.24, 0.14, 0));
-    // 一体压铸后车身（后段整片）
-    g.add(boxMesh(1.0, 0.3, 1.66, cast, -1.86, 0.16, 0));
-    // 半透明覆盖件：按极氪 7X 侧面轮廓挤出（轿跑 SUV 姿态）
-    var sh = new T.Shape();
-    sh.moveTo(2.40, 0.28); sh.lineTo(2.38, 0.72); sh.lineTo(1.55, 0.82);
-    sh.lineTo(0.92, 1.36); sh.quadraticCurveTo(0.62, 1.58, 0.15, 1.60);
-    sh.lineTo(-0.75, 1.58); sh.quadraticCurveTo(-1.35, 1.52, -1.72, 1.20);
-    sh.lineTo(-2.16, 1.04); sh.lineTo(-2.40, 0.92); sh.lineTo(-2.38, 0.28);
-    sh.lineTo(2.40, 0.28);
-    var geo = new T.ExtrudeGeometry(sh, { depth: 1.86, bevelEnabled: false, curveSegments: 8 });
-    geo.translate(0, 0, -0.93);
-    var skin = new T.Mesh(geo, mat(0x8fc5b6, { transparent: true, opacity: 0.19, side: T.DoubleSide, depthWrite: false }));
-    g.add(skin);
-    // 车窗带（深色半透明）
-    var win = new T.Shape();
-    win.moveTo(1.35, 0.86); win.lineTo(0.86, 1.32); win.quadraticCurveTo(0.6, 1.5, 0.2, 1.51);
-    win.lineTo(-0.7, 1.49); win.quadraticCurveTo(-1.2, 1.44, -1.55, 1.16);
-    win.lineTo(-1.55, 0.86); win.lineTo(1.35, 0.86);
-    var wg = new T.ExtrudeGeometry(win, { depth: 1.74, bevelEnabled: false, curveSegments: 8 });
-    wg.translate(0, 0, -0.87);
-    g.add(new T.Mesh(wg, mat(0x2d5f6e, { transparent: true, opacity: 0.13, side: T.DoubleSide, depthWrite: false })));
-    g.add(label('01 车身结构层', '#0f6e56', 2.15, 1.5, 0));
+
+    // ── 3. 车顶边梁 + 顶盖横梁（翻滚保护闭环）──
+    [-1, 1].forEach(function (s) {
+      var z = s * 0.80;
+      g.add(beam([0.86, 1.42, s * 0.80], [0.05, 1.50, z], 0.11, 0.11, cage));
+      g.add(beam([0.05, 1.50, z], [-1.55, 1.42, s * 0.78], 0.11, 0.11, cage));
+      g.add(beam([-1.55, 1.42, s * 0.78], [-1.92, 1.30, s * 0.72], 0.10, 0.10, cage));
+    });
+    [0.86, 0.05, -0.82, -1.55].forEach(function (x) {
+      var y = x === 0.05 ? 1.50 : (x === -1.55 ? 1.42 : 1.44);
+      g.add(beam([x, y, -0.80], [x, y, 0.80], 0.10, 0.10, cage));
+    });
+
+    // ── 4. 地板：中央通道 + 多道横梁（六纵多横的简化表达）──
+    g.add(beam([1.50, 0.33, 0], [-1.80, 0.33, 0], 0.26, 0.15, steel));
+    [1.30, 0.45, -0.45, -1.35].forEach(function (x) {
+      g.add(beam([x, 0.27, -0.85], [x, 0.27, 0.85], 0.10, 0.11, steel));
+    });
+    [-0.45, 0.45].forEach(function (z) {
+      g.add(beam([1.45, 0.26, z], [-1.60, 0.26, z], 0.09, 0.10, steel));
+    });
+
+    // ── 5. 前舱：前纵梁(带溃缩诱导槽) + 塔顶 + 吸能盒 + 副车架 ──
+    [-1, 1].forEach(function (s) {
+      var z = s * 0.58;
+      g.add(beam([1.62, 0.32, z], [2.24, 0.32, z], 0.14, 0.16, steel));
+      [1.78, 1.94, 2.10].forEach(function (x) { // 溃缩诱导槽
+        g.add(beam([x, 0.32, z], [x + 0.03, 0.32, z], 0.165, 0.185, sub));
+      });
+      g.add(beam([2.24, 0.32, z], [2.38, 0.32, z], 0.18, 0.18, alu)); // 吸能盒
+      // 减震器塔顶：压铸碗形件（圆柱 + 上沿环 + 加强板）
+      var tower = new T.Mesh(new T.CylinderGeometry(0.23, 0.27, 0.22, 18), alu);
+      tower.position.set(1.46, 0.70, s * 0.66);
+      g.add(tower);
+      var ring = new T.Mesh(new T.TorusGeometry(0.235, 0.028, 8, 22), sub);
+      ring.position.set(1.46, 0.81, s * 0.66); ring.rotation.x = Math.PI / 2;
+      g.add(ring);
+      g.add(gusset([[1.68, 0.30], [1.62, 0.80], [1.10, 0.32]], s * 0.70, plate, 0.028));
+      // 前轮拱（半环梁）
+      g.add(arch(1.45, 0.42, s * 0.88, 0.44, 0.055, cage));
+      // 前副车架纵梁
+      g.add(beam([1.04, 0.10, s * 0.68], [1.88, 0.10, s * 0.68], 0.12, 0.11, sub));
+    });
+    g.add(beam([2.40, 0.40, -0.88], [2.40, 0.40, 0.88], 0.13, 0.15, alu)); // 前防撞梁
+    [1.08, 1.86].forEach(function (x) {
+      g.add(beam([x, 0.10, -0.68], [x, 0.10, 0.68], 0.11, 0.11, sub)); // 副车架横梁
+    });
+    // 前围板（防火墙）：半透明隔板 + 三道竖向加强筋
+    g.add(boxMesh(0.045, 0.72, 1.56, panel, 1.57, 0.70, 0));
+    [-0.55, 0, 0.55].forEach(function (z) {
+      g.add(beam([1.56, 0.36, z], [1.56, 1.06, z], 0.055, 0.06, steel));
+    });
+
+    // ── 6. 后部：一体压铸后车身 + 后纵梁 + 后副车架 ──
+    g.add(boxMesh(1.10, 0.14, 1.62, alu, -1.86, 0.26, 0)); // 压铸后地板
+    [-1.86, -1.50].forEach(function (x) {
+      g.add(beam([x, 0.35, -0.80], [x, 0.35, 0.80], 0.07, 0.08, sub)); // 压铸加强筋
+    });
+    [-1, 1].forEach(function (s) {
+      var z = s * 0.58;
+      g.add(beam([-1.30, 0.30, z], [-2.24, 0.33, z], 0.14, 0.15, steel)); // 后纵梁
+      g.add(beam([-2.24, 0.33, z], [-2.36, 0.38, z], 0.18, 0.18, alu));  // 后吸能盒
+      g.add(arch(-1.45, 0.42, s * 0.88, 0.44, 0.055, cage));              // 后轮拱
+      g.add(beam([-1.02, 0.10, s * 0.66], [-1.94, 0.10, s * 0.66], 0.12, 0.11, sub)); // 后副车架
+    });
+    g.add(beam([-2.38, 0.42, -0.86], [-2.38, 0.42, 0.86], 0.13, 0.15, alu)); // 后防撞梁
+    [-1.06, -1.90].forEach(function (x) {
+      g.add(beam([x, 0.10, -0.66], [x, 0.10, 0.66], 0.11, 0.11, sub));
+    });
+
+    // ── 7. 半透明覆盖板：只勾车身侧影与顶盖，提示这是车而不是架子 ──
+    var outline = [
+      [2.40, 0.38], [2.38, 0.74], [1.55, 0.84], [0.92, 1.38],
+      [0.62, 1.58], [0.15, 1.60], [-0.75, 1.58], [-1.35, 1.52],
+      [-1.72, 1.22], [-2.16, 1.06], [-2.40, 0.92], [-2.38, 0.38]
+    ];
+    [-0.895, 0.895].forEach(function (z) { g.add(gusset(outline, z, skin, 0.012)); });
+    // 顶盖：横向薄板，盖住车顶梁但不遮挡侧视骨架
+    var roof = boxMesh(2.5, 0.012, 1.56, panel, -0.35, 1.47, 0);
+    roof.rotation.z = -0.02;
+    g.add(roof);
+    g.add(label('01 车身结构层', '#0f6e56', 2.15, 1.78, 0));
     return g;
   }
 
@@ -218,6 +339,14 @@
       groups.push(g); root.add(g);
       labels.push(g.children.filter(function (c) { return c.isSprite; })[0]);
     });
+    // 窄屏把层名标签向内收，避免右侧被裁切
+    if (w < 600) {
+      labels.forEach(function (sp) {
+        if (!sp) return;
+        sp.position.x = 1.15;
+        sp.scale.set(1.5, 0.28, 1);
+      });
+    }
     addAxes();
     explodeCur = 0;
     bindInput();
