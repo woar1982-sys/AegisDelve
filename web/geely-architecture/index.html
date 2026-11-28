@@ -82,6 +82,48 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 .adVidGrid .vgCredit b{color:var(--teal)}
 .adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav{gap:10px}}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px 18px;margin-top:14px}
+.lab-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.lab-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 14px;font-size:12.5px;line-height:1.6}
+.lab-tab:hover{border-color:var(--teal);color:var(--teal)}
+.lab-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px}
+.lab-view{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0}
+.lab-view svg{width:100%;height:auto;display:block}
+.lab-side{min-width:0}
+.lab-h{font-size:13px;font-weight:500;margin:0 0 7px;color:var(--ink)}
+.lab-meta{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.lab-meta b{color:var(--ink);font-weight:500}
+.lab-ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 4px}
+.lab-ctl label{font-size:11px;color:var(--muted);display:block}
+.lab-ctl input[type=range]{width:100%;accent-color:var(--teal);margin-top:2px}
+.lab-val{font:11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.bw{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:11.5px}
+.bw-n{width:92px;flex:none;color:var(--muted)}
+.bw-l{width:44px;flex:none;color:var(--dim);font-size:10.5px}
+.bw-t{position:relative;flex:1;height:10px;background:#e9efe9;border-radius:5px;overflow:hidden}
+.bw-t i{position:absolute;top:0;bottom:0;border-right:1px solid #d5dfd5}
+.bw-b{position:absolute;top:0;bottom:0;border-radius:5px;background:#bfded5;opacity:.62}
+.bw-b.on{background:var(--teal);opacity:1}
+.bw-ax{display:flex;justify-content:space-between;margin-left:100px;margin-right:44px;font-size:10px;color:var(--dim)}
+.tree{display:flex;flex-wrap:wrap;gap:6px}
+.tree-b{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:5px 9px;font-size:11.5px;line-height:1.5}
+.tree-b:hover{border-color:var(--teal);background:var(--tealbg)}
+.tree-b.on{border-color:var(--teal);background:var(--tealbg)}
+.tree-b b{color:var(--teal);font-weight:500;margin-right:4px}
+.lab-lg{font-size:11px;color:var(--dim);line-height:1.8;margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+.lab-lg em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.iso-btn{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:7px 13px;font-size:12px;margin-top:12px}
+.iso-btn:hover{background:var(--tealbg)}
+.iso-box{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.iso-box.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.iso-box svg{width:100%;height:auto;display:block;background:#f7faf8;border:1px solid var(--line);border-radius:9px}
+.iso-list{margin:0;padding:0;list-style:none}
+.iso-list li{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:11.5px;color:var(--muted);line-height:1.7;cursor:pointer}
+.iso-list li.on{border-color:var(--teal);background:var(--tealbg)}
+.iso-list li b{display:block;color:var(--ink);font-weight:500;font-size:12.5px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}.iso-box.on{grid-template-columns:1fr}}
+@media(max-width:520px){.lab-ctl{grid-template-columns:1fr}.bw-n{width:74px}.bw-ax{margin-left:82px}}
 </style>
 </head>
 <body>
@@ -90,6 +132,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <a class="brand" href="/">Aegis Delve</a>
     <nav>
       <a href="#overview">五大架构</a>
+      <a href="#lab">互动实验台</a>
       <a href="#timeline">开发脉络</a>
       <a href="#models">产品矩阵</a>
       <a href="#proscons">优劣</a>
@@ -143,6 +186,35 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <p class="row"><b>验证</b>开发 3 年+、859 台试验车、611 万公里验证</p>
         <p class="row"><b>落点</b>2026-08-28 发布，首搭吉利银河战舰 700</p>
         <p class="row"><b>装备</b>雷神 EM-T、AI 数字底盘、三电机四驱</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lab">
+    <div class="sec-h"><span class="no">01a</span><h2>互动实验台 · 看懂「什么不变、什么能变」</h2><span class="hint">切架构 · 拖滑块 · 点车型回灌参数</span></div>
+    <p class="lead">平台的本质，是一组锁定的硬点加上一段允许伸缩的带宽。下面把五个架构放进同一套视图：金色圆点是锁定硬点，滑块调的是公开车型覆盖到的尺寸区间，点车型卡片会把它的参数灌回主视图。</p>
+    <div class="lab" id="archLab">
+      <div class="lab-tabs" id="labTabs"></div>
+      <div class="lab-grid">
+        <div>
+          <div class="lab-view" id="labView"></div>
+          <button class="iso-btn" id="isoBtn" type="button">展开 2.5D 等距拆解（点击后加载）</button>
+          <div class="iso-box" id="isoBox"></div>
+        </div>
+        <div class="lab-side">
+          <h3 class="lab-h" id="labTitle">—</h3>
+          <p class="lab-meta" id="labMeta"></p>
+          <div class="lab-ctl" id="labCtl"></div>
+          <h3 class="lab-h" style="margin-top:12px">级别带宽 · 五个架构叠看</h3>
+          <div id="labBand"></div>
+          <h3 class="lab-h" style="margin-top:12px">车型衍生 · 点选回灌参数</h3>
+          <div class="tree" id="labTree"></div>
+          <div class="lab-lg">
+            <em style="background:#854f0b"></em>锁定硬点（示意位置）　
+            <em style="background:#007d7b"></em>可变尺寸（公开车型归纳）<br>
+            <b>口径：</b>级别带宽与 SPA Evo 的 3050/5000mm 门槛为官方口径；轴距、车长由公开车型参数归纳，不是厂家公布的架构带宽；硬点位置为教学示意，不代表真实工程坐标。
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -298,6 +370,188 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     box.addEventListener('click',load);
     box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
   });
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('archLab');
+  if(!root||!root.querySelectorAll||!document.createElement) return;
+  var tabs=document.getElementById('labTabs'), view=document.getElementById('labView'),
+      title=document.getElementById('labTitle'), meta=document.getElementById('labMeta'),
+      ctl=document.getElementById('labCtl'), bandBox=document.getElementById('labBand'),
+      tree=document.getElementById('labTree');
+  if(!tabs||!view||!title||!meta||!ctl||!bandBox||!tree) return;
+
+  var LV=['A0','A','B','C','D','E'];
+  var D=[
+    {k:'cma',n:'CMA',tag:'A~B 级 · 基础模块化',band:[1,2],wb:[2680,2850],ln:[4400,4780],ht:[1450,1530],
+     off:'吉利与沃尔沃共同研发，覆盖 A~B 级；2016 年发布。',
+     hard:'示意锁定项：前围—踏板基准、乘员舱地板通道高度、前悬架安装点。',
+     cars:[['沃尔沃 XC40','沃尔沃',2702,4425,1470],['领克 01','领克',2734,4549,1480],['领克 03','领克',2730,4657,1450],['吉利星越 L','吉利',2845,4770,1520]],
+     note:'轴距/车长由公开车型参数归纳；硬点位置为教学示意。'},
+    {k:'spa',n:'SPA / SPA Evo',tag:'C~D 级 · Evo 门槛 ≥3050 / 5000mm',band:[3,4],wb:[2940,3160],ln:[4950,5240],ht:[1490,1570],
+     off:'SPA Evo 聚焦轴距 ≥3050mm、车长 ≥5000mm 的大型高端混动车。',
+     hard:'示意锁定项：仪表台到前轴距离、中央通道高度、后悬架硬点。',
+     cars:[['沃尔沃 XC90','沃尔沃',2984,4953,1510],['领克 09','领克',2998,5042,1540],['沃尔沃 S90','沃尔沃',3061,5090,1500],['领克 900','领克',3160,5240,1560]],
+     note:'3050/5000mm 为官方门槛；其余车型参数来自公开资料归纳。'},
+    {k:'sea',n:'SEA / SEA-S',tag:'A~E 级 · 原生纯电 · 900V',band:[1,5],wb:[2650,3200],ln:[4300,5210],ht:[1450,1620],
+     off:'覆盖 A~E 级，官方称全球最大带宽；900V 电压平台与 AI 数字底盘。',
+     hard:'示意锁定项：电池包安装平面、前后电驱安装点、地板高度。',
+     cars:[['极氪 X','极氪',2750,4450,1480],['极氪 001','极氪',3005,4977,1530],['领克 Z10','领克',3005,5028,1510],['极氪 009','极氪',3200,5209,1600]],
+     note:'A~E 级带宽为官方口径；车型参数为公开资料归纳。'},
+    {k:'gea',n:'GEA / GEA Evo',tag:'A~D 级 · 多能源兼容',band:[1,4],wb:[2650,3030],ln:[4450,5210],ht:[1470,1570],
+     off:'覆盖 A~D 级，兼容纯电、插混、增程、甲醇四种能源形式。',
+     hard:'示意锁定项：踏板基准、电池/油箱共用安装面、地板通道高度。',
+     cars:[['银河 E5','银河',2750,4615,1490],['银河星舰 7','银河',2755,4740,1505],['银河星耀 8','银河',2928,5018,1520],['银河 M9','银河',3030,5205,1560]],
+     note:'GEA Evo 旗舰车型完整参数公开有限；区间由公开车型归纳。'},
+    {k:'gta',n:'GTA',tag:'原生新能源越野',band:null,wb:[2880,3020],ln:[4900,5150],ht:[1780,1960],
+     off:'从 0 到 1 正向研发的原生新能源越野架构，承载式车身 + 一体式大梁。',
+     hard:'示意锁定项：一体式大梁节点、悬架硬点、接近角与离去角基准。',
+     cars:[['银河战舰 700','银河',2950,5020,1880]],
+     note:'GTA 不按 A~E 级别划分；首搭车型完整参数公开有限，数值为示意并已标注。'}
+  ];
+
+  var cur=0,wb=0,ln=0,ht=0;
+  function f(n){return Math.round(n*10)/10;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function buildShell(){
+    tabs.innerHTML=D.map(function(x,i){return '<button type="button" class="lab-tab'+(i===cur?' on':'')+'" data-i="'+i+'">'+esc(x.n)+'</button>';}).join('');
+    ctl.innerHTML='<div><label>轴距 <span class="lab-val" id="vWb"></span></label><input type="range" id="sWb" min="2400" max="3300" step="10"></div>'+
+      '<div><label>车长 <span class="lab-val" id="vLn"></span></label><input type="range" id="sLn" min="4200" max="5300" step="10"></div>'+
+      '<div><label>车高 <span class="lab-val" id="vHt"></span></label><input type="range" id="sHt" min="1400" max="2000" step="10"></div>';
+  }
+
+  function renderBand(){
+    var rows=D.map(function(x,i){
+      var b=x.band,st,lb;
+      if(b){st='left:'+(b[0]/6*100)+'%;width:'+((b[1]-b[0]+1)/6*100)+'%';lb=LV[b[0]]+'~'+LV[b[1]];}
+      else{st='left:83.33%;width:16.67%';lb='越野';}
+      return '<div class="bw"><span class="bw-n">'+esc(x.n.split(' / ')[0])+'</span><span class="bw-t">'+
+        '<i style="left:16.66%"></i><i style="left:33.33%"></i><i style="left:50%"></i><i style="left:66.66%"></i><i style="left:83.33%"></i>'+
+        '<span class="bw-b'+(i===cur?' on':'')+'" style="'+st+'"></span></span><span class="bw-l">'+lb+'</span></div>';
+    }).join('');
+    bandBox.innerHTML=rows+'<div class="bw-ax"><span>A0</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>';
+  }
+
+  function renderTree(){
+    tree.innerHTML=D[cur].cars.map(function(c,i){
+      return '<button type="button" class="tree-b" data-c="'+i+'"><b>'+esc(c[1])+'</b>'+esc(c[0])+(D[cur].k==='gta'?' · 示意':'')+'</button>';
+    }).join('');
+  }
+
+  function setVals(){
+    var a=D[cur],s;
+    wb=Math.round((a.wb[0]+a.wb[1])/2/10)*10;
+    ln=Math.round((a.ln[0]+a.ln[1])/2/10)*10;
+    ht=Math.round((a.ht[0]+a.ht[1])/2/10)*10;
+    s=document.getElementById('sWb');if(s){s.min=a.wb[0];s.max=a.wb[1];s.value=wb;}
+    s=document.getElementById('sLn');if(s){s.min=a.ln[0];s.max=a.ln[1];s.value=ln;}
+    s=document.getElementById('sHt');if(s){s.min=a.ht[0];s.max=a.ht[1];s.value=ht;}
+    updateVals();
+  }
+
+  function updateVals(){
+    var a=D[cur];
+    function put(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+    put('vWb',wb+' / '+a.wb[0]+'–'+a.wb[1]);
+    put('vLn',ln+' / '+a.ln[0]+'–'+a.ln[1]);
+    put('vHt',ht+' / '+a.ht[0]+'–'+a.ht[1]);
+  }
+
+  function draw(){
+    var a=D[cur],S=0.086,xF=162,yG=204,r=29;
+    var xR=xF+wb*S,non=Math.max(0,ln-wb),fo=non*0.44,ro=non*0.56;
+    var xN=xF-fo*S,xT=xR+ro*S;
+    var yRoof=yG-ht*S,yBelt=yG-ht*S*0.62,yHood=yG-ht*S*0.56,yNose=yG-ht*S*0.34,yTail=yG-ht*S*0.38;
+    var body='M'+f(xN)+' '+f(yNose)+' L'+f(xN+8)+' '+f(yHood+6)+' L'+f(xN+30)+' '+f(yHood)+' L'+f(xF+10)+' '+f(yBelt)+' L'+f(xF+52)+' '+f(yRoof+4)+' L'+f(xR-48)+' '+f(yRoof+2)+' L'+f(xR+22)+' '+f(yBelt)+' L'+f(xT-10)+' '+f(yHood+5)+' L'+f(xT)+' '+f(yTail)+' L'+f(xT-2)+' '+f(yG-27)+' L'+f(xN+2)+' '+f(yG-27)+' Z';
+    var s='<svg viewBox="0 0 640 262" role="img" aria-label="'+esc(a.n)+' 平台参数化侧视示意">';
+    s+='<line x1="34" y1="'+yG+'" x2="606" y2="'+yG+'" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<path d="'+body+'" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.5"/>';
+    s+='<path d="M'+f(xF+18)+' '+f(yBelt-4)+' L'+f(xF+54)+' '+f(yRoof+10)+' L'+f(xR-50)+' '+f(yRoof+8)+' L'+f(xR+18)+' '+f(yBelt-4)+' Z" fill="#f7faf8" stroke="#7fb8ad" stroke-width="0.8"/>';
+    [xF,xR].forEach(function(cx){s+='<path d="M'+f(cx-r-3)+' '+f(yG-24)+' A'+(r+3)+' '+(r+3)+' 0 0 1 '+f(cx+r+3)+' '+f(yG-24)+'" fill="#f7faf8" stroke="#007d7b" stroke-width="1"/>';});
+    [xF,xR].forEach(function(cx){s+='<circle cx="'+f(cx)+'" cy="'+f(yG-8)+'" r="'+r+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/><circle cx="'+f(cx)+'" cy="'+f(yG-8)+'" r="10" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';});
+    [[xF+12,yBelt+10,'前围—踏板硬点 · 示意锁定'],[xF+86,yG-ht*S*0.22,'地板通道高度 · 示意锁定']].forEach(function(p){
+      s+='<g><title>'+esc(p[2])+'</title><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="5" fill="#faeeda" stroke="#854f0b" stroke-width="1.2"/>';
+      s+='<path d="M'+f(p[0]-2.5)+' '+f(p[1]-0.5)+' v-2.5 a2.5 2.5 0 0 1 5 0 v2.5" fill="none" stroke="#854f0b" stroke-width="1"/></g>';
+    });
+    s+='<line x1="'+f(xF)+'" y1="222" x2="'+f(xR)+'" y2="222" stroke="#007d7b" stroke-width="1" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+f(xF)+'" cy="222" r="2" fill="#007d7b"/><circle cx="'+f(xR)+'" cy="222" r="2" fill="#007d7b"/>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="217" text-anchor="middle" font-size="12" fill="#007d7b">轴距 '+wb+' mm</text>';
+    s+='<line x1="'+f(xN)+'" y1="246" x2="'+f(xT)+'" y2="246" stroke="#647770" stroke-width="1" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+f(xN)+'" cy="246" r="2" fill="#647770"/><circle cx="'+f(xT)+'" cy="246" r="2" fill="#647770"/>';
+    s+='<text x="'+f((xN+xT)/2)+'" y="241" text-anchor="middle" font-size="11" fill="#647770">车长 '+ln+' mm</text>';
+    var hx=Math.min(596,xT+16);
+    s+='<line x1="'+f(hx)+'" y1="'+f(yRoof)+'" x2="'+f(hx)+'" y2="'+yG+'" stroke="#647770" stroke-width="1" stroke-dasharray="3 3"/>';
+    s+='<text x="'+f(hx+5)+'" y="'+f((yRoof+yG)/2)+'" font-size="11" fill="#647770">'+ht+'</text>';
+    s+='<text x="34" y="258" font-size="10.5" fill="#88938a">'+esc(a.tag)+'　·　轮廓与硬点为示意，尺寸为公开车型归纳</text></svg>';
+    view.innerHTML=s;
+  }
+
+  function updateMeta(){
+    var a=D[cur];
+    title.textContent=a.n+' · '+a.tag;
+    meta.innerHTML='<b>官方口径：</b>'+esc(a.off)+'<br><b>锁定项：</b>'+esc(a.hard)+'<br><b>数据边界：</b>'+esc(a.note);
+  }
+
+  function setArch(i){
+    cur=i;
+    [].forEach.call(tabs.querySelectorAll('.lab-tab'),function(b,j){b.className='lab-tab'+(j===cur?' on':'');});
+    setVals();updateMeta();renderBand();renderTree();draw();
+  }
+
+  buildShell();setArch(0);
+
+  tabs.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('.lab-tab');if(!b)return;setArch(+b.dataset.i);
+  });
+  ctl.addEventListener('input',function(e){
+    var id=e.target&&e.target.id;
+    if(id==='sWb')wb=+e.target.value;else if(id==='sLn')ln=+e.target.value;else if(id==='sHt')ht=+e.target.value;else return;
+    updateVals();draw();
+  });
+  tree.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('.tree-b');if(!b)return;
+    var c=D[cur].cars[+b.dataset.c];if(!c)return;
+    wb=c[2];ln=c[3];ht=c[4];
+    var s=document.getElementById('sWb');if(s)s.value=wb;
+    s=document.getElementById('sLn');if(s)s.value=ln;
+    s=document.getElementById('sHt');if(s)s.value=ht;
+    [].forEach.call(tree.querySelectorAll('.tree-b'),function(x){x.className='tree-b';});
+    b.className='tree-b on';updateVals();draw();
+  });
+
+  var isoBtn=document.getElementById('isoBtn'),isoBox=document.getElementById('isoBox');
+  if(isoBtn&&isoBox){
+    isoBtn.addEventListener('click',function(){
+      if(isoBox.dataset.loaded){isoBox.className='iso-box'+(isoBox.className.indexOf('on')>=0?'':' on');return;}
+      isoBox.dataset.loaded='1';isoBox.className='iso-box on';isoBtn.textContent='收起 / 展开 2.5D 等距拆解';
+      var a=D[cur];
+      var layers=[
+        ['车身骨架与覆盖件','决定车长、车高与外形级别；硬点在这一层锁定。'],
+        [(a.k==='sea'?'电池包与地板平台':(a.k==='gta'?'一体式大梁与电池包':'地板通道与电池/油箱安装面')),a.hard],
+        ['前后电驱、悬架与轮组','轴距变化时轮组位置随之移动，安装点保持在带宽内。']
+      ];
+      var cols=['#e1f5ee','#9fe1cb','#5dcaa5'],ys=[92,164,236],w=118,d=58;
+      var sv='<svg viewBox="0 0 400 300" role="img" aria-label="2.5D 等距底盘分层拆解示意">';
+      ys.forEach(function(cy,i){
+        sv+='<g data-layer="'+i+'"><title>'+esc(layers[i][0])+'</title>';
+        sv+='<polygon points="'+f(150)+' '+f(cy-d/2)+' '+f(150+w)+' '+f(cy)+' '+f(150)+' '+f(cy+d/2)+' '+f(150-w)+' '+f(cy)+'" fill="'+cols[i]+'" stroke="#0f6e56" stroke-width="1"/>';
+        sv+='<line x1="'+f(150-w)+'" y1="'+f(cy)+'" x2="'+f(150)+'" y2="'+f(cy+d/2)+'" stroke="#0f6e56" stroke-width="0.6"/>';
+        sv+='<line x1="'+f(150)+'" y1="'+f(cy+d/2)+'" x2="'+f(150+w)+'" y2="'+f(cy)+'" stroke="#0f6e56" stroke-width="0.6"/>';
+        sv+='<text x="292" y="'+f(cy-3)+'" font-size="12" fill="#183e3b">'+esc('0'+(i+1)+' '+layers[i][0])+'</text></g>';
+      });
+      sv+='<text x="30" y="288" font-size="10.5" fill="#88938a">点击后加载 · 纯 SVG 等距投影，无 WebGL</text></svg>';
+      isoBox.innerHTML=sv+'<ul class="iso-list">'+layers.map(function(l,i){return '<li data-l="'+i+'"><b>0'+(i+1)+' · '+esc(l[0])+'</b>'+esc(l[1])+'</li>';}).join('')+'</ul>';
+      var list=isoBox.querySelector('.iso-list'),svg=isoBox.querySelector('svg');
+      list.addEventListener('click',function(e){
+        var li=e.target&&e.target.closest&&e.target.closest('li');if(!li)return;
+        var idx=li.dataset.l;
+        [].forEach.call(list.querySelectorAll('li'),function(x){x.className=x===li?'on':'';});
+        [].forEach.call(svg.querySelectorAll('g[data-layer]'),function(g){g.setAttribute('opacity',g.dataset.layer===idx?'1':'0.35');});
+      });
+    });
+  }
 })();
 </script>
 
