@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+/* 汽车架构平台总览 + 吉利独立页 + 首页挂载测试 */
+const fs=require('fs'),path=require('path');
+const {JSDOM}=require('jsdom');
+const ROOT=path.join(__dirname,'..');
+let pass=0,fail=0;
+function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;console.log('  ✗ '+msg);}}
+function load(f){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'}).window;}
+
+console.log('== 汽车架构平台页面 ==');
+const ov=load('web/auto-architecture-overview/index.html');
+const ge=load('web/geely-architecture/index.html');
+ok(ov.document.title.includes('五家集团总览'),'总览页标题正确');
+ok(ge.document.title.includes('吉利'),'吉利页标题正确');
+['groups','compare','route','source'].forEach(id=>ok(!!ov.document.getElementById(id),'总览页章节 #'+id));
+['overview','timeline','models','proscons','rivals','next','source'].forEach(id=>ok(!!ge.document.getElementById(id),'吉利页章节 #'+id));
+ok(ov.document.querySelectorAll('.dcard').length===5,'总览页五家集团卡片，实际 '+ov.document.querySelectorAll('.dcard').length);
+ok(ge.document.querySelectorAll('#overview .dcard').length===5,'吉利页五大架构卡片，实际 '+ge.document.querySelectorAll('#overview .dcard').length);
+ok(ov.document.querySelectorAll('.vgBox').length===1,'总览页 1 条视频');
+ok(ge.document.querySelectorAll('.vgBox').length===6,'吉利页 6 条视频');
+ok(ov.document.querySelector('.vgBox').dataset.src.includes('b5-auto-overview-1.mp4'),'总览页视频指向 b5 文件');
+const srcs=[].slice.call(ge.document.querySelectorAll('.vgBox')).map(b=>b.dataset.src);
+ok(srcs.length===6&&srcs.every((s,i)=>s.includes('b5-geely-arch-'+(i+1)+'.mp4')),'吉利页六条视频顺序正确');
+ok(ge.document.body.textContent.includes('引用声明'),'吉利页含引用声明');
+ok(ov.document.body.textContent.includes('资料待收集'),'未建集团明确标注待收集');
+
+console.log('== 首页挂载与计数 ==');
+const hd=load('web/index.html').document;
+const w32=hd.querySelector('[data-w="w32"]'),w33=hd.querySelector('[data-w="w33"]');
+ok(w32&&w32.dataset.cat==='ev'&&w32.getAttribute('href')==='/auto-architecture-overview/','总览页卡片挂载到 ev 分类');
+ok(w33&&w33.dataset.cat==='ev'&&w33.getAttribute('href')==='/geely-architecture/','吉利页卡片挂载到 ev 分类');
+ok(hd.querySelector('[data-f="all"] i').textContent==='33','全部目录计数 33');
+ok(hd.querySelector('[data-f="ev"] i').textContent==='04','新能源汽车计数 04');
+ok(hd.querySelectorAll('.catalog .work').length===33,'首页实际卡片 33 张');
+
+console.log('\n通过 '+pass+' / 失败 '+fail);
+process.exit(fail?1:0);

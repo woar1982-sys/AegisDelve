@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>吉利汽车 · 五大架构平台 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/geely-architecture/">
+<meta name="description" content="吉利 CMA、SPA/SPA Evo、SEA/SEA-S、GEA/GEA Evo、GTA 五大整车架构的开发背景、技术底座、产品矩阵、优劣势、竞品对比与下一代演进方向。">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:980px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.dcard .dh{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.dcard .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.dcard h3{font-size:16px;font-weight:500;margin:0}
+.dcard .en{font-size:11px;color:var(--dim);letter-spacing:.04em}
+.dcard .def{font-size:13px;color:#26423f;margin:9px 0}
+.dcard .row{font-size:12px;margin:6px 0;color:var(--muted)}
+.dcard .row b{color:var(--ink);font-weight:500;margin-right:6px}
+.dcard .pro,.dcard .con{font-size:12px;margin:7px 0 0;line-height:1.7}
+.dcard .pro b{color:var(--teal);font-weight:500}
+.dcard .con b{color:var(--coral);font-weight:500}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.tl{position:relative;margin:14px 0 0;padding-left:22px;border-left:2px solid #b7ddd6}
+.tl .ev{position:relative;padding:0 0 18px 6px}
+.tl .ev:before{content:'';position:absolute;left:-29px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--teal);border:2px solid var(--paper)}
+.tl .yr{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.06em}
+.tl h3{font-size:14px;font-weight:500;margin:5px 0 3px}
+.tl p{font-size:12.5px;color:var(--muted);margin:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:12px}
+.dir{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.dir .dn{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.dir h3{font-size:14px;font-weight:500;margin:7px 0 5px}
+.dir p{font-size:12px;color:var(--muted);margin:4px 0}
+.dir b{color:var(--ink);font-weight:500}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+.adVidGrid{margin:18px auto 0;padding:17px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:var(--wide)}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.adVidGrid .vgCredit b{color:var(--teal)}
+.adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#overview">五大架构</a>
+      <a href="#timeline">开发脉络</a>
+      <a href="#models">产品矩阵</a>
+      <a href="#proscons">优劣</a>
+      <a href="#rivals">竞品</a>
+      <a href="#next">下一代</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">新能源汽车 · 吉利 · 架构平台</div>
+    <h1>吉利五个架构，<em>不是五个“平台”</em></h1>
+    <p class="sub">CMA、SPA/SPA Evo、SEA/SEA-S、GEA/GEA Evo、GTA——它们是五个场景专用技术底座，各自 tuned 到不同级别、能源形式与品牌定位。优势是适配精度高、多能源容错强；代价是电子电气多代并存、重复投入和用户认知成本。</p>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="sec-h"><span class="no">01</span><h2>五大架构 · 各管一段</h2><span class="hint">按官方图的定位口径整理</span></div>
+    <p class="lead">先记住一句话：CMA 管 A~B 级基础模块化，SPA Evo 管 C~D 级大型高端混动，SEA 管 A~E 级原生纯电，GEA 管 A~D 级全球新能源，GTA 管原生新能源越野。</p>
+    <div class="dgrid">
+      <div class="dcard">
+        <div class="dh"><span class="no">01</span><h3>CMA</h3><span class="en">Compact Modular Architecture</span></div>
+        <div class="def">吉利与沃尔沃共同研发的中级车基础模块化架构，覆盖 A~B 级。传承沃尔沃安全性能、领先电子电气与高性能动力基因。</div>
+        <p class="row"><b>投入</b>约 120 亿元、2000+ 工程师、609 项专利</p>
+        <p class="row"><b>落点</b>2016 年发布，哥德堡 CEVT 主导工程</p>
+        <p class="row"><b>代表</b>领克 01/02/03/05、吉利星越 L / 星瑞、沃尔沃 XC40</p>
+      </div>
+      <div class="dcard">
+        <div class="dh"><span class="no">02</span><h3>SPA / SPA Evo</h3><span class="en">Scalable Product Architecture</span></div>
+        <div class="def">中大型可扩展旗舰豪华架构，覆盖 C~D 级。SPA Evo 沿袭安全与操控基因，聚焦轴距 ≥3050mm、车长 ≥5000mm 的大型高端混动车。</div>
+        <p class="row"><b>投入</b>SPA 约 900 亿克朗、约 90% 新件</p>
+        <p class="row"><b>落点</b>2011 立项、2014 随 XC90 落地；Evo 2025 年推出</p>
+        <p class="row"><b>代表</b>沃尔沃 XC90/S90/XC60、领克 09、极星 3；Evo 首搭领克 900</p>
+      </div>
+      <div class="dcard">
+        <div class="dh"><span class="no">03</span><h3>SEA / SEA-S</h3><span class="en">Sustainable Experience Architecture</span></div>
+        <div class="def">以出行体验为核心的原生纯电架构，全球最大带宽覆盖 A~E 级。900V 电压平台、AI 数字底盘；SEA-S 是全球首个纯电架构衍生的高压混动专属架构。</div>
+        <p class="row"><b>投入</b>4 年约 180 亿元，2020 年发布</p>
+        <p class="row"><b>技术</b>900V、兆瓦级电驱、软件开发效率提升 50%</p>
+        <p class="row"><b>代表</b>极氪 001/009/7X、领克 Z10、极星 4/5、路特斯 Eletre、银河 E8；SEA-S 极氪 9X</p>
+      </div>
+      <div class="dcard">
+        <div class="dh"><span class="no">04</span><h3>GEA / GEA Evo</h3><span class="en">Global Intelligent New Energy Architecture</span></div>
+        <div class="def">「硬件、系统、生态、AI」四位一体的全球智能新能源架构，覆盖 A~D 级，兼容纯电、插混、增程、甲醇，以「全域安全、AI 智能、百变能源、品质驾控、灵活空间」五大不设限为核心。</div>
+        <p class="row"><b>落点</b>2024 北京车展发布；Evo 2025 上海车展发布</p>
+        <p class="row"><b>代表</b>银河 E5 / 星舰 7 / 星耀 8；Evo：银河 M9 / M7 / V900 / TT</p>
+      </div>
+      <div class="dcard">
+        <div class="dh"><span class="no">05</span><h3>GTA</h3><span class="en">Geely Terrain Architecture</span></div>
+        <div class="def">从 0 到 1 正向研发的原生新能源越野架构，「承载式车身 + 一体式大梁」把硬核越野与城市舒适装进同一副车身。</div>
+        <p class="row"><b>验证</b>开发 3 年+、859 台试验车、611 万公里验证</p>
+        <p class="row"><b>落点</b>2026-08-28 发布，首搭吉利银河战舰 700</p>
+        <p class="row"><b>装备</b>雷神 EM-T、AI 数字底盘、三电机四驱</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="sec-h"><span class="no">02</span><h2>开发脉络 · 从收购沃尔沃到五架构并行</h2></div>
+    <p class="lead">理解这五个架构，关键是看清时间顺序：先有沃尔沃技术血缘，再有 CMA 的中级车模块化，然后 SPA 上探豪华，SEA 押注纯电智能化，GEA 收敛主流新能源，GTA 补上越野场景。</p>
+    <div class="tl">
+      <div class="ev"><div class="yr">2010—2013</div><h3>收购沃尔沃，成立 CEVT</h3><p>吉利收购沃尔沃后，在哥德堡设立 CEVT（中国欧洲汽车技术中心），承接联合开发的技术与人才基础。</p></div>
+      <div class="ev"><div class="yr">2011—2016</div><h3>SPA 立项落地，CMA 发布</h3><p>沃尔沃 2011 年立项 SPA，2014 年随全新 XC90 落地；吉利与沃尔沃联合开发的 CMA 于 2016 年发布，覆盖 A~B 级。</p></div>
+      <div class="ev"><div class="yr">2016—2020</div><h3>SEA 浩瀚架构发布</h3><p>吉利研究总院联合 CEVT 启动原生纯电架构开发，4 年约 180 亿元投入，2020 年北京车展前发布，定位 A~E 级全球最大带宽。</p></div>
+      <div class="ev"><div class="yr">2024—2025</div><h3>GEA 与三条旗舰分支</h3><p>2024 北京车展发布 GEA 全球智能新能源架构；2025 年先后推出 GEA Evo 旗舰架构、SPA Evo 大型电混架构、SEA-S 高压混动专属架构。</p></div>
+      <div class="ev"><div class="yr">2026</div><h3>GTA 原生新能源越野架构</h3><p>2026-08-28 发布，首搭吉利银河战舰 700。用承载式车身加一体式大梁，把越野刚性和城市舒适同时做进架构。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="models">
+    <div class="sec-h"><span class="no">03</span><h2>主要产品矩阵</h2><span class="hint">按架构归属整理，含已停产与在售</span></div>
+    <p class="lead">同一架构会跨多个品牌使用，这也是吉利摊薄开发成本的主要手段。下表按公开资料可确认的归属整理。</p>
+    <table class="rt">
+      <thead><tr><th>架构</th><th>主要车型</th><th>品牌分布</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td>CMA</td><td>领克 01 / 02 / 03 / 05 / 08、吉利星越 L / 星瑞 / 银河 L7、沃尔沃 XC40 / C40、极星 2</td><td>吉利 / 领克 / 沃尔沃 / 极星</td><td>在售为主，部分早期车型已换代</td></tr>
+        <tr><td>SPA</td><td>沃尔沃 XC90 / S90 / V90 / XC60 / S60、领克 09、极星 1；SPA2：EX90、Polestar 3</td><td>沃尔沃 / 领克 / 极星</td><td>在售与换代并存</td></tr>
+        <tr><td>SPA Evo</td><td>领克 900、领克 900L（加长七座版）</td><td>领克</td><td>在售 / 即将推出</td></tr>
+        <tr><td>SEA</td><td>极氪 001 / 009 / 007 / 7X / MIX、领克 Z10、极星 4 / 5、路特斯 Eletre / Emeya、银河 E8</td><td>极氪 / 领克 / 极星 / 路特斯 / 银河</td><td>在售</td></tr>
+        <tr><td>SEA-S</td><td>极氪 9X</td><td>极氪</td><td>目前唯一车型</td></tr>
+        <tr><td>GEA</td><td>银河 E5 / 星舰 7 / 星耀 8</td><td>吉利银河</td><td>在售</td></tr>
+        <tr><td>GEA Evo</td><td>银河 M9 / M7 / V900 / TT</td><td>吉利银河</td><td>在售 / 即将推出</td></tr>
+        <tr><td>GTA</td><td>吉利银河战舰 700</td><td>吉利银河</td><td>2026 年上市</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec" id="proscons">
+    <div class="sec-h"><span class="no">04</span><h2>优势与局限</h2><span class="hint">架构层面的判断，不是车型评测</span></div>
+    <p class="lead">这些判断服务于一个核心问题：吉利这套多架构并行，到底换来什么、又付出什么。</p>
+    <div class="dgrid">
+      <div class="dcard"><h3>CMA</h3><p class="pro"><b>优：</b>成本摊薄、沃尔沃安全下放、跨品牌共用成熟。</p><p class="con"><b>劣：</b>分域电气架构偏老，A~B 级天花板，非纯电原生。</p></div>
+      <div class="dcard"><h3>SPA / SPA Evo</h3><p class="pro"><b>优：</b>大型空间、安全与操控积累，空悬与后轮转向硬件足。</p><p class="con"><b>劣：</b>Evo 只做混动、单一车型摊薄，与 GEA Evo 定位重叠。</p></div>
+      <div class="dcard"><h3>SEA / SEA-S</h3><p class="pro"><b>优：</b>带宽最大、900V / 兆瓦电驱、软件开放度高。</p><p class="con"><b>劣：</b>投入巨大，宽带宽标定难，900V 尚未下放主流价位。</p></div>
+      <div class="dcard"><h3>GEA / GEA Evo</h3><p class="pro"><b>优：</b>多能源兼容、AI 与生态整合，覆盖主流价值区间。</p><p class="con"><b>劣：</b>四种能源路线并行带来供应链、标定与售后复杂度。</p></div>
+      <div class="dcard"><h3>GTA</h3><p class="pro"><b>优：</b>承载式加一体大梁兼顾轻量化与城市舒适，越野场景专属。</p><p class="con"><b>劣：</b>极限越野长期可靠性仍待实车验证，品牌心智需积累。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="rivals">
+    <div class="sec-h"><span class="no">05</span><h2>竞品对比 · 多架构 vs 少平台</h2></div>
+    <p class="lead">把吉利放到市场坐标系里，最有可比性的是四种路线：比亚迪的垂直整合、丰田/大众的体系化、新势力的软件闭环，以及专业越野平台。</p>
+    <table class="rt">
+      <thead><tr><th>对手</th><th>路线</th><th>吉利的相对位置</th></tr></thead>
+      <tbody>
+        <tr><td>比亚迪</td><td>e平台3.0 / DM-i / 易四方，少平台垂直整合</td><td>吉利赢在多能源路线与轻资产全球化，输在成本摊薄：2025 年比亚迪毛利率约 20.49%，吉利约 16.6%。</td></tr>
+        <tr><td>丰田 / 大众</td><td>TNGA、MQB / MEB / SSP + CEA，体系化与软件统一</td><td>吉利 EEA4.0 参数亮眼，但 GEEA3.0 / LKEEA2 / EEA4.0 多代并存是明显短板。</td></tr>
+        <tr><td>理想 / 蔚来 / 小鹏 / 华为</td><td>自研芯片 + OS + 大模型闭环，中央计算领先</td><td>吉利 WAM 世界行为模型与数据闭环有差异化，但智驾 SoC 仍以外购为主。</td></tr>
+        <tr><td>坦克 / 仰望易四方 / 猛士</td><td>专业越野平台，非承载车身或四电机</td><td>GTA 比坦克平台更轻、比易四方成本更低，但品牌心智与极限结构余量仍需验证。</td></tr>
+      </tbody>
+    </table>
+    <div class="note">毛利率数据来自上市公司公开财报口径；其余对比为基于公开参数的定位判断，非厂家官方互评。</div>
+  </section>
+
+  <section class="sec" id="next">
+    <div class="sec-h"><span class="no">06</span><h2>下一代 · 最该增强的八个方向</h2><span class="hint">2025—2026 公开信号归纳</span></div>
+    <p class="lead">优先级最高的不是再发布一个新架构，而是把现有五个架构底下的电子电气与软件平台统一起来。</p>
+    <div class="dirs">
+      <div class="dir"><div class="dn">01 · 最高优先级</div><h3>EEA4.0 全系统一</h3><p>结束多代电子电气架构并存，否则 OTA、智驾与座舱体验永远不一致。</p></div>
+      <div class="dir"><div class="dn">02</div><h3>自研或深度定制智驾 SoC</h3><p>补齐芯片层短板，把 WAM 模型与算力平台绑成一体。</p></div>
+      <div class="dir"><div class="dn">03</div><h3>WAM 驱动的舱驾一体智能体</h3><p>从发布会概念变成可量化体验：响应、记忆、跨场景连续性。</p></div>
+      <div class="dir"><div class="dn">04</div><h3>900V 混动 + 12C 快充下放</h3><p>把 SEA-S 的高端能力带到主流价位，才能真正摊薄投入。</p></div>
+      <div class="dir"><div class="dn">05</div><h3>线控底盘规模化</h3><p>线控转向、后轮转向、EMB 从旗舰走向走量车型。</p></div>
+      <div class="dir"><div class="dn">06</div><h3>全固态电池与材料双轨</h3><p>重点在良率与成本曲线，而不是单点能量密度指标。</p></div>
+      <div class="dir"><div class="dn">07</div><h3>全球法规配置库 + 技术授权出海</h3><p>复制架构授权模式，把已经摊薄的平台变成对外收入。</p></div>
+      <div class="dir"><div class="dn">08</div><h3>GTA 系列化 + 甲醇生态商业化</h3><p>越野从单一车型扩成产品族；甲醇路线需要补完基础设施与政策闭环。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="source">
+    <div class="sec-h"><span class="no">07</span><h2>资料口径</h2></div>
+    <div class="panel">
+      <h3>来源与边界</h3>
+      <p><b>官方口径：</b>吉利控股集团、沃尔沃汽车、领克、极氪、吉利银河官方发布材料及上市公司公告。架构定位、轴距与车长门槛、投入金额等优先采用厂家口径。</p>
+      <p><b>行业资料：</b>盖世汽车、汽车之家等公开报道，用于补充时间线与车型归属。媒体推测与本文分析已尽量标注，未核实的具体参数不写数字。</p>
+      <p><b>关联页面：</b><a href="/auto-architecture-overview/">← 汽车架构平台 · 五家集团总览</a></p>
+    </div>
+  </section>
+</main>
+
+<section class="adVidGrid" id="adVidGrid_geely-architecture">
+  <div class="vgTitle">视频 · 吉利五大架构（六条中文）</div>
+  <div class="vgRow">
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b5-geely-arch-1.mp4" data-poster="https://aegisdelve.com/videos/b5-geely-arch-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b5-geely-arch-1-poster.jpg" alt="视频封面：吉利集团造车平台大全">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">7 分钟把吉利集团各造车平台与对应车型串起来，带章节索引，先看全局。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b5-geely-arch-2.mp4" data-poster="https://aegisdelve.com/videos/b5-geely-arch-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b5-geely-arch-2-poster.jpg" alt="视频封面：e-CMA 架构与银河 L7 拆解">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">拆解现场看 e-CMA 架构的银河 L7 车身结构与安全密码，对应 CMA 中级车底座。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b5-geely-arch-3.mp4" data-poster="https://aegisdelve.com/videos/b5-geely-arch-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b5-geely-arch-3-poster.jpg" alt="视频封面：领克 900 与 SPA Evo 架构">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">从领克 900 的市场表现切入，解密 SPA Evo 作为大型电混车基石的作用。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b5-geely-arch-4.mp4" data-poster="https://aegisdelve.com/videos/b5-geely-arch-4-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b5-geely-arch-4-poster.jpg" alt="视频封面：SEA 浩瀚架构首款概念车">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">2020 年 SEA 浩瀚架构发布的一手记录，讲清兼容度与电池寿命目标。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b5-geely-arch-5.mp4" data-poster="https://aegisdelve.com/videos/b5-geely-arch-5-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b5-geely-arch-5-poster.jpg" alt="视频封面：银河星舰 7 EM-i 混动">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">从原生新能源架构角度讲透雷神 EM-i 插混的节能逻辑，对应 GEA 路线。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b5-geely-arch-6.mp4" data-poster="https://aegisdelve.com/videos/b5-geely-arch-6-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b5-geely-arch-6-poster.jpg" alt="视频封面：银河战舰 700 越野实测">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">实测 GTA 架构 + 雷神 EM-T 1129 马力 + AI 数字底盘的越野表现。</p>
+    </div>
+  </div>
+  <p class="vgCredit"><b>引用声明：</b>以上六个视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示，不代表本站观点。<b>来源：</b>MC Auto（<a href="https://www.youtube.com/watch?v=hv72KJTHYm8" target="_blank" rel="noopener noreferrer">原视频</a>）、Car Club 汽车试驾汇（<a href="https://www.youtube.com/watch?v=l-POwd4qvVw" target="_blank" rel="noopener noreferrer">原视频</a>）、保镖的车库 TroyGarage（<a href="https://www.youtube.com/watch?v=WPJM4x-VAXM" target="_blank" rel="noopener noreferrer">原视频</a>）、司机的自我修养（<a href="https://www.youtube.com/watch?v=HtxtZSCACWI" target="_blank" rel="noopener noreferrer">原视频</a>）、司机的自我修养（<a href="https://www.youtube.com/watch?v=lw5OussMors" target="_blank" rel="noopener noreferrer">原视频</a>）、踢车帮（<a href="https://www.youtube.com/watch?v=jlXxoIWhDQk" target="_blank" rel="noopener noreferrer">原视频</a>）。特别感谢各位作者对知识的公开分享。</p>
+</section>
+<script>
+(function(){
+  var sec=document.getElementById('adVidGrid_geely-architecture');
+  if(!sec) return;
+  sec.querySelectorAll('.vgBox').forEach(function(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.disablePictureInPicture=true;
+      v.addEventListener('contextmenu',function(e){e.preventDefault();});
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  });
+})();
+</script>
+
+<footer>吉利汽车 · 五大架构平台 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 五家集团总览</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+</body></html>
