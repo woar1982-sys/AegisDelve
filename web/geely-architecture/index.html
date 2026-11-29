@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-content-ver="1.2">
+<html lang="zh-CN" data-content-ver="1.3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -480,30 +480,33 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     }
     function my(y){return yG-(y-Y0)*SY;}
     var body=CARPTS.map(function(p,i){return (i?'L':'M')+f(mx(p[0]))+' '+f(my(p[1]));}).join('')+'Z';
-    var s='<svg viewBox="0 0 640 262" role="img" aria-label="'+esc(a.n)+' 参数化侧视示意，车身轮廓取 SVG Repo #97247 三厢车侧影">';
-    s+='<line x1="34" y1="'+yG+'" x2="606" y2="'+yG+'" stroke="#d5dfd5" stroke-width="1"/>';
+    /* 轮心与车底裙板(my 0.30)齐平；轮顶低于轮拱弧顶(my 0.705)，避免与轮罩交叉；地面线落在轮底 */
+    var cy=my(0.30),ry=0.36*SY,rx=0.30*(xR-xF)/(2*WA),groundY=cy+ry;
+    var s='<svg viewBox="0 0 640 300" role="img" aria-label="'+esc(a.n)+' 参数化侧视示意，车身轮廓取 SVG Repo #97247 三厢车侧影">';
+    s+='<line x1="34" y1="'+f(groundY)+'" x2="606" y2="'+f(groundY)+'" stroke="#d5dfd5" stroke-width="1"/>';
     s+='<path d="'+body+'" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.5" stroke-linejoin="round"/>';
     s+='<path d="M'+f(mx(2.28))+' '+f(my(0.83))+' L'+f(mx(2.45))+' '+f(my(0.83))+' L'+f(mx(2.45))+' '+f(my(0.71))+' Z" fill="#f7faf3" stroke="#9fb4ad" stroke-width="0.6"/>';
     s+='<path d="M'+f(mx(-2.52))+' '+f(my(0.90))+' L'+f(mx(-2.34))+' '+f(my(0.90))+' L'+f(mx(-2.34))+' '+f(my(0.78))+' Z" fill="#cf5a47" stroke="none"/>';
-    var wrx=0.301*(xR-xF)/(2*WA),wry=0.2355*SY,wy=yG-wry;
     [xF,xR].forEach(function(cx){
-      s+='<ellipse cx="'+f(cx)+'" cy="'+f(wy)+'" rx="'+f(wrx)+'" ry="'+f(wry)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
-      s+='<ellipse cx="'+f(cx)+'" cy="'+f(wy)+'" rx="'+f(wrx*0.42)+'" ry="'+f(wry*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
+      s+='<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(rx)+'" ry="'+f(ry)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
+      s+='<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(rx*0.42)+'" ry="'+f(ry*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
     });
     [[xF+14,yG-ht*S*0.56,'前围—踏板硬点 · 示意锁定'],[xF+(xR-xF)*0.42,yG-ht*S*0.22,'地板通道高度 · 示意锁定']].forEach(function(p){
       s+='<g><title>'+esc(p[2])+'</title><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="5" fill="#faeeda" stroke="#854f0b" stroke-width="1.2"/>';
       s+='<path d="M'+f(p[0]-2.5)+' '+f(p[1]-0.5)+' v-2.5 a2.5 2.5 0 0 1 5 0 v2.5" fill="none" stroke="#854f0b" stroke-width="1"/></g>';
     });
-    s+='<line x1="'+f(xF)+'" y1="222" x2="'+f(xR)+'" y2="222" stroke="#007d7b" stroke-width="1" stroke-dasharray="4 3"/>';
-    s+='<circle cx="'+f(xF)+'" cy="222" r="2" fill="#007d7b"/><circle cx="'+f(xR)+'" cy="222" r="2" fill="#007d7b"/>';
-    s+='<text x="'+f((xF+xR)/2)+'" y="217" text-anchor="middle" font-size="12" fill="#007d7b">轴距 '+wb+' mm</text>';
-    s+='<line x1="'+f(xN)+'" y1="246" x2="'+f(xT)+'" y2="246" stroke="#647770" stroke-width="1" stroke-dasharray="4 3"/>';
-    s+='<circle cx="'+f(xN)+'" cy="246" r="2" fill="#647770"/><circle cx="'+f(xT)+'" cy="246" r="2" fill="#647770"/>';
-    s+='<text x="'+f((xN+xT)/2)+'" y="241" text-anchor="middle" font-size="11" fill="#647770">车长 '+ln+' mm</text>';
+    var ay=groundY+12;
+    s+='<line x1="'+f(xF)+'" y1="'+f(ay)+'" x2="'+f(xR)+'" y2="'+f(ay)+'" stroke="#007d7b" stroke-width="1" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+f(xF)+'" cy="'+f(ay)+'" r="2" fill="#007d7b"/><circle cx="'+f(xR)+'" cy="'+f(ay)+'" r="2" fill="#007d7b"/>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="'+f(ay-5)+'" text-anchor="middle" font-size="12" fill="#007d7b">轴距 '+wb+' mm</text>';
+    var ly=groundY+30;
+    s+='<line x1="'+f(xN)+'" y1="'+f(ly)+'" x2="'+f(xT)+'" y2="'+f(ly)+'" stroke="#647770" stroke-width="1" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+f(xN)+'" cy="'+f(ly)+'" r="2" fill="#647770"/><circle cx="'+f(xT)+'" cy="'+f(ly)+'" r="2" fill="#647770"/>';
+    s+='<text x="'+f((xN+xT)/2)+'" y="'+f(ly-5)+'" text-anchor="middle" font-size="11" fill="#647770">车长 '+ln+' mm</text>';
     var hx=Math.min(596,xT+16);
     s+='<line x1="'+f(hx)+'" y1="'+f(yRoof)+'" x2="'+f(hx)+'" y2="'+yG+'" stroke="#647770" stroke-width="1" stroke-dasharray="3 3"/>';
     s+='<text x="'+f(hx+5)+'" y="'+f((yRoof+yG)/2)+'" font-size="11" fill="#647770">'+ht+'</text>';
-    s+='<text x="34" y="258" font-size="10.5" fill="#88938a">'+esc(a.tag)+'　·　侧影素材 SVG Repo #97247，经参数化变形；尺寸为公开车型归纳</text></svg>';
+    s+='<text x="34" y="'+f(groundY+48)+'" font-size="10.5" fill="#88938a">'+esc(a.tag)+'　·　侧影素材 SVG Repo #97247，经参数化变形；尺寸为公开车型归纳</text></svg>';
     view.innerHTML=s;
   }
 
@@ -621,6 +624,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 })();
 </script>
 
-<footer>吉利汽车 · 五大架构平台 · v1.2 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 五家集团总览</a></footer>
+<footer>吉利汽车 · 五大架构平台 · v1.3 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 五家集团总览</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
