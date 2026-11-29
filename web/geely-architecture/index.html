@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-content-ver="1.3">
+<html lang="zh-CN" data-content-ver="1.4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -480,16 +480,17 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     }
     function my(y){return yG-(y-Y0)*SY;}
     var body=CARPTS.map(function(p,i){return (i?'L':'M')+f(mx(p[0]))+' '+f(my(p[1]));}).join('')+'Z';
-    /* 轮心与车底裙板(my 0.30)齐平；轮顶低于轮拱弧顶(my 0.705)，避免与轮罩交叉；地面线落在轮底 */
-    var cy=my(0.30),ry=0.36*SY,rx=0.30*(xR-xF)/(2*WA),groundY=cy+ry;
+    /* 车轮为正圆：半径只由轴距决定（轮距越宽轮越大），与车长、车高无关——
+       只滑车长时轮子不动，只滑车高时也不会被拉成椭圆。轮心与车底裙板(my 0.30)齐平，地面线压在轮底。 */
+    var cy=my(0.30),R=0.40*(xR-xF)/(2*WA),groundY=cy+R;
     var s='<svg viewBox="0 0 640 300" role="img" aria-label="'+esc(a.n)+' 参数化侧视示意，车身轮廓取 SVG Repo #97247 三厢车侧影">';
     s+='<line x1="34" y1="'+f(groundY)+'" x2="606" y2="'+f(groundY)+'" stroke="#d5dfd5" stroke-width="1"/>';
     s+='<path d="'+body+'" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.5" stroke-linejoin="round"/>';
     s+='<path d="M'+f(mx(2.28))+' '+f(my(0.83))+' L'+f(mx(2.45))+' '+f(my(0.83))+' L'+f(mx(2.45))+' '+f(my(0.71))+' Z" fill="#f7faf3" stroke="#9fb4ad" stroke-width="0.6"/>';
     s+='<path d="M'+f(mx(-2.52))+' '+f(my(0.90))+' L'+f(mx(-2.34))+' '+f(my(0.90))+' L'+f(mx(-2.34))+' '+f(my(0.78))+' Z" fill="#cf5a47" stroke="none"/>';
     [xF,xR].forEach(function(cx){
-      s+='<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(rx)+'" ry="'+f(ry)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
-      s+='<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(rx*0.42)+'" ry="'+f(ry*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
     });
     [[xF+14,yG-ht*S*0.56,'前围—踏板硬点 · 示意锁定'],[xF+(xR-xF)*0.42,yG-ht*S*0.22,'地板通道高度 · 示意锁定']].forEach(function(p){
       s+='<g><title>'+esc(p[2])+'</title><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="5" fill="#faeeda" stroke="#854f0b" stroke-width="1.2"/>';
@@ -624,6 +625,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 })();
 </script>
 
-<footer>吉利汽车 · 五大架构平台 · v1.3 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 五家集团总览</a></footer>
+<footer>吉利汽车 · 五大架构平台 · v1.4 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 五家集团总览</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
