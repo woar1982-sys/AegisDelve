@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-content-ver="1.0">
+<html lang="zh-CN" data-content-ver="1.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -23,13 +23,23 @@ main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
 .hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
 .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--teal)}
-.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:980px}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
 .sec{margin-top:34px}
 .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
 .sec-h h2{font-size:20px;font-weight:500;margin:0}
 .sec-h .hint{font-size:12.5px;color:var(--dim)}
 .sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
 .lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:940px}
+.qa{display:grid;gap:12px;margin-top:16px}
+.qa-item{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:14px 17px}
+.qa-item .q{font-size:13.5px;font-weight:500;color:var(--ink);margin:0 0 6px}
+.qa-item .q .tag{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);margin-right:8px}
+.qa-item .a{font-size:12.5px;color:var(--muted);margin:0;line-height:1.8}
+.qa-item .a b{color:var(--ink);font-weight:500}
+.qa-item .a em{font-style:normal;color:var(--coral)}
+.hl{color:var(--coral);font-weight:500}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .dcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .dcard .dh{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
@@ -140,11 +150,10 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   <div class="hd">
     <a class="brand" href="/">Aegis Delve</a>
     <nav>
-      <a href="#overview">五大架构</a>
+      <a href="#overview">架构对照</a>
       <a href="#lab">互动实验台</a>
-      <a href="#timeline">开发脉络</a>
+      <a href="#timeline">脉络与血缘</a>
       <a href="#models">产品矩阵</a>
-      <a href="#proscons">优劣</a>
       <a href="#rivals">竞品</a>
       <a href="#next">下一代</a>
     </nav>
@@ -154,49 +163,29 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 <main>
   <section class="hero">
     <div class="kick">新能源汽车 · 吉利 · 架构平台</div>
-    <h1>吉利五个架构，<em>不是五个“平台”</em></h1>
-    <p class="sub">CMA、SPA/SPA Evo、SEA/SEA-S、GEA/GEA Evo、GTA——它们是五个场景专用技术底座，各自 tuned 到不同级别、能源形式与品牌定位。优势是适配精度高、多能源容错强；代价是电子电气多代并存、重复投入和用户认知成本。</p>
+    <h1>吉利五个架构，<em>不只是五个“平台”</em></h1>
+    <p class="sub">CMA、SPA/SPA Evo、SEA/SEA-S、GEA/GEA Evo、GTA——它们是五个场景专用技术底座，分别面向不同级别、能源形式与品牌定位。吉利前副总裁冯擎峰的口径是：<b>产品级的叫平台，系统级的叫架构</b>——架构带宽跨级别，还锁定制造与供应链标准；平台是架构内的一段硬点。行业里两者常混用，但这五个确实是架构，不只是平台。优势是适配精度高、多能源容错强；代价是电子电气多代并存、重复投入和用户认知成本。</p>
   </section>
 
   <section class="sec" id="overview">
-    <div class="sec-h"><span class="no">01</span><h2>五大架构 · 各管一段</h2><span class="hint">按官方图的定位口径整理</span></div>
-    <p class="lead">先记住一句话：CMA 管 A~B 级基础模块化，SPA Evo 管 C~D 级大型高端混动，SEA 管 A~E 级原生纯电，GEA 管 A~D 级全球新能源，GTA 管原生新能源越野。</p>
-    <div class="dgrid">
-      <div class="dcard">
-        <div class="dh"><span class="no">01</span><h3>CMA</h3><span class="en">Compact Modular Architecture</span></div>
-        <div class="def">吉利与沃尔沃共同研发的中级车基础模块化架构，覆盖 A~B 级。传承沃尔沃安全性能、领先电子电气与高性能动力基因。</div>
-        <p class="row"><b>投入</b>约 120 亿元、2000+ 工程师、609 项专利</p>
-        <p class="row"><b>落点</b>2016 年发布，哥德堡 CEVT 主导工程</p>
-        <p class="row"><b>代表</b>领克 01/02/03/05、吉利星越 L / 星瑞、沃尔沃 XC40</p>
-      </div>
-      <div class="dcard">
-        <div class="dh"><span class="no">02</span><h3>SPA / SPA Evo</h3><span class="en">Scalable Product Architecture</span></div>
-        <div class="def">中大型可扩展旗舰豪华架构，覆盖 C~D 级。SPA Evo 沿袭安全与操控基因，聚焦轴距 ≥3050mm、车长 ≥5000mm 的大型高端混动车。</div>
-        <p class="row"><b>投入</b>SPA 约 900 亿克朗、约 90% 新件</p>
-        <p class="row"><b>落点</b>2011 立项、2014 随 XC90 落地；Evo 2025 年推出</p>
-        <p class="row"><b>代表</b>沃尔沃 XC90/S90/XC60、领克 09、极星 3；Evo 首搭领克 900</p>
-      </div>
-      <div class="dcard">
-        <div class="dh"><span class="no">03</span><h3>SEA / SEA-S</h3><span class="en">Sustainable Experience Architecture</span></div>
-        <div class="def">以出行体验为核心的原生纯电架构，全球最大带宽覆盖 A~E 级。900V 电压平台、AI 数字底盘；SEA-S 是全球首个纯电架构衍生的高压混动专属架构。</div>
-        <p class="row"><b>投入</b>4 年约 180 亿元，2020 年发布</p>
-        <p class="row"><b>技术</b>900V、兆瓦级电驱、软件开发效率提升 50%</p>
-        <p class="row"><b>代表</b>极氪 001/009/7X、领克 Z10、极星 4/5、路特斯 Eletre、银河 E8；SEA-S 极氪 9X</p>
-      </div>
-      <div class="dcard">
-        <div class="dh"><span class="no">04</span><h3>GEA / GEA Evo</h3><span class="en">Global Intelligent New Energy Architecture</span></div>
-        <div class="def">「硬件、系统、生态、AI」四位一体的全球智能新能源架构，覆盖 A~D 级，兼容纯电、插混、增程、甲醇，以「全域安全、AI 智能、百变能源、品质驾控、灵活空间」五大不设限为核心。</div>
-        <p class="row"><b>落点</b>2024 北京车展发布；Evo 2025 上海车展发布</p>
-        <p class="row"><b>代表</b>银河 E5 / 星舰 7 / 星耀 8；Evo：银河 M9 / M7 / V900 / TT</p>
-      </div>
-      <div class="dcard">
-        <div class="dh"><span class="no">05</span><h3>GTA</h3><span class="en">Geely Terrain Architecture</span></div>
-        <div class="def">从 0 到 1 正向研发的原生新能源越野架构，「承载式车身 + 一体式大梁」把硬核越野与城市舒适装进同一副车身。</div>
-        <p class="row"><b>验证</b>开发 3 年+、859 台试验车、611 万公里验证</p>
-        <p class="row"><b>落点</b>2026-08-28 发布，首搭吉利银河战舰 700</p>
-        <p class="row"><b>装备</b>雷神 EM-T、AI 数字底盘、三电机四驱</p>
-      </div>
-    </div>
+    <div class="sec-h"><span class="no">01</span><h2>五大架构 · 一张表看清差别</h2><span class="hint">行=维度，列=家族；Evo 归入母家族</span></div>
+    <p class="lead">列名用的是<b>家族</b>而不是架构名：带 Evo 的版本与母架构同源换代，放一起才看得出继承关系。<span class="hl">GEA（不带 Evo）与 GEA Evo 是两套血缘</span>，后者属 CMA 家族——这是最容易看错的一格。「角色」一行直接回答谁在续命、谁在接棒。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>维度</th><th>CMA 家族<br><span style="font-weight:400;color:var(--dim)">CMA · CMA Evo · GEA Evo</span></th><th>SPA 家族<br><span style="font-weight:400;color:var(--dim)">SPA · SPA Evo</span></th><th>SEA 家族<br><span style="font-weight:400;color:var(--dim)">SEA · SEA-S</span></th><th>GEA（不带 Evo）<br><span style="font-weight:400;color:var(--dim)">独立血缘</span></th><th>GTA<br><span style="font-weight:400;color:var(--dim)">越野专属</span></th></tr></thead>
+      <tbody>
+        <tr><td>血缘归属</td><td>吉利＋沃尔沃联合、CEVT 开发；同源三代</td><td>沃尔沃主导，吉利引入</td><td>吉利自研（中瑞英德四地）</td><td>吉利自研，另起炉灶</td><td>吉利自研，从 0 到 1</td></tr>
+        <tr><td>覆盖级别</td><td>CMA A~B 级；Evo 放大到 B~D 级</td><td>C~D 级；Evo 聚焦车长 ≥5000mm</td><td>A~E 级，官方称全球最大带宽（轴距 1800–3300mm）</td><td>A~D 级</td><td>越野专属，不按 A~E 划分</td></tr>
+        <tr><td>主力能源</td><td>燃油/油混为主；Evo 主打以电为主的插混</td><td>燃油/混动；Evo 专为大型电混</td><td>原生纯电；SEA-S 为豪华电混</td><td>原生新能源：纯电/插混/增程/甲醇</td><td>越野电混（雷神 EM-T）＋AI 数字底盘</td></tr>
+        <tr><td>电气架构</td><td>早期分域为主，新代升级 EEA 4.0</td><td>SPA Evo 用 LKEEA 中央集成</td><td>900V、兆瓦电驱，架构对外开源授权</td><td>首发 GEEA 3.0</td><td>EEA 4.0 ＋ GVMC 3.0</td></tr>
+        <tr><td>主导方</td><td>吉利＋沃尔沃联合 / CEVT</td><td>沃尔沃</td><td>吉利研究总院</td><td>吉利</td><td>吉利</td></tr>
+        <tr><td>首发时间</td><td>CMA 2016 · CMA Evo 2023 · GEA Evo 2025</td><td>SPA 2014（XC90）· SPA Evo 2025</td><td>SEA 2020 · SEA-S 2025</td><td>2024 北京车展</td><td>2026-08-28</td></tr>
+        <tr><td>代表车型</td><td>领克 01/03、星越 L、XC40；Evo：领克 08/07；GEA Evo：银河 M9 / 星耀 8</td><td>XC90 / S90、领克 09；Evo：领克 900</td><td>极氪 001/009/7X、路特斯 ELETRE；SEA-S：极氪 9X</td><td>银河 E5 / 星愿 / 星舰 7 EM-i / 银河 A7</td><td>银河战舰 700</td></tr>
+        <tr><td>当前角色</td><td><b>新能源增量由 GEA Evo 接棒</b>；燃油/油混存量仍服役（累计装车超 400 万辆）</td><td>豪华存量＋大型电混新增</td><td>纯电主力，并对外授权（沃尔沃/极星/smart/奔驰）</td><td>银河走量新能源主力</td><td>越野新品类开拓</td></tr>
+        <tr><td>核心优势</td><td>成本摊薄、安全下放、跨品牌共用成熟</td><td>大空间、安全操控积累、空悬与后轮转向硬件足</td><td>带宽最大、900V / 兆瓦电驱、软件开放度高</td><td>多能源兼容、AI 与生态整合、覆盖主流价值区间</td><td>承载式＋一体大梁，兼顾轻量化与城市舒适</td></tr>
+        <tr><td>主要局限</td><td>早期分域电气偏老；家族命名混乱（CMA 2.0/3.0 与 GEA Evo 同物异名）</td><td>Evo 只做混动、单一车型摊薄，与 GEA Evo 定位重叠</td><td>投入巨大、宽带宽标定难，900V 尚未下放主流价位</td><td>四种能源路线并行，带来供应链、标定与售后复杂度</td><td>极限越野长期可靠性待实车验证，品牌心智需积累</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">口径：血缘、级别与「角色」综合吉利官方「全球架构世家」、CMA/GEA Evo 技术解析与前副总裁冯擎峰访谈归纳。「家族」为便于理解的归类，非吉利官方组织名。带 Evo = 同源代际升级，不是全新架构。</div>
   </section>
 
   <section class="sec" id="lab">
@@ -230,14 +219,28 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <section class="sec" id="timeline">
-    <div class="sec-h"><span class="no">02</span><h2>开发脉络 · 从收购沃尔沃到五架构并行</h2></div>
-    <p class="lead">理解这五个架构，关键是看清时间顺序：先有沃尔沃技术血缘，再有 CMA 的中级车模块化，然后 SPA 上探豪华，SEA 押注纯电智能化，GEA 收敛主流新能源，GTA 补上越野场景。</p>
+    <div class="sec-h"><span class="no">02</span><h2>开发脉络 · 血缘与代际</h2><span class="hint">时间顺序 + 三个高频疑问</span></div>
+    <p class="lead">理解这五个架构，关键是看清时间顺序：先有沃尔沃技术血缘，再有 CMA 的中级车模块化，然后 SPA 上探豪华，SEA 押注纯电智能化，GEA 收敛主流新能源，GTA 补上越野场景。时间线之后，用三问说清最容易混淆的 Evo、替代与重叠关系。</p>
     <div class="tl">
       <div class="ev"><div class="yr">2010—2013</div><h3>收购沃尔沃，成立 CEVT</h3><p>吉利收购沃尔沃后，在哥德堡设立 CEVT（中国欧洲汽车技术中心），承接联合开发的技术与人才基础。</p></div>
       <div class="ev"><div class="yr">2011—2016</div><h3>SPA 立项落地，CMA 发布</h3><p>沃尔沃 2011 年立项 SPA，2014 年随全新 XC90 落地；吉利与沃尔沃联合开发的 CMA 于 2016 年发布，覆盖 A~B 级。</p></div>
       <div class="ev"><div class="yr">2016—2020</div><h3>SEA 浩瀚架构发布</h3><p>吉利研究总院联合 CEVT 启动原生纯电架构开发，4 年约 180 亿元投入，2020 年北京车展前发布，定位 A~E 级全球最大带宽。</p></div>
-      <div class="ev"><div class="yr">2024—2025</div><h3>GEA 与三条旗舰分支</h3><p>2024 北京车展发布 GEA 全球智能新能源架构；2025 年先后推出 GEA Evo 旗舰架构、SPA Evo 大型电混架构、SEA-S 高压混动专属架构。</p></div>
+      <div class="ev"><div class="yr">2024—2025</div><h3>GEA 与三条旗舰分支</h3><p>2024 北京车展发布 GEA 全球智能新能源架构（独立血缘）；2025 年先后推出 SPA Evo 大型电混架构、SEA-S 高压混动专属架构，以及 GEA Evo 旗舰架构——后者出自 CMA 家族第三代，并非 GEA 的升级版。</p></div>
       <div class="ev"><div class="yr">2026</div><h3>GTA 原生新能源越野架构</h3><p>2026-08-28 发布，首搭吉利银河战舰 700。用承载式车身加一体式大梁，把越野刚性和城市舒适同时做进架构。</p></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q"><span class="tag">Q1</span>EVO 到底是做什么的？为降本，还是为性能？</p>
+        <p class="a"><b>Evo = Evolution，同源换代</b>，不是全新架构。它在保留母架构底层基因（安全、操控、制造体系）的前提下，重做电气化与空间带宽。三个 Evo 各有分工：<b>CMA Evo</b> 针对插混从「以油为主」转向「以电为主」、整车升到 2 吨级；<b>SPA Evo</b> 专做车长 5 米+、轴距 3050mm+ 的大型豪华电混；<b>GEA Evo</b> 主攻 30 万元以下主流旗舰。所以 <em>既不是单纯降本，也不是单纯堆性能</em>——主轴是「适配新能源 + 平台化摊薄」，性价比是结果。判断口径：带 Evo = 同源代际升级。</p>
+      </div>
+      <div class="qa-item">
+        <p class="q"><span class="tag">Q2</span>GEA 是不是要替代 CMA？CMA 会被淘汰吗？</p>
+        <p class="a">要分两层看，一句话概括：<b>新能源增量由 GEA Evo 接棒，燃油/油混存量由 CMA 续命</b>。吉利官方明确「GEA Evo 是 CMA 架构的进化版」，工程血缘是 CMA → CMA Evo → GEA Evo 的祖孙关系，不是外部架构吞并。但 <em>CMA 并没有退役</em>：领克、沃尔沃、极星、吉利中国星仍有大量在产车型基于 CMA，体系内累计装车超 400 万辆，2026 年还发布了「全新一代 CMA 旗舰架构」。此外真正另起炉灶的是 GEA（不带 Evo，银河 E5 / 星舰 7），它与 CMA 无关，别和 GEA Evo 混为一谈。</p>
+      </div>
+      <div class="qa-item">
+        <p class="q"><span class="tag">Q3</span>这几个架构有重叠吗？为什么三台 9 系各用一套？</p>
+        <p class="a">有重叠，而且是刻意的。极氪 9X（SEA-S）、领克 900（SPA Evo）、银河 M9（GEA Evo）三台 9 系旗舰分属三套架构，本质是<b>同源技术、分层定位</b>：先在架构层做豪华 / 中高端 / 主流的区隔，再叠加电池（神盾 / 金砖）、混动（EM-i 节能 / EM-P 性能 / EM-T 越野）、智驾（千里浩瀚 H1–H9）做二次分层，以避免多品牌内耗。代价是用户认知成本高、电子电气多代并存——这也是全页「优势与局限」的核心结论。</p>
+      </div>
     </div>
   </section>
 
@@ -259,20 +262,8 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     </table>
   </section>
 
-  <section class="sec" id="proscons">
-    <div class="sec-h"><span class="no">04</span><h2>优势与局限</h2><span class="hint">架构层面的判断，不是车型评测</span></div>
-    <p class="lead">这些判断服务于一个核心问题：吉利这套多架构并行，到底换来什么、又付出什么。</p>
-    <div class="dgrid">
-      <div class="dcard"><h3>CMA</h3><p class="pro"><b>优：</b>成本摊薄、沃尔沃安全下放、跨品牌共用成熟。</p><p class="con"><b>劣：</b>分域电气架构偏老，A~B 级天花板，非纯电原生。</p></div>
-      <div class="dcard"><h3>SPA / SPA Evo</h3><p class="pro"><b>优：</b>大型空间、安全与操控积累，空悬与后轮转向硬件足。</p><p class="con"><b>劣：</b>Evo 只做混动、单一车型摊薄，与 GEA Evo 定位重叠。</p></div>
-      <div class="dcard"><h3>SEA / SEA-S</h3><p class="pro"><b>优：</b>带宽最大、900V / 兆瓦电驱、软件开放度高。</p><p class="con"><b>劣：</b>投入巨大，宽带宽标定难，900V 尚未下放主流价位。</p></div>
-      <div class="dcard"><h3>GEA / GEA Evo</h3><p class="pro"><b>优：</b>多能源兼容、AI 与生态整合，覆盖主流价值区间。</p><p class="con"><b>劣：</b>四种能源路线并行带来供应链、标定与售后复杂度。</p></div>
-      <div class="dcard"><h3>GTA</h3><p class="pro"><b>优：</b>承载式加一体大梁兼顾轻量化与城市舒适，越野场景专属。</p><p class="con"><b>劣：</b>极限越野长期可靠性仍待实车验证，品牌心智需积累。</p></div>
-    </div>
-  </section>
-
   <section class="sec" id="rivals">
-    <div class="sec-h"><span class="no">05</span><h2>竞品对比 · 多架构 vs 少平台</h2></div>
+    <div class="sec-h"><span class="no">04</span><h2>竞品对比 · 多架构 vs 少平台</h2></div>
     <p class="lead">把吉利放到市场坐标系里，最有可比性的是四种路线：比亚迪的垂直整合、丰田/大众的体系化、新势力的软件闭环，以及专业越野平台。</p>
     <table class="rt">
       <thead><tr><th>对手</th><th>路线</th><th>吉利的相对位置</th></tr></thead>
@@ -287,7 +278,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <section class="sec" id="next">
-    <div class="sec-h"><span class="no">06</span><h2>下一代 · 最该增强的八个方向</h2><span class="hint">2025—2026 公开信号归纳</span></div>
+    <div class="sec-h"><span class="no">05</span><h2>下一代 · 最该增强的八个方向</h2><span class="hint">2025—2026 公开信号归纳</span></div>
     <p class="lead">优先级最高的不是再发布一个新架构，而是把现有五个架构底下的电子电气与软件平台统一起来。</p>
     <div class="dirs">
       <div class="dir"><div class="dn">01 · 最高优先级</div><h3>EEA4.0 全系统一</h3><p>结束多代电子电气架构并存，否则 OTA、智驾与座舱体验永远不一致。</p></div>
@@ -302,11 +293,13 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <section class="sec" id="source">
-    <div class="sec-h"><span class="no">07</span><h2>资料口径</h2></div>
+    <div class="sec-h"><span class="no">06</span><h2>资料口径</h2></div>
     <div class="panel">
       <h3>来源与边界</h3>
-      <p><b>官方口径：</b>吉利控股集团、沃尔沃汽车、领克、极氪、吉利银河官方发布材料及上市公司公告。架构定位、轴距与车长门槛、投入金额等优先采用厂家口径。</p>
-      <p><b>行业资料：</b>盖世汽车、汽车之家等公开报道，用于补充时间线与车型归属。媒体推测与本文分析已尽量标注，未核实的具体参数不写数字。</p>
+      <p><b>官方口径：</b>吉利控股集团官网「全球架构世家」页面（CMA 含 Evo、SPA 含 Evo、SEA、GEA、GTA 的定位与代表车型）、沃尔沃 / 领克 / 极氪 / 吉利银河发布材料及上市公司公告。架构定位、轴距与车长门槛、投入金额优先采用厂家口径。</p>
+      <p><b>叫法依据：</b>吉利前副总裁冯擎峰公开访谈——「产品级的叫平台，系统级的叫架构；架构带宽大、还包含制造与供应商体系」。行业通行区分：模块化平台偏产品与物理硬点，模块化架构偏体系与跨级别带宽。</p>
+      <p><b>Evo 与血缘：</b>CMA Evo 技术解析（腾讯新闻，2023）、汽车之家银河 M9 架构解读、易车社区 CMA 2.0/3.0 与 GEA Evo 血缘梳理。其中「GEA Evo 出自 CMA 家族第三代」为技术社区与媒体报道口径，<b>非吉利官方命名表述</b>，已在表中标注为家族归类。</p>
+      <p><b>数据边界：</b>媒体推测与本文分析已尽量标注；未核实的具体参数不写数字。雷神发动机热效率存在 46.5% 与 47.26% 两个流传口径，本文不引用具体数字。</p>
       <p><b>关联页面：</b><a href="/auto-architecture-overview/">← 汽车架构平台 · 五家集团总览</a></p>
     </div>
   </section>
@@ -612,6 +605,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 })();
 </script>
 
-<footer>吉利汽车 · 五大架构平台 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 五家集团总览</a></footer>
+<footer>吉利汽车 · 五大架构平台 · v1.1 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 五家集团总览</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
