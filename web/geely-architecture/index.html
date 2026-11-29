@@ -150,6 +150,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   <div class="hd">
     <a class="brand" href="/">Aegis Delve</a>
     <nav>
+      <a href="#reality">名实之辨</a>
       <a href="#overview">架构对照</a>
       <a href="#lab">互动实验台</a>
       <a href="#timeline">脉络与血缘</a>
@@ -163,8 +164,29 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 <main>
   <section class="hero">
     <div class="kick">新能源汽车 · 吉利 · 架构平台</div>
-    <h1>吉利五个架构，<em>不只是五个“平台”</em></h1>
-    <p class="sub">CMA、SPA/SPA Evo、SEA/SEA-S、GEA/GEA Evo、GTA——它们是五个场景专用技术底座，分别面向不同级别、能源形式与品牌定位。吉利前副总裁冯擎峰的口径是：<b>产品级的叫平台，系统级的叫架构</b>——架构带宽跨级别，还锁定制造与供应链标准；平台是架构内的一段硬点。行业里两者常混用，但这五个确实是架构，不只是平台。优势是适配精度高、多能源容错强；代价是电子电气多代并存、重复投入和用户认知成本。</p>
+    <h1>吉利五个技术底座，<em>两个够得上架构，三个是平台</em></h1>
+    <p class="sub">CMA、SPA/SPA Evo、SEA/SEA-S、GEA/GEA Evo、GTA——它们是五个场景专用技术底座，分别面向不同级别、能源形式与品牌定位。吉利前副总裁冯擎峰的口径是：<b>产品级的叫平台，系统级的叫架构</b>——架构带宽跨级别，还锁定制造与供应链标准。但用总览页同一把尺回看，<b>五个里只有 SEA、GEA 越过单车硬件共用，够得上架构；CMA、SPA 更像平台，GTA 是场景专用平台</b>（见下方「名实之辨」）。优势是适配精度高、多能源容错强；代价是电子电气多代并存、重复投入和用户认知成本。</p>
+  </section>
+
+  <section class="sec" id="reality">
+    <div class="sec-h"><span class="no">00</span><h2>名实之辨 · 五个技术底座，哪些真够得上架构</h2><span class="hint">用总览页同一把尺回头审视</span></div>
+    <p class="lead">行业里「架构」常被当作比「平台」高级的<b>品牌话术</b>。这里沿用总览页定义：<b>平台</b>解决"哪些东西共用"——规定一辆车怎么共用硬点、下车体与零部件；<b>架构</b>解决"共用到哪一层、按什么规则变化"——规定一群车怎么组织硬件＋软件＋生态、接口怎么定、如何演化。<span class="hl">ISO/IEC/IEEE 42010 还指出：任何系统都有架构，平台也有"平台的架构"</span>，所以这是<b>作用域之争</b>，不是有无之争。判据一句话：<b>规定一辆车怎么共用硬件＝平台；规定一群车怎么组织硬件＋软件＋生态＝架构</b>。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>技术底座</th><th>官方命名</th><th>实际规定了什么</th><th>按标尺判定</th></tr></thead>
+      <tbody>
+        <tr><td>SEA 浩瀚</td><td>Sustainable Experience Architecture</td><td>统合 SEA1/2/E/S/C/M 多个子平台，含 SEA OS 软件组件、SOA、生态层、对外开源授权</td><td><b>架构</b> · 越过单车硬件共用，英文维基称其 "unifies multiple platforms"</td></tr>
+        <tr><td>GEA 智能新能源</td><td>Global Intelligent New Energy Architecture</td><td>硬件/系统/生态/AI 四位一体，GEEA 3.0 中央大脑＋区域服务化，算力集中、软件逻辑分层解耦</td><td><b>架构（准）</b> · 软件分层写进定义；但 GEA Evo 血缘出自 CMA 家族，仍带平台底色</td></tr>
+        <tr><td>CMA</td><td>Compact Modular Architecture</td><td>CEVT 开发的中级车模块，通用率最高约 75%、成本降 20–30%、周期 18–24 个月；早期分域 E/E 为后叠加</td><td><b>平台</b> · 通用率/降本/缩周期全是平台指标，≈ 大众 MQB 横置模块化平台</td></tr>
+        <tr><td>SPA / SPA Evo</td><td>Scalable Product Architecture</td><td>仅"仪表盘到前轴"尺寸固定，车身长度、轴距、高度可变；共享模块＋可扩展系统</td><td><b>平台</b> · 沃尔沃官方英文稿自称 "SPA platform" / "modular chassis technology"，与 MQB 硬点逻辑同构</td></tr>
+        <tr><td>GTA 越野</td><td>Geely Terrain Architecture</td><td>"承载式车身＋一体式大梁"硬件结构＋越野电混/AI 数字底盘，首搭银河战舰 700 单一车型</td><td><b>专用平台</b> · 窄带宽、单车硬件结构创新，无多平台统合或软件生态层</td></tr>
+      </tbody>
+    </table></div>
+    <div class="panel" style="margin-top:14px">
+      <h3>为什么"名字叫架构，实质是平台"会普遍发生</h3>
+      <p>ISO/IEC/IEEE 42010:2011 把架构定义为系统在其环境中的<b>基本概念或属性</b>，体现于元素、关系以及<b>设计与演化的原则</b>；并明确"每个系统都有架构"。因此一个平台当然也有它的架构（比如 SPA 锁前轴、其余可变的硬点规则）。厂家说"架构"时，可能指 L1 平台的内部规则，也可能指 L2 整车级体系——这正是话术空间。</p>
+      <p>旁证很直接：<b>大众</b>把 MQB/MEB/SSP 叫 Baukasten（模块化工具箱），把 E³/CEA 单独叫 E/E 软件架构，<b>分开命名</b>；<b>沃尔沃</b>在 SPA 官英文稿里也老老实实写 "SPA platform"。一句话：<b>大众把工具箱叫工具箱、把架构叫架构；吉利把平台叫架构。</b></p>
+    </div>
+    <div class="note">口径：本节的名实判定是本站在总览页定义与 ISO/IEC/IEEE 42010:2011 基础上做的<b>独立审视</b>，不否定吉利的官方命名，也不改下文五个底座的技术事实。来源：吉利官方 SEA 开源架构发布稿（zgh.com, 2020-09-23）、吉利「架构世家」公开资料；沃尔沃 SPA 官方新闻稿（2014 XC90："modular chassis technology"；400 万辆纪念稿："first-generation SPA platform"）；ISO/IEC/IEEE 42010:2011；Edgepedia 大众集团平台列表（Baukasten 与 E/E 架构分列）。完整论证见本站研究文档《吉利五大架构名实审视》。</div>
   </section>
 
   <section class="sec" id="overview">

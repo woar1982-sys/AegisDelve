@@ -54,7 +54,9 @@ ok(tab3.getAttribute('aria-selected')==='true'&&ov.document.getElementById('p2')
 ok(ge.document.querySelectorAll('#overview .scroll-x table tbody tr').length===10,'吉利页对照表 10 个维度，实际 '+ge.document.querySelectorAll('#overview .scroll-x table tbody tr').length);
 ok(ge.document.querySelectorAll('#timeline .qa-item').length===3,'吉利页血缘三问三答 3 条，实际 '+ge.document.querySelectorAll('#timeline .qa-item').length);
 ok(!ge.document.body.textContent.includes(' tuned '),'吉利页副标题无中英混杂 tuned');
-ok(ge.document.body.textContent.includes('不只是五个'),'吉利页标题用「不只是平台」口径');
+ok(ge.document.body.textContent.includes('两个够得上架构，三个是平台'),'吉利页标题用名实分级新口径');
+ok(ge.document.querySelectorAll('#reality .scroll-x table tbody tr').length===5,'吉利页名实之辨表 5 个底座，实际 '+ge.document.querySelectorAll('#reality .scroll-x table tbody tr').length);
+ok(ge.document.body.textContent.includes('名实之辨')&&ge.document.body.textContent.includes('SPA platform'),'吉利页名实之辨含 SPA platform 官方口径');
 ok(ov.document.querySelectorAll('.vgBox').length===13,'总览页 13 条视频（8+5），实际 '+ov.document.querySelectorAll('.vgBox').length);
 ok(ov.document.querySelectorAll('.adVidGrid .vgRow').length===5,'总览页视频 5 行（3+3+2+3+2），实际 '+ov.document.querySelectorAll('.adVidGrid .vgRow').length);
 ok(ov.document.querySelectorAll('.adVidGrid .vgSub').length===1,'汽车茶谈系列小标题存在');
