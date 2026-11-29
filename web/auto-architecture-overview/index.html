@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-content-ver="1.2">
+<html lang="zh-CN" data-content-ver="1.3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -71,6 +71,41 @@ table.rt tr.trend td b{color:var(--teal)}
 .note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
 .note b{color:var(--ink);font-weight:500}
 .hl{color:var(--coral);font-weight:500}
+/* 核心概念 · 定义卡、硬点、油电对照 */
+.cdefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cbox.arch{border-color:#b7d6ee;background:#f8fbfe}
+.cbox h3{font-size:15px;font-weight:600;margin:0 0 8px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.cbox h3 .en{font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.03em}
+.cbox blockquote{margin:8px 0;padding:10px 13px;background:#fff;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;font-size:12.5px;color:#2a4643;line-height:1.8}
+.cbox.arch blockquote{border-left-color:var(--blue)}
+.cbox p{font-size:12.5px;color:var(--muted);margin:7px 0}
+.cbox p b{color:var(--ink);font-weight:500}
+.cbox .src{font-size:11px;color:var(--dim);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.cbox .src a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.cfigure{margin:14px 0 4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px}
+.cfigure svg{display:block;width:100%;height:auto}
+.cfigure figcaption{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.7}
+.clayers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.clayer{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.clayer .cn{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.clayer h4{font-size:13px;font-weight:600;margin:6px 0}
+.clayer p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+.ctable{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.ctable th,.ctable td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.ctable th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+.ctable th.fix{background:#faece7;color:var(--coral)}
+.ctable th.var{background:var(--tealbg);color:var(--teal)}
+.ctable td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.ctable .y{color:var(--coral);font-weight:600}
+.ctable .n{color:var(--teal);font-weight:600}
+.vidproof{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.vidproof h3{font-size:14px;font-weight:500;margin:0 0 7px}
+.vidproof .vp{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:12px;align-items:start}
+.vidproof .vp:first-of-type{border-top:0}
+.vidproof .vp time{font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.vidproof .vp span{color:var(--muted)}
+.vidproof .vp em{font-style:normal;color:var(--ink)}
 /* 行业主线 · 时间轴与分支 */
 .timeline{position:relative;margin:18px 0 6px;padding:0 0 6px 0;overflow-x:auto}
 .timeline svg{display:block;min-width:1080px;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
@@ -107,7 +142,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 .adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
 .adVidGrid .vgCredit b{color:var(--teal)}
 .adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
-@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr}.layers{grid-template-columns:1fr}.hero h1{font-size:27px}.epochs{grid-template-columns:repeat(2,minmax(0,1fr))}.branch .brow{grid-template-columns:56px 1fr}}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr}.layers,.cdefs,.clayers{grid-template-columns:1fr}.hero h1{font-size:27px}.epochs{grid-template-columns:repeat(2,minmax(0,1fr))}.branch .brow{grid-template-columns:56px 1fr}.vidproof .vp{grid-template-columns:64px 1fr}}
 </style>
 </head>
 <body>
@@ -115,6 +150,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   <div class="hd">
     <a class="brand" href="/">Aegis Delve</a>
     <nav>
+      <a href="#concepts">核心概念</a>
       <a href="#mainline">行业主线</a>
       <a href="#groups">六家车企</a>
       <a href="#compare">五大系统</a>
@@ -131,8 +167,149 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <p class="sub">平台化不是某家车企的发明，而是汽车工业一百多年的一条主线：从流水线大规模生产，到平台共享、模块化架构、电动专属平台，再到今天的软件定义汽车。<b>大众是这条主线绕不开的坐标原点</b>——A00 / A0 / A / B / C / D 级车的分级用语来自它推行平台战略时的内部标准，PQ→MQB→MEB→SSP 的平台演变也定义了行业议程。这里先讲主线，再看吉利、比亚迪、特斯拉、奔驰、丰田、大众六家在同一条线上的分叉。目前只有吉利页已建成，其余留好位置，等资料核实后再补。</p>
   </section>
 
+  <section class="sec" id="concepts">
+    <div class="sec-h"><span class="no">00</span><h2>核心概念 · 平台、架构与硬点</h2><span class="hint">先讲清三个词，后面所有对比才有共同语言</span></div>
+    <p class="lead">行业里"平台"和"架构"经常被混着用，但工程师口中的含义并不一样：<b>平台解决"哪些东西共用"，架构解决"共用到哪一层、按什么规则变化"</b>。而两者落地的抓手，是一组叫<b>硬点</b>的基准。下面先把这三个概念钉死，再看百年主线和六家分叉。</p>
+
+    <div class="cdefs">
+      <div class="cbox">
+        <h3>平台 <span class="en">PLATFORM</span></h3>
+        <blockquote>"汽车平台是由汽车制造厂商设计的、几个车型共用的产品平台……出自同一平台的不同车辆具有相同的结构要素，例如车门立柱、翼子板、车顶轮廓等。同一平台的车型轴距一般相同，部分配件通用。"</blockquote>
+        <p>通俗说，平台是一套<b>可复用的基础结构 + 零部件清单 + 生产工艺</b>。它最初指共享的车身与底盘结构，后来扩展到动力总成布置和电气系统。行业常以"共享零部件比例"衡量平台化程度——大众 MQB 上不同品牌车型约共享 <b>60%</b> 整车零部件。</p>
+        <p class="src">定义出自 <a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">百度百科·汽车生产平台</a>（科普中国词条）；60% 通用率见<a href="https://baike.pcauto.com.cn/898529/1762712.html" target="_blank" rel="noopener noreferrer">太平洋汽车网·MQB</a>。视频第 1 条约 02:00 处用皮耶希（Ferdinand Piëch）的"平台化生产"讲同一件事。</p>
+      </div>
+      <div class="cbox arch">
+        <h3>架构 <span class="en">ARCHITECTURE / BAUKASTEN</span></h3>
+        <blockquote>"平台化的概念侧重于物理上的共用零件，而架构化的概念侧重于设计过程上的同方法和制造过程中的模块化；工具箱策略则是指不论车辆尺寸和性能，各种车型都可以通过已有整车开发工具箱内的模块集成拼装组成。"</blockquote>
+        <p>架构比平台高一层：它不只规定<b>共用什么零件</b>，还规定<b>哪些关系固定、哪些参数可变、接口怎么定义、软件怎么组织</b>。大众把这套规则直接叫 <b>Baukasten（模块化工具箱）</b>——官方语境里平台就是"标准化的整车架构"；今天再往前一步，还要把电子电气架构和软件平台一并纳入。</p>
+        <p class="src">引文出自 <a href="https://www.eet-china.com/mp/a401826.html" target="_blank" rel="noopener noreferrer">电子工程专辑·软件定义汽车下的整车开发</a>；Baukasten 口径见 <a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>。视频第 1 条约 09:20 的"中央域控式"画面，就是架构从硬件延伸到电子电气的直观例子。</p>
+      </div>
+    </div>
+
+    <p style="font-size:13px;margin:22px 0 0">两者最容易混淆的地方，是<b>"同一平台"到底意味着什么不变</b>。大众 2012 年报解释 MQB 时给了一个极具体的答案：<span class="hl">前轮中心与踏板的距离保持统一</span>，而轴距、轮距、车轮尺寸和座椅位置可以随车型变化。这句话把"固定关系 + 可变参数"的架构实质说透了——下图把这类关系标在一辆车上。</p>
+
+    <figure class="cfigure">
+      <svg viewBox="0 0 1180 340" role="img" aria-label="车身侧视示意图：前轮中心到踏板距离为固定硬点，轴距、轮距、前后悬、车轮尺寸、座椅位置为可变参数">
+        <rect x="0" y="0" width="1180" height="340" fill="#ffffff"/>
+        <g font-family="PingFang SC, sans-serif">
+          <text x="24" y="30" font-size="14" font-weight="600" fill="#183e3b">硬点示意 · 哪些锁死，哪些可变</text>
+          <text x="24" y="50" font-size="11" fill="#647770">红色 = 固定关系（硬点）　青色 = 可变参数　—— 以大众 MQB 的公开说明为例</text>
+          <!-- 车身侧影 -->
+          <path d="M150 196 L196 176 L336 168 L430 116 L560 96 L844 96 L960 132 L1042 156 L1070 180 L1070 224 L150 224 Z" fill="#eef2ef" stroke="#88938a" stroke-width="1.5"/>
+          <!-- 车窗 -->
+          <path d="M448 122 L556 106 L836 106 L936 138 L448 138 Z" fill="#dce9e4" stroke="#a9bcb4" stroke-width="1"/>
+          <!-- 前后轮 -->
+          <circle cx="290" cy="224" r="44" fill="#f4f6f2" stroke="#5f5e5a" stroke-width="2"/>
+          <circle cx="290" cy="224" r="18" fill="#d5dfd5" stroke="#5f5e5a" stroke-width="1.5"/>
+          <circle cx="928" cy="224" r="44" fill="#f4f6f2" stroke="#5f5e5a" stroke-width="2"/>
+          <circle cx="928" cy="224" r="18" fill="#d5dfd5" stroke="#5f5e5a" stroke-width="1.5"/>
+          <!-- 踏板 -->
+          <line x1="466" y1="150" x2="466" y2="214" stroke="#993c1d" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <text x="466" y="144" font-size="11" text-anchor="middle" fill="#993c1d">踏板</text>
+          <!-- 固定：前轮中心到踏板 -->
+          <line x1="290" y1="272" x2="466" y2="272" stroke="#993c1d" stroke-width="2"/>
+          <path d="M290 272 l10 -5 v10 z M466 272 l-10 -5 v10 z" fill="#993c1d"/>
+          <line x1="290" y1="230" x2="290" y2="278" stroke="#993c1d" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="466" y1="214" x2="466" y2="278" stroke="#993c1d" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="378" y="290" font-size="11.5" font-weight="600" text-anchor="middle" fill="#993c1d">固定：前轮中心—踏板距离</text>
+          <!-- 可变：轴距 -->
+          <line x1="290" y1="310" x2="928" y2="310" stroke="#007d7b" stroke-width="2" stroke-dasharray="7 4"/>
+          <path d="M290 310 l10 -5 v10 z M928 310 l-10 -5 v10 z" fill="#007d7b"/>
+          <text x="609" y="327" font-size="11.5" font-weight="600" text-anchor="middle" fill="#007d7b">可变：轴距</text>
+          <!-- 可变标注：前悬/后悬/车轮/座椅 -->
+          <text x="212" y="252" font-size="10.5" text-anchor="middle" fill="#007d7b">可变·前悬</text>
+          <text x="998" y="252" font-size="10.5" text-anchor="middle" fill="#007d7b">可变·后悬</text>
+          <line x1="290" y1="156" x2="290" y2="186" stroke="#007d7b" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="290" y="150" font-size="10.5" text-anchor="middle" fill="#007d7b">车轮尺寸可变</text>
+          <text x="600" y="90" font-size="10.5" text-anchor="middle" fill="#007d7b">座椅位置可变 / 车顶轮廓可变</text>
+          <!-- 固定：发动机倾角 -->
+          <path d="M520 168 L570 152" stroke="#993c1d" stroke-width="2"/>
+          <text x="548" y="180" font-size="10.5" text-anchor="middle" fill="#993c1d">固定：发动机后倾 12°</text>
+          <!-- 图例 -->
+          <rect x="24" y="60" width="12" height="4" fill="#993c1d"/><text x="42" y="65" font-size="10.5" fill="#647770">锁死关系</text>
+          <rect x="112" y="60" width="12" height="4" fill="#007d7b"/><text x="130" y="65" font-size="10.5" fill="#647770">可变参数</text>
+        </g>
+      </svg>
+      <figcaption>示意图按公开资料绘制，不对应具体车型尺寸。MQB 另把发动机统一后倾 12°、进气侧在前排气侧在后，EA211 缸盖相对 EA111 转过 180°，并把汽油机与柴油机做成标准化接口以共用变速器和前轴传动轴。来源：大众 2012 年报、MQB 十周年资料（引自工程分析文章，见下方来源）。</figcaption>
+    </figure>
+
+    <div class="clayers">
+      <div class="clayer"><div class="cn">LEVEL 01</div><h4>整车基准与坐标系</h4><p>车轮中心、乘员 H 点、前围、地板位置。轴距轮距是这些位置形成的整车尺寸，约束设计但不等于某个零件。</p></div>
+      <div class="clayer"><div class="cn">LEVEL 02</div><h4>悬架运动学硬点</h4><p>摆臂内外点、转向拉杆点、减震器安装点。它们决定车轮随跳动和转向如何改变姿态——同为麦弗逊，硬点不同就不是同一套底盘。</p></div>
+      <div class="clayer"><div class="cn">LEVEL 03</div><h4>安装界面</h4><p>副车架与车身、动力总成悬置、电池壳与下车体。除位置尺寸外还包括连接刚度、载荷传递与制造公差；孔位不变不等于结构能承受新载荷。</p></div>
+    </div>
+    <div class="note" style="margin-top:12px"><b>关键区分：</b>"硬点不变"常被当成一句套话，但必须说清<b>是哪一层不变</b>——保留的是总体位置关系、机构硬点、安装界面，还是同一个零件？复用深度完全不同。<b>不能从"平台名称相同"直接跳到"所有模具继续用"</b>：材料、局部截面、衬套特性和工艺仍可各自演进。</div>
+
+    <h3 style="font-size:15px;font-weight:500;margin:24px 0 0">油平台 vs 电平台 · 差异不止"把发动机换成电机"</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">这是架构层面最本质的一道分叉：燃油车围绕内燃机、变速箱、传动轴和排气组织下车体；纯电专属平台从一开始就把平置电池作为结构核心，电驱集成到轴上。视频第 1 条标题里的"为什么油改电行不通"，讲的就是这件事。</p>
+
+    <figure class="cfigure">
+      <svg viewBox="0 0 1180 330" role="img" aria-label="燃油平台MQB与纯电平台MEB的车身侧视布置对照：燃油车有发动机舱、排气通道和后置油箱；纯电车电池平铺乘员舱下方、电驱在后桥">
+        <rect x="0" y="0" width="1180" height="330" fill="#ffffff"/>
+        <g font-family="PingFang SC, sans-serif">
+          <text x="24" y="28" font-size="14" font-weight="600" fill="#183e3b">同一条主线，两种下车体逻辑</text>
+          <!-- 左：燃油 MQB -->
+          <text x="290" y="56" font-size="12" font-weight="600" text-anchor="middle" fill="#854f0b">燃油平台 · MQB（横置）</text>
+          <text x="290" y="74" font-size="10.5" text-anchor="middle" fill="#647770">发动机在前 + 传动轴通道 + 排气向后</text>
+          <path d="M85 150 L120 134 L230 130 L290 100 L400 100 L470 128 L515 146 L515 196 L85 196 Z" fill="#fbf6ee" stroke="#c9b28f" stroke-width="1.5"/>
+          <circle cx="165" cy="196" r="34" fill="#f4f6f2" stroke="#5f5e5a" stroke-width="2"/>
+          <circle cx="440" cy="196" r="34" fill="#f4f6f2" stroke="#5f5e5a" stroke-width="2"/>
+          <rect x="130" y="146" width="72" height="34" rx="4" fill="#e8cd9e" stroke="#854f0b" stroke-width="1.2"/>
+          <text x="166" y="168" font-size="10.5" text-anchor="middle" fill="#633806">发动机</text>
+          <line x1="202" y1="172" x2="405" y2="172" stroke="#854f0b" stroke-width="3" stroke-dasharray="5 3"/>
+          <text x="300" y="167" font-size="10.5" text-anchor="middle" fill="#854f0b">传动轴通道</text>
+          <rect x="400" y="176" width="60" height="16" rx="3" fill="#e8cd9e" stroke="#854f0b" stroke-width="1"/>
+          <text x="430" y="215" font-size="10.5" text-anchor="middle" fill="#854f0b">油箱</text>
+          <text x="290" y="252" font-size="11" text-anchor="middle" fill="#647770">Golf VIII 车长 4284 / 轴距 2636 mm</text>
+          <text x="290" y="272" font-size="10.5" text-anchor="middle" fill="#854f0b">前轮中心—踏板距离统一为硬点</text>
+          <!-- 中分隔 -->
+          <line x1="590" y1="90" x2="590" y2="282" stroke="#d5dfd5" stroke-width="1" stroke-dasharray="6 5"/>
+          <!-- 右：纯电 MEB -->
+          <text x="880" y="56" font-size="12" font-weight="600" text-anchor="middle" fill="#007d7b">纯电平台 · MEB</text>
+          <text x="880" y="74" font-size="10.5" text-anchor="middle" fill="#647770">不考虑内燃机 + 电池平置乘员舱下 + 电驱在后桥</text>
+          <path d="M675 150 L710 134 L820 130 L880 100 L990 100 L1060 128 L1105 146 L1105 196 L675 196 Z" fill="#f0f9f5" stroke="#9fd2bd" stroke-width="1.5"/>
+          <circle cx="755" cy="196" r="34" fill="#f4f6f2" stroke="#5f5e5a" stroke-width="2"/>
+          <circle cx="1030" cy="196" r="34" fill="#f4f6f2" stroke="#5f5e5a" stroke-width="2"/>
+          <rect x="790" y="164" width="240" height="26" rx="4" fill="#bfe6d8" stroke="#007d7b" stroke-width="1.2"/>
+          <text x="910" y="182" font-size="11" text-anchor="middle" fill="#0b4e3e">平置动力电池（结构件）</text>
+          <rect x="995" y="150" width="54" height="30" rx="4" fill="#d5e9f7" stroke="#185fa5" stroke-width="1.2"/>
+          <text x="1022" y="170" font-size="10" text-anchor="middle" fill="#0c447c">电驱</text>
+          <text x="880" y="252" font-size="11" text-anchor="middle" fill="#647770">ID.3 车长 4261 / 轴距 2765 mm</text>
+          <text x="880" y="272" font-size="10.5" text-anchor="middle" fill="#007d7b">相近车长下，轴距多出 129 mm</text>
+          <!-- 底部提示 -->
+          <rect x="24" y="298" width="1132" height="24" rx="12" fill="#eef2ef"/>
+          <text x="590" y="314" font-size="11" text-anchor="middle" fill="#4a605b">e-Golf（4270 / 2629）虽在 MQB 上兼容纯电，电池利用座椅下与中央通道；ID.3 才把平置电池作为下车体布置核心</text>
+        </g>
+      </svg>
+      <figcaption>示意按大众德国市场公开技术资料整理（Golf VIII 2019.11、e-Golf 2020 车型年、ID.3 Pro Performance 2020.7）。车长接近而轴距不同，说明差异来自总布置逻辑而非外形尺寸；轴距本身也不直接等于后排腿部空间。早期 ID.3 电池系统高 140 mm、宽 1450 mm，铝制电池壳以螺栓连接车身并参与刚度。</figcaption>
+    </figure>
+
+    <div class="scroll-x">
+      <table class="ctable" style="min-width:0">
+        <thead><tr><th>对比维度</th><th>燃油平台（MQB 代表）</th><th>纯电专属平台（MEB 代表）</th></tr></thead>
+        <tbody>
+          <tr><td>设计原点</td><td>围绕发动机、变速箱、传动轴、排气布置；前轮中心到踏板距离统一，发动机后倾 12°</td><td>不考虑内燃机；平置电池为结构核心，电驱高度集成于前后轴模块，统一高压与热管理接口</td></tr>
+          <tr><td>下车体结构</td><td>乘员地板下有传动轴通道与排气走向，前舱容纳动力总成与散热</td><td>电池占用乘员舱下方大面积空间，电池壳参与车身刚度；前舱留给散热器与空调</td></tr>
+          <tr><td>可变与固定</td><td>固定前部系统关系，轴距/轮距/车轮尺寸/座椅位置可变</td><td>轴距与车身形式高度可扩展；电压、电驱、电池接口统一</td></tr>
+          <tr><td>油改电的代价</td><td>为燃油预留的通道和空间限制电池布置，电池常凸出底盘、侵占空间、配重与续航受影响</td><td>平地板、低重心，空间与操控更从容；但电池高度、地板位置、坐姿与离地间隙要在同一垂向尺寸链里核对</td></tr>
+          <tr><td>电子电气</td><td>分布式 ECU 为主，后来以 MQB evo 提升电气与辅助驾驶能力</td><td>从架构设计阶段就为集中式/区域控制与大算力预留，支撑整车 OTA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="vidproof">
+      <h3>视频里的对应解释 · 第 1 条《什么是造车平台与汽车架构？为什么油改电行不通？》</h3>
+      <div class="vp"><time>约 02:00</time><span><em>皮耶希与"平台化生产"</em>——对应上面的平台定义：从福特流水线到大众把平台作为集团战略。</span></div>
+      <div class="vp"><time>约 05:00</time><span><em>CMA 平台的三维示意</em>——把"造车理念"落到可变轴距与共用结构，正是"固定关系 + 可变参数"。</span></div>
+      <div class="vp"><time>约 08:00</time><span><em>平台化底盘与操控性</em>——视频用底盘实物说明硬点布置如何影响车辆动态，对应第二层"悬架运动学硬点"。</span></div>
+      <div class="vp"><time>约 09:20</time><span><em>中央域控式电子电气架构</em>——画面标出左车身域、右车身域与中央计算中心，说明架构已从硬件延伸到软件与算力组织。</span></div>
+    </div>
+
+    <div class="note"><b>本节来源：</b><a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">百度百科·汽车生产平台</a>、<a href="https://www.eet-china.com/mp/a401826.html" target="_blank" rel="noopener noreferrer">电子工程专辑·软件定义汽车下的整车开发</a>、<a href="http://mp.weixin.qq.com/s?__biz=MzI4NzMzMDIxOQ==&mid=2247487261&idx=1&sn=96574319b0074ccab2fb7f5d07a6b08d" target="_blank" rel="noopener noreferrer">工程分析·汽车架构怎样定下来：从整车目标到总布置与硬点</a>（含大众年报与 MQB 十周年资料引用）、<a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>、<a href="http://mp.weixin.qq.com/s?__biz=MzYzNzIzNDk2NA==&mid=2247486936&idx=1&sn=3643acbfbc6c77fc7e4ee1c3e146283a" target="_blank" rel="noopener noreferrer">VAG 平台体系演进</a>。</div>
+  </section>
+
   <section class="sec" id="mainline">
-    <div class="sec-h"><span class="no">00</span><h2>行业主线 · 平台化百年</h2><span class="hint">先有主线，再有分叉 · 横向可滚动</span></div>
+    <div class="sec-h"><span class="no">01</span><h2>行业主线 · 平台化百年</h2><span class="hint">先有主线，再有分叉 · 横向可滚动</span></div>
     <p class="lead">理解车企架构，先要有一条行业共同的坐标系。<b>平台化是为了在规模与变化之间取得平衡</b>：从福特流水线牺牲变化换效率，到平台共享让多款车共用结构，再到模块化把"固定接口 + 可变参数"写进架构，最后进入软件定义汽车。下面这条时间轴上的每一个节点，都是六家车企共同面对的题目；它们只是解法不同。</p>
     <div class="timeline">
       <svg viewBox="0 0 1180 300" role="img" aria-label="汽车平台化发展主线时间轴：流水线、平台共享、分级与模块化、电动专属、软件定义汽车">
@@ -205,7 +382,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <section class="sec" id="groups">
-    <div class="sec-h"><span class="no">01</span><h2>六家车企 · 六种打法</h2><span class="hint">按架构代表性排序 · 点击卡片进入已建成的独立页</span></div>
+    <div class="sec-h"><span class="no">02</span><h2>六家车企 · 六种打法</h2><span class="hint">按架构代表性排序 · 点击卡片进入已建成的独立页</span></div>
     <p class="lead">每张卡片只放最关键的五件事：平台族、级别覆盖、动力路线、电子电气与代表车型。细节留在各自的独立页面里。</p>
     <div class="dgrid">
       <div class="dcard ready">
@@ -266,7 +443,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <section class="sec" id="compare">
-    <div class="sec-h"><span class="no">02</span><h2>五大系统 · 分层对比</h2><span class="hint">点击标签切换系统 · 表格可横向滚动</span></div>
+    <div class="sec-h"><span class="no">03</span><h2>五大系统 · 分层对比</h2><span class="hint">点击标签切换系统 · 表格可横向滚动</span></div>
     <p class="lead">按整车工程的标准分法，把架构拆成<b>动力、底盘、车身、电子电气、智能驾驶五大系统</b>，每个系统再拆二级维度；先比架构策略，再看各系统。每家只填公开资料可支撑的口径，查不到的写「未公开」，不硬凑数字。</p>
     <div class="sysTabs" role="tablist" aria-label="系统对比切换">
       <button class="sysTab" role="tab" aria-selected="true" data-panel="p0">架构策略</button>
@@ -371,7 +548,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <section class="sec" id="route">
-    <div class="sec-h"><span class="no">03</span><h2>收敛路线 · 六家的共同方向与分歧</h2><span class="hint">从五大系统看行业往哪走</span></div>
+    <div class="sec-h"><span class="no">04</span><h2>收敛路线 · 六家的共同方向与分歧</h2><span class="hint">从五大系统看行业往哪走</span></div>
     <p class="lead">把六家放在一起看，架构数量本身不是问题，真正分化的是三件事：<b>底层电子电气是否统一、硬件底座是否收敛、软件能否持续 OTA</b>。行业正在形成一个大致相同的三层结构：</p>
     <div class="layers">
       <div class="layer"><div class="ln">LAYER 01</div><h3>底层统一</h3><p>电子电气向中央计算 + 区域控制收敛，软件平台与数据闭环全集团统一。六家里比亚迪、特斯拉进度靠前，大众用 E³ → CEA → VW.os 统一跨品牌软件栈，丰田走 Arene 渐进路线，吉利多代并存正在收敛。</p></div>
@@ -382,7 +559,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <section class="sec" id="source">
-    <div class="sec-h"><span class="no">04</span><h2>口径与来源</h2></div>
+    <div class="sec-h"><span class="no">05</span><h2>口径与来源</h2></div>
     <div class="panel">
       <h3>更新状态</h3>
       <p><b>已建成：</b>吉利架构独立页。其他车企只保留卡片占位，不建空页、不写未核实内容。大众在本页作为<b>行业基线</b>，不承担独立页占位。</p>
@@ -390,6 +567,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <p><b>A00/A0/A/B/C/D 分级：</b>源自大众推行平台战略时的企业内部参考值，非法规或国际标准，后被行业广泛沿用；级别边界各家口径略有差异。参见<a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%AD%89%E7%BA%A7/3319171" target="_blank" rel="noopener noreferrer">汽车等级（百度百科）</a>、<a href="https://www.pcauto.com.cn/jxwd/3674/36748008.html" target="_blank" rel="noopener noreferrer">太平洋汽车网分级说明</a>。</p>
       <p><b>平台演变与规模：</b>大众集团官方资料——<a href="https://www.volkswagen-group.com/en/the-car-of-the-future-19027" target="_blank" rel="noopener noreferrer">The Car of the Future（平台与软件定义汽车）</a>、<a href="https://volkswagen-group.com/en/press-releases/electrifying-milestone-volkswagen-group-delivers-four-million-all-electric-vehicles-20188" target="_blank" rel="noopener noreferrer">MEB 交付里程碑</a>、<a href="https://volkswagen-group.com/en/press-releases/volkswagen-group-strengthens-its-position-as-europes-leading-electric-vehicle-manufacturer-with-its-family-of-small-electric-cars-19839" target="_blank" rel="noopener noreferrer">MEB+ 小型电动车家族</a>。MQB 累计产量、SSP 规划区间见<a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>及维基百科 SSP 条目。</p>
       <p><b>平台化史：</b>平台概念 1980 年代形成、大众将多个 PQ 平台整合为 MQB、2012 年模块化铺开，参见<a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">汽车生产平台</a>、<a href="https://baike.baidu.com/item/%E6%95%B4%E8%BD%A6%E5%B9%B3%E5%8F%B0/69593125" target="_blank" rel="noopener noreferrer">整车平台</a>；流水线→模块化四阶段框架参考华泰证券《汽车生产方式变革》公开摘要。</p>
+      <p><b>概念定义与硬点：</b><a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">百度百科·汽车生产平台</a>；<a href="https://www.eet-china.com/mp/a401826.html" target="_blank" rel="noopener noreferrer">电子工程专辑·软件定义汽车下的整车开发</a>（平台化/架构化/工具箱策略的区别）；<a href="http://mp.weixin.qq.com/s?__biz=MzI4NzMzMDIxOQ==&mid=2247487261&idx=1&sn=96574319b0074ccab2fb7f5d07a6b08d" target="_blank" rel="noopener noreferrer">工程分析·从整车目标到总布置与硬点</a>（引大众 2012 年报、MQB 十周年资料、ID.3 德国市场技术资料，逐层拆解硬点与油电差异）。</p>
       <h3>专业评价口径</h3>
       <p><b>驱动系统：</b>中汽新能源《Premium Drive 高品质电驱技术验证规程（2027 版）》——动力性能 / 能效性能 / 动力安全 / 电磁指数 / 噪声品质五维，比功率门槛 3.0 kW/kg、SiC 电驱 CLTC 效率门槛 92%；中国汽车工程学会 T/CSAE 143/144 一体化电驱测评规范。</p>
       <p><b>底盘：</b>中国汽研 ICDT 智能底盘综合性能测试体系——智能安全 / 智能舒适 / 智能操控三维、13 类工况；转向线控法规 GB 17675—2025。</p>
@@ -502,6 +680,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 })();
 </script>
 
-<footer>汽车架构平台 · 一条主线六家分叉 · v1.2 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
+<footer>汽车架构平台 · 一条主线六家分叉 · v1.3 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>

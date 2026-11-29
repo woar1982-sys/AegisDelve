@@ -12,7 +12,7 @@ const ov=load('web/auto-architecture-overview/index.html');
 const ge=load('web/geely-architecture/index.html');
 ok(ov.document.title.includes('六家车企总览'),'总览页标题正确');
 ok(ge.document.title.includes('吉利'),'吉利页标题正确');
-['mainline','groups','compare','route','source'].forEach(id=>ok(!!ov.document.getElementById(id),'总览页章节 #'+id));
+['concepts','mainline','groups','compare','route','source'].forEach(id=>ok(!!ov.document.getElementById(id),'总览页章节 #'+id));
 ['overview','timeline','models','rivals','next','source'].forEach(id=>ok(!!ge.document.getElementById(id),'吉利页章节 #'+id));
 ok(ov.document.querySelectorAll('.dcard').length===6,'总览页六家车企卡片，实际 '+ov.document.querySelectorAll('.dcard').length);
 ok(ov.document.querySelectorAll('.sysTab').length===6,'总览页 6 个系统切换标签，实际 '+ov.document.querySelectorAll('.sysTab').length);
@@ -28,6 +28,13 @@ ok(ov.document.body.textContent.includes('行业主线')&&ov.document.body.textC
 ok(ov.document.querySelectorAll('#mainline .epoch').length===6,'主线时间轴 6 个阶段卡片');
 ok(ov.document.querySelectorAll('#mainline .brow').length===6,'主线章节 6 家分叉说明');
 ok(ov.document.querySelectorAll('#mainline svg rect[fill="#ffffff"]').length===1,'主线 SVG 自带浅色背景');
+ok(ov.document.querySelectorAll('#concepts .cfigure svg rect[fill="#ffffff"]').length===2,'概念章节两张 SVG 自带浅色背景');
+ok(ov.document.querySelectorAll('#concepts .cbox').length===2,'概念章节平台/架构两张定义卡');
+ok(ov.document.querySelectorAll('#concepts .clayer').length===3,'概念章节硬点三层次');
+ok(ov.document.querySelectorAll('#concepts .ctable tbody tr').length===5,'概念章节油电对照 5 个维度');
+ok(ov.document.querySelectorAll('#concepts .vidproof .vp').length===4,'概念章节视频佐证 4 个时间点');
+ok(ov.document.body.textContent.includes('前轮中心')&&ov.document.body.textContent.includes('后倾 12°'),'概念章节含 MQB 固定硬点口径');
+ok(ov.document.body.textContent.includes('硬点')&&ov.document.body.textContent.includes('油改电'),'概念章节含硬点与油改电概念');
 [].slice.call(ov.document.querySelectorAll('.sysPanel table thead')).forEach(function(h,i){
   ok(h.textContent.includes('大众')&&!h.textContent.includes('理想'),'表'+(i+1)+'列头为大众');
 });
