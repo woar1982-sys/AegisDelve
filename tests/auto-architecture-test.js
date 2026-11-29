@@ -20,7 +20,12 @@ ok(ov.document.querySelectorAll('.sysPanel').length===6,'总览页 6 个系统�
 ok(ov.document.querySelectorAll('.sysPanel .scroll-x table').length===6,'每个系统一张二级维度表，实际 '+ov.document.querySelectorAll('.sysPanel .scroll-x table').length);
 ok(ov.document.querySelectorAll('.sysPanel tr.trend').length===6,'每个系统一条未来方向行，实际 '+ov.document.querySelectorAll('.sysPanel tr.trend').length);
 const cardNames=[].slice.call(ov.document.querySelectorAll('.dcard h3')).map(h=>h.textContent.trim());
-ok(cardNames.join(',')==='吉利,比亚迪,特斯拉,奔驰,丰田,大众','六家顺序：大众收尾（行业基线）、丰田在列，实际 '+cardNames.join(','));
+ok(cardNames.join(',')==='大众,丰田,奔驰,吉利,比亚迪,特斯拉','六家顺序：大众打头（行业基线）、丰田第二、奔驰第三，实际 '+cardNames.join(','));
+ok(ov.document.querySelector('.dgrid')&&ov.document.defaultView.getComputedStyle(ov.document.querySelector('.dgrid')).gridTemplateColumns.split(' ').length===3,'dgrid 三列布局');
+[].slice.call(ov.document.querySelectorAll('.sysPanel table thead')).forEach(function(h,i){
+  var cols=[].slice.call(h.querySelectorAll('th')).map(function(th){return th.textContent.trim();}).slice(1).join(',');
+  ok(cols==='大众,丰田,奔驰,吉利,比亚迪,特斯拉','表'+(i+1)+'列顺序为新序，实际 '+cols);
+});
 ok(ov.document.body.textContent.includes('五大系统'),'总览页声明五大系统口径');
 ok(ov.document.body.textContent.includes('Premium Drive'),'总览页补充专业评价口径');
 ok(!ov.document.body.textContent.includes('五家集团')&&!ov.document.body.textContent.includes('理想'),'总览页无残留五家/理想旧文案');
