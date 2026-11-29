@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>汽车架构平台 · 六家车企总览 — Aegis Delve</title>
 <link rel="canonical" href="https://aegisdelve.com/auto-architecture-overview/">
-<meta name="description" content="按动力、底盘、车身、电子电气、智能驾驶五大系统，横向对比吉利、比亚迪、特斯拉、奔驰、丰田、理想六家车企的整车架构平台策略与技术路线。">
+<meta name="description" content="沿汽车工业百年平台化主线，从大众 A~E 级分级与 PQ→MQB→MEB→SSP 平台演变讲起，按动力、底盘、车身、电子电气、智能驾驶五大系统横向对比吉利、比亚迪、特斯拉、奔驰、丰田、大众六家车企的架构策略与技术路线。">
 <style>
 :root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--wide:min(1760px,calc(100vw - 40px))}
 *{box-sizing:border-box}
@@ -71,6 +71,23 @@ table.rt tr.trend td b{color:var(--teal)}
 .note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
 .note b{color:var(--ink);font-weight:500}
 .hl{color:var(--coral);font-weight:500}
+/* 行业主线 · 时间轴与分支 */
+.timeline{position:relative;margin:18px 0 6px;padding:0 0 6px 0;overflow-x:auto}
+.timeline svg{display:block;min-width:1080px;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.epochs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.epoch{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+.epoch .yr{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.epoch h4{font-size:13.5px;font-weight:500;margin:7px 0 6px}
+.epoch p{font-size:12px;color:var(--muted);margin:0;line-height:1.7}
+.epoch.base{background:#f6fbf8;border-color:#9fd2bd}
+.epoch.base h4:after{content:"主线坐标";display:inline-block;font-size:10px;color:var(--teal);border:1px solid #9fd2bd;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.branch{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
+.branch h3{font-size:14px;font-weight:500;margin:0 0 8px}
+.branch .brow{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:12.5px}
+.branch .brow:first-of-type{border-top:0}
+.branch .brow b{color:var(--teal);font-weight:500}
+.branch .brow span{color:var(--muted)}
+.branch .brow em{font-style:normal;color:var(--ink)}
 footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #backhome:hover{border-color:#15715c;color:#15715c}
@@ -90,7 +107,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 .adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
 .adVidGrid .vgCredit b{color:var(--teal)}
 .adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
-@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr}.layers{grid-template-columns:1fr}.hero h1{font-size:27px}}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr}.layers{grid-template-columns:1fr}.hero h1{font-size:27px}.epochs{grid-template-columns:repeat(2,minmax(0,1fr))}.branch .brow{grid-template-columns:56px 1fr}}
 </style>
 </head>
 <body>
@@ -98,6 +115,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   <div class="hd">
     <a class="brand" href="/">Aegis Delve</a>
     <nav>
+      <a href="#mainline">行业主线</a>
       <a href="#groups">六家车企</a>
       <a href="#compare">五大系统</a>
       <a href="#route">收敛路线</a>
@@ -109,8 +127,81 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 <main>
   <section class="hero">
     <div class="kick">新能源汽车 · 架构平台专题</div>
-    <h1>六家车企，<em>六种架构打法</em></h1>
-    <p class="sub">整车架构平台不是一张底盘图纸，而是一套决定车型级别、动力路线、电子电气和软件能力的技术底座。这里按<b>动力、底盘、车身、电子电气、智能驾驶五大系统</b>逐层拆开，把吉利、比亚迪、特斯拉、奔驰、丰田、理想摆在同一张桌子上。前五家各有成体系的架构；理想体量不算大，但在新能源领域有代表性，放在最后作对照。目前只有吉利页已建成，其余留好位置，等资料核实后再补。</p>
+    <h1>一条主线，<em>六家分叉</em></h1>
+    <p class="sub">平台化不是某家车企的发明，而是汽车工业一百多年的一条主线：从流水线大规模生产，到平台共享、模块化架构、电动专属平台，再到今天的软件定义汽车。<b>大众是这条主线绕不开的坐标原点</b>——A00 / A0 / A / B / C / D 级车的分级用语来自它推行平台战略时的内部标准，PQ→MQB→MEB→SSP 的平台演变也定义了行业议程。这里先讲主线，再看吉利、比亚迪、特斯拉、奔驰、丰田、大众六家在同一条线上的分叉。目前只有吉利页已建成，其余留好位置，等资料核实后再补。</p>
+  </section>
+
+  <section class="sec" id="mainline">
+    <div class="sec-h"><span class="no">00</span><h2>行业主线 · 平台化百年</h2><span class="hint">先有主线，再有分叉 · 横向可滚动</span></div>
+    <p class="lead">理解车企架构，先要有一条行业共同的坐标系。<b>平台化是为了在规模与变化之间取得平衡</b>：从福特流水线牺牲变化换效率，到平台共享让多款车共用结构，再到模块化把"固定接口 + 可变参数"写进架构，最后进入软件定义汽车。下面这条时间轴上的每一个节点，都是六家车企共同面对的题目；它们只是解法不同。</p>
+    <div class="timeline">
+      <svg viewBox="0 0 1180 300" role="img" aria-label="汽车平台化发展主线时间轴：流水线、平台共享、分级与模块化、电动专属、软件定义汽车">
+        <rect x="0" y="0" width="1180" height="300" fill="#ffffff"/>
+        <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#007d7b"/></marker></defs>
+        <line x1="52" y1="152" x2="1138" y2="152" stroke="#007d7b" stroke-width="3" marker-end="url(#ah)"/>
+        <text x="52" y="32" font-size="13" font-weight="600" fill="#183e3b" font-family="PingFang SC, sans-serif">汽车工业平台化主线</text>
+        <text x="52" y="52" font-size="11" fill="#647770" font-family="PingFang SC, sans-serif">规模效率 ↑　变化成本 ↓　—— 一百多年的核心矛盾</text>
+        <g font-family="PingFang SC, sans-serif">
+          <circle cx="130" cy="152" r="9" fill="#ffffff" stroke="#007d7b" stroke-width="2.5"/><circle cx="130" cy="152" r="3.5" fill="#007d7b"/>
+          <text x="130" y="122" font-size="11.5" font-weight="600" text-anchor="middle" fill="#183e3b">1908—1920s</text>
+          <text x="130" y="190" font-size="12" text-anchor="middle" fill="#183e3b">流水线</text>
+          <text x="130" y="210" font-size="10.5" text-anchor="middle" fill="#647770">单一车型大规模生产</text>
+          <text x="130" y="228" font-size="10.5" text-anchor="middle" fill="#647770">牺牲变化换效率</text>
+
+          <circle cx="350" cy="152" r="9" fill="#ffffff" stroke="#185fa5" stroke-width="2.5"/><circle cx="350" cy="152" r="3.5" fill="#185fa5"/>
+          <text x="350" y="122" font-size="11.5" font-weight="600" text-anchor="middle" fill="#183e3b">1930s—1980s</text>
+          <text x="350" y="190" font-size="12" text-anchor="middle" fill="#183e3b">平台共享</text>
+          <text x="350" y="210" font-size="10.5" text-anchor="middle" fill="#647770">多车共用结构要素</text>
+          <text x="350" y="228" font-size="10.5" text-anchor="middle" fill="#647770">承载式车身普及</text>
+
+          <circle cx="570" cy="152" r="12" fill="#e1f5ee" stroke="#007d7b" stroke-width="3"/><circle cx="570" cy="152" r="4" fill="#007d7b"/>
+          <text x="570" y="118" font-size="11.5" font-weight="600" text-anchor="middle" fill="#007d7b">1970s—2000s</text>
+          <text x="570" y="190" font-size="12.5" font-weight="600" text-anchor="middle" fill="#183e3b">分级 + 平台战略</text>
+          <text x="570" y="210" font-size="10.5" text-anchor="middle" fill="#647770">大众 A00/A0/A/B/C/D</text>
+          <text x="570" y="228" font-size="10.5" text-anchor="middle" fill="#647770">PQ 平台族整合</text>
+
+          <circle cx="790" cy="152" r="9" fill="#ffffff" stroke="#854f0b" stroke-width="2.5"/><circle cx="790" cy="152" r="3.5" fill="#854f0b"/>
+          <text x="790" y="122" font-size="11.5" font-weight="600" text-anchor="middle" fill="#183e3b">2007—2015</text>
+          <text x="790" y="190" font-size="12" text-anchor="middle" fill="#183e3b">模块化架构</text>
+          <text x="790" y="210" font-size="10.5" text-anchor="middle" fill="#647770">MQB 2012 / TNGA 2015</text>
+          <text x="790" y="228" font-size="10.5" text-anchor="middle" fill="#647770">固定接口 + 可变参数</text>
+
+          <circle cx="990" cy="152" r="9" fill="#ffffff" stroke="#993c1d" stroke-width="2.5"/><circle cx="990" cy="152" r="3.5" fill="#993c1d"/>
+          <text x="990" y="122" font-size="11.5" font-weight="600" text-anchor="middle" fill="#183e3b">2019—2024</text>
+          <text x="990" y="190" font-size="12" text-anchor="middle" fill="#183e3b">电动专属平台</text>
+          <text x="990" y="210" font-size="10.5" text-anchor="middle" fill="#647770">MEB / SEA / e平台3.0</text>
+          <text x="990" y="228" font-size="10.5" text-anchor="middle" fill="#647770">三电重构价值分配</text>
+
+          <circle cx="1130" cy="152" r="9" fill="#ffffff" stroke="#534ab7" stroke-width="2.5"/><circle cx="1130" cy="152" r="3.5" fill="#534ab7"/>
+          <text x="1130" y="122" font-size="11.5" font-weight="600" text-anchor="middle" fill="#183e3b">2021—</text>
+          <text x="1130" y="190" font-size="12" text-anchor="middle" fill="#183e3b">软件定义</text>
+          <text x="1130" y="210" font-size="10.5" text-anchor="middle" fill="#647770">SSP / 中央计算</text>
+          <text x="1130" y="228" font-size="10.5" text-anchor="middle" fill="#647770">区域控制 + OTA</text>
+
+          <rect x="420" y="262" width="300" height="24" rx="12" fill="#e1f5ee"/>
+          <text x="570" y="279" font-size="11" text-anchor="middle" fill="#007d7b">行业通用语言由此确立 · 大众是坐标原点</text>
+        </g>
+      </svg>
+    </div>
+    <div class="epochs">
+      <div class="epoch"><div class="yr">1908—1920s</div><h4>流水线</h4><p>福特 T 型车用标准化与移动装配线把单车成本压到最低，代价是"任何颜色都可以，只要它是黑色"——变化成本极高。</p></div>
+      <div class="epoch"><div class="yr">1930s—1980s</div><h4>平台共享</h4><p>承载式车身普及后，几家车型开始共用地板、立柱、车顶轮廓等结构要素；同一平台不同车型轴距和零件高度通用。</p></div>
+      <div class="epoch base"><div class="yr">1970s—2000s</div><h4>分级 + 平台战略</h4><p>大众推行平台战略时按尺寸把平台分成 A00/A0/A/B/C/D，原是企业内部参考值，后来被行业沿用成通用语言；同时把 16 个平台逐步整合。</p></div>
+      <div class="epoch"><div class="yr">2007—2015</div><h4>模块化架构</h4><p>大众 MQB 把踏板到前轮中心等尺寸固定、轴距轮距可变，一款架构横跨 A0~B 级与轿车/SUV/MPV；丰田 TNGA 走产品架构路线。</p></div>
+      <div class="epoch"><div class="yr">2019—2024</div><h4>电动专属平台</h4><p>MEB、SEA、e平台3.0 等为三电重新布置下车体，电池成为结构件；价值分配从发动机转向三电，中国车企借此换道。</p></div>
+      <div class="epoch"><div class="yr">2021—</div><h4>软件定义汽车</h4><p>大众 SSP 计划用一个平台覆盖 A0~D 级、400V 前驱到 800V 后驱，并把电子电气收敛到中央计算 + 区域控制；竞争焦点从硬件转到软件与 OTA。</p></div>
+    </div>
+    <div class="branch">
+      <h3>六家分叉 · 同一道题的六种解法</h3>
+      <div class="brow"><b>大众</b><span><em>主线坐标</em>：分级体系与 PQ→MQB→MEB→SSP 定义了行业议程，走的是"把复杂留在底层、把差异放在产品"的模块化合流路线。</span></div>
+      <div class="brow"><b>丰田</b><span>在模块化节点选择<em>产品架构</em>分叉：TNGA 以驾驶舱为中心重构基本性能，多动力共线保留油/混/电/FCEV 带宽。</span></div>
+      <div class="brow"><b>吉利</b><span>在模块化之后选择<em>场景专用多架构</em>分叉：五个架构各自优化适配精度，再用统一电子电气把底层收回来。</span></div>
+      <div class="brow"><b>比亚迪</b><span>在电动化节点选择<em>垂直整合</em>分叉：少平台、大带宽，把电池、电驱、功率半导体握在自己手里。</span></div>
+      <div class="brow"><b>特斯拉</b><span>跳过传统平台家族，走<em>大单品 + 一体化压铸 + 集中式电子电气</em>，用极简产品矩阵放大规模效应。</span></div>
+      <div class="brow"><b>奔驰</b><span>在豪华车语境里走<em>油电双线 + 软件统一</em>分叉：MMA 管紧凑燃油插混、EVA2 管纯电旗舰，MB.OS 统一体验。</span></div>
+      <p style="font-size:12px;color:var(--muted);margin:12px 0 0">六家不是六种互不相干的技术，而是面对同一条主线的不同取舍。下表把它们按五大系统拆到二级维度，差异才看得清楚。</p>
+    </div>
+    <div class="note"><b>口径说明：</b>A00/A0/A/B/C/D 分级是大众推行平台战略时的<em>企业内部参考标准</em>，不是法规或国际标准；后来行业广泛使用，中文语境里也常听到"A 级到 E 级"的说法，但大众原始体系到 D 级为止，E 级是按尺寸继续上推的延伸叫法，边界各家口径略有差异。平台演变时间与规模数据取自大众集团官方发布（见下方口径与来源）。</div>
   </section>
 
   <section class="sec" id="groups">
@@ -163,13 +254,13 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <span class="tag wait">资料待收集 · 页面未建</span>
       </div>
       <div class="dcard">
-        <div class="dh"><span class="no">06</span><h3>理想</h3><span class="en">LI AUTO · PENDING</span></div>
-        <div class="def">新能源代表车企：增程与纯电双线，把家庭空间、舒适配置和智驾体验作为架构定义的第一优先级。</div>
-        <p class="row"><b>覆盖</b>C~D 级，增程 / 纯电</p>
-        <p class="row"><b>电压</b>纯电平台 800V</p>
-        <p class="row"><b>电子</b>LEEA3.0 中央计算 + 区域控制</p>
-        <p class="row"><b>车型</b>L6 / L7 / L8 / L9、i8</p>
-        <span class="tag note">体量非集团级 · 新能源代表样本</span>
+        <div class="dh"><span class="no">06</span><h3>大众</h3><span class="en">VOLKSWAGEN GROUP · BASELINE</span></div>
+        <div class="def">行业坐标原点：A00/A0/A/B/C/D 分级源自其平台战略；PQ→MQB/MLB→MEB/PPE→SSP 的平台演变定义了近 30 年的行业议程。</div>
+        <p class="row"><b>覆盖</b>A00~D 级，燃油 / 插混 / 纯电</p>
+        <p class="row"><b>电压</b>MEB 400V，PPE 800V，SSP 400/800V</p>
+        <p class="row"><b>电子</b>E³ 1.1/1.2 → CEA 中国架构 → VW.os</p>
+        <p class="row"><b>车型</b>Golf / Passat、ID.3 / ID.4、Audi Q6 e-tron</p>
+        <span class="tag note">行业基线 · 主线坐标，非待建页</span>
       </div>
     </div>
   </section>
@@ -189,13 +280,13 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sysPanel on" id="p0">
       <p class="pld">先看总策略：架构数量、动力带宽和级别覆盖，决定了后面四大系统怎么摆。</p>
       <div class="scroll-x"><table class="rt">
-        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>大众</th></tr></thead>
         <tbody>
-          <tr><td>平台策略</td><td>五架构场景专用并行</td><td>少平台 + 垂直整合</td><td>极简平台 + 大单品</td><td>油电双架构并行</td><td>多动力共线 + 纯电过渡</td><td>增程 / 纯电双线</td></tr>
-          <tr><td>架构族数量</td><td>5 族（含 Evo 分支）</td><td>2 主线 + 高端分支</td><td>1 主平台 + 衍生</td><td>2 主平台</td><td>TNGA + e-TNGA（转型中）</td><td>2 条产品线</td></tr>
-          <tr><td>级别覆盖</td><td>A~E 级</td><td>A~D 级</td><td>B~D 级</td><td>C~D 级</td><td>A~D 级</td><td>C~D 级</td></tr>
-          <tr><td>动力形式</td><td>燃油/混动/纯电/甲醇/越野</td><td>纯电 / 插混</td><td>纯电</td><td>燃油/插混/纯电</td><td>燃油/HEV/PHEV/BEV/FCEV</td><td>增程 / 纯电</td></tr>
-          <tr class="trend"><td>未来方向</td><td colspan="6"><b>架构数量整体在收敛，但路径不同：</b>多架构者（吉利）开始统一底层电子电气，少平台者（比亚迪、特斯拉）用软件与配置分层扩大覆盖；丰田是特例——用升级 TNGA 保留油/电/FCEV 多动力共线，代价是架构演进更慢。<span class="hl">「架构多」不等于落后，「平台少」也不等于先进，关键看底层是否统一。</span></td></tr>
+          <tr><td>平台策略</td><td>五架构场景专用并行</td><td>少平台 + 垂直整合</td><td>极简平台 + 大单品</td><td>油电双架构并行</td><td>多动力共线 + 纯电过渡</td><td>分级平台 → 模块化工具包</td></tr>
+          <tr><td>架构族数量</td><td>5 族（含 Evo 分支）</td><td>2 主线 + 高端分支</td><td>1 主平台 + 衍生</td><td>2 主平台</td><td>TNGA + e-TNGA（转型中）</td><td>MQB/MLB/MEB/PPE + SSP 收敛中</td></tr>
+          <tr><td>级别覆盖</td><td>A~E 级</td><td>A~D 级</td><td>B~D 级</td><td>C~D 级</td><td>A~D 级</td><td>A00~D 级（行业分级来源）</td></tr>
+          <tr><td>动力形式</td><td>燃油/混动/纯电/甲醇/越野</td><td>纯电 / 插混</td><td>纯电</td><td>燃油/插混/纯电</td><td>燃油/HEV/PHEV/BEV/FCEV</td><td>燃油 / 插混 / 纯电</td></tr>
+          <tr class="trend"><td>未来方向</td><td colspan="6"><b>架构数量整体在收敛，但路径不同：</b>多架构者（吉利）开始统一底层电子电气，少平台者（比亚迪、特斯拉）用软件与配置分层扩大覆盖；丰田是特例——用升级 TNGA 保留油/电/FCEV 多动力共线；大众则是历史坐标——从多平台整合到 MQB，再用 SSP 收束全部品牌与级别。<span class="hl">「架构多」不等于落后，「平台少」也不等于先进，关键看底层是否统一。</span></td></tr>
         </tbody>
       </table></div>
     </div>
@@ -203,14 +294,14 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sysPanel" id="p1">
       <p class="pld">你问的「是不是全都前后永磁」——答案在最后一行。这里比的是电机路线、构型、电压、器件、集成度和效率口径。</p>
       <div class="scroll-x"><table class="rt">
-        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>大众</th></tr></thead>
         <tbody>
-          <tr><td>主驱电机路线</td><td>永磁同步为主</td><td>永磁同步（高转速路线）</td><td>后永磁 + 前感应异步</td><td>永磁为主，老 EQE 曾双异步</td><td>永磁同步（THS 协同）</td><td>自研永磁同步</td></tr>
-          <tr><td>四驱双电机构型</td><td>前后双电机</td><td>前异步 + 后永磁为主</td><td>前异步 + 后永磁</td><td>前后双电机</td><td>双电机 e-Four</td><td>前后双电机</td></tr>
-          <tr><td>电压平台</td><td>400V → 900V（SEA-S）</td><td>400V → 800V</td><td>400V，Cybertruck 800V</td><td>400V → 800V（EVA2）</td><td>400V 级，新平台规划 800V</td><td>800V（纯电）</td></tr>
-          <tr><td>功率器件</td><td>SiC 用于高端平台</td><td>自研 IGBT + SiC</td><td>SiC</td><td>SiC（新平台）</td><td>规划 SiC</td><td>自研高压 SiC</td></tr>
-          <tr><td>集成度</td><td>多合一电驱</td><td>八合一电驱</td><td>一体式电驱</td><td>电驱总成</td><td>电驱桥 / 双电机</td><td>自研高压 SiC 电驱</td></tr>
-          <tr><td>工况效率口径</td><td>未公开统一口径</td><td>八合一整车 CLTC 约 92%</td><td>未公开</td><td>未公开</td><td>未公开</td><td>自研电驱 CLTC 93.08%（中汽研认证）</td></tr>
+          <tr><td>主驱电机路线</td><td>永磁同步为主</td><td>永磁同步（高转速路线）</td><td>后永磁 + 前感应异步</td><td>永磁为主，老 EQE 曾双异步</td><td>永磁同步（THS 协同）</td><td>永磁同步（MEB 后驱为主）</td></tr>
+          <tr><td>四驱双电机构型</td><td>前后双电机</td><td>前异步 + 后永磁为主</td><td>前异步 + 后永磁</td><td>前后双电机</td><td>双电机 e-Four</td><td>前后双电机（前异步 + 后永磁）</td></tr>
+          <tr><td>电压平台</td><td>400V → 900V（SEA-S）</td><td>400V → 800V</td><td>400V，Cybertruck 800V</td><td>400V → 800V（EVA2）</td><td>400V 级，新平台规划 800V</td><td>MEB 400V → PPE 800V → SSP 400/800V</td></tr>
+          <tr><td>功率器件</td><td>SiC 用于高端平台</td><td>自研 IGBT + SiC</td><td>SiC</td><td>SiC（新平台）</td><td>规划 SiC</td><td>IGBT / SiC 并行导入</td></tr>
+          <tr><td>集成度</td><td>多合一电驱</td><td>八合一电驱</td><td>一体式电驱</td><td>电驱总成</td><td>电驱桥 / 双电机</td><td>MEB 电驱总成 + 统一电芯</td></tr>
+          <tr><td>工况效率口径</td><td>未公开统一口径</td><td>八合一整车 CLTC 约 92%</td><td>未公开</td><td>未公开</td><td>未公开</td><td>未公开统一口径</td></tr>
           <tr><td>转速 / 持续输出</td><td>未公开统一口径</td><td>主驱最高 30511 rpm</td><td>未公开</td><td>未公开</td><td>未公开</td><td>未公开</td></tr>
           <tr class="trend"><td>未来方向</td><td colspan="6"><b>不是「全都前后永磁」。</b>国内永磁同步占比超九成，但双电机四驱的主流高效方案是<span class="hl">前异步 + 后永磁</span>——异步电机巡航时可断电脱开、消除空转拖曳，永磁负责中低速效率；另有双永磁、双异步、励磁同步、轴向磁通几条路线并行。真正的趋势是：扁线渗透率已超 95%、油冷接近 60%，比功率门槛升到 3.0 kW/kg，评价重心从峰值转速/功率转向 <b>CLTC 工况效率与 30 分钟持续输出</b>（中汽研 Premium Drive 2027 版）。</td></tr>
         </tbody>
@@ -220,13 +311,13 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sysPanel" id="p2">
       <p class="pld">底盘这块你问的「线控转向是不是统一方向」——方向收敛，但技术路径远没统一，数据见最后一行。</p>
       <div class="scroll-x"><table class="rt">
-        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>大众</th></tr></thead>
         <tbody>
-          <tr><td>悬架 / 车身结构</td><td>高端双叉臂 + 多连杆</td><td>多连杆 + 云辇体系</td><td>双叉臂 + 多连杆</td><td>高端配空气悬架</td><td>麦弗逊 + 多连杆为主</td><td>双叉臂 + 多连杆 + 空悬</td></tr>
+          <tr><td>悬架 / 车身结构</td><td>高端双叉臂 + 多连杆</td><td>多连杆 + 云辇体系</td><td>双叉臂 + 多连杆</td><td>高端配空气悬架</td><td>麦弗逊 + 多连杆为主</td><td>麦弗逊 / 多连杆 + 高端空悬</td></tr>
           <tr><td>线控制动</td><td>EHB 为主</td><td>EHB 为主</td><td>iBooster 集成式</td><td>EHB 为主</td><td>EHB 为主</td><td>EHB 为主</td></tr>
           <tr><td>线控转向（SBW）</td><td>未量产</td><td>未量产</td><td>保留机械连接</td><td>部分车型</td><td>未量产</td><td>未量产</td></tr>
           <tr><td>后轮转向 / 主动悬架</td><td>部分高端车型</td><td>云辇-X 主动悬架</td><td>未公开</td><td>部分车型</td><td>未公开</td><td>未公开</td></tr>
-          <tr><td>底盘域控 / 协同</td><td>AI 数字底盘</td><td>云辇底盘控制</td><td>整车运动协同</td><td>MB.OS 底盘域</td><td>TNGA 高刚性平台</td><td>魔毯空悬 + 底盘域</td></tr>
+          <tr><td>底盘域控 / 协同</td><td>AI 数字底盘</td><td>云辇底盘控制</td><td>整车运动协同</td><td>MB.OS 底盘域</td><td>TNGA 高刚性平台</td><td>E³ / CEA 区域控制协同</td></tr>
           <tr class="trend"><td>未来方向</td><td colspan="6"><b>大方向统一，路径不统一。</b>线控制动正从 EHB（保留液压）走向 EMB（纯机电，2027 年量产）；线控转向法规 GB 17675—2025 于 2026-07 解除机械连接强制条款。但<span class="hl">目前线控底盘装车渗透率不足 2%，2026 年约 5%，2030 年才可能到 40%</span>，短期仍是旗舰专属。中国汽研 ICDT 用「智能安全 / 智能舒适 / 智能操控」三维 13 工况评价；权威口径强调机械、电动、智能三种属性将长期共存，不是谁取代谁。</td></tr>
         </tbody>
       </table></div>
@@ -235,12 +326,12 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sysPanel" id="p3">
       <p class="pld">车身系统主要看材料、一体化压铸和电池车身集成三件事。</p>
       <div class="scroll-x"><table class="rt">
-        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>大众</th></tr></thead>
         <tbody>
-          <tr><td>白车身材料</td><td>高强钢 + 铝合金</td><td>高强钢为主</td><td>钢铝混合</td><td>铝合金 + 高强钢</td><td>高强钢为主</td><td>钢铝混合</td></tr>
-          <tr><td>一体化压铸</td><td>部分车型布局</td><td>布局中</td><td>规模应用（后底板）</td><td>规划中</td><td>布局中</td><td>布局中</td></tr>
-          <tr><td>电池车身一体化</td><td>CTB 方案</td><td>CTB 方案</td><td>CTC 方案</td><td>规划中</td><td>布局中</td><td>CTB 方案</td></tr>
-          <tr><td>结构安全取向</td><td>中欧双五星体系</td><td>刀片电池结构安全</td><td>碰撞 + 维修经济性</td><td>豪华车安全体系</td><td>全球碰撞标准</td><td>家庭乘员保护</td></tr>
+          <tr><td>白车身材料</td><td>高强钢 + 铝合金</td><td>高强钢为主</td><td>钢铝混合</td><td>铝合金 + 高强钢</td><td>高强钢为主</td><td>高强钢 + 铝合金</td></tr>
+          <tr><td>一体化压铸</td><td>部分车型布局</td><td>布局中</td><td>规模应用（后底板）</td><td>规划中</td><td>布局中</td><td>规划中（SSP 车身方案）</td></tr>
+          <tr><td>电池车身一体化</td><td>CTB 方案</td><td>CTB 方案</td><td>CTC 方案</td><td>规划中</td><td>布局中</td><td>MEB 电池包承载结构</td></tr>
+          <tr><td>结构安全取向</td><td>中欧双五星体系</td><td>刀片电池结构安全</td><td>碰撞 + 维修经济性</td><td>豪华车安全体系</td><td>全球碰撞标准</td><td>全球统一碰撞标准</td></tr>
           <tr class="trend"><td>未来方向</td><td colspan="6"><b>减重与降本驱动集成化。</b>一体化压铸从后底板向更大总成扩展，CTB / CTC 让电池成为结构件；但集成有物理边界——<span class="hl">散热集中、维修困难、平台复用受限</span>是代价，判断标准不是「几合一 / 几块压铸」，而是整车 Net Benefit。第三方拆解（中汽研）通常看材料牌号、料厚、焊点与防腐，把话术落回可验证的工程数据。</td></tr>
         </tbody>
       </table></div>
@@ -249,13 +340,13 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sysPanel" id="p4">
       <p class="pld">电子电气是维度最清晰、最容易横向制表的一环：拓扑、带宽、区控、自研度、OTA。</p>
       <div class="scroll-x"><table class="rt">
-        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>大众</th></tr></thead>
         <tbody>
-          <tr><td>计算拓扑</td><td>GEEA3.0 / EEA4.0 收敛中</td><td>璇玑：一脑两端三网四链</td><td>集中式计算</td><td>MB.OS 域集中</td><td>Arene 域控渐进</td><td>LEEA3.0 中央计算</td></tr>
-          <tr><td>区域控制器</td><td>随 EEA4.0 推进</td><td>未公开</td><td>未公开</td><td>未公开</td><td>渐进导入</td><td>4 区 + I/O Box</td></tr>
-          <tr><td>主干网络</td><td>未公开统一口径</td><td>双千兆以太环网</td><td>千兆以太环网</td><td>未公开</td><td>千兆以太</td><td>10G TSN</td></tr>
-          <tr><td>整车 OTA</td><td>整车级 OTA</td><td>整车级 OTA</td><td>行业标杆，闭环成熟</td><td>MB.OS 统一栈</td><td>Arene 分车型推进</td><td>整车级 OTA</td></tr>
-          <tr><td>自研度</td><td>部分自研</td><td>全栈自研</td><td>全栈自研</td><td>自研 + 合作</td><td>Arene 自研 + 开放合作</td><td>全栈自研</td></tr>
+          <tr><td>计算拓扑</td><td>GEEA3.0 / EEA4.0 收敛中</td><td>璇玑：一脑两端三网四链</td><td>集中式计算</td><td>MB.OS 域集中</td><td>Arene 域控渐进</td><td>E³ 1.1/1.2 → CEA 区域架构</td></tr>
+          <tr><td>区域控制器</td><td>随 EEA4.0 推进</td><td>未公开</td><td>未公开</td><td>未公开</td><td>渐进导入</td><td>CEA 中国架构（与小鹏合作）</td></tr>
+          <tr><td>主干网络</td><td>未公开统一口径</td><td>双千兆以太环网</td><td>千兆以太环网</td><td>未公开</td><td>千兆以太</td><td>千兆以太网</td></tr>
+          <tr><td>整车 OTA</td><td>整车级 OTA</td><td>整车级 OTA</td><td>行业标杆，闭环成熟</td><td>MB.OS 统一栈</td><td>Arene 分车型推进</td><td>整车 OTA（VW.os 推进中）</td></tr>
+          <tr><td>自研度</td><td>部分自研</td><td>全栈自研</td><td>全栈自研</td><td>自研 + 合作</td><td>Arene 自研 + 开放合作</td><td>CARIAD 自研 + 外部合作</td></tr>
           <tr class="trend"><td>未来方向</td><td colspan="6"><b>中央计算 + 区域控制是共识，但「纸面」与「落地」有两代差距。</b>行业公认 HPC 集成网关最优，端到端时延须压在 10 ms 以内（靠堆算力绕不开）；收益是线束减约 30%、控制器减 30–50%。但多数标称「中央+区控」仍停留在规划：舱驾一体多为逻辑融合硬件分离、10G 先预留后期 OTA 开放。<span class="hl">当前市面主流仍是有独立网关的多域控制器架构。</span></td></tr>
         </tbody>
       </table></div>
@@ -264,13 +355,13 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sysPanel" id="p5">
       <p class="pld">智能驾驶看感知方案、算力芯片、算法自研和数据闭环，路线分化最明显。</p>
       <div class="scroll-x"><table class="rt">
-        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>大众</th></tr></thead>
         <tbody>
           <tr><td>感知方案</td><td>多传感器融合</td><td>多传感器融合</td><td>纯视觉路线</td><td>多传感器融合</td><td>多传感器融合</td><td>多传感器融合</td></tr>
-          <tr><td>算力芯片</td><td>多种方案并行</td><td>自研 + 外购</td><td>自研 FSD 芯片</td><td>第三方方案</td><td>第三方 + 合作</td><td>自研 + 外购</td></tr>
-          <tr><td>算法自研度</td><td>部分自研</td><td>自研为主</td><td>全栈自研</td><td>合作（如 Momenta）</td><td>合作（Momenta / 小马）</td><td>全栈自研</td></tr>
-          <tr><td>城市 NOA</td><td>已落地</td><td>已落地</td><td>FSD（北美为主）</td><td>中国区合作落地</td><td>合作方案推进</td><td>已落地</td></tr>
-          <tr><td>数据闭环</td><td>建设中</td><td>建设中</td><td>全球领先</td><td>建设中</td><td>Arene Data 回流</td><td>已建立</td></tr>
+          <tr><td>算力芯片</td><td>多种方案并行</td><td>自研 + 外购</td><td>自研 FSD 芯片</td><td>第三方方案</td><td>第三方 + 合作</td><td>第三方 + 合作方案</td></tr>
+          <tr><td>算法自研度</td><td>部分自研</td><td>自研为主</td><td>全栈自研</td><td>合作（如 Momenta）</td><td>合作（Momenta / 小马）</td><td>合作（中国区 Momenta / 卓驭）</td></tr>
+          <tr><td>城市 NOA</td><td>已落地</td><td>已落地</td><td>FSD（北美为主）</td><td>中国区合作落地</td><td>合作方案推进</td><td>中国区合作落地</td></tr>
+          <tr><td>数据闭环</td><td>建设中</td><td>建设中</td><td>全球领先</td><td>建设中</td><td>Arene Data 回流</td><td>建设中</td></tr>
           <tr class="trend"><td>未来方向</td><td colspan="6"><b>两条路线并存，没有收敛成一套。</b>纯视觉（特斯拉）与多传感器融合（多数车企）仍在并行；全栈自研与开放合作各有拥趸，后发者借合作缩短差距。车载大模型与端到端正在上车，竞争焦点从「有没有 NOA」转向<span class="hl">数据闭环效率与场景覆盖可信度</span>。第三方评价（中保研 C-IASI 辅助安全、汽车之家 AH-IT）已把智驾纳入标准化场景评分，是判断「宣传 vs 实测」的主要外部依据。</td></tr>
         </tbody>
       </table></div>
@@ -283,8 +374,8 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sec-h"><span class="no">03</span><h2>收敛路线 · 六家的共同方向与分歧</h2><span class="hint">从五大系统看行业往哪走</span></div>
     <p class="lead">把六家放在一起看，架构数量本身不是问题，真正分化的是三件事：<b>底层电子电气是否统一、硬件底座是否收敛、软件能否持续 OTA</b>。行业正在形成一个大致相同的三层结构：</p>
     <div class="layers">
-      <div class="layer"><div class="ln">LAYER 01</div><h3>底层统一</h3><p>电子电气向中央计算 + 区域控制收敛，软件平台与数据闭环全集团统一。六家里比亚迪、特斯拉、理想进度靠前，丰田走 Arene 渐进路线，吉利多代并存正在收敛。</p></div>
-      <div class="layer"><div class="ln">LAYER 02</div><h3>中层分族</h3><p>硬件底座收敛为「主流新能源」「高端纯电 / 电混」「专用场景（越野 / FCEV）」少数几族。大多数车企在做减法，丰田则用多动力共线保留更宽的能源带宽。</p></div>
+      <div class="layer"><div class="ln">LAYER 01</div><h3>底层统一</h3><p>电子电气向中央计算 + 区域控制收敛，软件平台与数据闭环全集团统一。六家里比亚迪、特斯拉进度靠前，大众用 E³ → CEA → VW.os 统一跨品牌软件栈，丰田走 Arene 渐进路线，吉利多代并存正在收敛。</p></div>
+      <div class="layer"><div class="ln">LAYER 02</div><h3>中层分族</h3><p>硬件底座收敛为「主流新能源」「高端纯电 / 电混」「专用场景（越野 / FCEV）」少数几族。大众是标本：从 16 个平台一路整合到 MQB，再用 SSP 收束 MEB/PPE；丰田则用多动力共线保留更宽的能源带宽。</p></div>
       <div class="layer"><div class="ln">LAYER 03</div><h3>顶层分化</h3><p>品牌在价格带、空间、智驾体验上继续分化，但不再各自重复造一套电子电气底座。差异更多来自软件、调校和产品定义，而非底层架构数量。</p></div>
     </div>
     <div class="note">分歧点：<b>场景专用多架构</b>（吉利）换来适配精度，代价是重复投入与认知成本；<b>少平台垂直整合</b>（比亚迪、特斯拉）换来规模效率，代价是覆盖宽度依赖配置分层；<b>多动力共线</b>（丰田）抗政策与能源结构风险，代价是软件与电子电气演进更慢。三种打法没有绝对优劣，取决于企业的规模、品牌矩阵与主要市场。</div>
@@ -294,7 +385,11 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sec-h"><span class="no">04</span><h2>口径与来源</h2></div>
     <div class="panel">
       <h3>更新状态</h3>
-      <p><b>已建成：</b>吉利架构独立页。其他车企只保留卡片占位，不建空页、不写未核实内容。</p>
+      <p><b>已建成：</b>吉利架构独立页。其他车企只保留卡片占位，不建空页、不写未核实内容。大众在本页作为<b>行业基线</b>，不承担独立页占位。</p>
+      <h3>主线与分级口径</h3>
+      <p><b>A00/A0/A/B/C/D 分级：</b>源自大众推行平台战略时的企业内部参考值，非法规或国际标准，后被行业广泛沿用；级别边界各家口径略有差异。参见<a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%AD%89%E7%BA%A7/3319171" target="_blank" rel="noopener noreferrer">汽车等级（百度百科）</a>、<a href="https://www.pcauto.com.cn/jxwd/3674/36748008.html" target="_blank" rel="noopener noreferrer">太平洋汽车网分级说明</a>。</p>
+      <p><b>平台演变与规模：</b>大众集团官方资料——<a href="https://www.volkswagen-group.com/en/the-car-of-the-future-19027" target="_blank" rel="noopener noreferrer">The Car of the Future（平台与软件定义汽车）</a>、<a href="https://volkswagen-group.com/en/press-releases/electrifying-milestone-volkswagen-group-delivers-four-million-all-electric-vehicles-20188" target="_blank" rel="noopener noreferrer">MEB 交付里程碑</a>、<a href="https://volkswagen-group.com/en/press-releases/volkswagen-group-strengthens-its-position-as-europes-leading-electric-vehicle-manufacturer-with-its-family-of-small-electric-cars-19839" target="_blank" rel="noopener noreferrer">MEB+ 小型电动车家族</a>。MQB 累计产量、SSP 规划区间见<a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>及维基百科 SSP 条目。</p>
+      <p><b>平台化史：</b>平台概念 1980 年代形成、大众将多个 PQ 平台整合为 MQB、2012 年模块化铺开，参见<a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">汽车生产平台</a>、<a href="https://baike.baidu.com/item/%E6%95%B4%E8%BD%A6%E5%B9%B3%E5%8F%B0/69593125" target="_blank" rel="noopener noreferrer">整车平台</a>；流水线→模块化四阶段框架参考华泰证券《汽车生产方式变革》公开摘要。</p>
       <h3>专业评价口径</h3>
       <p><b>驱动系统：</b>中汽新能源《Premium Drive 高品质电驱技术验证规程（2027 版）》——动力性能 / 能效性能 / 动力安全 / 电磁指数 / 噪声品质五维，比功率门槛 3.0 kW/kg、SiC 电驱 CLTC 效率门槛 92%；中国汽车工程学会 T/CSAE 143/144 一体化电驱测评规范。</p>
       <p><b>底盘：</b>中国汽研 ICDT 智能底盘综合性能测试体系——智能安全 / 智能舒适 / 智能操控三维、13 类工况；转向线控法规 GB 17675—2025。</p>
@@ -307,7 +402,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 </main>
 
 <section class="adVidGrid" id="adVidGrid_auto-architecture-overview">
-  <div class="vgTitle">视频 · 整车架构平台总入口</div>
+  <div class="vgTitle">视频 · 整车架构平台总入口（待替换为平台化主线视频）</div>
   <div class="vgRow single">
     <div class="vgItem">
       <div class="vgBox" data-src="https://aegisdelve.com/videos/b5-auto-overview-1.mp4" data-poster="https://aegisdelve.com/videos/b5-auto-overview-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
@@ -354,6 +449,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 })();
 </script>
 
-<footer>汽车架构平台 · 六家车企总览 · v1.1 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
+<footer>汽车架构平台 · 一条主线六家分叉 · v1.2 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
