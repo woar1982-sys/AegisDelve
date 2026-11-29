@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-content-ver="1.0">
+<html lang="zh-CN" data-content-ver="1.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>汽车架构平台 · 五家集团总览 — Aegis Delve</title>
+<title>汽车架构平台 · 六家车企总览 — Aegis Delve</title>
 <link rel="canonical" href="https://aegisdelve.com/auto-architecture-overview/">
-<meta name="description" content="把吉利、比亚迪、特斯拉、理想、奔驰五家汽车集团的整车架构平台放在同一张表里对比：级别覆盖、动力路线、电压平台、电子电气架构与代表车型。">
+<meta name="description" content="按动力、底盘、车身、电子电气、智能驾驶五大系统，横向对比吉利、比亚迪、特斯拉、奔驰、丰田、理想六家车企的整车架构平台策略与技术路线。">
 <style>
-:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--wide:min(1760px,calc(100vw - 40px))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -23,7 +23,8 @@ main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
 .hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
 .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--teal)}
-.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:900px}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
 .sec{margin-top:34px}
 .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
 .sec-h h2{font-size:20px;font-weight:500;margin:0}
@@ -42,12 +43,22 @@ main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
 .dcard .row b{color:var(--ink);font-weight:500;margin-right:6px}
 .dcard .tag{display:inline-block;font-size:11px;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:2px 10px;margin:8px 0 0}
 .dcard .tag.wait{border-color:#ddd5b7;background:var(--amberbg);color:var(--amber)}
-.dcard .links{margin-top:10px}
-.dcard .links a{font-size:12.5px;text-decoration:none;border-bottom:1px solid var(--teal)}
+.dcard .tag.note{border-color:#e6c9be;background:#faece7;color:var(--coral)}
 table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
 table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:1120px}
+.sysTabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.sysTab{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:12.5px;color:var(--muted);transition:.15s}
+.sysTab:hover{border-color:var(--teal);color:var(--teal)}
+.sysTab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sysPanel{display:none}
+.sysPanel.on{display:block}
+.sysPanel .pld{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
 .panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
 .panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
@@ -58,6 +69,8 @@ table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
 .layer h3{font-size:15px;font-weight:500;margin:7px 0}
 .layer p{font-size:12.5px;color:var(--muted);margin:5px 0}
 .note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.hl{color:var(--coral);font-weight:500}
 footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #backhome:hover{border-color:#15715c;color:#15715c}
@@ -85,8 +98,8 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   <div class="hd">
     <a class="brand" href="/">Aegis Delve</a>
     <nav>
-      <a href="#groups">五家集团</a>
-      <a href="#compare">横向对比</a>
+      <a href="#groups">六家车企</a>
+      <a href="#compare">五大系统</a>
       <a href="#route">收敛路线</a>
       <a href="#source">口径</a>
     </nav>
@@ -96,12 +109,12 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 <main>
   <section class="hero">
     <div class="kick">新能源汽车 · 架构平台专题</div>
-    <h1>五家集团，<em>五种架构打法</em></h1>
-    <p class="sub">整车架构平台不是一张底盘图纸，而是一套决定车型级别、动力路线、电子电气和软件能力的技术底座。这里先把吉利、比亚迪、特斯拉、理想、奔驰摆在同一张桌子上。目前只有吉利页已建成，其余四家留好位置，等资料核实后再补。</p>
+    <h1>六家车企，<em>六种架构打法</em></h1>
+    <p class="sub">整车架构平台不是一张底盘图纸，而是一套决定车型级别、动力路线、电子电气和软件能力的技术底座。这里按<b>动力、底盘、车身、电子电气、智能驾驶五大系统</b>逐层拆开，把吉利、比亚迪、特斯拉、奔驰、丰田、理想摆在同一张桌子上。前五家各有成体系的架构；理想体量不算大，但在新能源领域有代表性，放在最后作对照。目前只有吉利页已建成，其余留好位置，等资料核实后再补。</p>
   </section>
 
   <section class="sec" id="groups">
-    <div class="sec-h"><span class="no">01</span><h2>五家集团 · 五种打法</h2><span class="hint">点击卡片进入已建成的独立页</span></div>
+    <div class="sec-h"><span class="no">01</span><h2>六家车企 · 六种打法</h2><span class="hint">按架构代表性排序 · 点击卡片进入已建成的独立页</span></div>
     <p class="lead">每张卡片只放最关键的五件事：平台族、级别覆盖、动力路线、电子电气与代表车型。细节留在各自的独立页面里。</p>
     <div class="dgrid">
       <div class="dcard ready">
@@ -115,11 +128,11 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       </div>
       <div class="dcard">
         <div class="dh"><span class="no">02</span><h3>比亚迪</h3><span class="en">BYD · PENDING</span></div>
-        <div class="def">少平台、大带宽、垂直整合：e平台3.0 管纯电，DM-i 管插混，易四方管高端性能。</div>
-        <p class="row"><b>覆盖</b>A~D 级，纯电 / 插混 / 增程</p>
+        <div class="def">少平台、大带宽、垂直整合：e平台3.0 管纯电，DM 管插混，易四方管高端性能。</div>
+        <p class="row"><b>覆盖</b>A~D 级，纯电 / 插混</p>
         <p class="row"><b>电压</b>e平台3.0 Evo 高压平台</p>
-        <p class="row"><b>电子</b>自研电控与功率半导体，成本摊薄强</p>
-        <p class="row"><b>车型</b>海豚、汉、唐、腾势、仰望 U8</p>
+        <p class="row"><b>电子</b>璇玑架构，自研电控与功率半导体</p>
+        <p class="row"><b>车型</b>海豚、汉 L、唐 L、腾势、仰望 U8</p>
         <span class="tag wait">资料待收集 · 页面未建</span>
       </div>
       <div class="dcard">
@@ -132,16 +145,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <span class="tag wait">资料待收集 · 页面未建</span>
       </div>
       <div class="dcard">
-        <div class="dh"><span class="no">04</span><h3>理想</h3><span class="en">LI AUTO · PENDING</span></div>
-        <div class="def">增程与纯电双线：把家庭空间、舒适配置和智驾体验作为架构定义的第一优先级。</div>
-        <p class="row"><b>覆盖</b>C~D 级，增程 / 纯电</p>
-        <p class="row"><b>电压</b>纯电平台 800V</p>
-        <p class="row"><b>电子</b>中央计算 + 自研操作系统</p>
-        <p class="row"><b>车型</b>L6 / L7 / L8 / L9、i8</p>
-        <span class="tag wait">资料待收集 · 页面未建</span>
-      </div>
-      <div class="dcard">
-        <div class="dh"><span class="no">05</span><h3>奔驰</h3><span class="en">MERCEDES-BENZ · PENDING</span></div>
+        <div class="dh"><span class="no">04</span><h3>奔驰</h3><span class="en">MERCEDES-BENZ · PENDING</span></div>
         <div class="def">油电并行：MMA 覆盖紧凑级燃油与插混，EVA2 承接纯电旗舰，MB.OS 统一软件体验。</div>
         <p class="row"><b>覆盖</b>C~D 级，燃油 / 插混 / 纯电</p>
         <p class="row"><b>电压</b>EVA2 800V</p>
@@ -149,43 +153,154 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <p class="row"><b>车型</b>EQE / EQS / GLC / S 级</p>
         <span class="tag wait">资料待收集 · 页面未建</span>
       </div>
+      <div class="dcard">
+        <div class="dh"><span class="no">05</span><h3>丰田</h3><span class="en">TOYOTA · PENDING</span></div>
+        <div class="def">多动力共线：TNGA 承载燃油 / HEV / PHEV，e-TNGA 过渡纯电，下一代专用纯电平台与 Arene 软件底座推进中。</div>
+        <p class="row"><b>覆盖</b>A~D 级，燃油 / HEV / PHEV / BEV / FCEV</p>
+        <p class="row"><b>电压</b>新纯电平台规划 800V + 碳化硅</p>
+        <p class="row"><b>电子</b>Arene（Woven）渐进落地，非全系一刀切</p>
+        <p class="row"><b>车型</b>凯美瑞 / RAV4、bZ4X、铂智 3X / 7</p>
+        <span class="tag wait">资料待收集 · 页面未建</span>
+      </div>
+      <div class="dcard">
+        <div class="dh"><span class="no">06</span><h3>理想</h3><span class="en">LI AUTO · PENDING</span></div>
+        <div class="def">新能源代表车企：增程与纯电双线，把家庭空间、舒适配置和智驾体验作为架构定义的第一优先级。</div>
+        <p class="row"><b>覆盖</b>C~D 级，增程 / 纯电</p>
+        <p class="row"><b>电压</b>纯电平台 800V</p>
+        <p class="row"><b>电子</b>LEEA3.0 中央计算 + 区域控制</p>
+        <p class="row"><b>车型</b>L6 / L7 / L8 / L9、i8</p>
+        <span class="tag note">体量非集团级 · 新能源代表样本</span>
+      </div>
     </div>
   </section>
 
   <section class="sec" id="compare">
-    <div class="sec-h"><span class="no">02</span><h2>横向对比 · 同一张表</h2><span class="hint">只列公开资料可支撑的维度</span></div>
-    <p class="lead">“多架构并行”和“少平台大带宽”没有绝对优劣。吉利用适配精度换成本摊薄，比亚迪用垂直整合换毛利，特斯拉用车型极简换规模效率。</p>
-    <table class="rt">
-      <thead><tr><th>维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>理想</th><th>奔驰</th></tr></thead>
-      <tbody>
-        <tr><td>平台策略</td><td>五架构场景专用并行</td><td>少平台垂直整合</td><td>极简平台 + 大单品</td><td>增程 / 纯电双线</td><td>油电双架构并行</td></tr>
-        <tr><td>级别覆盖</td><td>A~E 级</td><td>A~D 级</td><td>B~D 级</td><td>C~D 级</td><td>C~D 级</td></tr>
-        <tr><td>动力形式</td><td>燃油 / 混动 / 纯电 / 甲醇 / 越野</td><td>纯电 / 插混</td><td>纯电</td><td>增程 / 纯电</td><td>燃油 / 插混 / 纯电</td></tr>
-        <tr><td>电压平台</td><td>400V → 900V（SEA-S）</td><td>400V → 800V</td><td>400V 为主</td><td>800V（纯电）</td><td>400V → 800V（EVA2）</td></tr>
-        <tr><td>电子电气</td><td>GEEA3.0 / EEA4.0 收敛中</td><td>自研电控 + 集中域控</td><td>集中式计算 + OTA</td><td>中央计算 + 自研 OS</td><td>MB.OS 统一软件栈</td></tr>
-        <tr><td>核心优势</td><td>多能源与场景适配精度</td><td>成本摊薄与垂直整合</td><td>规模效率与软件闭环</td><td>家庭场景产品定义</td><td>安全与豪华体系积淀</td></tr>
-        <tr><td>主要代价</td><td>重复投入、认知成本</td><td>高端品牌向上难度</td><td>车型单一、覆盖窄</td><td>技术外购依赖</td><td>转型节奏与软件迭代</td></tr>
-      </tbody>
-    </table>
-    <div class="note">表中“电压平台”“电子电气”以各厂家已公开的量产或发布口径为准；未公开确认的参数不写具体数字。对比结论含分析判断，不代表厂家官方互评。</div>
+    <div class="sec-h"><span class="no">02</span><h2>五大系统 · 分层对比</h2><span class="hint">点击标签切换系统 · 表格可横向滚动</span></div>
+    <p class="lead">按整车工程的标准分法，把架构拆成<b>动力、底盘、车身、电子电气、智能驾驶五大系统</b>，每个系统再拆二级维度；先比架构策略，再看各系统。每家只填公开资料可支撑的口径，查不到的写「未公开」，不硬凑数字。</p>
+    <div class="sysTabs" role="tablist" aria-label="系统对比切换">
+      <button class="sysTab" role="tab" aria-selected="true" data-panel="p0">架构策略</button>
+      <button class="sysTab" role="tab" aria-selected="false" data-panel="p1">01 动力系统</button>
+      <button class="sysTab" role="tab" aria-selected="false" data-panel="p2">02 底盘系统</button>
+      <button class="sysTab" role="tab" aria-selected="false" data-panel="p3">03 车身系统</button>
+      <button class="sysTab" role="tab" aria-selected="false" data-panel="p4">04 电子电气</button>
+      <button class="sysTab" role="tab" aria-selected="false" data-panel="p5">05 智能驾驶</button>
+    </div>
+
+    <div class="sysPanel on" id="p0">
+      <p class="pld">先看总策略：架构数量、动力带宽和级别覆盖，决定了后面四大系统怎么摆。</p>
+      <div class="scroll-x"><table class="rt">
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <tbody>
+          <tr><td>平台策略</td><td>五架构场景专用并行</td><td>少平台 + 垂直整合</td><td>极简平台 + 大单品</td><td>油电双架构并行</td><td>多动力共线 + 纯电过渡</td><td>增程 / 纯电双线</td></tr>
+          <tr><td>架构族数量</td><td>5 族（含 Evo 分支）</td><td>2 主线 + 高端分支</td><td>1 主平台 + 衍生</td><td>2 主平台</td><td>TNGA + e-TNGA（转型中）</td><td>2 条产品线</td></tr>
+          <tr><td>级别覆盖</td><td>A~E 级</td><td>A~D 级</td><td>B~D 级</td><td>C~D 级</td><td>A~D 级</td><td>C~D 级</td></tr>
+          <tr><td>动力形式</td><td>燃油/混动/纯电/甲醇/越野</td><td>纯电 / 插混</td><td>纯电</td><td>燃油/插混/纯电</td><td>燃油/HEV/PHEV/BEV/FCEV</td><td>增程 / 纯电</td></tr>
+          <tr class="trend"><td>未来方向</td><td colspan="6"><b>架构数量整体在收敛，但路径不同：</b>多架构者（吉利）开始统一底层电子电气，少平台者（比亚迪、特斯拉）用软件与配置分层扩大覆盖；丰田是特例——用升级 TNGA 保留油/电/FCEV 多动力共线，代价是架构演进更慢。<span class="hl">「架构多」不等于落后，「平台少」也不等于先进，关键看底层是否统一。</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sysPanel" id="p1">
+      <p class="pld">你问的「是不是全都前后永磁」——答案在最后一行。这里比的是电机路线、构型、电压、器件、集成度和效率口径。</p>
+      <div class="scroll-x"><table class="rt">
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <tbody>
+          <tr><td>主驱电机路线</td><td>永磁同步为主</td><td>永磁同步（高转速路线）</td><td>后永磁 + 前感应异步</td><td>永磁为主，老 EQE 曾双异步</td><td>永磁同步（THS 协同）</td><td>自研永磁同步</td></tr>
+          <tr><td>四驱双电机构型</td><td>前后双电机</td><td>前异步 + 后永磁为主</td><td>前异步 + 后永磁</td><td>前后双电机</td><td>双电机 e-Four</td><td>前后双电机</td></tr>
+          <tr><td>电压平台</td><td>400V → 900V（SEA-S）</td><td>400V → 800V</td><td>400V，Cybertruck 800V</td><td>400V → 800V（EVA2）</td><td>400V 级，新平台规划 800V</td><td>800V（纯电）</td></tr>
+          <tr><td>功率器件</td><td>SiC 用于高端平台</td><td>自研 IGBT + SiC</td><td>SiC</td><td>SiC（新平台）</td><td>规划 SiC</td><td>自研高压 SiC</td></tr>
+          <tr><td>集成度</td><td>多合一电驱</td><td>八合一电驱</td><td>一体式电驱</td><td>电驱总成</td><td>电驱桥 / 双电机</td><td>自研高压 SiC 电驱</td></tr>
+          <tr><td>工况效率口径</td><td>未公开统一口径</td><td>八合一整车 CLTC 约 92%</td><td>未公开</td><td>未公开</td><td>未公开</td><td>自研电驱 CLTC 93.08%（中汽研认证）</td></tr>
+          <tr><td>转速 / 持续输出</td><td>未公开统一口径</td><td>主驱最高 30511 rpm</td><td>未公开</td><td>未公开</td><td>未公开</td><td>未公开</td></tr>
+          <tr class="trend"><td>未来方向</td><td colspan="6"><b>不是「全都前后永磁」。</b>国内永磁同步占比超九成，但双电机四驱的主流高效方案是<span class="hl">前异步 + 后永磁</span>——异步电机巡航时可断电脱开、消除空转拖曳，永磁负责中低速效率；另有双永磁、双异步、励磁同步、轴向磁通几条路线并行。真正的趋势是：扁线渗透率已超 95%、油冷接近 60%，比功率门槛升到 3.0 kW/kg，评价重心从峰值转速/功率转向 <b>CLTC 工况效率与 30 分钟持续输出</b>（中汽研 Premium Drive 2027 版）。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sysPanel" id="p2">
+      <p class="pld">底盘这块你问的「线控转向是不是统一方向」——方向收敛，但技术路径远没统一，数据见最后一行。</p>
+      <div class="scroll-x"><table class="rt">
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <tbody>
+          <tr><td>悬架 / 车身结构</td><td>高端双叉臂 + 多连杆</td><td>多连杆 + 云辇体系</td><td>双叉臂 + 多连杆</td><td>高端配空气悬架</td><td>麦弗逊 + 多连杆为主</td><td>双叉臂 + 多连杆 + 空悬</td></tr>
+          <tr><td>线控制动</td><td>EHB 为主</td><td>EHB 为主</td><td>iBooster 集成式</td><td>EHB 为主</td><td>EHB 为主</td><td>EHB 为主</td></tr>
+          <tr><td>线控转向（SBW）</td><td>未量产</td><td>未量产</td><td>保留机械连接</td><td>部分车型</td><td>未量产</td><td>未量产</td></tr>
+          <tr><td>后轮转向 / 主动悬架</td><td>部分高端车型</td><td>云辇-X 主动悬架</td><td>未公开</td><td>部分车型</td><td>未公开</td><td>未公开</td></tr>
+          <tr><td>底盘域控 / 协同</td><td>AI 数字底盘</td><td>云辇底盘控制</td><td>整车运动协同</td><td>MB.OS 底盘域</td><td>TNGA 高刚性平台</td><td>魔毯空悬 + 底盘域</td></tr>
+          <tr class="trend"><td>未来方向</td><td colspan="6"><b>大方向统一，路径不统一。</b>线控制动正从 EHB（保留液压）走向 EMB（纯机电，2027 年量产）；线控转向法规 GB 17675—2025 于 2026-07 解除机械连接强制条款。但<span class="hl">目前线控底盘装车渗透率不足 2%，2026 年约 5%，2030 年才可能到 40%</span>，短期仍是旗舰专属。中国汽研 ICDT 用「智能安全 / 智能舒适 / 智能操控」三维 13 工况评价；权威口径强调机械、电动、智能三种属性将长期共存，不是谁取代谁。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sysPanel" id="p3">
+      <p class="pld">车身系统主要看材料、一体化压铸和电池车身集成三件事。</p>
+      <div class="scroll-x"><table class="rt">
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <tbody>
+          <tr><td>白车身材料</td><td>高强钢 + 铝合金</td><td>高强钢为主</td><td>钢铝混合</td><td>铝合金 + 高强钢</td><td>高强钢为主</td><td>钢铝混合</td></tr>
+          <tr><td>一体化压铸</td><td>部分车型布局</td><td>布局中</td><td>规模应用（后底板）</td><td>规划中</td><td>布局中</td><td>布局中</td></tr>
+          <tr><td>电池车身一体化</td><td>CTB 方案</td><td>CTB 方案</td><td>CTC 方案</td><td>规划中</td><td>布局中</td><td>CTB 方案</td></tr>
+          <tr><td>结构安全取向</td><td>中欧双五星体系</td><td>刀片电池结构安全</td><td>碰撞 + 维修经济性</td><td>豪华车安全体系</td><td>全球碰撞标准</td><td>家庭乘员保护</td></tr>
+          <tr class="trend"><td>未来方向</td><td colspan="6"><b>减重与降本驱动集成化。</b>一体化压铸从后底板向更大总成扩展，CTB / CTC 让电池成为结构件；但集成有物理边界——<span class="hl">散热集中、维修困难、平台复用受限</span>是代价，判断标准不是「几合一 / 几块压铸」，而是整车 Net Benefit。第三方拆解（中汽研）通常看材料牌号、料厚、焊点与防腐，把话术落回可验证的工程数据。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sysPanel" id="p4">
+      <p class="pld">电子电气是维度最清晰、最容易横向制表的一环：拓扑、带宽、区控、自研度、OTA。</p>
+      <div class="scroll-x"><table class="rt">
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <tbody>
+          <tr><td>计算拓扑</td><td>GEEA3.0 / EEA4.0 收敛中</td><td>璇玑：一脑两端三网四链</td><td>集中式计算</td><td>MB.OS 域集中</td><td>Arene 域控渐进</td><td>LEEA3.0 中央计算</td></tr>
+          <tr><td>区域控制器</td><td>随 EEA4.0 推进</td><td>未公开</td><td>未公开</td><td>未公开</td><td>渐进导入</td><td>4 区 + I/O Box</td></tr>
+          <tr><td>主干网络</td><td>未公开统一口径</td><td>双千兆以太环网</td><td>千兆以太环网</td><td>未公开</td><td>千兆以太</td><td>10G TSN</td></tr>
+          <tr><td>整车 OTA</td><td>整车级 OTA</td><td>整车级 OTA</td><td>行业标杆，闭环成熟</td><td>MB.OS 统一栈</td><td>Arene 分车型推进</td><td>整车级 OTA</td></tr>
+          <tr><td>自研度</td><td>部分自研</td><td>全栈自研</td><td>全栈自研</td><td>自研 + 合作</td><td>Arene 自研 + 开放合作</td><td>全栈自研</td></tr>
+          <tr class="trend"><td>未来方向</td><td colspan="6"><b>中央计算 + 区域控制是共识，但「纸面」与「落地」有两代差距。</b>行业公认 HPC 集成网关最优，端到端时延须压在 10 ms 以内（靠堆算力绕不开）；收益是线束减约 30%、控制器减 30–50%。但多数标称「中央+区控」仍停留在规划：舱驾一体多为逻辑融合硬件分离、10G 先预留后期 OTA 开放。<span class="hl">当前市面主流仍是有独立网关的多域控制器架构。</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sysPanel" id="p5">
+      <p class="pld">智能驾驶看感知方案、算力芯片、算法自研和数据闭环，路线分化最明显。</p>
+      <div class="scroll-x"><table class="rt">
+        <thead><tr><th>二级维度</th><th>吉利</th><th>比亚迪</th><th>特斯拉</th><th>奔驰</th><th>丰田</th><th>理想</th></tr></thead>
+        <tbody>
+          <tr><td>感知方案</td><td>多传感器融合</td><td>多传感器融合</td><td>纯视觉路线</td><td>多传感器融合</td><td>多传感器融合</td><td>多传感器融合</td></tr>
+          <tr><td>算力芯片</td><td>多种方案并行</td><td>自研 + 外购</td><td>自研 FSD 芯片</td><td>第三方方案</td><td>第三方 + 合作</td><td>自研 + 外购</td></tr>
+          <tr><td>算法自研度</td><td>部分自研</td><td>自研为主</td><td>全栈自研</td><td>合作（如 Momenta）</td><td>合作（Momenta / 小马）</td><td>全栈自研</td></tr>
+          <tr><td>城市 NOA</td><td>已落地</td><td>已落地</td><td>FSD（北美为主）</td><td>中国区合作落地</td><td>合作方案推进</td><td>已落地</td></tr>
+          <tr><td>数据闭环</td><td>建设中</td><td>建设中</td><td>全球领先</td><td>建设中</td><td>Arene Data 回流</td><td>已建立</td></tr>
+          <tr class="trend"><td>未来方向</td><td colspan="6"><b>两条路线并存，没有收敛成一套。</b>纯视觉（特斯拉）与多传感器融合（多数车企）仍在并行；全栈自研与开放合作各有拥趸，后发者借合作缩短差距。车载大模型与端到端正在上车，竞争焦点从「有没有 NOA」转向<span class="hl">数据闭环效率与场景覆盖可信度</span>。第三方评价（中保研 C-IASI 辅助安全、汽车之家 AH-IT）已把智驾纳入标准化场景评分，是判断「宣传 vs 实测」的主要外部依据。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note">表中「工况效率」「转速」「线控渗透率」等带数字口径，均来自厂家公开发布或中汽研 / 中国汽研 / 第三方机构的公开资料；未公开确认的参数一律留空或写「未公开」。对比结论含分析判断，不代表厂家官方互评。</div>
   </section>
 
   <section class="sec" id="route">
-    <div class="sec-h"><span class="no">03</span><h2>收敛路线 · 底层统一，中层分族</h2><span class="hint">多架构并行的代价怎么还</span></div>
-    <p class="lead">五家样本看下来，架构数量本身不是问题，问题是“电子电气代际是否统一”和“用户能否分清”。一个可行的收敛思路是三层：</p>
+    <div class="sec-h"><span class="no">03</span><h2>收敛路线 · 六家的共同方向与分歧</h2><span class="hint">从五大系统看行业往哪走</span></div>
+    <p class="lead">把六家放在一起看，架构数量本身不是问题，真正分化的是三件事：<b>底层电子电气是否统一、硬件底座是否收敛、软件能否持续 OTA</b>。行业正在形成一个大致相同的三层结构：</p>
     <div class="layers">
-      <div class="layer"><div class="ln">LAYER 01</div><h3>底层统一</h3><p>电子电气架构、软件平台、智驾数据闭环全集团统一，结束 GEEA3.0 / LKEEA2 / EEA4.0 多代并存的局面。</p></div>
-      <div class="layer"><div class="ln">LAYER 02</div><h3>中层三族</h3><p>硬件底座收敛为「主流新能源」「高端纯电 / 电混」「越野专用」三族，CMA 逐步退役或只留海外燃油衍生。</p></div>
-      <div class="layer"><div class="ln">LAYER 03</div><h3>顶层品牌分化</h3><p>吉利、领克、极氪、银河在体验与价格带上继续分化，但不再各自重复造一套电子电气底座。</p></div>
+      <div class="layer"><div class="ln">LAYER 01</div><h3>底层统一</h3><p>电子电气向中央计算 + 区域控制收敛，软件平台与数据闭环全集团统一。六家里比亚迪、特斯拉、理想进度靠前，丰田走 Arene 渐进路线，吉利多代并存正在收敛。</p></div>
+      <div class="layer"><div class="ln">LAYER 02</div><h3>中层分族</h3><p>硬件底座收敛为「主流新能源」「高端纯电 / 电混」「专用场景（越野 / FCEV）」少数几族。大多数车企在做减法，丰田则用多动力共线保留更宽的能源带宽。</p></div>
+      <div class="layer"><div class="ln">LAYER 03</div><h3>顶层分化</h3><p>品牌在价格带、空间、智驾体验上继续分化，但不再各自重复造一套电子电气底座。差异更多来自软件、调校和产品定义，而非底层架构数量。</p></div>
     </div>
+    <div class="note">分歧点：<b>场景专用多架构</b>（吉利）换来适配精度，代价是重复投入与认知成本；<b>少平台垂直整合</b>（比亚迪、特斯拉）换来规模效率，代价是覆盖宽度依赖配置分层；<b>多动力共线</b>（丰田）抗政策与能源结构风险，代价是软件与电子电气演进更慢。三种打法没有绝对优劣，取决于企业的规模、品牌矩阵与主要市场。</div>
   </section>
 
   <section class="sec" id="source">
     <div class="sec-h"><span class="no">04</span><h2>口径与来源</h2></div>
     <div class="panel">
       <h3>更新状态</h3>
-      <p><b>已建成：</b>吉利架构独立页。其他四家（比亚迪、特斯拉、理想、奔驰）只保留卡片占位，不建空页、不写未核实内容。</p>
-      <p><b>资料来源：</b>吉利控股集团、沃尔沃汽车、极氪、领克、吉利银河官方发布材料；上市公司公告；盖世汽车、汽车之家等公开行业报道。关键数字优先采用厂家口径，媒体推测与本文分析均已标注。</p>
+      <p><b>已建成：</b>吉利架构独立页。其他车企只保留卡片占位，不建空页、不写未核实内容。</p>
+      <h3>专业评价口径</h3>
+      <p><b>驱动系统：</b>中汽新能源《Premium Drive 高品质电驱技术验证规程（2027 版）》——动力性能 / 能效性能 / 动力安全 / 电磁指数 / 噪声品质五维，比功率门槛 3.0 kW/kg、SiC 电驱 CLTC 效率门槛 92%；中国汽车工程学会 T/CSAE 143/144 一体化电驱测评规范。</p>
+      <p><b>底盘：</b>中国汽研 ICDT 智能底盘综合性能测试体系——智能安全 / 智能舒适 / 智能操控三维、13 类工况；转向线控法规 GB 17675—2025。</p>
+      <p><b>车身与整车：</b>中保研 C-IASI（2023 版）五指数、中汽中心 C-NCAP / C-GCAP / C-ICAP；中汽研专项拆解（车身结构与安全、三电与电池安全、NVH、底盘工艺）。</p>
+      <p><b>媒体评价框架：</b>汽车之家 AH-100 / AH-IT、懂车帝六层级评价模型与冬夏测，用于拆解用料与实测场景的横向参照。</p>
+      <p><b>架构与电子电气：</b>各车企官方发布材料、上市公司公告，以及盖世汽车研究院、电子工程专辑等公开行业拆解；车企技术规划与量产落地已作区分标注。</p>
       <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见下方视频区。</p>
     </div>
   </section>
@@ -199,7 +314,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <img src="https://aegisdelve.com/videos/b5-auto-overview-1-poster.jpg" alt="视频封面：吉利集团造车平台大全">
         <div class="vgPlay">▶</div>
       </div>
-      <p class="vgDesc">7 分钟把吉利集团各造车平台与对应车型串起来，带章节索引；作为五家集团专题的入口视频，先看它建立整体印象。</p>
+      <p class="vgDesc">7 分钟把吉利集团各造车平台与对应车型串起来，带章节索引；作为六家车企专题的入口视频，先看它建立整体印象。</p>
     </div>
   </div>
   <p class="vgCredit"><b>引用声明：</b>以上视频为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b>MC Auto（<a href="https://www.youtube.com/watch?v=hv72KJTHYm8" target="_blank" rel="noopener noreferrer">原视频</a>）。特别感谢原作者对知识的公开分享。</p>
@@ -207,26 +322,38 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 <script>
 (function(){
   var sec=document.getElementById('adVidGrid_auto-architecture-overview');
-  if(!sec) return;
-  sec.querySelectorAll('.vgBox').forEach(function(box){
-    var load=function(){
-      if(box.dataset.loaded) return;
-      box.dataset.loaded='1';
-      var v=document.createElement('video');
-      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
-      v.controls=true;v.playsInline=true;v.preload='auto';
-      v.setAttribute('controlsList','nodownload noremoteplayback');
-      v.disablePictureInPicture=true;
-      v.addEventListener('contextmenu',function(e){e.preventDefault();});
-      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
-      v.play().catch(function(){});
-    };
-    box.addEventListener('click',load);
-    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  if(sec){
+    sec.querySelectorAll('.vgBox').forEach(function(box){
+      var load=function(){
+        if(box.dataset.loaded) return;
+        box.dataset.loaded='1';
+        var v=document.createElement('video');
+        v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+        v.controls=true;v.playsInline=true;v.preload='auto';
+        v.setAttribute('controlsList','nodownload noremoteplayback');
+        v.disablePictureInPicture=true;
+        v.addEventListener('contextmenu',function(e){e.preventDefault();});
+        box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+        v.play().catch(function(){});
+      };
+      box.addEventListener('click',load);
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+    });
+  }
+  var tabs=document.querySelectorAll('.sysTab');
+  var panels=document.querySelectorAll('.sysPanel');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.setAttribute('aria-selected','false');});
+      panels.forEach(function(p){p.classList.remove('on');});
+      tab.setAttribute('aria-selected','true');
+      var target=document.getElementById(tab.dataset.panel);
+      if(target) target.classList.add('on');
+    });
   });
 })();
 </script>
 
-<footer>汽车架构平台 · 五家集团总览 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
+<footer>汽车架构平台 · 六家车企总览 · v1.1 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
