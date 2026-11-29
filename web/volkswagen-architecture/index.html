@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大众汽车架构平台 · 从 PQ 到 SSP — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/volkswagen-architecture/">
+<meta name="description" content="大众是汽车平台化主线上的坐标原点：A00~D 分级、MQB 硬点、模块化工具箱都出自它。本页从专有名词全称讲起，沿 PQ→MQB→MEB→SSP 的收敛史、MQB 变与不变、油改电为什么不行、硬件平台与软件栈双轴、VEGA 中国双线，系统看懂大众架构。">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .back{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.hl{color:var(--coral);font-weight:500}
+/* 00 名词速查 */
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--teal)}
+.term.plat{border-top-color:var(--blue)}
+.term.ee{border-top-color:var(--amber)}
+.term.cn{border-top-color:#7a4fb3}
+.term .abbr{font:600 15px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:.02em}
+.term .full{font-size:11px;color:var(--teal);margin:4px 0 6px;line-height:1.5}
+.term.ee .full{color:var(--amber)}
+.term.cn .full{color:#7a4fb3}
+.term .desc{font-size:12px;color:var(--muted);line-height:1.65}
+.term .meta{font-size:10.5px;color:var(--dim);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.termgrp{font-size:12px;color:var(--dim);margin:16px 0 0;letter-spacing:.03em}
+/* 02 收敛时间轴 */
+.tlctrl{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 12px}
+.tlb{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 13px;font-size:12px}
+.tlb:hover{border-color:var(--teal);color:var(--teal)}
+.tlb.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tlview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.tlview svg{width:100%;height:auto;display:block}
+.tlmeta{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tlmeta .m{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.tlmeta .m .k{font-size:11px;color:var(--dim)}
+.tlmeta .m .v{font-size:14px;color:var(--ink);font-weight:500;margin-top:3px}
+.tldetail{margin-top:12px}
+.tldetail h3{font-size:14px;font-weight:500;margin:0 0 6px}
+.tldetail p{font-size:12.5px;color:var(--muted);margin:5px 0;line-height:1.8}
+/* 03 实验台（复用吉利实验台视觉语言） */
+.lab-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.lab-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 14px;font-size:12.5px;line-height:1.6}
+.lab-tab:hover{border-color:var(--teal);color:var(--teal)}
+.lab-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px}
+.lab-view{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0}
+.lab-view svg{width:100%;height:auto;display:block}
+.lab-side{min-width:0}
+.lab-h{font-size:13px;font-weight:500;margin:0 0 7px;color:var(--ink)}
+.lab-meta{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.lab-meta b{color:var(--ink);font-weight:500}
+.lab-ctl{display:grid;grid-template-columns:1fr;gap:9px;margin:10px 0 4px}
+.lab-ctl label{font-size:11px;color:var(--muted);display:block}
+.lab-ctl input[type=range]{width:100%;accent-color:var(--teal);margin-top:2px}
+.lab-val{font:11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+.lab-lg{font-size:11px;color:var(--dim);line-height:1.8;margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+.lab-lg em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.tree{margin-top:6px}
+.tree-b{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;margin-bottom:6px;font-size:11px;color:var(--muted);line-height:1.6}
+.tree-b:hover{border-color:var(--teal)}
+.tree-b b{display:block;color:var(--ink);font-size:12.5px;font-weight:500}
+.fixrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.fixchip{font-size:11.5px;border:1px solid #e6c9be;background:#faece7;color:var(--coral);border-radius:999px;padding:4px 11px}
+.fixchip b{font-weight:500}
+.varlist{font-size:11.5px;color:var(--muted);line-height:1.9}
+.varlist em{font-style:normal;color:var(--teal);font-weight:500}
+/* 05 双轴 */
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.axis{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.axis .ax-t{font-size:13px;font-weight:500;color:var(--teal);margin-bottom:9px}
+.axis.hw .ax-t{color:var(--blue)}
+.axis .ax-row{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
+.axis .ax-row:first-of-type{border-top:0}
+.axis .ax-row b{color:var(--ink);font-weight:500}
+.axis .ax-row span{color:var(--muted)}
+/* 06 VEGA */
+.vega{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.vg{background:#fff;border:1px solid #d9cbe8;border-radius:12px;padding:15px 17px}
+.vg .vab{font:600 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7a4fb3}
+.vg h4{font-size:13px;font-weight:500;margin:5px 0 8px}
+.vg p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.7}
+.vg .k{display:grid;grid-template-columns:80px 1fr;gap:6px;padding:4px 0;border-top:1px dashed var(--line);font-size:11.5px}
+.vg .k b{color:var(--ink);font-weight:500}
+.vg .k span{color:var(--muted)}
+/* 07 五大系统表 */
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+/* 08 产品矩阵 */
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.pcard .pt{font-size:14px;font-weight:500;color:var(--ink)}
+.pcard .pp{font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;margin:2px 0 9px}
+.pcard p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.7}
+/* 视频 */
+.adVidGrid{margin:18px auto 0;padding:17px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:var(--wide)}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink);margin-bottom:14px}
+.adVidGrid .vgSub{font-size:13px;font-weight:600;color:var(--teal);margin:20px 0 2px;padding-top:14px;border-top:1px dashed var(--line)}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer;max-width:720px}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0;max-width:720px}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.adVidGrid .vgCredit b{color:var(--teal)}
+.adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+/* 来源折叠 */
+details.srcfold{margin-top:34px}
+details.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0;scroll-margin-top:70px}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+details.srcfold>summary h2{font-size:20px;font-weight:500;margin:0;display:inline}
+details.srcfold>summary .hint{font-size:12.5px;color:var(--dim)}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold>summary:hover h2{color:var(--teal)}
+details.srcfold .panel{margin-top:12px}
+details.srcfold .panel p{font-size:12.5px;line-height:1.9}
+details.srcfold .panel a{text-decoration:none;border-bottom:1px solid #a9c9bf}
+footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+@media(max-width:980px){.terms,.vega,.prod{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.terms,.vega,.prod,.axes,.tlmeta{grid-template-columns:1fr}.adVidGrid .vgRow{grid-template-columns:1fr}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#terms">名词</a>
+      <a href="#coordinate">行业坐标</a>
+      <a href="#converge">收敛史</a>
+      <a href="#mqlab">变与不变</a>
+      <a href="#oilelectric">油改电</a>
+      <a href="#dual">软硬双轴</a>
+      <a href="#vega">VEGA</a>
+      <a href="#systems">五大系统</a>
+      <a href="#videos">视频</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">新能源汽车 · 大众架构专题</div>
+    <h1>一个平台家族，<em>如何定义行业又自我重构</em></h1>
+    <p class="sub">大众是汽车平台化主线绕不开的坐标原点：<b>A00~D 级分级、MQB 硬点、模块化工具箱 Baukasten</b> 这套行业语言出自它；从 16 个平台整合到 MQB，再用 SSP 收束 MEB/PPE，它也是一部平台收敛史。这一页先把缩写讲清楚，再沿「行业坐标 → 收敛史 → MQB 变与不变 → 油改电 → 硬件平台×软件栈 → VEGA 中国双线」走一遍——看一个平台家族怎样定义行业，又怎样在电动与软件时代重构自己。</p>
+    <a class="back" href="/auto-architecture-overview/">← 回到六家车企总览</a>
+  </section>
+
+  <section class="sec" id="terms">
+    <div class="sec-h"><span class="no">00</span><h2>先读懂这些缩写 · 权威全称与释义</h2><span class="hint">平台 · 电子电气 · 中国矩阵 · 方法论</span></div>
+    <p class="lead">大众的技术名词几乎全是德语缩写，Baukasten（工具箱）里的 B、quer（横置）、Längs（纵置）都藏在缩写里。先立这张名词地图，后面才不会在 MQB / MEB / SSP 之间打转。全称以大众集团官方与工程资料为准；规划项目标注「规划」。</p>
+
+    <p class="termgrp">■ 平台 / 架构（硬件）</p>
+    <div class="terms">
+      <div class="term"><div class="abbr">Baukasten</div><div class="full">德语 Baukasten ＝ 模块化工具箱</div><div class="desc">大众平台战略的底层思想：把整车拆成可组合的标准模块，而不是一条车型一条产线。MQB / MLB / MEB 里的 B 就是它。</div><div class="meta">方法论原点 · 1990s 起</div></div>
+      <div class="term"><div class="abbr">PQ</div><div class="full">Plattform（平台）+ Q（quer，横置）；P 指 PKW 乘用车</div><div class="desc">模块化之前的平台编码族，不是单一平台。数字编码：首位＝级别（2=A0、3=A、4=B），次位＝代际，如 PQ34（第四代高尔夫）、PQ35、PQ46（横置 B 级）。</div><div class="meta">车型家族式平台 · 1990—2010</div></div>
+      <div class="term"><div class="abbr">MQB</div><div class="full">Modularer Querbaukasten ＝ 横置模块化工具箱（官方英文 Modular Transverse Matrix）</div><div class="desc">横置发动机车型的主干模块架构。统一踏板到前轴硬点与前部结构，轴距/轮距/车轮/座椅位置可变，覆盖 A00~B 级、大众/奥迪/斯柯达/西雅特四品牌。</div><div class="meta">2012 随 Golf VII 首发</div></div>
+      <div class="term"><div class="abbr">MLB</div><div class="full">Modularer Längsbaukasten ＝ 纵置模块化工具箱</div><div class="desc">纵置发动机车型架构，主要服务奥迪 A4/A6/A8、Q5/Q7 等中大型车，支撑 quattro 与前驱/四驱布局；大众品牌无主流量产车型。</div><div class="meta">2007 起 · 后续升级 MLB evo</div></div>
+      <div class="term"><div class="abbr">MSB</div><div class="full">Modularen Standardantriebsbaukasten ＝ 标准驱动模块化工具箱</div><div class="desc">前置后驱豪华车平台，主要供保时捷 Panamera、宾利欧陆等，与横置 MQB、纵置 MLB 并行。</div><div class="meta">集团高端后驱</div></div>
+      <div class="term"><div class="abbr">MEB</div><div class="full">Modularer E-Antriebs-Baukasten ＝ 电驱动模块化工具箱（官方英文 Modular Electric Drive Matrix）</div><div class="desc">大众首次为纯电从零构建的架构：不为内燃机留位置，电池平置于地板、后桥电驱，400V，底盘围绕电池重构。ID.3 是起点。</div><div class="meta">2019/2020 量产 · 集团纯电主力</div></div>
+      <div class="term"><div class="abbr">MEB+</div><div class="full">MEB 的升级版（Modular Electric Drive Matrix plus）</div><div class="desc">在 MEB 基础上引入统一电芯、更高快充功率（约 175–200 kW），首搭 Electric Urban Car Family 入门小车（ID.Polo / ID.CROSS / CUPRA Raval / Škoda Epiq）。</div><div class="meta">2026 上市</div></div>
+      <div class="term"><div class="abbr">PPE</div><div class="full">Premium Platform Electric ＝ 高端电动平台</div><div class="desc">奥迪与保时捷联合开发的高端纯电平台，800V、续航 600 km 以上、充电功率最高 270 kW；与 MEB 并行，不是替代关系，大众品牌无量产应用。</div><div class="meta">2024 起 · 奥迪/保时捷</div></div>
+      <div class="term"><div class="abbr">SSP</div><div class="full">Scalable Systems Platform ＝ 可扩展系统平台</div><div class="desc">规划中的单一主干平台，目标接替 MQB/MLB/MSB/MEB/PPE，覆盖 A0~D 级、400V 前驱到 800V 后驱，把机械差异压到最小、差异主要体现在软件；规划全生命周期约 4000 万辆。</div><div class="meta">规划 · 接棒四平台</div></div>
+    </div>
+
+    <p class="termgrp">■ 电子电气架构 / 软件（另一条轴）</p>
+    <div class="terms">
+      <div class="term ee"><div class="abbr">E³</div><div class="full"> Elektrik/Elektronik-Architektur ＝ 电子电气架构代际名（1.1 / 1.2）</div><div class="desc">大众燃油与主力量产车的电子电气架构版本，从分布式 ECU 走向域集中；常写成 E³ 1.1、E³ 1.2。</div><div class="meta">与硬件平台并行的一条轴</div></div>
+      <div class="term ee"><div class="abbr">CEA</div><div class="full">China Electrical Architecture ＝ 中国电子电气架构</div><div class="desc">大众中国自主研发、覆盖全系的中央计算＋区域控制架构；2026 已搭载多款本土纯电，2027 扩展到插混/燃油并整合座舱与智驾，规划 2029 CEA 3.0 支持 L4。</div><div class="meta">2026 起 · 中国本土</div></div>
+      <div class="term ee"><div class="abbr">VW.os</div><div class="full">Volkswagen Operating System ＝ 大众汽车操作系统</div><div class="desc">集团统一的软件栈与车辆操作系统，服务「软件定义汽车」；原由软件子公司 CARIAD 主导，强调跨品牌、跨车型复用。</div><div class="meta">软件定义汽车底座</div></div>
+      <div class="term ee"><div class="abbr">CARIAD</div><div class="full">大众集团软件子公司（Car / IAD）</div><div class="desc">负责电子电气架构与 VW.os 开发的集团软件部门；近年架构调整、与中国本土研发协同，是大众软件转型的组织载体。</div><div class="meta">组织 · 软件转型</div></div>
+    </div>
+
+    <p class="termgrp">■ 中国技术矩阵 / 电池</p>
+    <div class="terms">
+      <div class="term cn"><div class="abbr">VEGA</div><div class="full">大众中国「一体化技术矩阵」</div><div class="desc">2026-10-29 大众中国发布，把 CMP / CSP 两个平台、CEA 架构与 C-Brain 工具链整合为一套本土技术体系，定位「以中国创新赋能全球」。</div><div class="meta">2026-10 发布 · 本土一体化</div></div>
+      <div class="term cn"><div class="abbr">CMP</div><div class="full">Compact Modular Platform ＝ 紧凑级模块化平台</div><div class="desc">VEGA 矩阵中的 A 级纯电平台：把 B 级驾控下放到 A 级，前后轴重 54:46、多连杆后悬，CLTC 续航 600 km 以上。</div><div class="meta">VEGA · A 级</div></div>
+      <div class="term cn"><div class="abbr">CSP</div><div class="full">大众中国旗舰级纯电平台（VEGA 矩阵命名）</div><div class="desc">VEGA 矩阵中的全尺寸旗舰平台：最小转弯半径 &lt;5.5 m、零百 4.1 s，纯电续航目标 800 km 以上，峰值电压 &gt;850 V。</div><div class="meta">VEGA · 旗舰</div></div>
+      <div class="term cn"><div class="abbr">Unified Cell</div><div class="full">统一电芯 ＝ 大众标准化方形电芯</div><div class="desc">大众电池战略核心：统一规格电芯，由 PowerCo 生产，2026 在 Electric Urban Car Family 首发，目标是降低采购成本、提升储能与回收效率。</div><div class="meta">PowerCo · 2026 首发</div></div>
+    </div>
+    <div class="note"><b>口径纪律：</b>平台全称以大众集团官方英文/德文表述为准（如 MEB 官方英文为 Modular Electric Drive Matrix，常被中文资料直译成「模块化电驱动平台」）；SSP、CEA 3.0 等为<b>规划/官方口径</b>，不与已量产内容混写；CSP 全称官方以 VEGA 矩阵命名发布，此处按其中文定位表述，不臆造英文展开。</div>
+  </section>
+
+  <section class="sec" id="coordinate">
+    <div class="sec-h"><span class="no">01</span><h2>行业坐标 · 大众定义了什么</h2><span class="hint">为什么它是基线</span></div>
+    <p class="lead">说大众是「行业基线」，不是因为销量最大，而是因为今天讨论平台的整套语言——分级、硬点、模块化——很多是它把内部工程标准做成行业惯例的。先立住这三条贡献，后面六家的取舍才有坐标。</p>
+    <div class="axes">
+      <div class="axis"><div class="ax-t">① 分级语言：A00 / A0 / A / B / C / D</div>
+        <div class="ax-row"><b>性质</b><span>大众推行平台战略时的<b>企业内部参考标准</b>，不是法规或国际标准；原始体系到 D 级。</span></div>
+        <div class="ax-row"><b>流传</b><span>后来行业广泛使用，中文语境还听到「A~E 级」，E 级是按尺寸继续上推的延伸叫法。</span></div>
+        <div class="ax-row"><b>意义</b><span>把「车有多大」变成一套可跨品牌对表的共同尺子。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">② 硬点定义：MQB 的「变与不变」</div>
+        <div class="ax-row"><b>锁定</b><span>前轮中心到踏板的距离统一，发动机后倾 12°、进气在前排气在后，形成统一前部结构。</span></div>
+        <div class="ax-row"><b>可变</b><span>轴距、轮距、车轮尺寸、座椅位置按车型伸缩。</span></div>
+        <div class="ax-row"><b>结果</b><span>不同品牌车型约共享 60% 整车零部件，横置车型共用一套工程语言。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">③ 模块化工具箱：Baukasten</div>
+        <div class="ax-row"><b>思想</b><span>把整车拆成标准模块组合，而非一车型一产线；16 个平台逐步整合。</span></div>
+        <div class="ax-row"><b>落地</b><span>MQB（横置）/ MLB（纵置）/ MSB（后驱）按布置分族，模块化覆盖主流。</span></div>
+        <div class="ax-row"><b>影响</b><span>「平台化/模块化」成为全球车企的共同方法论。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">④ 一句话立住基线</div>
+        <div class="ax-row"><b>坐标</b><span>讨论任何一家车企的平台策略，几乎都要拿大众的分级与 MQB 硬点做参照。</span></div>
+        <div class="ax-row"><b>代价</b><span>标准一旦成为包袱，转型时也要自己拆——这正是 SSP 与软件重构要解决的问题。</span></div>
+        <div class="ax-row"><b>本页视角</b><span>不是六家横比（那在总览页），而是把大众这一家看透。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="converge">
+    <div class="sec-h"><span class="no">02</span><h2>平台收敛史 · 16 → 1 的曲线</h2><span class="hint">点击节点看这一代际</span></div>
+    <p class="lead">大众平台史的主线不是「不断造新平台」，而是「不断把平台收回来」：从 PQ 时代十几个平台并行，到 MQB 把横置主流整合，再到 SSP 想用一个平台收束 MEB/PPE。点下面的节点，看每次收敛做了什么。</p>
+    <div class="tlctrl" id="tlCtrl"></div>
+    <div class="tlview" id="tlView"></div>
+    <div class="tlmeta" id="tlMeta"></div>
+    <div class="panel tldetail" id="tlDetail"></div>
+    <div class="note">口径：平台数量与代际依大众集团官方平台战略资料与工程分析整理；<b>SSP 及之后为规划/官方口径</b>，实际量产节奏以官方发布为准。曲线为「示意性收敛趋势」，纵轴平台family数量为归纳值，非逐年精确实测。</div>
+  </section>
+
+  <section class="sec" id="mqlab">
+    <div class="sec-h"><span class="no">03</span><h2>核心互动 · MQB 的「变与不变」</h2><span class="hint">拖滑块 · 点车型回灌</span></div>
+    <p class="lead">平台的本质，是一组锁定的硬点加上一段允许伸缩的带宽。下面把 MQB 放进同一套视图：<span class="hl">金色圆点是锁定硬点（前轮中心—踏板、地板通道）</span>，滑块调的是同一平台内部允许变化的尺寸区间，点车型会把它的公开参数灌回主视图。侧影取自真实三厢车采样，按比例变形。</p>
+    <div class="lab" id="mqbLab">
+      <div class="lab-tabs" id="labTabs"></div>
+      <div class="lab-grid">
+        <div><div class="lab-view" id="labView"></div></div>
+        <div class="lab-side">
+          <h3 class="lab-h" id="labTitle">MQB · 横置模块化工具箱</h3>
+          <p class="lab-meta" id="labMeta"></p>
+          <div class="fixrow"><span class="fixchip"><b>锁定</b> 前轮中心—踏板</span><span class="fixchip"><b>锁定</b> 发动机后倾 12°</span></div>
+          <div class="lab-ctl" id="labCtl"></div>
+          <h3 class="lab-h" style="margin-top:12px">可变尺寸</h3>
+          <div class="varlist">轴距、轮距、车轮尺寸、座椅位置 —— 在平台带宽内自由伸缩<span style="color:var(--dim)">（滑块范围由公开车型参数归纳，非厂家公布的架构带宽）</span>。</div>
+          <h3 class="lab-h" style="margin-top:12px">车型衍生 · 点选回灌参数</h3>
+          <div class="tree" id="labTree"></div>
+          <div class="lab-lg"><em style="background:#854f0b"></em>锁定硬点（示意位置）　<em style="background:#007d7b"></em>可变尺寸（公开车型归纳）<br><b>口径：</b>车型轴距/车长取公开参数；硬点位置为教学示意，不代表真实工程坐标。车身侧影取自 SVG Repo #97247 家用三厢车侧影，按比例重绘。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="oilelectric">
+    <div class="sec-h"><span class="no">04</span><h2>油电分叉 · 油改电为什么不行</h2><span class="hint">e-Golf 是过渡，ID.3 才是原生</span></div>
+    <p class="lead">同样是大众、车长也接近，把电池塞进燃油车架（e-Golf）和从零为电池造车（ID.3）是两回事。差别不在「有没有电池」，而在下车体：传动轴通道、油箱、排气预留的位置，能不能让电池平铺、把轴距做长。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>下车体维度</th><th>e-Golf（油改电 · MQB）</th><th>ID.3（原生纯电 · MEB）</th></tr></thead>
+      <tbody>
+        <tr><td>车身来源</td><td>在燃油 Golf 车身上兼容纯电，保留内燃机结构预留</td><td>为纯电从零构建，无内燃机与排气系统布置</td></tr>
+        <tr><td>电池布置</td><td>受限于原车底板与通道，容量与平铺空间有限</td><td>电池平置于地板、铝合金壳体集成碰撞框架，参与车身刚度</td></tr>
+        <tr><td>尺寸</td><td>车长约 4270 mm、轴距约 2620 mm（沿用燃油版）</td><td>车长 4261 mm、轴距 2765 mm —— 车长相近，轴距多约 129 mm</td></tr>
+        <tr><td>空间效率</td><td>底盘高地台、后排与行李厢被电池侵占</td><td>四轮 push-out 布局，轴间空间最大化</td></tr>
+        <tr><td>定位</td><td>过渡产品，验证市场与三电</td><td>原生纯电起点，MEB 全球首款量产车</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>为什么轴距是关键证据：</b>两车车长几乎一样（4284 vs 4261 mm），ID.3 却多出约 129 mm 轴距——不是车身更长，而是「不用给发动机和传动轴留地方」， wheelbase 能做长、前后悬能做短。这就是原生纯电平台相对油改电的结构性优势。数据取大众官方 ID.3 参数与 Golf VIII 公开参数。</div>
+  </section>
+
+  <section class="sec" id="dual">
+    <div class="sec-h"><span class="no">05</span><h2>电动与软件 · 硬件平台 × 电子电气双轴</h2><span class="hint">两条轴，节奏不同</span></div>
+    <p class="lead">理解大众近年困境的关键，是把两件事分开：<b>硬件平台</b>（MQB / MEB / SSP，决定车怎么造）和<b>电子电气架构 / 软件栈</b>（E³ / CEA / VW.os，决定车怎么被控制）。它们各自演进、节奏不同——平台换得快，软件攒得慢，错位正是痛点来源。</p>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">轴一 · 硬件平台（车怎么造）</div>
+        <div class="ax-row"><b>当下</b><span>MQB evo（燃油主力）+ MEB（纯电主力，约 300 万辆累计）</span></div>
+        <div class="ax-row"><b>2026</b><span>MEB+ 与统一电芯在入门纯电首发；PPE 支撑高端（奥迪/保时捷 800V）</span></div>
+        <div class="ax-row"><b>规划</b><span>SSP 收束多个平台，覆盖 A0~D、400~800V，目标大幅压缩机械复杂度（规划口径）</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">轴二 · 电子电气 / 软件（车怎么被控制）</div>
+        <div class="ax-row"><b>当下</b><span>E³ 1.1 / 1.2：从分布式 ECU 走向域集中，跨品牌复用</span></div>
+        <div class="ax-row"><b>演进</b><span>CEA：中央计算 + 区域控制；VW.os 统一软件栈，由 CARIAD 主导</span></div>
+        <div class="ax-row"><b>痛点</b><span>软件能力一度落后于新势力；组织调整、加大中国本土研发协同</span></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:12px"><h3>把两条轴交叉看</h3>
+      <p>· <b>SSP 不是软件架构</b>：它是硬件平台，目标是把机械差异压到最小，让差异主要体现在软件与服务上——所以它必须与 VW.os / CEA 一起看才有意义。</p>
+      <p>· <b>2030 未来计划</b>：车型阵容精简最多 50%、产品复杂度降低最多 75%、关键技术域统一并消除并行结构（官方规划口径）。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="vega">
+    <div class="sec-h"><span class="no">06</span><h2>中国双线 · VEGA 一体化技术矩阵</h2><span class="hint">2026 新增 · 大众页独家增量</span></div>
+    <p class="lead">这是总览页尚未收录的 2026 官方新口径，也是大众页最有独立信息价值的一节。2026-10-29 大众中国发布 VEGA 技术矩阵，把两个平台、一套架构和一条工具链打包，官方定位是「以中国创新赋能全球市场」——与吉利「收购沃尔沃反向吸收」形成镜像。</p>
+    <div class="vega">
+      <div class="vg"><div class="vab">CMP</div><h4>A 级纯电 · 驾控下放</h4>
+        <p>紧凑级模块化平台，把 B 级车的驾控做到 A 级车。</p>
+        <div class="k"><b>轴荷</b><span>前后 54:46</span></div>
+        <div class="k"><b>悬架</b><span>多连杆后悬</span></div>
+        <div class="k"><b>续航</b><span>CLTC 600 km+</span></div>
+        <div class="k"><b>电耗</b><span>最低约 11 kWh/100km</span></div>
+        <div class="k"><b>快充</b><span>30%→80% 约 25 分钟</span></div>
+      </div>
+      <div class="vg"><div class="vab">CSP</div><h4>全尺寸旗舰 · 800V+</h4>
+        <p>VEGA 矩阵旗舰平台，主打大空间与高性能。</p>
+        <div class="k"><b>转弯</b><span>最小半径 &lt;5.5 m</span></div>
+        <div class="k"><b>加速</b><span>零百 4.1 s</span></div>
+        <div class="k"><b>纯电续航</b><span>目标 800 km+</span></div>
+        <div class="k"><b>增程综合</b><span>1500 km+</span></div>
+        <div class="k"><b>电压</b><span>峰值 &gt;850 V，10%→80% 13 分钟</span></div>
+      </div>
+      <div class="vg"><div class="vab">CEA + C-Brain</div><h4>架构 · 工具链</h4>
+        <p>CEA：大众称中国唯一自主研发、覆盖全系的电子电气架构。</p>
+        <div class="k"><b>2026</b><span>已搭载 5 款本土纯电</span></div>
+        <div class="k"><b>2027</b><span>扩插混/燃油，座舱智驾中央整合</span></div>
+        <div class="k"><b>2029</b><span>CEA 3.0 规划支持 L4</span></div>
+        <div class="k"><b>C-Brain</b><span>测试效率最高 36 倍</span></div>
+        <div class="k"><b>诊断</b><span>发布周期约两周 → 20 分钟</span></div>
+      </div>
+    </div>
+    <div class="note"><b>来源与口径：</b>以上参数取自大众中国 2026-10-29 VEGA 技术矩阵发布资料。续航、充电与 L4 支持为官方<b>目标/规划口径</b>，实际量产参数以官方最终发布为准。2026 已搭载的 5 款含与众 06/07、ID. ERA 5X、ID. AURA T6/L5 等。</div>
+  </section>
+
+  <section class="sec" id="systems">
+    <div class="sec-h"><span class="no">07</span><h2>五大系统 × 大众 · 纵深表</h2><span class="hint">只看大众这一列</span></div>
+    <p class="lead">总览页做的是六家横向对比，这里把大众这一列抽出来做纵深：每个系统沿平台代际看它怎么变，出处尽量用大众官方。想看和其他五家的对表，请回总览页。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>系统</th><th>燃油主线（PQ→MQB/MLB）</th><th>纯电主线（MEB→PPE→SSP）</th><th>电子电气 / 软件</th></tr></thead>
+      <tbody>
+        <tr><td>动力</td><td>EA211/EA888 标准化接口，汽油/柴油机共用布置，统一后倾 12°</td><td>MEB 永磁同步后驱为主；PPE 前后双电机 800V</td><td>—（动力控制纳入 E³/CEA）</td></tr>
+        <tr><td>底盘</td><td>MQB 前部硬点锁定，轴距/轮距可变；MLB 纵置 quattro</td><td>MEB 后桥电驱、平置电池降低重心；SSP 规划兼容前/后驱</td><td>线控与主动悬架逐步导入</td></tr>
+        <tr><td>车身</td><td>模块化车身，多品牌约 60% 零部件共享</td><td>MEB 铝电池壳螺栓连接车身并参与刚度；SSP 规划更高度集成</td><td>一体化压铸在规划中（官方口径）</td></tr>
+        <tr><td>电子电气</td><td>E³ 1.1/1.2 从分布式走向域集中</td><td>MEB/PPE 各自 EEA，正向统一</td><td>CEA 中央计算+区域控制；VW.os 统一软件栈</td></tr>
+        <tr><td>智能驾驶</td><td>基础辅助驾驶为主</td><td>高端平台支持更高算力与传感器</td><td>CEA 2027 整合座舱智驾、为 L3 就绪；2029 规划 L4</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>口径：</b>与总览页五大系统表同源，纵向补充官方口径；<b>SSP 车身方案、CEA 3.0 / L4 为规划</b>。完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="sec-h"><span class="no">08</span><h2>产品矩阵 · 车型是平台的产物</h2><span class="hint">按平台归属看代表车型</span></div>
+    <p class="lead">车型会换代、会停产，平台才是背后的骨架。按平台归属看一遍，就明白「为什么高尔夫和奥迪 A3 能是亲戚」「为什么 ID. 家族和燃油车不像一家人」。</p>
+    <div class="prod">
+      <div class="pcard"><div class="pt">MQB / MQB evo</div><div class="pp">横置 · A00~B 级 · 燃油主力</div><p>大众 Golf Ⅶ/Ⅷ、Polo、Passat（横置）、Tiguan；奥迪 A3；斯柯达 Octavia；西雅特 León。累计装车以千万计。</p></div>
+      <div class="pcard"><div class="pt">MLB / MLB evo</div><div class="pp">纵置 · 中大型 · 奥迪为主</div><p>奥迪 A4/A6/A8、Q5/Q7；大众品牌无主流量产车型。支撑 quattro 与纵置豪华车。</p></div>
+      <div class="pcard"><div class="pt">MEB</div><div class="pp">纯电 · A~D 级 · 全球主力</div><p>大众 ID.3/ID.4/ID.6、ID.2all；斯柯达 ENYAQ；奥迪 Q4 e-tron（部分）；累计约 300 万辆。</p></div>
+      <div class="pcard"><div class="pt">MEB+ / Electric Urban Car Family</div><div class="pp">入门纯电 · 2026 · 统一电芯</div><p>ID.Polo、ID.CROSS、CUPRA Raval、Škoda Epiq，起价约 2.5 万欧，快充 175–200 kW。</p></div>
+      <div class="pcard"><div class="pt">PPE</div><div class="pp">高端纯电 · 800V · 奥迪×保时捷</div><p>奥迪 Q6 e-tron / A6 e-tron、保时捷 Macan EV。与 MEB 并行，不是替代。</p></div>
+      <div class="pcard"><div class="pt">VEGA · CMP / CSP（中国）</div><div class="pp">本土纯电 · 2026 · 规划</div><p>与众 06/07、ID. ERA 5X、ID. AURA T6/L5 等搭载 CEA；CMP/CSP 承载后续本土纯电（官方口径）。</p></div>
+    </div>
+    <div class="note"><b>文化坐标：</b>Golf 是「一款车定义一个级别」的样板，T1 定义了多功能车，ID. 家族则是大众第一次让纯电自己成为主角而不是燃油车的电动版。车型是平台的产物——看懂平台，就看懂车型之间的血缘。</div>
+  </section>
+
+  <section class="sec" id="videos">
+    <div class="sec-h"><span class="no">09</span><h2>视频 · 平台主线的六种视角</h2><span class="hint">点击加载 · 一行三列</span></div>
+    <div class="adVidGrid" id="adVidGrid_volkswagen-architecture">
+      <div class="vgTitle">视频 · 一条平台主线的五种视角（点击加载）</div>
+      <div class="vgRow">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b6-arch-2.mp4" data-poster="https://aegisdelve.com/videos/b6-arch-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b6-arch-2-poster.jpg" alt="视频封面：大众从 PQ 到 MQB、MEB 的完整演变" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc">大众从 PQ 到 MQB、MEB 的完整演变——本页「收敛史」最直接的行业样本。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b6-arch-4.mp4" data-poster="https://aegisdelve.com/videos/b6-arch-4-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b6-arch-4-poster.jpg" alt="视频封面：大众 2030 战略：平台 → 架构 → 软件" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc">大众 2030 战略：平台 → 架构 → 软件，正对本页「硬件平台 × 软件栈双轴」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b10-1.mp4" data-poster="https://aegisdelve.com/videos/b10-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b10-1-poster.jpg" alt="视频封面：大众 SSP 纯电平台有何功力" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd1">大众 SSP 纯电平台有何功力——对应「硬件平台 × 软件栈双轴」里的下一代平台（规划口径）。</p>
+        </div>
+      </div>
+      <div class="vgRow">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b10-2.mp4" data-poster="https://aegisdelve.com/videos/b10-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b10-2-poster.jpg" alt="视频封面：大众 MEB 平台解析" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd2">大众 MEB 平台解析：内燃机巨头能否玩转纯电——对应「油改电为什么不行」与 MEB 原生结构。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b10-3.mp4" data-poster="https://aegisdelve.com/videos/b10-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b10-3-poster.jpg" alt="视频封面：大众中国技术日 CMP/CSP + CEA" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd3">大众中国技术日：CMP/CSP 双平台 + CEA 软件全覆盖——直接对应「VEGA 中国双线」这一节。</p>
+        </div>
+      </div>
+      <p class="vgCredit" id="vgCredit"><b>引用声明：</b>以上 5 条视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b><a href="https://www.bilibili.com/video/av115208001488543" target="_blank" rel="noopener noreferrer">硬件茶谈</a>（平台主线）、<a href="https://www.bilibili.com/video/av468918498" target="_blank" rel="noopener noreferrer">选车大师兄</a>（SSP）、<a href="https://www.bilibili.com/video/av262441448" target="_blank" rel="noopener noreferrer">疯狂的火花塞</a>（MEB）、<a href="https://www.bilibili.com/video/av117527787148678" target="_blank" rel="noopener noreferrer">臻言铺子</a>（VEGA/CEA）。特别感谢各位 UP 主对知识的公开分享。</p>
+    </div>
+  </section>
+
+  <details class="srcfold" id="source">
+    <summary><span class="no">10</span><h2>口径与来源</h2><span class="hint">点击展开</span></summary>
+    <div class="panel">
+      <p><b>平台与全称：</b><a href="https://www.volkswagen-group.com/en/press-releases" target="_blank" rel="noopener noreferrer">大众集团官方新闻稿</a>（MEB 官方英文 Modular Electric Drive Matrix、PowerCo 统一电芯、Electric Urban Car Family、2030 未来计划）、<a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>（MQB/MLB/MSB/MEB/MEB+/PPE/SSP 与 E³/CEA）、大众—奥迪平台体系工程分析（PQ 编码、MQB 硬点、MLB/PPE 定位）。</p>
+      <p><b>中国 VEGA：</b>大众中国 2026-10-29 VEGA 一体化技术矩阵发布资料（CMP / CSP / CEA / C-Brain 参数与节奏）。</p>
+      <p><b>油电对照：</b><a href="https://www.volkswagen-group.com/en/press-releases/in-brief-key-components-for-a-new-era-the-battery-system-17010" target="_blank" rel="noopener noreferrer">大众集团 ID.3 电池系统说明</a>（平置电池、铝壳与碰撞框架、408V）、大众官方 ID.3 与 Golf VIII 参数。</p>
+      <p><b>车身侧影：</b><a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo #97247 家用三厢车侧影</a>（SVG Repo License，免费商用可改），按比例重绘，不对应具体车型，与吉利独立页、六家总览页同一套视觉语言。</p>
+      <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见视频区引用声明。</p>
+      <p><b>规划口径：</b>SSP、CEA 3.0 / L4、VEGA 续航与充电目标均为官方规划口径，不与已量产内容混写；如与官方最新发布冲突，以官方为准。</p>
+    </div>
+  </details>
+</main>
+
+<footer>大众汽车架构平台 · 从 PQ 到 SSP · v1.0 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 六家车企总览</a>　·　<a href="/geely-architecture/">吉利页 →</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
+<script>
+(function(){
+  var CARPTS=[[1.075,1.007],[1.073,1.008],[1.064,1.015],[1.048,1.026],[1.024,1.041],[0.995,1.06],[0.959,1.083],[0.917,1.107],[0.871,1.134],[0.819,1.162],[0.764,1.191],[0.704,1.221],[0.641,1.25],[0.576,1.278],[0.507,1.304],[0.437,1.329],[0.364,1.351],[0.291,1.37],[0.239,1.381],[0.154,1.394],[0.059,1.404],[-0.041,1.412],[-0.147,1.417],[-0.257,1.42],[-0.368,1.42],[-0.479,1.419],[-0.589,1.417],[-0.696,1.413],[-0.799,1.408],[-0.895,1.402],[-0.983,1.396],[-1.061,1.389],[-1.128,1.383],[-1.182,1.376],[-1.222,1.37],[-1.246,1.365],[-1.287,1.354],[-1.336,1.34],[-1.39,1.324],[-1.448,1.304],[-1.509,1.284],[-1.572,1.262],[-1.634,1.239],[-1.696,1.216],[-1.756,1.194],[-1.812,1.173],[-1.862,1.154],[-1.907,1.137],[-1.944,1.123],[-1.972,1.112],[-1.99,1.105],[-1.996,1.102],[-1.998,1.103],[-2.011,1.104],[-2.033,1.107],[-2.062,1.11],[-2.098,1.113],[-2.138,1.115],[-2.182,1.117],[-2.228,1.118],[-2.273,1.117],[-2.318,1.113],[-2.36,1.108],[-2.398,1.099],[-2.43,1.087],[-2.455,1.072],[-2.471,1.052],[-2.477,1.028],[-2.472,0.998],[-2.465,0.978],[-2.457,0.951],[-2.452,0.928],[-2.45,0.908],[-2.45,0.891],[-2.453,0.875],[-2.457,0.861],[-2.463,0.848],[-2.47,0.836],[-2.478,0.822],[-2.487,0.808],[-2.496,0.792],[-2.506,0.774],[-2.515,0.753],[-2.524,0.729],[-2.533,0.701],[-2.54,0.668],[-2.544,0.645],[-2.547,0.612],[-2.547,0.581],[-2.545,0.552],[-2.541,0.525],[-2.535,0.5],[-2.527,0.478],[-2.519,0.457],[-2.51,0.438],[-2.501,0.422],[-2.492,0.408],[-2.483,0.396],[-2.475,0.386],[-2.468,0.378],[-2.463,0.372],[-2.459,0.369],[-2.458,0.368],[-2.342,0.311],[-2.315,0.31],[-2.29,0.31],[-2.265,0.31],[-2.24,0.31],[-2.216,0.309],[-2.192,0.309],[-2.168,0.308],[-2.146,0.307],[-2.123,0.306],[-2.101,0.305],[-2.079,0.304],[-2.058,0.303],[-2.038,0.302],[-2.017,0.301],[-1.998,0.299],[-1.978,0.298],[-1.965,0.297],[-1.966,0.298],[-1.966,0.299],[-1.966,0.301],[-1.966,0.302],[-1.966,0.303],[-1.966,0.304],[-1.966,0.305],[-1.966,0.307],[-1.966,0.308],[-1.966,0.309],[-1.966,0.31],[-1.966,0.312],[-1.967,0.313],[-1.967,0.314],[-1.967,0.315],[-1.967,0.316],[-1.967,0.317],[-1.965,0.355],[-1.958,0.392],[-1.948,0.428],[-1.934,0.463],[-1.917,0.495],[-1.896,0.527],[-1.872,0.556],[-1.845,0.583],[-1.816,0.608],[-1.784,0.63],[-1.749,0.65],[-1.713,0.667],[-1.674,0.681],[-1.634,0.692],[-1.592,0.7],[-1.549,0.704],[-1.52,0.705],[-1.476,0.703],[-1.433,0.698],[-1.392,0.689],[-1.353,0.677],[-1.315,0.662],[-1.279,0.644],[-1.245,0.623],[-1.214,0.6],[-1.185,0.574],[-1.159,0.546],[-1.137,0.516],[-1.117,0.485],[-1.101,0.451],[-1.088,0.416],[-1.079,0.38],[-1.074,0.343],[-1.073,0.317],[-1.073,0.312],[-1.073,0.307],[-1.073,0.302],[-1.074,0.297],[-1.074,0.292],[-1.075,0.287],[-1.075,0.282],[-1.076,0.277],[-1.076,0.272],[-1.077,0.267],[-1.078,0.262],[-1.079,0.257],[-1.08,0.252],[-1.081,0.247],[-1.082,0.242],[-1.083,0.237],[1.084,0.234],[1.083,0.237],[1.082,0.242],[1.081,0.247],[1.08,0.252],[1.079,0.257],[1.078,0.262],[1.077,0.267],[1.077,0.272],[1.076,0.277],[1.075,0.282],[1.075,0.287],[1.075,0.292],[1.074,0.297],[1.074,0.302],[1.074,0.307],[1.074,0.312],[1.074,0.317],[1.074,0.343],[1.079,0.38],[1.088,0.416],[1.101,0.451],[1.117,0.485],[1.137,0.516],[1.16,0.546],[1.186,0.574],[1.214,0.6],[1.246,0.623],[1.279,0.644],[1.315,0.662],[1.353,0.677],[1.393,0.689],[1.434,0.698],[1.476,0.703],[1.52,0.705],[1.55,0.704],[1.593,0.7],[1.634,0.692],[1.675,0.681],[1.713,0.667],[1.75,0.65],[1.784,0.63],[1.816,0.608],[1.846,0.583],[1.872,0.556],[1.896,0.527],[1.917,0.495],[1.935,0.463],[1.949,0.428],[1.959,0.392],[1.965,0.355],[1.967,0.317],[1.967,0.314],[1.967,0.309],[1.967,0.304],[1.967,0.298],[1.966,0.293],[1.966,0.288],[1.965,0.283],[1.965,0.278],[1.964,0.273],[1.963,0.268],[1.963,0.263],[1.962,0.258],[1.961,0.253],[1.96,0.249],[1.959,0.244],[1.958,0.239],[1.957,0.234],[2.279,0.237],[2.287,0.246],[2.295,0.254],[2.304,0.26],[2.313,0.266],[2.323,0.271],[2.332,0.276],[2.342,0.279],[2.351,0.282],[2.36,0.285],[2.368,0.287],[2.376,0.288],[2.382,0.289],[2.388,0.29],[2.392,0.29],[2.395,0.29],[2.397,0.29],[2.402,0.294],[2.416,0.306],[2.428,0.321],[2.438,0.339],[2.448,0.358],[2.455,0.379],[2.462,0.401],[2.467,0.424],[2.471,0.447],[2.474,0.47],[2.477,0.493],[2.478,0.514],[2.479,0.534],[2.48,0.553],[2.48,0.569],[2.48,0.583],[2.479,0.594],[2.479,0.6],[2.476,0.609],[2.471,0.619],[2.465,0.629],[2.457,0.641],[2.448,0.653],[2.439,0.664],[2.428,0.676],[2.418,0.688],[2.407,0.699],[2.397,0.709],[2.387,0.719],[2.379,0.727],[2.371,0.734],[2.365,0.74],[2.361,0.744],[2.359,0.745],[2.34,0.755],[2.274,0.784],[2.197,0.811],[2.11,0.837],[2.015,0.86],[1.915,0.883],[1.812,0.903],[1.707,0.922],[1.604,0.939],[1.504,0.954],[1.409,0.967],[1.322,0.979],[1.245,0.988],[1.18,0.996],[1.128,1.002],[1.093,1.005],[1.076,1.007]];
+  var f=function(n){return Math.round(n*10)/10;};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  /* ===== 02 收敛时间轴 ===== */
+  var TL=[
+    {y:'1990s',n:'PQ 时代',plat:'10+',desc:'车型家族式平台编码（PQ24/34/35/46…），平台按车型级别与代际组织，模块化与通用化有限。16 个平台彼此关联，开始逐步整合。',tag:'多平台并行'},
+    {y:'2007',n:'MLB',plat:'横+纵',desc:'纵置模块化工具箱落地，服务奥迪中大型车与 quattro；与横置主线并行，形成「按发动机布置分族」的格局。',tag:'按布置分族'},
+    {y:'2012',n:'MQB',plat:'16→1',desc:'横置模块化工具箱随 Golf VII 首发，把 A00~B 级横置车型整合进一套架构；锁定踏板—前轴硬点，其余尺寸可变。到 2023 年累计约 4500 万辆。',tag:'横置主流大一统'},
+    {y:'2019',n:'MEB',plat:'纯电',desc:'首个为纯电从零构建的架构，ID.3 量产；平置电池、电驱模块、400V，与燃油 MQB 并行而非替代。',tag:'纯电专属'},
+    {y:'2024',n:'PPE',plat:'高端',desc:'奥迪×保时捷高端纯电平台，800V、最高 270 kW 充电，与 MEB 构成「主流 + 高端」双纯电平台。',tag:'纯电双线'},
+    {y:'2026',n:'MEB+',plat:'统一电芯',desc:'MEB 升级版首搭 Electric Urban Car Family，引入统一电芯、快充 175–200 kW，把纯电下探到入门价位。',tag:'当下'},
+    {y:'规划',n:'SSP',plat:'→1',desc:'可扩展系统平台，目标接替 MQB/MLB/MSB/MEB/PPE，覆盖 A0~D、400~800V，把机械差异压到最小；规划全生命周期约 4000 万辆。',tag:'规划口径'}
+  ];
+  var tlc=document.getElementById('tlCtrl'),tlv=document.getElementById('tlView'),
+      tlm=document.getElementById('tlMeta'),tld=document.getElementById('tlDetail'),cur=0;
+  function tlSvg(){
+    var W=1120,H=210,x0=70,x1=W-70,top=40,bot=150,n=TL.length,step=(x1-x0)/(n-1);
+    // 收敛：早期平台多（高位）→ 后期平台少（低位），曲线向右下走
+    var pts=TL.map(function(d,i){return [x0+i*step, (bot-78)+(i/(n-1))*64];});
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="大众平台收敛趋势示意">';
+    s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#fff"/>';
+    // 网格
+    [0,1,2,3].forEach(function(k){var y=bot-k*23.3;s+='<line x1="'+x0+'" y1="'+f(y)+'" x2="'+x1+'" y2="'+f(y)+'" stroke="#eef1ec" stroke-width="1"/>';});
+    // 收敛曲线
+    var path=pts.map(function(p,i){return (i?'L':'M')+f(p[0])+' '+f(p[1]);}).join(' ');
+    s+='<path d="'+path+'" fill="none" stroke="#007d7b" stroke-width="2.5"/>';
+    s+='<path d="'+path+' L'+f(x1)+' '+bot+' L'+x0+' '+bot+' Z" fill="#e1f5ee" opacity="0.5"/>';
+    pts.forEach(function(p,i){
+      var on=i===cur;
+      s+='<g data-i="'+i+'" style="cursor:pointer">';
+      s+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+(on?9:6)+'" fill="'+(on?'#007d7b':'#fff')+'" stroke="#007d7b" stroke-width="2"/>';
+      if(on) s+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="14" fill="none" stroke="#007d7b" stroke-width="1" opacity="0.4"/>';
+      s+='<text x="'+f(p[0])+'" y="'+(p[1]-18)+'" font-size="12" font-weight="500" text-anchor="middle" fill="'+(on?'#007d7b':'#183e3b')+'">'+esc(TL[i].n)+'</text>';
+      s+='<text x="'+f(p[0])+'" y="'+(bot+22)+'" font-size="11" text-anchor="middle" fill="#647770">'+esc(TL[i].y)+'</text>';
+      s+='<rect x="'+f(p[0]-step/2)+'" y="'+top+'" width="'+f(step)+'" height="'+(bot-top+40)+'" fill="transparent"/>';
+      s+='</g>';
+    });
+    s+='<text x="'+x0+'" y="22" font-size="11" fill="#88938a">平台族数量 / 规模（示意趋势）</text>';
+    s+='</svg>';
+    return s;
+  }
+  function tlRender(){
+    tlc.innerHTML=TL.map(function(d,i){return '<button type="button" class="tlb'+(i===cur?' on':'')+'" data-i="'+i+'">'+esc(d.y)+' · '+esc(d.n)+'</button>';}).join('');
+    tlv.innerHTML=tlSvg();
+    var d=TL[cur];
+    tlm.innerHTML='<div class="m"><div class="k">代际节点</div><div class="v">'+esc(d.y)+' · '+esc(d.n)+'</div></div>'+
+      '<div class="m"><div class="k">平台规模</div><div class="v">'+esc(d.plat)+'</div></div>'+
+      '<div class="m"><div class="k">阶段标签</div><div class="v">'+esc(d.tag)+'</div></div>';
+    tld.innerHTML='<h3>'+esc(d.n)+' · '+esc(d.tag)+'</h3><p>'+esc(d.desc)+'</p>';
+    tlc.querySelectorAll('.tlb').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;tlRender();};});
+    tlv.querySelectorAll('g[data-i]').forEach(function(g){g.onclick=function(){cur=+g.dataset.i;tlRender();};});
+  }
+  tlRender();
+
+  /* ===== 03 MQB 变与不变实验台（复用吉利页侧影生成器） ===== */
+  var D=[
+    {n:'Golf VIII',wb:2636,ln:4284,ht:1461,cars:[['MQB evo','Golf VIII']]},
+    {n:'Passat B8',wb:2871,ln:4767,ht:1477,cars:[['MQB','Passat B8']]},
+    {n:'奥迪 A3',wb:2628,ln:4343,ht:1429,cars:[['MQB','奥迪 A3']]},
+    {n:'斯柯达 Octavia',wb:2786,ln:4689,ht:1469,cars:[['MQB','Octavia']]}
+  ];
+  var dcur=0,wb=0,ln=0,ht=0;
+  var tabs=document.getElementById('labTabs'),view=document.getElementById('labView'),
+      ctl=document.getElementById('labCtl'),tree=document.getElementById('labTree'),
+      meta=document.getElementById('labMeta');
+  function put(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+  function setVals(){
+    var a=D[dcur];wb=a.wb;ln=a.ln;ht=a.ht;
+    ctl.innerHTML='<div><label>轴距 <span class="lab-val" id="vWb"></span></label><input type="range" id="sWb" min="2500" max="2950" step="1"></div>'+
+      '<div><label>车长 <span class="lab-val" id="vLn"></span></label><input type="range" id="sLn" min="4100" max="4900" step="1"></div>'+
+      '<div><label>车高 <span class="lab-val" id="vHt"></span></label><input type="range" id="sHt" min="1380" max="1560" step="1"></div>';
+    ['sWb','sLn','sHt'].forEach(function(id){var el=document.getElementById(id);if(el){el.min=(id==='sWb'?2500:id==='sLn'?4100:1380);el.max=(id==='sWb'?2950:id==='sLn'?4900:1560);}});
+    var s=document.getElementById('sWb');if(s)s.value=wb;
+    s=document.getElementById('sLn');if(s)s.value=ln;
+    s=document.getElementById('sHt');if(s)s.value=ht;
+    ['sWb','sLn','sHt'].forEach(function(id){var el=document.getElementById(id);if(el)el.oninput=function(){wb=+document.getElementById('sWb').value;ln=+document.getElementById('sLn').value;ht=+document.getElementById('sHt').value;draw();};});
+    upd();draw();
+  }
+  function upd(){put('vWb',wb+' mm');put('vLn',ln+' mm');put('vHt',ht+' mm');}
+  function draw(){
+    var S=0.086,xF=162,yG=204;
+    var xR=xF+wb*S,non=Math.max(0,ln-wb),fo=non*0.44,ro=non*0.56;
+    var xN=xF-fo*S,xT=xR+ro*S;
+    var yRoof=yG-ht*S;
+    var X0=-2.547,X1=2.48,WA=1.515,Y0=0.234,Y1=1.42;
+    var SY=(ht*S)/(Y1-Y0);
+    function mx(x){
+      // 车头(侧影 +x)映射到图左，与踏板/前悬硬点标注(在左)一致——与总览页同一套
+      if(x>= WA) return xN+(X1-x)/(X1-WA)*(xF-xN);        // X1->xN(车头左端), WA->xF(前轮)
+      if(x<=-WA) return xR+(-WA-x)/(-WA-X0)*(xT-xR);      // -WA->xR(后轮), X0->xT(车尾右端)
+      return xF+(WA-x)/(2*WA)*(xR-xF);                    // WA->xF, -WA->xR
+    }
+    function my(y){return yG-(y-Y0)*SY;}
+    var body=CARPTS.map(function(p,i){return (i?'L':'M')+f(mx(p[0]))+' '+f(my(p[1]));}).join('')+'Z';
+    var cy=my(0.30),R=0.40*(xR-xF)/(2*WA),groundY=cy+R;
+    var s='<svg viewBox="0 0 640 300" role="img" aria-label="MQB 参数化侧视示意，车身轮廓取 SVG Repo #97247 三厢车侧影">';
+    s+='<rect x="0" y="0" width="640" height="300" fill="#f7faf8"/>';
+    s+='<line x1="34" y1="'+f(groundY)+'" x2="606" y2="'+f(groundY)+'" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<path d="'+body+'" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.5" stroke-linejoin="round"/>';
+    s+='<path d="M'+f(mx(2.28))+' '+f(my(0.83))+' L'+f(mx(2.45))+' '+f(my(0.83))+' L'+f(mx(2.45))+' '+f(my(0.71))+' Z" fill="#f7faf3" stroke="#9fb4ad" stroke-width="0.6"/>';
+    [xF,xR].forEach(function(cx){
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
+    });
+    // 锁定硬点：踏板位置（金色）
+    var px=xF+14,py=yG-ht*S*0.56;
+    s+='<g><title>前轮中心—踏板硬点 · 锁定</title><circle cx="'+f(px)+'" cy="'+f(py)+'" r="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.4"/>';
+    s+='<path d="M'+f(px-3)+' '+f(py-1)+' v-3 a3 3 0 0 1 6 0 v3" fill="none" stroke="#854f0b" stroke-width="1.1"/></g>';
+    s+='<text x="'+f(px+8)+'" y="'+f(py-4)+'" font-size="10" fill="#854f0b">踏板（锁定）</text>';
+    // 前轮中心硬点
+    s+='<circle cx="'+f(xF)+'" cy="'+f(cy)+'" r="4" fill="none" stroke="#854f0b" stroke-width="1.4" stroke-dasharray="3 2"/>';
+    var ay=groundY+14;
+    s+='<line x1="'+f(xF)+'" y1="'+f(ay)+'" x2="'+f(xR)+'" y2="'+f(ay)+'" stroke="#007d7b" stroke-width="1" stroke-dasharray="4 3"/>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="'+f(ay+13)+'" font-size="10.5" text-anchor="middle" fill="#007d7b">轴距 '+wb+' mm（可变）</text>';
+    s+='</svg>';
+    view.innerHTML=s;
+    meta.innerHTML='<b>'+esc(D[dcur].n)+'</b> · 轴距 '+wb+' / 车长 '+ln+' / 车高 '+ht+' mm。当前车型已被回灌；拖动滑块看同一平台内的尺寸伸缩。';
+  }
+  function labRender(){
+    tabs.innerHTML=D.map(function(a,i){return '<button type="button" class="lab-tab'+(i===dcur?' on':'')+'" data-i="'+i+'">'+esc(a.n)+'</button>';}).join('');
+    tree.innerHTML=D.map(function(a,i){return '<button type="button" class="tree-b" data-i="'+i+'"><b>'+esc(a.cars[0][1])+'</b>'+esc(a.cars[0][0])+' · 轴距 '+a.wb+' mm</button>';}).join('');
+    tabs.querySelectorAll('.lab-tab').forEach(function(b){b.onclick=function(){dcur=+b.dataset.i;setVals();labRender();};});
+    tree.querySelectorAll('.tree-b').forEach(function(b){b.onclick=function(){dcur=+b.dataset.i;setVals();labRender();};});
+  }
+  setVals();labRender();
+
+  /* ===== 视频懒加载 ===== */
+  var sec=document.getElementById('adVidGrid_volkswagen-architecture');
+  if(sec){
+    sec.querySelectorAll('.vgBox').forEach(function(box){
+      var load=function(){
+        if(box.dataset.loaded) return;
+        box.dataset.loaded='1';
+        var v=document.createElement('video');
+        v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+        v.controls=true;v.playsInline=true;v.preload='auto';
+        v.setAttribute('controlsList','nodownload noremoteplayback');
+        v.disablePictureInPicture=true;
+        v.addEventListener('contextmenu',function(e){e.preventDefault();});
+        box.innerHTML='';box.appendChild(v);box.style.cursor='default';
+        v.play().catch(function(){});
+      };
+      box.addEventListener('click',load);
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+    });
+  }
+})();
+</script>
+</body></html>

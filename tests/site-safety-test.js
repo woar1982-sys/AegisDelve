@@ -18,7 +18,7 @@ const pages=walk(path.join(ROOT,'web'));
 const videoPages=pages.filter(p=>fs.readFileSync(p,'utf8').includes('v.controls=true'));
 
 console.log('== 视频下载限制属性 ==');
-ok(videoPages.length===30,'含视频的页面 30 个，实际 '+videoPages.length);
+ok(videoPages.length===31,'含视频的页面 31 个，实际 '+videoPages.length);
 let missing=[];
 for(const p of videoPages){
   const s=fs.readFileSync(p,'utf8');
