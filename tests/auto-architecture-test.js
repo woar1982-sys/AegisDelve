@@ -37,9 +37,13 @@ ok(ge.document.querySelectorAll('#overview .scroll-x table tbody tr').length===1
 ok(ge.document.querySelectorAll('#timeline .qa-item').length===3,'吉利页血缘三问三答 3 条，实际 '+ge.document.querySelectorAll('#timeline .qa-item').length);
 ok(!ge.document.body.textContent.includes(' tuned '),'吉利页副标题无中英混杂 tuned');
 ok(ge.document.body.textContent.includes('不只是五个'),'吉利页标题用「不只是平台」口径');
-ok(ov.document.querySelectorAll('.vgBox').length===1,'总览页 1 条视频');
+ok(ov.document.querySelectorAll('.vgBox').length===8,'总览页 8 条视频，实际 '+ov.document.querySelectorAll('.vgBox').length);
+ok(ov.document.querySelectorAll('.adVidGrid .vgRow').length===3,'总览页视频 3 行，实际 '+ov.document.querySelectorAll('.adVidGrid .vgRow').length);
 ok(ge.document.querySelectorAll('.vgBox').length===6,'吉利页 6 条视频');
-ok(ov.document.querySelector('.vgBox').dataset.src.includes('b5-auto-overview-1.mp4'),'总览页视频指向 b5 文件');
+const vids=[].slice.call(ov.document.querySelectorAll('.vgBox')).map(b=>b.dataset.src);
+ok(vids.every((s,i)=>s.includes('b6-arch-'+(i+1)+'.mp4')),'总览页 8 条视频按 b6-arch-1~8 顺序');
+ok(!ov.document.body.textContent.includes('b5-auto-overview'),'总览页不再引用旧吉利单视频');
+ok(ov.document.body.textContent.includes('吉利集团平台大全已移至吉利独立页'),'总览页声明吉利视频已迁移');
 const srcs=[].slice.call(ge.document.querySelectorAll('.vgBox')).map(b=>b.dataset.src);
 ok(srcs.length===6&&srcs.every((s,i)=>s.includes('b5-geely-arch-'+(i+1)+'.mp4')),'吉利页六条视频顺序正确');
 ok(ge.document.body.textContent.includes('引用声明'),'吉利页含引用声明');
