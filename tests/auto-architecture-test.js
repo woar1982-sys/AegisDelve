@@ -29,7 +29,10 @@ ok(ov.document.querySelectorAll('#mainline .epoch').length===6,'主线时间轴 
 ok(ov.document.querySelectorAll('#mainline .brow').length===6,'主线章节 6 家分叉说明');
 ok(ov.document.querySelectorAll('#mainline svg rect[fill="#ffffff"]').length===1,'主线 SVG 自带浅色背景');
 ok(ov.document.querySelectorAll('#concepts .cfigure svg rect[fill="#ffffff"]').length===2,'概念章节两张 SVG 自带浅色背景');
-ok(ov.document.querySelectorAll('#concepts .cbox').length===2,'概念章节平台/架构两张定义卡');
+ok(ov.document.querySelectorAll('#concepts .cbox').length===3,'概念章节平台/架构/硬点三张定义卡');
+ok(ov.document.body.textContent.includes('设计硬点')&&ov.document.body.textContent.includes('安装装配硬点'),'概念章节含硬点权威定义与四分类');
+ok(!ov.document.body.textContent.includes('资料待收集')&&!ov.document.body.textContent.includes('PENDING'),'总览页无开发中占位描述');
+ok(!ge.document.body.textContent.includes('五家集团总览'),'吉利页无五家旧链接');
 ok(ov.document.querySelectorAll('#concepts .clayer').length===3,'概念章节硬点三层次');
 ok(ov.document.querySelectorAll('#concepts .ctable tbody tr').length===5,'概念章节油电对照 5 个维度');
 ok(ov.document.querySelectorAll('#concepts .vidproof .vp').length===4,'概念章节视频佐证 4 个时间点');
@@ -54,7 +57,7 @@ ok(ov.document.body.textContent.includes('吉利集团平台大全已移至吉�
 const srcs=[].slice.call(ge.document.querySelectorAll('.vgBox')).map(b=>b.dataset.src);
 ok(srcs.length===6&&srcs.every((s,i)=>s.includes('b5-geely-arch-'+(i+1)+'.mp4')),'吉利页六条视频顺序正确');
 ok(ge.document.body.textContent.includes('引用声明'),'吉利页含引用声明');
-ok(ov.document.body.textContent.includes('资料待收集'),'未建集团明确标注待收集');
+ok(!ov.document.body.textContent.includes('资料待收集'),'总览页不再标注开发中状态');
 
 console.log('== 首页挂载与计数 ==');
 const hd=load('web/index.html').document;
