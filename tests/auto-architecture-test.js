@@ -26,7 +26,8 @@ ok(ov.document.body.textContent.includes('Premium Drive'),'总览页补充专业
 ok(!ov.document.body.textContent.includes('五家集团')&&!ov.document.body.textContent.includes('理想'),'总览页无残留五家/理想旧文案');
 ok(ov.document.body.textContent.includes('行业主线')&&ov.document.body.textContent.includes('A00/A0/A/B/C/D'),'总览页含行业主线与大众分级口径');
 ok(ov.document.querySelectorAll('#mainline .epoch').length===6,'主线时间轴 6 个阶段卡片');
-ok(ov.document.querySelectorAll('#mainline .brow').length===6,'主线章节 6 家分叉说明');
+ok(ov.document.querySelectorAll('#groups .dcard .row b').length>=6&&[].slice.call(ov.document.querySelectorAll('#groups .dcard .row b')).some(b=>b.textContent==='解法'),'六家解法已整合进 02 卡片');
+ok(!ov.document.body.textContent.includes('六家分叉 · 同一道题的六种解法'),'主线章节不再重复六家分叉说明');
 ok(ov.document.querySelectorAll('#mainline svg rect[fill="#ffffff"]').length===1,'主线 SVG 自带浅色背景');
 ok(ov.document.querySelectorAll('#concepts .cfigure svg rect[fill="#ffffff"]').length===2,'概念章节两张 SVG 自带浅色背景');
 ok(ov.document.querySelectorAll('#concepts .cbox').length===3,'概念章节平台/架构/硬点三张定义卡');
@@ -35,7 +36,9 @@ ok(!ov.document.body.textContent.includes('资料待收集')&&!ov.document.body.
 ok(!ge.document.body.textContent.includes('五家集团总览'),'吉利页无五家旧链接');
 ok(ov.document.querySelectorAll('#concepts .clayer').length===3,'概念章节硬点三层次');
 ok(ov.document.querySelectorAll('#concepts .ctable tbody tr').length===5,'概念章节油电对照 5 个维度');
-ok(ov.document.querySelectorAll('#concepts .vidproof .vp').length===4,'概念章节视频佐证 4 个时间点');
+ok(!ov.document.body.textContent.includes('视频里的对应解释'),'概念章节已删除视频对应解释块');
+ok(!ov.document.body.textContent.includes('本节来源'),'概念章节已删除本节来源块');
+ok(ov.document.querySelector('#source').tagName==='DETAILS'&&!ov.document.querySelector('#source').hasAttribute('open'),'05 口径与来源默认折叠');
 ok(ov.document.body.textContent.includes('前轮中心')&&ov.document.body.textContent.includes('后倾 12°'),'概念章节含 MQB 固定硬点口径');
 ok(ov.document.body.textContent.includes('硬点')&&ov.document.body.textContent.includes('油改电'),'概念章节含硬点与油改电概念');
 [].slice.call(ov.document.querySelectorAll('.sysPanel table thead')).forEach(function(h,i){
@@ -47,11 +50,15 @@ ok(ge.document.querySelectorAll('#overview .scroll-x table tbody tr').length===1
 ok(ge.document.querySelectorAll('#timeline .qa-item').length===3,'吉利页血缘三问三答 3 条，实际 '+ge.document.querySelectorAll('#timeline .qa-item').length);
 ok(!ge.document.body.textContent.includes(' tuned '),'吉利页副标题无中英混杂 tuned');
 ok(ge.document.body.textContent.includes('不只是五个'),'吉利页标题用「不只是平台」口径');
-ok(ov.document.querySelectorAll('.vgBox').length===8,'总览页 8 条视频，实际 '+ov.document.querySelectorAll('.vgBox').length);
-ok(ov.document.querySelectorAll('.adVidGrid .vgRow').length===3,'总览页视频 3 行，实际 '+ov.document.querySelectorAll('.adVidGrid .vgRow').length);
+ok(ov.document.querySelectorAll('.vgBox').length===13,'总览页 13 条视频（8+5），实际 '+ov.document.querySelectorAll('.vgBox').length);
+ok(ov.document.querySelectorAll('.adVidGrid .vgRow').length===5,'总览页视频 5 行（3+3+2+3+2），实际 '+ov.document.querySelectorAll('.adVidGrid .vgRow').length);
+ok(ov.document.querySelectorAll('.adVidGrid .vgSub').length===1,'汽车茶谈系列小标题存在');
+ok(ov.document.body.textContent.includes('汽车茶谈系列'),'视频区标注汽车茶谈系列');
 ok(ge.document.querySelectorAll('.vgBox').length===6,'吉利页 6 条视频');
 const vids=[].slice.call(ov.document.querySelectorAll('.vgBox')).map(b=>b.dataset.src);
-ok(vids.every((s,i)=>s.includes('b6-arch-'+(i+1)+'.mp4')),'总览页 8 条视频按 b6-arch-1~8 顺序');
+ok(vids.slice(0,8).every((s,i)=>s.includes('b6-arch-'+(i+1)+'.mp4')),'总览页前 8 条视频按 b6-arch-1~8 顺序');
+ok(vids.slice(8).every((s,i)=>s.includes('b9-'+(i+1)+'.mp4')),'总览页后 5 条视频按 b9-1~5 顺序');
+ok(ov.document.body.textContent.includes('一把顶级汽车座椅含金量有多恐怖')&&ov.document.body.textContent.includes('全线控底盘和全主动悬架'),'引用声明含汽车茶谈新视频署名');
 ok(!ov.document.body.textContent.includes('b5-auto-overview'),'总览页不再引用旧吉利单视频');
 ok(ov.document.body.textContent.includes('吉利集团平台大全已移至吉利独立页'),'总览页声明吉利视频已迁移');
 const srcs=[].slice.call(ge.document.querySelectorAll('.vgBox')).map(b=>b.dataset.src);

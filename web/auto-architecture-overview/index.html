@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-content-ver="1.4">
+<html lang="zh-CN" data-content-ver="1.5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -99,13 +99,6 @@ table.rt tr.trend td b{color:var(--teal)}
 .ctable td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
 .ctable .y{color:var(--coral);font-weight:600}
 .ctable .n{color:var(--teal);font-weight:600}
-.vidproof{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-.vidproof h3{font-size:14px;font-weight:500;margin:0 0 7px}
-.vidproof .vp{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:12px;align-items:start}
-.vidproof .vp:first-of-type{border-top:0}
-.vidproof .vp time{font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
-.vidproof .vp span{color:var(--muted)}
-.vidproof .vp em{font-style:normal;color:var(--ink)}
 /* 行业主线 · 时间轴与分支 */
 .timeline{position:relative;margin:18px 0 6px;padding:0 0 6px 0;overflow-x:auto}
 .timeline svg{display:block;min-width:1080px;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
@@ -126,9 +119,21 @@ table.rt tr.trend td b{color:var(--teal)}
 footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #backhome:hover{border-color:#15715c;color:#15715c}
+details.srcfold{margin-top:34px}
+details.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0;scroll-margin-top:70px}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+details.srcfold>summary h2{font-size:20px;font-weight:500;margin:0;display:inline}
+details.srcfold>summary .hint{font-size:12.5px;color:var(--dim)}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold>summary:hover h2{color:var(--teal)}
+details.srcfold .panel{margin-top:12px}
 .adVidGrid{margin:18px 0 0;padding:17px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:var(--wide);margin-left:auto;margin-right:auto}
 .adVidGrid *{box-sizing:border-box}
 .adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink);margin-bottom:14px}
+.adVidGrid .vgSub{font-size:13px;font-weight:600;color:var(--teal);margin:20px 0 2px;padding-top:14px;border-top:1px dashed var(--line)}
+.adVidGrid .vgSub span{font-size:11.5px;color:var(--dim);font-weight:400;margin-left:8px}
 .adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .adVidGrid .vgRow.single{grid-template-columns:minmax(0,1fr)}
 .adVidGrid .vgItem{min-width:0}
@@ -301,15 +306,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       </table>
     </div>
 
-    <div class="vidproof">
-      <h3>视频里的对应解释 · 第 1 条《什么是造车平台与汽车架构？为什么油改电行不通？》</h3>
-      <div class="vp"><time>约 02:00</time><span><em>皮耶希与"平台化生产"</em>——对应上面的平台定义：从福特流水线到大众把平台作为集团战略。</span></div>
-      <div class="vp"><time>约 05:00</time><span><em>CMA 平台的三维示意</em>——把"造车理念"落到可变轴距与共用结构，正是"固定关系 + 可变参数"。</span></div>
-      <div class="vp"><time>约 08:00</time><span><em>平台化底盘与操控性</em>——视频用底盘实物说明硬点布置如何影响车辆动态，对应第二层"悬架运动学硬点"。</span></div>
-      <div class="vp"><time>约 09:20</time><span><em>中央域控式电子电气架构</em>——画面标出左车身域、右车身域与中央计算中心，说明架构已从硬件延伸到软件与算力组织。</span></div>
-    </div>
-
-    <div class="note"><b>本节来源：</b><a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">百度百科·汽车生产平台</a>、<a href="https://www.eet-china.com/mp/a401826.html" target="_blank" rel="noopener noreferrer">电子工程专辑·软件定义汽车下的整车开发</a>、<a href="http://mp.weixin.qq.com/s?__biz=MzI4NzMzMDIxOQ==&mid=2247487261&idx=1&sn=96574319b0074ccab2fb7f5d07a6b08d" target="_blank" rel="noopener noreferrer">工程分析·汽车架构怎样定下来：从整车目标到总布置与硬点</a>（含大众年报与 MQB 十周年资料引用）、<a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>、<a href="http://mp.weixin.qq.com/s?__biz=MzYzNzIzNDk2NA==&mid=2247486936&idx=1&sn=3643acbfbc6c77fc7e4ee1c3e146283a" target="_blank" rel="noopener noreferrer">VAG 平台体系演进</a>。</div>
   </section>
 
   <section class="sec" id="mainline">
@@ -372,26 +368,17 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="epoch"><div class="yr">2019—2024</div><h4>电动专属平台</h4><p>MEB、SEA、e平台3.0 等为三电重新布置下车体，电池成为结构件；价值分配从发动机转向三电，中国车企借此换道。</p></div>
       <div class="epoch"><div class="yr">2021—</div><h4>软件定义汽车</h4><p>大众 SSP 计划用一个平台覆盖 A0~D 级、400V 前驱到 800V 后驱，并把电子电气收敛到中央计算 + 区域控制；竞争焦点从硬件转到软件与 OTA。</p></div>
     </div>
-    <div class="branch">
-      <h3>六家分叉 · 同一道题的六种解法</h3>
-      <div class="brow"><b>大众</b><span><em>主线坐标</em>：分级体系与 PQ→MQB→MEB→SSP 定义了行业议程，走的是"把复杂留在底层、把差异放在产品"的模块化合流路线。</span></div>
-      <div class="brow"><b>丰田</b><span>在模块化节点选择<em>产品架构</em>分叉：TNGA 以驾驶舱为中心重构基本性能，多动力共线保留油/混/电/FCEV 带宽。</span></div>
-      <div class="brow"><b>吉利</b><span>在模块化之后选择<em>场景专用多架构</em>分叉：五个架构各自优化适配精度，再用统一电子电气把底层收回来。</span></div>
-      <div class="brow"><b>比亚迪</b><span>在电动化节点选择<em>垂直整合</em>分叉：少平台、大带宽，把电池、电驱、功率半导体握在自己手里。</span></div>
-      <div class="brow"><b>特斯拉</b><span>跳过传统平台家族，走<em>大单品 + 一体化压铸 + 集中式电子电气</em>，用极简产品矩阵放大规模效应。</span></div>
-      <div class="brow"><b>奔驰</b><span>在豪华车语境里走<em>油电双线 + 软件统一</em>分叉：MMA 管紧凑燃油插混、EVA2 管纯电旗舰，MB.OS 统一体验。</span></div>
-      <p style="font-size:12px;color:var(--muted);margin:12px 0 0">六家不是六种互不相干的技术，而是面对同一条主线的不同取舍。下表把它们按五大系统拆到二级维度，差异才看得清楚。</p>
-    </div>
     <div class="note"><b>口径说明：</b>A00/A0/A/B/C/D 分级是大众推行平台战略时的<em>企业内部参考标准</em>，不是法规或国际标准；后来行业广泛使用，中文语境里也常听到"A 级到 E 级"的说法，但大众原始体系到 D 级为止，E 级是按尺寸继续上推的延伸叫法，边界各家口径略有差异。平台演变时间与规模数据取自大众集团官方发布（见下方口径与来源）。</div>
   </section>
 
   <section class="sec" id="groups">
-    <div class="sec-h"><span class="no">02</span><h2>六家车企 · 六种打法</h2><span class="hint">按架构代表性排序 · 点击卡片查看对应关系</span></div>
-    <p class="lead">每张卡片只放最关键的五件事：平台族、级别覆盖、动力路线、电子电气与代表车型。细节留在各自的独立页面里。</p>
+    <div class="sec-h"><span class="no">02</span><h2>六家车企 · 六种打法</h2><span class="hint">同一道题的六种解法 · 按架构代表性排序</span></div>
+    <p class="lead">时间轴上每个节点都是六家共同面对的题目，它们只是解法不同。每张卡片先看<b>在主线的哪个节点分叉、选了哪条路</b>，再放平台族、级别覆盖、动力路线、电子电气与代表车型；按五大系统拆到二级维度见下一节，细节留在各自的独立页面里。</p>
     <div class="dgrid">
       <div class="dcard ready">
         <div class="dh"><span class="no">01</span><h3>吉利</h3><span class="en">GEELY AUTO</span></div>
         <div class="def">五个场景专用技术底座并行：CMA、SPA/SPA Evo、SEA/SEA-S、GEA/GEA Evo、GTA。适配精度高、多能源容错强。</div>
+        <p class="row"><b>解法</b>模块化之后走场景专用多架构分叉：五个架构各自优化适配精度，再用统一电子电气把底层收回来。</p>
         <p class="row"><b>覆盖</b>A~E 级，燃油 / 混动 / 纯电 / 甲醇 / 越野</p>
         <p class="row"><b>电压</b>SEA-S 全栈 900V，兆瓦级电驱</p>
         <p class="row"><b>电子</b>GEEA3.0 / EEA4.0 多代并存，正在收敛</p>
@@ -401,6 +388,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="dcard">
         <div class="dh"><span class="no">02</span><h3>比亚迪</h3><span class="en">BYD</span></div>
         <div class="def">少平台、大带宽、垂直整合：e平台3.0 管纯电，DM 管插混，易四方管高端性能。</div>
+        <p class="row"><b>解法</b>在电动化节点走垂直整合分叉：少平台、大带宽，把电池、电驱、功率半导体握在自己手里。</p>
         <p class="row"><b>覆盖</b>A~D 级，纯电 / 插混</p>
         <p class="row"><b>电压</b>e平台3.0 Evo 高压平台</p>
         <p class="row"><b>电子</b>璇玑架构，自研电控与功率半导体</p>
@@ -410,6 +398,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="dcard">
         <div class="dh"><span class="no">03</span><h3>特斯拉</h3><span class="en">TESLA</span></div>
         <div class="def">极简平台路线：车型少、零件少、一体化压铸与集中式电子电气架构，把规模效应做到极致。</div>
+        <p class="row"><b>解法</b>跳过传统平台家族，走大单品 + 一体化压铸 + 集中式电子电气，用极简产品矩阵放大规模效应。</p>
         <p class="row"><b>覆盖</b>B~D 级，纯电</p>
         <p class="row"><b>电压</b>400V 为主，Cybertruck 800V</p>
         <p class="row"><b>电子</b>集中式计算 + 整车 OTA 闭环</p>
@@ -419,6 +408,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="dcard">
         <div class="dh"><span class="no">04</span><h3>奔驰</h3><span class="en">MERCEDES-BENZ</span></div>
         <div class="def">油电并行：MMA 覆盖紧凑级燃油与插混，EVA2 承接纯电旗舰，MB.OS 统一软件体验。</div>
+        <p class="row"><b>解法</b>在豪华车语境里走油电双线 + 软件统一分叉：MMA 管紧凑燃油插混、EVA2 管纯电旗舰，MB.OS 统一体验。</p>
         <p class="row"><b>覆盖</b>C~D 级，燃油 / 插混 / 纯电</p>
         <p class="row"><b>电压</b>EVA2 800V</p>
         <p class="row"><b>电子</b>MB.OS 统一软件架构</p>
@@ -428,6 +418,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="dcard">
         <div class="dh"><span class="no">05</span><h3>丰田</h3><span class="en">TOYOTA</span></div>
         <div class="def">多动力共线：TNGA 承载燃油 / HEV / PHEV，e-TNGA 过渡纯电，下一代专用纯电平台与 Arene 软件底座推进中。</div>
+        <p class="row"><b>解法</b>在模块化节点选产品架构分叉：TNGA 以驾驶舱为中心重构基本性能，多动力共线保留油/混/电/FCEV 带宽。</p>
         <p class="row"><b>覆盖</b>A~D 级，燃油 / HEV / PHEV / BEV / FCEV</p>
         <p class="row"><b>电压</b>新纯电平台规划 800V + 碳化硅</p>
         <p class="row"><b>电子</b>Arene（Woven）渐进落地，非全系一刀切</p>
@@ -437,6 +428,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="dcard">
         <div class="dh"><span class="no">06</span><h3>大众</h3><span class="en">VOLKSWAGEN GROUP · BASELINE</span></div>
         <div class="def">行业坐标原点：A00/A0/A/B/C/D 分级源自其平台战略；PQ→MQB/MLB→MEB/PPE→SSP 的平台演变定义了近 30 年的行业议程。</div>
+        <p class="row"><b>解法</b>主线坐标：走"把复杂留在底层、把差异放在产品"的模块化合流路线，分级体系与平台演变定义行业议程。</p>
         <p class="row"><b>覆盖</b>A00~D 级，燃油 / 插混 / 纯电</p>
         <p class="row"><b>电压</b>MEB 400V，PPE 800V，SSP 400/800V</p>
         <p class="row"><b>电子</b>E³ 1.1/1.2 → CEA 中国架构 → VW.os</p>
@@ -562,8 +554,8 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="note">分歧点：<b>场景专用多架构</b>（吉利）换来适配精度，代价是重复投入与认知成本；<b>少平台垂直整合</b>（比亚迪、特斯拉）换来规模效率，代价是覆盖宽度依赖配置分层；<b>多动力共线</b>（丰田）抗政策与能源结构风险，代价是软件与电子电气演进更慢。三种打法没有绝对优劣，取决于企业的规模、品牌矩阵与主要市场。</div>
   </section>
 
-  <section class="sec" id="source">
-    <div class="sec-h"><span class="no">05</span><h2>口径与来源</h2></div>
+  <details class="srcfold" id="source">
+    <summary><span class="no">05</span><h2>口径与来源</h2><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
     <div class="panel">
       <h3>更新状态</h3>
       <p><b>页面对应：</b>吉利架构有独立页可进入；大众在本页作为<b>行业基线</b>呈现。其他车企的关键参数放在对比表里，便于横向查阅。</p>
@@ -580,11 +572,11 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <p><b>架构与电子电气：</b>各车企官方发布材料、上市公司公告，以及盖世汽车研究院、电子工程专辑等公开行业拆解；车企技术规划与量产落地已作区分标注。</p>
       <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见下方视频区。</p>
     </div>
-  </section>
+  </details>
 </main>
 
 <section class="adVidGrid" id="adVidGrid_auto-architecture-overview">
-  <div class="vgTitle">视频 · 一条主线上的八种视角（点击加载）</div>
+  <div class="vgTitle">视频 · 平台主线的八种视角 + 汽车茶谈系列五讲（点击加载）</div>
   <div class="vgRow">
     <div class="vgItem">
       <div class="vgBox" data-src="https://aegisdelve.com/videos/b6-arch-1.mp4" data-poster="https://aegisdelve.com/videos/b6-arch-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
@@ -647,7 +639,48 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <p class="vgDesc">著名家族化格栅盘点（含奥迪），直观补上"设计语言家族化"这一段。</p>
     </div>
   </div>
-  <p class="vgCredit"><b>引用声明：</b>以上 8 条视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b><a href="https://www.bilibili.com/video/av115208001488543" target="_blank" rel="noopener noreferrer">硬件茶谈</a>；<a href="https://www.bilibili.com/video/av113931674849805" target="_blank" rel="noopener noreferrer">MC_Auto</a>；<a href="https://www.bilibili.com/video/av679171288" target="_blank" rel="noopener noreferrer">白日梦实验室</a>；<a href="https://www.bilibili.com/video/av419520183" target="_blank" rel="noopener noreferrer">sunswk</a>；<a href="https://www.bilibili.com/video/av113531219418156" target="_blank" rel="noopener noreferrer">MC_Auto</a>；<a href="https://www.bilibili.com/video/av625641263" target="_blank" rel="noopener noreferrer">车经社</a>；<a href="https://www.bilibili.com/video/av115444107316378" target="_blank" rel="noopener noreferrer">柴知道Lite</a>；<a href="https://www.bilibili.com/video/av114799258114098" target="_blank" rel="noopener noreferrer">旧能源汽车停车场</a>。特别感谢各位 UP 主对知识的公开分享。吉利集团平台大全已移至吉利独立页，本页不再重复。</p>
+
+  <div class="vgSub">延伸 · 汽车茶谈系列（硬件茶谈）<span>从底盘、电控到电子电气架构，把五大系统拆开讲</span></div>
+  <div class="vgRow">
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b9-1.mp4" data-poster="https://aegisdelve.com/videos/b9-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b9-1-poster.jpg" alt="视频封面：智能底盘会是汽车工业下一场革命吗" loading="lazy">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">智能底盘会不会是汽车工业下一场革命——从传统底盘到智能底盘，对应"底盘系统"的分叉。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b9-2.mp4" data-poster="https://aegisdelve.com/videos/b9-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b9-2-poster.jpg" alt="视频封面：新能源汽车三电中的电控是什么、起什么作用" loading="lazy">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">电控是什么、在车里起什么作用——三电里最容易被忽略的一环，对应"动力系统"。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b9-3.mp4" data-poster="https://aegisdelve.com/videos/b9-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b9-3-poster.jpg" alt="视频封面：什么是汽车的电子电气架构、中央域控能为消费者带来什么" loading="lazy">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">什么是汽车的电子电气架构、中央域控架构能为消费者带来什么——对应"电子电气"这条主线。</p>
+    </div>
+  </div>
+  <div class="vgRow">
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b9-4.mp4" data-poster="https://aegisdelve.com/videos/b9-4-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b9-4-poster.jpg" alt="视频封面：一把顶级汽车座椅含金量有多恐怖" loading="lazy">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">一把顶级汽车座椅含金量有多恐怖——车企在"车身与内饰"上的堆料与工程取舍。</p>
+    </div>
+    <div class="vgItem">
+      <div class="vgBox" data-src="https://aegisdelve.com/videos/b9-5.mp4" data-poster="https://aegisdelve.com/videos/b9-5-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+        <img src="https://aegisdelve.com/videos/b9-5-poster.jpg" alt="视频封面：全线控底盘和全主动悬架真有吹的那么强" loading="lazy">
+        <div class="vgPlay">▶</div>
+      </div>
+      <p class="vgDesc">全线控底盘和全主动悬架真有吹的那么强——贴近"未来方向"里线控与主动悬架的争议。</p>
+    </div>
+  </div>
+  <p class="vgCredit"><b>引用声明：</b>以上 13 条视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>平台主线八讲来源：</b><a href="https://www.bilibili.com/video/av115208001488543" target="_blank" rel="noopener noreferrer">硬件茶谈</a>；<a href="https://www.bilibili.com/video/av113931674849805" target="_blank" rel="noopener noreferrer">MC_Auto</a>；<a href="https://www.bilibili.com/video/av679171288" target="_blank" rel="noopener noreferrer">白日梦实验室</a>；<a href="https://www.bilibili.com/video/av419520183" target="_blank" rel="noopener noreferrer">sunswk</a>；<a href="https://www.bilibili.com/video/av113531219418156" target="_blank" rel="noopener noreferrer">MC_Auto</a>；<a href="https://www.bilibili.com/video/av625641263" target="_blank" rel="noopener noreferrer">车经社</a>；<a href="https://www.bilibili.com/video/av115444107316378" target="_blank" rel="noopener noreferrer">柴知道Lite</a>；<a href="https://www.bilibili.com/video/av114799258114098" target="_blank" rel="noopener noreferrer">旧能源汽车停车场</a>。<b>汽车茶谈系列五讲来源（均为硬件茶谈）：</b><a href="https://www.bilibili.com/video/av113667920105243" target="_blank" rel="noopener noreferrer">智能底盘会是下一场革命吗</a>；<a href="https://www.bilibili.com/video/BV1MM4m117X9" target="_blank" rel="noopener noreferrer">电控是什么、起什么作用</a>；<a href="https://www.bilibili.com/video/av114257907680249" target="_blank" rel="noopener noreferrer">什么是电子电气架构与中央域控</a>；<a href="https://www.bilibili.com/video/BV1QuNR6pEAT" target="_blank" rel="noopener noreferrer">顶级汽车座椅含金量</a>；<a href="https://www.bilibili.com/video/av116976420652748" target="_blank" rel="noopener noreferrer">全线控底盘与全主动悬架</a>。特别感谢各位 UP 主对知识的公开分享。吉利集团平台大全已移至吉利独立页，本页不再重复。</p>
 </section>
 <script>
 (function(){
@@ -684,6 +717,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 })();
 </script>
 
-<footer>汽车架构平台 · 百年主线上的六家取舍 · v1.4 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
+<footer>汽车架构平台 · 百年主线上的六家取舍 · v1.5 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/geely-architecture/">吉利独立页 →</a></footer>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
