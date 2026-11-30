@@ -64,7 +64,7 @@ const vwCard=home.querySelector('a.work[data-w="w34"]');
 ok(!!vwCard,'首页新增 w34 大众卡片');
 ok(vwCard&&vwCard.getAttribute('href')==='/volkswagen-architecture/','首页卡片链接正确');
 ok(vwCard&&vwCard.textContent.includes('从 PQ 到 SSP'),'首页卡片标题正确');
-ok(home.querySelector('.chip[data-f="ev"] i').textContent==='07','首页新能源汽车 chip 计数 07');
+ok(home.querySelector('.chip[data-f="ev"] i').textContent==='08','首页新能源汽车 chip 计数 08');
 const ov=load('web/auto-architecture-overview/index.html').document;
 ok([].slice.call(ov.querySelectorAll('.dcard a')).some(a=>a.getAttribute('href')==='/volkswagen-architecture/'),'总览页大众卡片有入口');
 ok(ov.body.textContent.includes('大众架构均已有独立页')||ov.body.textContent.includes('大众架构'),'总览页更新状态文案已同步');

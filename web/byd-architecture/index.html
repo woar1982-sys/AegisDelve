@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>比亚迪汽车架构平台 · 垂直整合与技术鱼池 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/byd-architecture/">
+<meta name="description" content="比亚迪的命题是垂直整合：电池、电驱、功率半导体、软件全部自研，用一套技术鱼池喂五个品牌。本页从名实之辨讲起——e平台3.0/3.0 Evo/超级e 与 DM/DMO/易四方官方全叫平台，璇玑架构才是唯一真架构；再看电压三级跳（400V→800V→全域千伏）、DM-i 能量流实验台、天神之眼 A/B/C 与 2026 年增量。">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .back{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.hl{color:var(--coral);font-weight:500}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--teal)}
+.term.plat{border-top-color:var(--blue)}
+.term.tech{border-top-color:var(--amber)}
+.term.sw{border-top-color:#7a4fb3}
+.term .abbr{font:600 15px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:.02em}
+.term .full{font-size:11px;color:var(--teal);margin:4px 0 6px;line-height:1.5}
+.term.plat .full{color:var(--blue)}
+.term.tech .full{color:var(--amber)}
+.term.sw .full{color:#7a4fb3}
+.term .desc{font-size:12px;color:var(--muted);line-height:1.65}
+.term .meta{font-size:10.5px;color:var(--dim);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.termgrp{font-size:12px;color:var(--dim);margin:16px 0 0;letter-spacing:.03em}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.vc.ok{border-top:3px solid var(--teal)}
+.vc.plat{border-top:3px solid var(--blue)}
+.vc.sw{border-top:3px solid #7a4fb3}
+.vc .vt{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.vc p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.75}
+.vc .tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--tealbg);color:var(--teal);margin-top:7px}
+.vc.plat .tag{background:var(--bluebg);color:var(--blue)}
+.vc.sw .tag{background:#f1e8f7;color:#7a4fb3}
+.tline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.tlstep{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;border-top:3px solid var(--blue)}
+.tlstep.elec{border-top-color:var(--teal)}
+.tlstep .y{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue)}
+.tlstep.elec .y{color:var(--teal)}
+.tlstep h4{font-size:12.5px;font-weight:500;margin:4px 0 5px}
+.tlstep p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.axis{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.axis .ax-t{font-size:13px;font-weight:500;color:var(--teal);margin-bottom:9px}
+.axis.hw .ax-t{color:var(--blue)}
+.axis.sw .ax-t{color:#7a4fb3}
+.axis .ax-row{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
+.axis .ax-row:first-of-type{border-top:0}
+.axis .ax-row b{color:var(--ink);font-weight:500}
+.axis .ax-row span{color:var(--muted)}
+.statwrap{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:14px}
+.statwrap svg{width:100%;height:auto;display:block}
+.lab-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.lab-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 14px;font-size:12.5px;line-height:1.6}
+.lab-tab:hover{border-color:var(--teal);color:var(--teal)}
+.lab-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px}
+.lab-view{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0}
+.lab-view svg{width:100%;height:auto;display:block}
+.lab-side{min-width:0}
+.lab-h{font-size:13px;font-weight:500;margin:0 0 7px;color:var(--ink)}
+.lab-meta{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.lab-meta b{color:var(--ink);font-weight:500}
+.fixrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.fixchip{font-size:11.5px;border:1px solid #e6c9be;background:var(--coralbg);color:var(--coral);border-radius:999px;padding:4px 11px}
+.fixchip b{font-weight:500}
+.varlist{font-size:11.5px;color:var(--muted);line-height:1.9}
+.varlist em{font-style:normal;color:var(--teal);font-weight:500}
+.lab-lg{font-size:11px;color:var(--dim);line-height:1.8;margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+.lab-lg em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.mxwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:760px}
+table.mx th,table.mx td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+table.mx th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.mx th:first-child,table.mx td:first-child{text-align:left;white-space:nowrap;font-weight:500;background:var(--paper);color:var(--ink)}
+.mxcell{cursor:pointer;border-radius:6px;padding:5px 0;transition:.15s;font-size:11px;line-height:1.5}
+.mxcell.yes{background:var(--tealbg);color:var(--teal)}
+.mxcell.part{background:var(--amberbg);color:var(--amber)}
+.mxcell.info{background:#f4f7f4;color:#42564e}
+.mxcell:hover{outline:2px solid var(--teal)}
+.mxdetail{margin-top:12px}
+.mxdetail .tagcut{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--tealbg);color:var(--teal);margin-left:8px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.pcard .pt{font-size:14px;font-weight:500;color:var(--ink)}
+.pcard .pp{font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;margin:2px 0 9px}
+.pcard p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.7}
+.adVidGrid{margin:18px auto 0;padding:17px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:var(--wide)}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer;max-width:720px}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0;max-width:720px}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.adVidGrid .vgCredit b{color:var(--teal)}
+.adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+details.srcfold{margin-top:34px}
+details.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0;scroll-margin-top:70px}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+details.srcfold>summary h2{font-size:20px;font-weight:500;margin:0;display:inline}
+details.srcfold>summary .hint{font-size:12.5px;color:var(--dim)}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold>summary:hover h2{color:var(--teal)}
+details.srcfold .panel{margin-top:12px}
+details.srcfold .panel p{font-size:12.5px;line-height:1.9}
+details.srcfold .panel a{text-decoration:none;border-bottom:1px solid #a9c9bf}
+footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+@media(max-width:980px){.terms,.tline,.prod,.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.terms,.tline,.prod,.axes,.verdict{grid-template-columns:1fr}.adVidGrid .vgRow{grid-template-columns:1fr}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#terms">名词</a>
+      <a href="#reality">名实之辨</a>
+      <a href="#history">垂直整合史</a>
+      <a href="#evolt">电压演进</a>
+      <a href="#dm">DM 混动</a>
+      <a href="#mp">能量流实验台</a>
+      <a href="#matrix">平台矩阵</a>
+      <a href="#power">易四方·云辇</a>
+      <a href="#china">中国坐标</a>
+      <a href="#videos">视频</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">新能源汽车 · 比亚迪架构专题</div>
+    <h1>不买技术，只造技术：<em>一套鱼池喂五个品牌</em></h1>
+    <p class="sub">比亚迪是六家里最极端的垂直整合者：电池（弗迪电池）、电驱（弗迪动力）、功率半导体（比亚迪半导体）、软件（自研）全部握在自己手里——别人收敛平台数量，比亚迪收敛的是<b>供应链</b>。平台侧 e平台 3.0 → 3.0 Evo → 超级 e平台一路走到<b>全域千伏 + 兆瓦闪充</b>；动力侧 DM-i 单挡直驱与丰田 THS 功率分流同题不同解；软件侧璇玑架构是比亚迪唯一够得上「架构」的命名。这一页沿「名实之辨 → 垂直整合史 → 电压演进 → DM 混动 → 能量流实验台 → 平台矩阵 → 易四方·云辇 → 中国坐标」走一遍。</p>
+    <a class="back" href="/auto-architecture-overview/">← 回到六家车企总览</a>
+  </section>
+
+  <section class="sec" id="terms">
+    <div class="sec-h"><span class="no">00</span><h2>先读懂这些缩写 · 权威口径与释义</h2><span class="hint">平台 · 动力 · 技术 · 软件</span></div>
+    <p class="lead">比亚迪话术的特殊之处：官方给硬件全部老老实实叫「平台」，反而媒体爱把 CTB、云辇这类技术拔高成「架构」。<b>先钉住一个反差：命名最激进的奔驰把 Architecture 用通胀了，命名最朴素的比亚迪反而没有一个硬件自称架构</b>——直到璇玑出现。分组看：纯电平台 / 混动越野 / 车身底盘技术 / 软件智能化。</p>
+
+    <p class="termgrp">■ 纯电平台族</p>
+    <div class="terms">
+      <div class="term plat"><div class="abbr">e平台 1.0 / 2.0</div><div class="full">比亚迪早期纯电平台（官方命名即「e平台」）</div><div class="desc">e6 时代综合续航约 300 km，2.0 时代体现垂直整合思路；为 3.0 的八合一集成与整车架构开发铺路。</div><div class="meta">2009 级起 · 三电垂直整合</div></div>
+      <div class="term plat"><div class="abbr">e平台 3.0</div><div class="full">比亚迪纯电专属平台（2021-04 上海车展发布）</div><div class="desc">官方称「历时 5 年、耗资百亿」：八合一电动力总成 + 刀片电池 + CTB + 域控制电子电气架构 + BYD OS；首款量产车海豚。官方口号「下一代电动车的摇篮」。</div><div class="meta">2021 海豚起 · A~D 级覆盖</div></div>
+      <div class="term plat"><div class="abbr">e平台 3.0 Evo</div><div class="full">e平台 3.0 升级版 · 五大技术集群（2024-05-10）</div><div class="desc">CTB 整车安全架构（主后驱安全架构/转向前置传力/内骨骼式 CTB）、十二合一智能电驱（23000 rpm 全球量产最高转速）、宽温域热泵、全域智能快充、智能运动控制 iTAC。首搭海狮 07 EV。</div><div class="meta">2024 海狮07 EV 起 · 800V</div></div>
+      <div class="term plat"><div class="abbr">超级 e平台</div><div class="full">Super e-Platform · 全球首个量产乘用车全域千伏高压架构（2025-03-17）</div><div class="desc">把电池、电机、电源、空调全部做到 1000V：闪充电池 1000A/10C、兆瓦闪充 1000 kW（1 秒 2 公里、闪充 5 分钟畅行 400 km）、3 万转电机、1500V SiC 功率芯片自研自产。首搭汉 L / 唐 L。</div><div class="meta">2025 汉L/唐L 起 · 1000V</div></div>
+    </div>
+
+    <p class="termgrp">■ 混动 / 越野动力</p>
+    <div class="terms">
+      <div class="term tech"><div class="abbr">DM-i</div><div class="full">比亚迪超级混动 · 以电为主（2021 发布）</div><div class="desc">插混专用 1.5L 高效发动机 + EHS 电混系统 + 刀片电池；单挡直驱、E-CVT 调速，主打亏电油耗——与丰田 THS 行星齿轮功率分流是「同题不同解」。</div><div class="meta">2021 秦PLUS DM-i 起</div></div>
+      <div class="term tech"><div class="abbr">DM-p</div><div class="full">比亚迪超级混动 · 性能取向</div><div class="desc">与 DM-i 同源但双电机四驱、强调加速能力；官方口径 0-100 km/h 4.5 秒级（bydauto 官网 About 页）。</div><div class="meta">性能插混 · 四驱</div></div>
+      <div class="term tech"><div class="abbr">第五代 DM</div><div class="full">第五代 DM 技术 · 官方定义三大架构（2024-05-28）</div><div class="desc">以电为主的动力架构 + 全温域整车热管理架构 + 智电融合电子电气架构（插混动力域控七合一、VCU+双 MCU 三脑合一）；量产热效率 46.06%、亏电油耗 2.9L、综合续航 2100 km。首搭秦 L / 海豹 06 DM-i。</div><div class="meta">2024 秦L/海豹06 起</div></div>
+      <div class="term tech"><div class="abbr">DMO</div><div class="full">混动越野平台 · 非承载式 + CTC（官方称「混动越野平台」）</div><div class="desc">全新混动非承载式架构：CTC 电池底盘一体化 + 以电为主设计，服务方程豹 豹 5 / 豹 8；官方称其为「技术战略中的大成之作」。</div><div class="meta">2023 豹5 起 · 方程豹</div></div>
+    </div>
+
+    <p class="termgrp">■ 车身 / 底盘技术</p>
+    <div class="terms">
+      <div class="term tech"><div class="abbr">CTB</div><div class="full">Cell to Body ＝ 电池车身一体化技术</div><div class="desc">电池既是能量体也是结构件：刀片电池上盖与车身地板合一，海豹整车扭转刚度 40500 Nm/°。注意：CTB 是车身技术，不是平台，也常被媒体误称「架构」。</div><div class="meta">2022 海豹首搭</div></div>
+      <div class="term tech"><div class="abbr">刀片电池</div><div class="full">Blade Battery ＝ 长条形磷酸铁锂电池（一代/二代）</div><div class="desc">2020 年发布，针刺不起火成为 e平台 3.0 开发基础；二代随超级 e平台支持 10C 充电倍率与兆瓦闪充。插混专用刀片电池能量密度提升 15.9%。</div><div class="meta">2020 起 · LFP</div></div>
+      <div class="term tech"><div class="abbr">易四方 / e⁴</div><div class="full">e⁴平台 · 四电机独立驱动结构（官方称「技术平台」）</div><div class="desc">100% 自研的四电机平台：每轮独立扭矩毫秒级分配，纯电/混动通用；解锁原地掉头、爆胎续行、应急浮水。官方从感知、决策、执行三维度革新动力系统。</div><div class="meta">2023 仰望 U8 起</div></div>
+      <div class="term tech"><div class="abbr">云辇</div><div class="full">DiSus 智能车身控制系统（云辇-C/A/P/X）</div><div class="desc">行业首个新能源专属智能车身控制系统，全栈自研：云辇-C 阻尼自适应、云辇-A 空气悬架、云辇-P 液压车身控制（越野）、云辇-X 全主动（跳舞/起跳演示）。</div><div class="meta">2023 发布 · 全栈自研</div></div>
+    </div>
+
+    <p class="termgrp">■ 电子电气 / 软件 · 智能化</p>
+    <div class="terms">
+      <div class="term sw"><div class="abbr">BYD OS</div><div class="full">比亚迪整车操作系统（e平台 3.0 组件）</div><div class="desc">e平台 3.0 的域控制电子电气架构之上跑的车控 OS，官方称软硬解耦、整车自进化——是璇玑架构出现前的软件底座。</div><div class="meta">2021 e平台3.0 起</div></div>
+      <div class="term sw"><div class="abbr">璇玑架构</div><div class="full">官方定义「行业首个智电融合的智能化架构」（2024-01 梦想日）</div><div class="desc">一脑（中央大脑）、两端（车端 AI/云端 AI）、三网（车联网/5G/卫星网）、四链（传感/控制/数据/机械链）+ 璇玑 AI 大模型；比亚迪唯一自称「架构」的命名。2025 升级 2.0 + 舱驾电三合一中央大脑。</div><div class="meta">2024 发布 · 2025 升级 2.0</div></div>
+      <div class="term sw"><div class="abbr">璇玑 A3</div><div class="full">中国首款 4nm 车规级智驾芯片</div><div class="desc">2025 发布并规模化量产：支持 L3/L4，三芯协同总算力超 2100 TOPS，单位算力功耗较同级低 20%；仰望鼎曜首次搭载。</div><div class="meta">2025 量产 · L3/L4</div></div>
+      <div class="term sw"><div class="abbr">天神之眼</div><div class="full">高阶智驾 A/B/C 三档（DiPilot 600 / 300 / 100）</div><div class="desc">官方按激光雷达数量分级：A 三激光版（仰望）、B 激光版（腾势+比亚迪中高端）、C 三目版（比亚迪 7~20 万级全系标配，加配不加价）。2025-02「全民智驾」首批 21 款。</div><div class="meta">2025-02 全民智驾</div></div>
+      <div class="term sw"><div class="abbr">兆瓦闪充</div><div class="full">1000 kW 兆瓦级充电（超级 e平台组件）</div><div class="desc">自研全液冷兆瓦闪充终端最大 1360 kW；规划全国 4000+ 兆瓦闪充站，官方英文口径到 2026 年底建 20000 座闪充站（规划）；双枪充电 + 智能升压兼容公共桩。</div><div class="meta">2025 汉 L 首搭 · 规划中</div></div>
+      <div class="term tech"><div class="abbr">弗迪系</div><div class="full">弗迪电池 / 弗迪动力 / 弗迪科技 / 弗迪视觉（2020 独立运营）</div><div class="desc">垂直整合的实体化：把电池、电驱、电子、照明从事业部改为独立法人公司，既供自家也对外供货——「不买技术，只造技术」的组织载体。</div><div class="meta">2020 独立 · 垂直整合</div></div>
+    </div>
+    <div class="note"><b>口径纪律：</b>e平台 3.0 / 3.0 Evo / 超级 e平台官方全称均含「平台」二字；易四方官方口径为「e⁴平台 / 技术平台」；CTB 是「电池车身一体化技术」、云辇是「智能车身控制系统」——都不是平台也不是架构。比亚迪唯一自称「架构」的是璇玑（智能化域）。</div>
+  </section>
+
+  <section class="sec" id="reality">
+    <div class="sec-h"><span class="no">01</span><h2>名实之辨 · 命名最诚实的一家，谁是真架构</h2><span class="hint">先定作用域，再给评价</span></div>
+    <p class="lead">比亚迪是四个样本里<b>命名最「诚实」的一家</b>：官方就把硬件全叫「平台」。也正因为如此，按同一把尺子（ISO 42010）逐个判完，结论反而干净——但要小心媒体反方向的「拔高」：把 CTB、云辇这类技术吹成架构。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>名称</th><th>官方口径</th><th>按 ISO 42010 判定</th><th>本页口径</th></tr></thead>
+      <tbody>
+        <tr><td>e平台 1.0 / 2.0</td><td>官方命名即「e平台」</td><td><b>平台</b>（早期）</td><td>逐个认成平台；三电垂直整合的起点</td></tr>
+        <tr><td>e平台 3.0</td><td>官方称「纯电专属平台」，历时 5 年耗资百亿</td><td><b>纯电专属平台</b></td><td>平台；八合一 + CTB + 域控 EEA + BYD OS</td></tr>
+        <tr><td>e平台 3.0 Evo</td><td>官方称五大最新技术集群</td><td><b>纯电平台升级版</b></td><td>平台；十二合一 + 23000 rpm + iTAC</td></tr>
+        <tr><td>超级 e平台</td><td>官方称「全球最强专业纯电平台」，全域千伏架构</td><td><b>纯电平台（千伏级）</b></td><td>平台；电压台阶的顶端，兆瓦闪充</td></tr>
+        <tr><td>DM-i / DM-p / 第五代 DM</td><td>官方称「混动技术」，第五代定义三大架构</td><td><b>动力架构</b>（作用域在动力总成）</td><td>「动力架构 + 热管理架构 + 智电融合 EEA」够得上架构的边，但不是整车架构</td></tr>
+        <tr><td>DMO</td><td>官方称「混动越野平台」</td><td><b>非承载混动越野平台</b></td><td>平台；CTC + 以电为主，方程豹专属</td></tr>
+        <tr><td>易四方 / e⁴</td><td>官方称「e⁴平台 / 技术平台」，四电机独立驱动</td><td><b>平台</b>（分布式驱动）</td><td>平台；纯电混动通用，仰望专属</td></tr>
+        <tr><td>CTB</td><td>官方称「电池车身一体化技术」</td><td><b>车身技术，不是平台</b></td><td>技术；媒体常误称「架构」，需纠正</td></tr>
+        <tr><td>云辇</td><td>官方称「智能车身控制系统」</td><td><b>底盘控制技术族</b></td><td>技术；C/A/P/X 四档，全栈自研</td></tr>
+        <tr><td>璇玑架构</td><td>官方称「行业首个智电融合的智能化架构」</td><td><b>真架构</b>（智能化域）</td><td>一脑两端三网四链；比亚迪唯一自称「架构」的命名</td></tr>
+      </tbody>
+    </table></div>
+    <div class="verdict">
+      <div class="vc plat"><div class="vt">① 硬件全叫平台，命名最诚实</div><p>e平台 3.0 / 3.0 Evo / 超级 e / DMO / 易四方官方全称都带「平台」。按标尺判完也确实是平台——比亚迪不需要用「架构」这个词给硬件贴金，因为它把差异化押在自研程度上而不是命名上。</p><span class="tag">平台级</span></div>
+      <div class="vc ok"><div class="vt">② 小心反向拔高</div><p>奔驰的灰色地带是「词汇通胀」，比亚迪的灰色地带是「媒体拔高」：CTB 被吹成「车身架构」、云辇被吹成「底盘架构」。实际上 CTB 是车身技术、云辇是控制系统，两者都不规定一群车如何组织软硬件。</p><span class="tag">技术级</span></div>
+      <div class="vc sw"><div class="vt">③ 璇玑是唯一真架构</div><p>一脑（中央大脑）+ 两端（车端/云端 AI）+ 三网（车联网/5G/卫星网）+ 四链（传感/控制/数据/机械链），官方自称「智电融合的智能化架构」——够 ISO 42010 标准。与奔驰 MB.OS 结论同构不同因：奔驰是品牌溢价逻辑，比亚迪是垂直整合逻辑。</p><span class="tag">架构级</span></div>
+    </div>
+    <div class="note"><b>一句话：</b>比亚迪的命名纪律最好，灰色地带不在官方话术里，而在媒体转述里。这一结论与<a href="/geely-architecture/#reality">吉利页</a>、<a href="/toyota-architecture/#reality">丰田页</a>、<a href="/mercedes-architecture/#reality">奔驰页</a>使用同一把尺子。</div>
+  </section>
+
+  <section class="sec" id="history">
+    <div class="sec-h"><span class="no">02</span><h2>垂直整合史 · 从电池代工到技术鱼池</h2><span class="hint">别人外包核心件，比亚迪反着来</span></div>
+    <p class="lead">平台战略的经典逻辑是「把不重要的外包」；比亚迪从电池代工起家，走的是反方向——<span class="hl">把最核心的全部自研，再用规模摊薄成本</span>。弗迪系独立运营是这条路线的组织化，2026-05 新能源汽车累销超 1650 万辆是它的规模兑付。</p>
+    <div class="tline">
+      <div class="tlstep"><div class="y">1995</div><h4>电池代工起家</h4><p>王传福在深圳创办比亚迪，做镍镉/锂电池代工；电池工艺积累成为 25 年后三电垂直整合的底座。</p></div>
+      <div class="tlstep"><div class="y">2003</div><h4>收购秦川汽车</h4><p>跨界收购西安秦川，拿到造车资质；2008 年 F3DM 成为全球首款量产插电混动车。</p></div>
+      <div class="tlstep elec"><div class="y">2020</div><h4>刀片电池 + 弗迪系独立</h4><p>刀片电池针刺发布会改变行业对 LFP 的认知；弗迪系五公司独立运营，垂直整合实体化。</p></div>
+      <div class="tlstep elec"><div class="y">2021</div><h4>e平台 3.0 + DM-i 双线放量</h4><p>海豚首搭 e平台 3.0、秦PLUS DM-i 引爆插混市场；「电比油低」的价格曲线开始下压。</p></div>
+      <div class="tlstep elec"><div class="y">2023</div><h4>技术鱼池开闸</h4><p>仰望 U8（易四方）、方程豹豹 5（DMO）、云辇发布——存了多年的技术集中兑付，五品牌矩阵成型。</p></div>
+      <div class="tlstep elec"><div class="y">2024</div><h4>Evo + 第五代 DM</h4><p>e平台 3.0 Evo、第五代 DM 相继发布：亏电 2.9L、综合续航 2100 km，插混市占率维持六成左右。</p></div>
+      <div class="tlstep elec"><div class="y">2025</div><h4>超级 e + 全民智驾</h4><p>全域千伏架构 + 兆瓦闪充；天神之眼 A/B/C 全系铺开，「全民智驾」把高阶智驾打到 6.98 万级。</p></div>
+      <div class="tlstep elec"><div class="y">2026</div><h4>规模与体系兑现</h4><p>累销超 1650 万辆、仰望鼎曜搭载全主动云辇与璇玑 A3、官方辟谣坚持智驾全栈自研。</p></div>
+    </div>
+    <div class="note"><b>冷知识：</b>比亚迪做汽车之前是全球第二大手机电池代工厂（诺基亚/摩托罗拉供应商）；「弗迪」系公司在 2020 年集体从事业部改为独立法人，既供自家也对外销售——垂直整合不只是技术路线，更是一套组织设计。</div>
+  </section>
+
+  <section class="sec" id="evolt">
+    <div class="sec-h"><span class="no">03</span><h2>e平台电压演进 · 从八合一到全域千伏</h2><span class="hint">别的页讲平台收敛，这一页讲电压台阶</span></div>
+    <p class="lead">比亚迪纯电平台最清晰的脉络是<span class="hl">电压与集成度的三级跳</span>：e平台 3.0 完成「八合一 + 400V 级」，3.0 Evo 升到「十二合一 + 800V」，超级 e平台直接把电池/电机/电源/空调全部拉到 1000V——充电功率进入兆瓦时代，「油电同速」成为官方口号。</p>
+    <div class="statwrap" id="evoltView"></div>
+    <div class="note"><b>口径：</b>e平台 1.0 / 2.0 官方未公布电压等级，本图只标集成度演进；800V 归属 3.0 Evo（首搭海狮 07 EV）、1000V 归属超级 e平台（首搭汉 L / 唐 L），不要混写。3 万转电机、1500V SiC 芯片均为比亚迪自研自产，官方称「全球首款量产」。</div>
+  </section>
+
+  <section class="sec" id="dm">
+    <div class="sec-h"><span class="no">04</span><h2>DM 混动三代 · 从 F3DM 到第五代 DM 三大架构</h2><span class="hint">2008 全球首款插混 → 2024 油耗 2 时代</span></div>
+    <p class="lead">比亚迪的插混线比大多数车企的新能源线都长：2008 年 F3DM 是<b>全球首款量产插电混动车</b>；2021 年 DM-i 用「以电为主」重构架构；2024 年第五代 DM 把热管理上升到与动力同级的架构高度。</p>
+    <div class="tline">
+      <div class="tlstep"><div class="y">2008</div><h4>F3DM · 全球首款量产插混</h4><p>首创插电混动量产路线，但成本与体验未成熟；真正的架构重构要等到 13 年后。</p></div>
+      <div class="tlstep"><div class="y">2021</div><h4>DM-i / DM-p · 以电为主</h4><p>插混专用 1.5L 发动机 + EHS 电混系统 + 刀片电池；单挡直驱 + 大功率驱动电机，亏电油耗进入 4L 级。</p></div>
+      <div class="tlstep elec"><div class="y">2024</div><h4>第五代 DM · 三大架构</h4><p>以电为主的动力架构（46.06% 热效率）+ 全温域整车热管理架构 + 智电融合电子电气架构（域控七合一、三脑合一芯片）；亏电 2.9L、综合续航 2100 km。</p></div>
+      <div class="tlstep elec"><div class="y">2023</div><h4>DMO · 混动越野分支</h4><p>非承载式车身 + CTC 电池底盘一体化 + 以电为主，把插混带进硬派越野（豹 5 / 豹 8）。</p></div>
+    </div>
+    <div class="note"><b>对照丰田：</b>DM-i 与 THS 是插混/混动界的「同题不同解」——比亚迪用单挡直驱 + 大功率电机（结构简单、成本低、高速直驱省油），丰田用行星齿轮功率分流（无离合器、平顺、全速域高效）。两种解法在 05 实验台里可以直观对比，丰田版见<a href="/toyota-architecture/#multipower">丰田页多动力共线实验台</a>。</div>
+  </section>
+
+  <section class="sec" id="mp">
+    <div class="sec-h"><span class="no">05</span><h2>核心互动 A · DM-i 能量流实验台</h2><span class="hint">四种模式，看能量怎么走</span></div>
+    <p class="lead">DM-i 最值得可视化的设计原则是<span class="hl">以电为主</span>：发动机只在最高效的区间工作，其余时候要么发电要么被直驱挡锁定。点四种模式：EV 纯电、串联、并联、直驱——箭头显示能量流向，颜色区分电（蓝）、机械（灰）、燃油（棕）。</p>
+    <div class="lab" id="mpLab">
+      <div class="lab-tabs" id="mpTabs"></div>
+      <div class="lab-grid">
+        <div><div class="lab-view" id="mpView"></div></div>
+        <div class="lab-side">
+          <h3 class="lab-h" id="mpTitle">EV 纯电</h3>
+          <p class="lab-meta" id="mpMeta"></p>
+          <div class="fixrow"><span class="fixchip"><b>锁定</b> 刀片电池平置</span><span class="fixchip"><b>锁定</b> EHS 电混系统</span><span class="fixchip"><b>锁定</b> 驾驶舱地板基准</span></div>
+          <h3 class="lab-h" style="margin-top:12px">这一模式的要点</h3>
+          <div class="varlist" id="mpVar"></div>
+          <div class="lab-lg"><em style="background:#185fa5"></em>电能量流　<em style="background:#5f5e5a"></em>机械传动　<em style="background:#854f0b"></em>燃油 / 充电　<em style="background:#993c1d"></em>锁定基准<br><b>口径：</b>部件位置为教学示意，非真实工程坐标；以秦 L DM-i 为参照（1.5L 插混专用发动机 + EHS 单挡直驱 + 刀片电池），车身侧影取自 SVG Repo #97247 家用三厢车采样，按比例重绘，不对应具体车型。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="matrix">
+    <div class="sec-h"><span class="no">06</span><h2>核心互动 B · 电压 × 平台矩阵</h2><span class="hint">六行技术底座 × 五列属性 · 点格子看说明</span></div>
+    <p class="lead">把比亚迪的六套硬件底座横排，电压、集成度、首搭车、承载品牌竖排，「少平台、大带宽」就变成一张可读的矩阵。<span class="hl">深色格＝全球首个级的技术标记</span>，浅绿格＝常规属性。点任意格看说明。</p>
+    <div class="mxwrap"><table class="mx" id="mxTable"></table></div>
+    <div class="panel mxdetail" id="mxDetail"></div>
+    <div class="note"><b>读法：</b>「易四方算不算平台」在矩阵里单独成行——官方叫它「技术平台」，但它不规定车身硬点，规定的是四轮执行器如何被组织，属于分布式驱动平台这一新类别。第五代 DM 的「三大架构」作用域在动力总成，不属于整车架构。</div>
+  </section>
+
+  <section class="sec" id="power">
+    <div class="sec-h"><span class="no">07</span><h2>体验派双塔 · 易四方 + 云辇</h2><span class="hint">垂直整合兑换成别家做不出来的功能</span></div>
+    <p class="lead">垂直整合最直观的兑付是<b>执行器层面的自由度</b>：四轮电机各自独立（易四方）+ 悬架毫秒级调控（云辇），组合出原地掉头、爆胎续行、应急浮水、原地起跳。炫技是表象，底层是<span class="hl">安全冗余与极限工况控制</span>。</p>
+    <div class="statwrap" id="e4View"></div>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">易四方 · e⁴ 平台</div>
+        <div class="ax-row"><b>结构</b><span>四电机 100% 自研，每轮独立扭矩毫秒级分配；纯电/混动平台通用（官方口径）。</span></div>
+        <div class="ax-row"><b>安全</b><span>单轮爆胎时剩余三轮毫秒级补偿扭矩，车身不失控；官方演示高速爆胎续行。</span></div>
+        <div class="ax-row"><b>功能</b><span>原地掉头（坦克调头）、易四方泊车（一把进）、应急浮水（落水后四轮推进）。</span></div>
+        <div class="ax-row"><b>落点</b><span>仰望 U8 / U9 / 鼎曜；2026 鼎曜首次搭载璇玑 A3 智驾芯片 + 全主动云辇。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">云辇 · 智能车身控制系统</div>
+        <div class="ax-row"><b>云辇-C</b><span>阻尼自适应：毫秒级调整减振器阻尼，走量车型普及。</span></div>
+        <div class="ax-row"><b>云辇-A</b><span>空气悬架 + 刚度/高度可调，腾势 N7/Z9 系搭载。</span></div>
+        <div class="ax-row"><b>云辇-P</b><span>液压车身控制：四轮联动、露营调平、超高举升，仰望 U8 / 豹 8 级越野。</span></div>
+        <div class="ax-row"><b>云辇-X</b><span>全主动：路面预瞄 + 主动作动，跳舞/起跳演示的技术底座；鼎曜搭载新一代全主动系统。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>两面呈现：</b>「跳舞、起跳」常被批为炫技；但同一套执行器在侧翻抑制（官方口径：极大降低侧翻风险）、雪地/泥地/水域脱困上的作用是安全冗余。功能上限由执行器决定，这恰恰是垂直整合（自研电机 + 自研悬架 + 自研控制器）才能做到的协同深度。</div>
+  </section>
+
+  <section class="sec" id="xuanji">
+    <div class="sec-h"><span class="no">08</span><h2>璇玑与天神之眼 · 比亚迪唯一真架构</h2><span class="hint">一脑两端三网四链 + A/B/C 三档智驾</span></div>
+    <p class="lead">2024 梦想日发布的璇玑架构是比亚迪唯一自称「架构」的命名，官方定义为<b>行业首个智电融合的智能化架构</b>；2025 年「全民智驾」发布，天神之眼按激光雷达数量分成 A/B/C 三档铺满全系。</p>
+    <div class="statwrap" id="xjView"></div>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>档位</th><th>代号</th><th>感知方案（官方口径）</th><th>主要搭载</th></tr></thead>
+      <tbody>
+        <tr><td>天神之眼 A</td><td>DiPilot 600 · 高阶智驾三激光版</td><td>3 激光雷达 + 5 毫米波 + 11/12 摄像头；城市领航 + 高快领航 + 易四方泊车</td><td>仰望全系</td></tr>
+        <tr><td>天神之眼 B</td><td>DiPilot 300 · 高阶智驾激光版</td><td>1~2 激光雷达 + 5 毫米波 + 11/12 摄像头；城市领航 + 高快领航 + 易三方泊车</td><td>腾势 + 比亚迪中高端（汉 L / 唐 L 等）</td></tr>
+        <tr><td>天神之眼 C</td><td>DiPilot 100 · 高阶智驾三目版</td><td>无激光雷达：5R12V12U 多传感器融合（三目前视）；高快领航 HNOA + 城市记忆领航 MNOA + 代客泊车 AVP</td><td>比亚迪品牌 7~20 万级全系标配</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>2026 增量：</b>「敢为」发布会全系可装天神之眼 B 激光版（选装 12000 元）、城市领航安全兜底 1 年，与智能泊车兜底合称全球首个「双兜底」；璇玑 A3（4nm）量产，三芯 2100+ TOPS；2026-11-04 官方辟谣「弃自研换地平线」传言，强调坚持全栈自研、地平线仅为芯片供应商之一（天神之眼 C 双线搭载英伟达与地平线芯片）。</div>
+  </section>
+
+  <section class="sec" id="china">
+    <div class="sec-h"><span class="no">09</span><h2>中国坐标 · 全民智驾与兆瓦闪充的规模兑付</h2><span class="hint">比亚迪页独家增量</span></div>
+    <p class="lead">大众 VEGA 是「中国研发反哺全球」，奔驰是「中国专属写进立项原点」，比亚迪的中国坐标是第四种：<b>把中国市场的规模优势直接兑换成技术普及速度</b>——智驾打到 7 万级、充电桩按万座规划。</p>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">普及 · 智驾与补能</div>
+        <div class="ax-row"><b>全民智驾</b><span>2025-02 发布：首批 21 款智驾版上市、加配不加价；海鸥智驾版把高阶智驾打到 6.98 万级。</span></div>
+        <div class="ax-row"><b>兜底</b><span>智能泊车兜底（2025）→ 城市领航兜底 1 年（2026「敢为」发布会），全球首个双兜底。</span></div>
+        <div class="ax-row"><b>闪充站</b><span>自研全液冷兆瓦闪充终端最大 1360 kW；规划 4000+ 兆瓦站，官方英文口径到 2026 年底建 20000 座闪充站（规划口径）。</span></div>
+        <div class="ax-row"><b>兼容</b><span>双枪充电把公共超充变闪充、智能升压让老桩兼容新车——补能体验按中国真实桩况设计。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">体系 · 自研立场与出海</div>
+        <div class="ax-row"><b>辟谣</b><span>2026-11-04 官方发文：「天神之眼 C 停产 / B、C 切换地平线整套方案」不实；坚持全栈自研，已固定证据追究造谣。</span></div>
+        <div class="ax-row"><b>边界</b><span>与地平线合作仅在芯片供应层：天神之眼 C 双线搭载英伟达与地平线芯片，软件与算法自研。</span></div>
+        <div class="ax-row"><b>出海</b><span>截至 2026-05 NEV 累销超 1650 万辆；2024 全球首家第 1000 万辆 NEV 下线、2025 第 1500 万辆下线。</span></div>
+        <div class="ax-row"><b>旗舰</b><span>仰望鼎曜全球首发：云辇新一代全主动车身控制系统（路面预瞄）+ 璇玑 A3 + 第二代刀片电池闪充、CLTC 超 1000 km。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>口径：</b>闪充站数量为官方规划口径（bydauto 官网英文版 + 2025-03 发布会），实际建设进度以官方公告为准；兜底条款有效期与赔付范围以官方规则为准；鼎曜参数来自 2026 年公开报道，标注「据公开报道」。</div>
+  </section>
+
+  <section class="sec" id="systems">
+    <div class="sec-h"><span class="no">10</span><h2>五大系统 × 比亚迪 · 纵深表</h2><span class="hint">只看比亚迪这一列</span></div>
+    <p class="lead">总览页做的是六家横向对比，这里把比亚迪这一列抽出来做纵深：每个系统沿「DM 混动线 → e平台纯电线 → 电子电气/软件」看它怎么变。想看和其他五家的对表，请回总览页。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>系统</th><th>DM 混动线</th><th>e平台纯电线</th><th>电子电气 / 软件</th></tr></thead>
+      <tbody>
+        <tr><td>动力</td><td>插混专用 1.5L（46.06% 热效率）+ EHS 单挡直驱；DM-p 双电机四驱性能取向；第五代 DM 域控七合一</td><td>八合一（3.0）→ 十二合一 + 23000 rpm（Evo）→ 3 万转电机 + 1500V SiC（超级 e）</td><td>动力域控 + iTAC 智能扭矩控制；易四方四电机毫秒级分配</td></tr>
+        <tr><td>底盘</td><td>麦弗逊 + 多连杆走量；DMO 非承载越野专用</td><td>电池平置低重心；云辇-C/A/P/X 智能车身控制；iTAC 融合控制</td><td>动力-底盘融合的智能运动控制（TAC + iTAC 整车运动控制中心）</td></tr>
+        <tr><td>车身</td><td>插混专用刀片电池；DMO CTC 电池底盘一体化</td><td>CTB 电池车身一体化（40500 Nm/°）；Evo 内骨骼式 CTB、正面碰撞侵入量 ≤5 mm</td><td>第二代刀片电池 + 闪充电池（10C）能量/结构双角色</td></tr>
+        <tr><td>电子电气</td><td>第五代 DM 智电融合电子电气架构：插混动力域控七合一、VCU+双 MCU 三脑合一</td><td>域控制电子电气架构 + BYD OS（e平台 3.0 官方组件）</td><td>璇玑架构：一脑两端三网四链；璇玑 A3 4nm 智驾芯片（2100+ TOPS）</td></tr>
+        <tr><td>智能驾驶</td><td>全系覆盖：天神之眼 A/B/C 按 DiPilot 600/300/100 分档</td><td>全民智驾：7~20 万级全系标配天神之眼 C（加配不加价）</td><td>城市领航 + 智能泊车双兜底；璇玑 AI 大模型覆盖整车 300+ 场景；L3/L4 规划（A3 支持）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>口径：</b>与总览页五大系统表同源，纵向补充官方口径；完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="sec-h"><span class="no">11</span><h2>产品矩阵 · 五个品牌吃一套鱼池</h2><span class="hint">按技术底座归属看代表车型</span></div>
+    <p class="lead">按技术底座再看一遍车型，就明白为什么「少平台」也能覆盖 7 万到百万级：<span class="hl">底座少、配置分层多、品牌分工明确</span>——王朝/海洋吃走量、腾势吃中高端、方程豹吃越野、仰望吃超豪华。</p>
+    <div class="prod">
+      <div class="pcard"><div class="pt">e平台 3.0</div><div class="pp">400V 级 · 八合一 · 2021 起</div><p>海豚、元 PLUS、海豹（CTB 首搭）；王朝/海洋网的纯电走量主力。</p></div>
+      <div class="pcard"><div class="pt">e平台 3.0 Evo</div><div class="pp">800V · 十二合一 · 2024 起</div><p>海狮 07 EV（首搭）、海狮 05 EV；十二合一电驱 + iTAC + 全域智能快充。</p></div>
+      <div class="pcard"><div class="pt">超级 e平台</div><div class="pp">1000V 全域千伏 · 2025 起</div><p>汉 L、唐 L（首搭）：兆瓦闪充、3 万转电机、1500V SiC；后续闪充车型陆续铺开。</p></div>
+      <div class="pcard"><div class="pt">DM-i / 第五代 DM</div><div class="pp">单挡直驱 · 插混走量</div><p>秦 L / 海豹 06（第五代首搭）、宋 L DM-i、海狮 05 DM-i；亏电 2.9L、综合续航 2100 km。</p></div>
+      <div class="pcard"><div class="pt">DM-p / DMO</div><div class="pp">性能 / 越野</div><p>唐 DM-p 等性能插混；方程豹豹 5 / 豹 8（DMO 非承载 + CTC）。</p></div>
+      <div class="pcard"><div class="pt">易四方 · e⁴</div><div class="pp">四电机 · 仰望专属</div><p>仰望 U8（百万级越野）、U9（超跑）、鼎曜（超豪华行政旗舰，2026 全球首发）。</p></div>
+      <div class="pcard"><div class="pt">云辇系车型</div><div class="pp">C→A→P→X 四档铺开</div><p>云辇-C 走量普及；云辇-A 腾势 N7/Z9；云辇-P 仰望 U8 / 豹 8；云辇-X 全主动（鼎曜新一代）。</p></div>
+      <div class="pcard"><div class="pt">腾势</div><div class="pp">中高端 · 天神之眼 B</div><p>Z9 / Z9GT（易三方泊车）、N9、D9；激光雷达方案 + 云辇-A 组合。</p></div>
+      <div class="pcard"><div class="pt">方程豹 + 仰望</div><div class="pp">越野 / 超豪华</div><p>豹 5/豹 8 城市越野双线；仰望全系易四方 + 云辇-P/X + 天神之眼 A 三件套。</p></div>
+    </div>
+    <div class="note"><b>文化坐标：</b>特斯拉用「大单品」放大规模，比亚迪用「技术鱼池 + 品牌分层」——同一套自研三电，装进 7 万的海鸥也装进百万的 U8。垂直整合的边界是资本开支与新品节奏，2026 年的价格战同时考验这两条。</div>
+  </section>
+
+  <section class="sec" id="videos">
+    <div class="sec-h"><span class="no">12</span><h2>视频 · 比亚迪专题的六种视角</h2><span class="hint">点击加载 · 一行三列</span></div>
+    <div class="adVidGrid" id="adVidGrid_byd-architecture">
+      <div class="vgTitle">视频 · 六条比亚迪专属视角（点击加载）</div>
+      <div class="vgRow">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/byd-1.mp4" data-poster="https://aegisdelve.com/videos/byd-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/byd-1-poster.jpg" alt="视频封面：吐血解读比亚迪e3.0 EVO纯电平台核心技术" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd1">「吐血」解读比亚迪 e3.0 EVO 纯电平台核心技术——十二合一电驱与五大技术集群的深度梳理，对应「e平台电压演进」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/byd-2.mp4" data-poster="https://aegisdelve.com/videos/byd-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/byd-2-poster.jpg" alt="视频封面：拆解比亚迪EHS电混系统" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd2">拆解比亚迪 EHS 电混系统：从被诟病到封神——单挡直驱的取舍与演进，对应「DM 混动三代」与「能量流实验台」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/byd-3.mp4" data-poster="https://aegisdelve.com/videos/byd-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/byd-3-poster.jpg" alt="视频封面：扒开电池包的每一层 深度解读比亚迪CTB技术" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd3">扒开电池包的每一层：深度解读比亚迪 CTB 技术——电池如何变成结构件，对应「名实之辨」与五大系统车身层。</p>
+        </div>
+      </div>
+      <div class="vgRow" style="margin-top:16px">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/byd-4.mp4" data-poster="https://aegisdelve.com/videos/byd-4-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/byd-4-poster.jpg" alt="视频封面：硬核解读比亚迪仰望易四方四电机驱动技术" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd4">硬核解读仰望「易四方」四电机驱动技术——四轮毫秒级独立扭矩的原理解读，对应「体验派双塔」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/byd-5.mp4" data-poster="https://aegisdelve.com/videos/byd-5-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/byd-5-poster.jpg" alt="视频封面：云辇A行驶品质实测 腾势Z9S试驾分享" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd5">云辇 A 行驶品质实测：腾势 Z9S 试驾分享——智能车身控制系统的真实路感，对应「体验派双塔」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/byd-6.mp4" data-poster="https://aegisdelve.com/videos/byd-6-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/byd-6-poster.jpg" alt="视频封面：比亚迪汉L 580KW电机意味着什么" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd6">「比亚迪汉 L」580 kW 电机意味着什么——超级 e平台与兆瓦闪充的产品落点，对应「e平台电压演进」。</p>
+        </div>
+      </div>
+      <p class="vgCredit" id="vgCredit"><b>引用声明：</b>以上 6 条视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b><a href="https://www.bilibili.com/video/BV1VJ4m1A76b" target="_blank" rel="noopener noreferrer">阜成路115号</a>（e3.0 EVO 纯电平台核心技术）、<a href="https://www.bilibili.com/video/BV1toV66YEHD" target="_blank" rel="noopener noreferrer">我爱小迪z</a>（EHS 电混系统拆解）、<a href="https://www.bilibili.com/video/BV1nB4y1W7Ma" target="_blank" rel="noopener noreferrer">嘿电HIEV</a>（CTB 技术深度解读）、<a href="https://www.bilibili.com/video/BV1fs4y147bn" target="_blank" rel="noopener noreferrer">电动知士</a>（易四方四电机硬核解读）、<a href="https://www.bilibili.com/video/BV1xnJe6xEP2" target="_blank" rel="noopener noreferrer">POVDrive</a>（云辇 A 腾势 Z9S 试驾）、<a href="https://www.bilibili.com/video/BV1nacHesExK" target="_blank" rel="noopener noreferrer">向北不断电</a>（汉 L 580 kW）。特别感谢各位 UP 主对知识的公开分享。</p>
+    </div>
+  </section>
+
+  <details class="srcfold" id="source">
+    <summary><span class="no">13</span><h2>口径与来源</h2><span class="hint">点击展开</span></summary>
+    <div class="panel">
+      <p><b>e平台 3.0 与 3.0 Evo：</b><a href="https://chejiahao.m.autohome.com.cn/info/12196436" target="_blank" rel="noopener noreferrer">比亚迪 e平台 3.0 分享沙龙（汽车之家车家号）</a>（八合一、CTB、BYD OS、「历时 5 年耗资百亿」）、<a href="https://cdn.gdkjb.com/epaper/kejibao/20240830/11%20%E4%B8%93%E9%A2%98%E6%8A%A5%E9%81%93.pdf" target="_blank" rel="noopener noreferrer">科技日报 · e平台 3.0 Evo 专题</a>（五大技术集群、十二合一、23000 rpm、25g 碰撞加速度）。</p>
+      <p><b>超级 e平台与兆瓦闪充：</b><a href="https://www.byd.com/cn/news/2025/detail567" target="_blank" rel="noopener noreferrer">比亚迪官网 · 超级 e平台发布</a>（全域千伏架构、闪充电池 1000A/10C、3 万转电机、汉 L/唐 L）、<a href="https://www.byd.com/cn/news/2025/detail569" target="_blank" rel="noopener noreferrer">比亚迪官网 · 1500V SiC 芯片</a>（全球首款批量装车）、<a href="https://bydauto.com.cn/en/about-byd" target="_blank" rel="noopener noreferrer">比亚迪汽车官网 About</a>（20000 座闪充站规划、DM-i/DM-p 官方口径、1650 万累销）。</p>
+      <p><b>第五代 DM：</b><a href="https://www.chinanews.com.cn/cj/2024/05-29/10225104.shtml" target="_blank" rel="noopener noreferrer">中国新闻网 · 第五代 DM 发布</a>（三大架构、46.06% 热效率、亏电 2.9L、综合续航 2100 km、秦 L/海豹 06）。</p>
+      <p><b>璇玑架构与整车智能：</b><a href="https://www.cnr.cn/2013qcpd/hy/20240123/t20240123_526567961.shtml" target="_blank" rel="noopener noreferrer">央广网 · 2024 梦想日</a>（一脑两端三网四链、璇玑 AI 大模型）、<a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11822714" target="_blank" rel="noopener noreferrer">比亚迪投资者关系活动记录表</a>（璇玑官方定义、易四方泊车）。</p>
+      <p><b>天神之眼 A/B/C：</b><a href="https://www.byd.com/za/news-list/byd-dipilot-intelligent-driving-assistance" target="_blank" rel="noopener noreferrer">比亚迪官网 · DiPilot 发布</a>（DiPilot 600/300/100 官方口径、440 万 L2 数据底座）、<a href="https://www.xfrb.com.cn/content/202502/20/c565999.html" target="_blank" rel="noopener noreferrer">消费日报网</a>（A/B/C 中文分级、全民智驾三大底气）、<a href="https://news.qq.com/rain/a/20250211A0293O00" target="_blank" rel="noopener noreferrer">每日经济新闻</a>（21 款智驾版、6.98 万海鸥、加配不加价）、<a href="https://chejiahao.m.autohome.com.cn/info/25587342" target="_blank" rel="noopener noreferrer">汽车之家车家号 · 敢为发布会</a>（城市领航兜底、璇玑 A3、天神之眼 5.0）。</p>
+      <p><b>智驾自研辟谣：</b><a href="https://news.qq.com/rain/a/20261105A0CXS600" target="_blank" rel="noopener noreferrer">腾讯新闻 · 2026-11-05 比亚迪官方辟谣</a>（「切换地平线整套方案」不实、坚持全栈自研、C 方案双线搭载英伟达与地平线芯片）。</p>
+      <p><b>易四方 / 云辇 / CTB / DMO：</b><a href="https://www.byd.com/mg/content/byd-site/zh-mo/about-byd" target="_blank" rel="noopener noreferrer">比亚迪官网「关于比亚迪」</a>（e⁴平台官方定义、DMO 非承载 + CTC、云辇系统架构、CTB 40500 Nm/°）、<a href="https://www.cet.com.cn/wzsy/cjcj/10654478.shtml" target="_blank" rel="noopener noreferrer">中国经济新闻网 · 仰望鼎曜首发</a>（全主动云辇、璇玑 A3 首搭、CLTC 1000 km）。</p>
+      <p><b>车身侧影：</b><a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo #97247 家用三厢车侧影</a>（SVG Repo License，免费商用可改），按比例重绘，不对应具体车型，与吉利独立页、大众独立页、丰田独立页、奔驰独立页、六家总览页同一套视觉语言。</p>
+      <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见视频区引用声明。</p>
+      <p><b>规划口径：</b>闪充站数量、L3/L4 落地节奏、鼎曜参数细节均为规划或公开报道口径，不与已量产内容混写；如与官方最新发布冲突，以官方为准。</p>
+    </div>
+  </details>
+</main>
+
+<footer>比亚迪汽车架构平台 · 垂直整合与技术鱼池 · v1.0 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 六家车企总览</a>　·　<a href="/mercedes-architecture/">奔驰页 →</a>　·　<a href="/toyota-architecture/">丰田页 →</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
+<script>
+(function(){
+  var CARPTS=[[1.075,1.007],[1.073,1.008],[1.064,1.015],[1.048,1.026],[1.024,1.041],[0.995,1.06],[0.959,1.083],[0.917,1.107],[0.871,1.134],[0.819,1.162],[0.764,1.191],[0.704,1.221],[0.641,1.25],[0.576,1.278],[0.507,1.304],[0.437,1.329],[0.364,1.351],[0.291,1.37],[0.239,1.381],[0.154,1.394],[0.059,1.404],[-0.041,1.412],[-0.147,1.417],[-0.257,1.42],[-0.368,1.42],[-0.479,1.419],[-0.589,1.417],[-0.696,1.413],[-0.799,1.408],[-0.895,1.402],[-0.983,1.396],[-1.061,1.389],[-1.128,1.383],[-1.182,1.376],[-1.222,1.37],[-1.246,1.365],[-1.287,1.354],[-1.336,1.34],[-1.39,1.324],[-1.448,1.304],[-1.509,1.284],[-1.572,1.262],[-1.634,1.239],[-1.696,1.216],[-1.756,1.194],[-1.812,1.173],[-1.862,1.154],[-1.907,1.137],[-1.944,1.123],[-1.972,1.112],[-1.99,1.105],[-1.996,1.102],[-1.998,1.103],[-2.011,1.104],[-2.033,1.107],[-2.062,1.11],[-2.098,1.113],[-2.138,1.115],[-2.182,1.117],[-2.228,1.118],[-2.273,1.117],[-2.318,1.113],[-2.36,1.108],[-2.398,1.099],[-2.43,1.087],[-2.455,1.072],[-2.471,1.052],[-2.477,1.028],[-2.472,0.998],[-2.465,0.978],[-2.457,0.951],[-2.452,0.928],[-2.45,0.908],[-2.45,0.891],[-2.453,0.875],[-2.457,0.861],[-2.463,0.848],[-2.47,0.836],[-2.478,0.822],[-2.487,0.808],[-2.496,0.792],[-2.506,0.774],[-2.515,0.753],[-2.524,0.729],[-2.533,0.701],[-2.54,0.668],[-2.544,0.645],[-2.547,0.612],[-2.547,0.581],[-2.545,0.552],[-2.541,0.525],[-2.535,0.5],[-2.527,0.478],[-2.519,0.457],[-2.51,0.438],[-2.501,0.422],[-2.492,0.408],[-2.483,0.396],[-2.475,0.386],[-2.468,0.378],[-2.463,0.372],[-2.459,0.369],[-2.458,0.368],[-2.342,0.311],[-2.315,0.31],[-2.29,0.31],[-2.265,0.31],[-2.24,0.31],[-2.216,0.309],[-2.192,0.309],[-2.168,0.308],[-2.146,0.307],[-2.123,0.306],[-2.101,0.305],[-2.079,0.304],[-2.058,0.303],[-2.038,0.302],[-2.017,0.301],[-1.998,0.299],[-1.978,0.298],[-1.965,0.297],[-1.966,0.298],[-1.966,0.299],[-1.966,0.301],[-1.966,0.302],[-1.966,0.303],[-1.966,0.304],[-1.966,0.305],[-1.966,0.307],[-1.966,0.308],[-1.966,0.309],[-1.966,0.31],[-1.966,0.312],[-1.967,0.313],[-1.967,0.314],[-1.967,0.315],[-1.967,0.316],[-1.967,0.317],[-1.965,0.355],[-1.958,0.392],[-1.948,0.428],[-1.934,0.463],[-1.917,0.495],[-1.896,0.527],[-1.872,0.556],[-1.845,0.583],[-1.816,0.608],[-1.784,0.63],[-1.749,0.65],[-1.713,0.667],[-1.674,0.681],[-1.634,0.692],[-1.592,0.7],[-1.549,0.704],[-1.52,0.705],[-1.476,0.703],[-1.433,0.698],[-1.392,0.689],[-1.353,0.677],[-1.315,0.662],[-1.279,0.644],[-1.245,0.623],[-1.214,0.6],[-1.185,0.574],[-1.159,0.546],[-1.137,0.516],[-1.117,0.485],[-1.101,0.451],[-1.088,0.416],[-1.079,0.38],[-1.074,0.343],[-1.073,0.317],[-1.073,0.312],[-1.073,0.307],[-1.073,0.302],[-1.074,0.297],[-1.074,0.292],[-1.075,0.287],[-1.075,0.282],[-1.076,0.277],[-1.076,0.272],[-1.077,0.267],[-1.078,0.262],[-1.079,0.257],[-1.08,0.252],[-1.081,0.247],[-1.082,0.242],[-1.083,0.237],[1.084,0.234],[1.083,0.237],[1.082,0.242],[1.081,0.247],[1.08,0.252],[1.079,0.257],[1.078,0.262],[1.077,0.267],[1.077,0.272],[1.076,0.277],[1.075,0.282],[1.075,0.287],[1.075,0.292],[1.074,0.297],[1.074,0.302],[1.074,0.307],[1.074,0.312],[1.074,0.317],[1.074,0.343],[1.079,0.38],[1.088,0.416],[1.101,0.451],[1.117,0.485],[1.137,0.516],[1.16,0.546],[1.186,0.574],[1.214,0.6],[1.246,0.623],[1.279,0.644],[1.315,0.662],[1.353,0.677],[1.393,0.689],[1.434,0.698],[1.476,0.703],[1.52,0.705],[1.55,0.704],[1.593,0.7],[1.634,0.692],[1.675,0.681],[1.713,0.667],[1.75,0.65],[1.784,0.63],[1.816,0.608],[1.846,0.583],[1.872,0.556],[1.896,0.527],[1.917,0.495],[1.935,0.463],[1.949,0.428],[1.959,0.392],[1.965,0.355],[1.967,0.317],[1.967,0.314],[1.967,0.309],[1.967,0.304],[1.967,0.298],[1.966,0.293],[1.966,0.288],[1.965,0.283],[1.965,0.278],[1.964,0.273],[1.963,0.268],[1.963,0.263],[1.962,0.258],[1.961,0.253],[1.96,0.249],[1.959,0.244],[1.958,0.239],[1.957,0.234],[2.279,0.237],[2.287,0.246],[2.295,0.254],[2.304,0.26],[2.313,0.266],[2.323,0.271],[2.332,0.276],[2.342,0.279],[2.351,0.282],[2.36,0.285],[2.368,0.287],[2.376,0.288],[2.382,0.289],[2.388,0.29],[2.392,0.29],[2.395,0.29],[2.397,0.29],[2.402,0.294],[2.416,0.306],[2.428,0.321],[2.438,0.339],[2.448,0.358],[2.455,0.379],[2.462,0.401],[2.467,0.424],[2.471,0.447],[2.474,0.47],[2.477,0.493],[2.478,0.514],[2.479,0.534],[2.48,0.553],[2.48,0.569],[2.48,0.583],[2.479,0.594],[2.479,0.6],[2.476,0.609],[2.471,0.619],[2.465,0.629],[2.457,0.641],[2.448,0.653],[2.439,0.664],[2.428,0.676],[2.418,0.688],[2.407,0.699],[2.397,0.709],[2.387,0.719],[2.379,0.727],[2.371,0.734],[2.365,0.74],[2.361,0.744],[2.359,0.745],[2.34,0.755],[2.274,0.784],[2.197,0.811],[2.11,0.837],[2.015,0.86],[1.915,0.883],[1.812,0.903],[1.707,0.922],[1.604,0.939],[1.504,0.954],[1.409,0.967],[1.322,0.979],[1.245,0.988],[1.18,0.996],[1.128,1.002],[1.093,1.005],[1.076,1.007]];
+  var f=function(n){return Math.round(n*10)/10;};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  /* ===== 03 电压演进静态图 ===== */
+  (function(){
+    var v=document.getElementById('evoltView');
+    if(!v) return;
+    var s='<svg viewBox="0 0 920 300" role="img" aria-label="比亚迪 e平台电压与集成度演进：e1.0 e2.0 e3.0 Evo 超级e">';
+    s+='<rect x="0" y="0" width="920" height="300" fill="#f7faf8"/>';
+    var steps=[
+      ['e平台 1.0','早期','三电集成起步<br>e6 综合续航约 300 km','#eef3f1','#7d8f86',92],
+      ['e平台 2.0','垂直整合 2.0','宋EV/唐EV 时代<br>自研三电体系成型','#eef3f1','#7d8f86',106],
+      ['e平台 3.0','2021 · 400V 级','八合一电驱 + CTB<br>域控 EEA + BYD OS','#e1f5ee','#007d7b',124],
+      ['e平台 3.0 Evo','2024 · 800V','十二合一 + 23000 rpm<br>五大技术集群 + iTAC','#e1f5ee','#007d7b',152],
+      ['超级 e平台','2025 · 1000V 全域千伏','闪充电池 1000A/10C<br>3万转电机 + 1500V SiC','#fdf3e7','#c98d3f',188]
+    ];
+    steps.forEach(function(d,i){
+      var x=22+i*180,w=168,h=d[5],y=252-h;
+      s+='<rect x="'+x+'" y="'+f(y)+'" width="'+w+'" height="'+h+'" rx="9" fill="'+d[3]+'" stroke="'+d[4]+'" stroke-width="1.2"/>';
+      s+='<text x="'+(x+w/2)+'" y="'+f(y+24)+'" font-size="13.5" font-weight="600" text-anchor="middle" fill="'+d[4]+'">'+d[0]+'</text>';
+      s+='<text x="'+(x+w/2)+'" y="'+f(y+42)+'" font-size="10.5" text-anchor="middle" fill="'+d[4]+'">'+d[1]+'</text>';
+      var lines=d[2].split('<br>');
+      lines.forEach(function(ln,j){
+        s+='<text x="'+(x+w/2)+'" y="'+f(y+62+j*17)+'" font-size="10" text-anchor="middle" fill="#42564e">'+esc(ln)+'</text>';
+      });
+      if(i>0){
+        s+='<path d="M'+(x-12)+' 250 L'+(x-2)+' 250" stroke="'+d[4]+'" stroke-width="1.4" marker-end="url(#arw'+i+')"/>';
+        s+='<defs><marker id="arw'+i+'" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+d[4]+'"/></marker></defs>';
+      }
+    });
+    s+='<text x="460" y="282" font-size="11.5" text-anchor="middle" fill="#647770">电压台阶：400V 级 → 800V → 1000V 全域千伏；集成度八合一 → 十二合一；充电 10C → 兆瓦闪充</text>';
+    s+='</svg>';
+    v.innerHTML=s;
+  })();
+
+  /* ===== 05 DM-i 能量流实验台 ===== */
+  var MP=[
+    {n:'EV 纯电',tag:'电池直驱 · 发动机停机',
+     meta:'<b>能量流：</b>刀片电池 → EHS 驱动电机 → 车轮。发动机停机、离合器断开，市区低速与拥堵路况的主模式。',
+     vars:'<em>刀片电池放电</em>；<em>EHS 驱动电机</em>全权驱动；发动机与直驱挡均不参与——这就是「以电为主」的底色。'},
+    {n:'串联',tag:'发动机发电 · 电机驱动',
+     meta:'<b>能量流：</b>发动机 → EHS 发电机 → 电池/驱动电机 → 车轮。发动机不直连车轮，只工作在高效发电区间。',
+     vars:'<em>发动机高效发电</em>；<em>电池充放缓冲</em>削峰填谷；轮端需求与发动机转速解耦——增程式同款思路，但 DM-i 保留了直驱挡。'},
+    {n:'并联',tag:'发动机 + 电机同时出力',
+     meta:'<b>能量流：</b>发动机与驱动电机同时向车轮输出。急加速、爬坡、高速超车时的功率叠加模式。',
+     vars:'<em>双动力源并联</em>；发动机进入高效区直接做功，电机补足瞬时功率缺口——E-CVT 调速保证平顺。'},
+    {n:'直驱',tag:'单挡直驱 · 发动机高效巡航',
+     meta:'<b>能量流：</b>发动机 → EHS 直驱挡 → 车轮；EHS 内发电机同步小功率发电给电池回血。高速巡航最经济。',
+     vars:'<em>1.5L 直驱挡结合</em>；<em>一边跑一边充电</em>；这是 DM-i 与增程式的本质区别——高速不经过两次能量转换。'}
+  ];
+  var mpCur=0;
+  var mpTabs=document.getElementById('mpTabs'),mpView=document.getElementById('mpView'),
+      mpMeta=document.getElementById('mpMeta'),mpVar=document.getElementById('mpVar'),
+      mpTitle=document.getElementById('mpTitle');
+  function mpBox(x1,y1,x2,y2,fill,stroke,label,dim){
+    var s='<rect x="'+f(x1)+'" y="'+f(y1)+'" width="'+f(x2-x1)+'" height="'+f(y2-y1)+'" rx="3" fill="'+fill+'" stroke="'+stroke+'" stroke-width="0.9"'+(dim?' opacity="0.35"':'')+'/>';
+    if(label) s+='<text x="'+f((x1+x2)/2)+'" y="'+f((y1+y2)/2+3)+'" font-size="9.5" text-anchor="middle" fill="#183e3b"'+(dim?' opacity="0.45"':'')+'>'+esc(label)+'</text>';
+    return s;
+  }
+  function mpArrow(x1,y1,x2,y2,color,dash,id,label){
+    var cy=Math.min(y1,y2)-22;
+    var s='<path d="M'+f(x1)+' '+f(y1)+' Q'+f((x1+x2)/2)+' '+f(cy)+' '+f(x2)+' '+f(y2)+'" fill="none" stroke="'+color+'" stroke-width="1.6"'+(dash?' stroke-dasharray="5 3"':'')+' marker-end="url(#'+id+')"/>';
+    if(label) s+='<text x="'+f((x1+x2)/2)+'" y="'+f(cy-5)+'" font-size="9" text-anchor="middle" fill="'+color+'">'+esc(label)+'</text>';
+    return s;
+  }
+  function mpDraw(){
+    var S=0.086,xF=162,yG=204,wb=2790,ln=4830,ht=1495;
+    var xR=xF+wb*S,wbp=xR-xF,non=Math.max(0,ln-wb),fo=non*0.42,ro=non*0.58;
+    var xN=xF-fo*S,xT=xR+ro*S;
+    var X0=-2.547,X1=2.48,WA=1.515,Y0=0.234,Y1=1.42;
+    var SY=(ht*S)/(Y1-Y0);
+    function mx(x){
+      if(x>=WA) return xN+(X1-x)/(X1-WA)*(xF-xN);
+      if(x<=-WA) return xR+(-WA-x)/(-WA-X0)*(xT-xR);
+      return xF+(WA-x)/(2*WA)*(xR-xF);
+    }
+    function my(y){return yG-(y-Y0)*SY;}
+    var body=CARPTS.map(function(p,i){return (i?'L':'M')+f(mx(p[0]))+' '+f(my(p[1]));}).join('')+'Z';
+    var cy=my(0.30),R=0.40*(xR-xF)/(2*WA),groundY=cy+R;
+    var engX=xF+34,engW=48,engY1=148,engY2=168;
+    var engOn=mpCur!==0;
+    var s='<svg viewBox="0 0 640 320" role="img" aria-label="DM-i 四种模式能量流示意，以秦 L DM-i 为参照">';
+    s+='<rect x="0" y="0" width="640" height="320" fill="#f7faf8"/>';
+    s+='<defs>';
+    [['mB','#185fa5'],['mG','#5f5e5a'],['mA','#854f0b']].forEach(function(mk){
+      s+='<marker id="'+mk[0]+'" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+mk[1]+'"/></marker>';
+    });
+    s+='</defs>';
+    s+='<line x1="34" y1="'+f(groundY)+'" x2="606" y2="'+f(groundY)+'" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<path d="'+body+'" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.5" stroke-linejoin="round"/>';
+    // 锁定基准
+    s+='<line x1="'+f(xF+14)+'" y1="207" x2="'+f(xR-14)+'" y2="207" stroke="#993c1d" stroke-width="1.4" stroke-dasharray="5 3"/>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="221" font-size="9.5" text-anchor="middle" fill="#993c1d">驾驶舱地板基准（锁定）</text>';
+    s+=mpBox(xN+8,180,xN+30,207,'#faece7','#993c1d','');
+    s+=mpBox(xT-30,180,xT-8,207,'#faece7','#993c1d','');
+    // 组件：发动机在前舱上方（轮顶之上），EHS/电池/油箱在两轮之间的地板带
+    s+=mpBox(engX,engY1,engX+engW,engY2,'#f1efe8','#5f5e5a','1.5L',!engOn);
+    var ehsX=xF+42,ehsW=52,bandY1=180,bandY2=200;
+    s+=mpBox(ehsX,bandY1,ehsX+ehsW,bandY2,'#e6f1fb','#185fa5','EHS');
+    var batX1=ehsX+ehsW+6,batX2=batX1+48;
+    s+=mpBox(batX1,bandY1,batX2,bandY2,'#e6f1fb','#185fa5','刀片电池');
+    var tankX1=batX2+6,tankX2=tankX1+36;
+    s+=mpBox(tankX1,bandY1,tankX2,bandY2,'#faeeda','#854f0b','油箱');
+    // 能量流箭头（按模式）
+    var ehsMid=ehsX+ehsW/2,batMid=(batX1+batX2)/2;
+    if(mpCur===0){
+      s+=mpArrow(batMid,bandY1,ehsMid+8,bandY1,'#185fa5',false,'mB','放电');
+      s+=mpArrow(ehsX,190,xF+8,194,'#185fa5',false,'mB','驱动');
+    }else if(mpCur===1){
+      s+=mpArrow(engX+engW-6,engY2,ehsMid-4,bandY1,'#5f5e5a',false,'mG','发电');
+      s+=mpArrow(ehsMid,bandY2,batMid,bandY2,'#185fa5',true,'mB','充电');
+      s+=mpArrow(ehsX,190,xF+8,194,'#185fa5',false,'mB','驱动');
+    }else if(mpCur===2){
+      s+=mpArrow(engX+engW-10,engY2,xF+10,192,'#5f5e5a',false,'mG','机械');
+      s+=mpArrow(ehsX,190,xF+6,194,'#185fa5',false,'mB','电机');
+    }else{
+      s+=mpArrow(engX+engW-10,engY2,xF+10,192,'#5f5e5a',false,'mG','直驱');
+      s+=mpArrow(ehsMid,bandY2,batMid,bandY2,'#854f0b',true,'mA','回血');
+    }
+    // 车轮
+    [xF,xR].forEach(function(cx){
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
+    });
+    // 锁定标记
+    [[xF+56,172],[xT-19,176]].forEach(function(p){
+      s+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="5" fill="#faece7" stroke="#993c1d" stroke-width="1.4"/>';
+    });
+    s+='<text x="'+f(xF+64)+'" y="166" font-size="9.5" fill="#993c1d">座椅点（锁定）</text>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="296" font-size="10.5" text-anchor="middle" fill="#647770">'+esc(MP[mpCur].n)+' · '+esc(MP[mpCur].tag)+'</text>';
+    s+='</svg>';
+    mpView.innerHTML=s;
+    mpTitle.textContent=MP[mpCur].n+' · '+MP[mpCur].tag;
+    mpMeta.innerHTML=MP[mpCur].meta;
+    mpVar.innerHTML=MP[mpCur].vars;
+  }
+  function mpRender(){
+    mpTabs.innerHTML=MP.map(function(d,i){return '<button type="button" class="lab-tab'+(i===mpCur?' on':'')+'" data-i="'+i+'">'+esc(d.n)+'</button>';}).join('');
+    mpTabs.querySelectorAll('.lab-tab').forEach(function(b){b.onclick=function(){mpCur=+b.dataset.i;mpRender();};});
+    mpDraw();
+  }
+  mpRender();
+
+  /* ===== 06 电压 × 平台矩阵 ===== */
+  var MROWS=['e平台 3.0','e平台 3.0 Evo','超级 e平台','第五代 DM','DMO','易四方 e⁴'];
+  var MCOLS=['电压','电驱与集成','首搭车型','承载品牌','全球首个级标记'];
+  var MDATA={
+    'e平台 3.0|电压':['info','400V 级','高压架构，八合一系统第一次把 400V 级平台做成走量标配。'],
+    'e平台 3.0|电驱与集成':['info','八合一电驱','驱动总成/电机控制器/PDU/DC-DC/OBC/VCU/BMS 八合一；配域控 EEA + BYD OS。'],
+    'e平台 3.0|首搭车型':['info','海豚（2021）','2021-08 上市；官方称「下一代电动车的摇篮」的量产起点。'],
+    'e平台 3.0|承载品牌':['info','王朝 / 海洋','王朝网与海洋网纯电走量主力，A~D 级覆盖。'],
+    'e平台 3.0|全球首个级标记':['yes','八合一','官方称全球首款量产八合一电动力总成。'],
+    'e平台 3.0 Evo|电压':['info','800V','e平台序列首次上 800V；充电 15 分钟补能 350 km（官方口径）。'],
+    'e平台 3.0 Evo|电驱与集成':['info','十二合一','在八合一基础上加升压/升流/自加热/能量管理智控等；23000 rpm 全球量产最高转速。'],
+    'e平台 3.0 Evo|首搭车型':['info','海狮 07 EV（2024）','2024-05-10 平台发布即上市； iTAC 智能扭矩控制上车。'],
+    'e平台 3.0 Evo|承载品牌':['info','海洋网','海狮系纯电 SUV 走量。'],
+    'e平台 3.0 Evo|全球首个级标记':['yes','碰撞侵入 ≤5 mm','内骨骼式 CTB：正面碰撞乘员舱侵入量缩减到 5 mm 内（行业平均约 50 mm 的 1/10）。'],
+    '超级 e平台|电压':['yes','1000V 全域千伏','全球首个量产乘用车全域千伏高压架构：电池/电机/电源/空调全部 1000V。'],
+    '超级 e平台|电驱与集成':['info','闪充三件套','闪充电池 1000A/10C + 3 万转电机 + 1500V SiC 芯片自研自产。'],
+    '超级 e平台|首搭车型':['info','汉 L / 唐 L（2025）','2025-03-17 发布即预售；单模块单电机 580 kW，最高车速超 300 km/h。'],
+    '超级 e平台|承载品牌':['info','王朝旗舰','汉 L / 唐 L 定位王朝旗舰，后续闪充车型陆续铺开。'],
+    '超级 e平台|全球首个级标记':['yes','兆瓦闪充 1 MW','充电功率 1000 kW、峰值 1 秒 2 公里、闪充 5 分钟畅行 400 km。'],
+    '第五代 DM|电压':['info','插混高压','插混专用高压系统；智电融合 EEA 支撑域控七合一。'],
+    '第五代 DM|电驱与集成':['info','域控七合一','插混动力域控七合一；VCU+双 MCU 三脑合一芯片，算力提升 146%。'],
+    '第五代 DM|首搭车型':['info','秦 L / 海豹 06（2024）','2024-05-28 发布即量产；9.98 万起。'],
+    '第五代 DM|承载品牌':['info','王朝 / 海洋','插混走量主力，B 级轿车双车战略。'],
+    '第五代 DM|全球首个级标记':['yes','46.06% / 2.9L','全球最高量产热效率 46.06%、亏电油耗 2.9L、综合续航 2100 km。'],
+    'DMO|电压':['info','高压混动','混动专用高压系统 + CTC 电池底盘一体化。'],
+    'DMO|电驱与集成':['info','非承载 + CTC','全新混动非承载式架构：电池融入大梁，越野工况电池保护优先。'],
+    'DMO|首搭车型':['info','豹 5（2023）','方程豹品牌首车；豹 8 跟进。'],
+    'DMO|承载品牌':['info','方程豹','硬派越野专属底座。'],
+    'DMO|全球首个级标记':['yes','混动越野平台','官方称全球首个以电为主的混动非承载越野平台。'],
+    '易四方 e⁴|电压':['info','纯电 / 混动通用','官方口径：四电机平台同时适用于纯电及混动平台。'],
+    '易四方 e⁴|电驱与集成':['info','四电机独立驱动','100% 自研，每轮独立扭矩毫秒级分配；感知/决策/执行三维度革新。'],
+    '易四方 e⁴|首搭车型':['info','仰望 U8（2023）','百万级新能源越野；U9、鼎曜跟进。'],
+    '易四方 e⁴|承载品牌':['info','仰望','超豪华品牌专属底座。'],
+    '易四方 e⁴|全球首个级标记':['yes','四轮独立执行','毫秒级独立扭矩分配解锁原地掉头、爆胎续行、应急浮水。']
+  };
+  var mxt=document.getElementById('mxTable'),mxd=document.getElementById('mxDetail');
+  function mxRender(){
+    var h='<thead><tr><th>技术底座</th>'+MCOLS.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+    MROWS.forEach(function(r){
+      h+='<tr><td>'+esc(r)+'</td>';
+      MCOLS.forEach(function(c){
+        var k=r+'|'+c,d=MDATA[k]||['no','—','公开资料中无节点。'];
+        h+='<td><div class="mxcell '+d[0]+'" data-k="'+esc(k)+'" role="button" tabindex="0" title="'+esc(d[2])+'">'+esc(d[1])+'</div></td>';
+      });
+      h+='</tr>';
+    });
+    h+='</tbody>';
+    mxt.innerHTML=h;
+    mxt.querySelectorAll('.mxcell').forEach(function(el){
+      var show=function(){
+        var k=el.dataset.k,d=MDATA[k],parts=k.split('|');
+        var tag=d[0]==='yes'?'<span class="tagcut">全球首个级</span>':'';
+        mxd.innerHTML='<h3>'+esc(parts[0])+' × '+esc(parts[1])+tag+'</h3><p>'+esc(d[2])+'</p>';
+      };
+      el.onclick=show;
+      el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}};
+    });
+    var first=mxt.querySelector('.mxcell.yes')||mxt.querySelector('.mxcell.info');
+    if(first) first.click();
+  }
+  mxRender();
+
+  /* ===== 07 易四方四电机静态图 ===== */
+  (function(){
+    var v=document.getElementById('e4View');
+    if(!v) return;
+    var s='<svg viewBox="0 0 920 250" role="img" aria-label="易四方四电机独立驱动俯视示意">';
+    s+='<rect x="0" y="0" width="920" height="250" fill="#f7faf8"/>';
+    s+='<rect x="330" y="38" width="260" height="174" rx="44" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.6"/>';
+    s+='<text x="460" y="112" font-size="13.5" font-weight="600" text-anchor="middle" fill="#183e3b">中央控制器</text>';
+    s+='<text x="460" y="132" font-size="10.5" text-anchor="middle" fill="#42564e">毫秒级四轮扭矩分配</text>';
+    s+='<text x="460" y="150" font-size="10.5" text-anchor="middle" fill="#42564e">感知 · 决策 · 执行</text>';
+    var wheels=[[352,60,'左前'],[568,60,'右前'],[352,192,'左后'],[568,192,'右后']];
+    wheels.forEach(function(w){
+      s+='<rect x="'+(w[0]-18)+'" y="'+(w[1]-13)+'" width="36" height="26" rx="6" fill="#26423f" stroke="#183e3b"/>';
+      s+='<rect x="'+(w[0]-26)+'" y="'+(w[1]-9)+'" width="14" height="18" rx="3" fill="#e6f1fb" stroke="#185fa5"/>';
+      s+='<text x="'+(w[0]-19)+'" y="'+(w[1]+30)+'" font-size="10" text-anchor="middle" fill="#185fa5">'+w[2]+'电机</text>';
+    });
+    [['M370 84 Q415 60 446 76','#185fa5'],['M550 84 Q505 60 474 76','#185fa5'],['M370 166 Q415 190 446 174','#185fa5'],['M550 166 Q505 190 474 174','#185fa5']].forEach(function(a){
+      s+='<path d="'+a[0]+'" fill="none" stroke="'+a[1]+'" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#e4m)"/>';
+    });
+    s+='<defs><marker id="e4m" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#185fa5"/></marker></defs>';
+    s+='<path d="M340 52 A230 230 0 0 1 340 198" fill="none" stroke="#993c1d" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#e4m2)"/>';
+    s+='<path d="M580 198 A230 230 0 0 1 580 52" fill="none" stroke="#993c1d" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#e4m2)"/>';
+    s+='<defs><marker id="e4m2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#993c1d"/></marker></defs>';
+    s+='<text x="290" y="128" font-size="11" text-anchor="middle" fill="#993c1d">原地掉头：</text>';
+    s+='<text x="290" y="144" font-size="11" text-anchor="middle" fill="#993c1d">左侧轮前进·右侧轮后退</text>';
+    s+='<text x="636" y="128" font-size="11" text-anchor="middle" fill="#42564e">爆胎续行：剩余三轮</text>';
+    s+='<text x="636" y="144" font-size="11" text-anchor="middle" fill="#42564e">毫秒级补偿扭矩</text>';
+    s+='<text x="460" y="236" font-size="11.5" text-anchor="middle" fill="#647770">e⁴平台官方口径：四电机 100% 自研 · 每轮独立控制 · 同时适用于纯电及混动平台（俯视教学示意）</text>';
+    s+='</svg>';
+    v.innerHTML=s;
+  })();
+
+  /* ===== 08 璇玑一脑两端三网四链静态图 ===== */
+  (function(){
+    var v=document.getElementById('xjView');
+    if(!v) return;
+    var s='<svg viewBox="0 0 920 250" role="img" aria-label="璇玑架构一脑两端三网四链示意">';
+    s+='<rect x="0" y="0" width="920" height="250" fill="#f7faf8"/>';
+    s+='<rect x="330" y="16" width="260" height="52" rx="10" fill="#f1e8f7" stroke="#7a4fb3" stroke-width="1.3"/>';
+    s+='<text x="460" y="38" font-size="14" font-weight="600" text-anchor="middle" fill="#7a4fb3">一脑 · 中央大脑</text>';
+    s+='<text x="460" y="56" font-size="10.5" text-anchor="middle" fill="#42564e">参与和主导一切感知、决策、执行</text>';
+    var ends=[['车端 AI','实时协同部署',350],['云端 AI','超算训练/迭代',510]];
+    ends.forEach(function(d){
+      s+='<rect x="'+d[2]+'" y="82" width="120" height="40" rx="9" fill="#fff" stroke="#7a4fb3" stroke-width="1.1"/>';
+      s+='<text x="'+(d[2]+60)+'" y="99" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7a4fb3">'+d[0]+'</text>';
+      s+='<text x="'+(d[2]+60)+'" y="114" font-size="9.5" text-anchor="middle" fill="#42564e">'+d[1]+'</text>';
+    });
+    s+='<text x="300" y="106" font-size="11" text-anchor="end" fill="#7a4fb3">两端</text>';
+    var nets=[['车联网',352],['5G 网',432],['卫星网',512]];
+    nets.forEach(function(d){
+      s+='<rect x="'+d[1]+'" y="134" width="70" height="34" rx="8" fill="#fff" stroke="#185fa5" stroke-width="1.1"/>';
+      s+='<text x="'+(d[1]+35)+'" y="155" font-size="11" text-anchor="middle" fill="#185fa5">'+d[0]+'</text>';
+    });
+    s+='<text x="300" y="155" font-size="11" text-anchor="end" fill="#185fa5">三网融合</text>';
+    var chains=[['传感链',330],['控制链',412],['数据链',494],['机械链',576]];
+    chains.forEach(function(d){
+      s+='<rect x="'+d[1]+'" y="180" width="72" height="34" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.1"/>';
+      s+='<text x="'+(d[1]+36)+'" y="201" font-size="11" text-anchor="middle" fill="#007d7b">'+d[0]+'</text>';
+    });
+    s+='<text x="300" y="201" font-size="11" text-anchor="end" fill="#007d7b">四链贯通</text>';
+    s+='<text x="760" y="106" font-size="11.5" fill="#42564e">璇玑 AI 大模型：</text>';
+    s+='<text x="760" y="124" font-size="11.5" fill="#42564e">双循环多模态</text>';
+    s+='<text x="760" y="142" font-size="11.5" fill="#42564e">覆盖整车 300+ 场景</text>';
+    s+='<text x="760" y="160" font-size="11.5" fill="#42564e">2025 升级 2.0</text>';
+    s+='<text x="760" y="178" font-size="11.5" fill="#42564e">+ 4nm 璇玑 A3</text>';
+    s+='<text x="460" y="234" font-size="11.5" text-anchor="middle" fill="#647770">官方定义「行业首个智电融合的智能化架构」——比亚迪唯一自称「架构」的命名（2024 梦想日发布）</text>';
+    s+='</svg>';
+    v.innerHTML=s;
+  })();
+
+  /* ===== 视频懒加载 ===== */
+  var sec=document.getElementById('adVidGrid_byd-architecture');
+  if(sec){
+    sec.querySelectorAll('.vgBox').forEach(function(box){
+      var load=function(){
+        if(box.dataset.loaded) return;
+        box.dataset.loaded='1';
+        var v=document.createElement('video');
+        v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+        v.controls=true;v.playsInline=true;v.preload='auto';
+        v.setAttribute('controlsList','nodownload noremoteplayback');
+        v.disablePictureInPicture=true;
+        v.addEventListener('contextmenu',function(e){e.preventDefault();});
+        box.innerHTML='';box.appendChild(v);box.style.cursor='default';
+        v.play().catch(function(){});
+      };
+      box.addEventListener('click',load);
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+    });
+  }
+})();
+</script>
+</body></html>
