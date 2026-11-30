@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>丰田汽车架构平台 · 多动力共线如何兑现 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/toyota-architecture/">
+<meta name="description" content="丰田的独特命题不是平台数量收敛，而是一套 TNGA 体系同时承载燃油、HEV、PHEV、BEV 与 FCEV。本页从名词与名实之辨讲起，沿 GA 平台族谱、多动力共线实验台、平台族×动力带矩阵、Arene 第三轴、中国合资体系再整合，系统看懂丰田架构。">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .back{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.hl{color:var(--coral);font-weight:500}
+/* 00 名词速查 */
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--teal)}
+.term.plat{border-top-color:var(--blue)}
+.term.tech{border-top-color:var(--amber)}
+.term.sw{border-top-color:#7a4fb3}
+.term .abbr{font:600 15px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:.02em}
+.term .full{font-size:11px;color:var(--teal);margin:4px 0 6px;line-height:1.5}
+.term.plat .full{color:var(--blue)}
+.term.tech .full{color:var(--amber)}
+.term.sw .full{color:#7a4fb3}
+.term .desc{font-size:12px;color:var(--muted);line-height:1.65}
+.term .meta{font-size:10.5px;color:var(--dim);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.termgrp{font-size:12px;color:var(--dim);margin:16px 0 0;letter-spacing:.03em}
+/* 01 名实之辨 */
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.vc.ok{border-top:3px solid var(--teal)}
+.vc.plat{border-top:3px solid var(--blue)}
+.vc.sw{border-top:3px solid #7a4fb3}
+.vc .vt{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.vc p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.75}
+.vc .tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--tealbg);color:var(--teal);margin-top:7px}
+.vc.plat .tag{background:var(--bluebg);color:var(--blue)}
+.vc.sw .tag{background:#f1e8f7;color:#7a4fb3}
+/* 02 族谱卡片 */
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.fcard .ft{font:600 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue)}
+.fcard h4{font-size:13px;font-weight:500;margin:5px 0 8px}
+.fcard p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.7}
+.fcard .k{display:grid;grid-template-columns:66px 1fr;gap:6px;padding:4px 0;border-top:1px dashed var(--line);font-size:11.5px}
+.fcard .k b{color:var(--ink);font-weight:500}
+.fcard .k span{color:var(--muted)}
+/* 03 多动力共线实验台 */
+.lab-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.lab-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 14px;font-size:12.5px;line-height:1.6}
+.lab-tab:hover{border-color:var(--teal);color:var(--teal)}
+.lab-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px}
+.lab-view{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0}
+.lab-view svg{width:100%;height:auto;display:block}
+.lab-side{min-width:0}
+.lab-h{font-size:13px;font-weight:500;margin:0 0 7px;color:var(--ink)}
+.lab-meta{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.lab-meta b{color:var(--ink);font-weight:500}
+.fixrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.fixchip{font-size:11.5px;border:1px solid #e6c9be;background:var(--coralbg);color:var(--coral);border-radius:999px;padding:4px 11px}
+.fixchip b{font-weight:500}
+.varlist{font-size:11.5px;color:var(--muted);line-height:1.9}
+.varlist em{font-style:normal;color:var(--teal);font-weight:500}
+.lab-lg{font-size:11px;color:var(--dim);line-height:1.8;margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+.lab-lg em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+/* 04 动力带矩阵 */
+.mxwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:760px}
+table.mx th,table.mx td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+table.mx th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.mx th:first-child,table.mx td:first-child{text-align:left;white-space:nowrap;font-weight:500;background:var(--paper);color:var(--ink)}
+.mxcell{cursor:pointer;border-radius:6px;padding:5px 0;transition:.15s}
+.mxcell.yes{background:var(--tealbg);color:var(--teal)}
+.mxcell.part{background:var(--amberbg);color:var(--amber)}
+.mxcell.no{color:var(--dim)}
+.mxcell:hover{outline:2px solid var(--teal)}
+.mxdetail{margin-top:12px}
+/* 05 Arene 三轴 */
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.axis{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.axis .ax-t{font-size:13px;font-weight:500;color:var(--teal);margin-bottom:9px}
+.axis.hw .ax-t{color:var(--blue)}
+.axis.sw .ax-t{color:#7a4fb3}
+.axis .ax-row{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
+.axis .ax-row:first-of-type{border-top:0}
+.axis .ax-row b{color:var(--ink);font-weight:500}
+.axis .ax-row span{color:var(--muted)}
+.tline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.tlstep{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;border-top:3px solid var(--amber)}
+.tlstep.plan{border-top-color:#7a4fb3}
+.tlstep .y{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber)}
+.tlstep.plan .y{color:#7a4fb3}
+.tlstep h4{font-size:12.5px;font-weight:500;margin:4px 0 5px}
+.tlstep p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+/* 07 五大系统表 */
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+/* 08 产品矩阵 */
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.pcard .pt{font-size:14px;font-weight:500;color:var(--ink)}
+.pcard .pp{font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;margin:2px 0 9px}
+.pcard p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.7}
+/* 视频 */
+.adVidGrid{margin:18px auto 0;padding:17px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:var(--wide)}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink);margin-bottom:14px}
+.adVidGrid .vgSub{font-size:13px;font-weight:600;color:var(--teal);margin:20px 0 2px;padding-top:14px;border-top:1px dashed var(--line)}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer;max-width:720px}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0;max-width:720px}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.adVidGrid .vgCredit b{color:var(--teal)}
+.adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+/* 来源折叠 */
+details.srcfold{margin-top:34px}
+details.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0;scroll-margin-top:70px}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+details.srcfold>summary h2{font-size:20px;font-weight:500;margin:0;display:inline}
+details.srcfold>summary .hint{font-size:12.5px;color:var(--dim)}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold>summary:hover h2{color:var(--teal)}
+details.srcfold .panel{margin-top:12px}
+details.srcfold .panel p{font-size:12.5px;line-height:1.9}
+details.srcfold .panel a{text-decoration:none;border-bottom:1px solid #a9c9bf}
+footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+@media(max-width:980px){.terms,.fam,.prod,.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid{grid-template-columns:1fr}.tline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.terms,.fam,.prod,.axes,.verdict,.tline{grid-template-columns:1fr}.adVidGrid .vgRow{grid-template-columns:1fr}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#terms">名词</a>
+      <a href="#reality">名实之辨</a>
+      <a href="#family">平台族谱</a>
+      <a href="#multipower">共线实验台</a>
+      <a href="#matrix">动力带矩阵</a>
+      <a href="#arene">Arene 三轴</a>
+      <a href="#china">中国合资</a>
+      <a href="#systems">五大系统</a>
+      <a href="#videos">视频</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">新能源汽车 · 丰田架构专题</div>
+    <h1>一套体系，<em>如何同时承载油、混、电、氢</em></h1>
+    <p class="sub">丰田的回答不是「平台越少越先进」，而是用 TNGA 这套结构改革，把开发、制造与供应链一起重做，让同一套底层约束包容燃油 / HEV / PHEV / BEV / FCEV。这一页先把缩写和名实讲清楚，再沿「平台族谱 → 多动力共线实验台 → 平台族×动力带矩阵 → Arene 第三轴 → 中国合资体系再整合」走一遍——看丰田用「宽度」对冲能源路线的不确定性。</p>
+    <a class="back" href="/auto-architecture-overview/">← 回到六家车企总览</a>
+  </section>
+
+  <section class="sec" id="terms">
+    <div class="sec-h"><span class="no">00</span><h2>先读懂这些缩写 · 权威全称与释义</h2><span class="hint">体系 · 平台 · 动力 · 软件</span></div>
+    <p class="lead">丰田的技术话术里，Architecture 既指全公司改革，也指具体底盘平台，还被用在软件平台上。先把三层作用域分开，后面才不会被「TNGA 架构 / TNGA-C 平台 / Arene 软件平台」绕晕。全称以丰田官方与工程资料为准；规划项目标注「规划」。</p>
+
+    <p class="termgrp">■ 体系 / 方法论（架构级）</p>
+    <div class="terms">
+      <div class="term"><div class="abbr">TNGA</div><div class="full">Toyota New Global Architecture ＝ 丰田新全球架构（中文曾译「丰巢概念」）</div><div class="desc">丰田官方定义为「结构性改革计划」，从车型基本架构起步，同时重做动力总成与底盘，并贯穿商品企划、研发、采购、生产与供应体系。作用域远超一个底盘平台。</div><div class="meta">2015 第四代 Prius 首发 · 覆盖 40+ 车型</div></div>
+      <div class="term"><div class="abbr">多路径</div><div class="full">Multi-Pathway ＝ 多条能源路线并行</div><div class="desc">丰田的产品与能源战略：同一时期提供 HEV、PHEV、BEV、FCEV 与燃油选项，按地区市场与能源结构选择，而不是押注单一路线。</div><div class="meta">TNGA 的核心设计约束</div></div>
+      <div class="term"><div class="abbr">DNGA</div><div class="full">Daihatsu New Global Architecture ＝ 大发新全球架构</div><div class="desc">大发面向 K-Car 与 A0 级车的架构族，含 Kei / A / B 三个分支，服务 Daihatsu 与部分丰田小型车；属于集团内 TNGA 主线之外的旁支。</div><div class="meta">集团小型车体系 · 旁支</div></div>
+      <div class="term"><div class="abbr">Woven by Toyota</div><div class="full">丰田旗下软件子公司（原 TRI-AD 演进）</div><div class="desc">负责 Arene 软件平台、高阶辅助驾驶与出行服务的研发组织，是「软件第三条轴」的公司载体。</div><div class="meta">软件组织 · Arene 开发方</div></div>
+    </div>
+
+    <p class="termgrp">■ 硬件平台（GA 族谱）</p>
+    <div class="terms">
+      <div class="term plat"><div class="abbr">GA-B</div><div class="full">TNGA-B ＝ A0/B 级横置前驱平台</div><div class="desc">取代老 B 平台，服务 Yaris、Yaris Cross、Aqua、雷克萨斯 LBX 等；轴距公开资料约 2430–2750 mm，三缸机型为主。</div><div class="meta">小型车 · 横置 FF/4WD</div></div>
+      <div class="term plat"><div class="abbr">GA-C</div><div class="full">TNGA-C ＝ C 级紧凑车横置平台</div><div class="desc">取代 MC / New MC 平台，服务卡罗拉/雷凌、C-HR/奕泽、雷克萨斯 UX、第五代 Prius；轴距公开资料约 2640–2850 mm。</div><div class="meta">紧凑级 · 横置 FF/4WD</div></div>
+      <div class="term plat"><div class="abbr">GA-K</div><div class="full">TNGA-K ＝ 中型/中大型横置平台</div><div class="desc">凯美瑞、RAV4、汉兰达、亚洲龙、雷克萨斯 ES 等主力车型所在平台；公开资料轴距约 2690–3060 mm，是丰田「一平台多车型」的典型。</div><div class="meta">主力走量 · 横置 FF/4WD</div></div>
+      <div class="term plat"><div class="abbr">GA-L</div><div class="full">TNGA-L ＝ 纵置后驱豪华平台</div><div class="desc">雷克萨斯 LS / LC、皇冠、第二代 Mirai 等后驱车型所在平台；中文资料另称 GA-N，官方稿更常用 GA-L / GA-F，本页按 GA-L 处理并保留脚注。</div><div class="meta">豪华后驱 · 纵置 FR</div></div>
+      <div class="term plat"><div class="abbr">GA-F</div><div class="full">TNGA-F ＝ 非承载式梯形车架平台</div><div class="desc">兰德酷路泽、Tundra、Hilux 等越野车与皮卡的分体车架平台；官方新闻稿明确称 Tundra 采用 TNGA-F ladder frame。</div><div class="meta">越野/皮卡 · Body-on-frame</div></div>
+      <div class="term plat"><div class="abbr">e-TNGA</div><div class="full">e-TNGA ＝ 丰田纯电专用平台（与斯巴鲁联合开发）</div><div class="desc">官方称「丰田首个 BEV 专用平台」，以 e-TNGA 理念构建；固定前轴电机位置、电池宽度与后轴电机位置，轴距/车宽/前后悬可变。首款量产车 bZ4X。</div><div class="meta">2022 量产 · 专用程度有争议</div></div>
+    </div>
+
+    <p class="termgrp">■ 动力 / 底盘技术</p>
+    <div class="terms">
+      <div class="term tech"><div class="abbr">THS</div><div class="full">Toyota Hybrid System ＝ 丰田混合动力系统</div><div class="desc">功率分流式油电混动，以行星齿轮组（动力分流装置）连接发动机、MG1 发电机与 MG2 驱动电机；不外接充电，是「多动力共线」的底层技术之一。</div><div class="meta">1997 起 · 已至第五代</div></div>
+      <div class="term tech"><div class="abbr">E-Four</div><div class="full">Electric Four-Wheel Drive ＝ 电驱四驱</div><div class="desc">以后轴电机实现电子四驱，前后驱动力可在 100:0 至 20:80 之间分配；RAV4、汉兰达等混动车型使用。</div><div class="meta">电四驱 · 非机械传动轴</div></div>
+      <div class="term tech"><div class="abbr">eAxle</div><div class="full">电驱桥 ＝ 电机 + 逆变器 + 减速器一体化总成</div><div class="desc">丰田官方称 bZ4X 首次采用 eAxle，把驱动核心高度集成，前后布置可组合出 FWD / AWD。</div><div class="meta">纯电/混动共用思路</div></div>
+      <div class="term tech"><div class="abbr">DIRECT4</div><div class="full">DIRECT4 ＝ 电子动态四驱系统</div><div class="desc">根据轮速、加速踏板与转向角，把前后轮驱动力在 0:100 与 100:0 之间精细分配；雷克萨斯 RZ 与下一代 BEV 的关键控制技术。</div><div class="meta">电四驱控制 · 雷克萨斯</div></div>
+      <div class="term tech"><div class="abbr">SBW</div><div class="full">Steer-by-Wire ＝ 线控转向</div><div class="desc">取消方向盘与车轮的机械连接，转向比可变、路面振动可过滤；雷克萨斯 RZ 采用 ±150° 异形方向盘，是丰田系量产线控转向代表。</div><div class="meta">量产 · 雷克萨斯 RZ</div></div>
+      <div class="term tech"><div class="abbr">ESU</div><div class="full">Electricity Supply Unit ＝ 电源供给单元</div><div class="desc">bZ4X 上首次采用，把充电与电能分配功能集成到一个单元；与平置电池、eAxle 一起构成 e-TNGA 的纯电布置。</div><div class="meta">bZ4X 首次采用</div></div>
+    </div>
+
+    <p class="termgrp">■ 电子电气 / 软件（第三条轴）</p>
+    <div class="terms">
+      <div class="term sw"><div class="abbr">Arene OS</div><div class="full">Arene OS ＝ 丰田软件定义汽车软件平台</div><div class="desc">由 Woven by Toyota 开发，官方三支柱为 TOOLS（开发/评价工具）、SDK（软件接入套件）与 UI（人-车-社会交互）；跑在电子平台之上，不等于硬件平台。</div><div class="meta">2025/2026 随 RAV4、ES 上车</div></div>
+      <div class="term sw"><div class="abbr">TSS 4.0</div><div class="full">Toyota Safety Sense 4.0 ＝ 丰田智行安全套件</div><div class="desc">新一代主动安全与辅助驾驶套件；全新 RAV4 是首款配备 TSS 4.0 的车型，其软件用 Arene 开发并支持 OTA。</div><div class="meta">辅助驾驶 · 随 RAV4 首发</div></div>
+    </div>
+    <div class="note"><b>口径纪律：</b>TNGA 全称虽含 Architecture，但丰田官方自己把它定义为「结构性改革计划」；GA-B/C/K/L/F 与 e-TNGA 是具体硬件平台；Arene 是软件平台。规划内容（Arene 2030 目标、伙伴开放）与已量产内容分开写；GA-N 为中文资料叫法，官方稿更常用 GA-L / GA-F。</div>
+  </section>
+
+  <section class="sec" id="reality">
+    <div class="sec-h"><span class="no">01</span><h2>名实之辨 · TNGA 配不配叫「架构」</h2><span class="hint">先定作用域，再给评价</span></div>
+    <p class="lead">随着调研深入，汽车业界的「架构 / 平台」越来越像灰色地带：同一家车企既把全公司改革叫 Architecture，又把底盘平台叫 Architecture，还把软件栈叫 Platform。我们不站队，先把作用域明确，再按 ISO 42010 的判据逐层评价。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>名称</th><th>官方作用域</th><th>按 ISO 42010 判定</th><th>本页口径</th></tr></thead>
+      <tbody>
+        <tr><td>TNGA</td><td>丰田官方：a program of structural innovation，从车型基本架构起步，重做动力总成与底盘，并贯穿开发体制、采购、生产与供应体系</td><td>规定「一群车如何组织硬件、软件与演化原则」，<b>够得上架构</b></td><td><b>正名：</b>架构级方法论，不只是底盘</td></tr>
+        <tr><td>GA-B / C / K / L / F</td><td>具体级别的车身/底盘硬点、尺寸带与动力布置</td><td>规定硬件共用与硬点，属于<b>平台</b></td><td>逐个认成平台，不跟着话术叫架构</td></tr>
+        <tr><td>e-TNGA</td><td>官方称 BEV-dedicated platform，与斯巴鲁联合开发，固定三处硬点</td><td>硬件平台；「专用程度」存在拆解争议</td><td>平台，另设专用之争说明</td></tr>
+        <tr><td>Arene OS</td><td>软件平台：工具链 + SDK + UI，作用于电子平台之上</td><td><b>软件架构 / 软件平台</b></td><td>与硬件平台分轴，不混为一谈</td></tr>
+        <tr><td>多路径动力</td><td>HEV/PHEV/BEV/FCEV 的能源路线组合与产品策略</td><td>不是架构，是架构必须满足的<b>约束与取舍</b></td><td>作为 TNGA 的设计约束来解释</td></tr>
+      </tbody>
+    </table></div>
+    <div class="verdict">
+      <div class="vc ok"><div class="vt">① TNGA 可以正名</div><p>丰田中国 2017 年官方稿：TNGA「从管理体制到资源整合，从商品企划到设计研发，从零部件供应体系到生产制造等全方面升级」。这不是一张底盘图纸，而是一套组织原则。</p><span class="tag">架构级</span></div>
+      <div class="vc plat"><div class="vt">② GA-x 仍是平台</div><p>GA-B/C/K/L/F 规定的是具体级别的硬点、尺寸带与布置，正是我们用来判定「平台」的标准。叫 TNGA-C 架构是话术，叫 GA-C 平台是工程。</p><span class="tag">平台级</span></div>
+      <div class="vc sw"><div class="vt">③ 作用域之争</div><p>ISO 42010 说「每个系统都有架构」，平台也有「平台的架构」。所以问题不是有没有架构，而是谁在规定什么：规定一辆车怎么共用硬件是平台；规定一群车怎么组织硬件、软件与生态是架构。</p><span class="tag">分层看</span></div>
+    </div>
+    <div class="note"><b>一句话：</b>吉利的「五大架构」要降级看，丰田的 TNGA 反而可以正名；但 GA-x 仍要逐个认成平台。这一结论与<a href="/geely-architecture/#reality">吉利页名实之辨</a>使用同一把尺子，只是结论相反。</div>
+  </section>
+
+  <section class="sec" id="family">
+    <div class="sec-h"><span class="no">02</span><h2>平台族谱与带宽 · 五个 GA 加一个 e-TNGA</h2><span class="hint">按尺寸带与驱动形式分类</span></div>
+    <p class="lead">丰田没有把平台收成一条，而是按尺寸与驱动布置分族：横置小车 GA-B、紧凑 GA-C、中型 GA-K、纵置后驱 GA-L、非承载 GA-F，再加纯电 e-TNGA。每族都不是单一车型，而是一段可伸缩的带宽。</p>
+    <div class="fam">
+      <div class="fcard"><div class="ft">GA-B</div><h4>A0/B 级 · 横置前驱</h4><p>取代老 B 平台，服务 Yaris / Yaris Cross / Aqua / LBX。</p><div class="k"><b>轴距</b><span>约 2430–2750 mm（公开资料归纳）</span></div><div class="k"><b>动力</b><span>燃油 / HEV；GR Yaris 后悬借 GA-C</span></div><div class="k"><b>布局</b><span>横置 FF / 4WD</span></div></div>
+      <div class="fcard"><div class="ft">GA-C</div><h4>C 级 · 紧凑车主力</h4><p>卡罗拉/雷凌、C-HR/奕泽、UX、第五代 Prius。</p><div class="k"><b>轴距</b><span>约 2640–2850 mm</span></div><div class="k"><b>动力</b><span>燃油 / HEV / PHEV</span></div><div class="k"><b>布局</b><span>横置 FF / 4WD</span></div></div>
+      <div class="fcard"><div class="ft">GA-K</div><h4>中型/中大型 · 走量核心</h4><p>凯美瑞、RAV4、汉兰达、亚洲龙、雷克萨斯 ES。</p><div class="k"><b>轴距</b><span>约 2690–3060 mm</span></div><div class="k"><b>动力</b><span>燃油 / HEV / PHEV</span></div><div class="k"><b>布局</b><span>横置 FF / 4WD</span></div></div>
+      <div class="fcard"><div class="ft">GA-L</div><h4>纵置后驱 · 豪华旗舰</h4><p>雷克萨斯 LS / LC、皇冠、第二代 Mirai（FCEV）。</p><div class="k"><b>轴距</b><span>约 2850–3125 mm</span></div><div class="k"><b>动力</b><span>燃油 / HEV / FCEV</span></div><div class="k"><b>布局</b><span>纵置 FR / AWD</span></div></div>
+      <div class="fcard"><div class="ft">GA-F</div><h4>非承载 · 越野与皮卡</h4><p>兰德酷路泽、Tundra、Hilux；官方称 TNGA-F ladder frame。</p><div class="k"><b>结构</b><span>梯形车架（Body-on-frame）</span></div><div class="k"><b>动力</b><span>燃油 / HEV</span></div><div class="k"><b>取向</b><span>刚性、拖拽与越野</span></div></div>
+      <div class="fcard"><div class="ft">e-TNGA</div><h4>纯电专用 · 与斯巴鲁联合</h4><p>bZ4X / bZ3、雷克萨斯 RZ、斯巴鲁 Solterra 等。</p><div class="k"><b>固定</b><span>前电机位置 / 电池宽度 / 后电机位置</span></div><div class="k"><b>可变</b><span>轴距、车宽、前后悬、电池模组数量</span></div><div class="k"><b>布局</b><span>平置电池 + 前后 eAxle</span></div></div>
+    </div>
+    <div class="note"><b>脚注：</b>中文资料常另列 <b>GA-N</b>（皇冠 / Mirai），但丰田官方新闻稿与多数资料把这两款归入 GA-L；本页按 GA-L 处理，不把 GA-N 当独立主平台。DNGA 属大发小型车体系，是集团旁支，不在本图主序列。</div>
+  </section>
+
+  <section class="sec" id="multipower">
+    <div class="sec-h"><span class="no">03</span><h2>核心互动 A · 多动力共线实验台</h2><span class="hint">切动力，看底盘里什么变</span></div>
+    <p class="lead">丰田最值得可视化的不是「平台有几个」，而是<span class="hl">换动力总成时，哪些骨架不动、哪些部件重排</span>。点四种动力：HEV、PHEV、BEV、FCEV——红色圆点是锁定的驾驶舱基准与碰撞骨架，其余下车体部件随动力切换。</p>
+    <div class="lab" id="mpLab">
+      <div class="lab-tabs" id="mpTabs"></div>
+      <div class="lab-grid">
+        <div><div class="lab-view" id="mpView"></div></div>
+        <div class="lab-side">
+          <h3 class="lab-h" id="mpTitle">HEV 双擎 · 燃油 + 电机</h3>
+          <p class="lab-meta" id="mpMeta"></p>
+          <div class="fixrow"><span class="fixchip"><b>锁定</b> 驾驶舱地板基准</span><span class="fixchip"><b>锁定</b> 座椅安装点</span><span class="fixchip"><b>锁定</b> 前后碰撞吸能区</span></div>
+          <h3 class="lab-h" style="margin-top:12px">随动力变化的部件</h3>
+          <div class="varlist" id="mpVar"></div>
+          <div class="lab-lg"><em style="background:#993c1d"></em>锁定骨架（示意位置）　<em style="background:#185fa5"></em>电池 / 电驱　<em style="background:#854f0b"></em>油箱 / 排气　<em style="background:#5f5e5a"></em>发动机 / 燃料电池<br><b>口径：</b>部件位置为教学示意，非真实工程坐标；车身侧影取自 SVG Repo #97247 家用三厢车采样，按比例重绘，不对应具体车型。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="matrix">
+    <div class="sec-h"><span class="no">04</span><h2>核心互动 B · 平台族 × 动力带矩阵</h2><span class="hint">点格子看代表车型与口径</span></div>
+    <p class="lead">把平台族横排、动力形式竖排，丰田的「多动力共线」就变成一张可读的矩阵。<span class="hl">深色格＝有明确量产落点</span>，浅色格＝预留/争议，空白＝公开资料中无量产组合。点任意格看说明。</p>
+    <div class="mxwrap"><table class="mx" id="mxTable"></table></div>
+    <div class="panel mxdetail" id="mxDetail"></div>
+    <div class="note"><b>读法：</b>矩阵反映的是「公开量产落点」，不是物理可能性；空白格只说明没有找到量产车型，不代表架构上绝对不能实现。e-TNGA 一行按官方 BEV 专用口径，FCEV/PHEV/HEV 标为预留/争议（部分二手资料称其保留多动力空间）。</div>
+  </section>
+
+  <section class="sec" id="arene">
+    <div class="sec-h"><span class="no">05</span><h2>第三条轴 · Arene 软件平台</h2><span class="hint">终于上车，但节奏被重写</span></div>
+    <p class="lead">理解丰田近年处境的关键，是把三件事分开：<b>制造体系</b>（TNGA，怎么组织开发生产）、<b>硬件平台</b>（GA-x / e-TNGA，车怎么造）、<b>软件平台</b>（Arene，车怎么被控制）。前两条丰田做得早，第三条上车晚，而 2026 年才真正开始。</p>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">轴一 · 制造体系 + 硬件平台</div>
+        <div class="ax-row"><b>体系</b><span>TNGA：开发体制、动力总成、底盘、采购与生产一起改。</span></div>
+        <div class="ax-row"><b>平台</b><span>GA-B/C/K/L/F 按尺寸与布置分族；e-TNGA 服务纯电。</span></div>
+        <div class="ax-row"><b>结果</b><span>2015 起覆盖 40+ 车型；中国 2020 年 TNGA 车型销量占比约 80%。</span></div>
+      </div>
+      <div class="axis sw"><div class="ax-t">轴三 · 软件平台 Arene</div>
+        <div class="ax-row"><b>三支柱</b><span>TOOLS 开发/评价工具、SDK 第三方软件接入、UI 人车与社会交互。</span></div>
+        <div class="ax-row"><b>上车</b><span>全新 RAV4 是丰田首款搭载 Arene 的量产车；2026 款雷克萨斯 ES 是雷克萨斯首款。</span></div>
+        <div class="ax-row"><b>规划</b><span>2030 年 50 款车型、年装车 1000 万辆（投资者技术说明会，媒体转引）。</span></div>
+      </div>
+    </div>
+    <div class="tline">
+      <div class="tlstep"><div class="y">2023</div><h4>技术说明会</h4><p>官方公布 Arene OS 三支柱与三电、线控转向等下一代技术。</p></div>
+      <div class="tlstep"><div class="y">2025</div><h4>RAV4 首发</h4><p>全新 RAV4 搭载 Arene，官方称其为 SDV 旅程起点。</p></div>
+      <div class="tlstep"><div class="y">2026</div><h4>ES 跟进</h4><p>2026 款雷克萨斯 ES 成为品牌首款 Arene 车型。</p></div>
+      <div class="tlstep"><div class="y">2026-05</div><h4>LF-ZC 中止</h4><p>丰田向媒体确认中止下一代纯电轿车量产开发，资源转向 SUV。</p></div>
+      <div class="tlstep plan"><div class="y">2030 规划</div><h4>50 车型 / 1000 万辆</h4><p>计划全系 SDV 化；一体化压铸与全固态电池研发继续。</p></div>
+    </div>
+    <div class="note"><b>口径：</b>Arene 三支柱来自丰田 2023 技术说明会资料；2030 目标来自 2026-10 投资者技术说明会的媒体转引，标为规划；LF-ZC 中止为丰田对媒体确认，未见对应官方新闻稿。页面不把规划与已量产混写。</div>
+  </section>
+
+  <section class="sec" id="china">
+    <div class="sec-h"><span class="no">06</span><h2>中国合资体系再整合 · 不是另一套 VEGA</h2><span class="hint">2026 新增 · 丰田页独家增量</span></div>
+    <p class="lead">大众 VEGA 是「中国研发反哺全球」，丰田的中国增量则是另一条路：合资体系自己先合并同类项。2026-10-08 一汽、丰田、广汽签署三方战略联盟框架，两家合资公司将在研发、采购、生产、销售层面结盟。</p>
+    <div class="axes">
+      <div class="axis"><div class="ax-t">起点：TNGA 在中国落地早</div>
+        <div class="ax-row"><b>2017</b><span>第八代凯美瑞成为丰田在中国第一款 TNGA 车型。</span></div>
+        <div class="ax-row"><b>2020</b><span>丰田中国称在华 TNGA 车型销量已占整体约 80%。</span></div>
+        <div class="ax-row"><b>现地研发</b><span>2020 年广州车展首次亮相以中国现地研发部门为主体开发的 TNGA 车型。</span></div>
+      </div>
+      <div class="axis hw"><div class="ax-t">2026：合资体系再整合</div>
+        <div class="ax-row"><b>框架</b><span>一汽 / 丰田 / 广汽三方战略联盟，两家合资公司结盟。</span></div>
+        <div class="ax-row"><b>范围</b><span>研发、采购、生产、销售协同，加速电动化与智能化。</span></div>
+        <div class="ax-row"><b>差异</b><span>不是另起一套中国专属平台/架构，而是把既有合资体系并轨。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>来源：</b>丰田中国新闻稿（2017 凯美瑞、2020 广州车展）与丰田全球 2026-10-08 三方联盟公告。官方措辞为「促进合资公司间研发、采购、生产、销售等领域的协作」，此处按原文归纳，不扩展为未公布的产品规划。</div>
+  </section>
+
+  <section class="sec" id="systems">
+    <div class="sec-h"><span class="no">07</span><h2>五大系统 × 丰田 · 纵深表</h2><span class="hint">只看丰田这一列</span></div>
+    <p class="lead">总览页做的是六家横向对比，这里把丰田这一列抽出来做纵深：每个系统沿「燃油/HEV 主线 → 纯电 e-TNGA → 电子电气/软件」看它怎么变。想看和其他五家的对表，请回总览页。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>系统</th><th>燃油 / HEV 主线</th><th>纯电 e-TNGA 线</th><th>电子电气 / 软件</th></tr></thead>
+      <tbody>
+        <tr><td>动力</td><td>Dynamic Force 发动机 + THS 功率分流；第五代智能电混双擎；E-Four 电四驱</td><td>永磁同步 + 前后 eAxle；bZ4X 前驱 150 kW、四驱 160 kW；ESU 集成充电与配电</td><td>Arene 支持驾驶感与功能 OTA（规划扩展至车身/动力控制）</td></tr>
+        <tr><td>底盘</td><td>GA 族谱按尺寸与布置分族；GA-F 服务非承载越野与皮卡</td><td>固定前/后电机位置与电池宽度；平置电池降低重心；悬架件与 GA 族存在共件争议</td><td>SBW 线控转向在 RZ 量产；DIRECT4 做前后驱动力精细分配</td></tr>
+        <tr><td>车身</td><td>高强钢为主，GOA 高刚性车身；TNGA 时代重心降低、刚性提升</td><td>bZ4X 热成型钢用于关键框架；电池包与车身一体化布置；一体化压铸布局中</td><td>一体化压铸与全固态电池研发继续，LF-ZC 项目虽中止但技术线保留</td></tr>
+        <tr><td>电子电气</td><td>传统分布式 ECU 逐步域集中；千兆以太网公开口径</td><td>bZ4X 已支持 TSS 与多媒体 OTA</td><td>Arene OS + Woven by Toyota；RAV4 / ES 首发，2030 规划 50 车型</td></tr>
+        <tr><td>智能驾驶</td><td>TSS 3.0 / 4.0 辅助驾驶，多传感器融合</td><td>bZ4X 与斯巴鲁联合开发 X-MODE / Grip-Control</td><td>中国区合作（Momenta / 小马）推进 NOA；Arene 支持软件迭代</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>口径：</b>与总览页五大系统表同源，纵向补充官方口径；未公开参数写「未公开」或只给区间。完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="sec-h"><span class="no">08</span><h2>产品矩阵 · 车型是平台的产物</h2><span class="hint">按平台归属看代表车型</span></div>
+    <p class="lead">车型会换代、会停产，平台才是背后的骨架。按平台归属看一遍，就明白为什么卡罗拉和 RAV4 不是亲戚、凯美瑞和汉兰达却是、Mirai 与皇冠能同骨架。</p>
+    <div class="prod">
+      <div class="pcard"><div class="pt">GA-B</div><div class="pp">A0/B 级 · 横置 · 小型车</div><p>Yaris、Yaris Cross、Aqua、Sienta、Aygo X、雷克萨斯 LBX；GR Yaris 后悬借 GA-C。</p></div>
+      <div class="pcard"><div class="pt">GA-C</div><div class="pp">紧凑级 · 横置 · 全球车</div><p>卡罗拉/雷凌、C-HR/奕泽、Corolla Cross、雷克萨斯 UX、第四代与第五代 Prius。</p></div>
+      <div class="pcard"><div class="pt">GA-K</div><div class="pp">中型/中大型 · 横置 · 走量核心</div><p>第八代起凯美瑞、RAV4、汉兰达/威兰达、亚洲龙、雷克萨斯 ES；全新 RAV4 仍属此族。</p></div>
+      <div class="pcard"><div class="pt">GA-L</div><div class="pp">纵置后驱 · 豪华与氢能</div><p>雷克萨斯 LS / LC、皇冠、第二代 Mirai（FCEV）。中文资料常称 GA-N，本页按官方 GA-L 口径。</p></div>
+      <div class="pcard"><div class="pt">GA-F</div><div class="pp">非承载 · 越野与皮卡</div><p>兰德酷路泽、Tundra、Hilux、Sequoia；官方稿明确 Tundra 采用 TNGA-F ladder frame。</p></div>
+      <div class="pcard"><div class="pt">e-TNGA</div><div class="pp">纯电专用 · 丰田 × 斯巴鲁</div><p>bZ4X / bZ4X Touring、bZ3、雷克萨斯 RZ；斯巴鲁 Solterra、E-Outback、Uncharted 为联合开发对应车型。</p></div>
+    </div>
+    <div class="note"><b>文化坐标：</b>卡罗拉是「一款车卖遍全球」的样板，凯美瑞与 RAV4 说明同一平台能长出不同性格，Mirai 则说明 FCEV 也能纳入同一套后驱骨架。看懂平台，就看懂车型之间的血缘与边界。</div>
+  </section>
+
+  <section class="sec" id="videos">
+    <div class="sec-h"><span class="no">09</span><h2>视频 · 丰田专题的六种视角</h2><span class="hint">点击加载 · 一行三列</span></div>
+    <div class="adVidGrid" id="adVidGrid_toyota-architecture">
+      <div class="vgTitle">视频 · 六条丰田专属视角（点击加载）</div>
+      <div class="vgSub">复用 · 总览页已有的丰田专属两条</div>
+      <div class="vgRow">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b6-arch-3.mp4" data-poster="https://aegisdelve.com/videos/b6-arch-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b6-arch-3-poster.jpg" alt="视频封面：丰田的 TNGA 架构到底是个啥" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc">丰田 TNGA 到底是个啥——「架构」这个词在中国被普及的起点；对应本页「名实之辨」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b6-arch-6.mp4" data-poster="https://aegisdelve.com/videos/b6-arch-6-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b6-arch-6-poster.jpg" alt="视频封面：TNGA 与 MQB 到底差在哪" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc">TNGA 与 MQB 到底差在哪——两家架构观的正面对照，适合接在「名实之辨」之后看。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b11-1.mp4" data-poster="https://aegisdelve.com/videos/b11-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b11-1-poster.jpg" alt="视频封面：全网最详细的丰田 THS 混动讲解" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd1">丰田 THS 混动详细讲解——行星齿轮与功率分流，是「多动力共线」为什么靠混动打底的答案。</p>
+        </div>
+      </div>
+      <div class="vgSub">新下载 · 针对丰田页专门筛选</div>
+      <div class="vgRow">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b11-2.mp4" data-poster="https://aegisdelve.com/videos/b11-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b11-2-poster.jpg" alt="视频封面：丰田口中的双叉臂与 E 型连杆" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd2">丰田口中的「双叉臂」与 E 型连杆——用实物模型讲清悬架命名与结构，对应 e-TNGA 专用之争。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b11-3.mp4" data-poster="https://aegisdelve.com/videos/b11-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b11-3-poster.jpg" alt="视频封面：2026 款 RAV4 Arene 车机实机演示" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd3">2026 款 RAV4 的 Arene 车机实机演示——直接对应「第三条轴 · Arene 软件平台」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/b11-4.mp4" data-poster="https://aegisdelve.com/videos/b11-4-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/b11-4-poster.jpg" alt="视频封面：雷克萨斯 RZ 线控转向如何工作" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd4">雷克萨斯 RZ 线控转向如何工作——短片看 SBW 与机械转向的差异，补位软件定义底盘。</p>
+        </div>
+      </div>
+      <p class="vgCredit" id="vgCredit"><b>引用声明：</b>以上 6 条视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b><a href="https://www.bilibili.com/video/av679171288" target="_blank" rel="noopener noreferrer">白日梦实验室</a>（TNGA）、<a href="https://www.bilibili.com/video/av625641263" target="_blank" rel="noopener noreferrer">车经社</a>（TNGA vs MQB）、<a href="https://www.bilibili.com/video/BV1V64y1q7Zp" target="_blank" rel="noopener noreferrer">几何平方</a>（THS）、<a href="https://www.bilibili.com/video/BV1nz421z7tp" target="_blank" rel="noopener noreferrer">符文车手龙兄</a>（双叉臂/E 型连杆）、<a href="https://www.bilibili.com/video/BV1EXqZBXEXE" target="_blank" rel="noopener noreferrer">夜空的另一邊</a>（Arene 演示）、<a href="https://www.bilibili.com/video/BV1rA4y1S7jB" target="_blank" rel="noopener noreferrer">魔都宅急送</a>（RZ 线控转向）。特别感谢各位 UP 主对知识的公开分享。</p>
+    </div>
+  </section>
+
+  <details class="srcfold" id="source">
+    <summary><span class="no">10</span><h2>口径与来源</h2><span class="hint">点击展开</span></summary>
+    <div class="panel">
+      <p><b>TNGA 与平台族：</b><a href="https://global.toyota/en/mobility/tnga/" target="_blank" rel="noopener noreferrer">Toyota Global · TNGA 官方页</a>（a program of structural innovation、2015 Prius 起、40+ 车型、第二代 TNGA 平台）、<a href="http://toyota.com.cn/mediacenter/show.php?newsid=5038" target="_blank" rel="noopener noreferrer">丰田中国 2017 广州车展稿</a>（TNGA 全方面升级）、<a href="http://toyota.com.cn/mediacenter/show.php?newsid=5171" target="_blank" rel="noopener noreferrer">丰田中国 2020 广州车展稿</a>（在华 TNGA 销量约 80%、现地研发）。GA 轴距区间与车型归属参考公开平台资料，GA-N 为中文资料叫法，官方稿多用 GA-L / GA-F。</p>
+      <p><b>e-TNGA：</b><a href="https://global.toyota/en/newsroom/toyota/37135919.html" target="_blank" rel="noopener noreferrer">Toyota bZ4X 官方上市稿</a>（BEV-dedicated platform、eAxle、ESU、与斯巴鲁联合开发、X-MODE）；固定硬点与共件争议参考<a href="https://k.sina.com.cn/article_1548381445_5c4a6d0502700wol1.html" target="_blank" rel="noopener noreferrer">第三方底盘拆解（新浪转载）</a>，页面只引用可核验的结构事实，不照搬主观结论。</p>
+      <p><b>Arene 与软件：</b><a href="https://global.toyota/pages/news/images/2023/06/13/0500/intelligence_technology_en_2.pdf" target="_blank" rel="noopener noreferrer">Toyota Intelligence Technology 技术说明会 PDF</a>（Arene OS 三支柱）、<a href="https://global.toyota/en/newsroom/toyota/43740895.html" target="_blank" rel="noopener noreferrer">全新 RAV4 官方稿</a>（Arene SDV 起点、TSS 4.0）、2030 目标为<a href="https://finance.sina.com.cn/jjxw/2026-10-19/doc-inivtynp6200336.shtml" target="_blank" rel="noopener noreferrer">日经中文网转引</a>（规划口径），LF-ZC 中止为<a href="https://auto.youth.cn/xw/202606/t20260601_16691265.htm" target="_blank" rel="noopener noreferrer">丰田对媒体确认</a>。</p>
+      <p><b>中国合资：</b><a href="https://global.toyota/en/newsroom/corporate/44911427.html" target="_blank" rel="noopener noreferrer">一汽/丰田/广汽三方战略联盟框架公告</a>（2026-10-08）。</p>
+      <p><b>车身侧影：</b><a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo #97247 家用三厢车侧影</a>（SVG Repo License，免费商用可改），按比例重绘，不对应具体车型，与吉利独立页、大众独立页、六家总览页同一套视觉语言。</p>
+      <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见视频区引用声明。</p>
+      <p><b>规划口径：</b>Arene 2030 目标、伙伴开放、一体化压铸与全固态电池节奏均为规划或研发口径，不与已量产内容混写；如与官方最新发布冲突，以官方为准。</p>
+    </div>
+  </details>
+</main>
+
+<footer>丰田汽车架构平台 · 多动力共线如何兑现 · v1.0 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 六家车企总览</a>　·　<a href="/volkswagen-architecture/">大众页 →</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
+<script>
+(function(){
+  var CARPTS=[[1.075,1.007],[1.073,1.008],[1.064,1.015],[1.048,1.026],[1.024,1.041],[0.995,1.06],[0.959,1.083],[0.917,1.107],[0.871,1.134],[0.819,1.162],[0.764,1.191],[0.704,1.221],[0.641,1.25],[0.576,1.278],[0.507,1.304],[0.437,1.329],[0.364,1.351],[0.291,1.37],[0.239,1.381],[0.154,1.394],[0.059,1.404],[-0.041,1.412],[-0.147,1.417],[-0.257,1.42],[-0.368,1.42],[-0.479,1.419],[-0.589,1.417],[-0.696,1.413],[-0.799,1.408],[-0.895,1.402],[-0.983,1.396],[-1.061,1.389],[-1.128,1.383],[-1.182,1.376],[-1.222,1.37],[-1.246,1.365],[-1.287,1.354],[-1.336,1.34],[-1.39,1.324],[-1.448,1.304],[-1.509,1.284],[-1.572,1.262],[-1.634,1.239],[-1.696,1.216],[-1.756,1.194],[-1.812,1.173],[-1.862,1.154],[-1.907,1.137],[-1.944,1.123],[-1.972,1.112],[-1.99,1.105],[-1.996,1.102],[-1.998,1.103],[-2.011,1.104],[-2.033,1.107],[-2.062,1.11],[-2.098,1.113],[-2.138,1.115],[-2.182,1.117],[-2.228,1.118],[-2.273,1.117],[-2.318,1.113],[-2.36,1.108],[-2.398,1.099],[-2.43,1.087],[-2.455,1.072],[-2.471,1.052],[-2.477,1.028],[-2.472,0.998],[-2.465,0.978],[-2.457,0.951],[-2.452,0.928],[-2.45,0.908],[-2.45,0.891],[-2.453,0.875],[-2.457,0.861],[-2.463,0.848],[-2.47,0.836],[-2.478,0.822],[-2.487,0.808],[-2.496,0.792],[-2.506,0.774],[-2.515,0.753],[-2.524,0.729],[-2.533,0.701],[-2.54,0.668],[-2.544,0.645],[-2.547,0.612],[-2.547,0.581],[-2.545,0.552],[-2.541,0.525],[-2.535,0.5],[-2.527,0.478],[-2.519,0.457],[-2.51,0.438],[-2.501,0.422],[-2.492,0.408],[-2.483,0.396],[-2.475,0.386],[-2.468,0.378],[-2.463,0.372],[-2.459,0.369],[-2.458,0.368],[-2.342,0.311],[-2.315,0.31],[-2.29,0.31],[-2.265,0.31],[-2.24,0.31],[-2.216,0.309],[-2.192,0.309],[-2.168,0.308],[-2.146,0.307],[-2.123,0.306],[-2.101,0.305],[-2.079,0.304],[-2.058,0.303],[-2.038,0.302],[-2.017,0.301],[-1.998,0.299],[-1.978,0.298],[-1.965,0.297],[-1.966,0.298],[-1.966,0.299],[-1.966,0.301],[-1.966,0.302],[-1.966,0.303],[-1.966,0.304],[-1.966,0.305],[-1.966,0.307],[-1.966,0.308],[-1.966,0.309],[-1.966,0.31],[-1.966,0.312],[-1.967,0.313],[-1.967,0.314],[-1.967,0.315],[-1.967,0.316],[-1.967,0.317],[-1.965,0.355],[-1.958,0.392],[-1.948,0.428],[-1.934,0.463],[-1.917,0.495],[-1.896,0.527],[-1.872,0.556],[-1.845,0.583],[-1.816,0.608],[-1.784,0.63],[-1.749,0.65],[-1.713,0.667],[-1.674,0.681],[-1.634,0.692],[-1.592,0.7],[-1.549,0.704],[-1.52,0.705],[-1.476,0.703],[-1.433,0.698],[-1.392,0.689],[-1.353,0.677],[-1.315,0.662],[-1.279,0.644],[-1.245,0.623],[-1.214,0.6],[-1.185,0.574],[-1.159,0.546],[-1.137,0.516],[-1.117,0.485],[-1.101,0.451],[-1.088,0.416],[-1.079,0.38],[-1.074,0.343],[-1.073,0.317],[-1.073,0.312],[-1.073,0.307],[-1.073,0.302],[-1.074,0.297],[-1.074,0.292],[-1.075,0.287],[-1.075,0.282],[-1.076,0.277],[-1.076,0.272],[-1.077,0.267],[-1.078,0.262],[-1.079,0.257],[-1.08,0.252],[-1.081,0.247],[-1.082,0.242],[-1.083,0.237],[1.084,0.234],[1.083,0.237],[1.082,0.242],[1.081,0.247],[1.08,0.252],[1.079,0.257],[1.078,0.262],[1.077,0.267],[1.077,0.272],[1.076,0.277],[1.075,0.282],[1.075,0.287],[1.075,0.292],[1.074,0.297],[1.074,0.302],[1.074,0.307],[1.074,0.312],[1.074,0.317],[1.074,0.343],[1.079,0.38],[1.088,0.416],[1.101,0.451],[1.117,0.485],[1.137,0.516],[1.16,0.546],[1.186,0.574],[1.214,0.6],[1.246,0.623],[1.279,0.644],[1.315,0.662],[1.353,0.677],[1.393,0.689],[1.434,0.698],[1.476,0.703],[1.52,0.705],[1.55,0.704],[1.593,0.7],[1.634,0.692],[1.675,0.681],[1.713,0.667],[1.75,0.65],[1.784,0.63],[1.816,0.608],[1.846,0.583],[1.872,0.556],[1.896,0.527],[1.917,0.495],[1.935,0.463],[1.949,0.428],[1.959,0.392],[1.965,0.355],[1.967,0.317],[1.967,0.314],[1.967,0.309],[1.967,0.304],[1.967,0.298],[1.966,0.293],[1.966,0.288],[1.965,0.283],[1.965,0.278],[1.964,0.273],[1.963,0.268],[1.963,0.263],[1.962,0.258],[1.961,0.253],[1.96,0.249],[1.959,0.244],[1.958,0.239],[1.957,0.234],[2.279,0.237],[2.287,0.246],[2.295,0.254],[2.304,0.26],[2.313,0.266],[2.323,0.271],[2.332,0.276],[2.342,0.279],[2.351,0.282],[2.36,0.285],[2.368,0.287],[2.376,0.288],[2.382,0.289],[2.388,0.29],[2.392,0.29],[2.395,0.29],[2.397,0.29],[2.402,0.294],[2.416,0.306],[2.428,0.321],[2.438,0.339],[2.448,0.358],[2.455,0.379],[2.462,0.401],[2.467,0.424],[2.471,0.447],[2.474,0.47],[2.477,0.493],[2.478,0.514],[2.479,0.534],[2.48,0.553],[2.48,0.569],[2.48,0.583],[2.479,0.594],[2.479,0.6],[2.476,0.609],[2.471,0.619],[2.465,0.629],[2.457,0.641],[2.448,0.653],[2.439,0.664],[2.428,0.676],[2.418,0.688],[2.407,0.699],[2.397,0.709],[2.387,0.719],[2.379,0.727],[2.371,0.734],[2.365,0.74],[2.361,0.744],[2.359,0.745],[2.34,0.755],[2.274,0.784],[2.197,0.811],[2.11,0.837],[2.015,0.86],[1.915,0.883],[1.812,0.903],[1.707,0.922],[1.604,0.939],[1.504,0.954],[1.409,0.967],[1.322,0.979],[1.245,0.988],[1.18,0.996],[1.128,1.002],[1.093,1.005],[1.076,1.007]];
+  var f=function(n){return Math.round(n*10)/10;};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  /* ===== 03 多动力共线实验台 ===== */
+  var MP=[
+    {n:'HEV 双擎',tag:'燃油 + 电机，不外接充电',
+     meta:'<b>不变：</b>驾驶舱地板、座椅安装点与前后碰撞骨架；<b>变化：</b>保留油箱与排气，加入 THS 动力分流装置、后座下方小电池与 MG1/MG2。',
+     vars:'发动机 + 行星齿轮功率分流；<em>小容量电池</em>置于后座下方；<em>油箱</em>与排气保留；E-Four 可用后轴电机实现电四驱。'},
+    {n:'PHEV 插混',tag:'可外接充电的油电并联',
+     meta:'<b>不变：</b>同一套驾驶舱基准与碰撞骨架；<b>变化：</b>电池明显放大并铺入地板，油箱缩小，发动机与 THS 仍在，快充口上车。',
+     vars:'<em>大容量电池</em>平铺于地板中部；<em>油箱</em>缩小；保留发动机与功率分流；纯电续航成为主要卖点。'},
+    {n:'BEV 纯电 · e-TNGA',tag:'平置电池 + 前后 eAxle',
+     meta:'<b>不变：</b>乘员舱基准与碰撞吸能思路；<b>变化：</b>取消发动机、油箱与排气，电池平置地板，前后 eAxle 与 ESU 进入下车体。',
+     vars:'<em>平置电池包</em>成为结构件；<em>前后 eAxle</em>组合出 FWD/AWD；ESU 集成充电与配电；固定电池宽度与前/后电机位置。'},
+    {n:'FCEV 氢燃料',tag:'燃料电池 + 储氢瓶',
+     meta:'<b>不变：</b>同一纵置后驱骨架与乘员舱基准；<b>变化：</b>前舱换成燃料电池栈，地板下方布置储氢瓶，后轴电机驱动，保留小电池缓冲。',
+     vars:'<em>燃料电池栈</em>置于前舱；<em>储氢瓶</em>沿地板纵向布置；后轴电机驱动；小容量电池负责功率缓冲与回收。'}
+  ];
+  var mpCur=0;
+  var mpTabs=document.getElementById('mpTabs'),mpView=document.getElementById('mpView'),
+      mpMeta=document.getElementById('mpMeta'),mpVar=document.getElementById('mpVar'),
+      mpTitle=document.getElementById('mpTitle');
+  function mpBox(x1,y1,x2,y2,fill,stroke,label){
+    var s='<rect x="'+f(x1)+'" y="'+f(y1)+'" width="'+f(x2-x1)+'" height="'+f(y2-y1)+'" rx="3" fill="'+fill+'" stroke="'+stroke+'" stroke-width="0.9"/>';
+    if(label) s+='<text x="'+f((x1+x2)/2)+'" y="'+f((y1+y2)/2+3)+'" font-size="9.5" text-anchor="middle" fill="#183e3b">'+esc(label)+'</text>';
+    return s;
+  }
+  function mpDraw(){
+    var S=0.086,xF=162,yG=204,wb=2850,ln=4820,ht=1490;
+    var xR=xF+wb*S,wbp=xR-xF,non=Math.max(0,ln-wb),fo=non*0.44,ro=non*0.56;
+    var xN=xF-fo*S,xT=xR+ro*S,yRoof=yG-ht*S;
+    var X0=-2.547,X1=2.48,WA=1.515,Y0=0.234,Y1=1.42;
+    var SY=(ht*S)/(Y1-Y0);
+    function mx(x){
+      if(x>=WA) return xN+(X1-x)/(X1-WA)*(xF-xN);
+      if(x<=-WA) return xR+(-WA-x)/(-WA-X0)*(xT-xR);
+      return xF+(WA-x)/(2*WA)*(xR-xF);
+    }
+    function my(y){return yG-(y-Y0)*SY;}
+    var body=CARPTS.map(function(p,i){return (i?'L':'M')+f(mx(p[0]))+' '+f(my(p[1]));}).join('')+'Z';
+    var cy=my(0.30),R=0.40*(xR-xF)/(2*WA),groundY=cy+R;
+    var s='<svg viewBox="0 0 640 300" role="img" aria-label="四种动力下车体布局示意，车身侧影取 SVG Repo #97247">';
+    s+='<rect x="0" y="0" width="640" height="300" fill="#f7faf8"/>';
+    s+='<line x1="34" y1="'+f(groundY)+'" x2="606" y2="'+f(groundY)+'" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<path d="'+body+'" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.5" stroke-linejoin="round"/>';
+    // 固定：驾驶舱地板基准与前后碰撞吸能区
+    s+='<line x1="'+f(xF+18)+'" y1="207" x2="'+f(xR-18)+'" y2="207" stroke="#993c1d" stroke-width="1.4" stroke-dasharray="5 3"/>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="224" font-size="9.5" text-anchor="middle" fill="#993c1d">地板基准（锁定）</text>';
+    s+=mpBox(xN+8,178,xN+30,205,'#faece7','#993c1d','');
+    s+=mpBox(xT-30,178,xT-8,205,'#faece7','#993c1d','');
+    // 动力相关部件
+    var engX=xF+36,engW=58;
+    if(mpCur===0){
+      s+=mpBox(engX,184,engX+engW,202,'#f1efe8','#5f5e5a','THS');
+      s+=mpBox(xF+0.35*wbp,188,xF+0.58*wbp,202,'#e6f1fb','#185fa5','电池');
+      s+=mpBox(xR-92,190,xR-46,202,'#faeeda','#854f0b','油箱');
+      s+='<path d="M'+f(engX+engW)+' 204 Q'+f(xF+0.5*wbp)+' 216 '+f(xR-92)+' 202" fill="none" stroke="#854f0b" stroke-width="1.1" stroke-dasharray="3 2"/>';
+    }else if(mpCur===1){
+      s+=mpBox(engX,184,engX+engW,202,'#f1efe8','#5f5e5a','THS');
+      s+=mpBox(xF+0.18*wbp,186,xF+0.62*wbp,204,'#e6f1fb','#185fa5','大电池');
+      s+=mpBox(xR-75,191,xR-46,202,'#faeeda','#854f0b','油箱');
+      s+='<path d="M'+f(engX+engW)+' 204 Q'+f(xF+0.5*wbp)+' 216 '+f(xR-75)+' 202" fill="none" stroke="#854f0b" stroke-width="1.1" stroke-dasharray="3 2"/>';
+    }else if(mpCur===2){
+      s+=mpBox(xF+0.08*wbp,184,xF+0.92*wbp,207,'#e6f1fb','#185fa5','平置电池');
+      s+=mpBox(engX,184,engX+44,199,'#e1f5ee','#007d7b','前电驱');
+      s+=mpBox(xR-82,184,xR-46,199,'#e1f5ee','#007d7b','后电驱');
+    }else{
+      s+=mpBox(engX,184,engX+engW,202,'#f1efe8','#5f5e5a','FC');
+      s+='<g><ellipse cx="'+f(xF+0.50*wbp)+'" cy="195" rx="34" ry="9" fill="#faeeda" stroke="#854f0b" stroke-width="1"/><ellipse cx="'+f(xF+0.73*wbp)+'" cy="195" rx="34" ry="9" fill="#faeeda" stroke="#854f0b" stroke-width="1"/><text x="'+f(xF+0.615*wbp)+'" y="199" font-size="9.5" text-anchor="middle" fill="#183e3b">储氢</text></g>';
+      s+=mpBox(xR-80,172,xR-44,187,'#e1f5ee','#007d7b','后电机');
+    }
+    // 车轮
+    [xF,xR].forEach(function(cx){
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
+    });
+    // 锁定标记
+    [[xF+110,184,'座椅安装点'],[xN+19,176,'碰撞骨架'],[xT-19,176,'碰撞骨架']].forEach(function(p){
+      s+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="5" fill="#faece7" stroke="#993c1d" stroke-width="1.4"/>';
+    });
+    s+='<text x="'+f(xF+118)+'" y="173" font-size="9.5" fill="#993c1d">座椅点（锁定）</text>';
+    s+='<text x="'+x0Text()+'" y="276" font-size="10.5" text-anchor="middle" fill="#647770">'+esc(MP[mpCur].n)+' · '+esc(MP[mpCur].tag)+'</text>';
+    function x0Text(){return (xF+xR)/2;}
+    s+='</svg>';
+    mpView.innerHTML=s;
+    mpTitle.textContent=MP[mpCur].n+' · '+MP[mpCur].tag;
+    mpMeta.innerHTML=MP[mpCur].meta;
+    mpVar.innerHTML=MP[mpCur].vars;
+  }
+  function mpRender(){
+    mpTabs.innerHTML=MP.map(function(d,i){return '<button type="button" class="lab-tab'+(i===mpCur?' on':'')+'" data-i="'+i+'">'+esc(d.n)+'</button>';}).join('');
+    mpTabs.querySelectorAll('.lab-tab').forEach(function(b){b.onclick=function(){mpCur=+b.dataset.i;mpRender();};});
+    mpDraw();
+  }
+  mpRender();
+
+  /* ===== 04 平台族 × 动力带矩阵 ===== */
+  var MXCOLS=[{k:'GA-B',n:'A0/B 级'},{k:'GA-C',n:'紧凑级'},{k:'GA-K',n:'中型/中大型'},{k:'GA-L',n:'纵置后驱'},{k:'GA-F',n:'非承载'},{k:'e-TNGA',n:'纯电专用'}];
+  var MXROWS=['燃油','HEV','PHEV','BEV','FCEV'];
+  var MXDATA={
+    'GA-B|燃油':['yes','Yaris 等小型车；横置前驱，三缸为主。'],
+    'GA-B|HEV':['yes','Yaris Hybrid / Aqua / LBX 混动版本。'],
+    'GA-B|PHEV':['no','公开资料中未见 GA-B 的 PHEV 量产落点。'],
+    'GA-B|BEV':['no','小型纯电由 e-TNGA / 集团其他体系承接；非 GA-B 量产组合。'],
+    'GA-B|FCEV':['no','公开资料中无量产组合。'],
+    'GA-C|燃油':['yes','卡罗拉/雷凌、C-HR/奕泽等燃油版本。'],
+    'GA-C|HEV':['yes','卡罗拉/雷凌双擎，第五代 Prius 等。'],
+    'GA-C|PHEV':['yes','Prius PHEV 等插混车型。'],
+    'GA-C|BEV':['no','纯电车型归 e-TNGA；GA-C 不作为纯电主平台。'],
+    'GA-C|FCEV':['no','公开资料中无量产组合。'],
+    'GA-K|燃油':['yes','凯美瑞、RAV4、汉兰达等燃油版本。'],
+    'GA-K|HEV':['yes','凯美瑞双擎、RAV4 双擎、汉兰达混动等。'],
+    'GA-K|PHEV':['yes','RAV4 PHEV / 威兰达 PHEV 等。'],
+    'GA-K|BEV':['no','bZ 系列纯电归 e-TNGA，而非 GA-K。'],
+    'GA-K|FCEV':['no','公开资料中无量产组合。'],
+    'GA-L|燃油':['yes','雷克萨斯 LS / LC、皇冠等纵置后驱燃油车。'],
+    'GA-L|HEV':['yes','皇冠、雷克萨斯 LS 混动等。'],
+    'GA-L|PHEV':['no','公开资料中无明确量产落点。'],
+    'GA-L|BEV':['no','雷克萨斯纯电转向 e-TNGA / 新一代 BEV。'],
+    'GA-L|FCEV':['yes','第二代 Mirai、皇冠 FCEV 采用 GA-L 纵置后驱骨架。'],
+    'GA-F|燃油':['yes','兰德酷路泽、Tundra、Hilux 等。'],
+    'GA-F|HEV':['yes','新款兰德酷路泽 / Tundra 混动版本。'],
+    'GA-F|PHEV':['no','公开资料中无量产组合。'],
+    'GA-F|BEV':['no','非承载越野平台暂无纯电量产落点。'],
+    'GA-F|FCEV':['no','公开资料中无量产组合。'],
+    'e-TNGA|燃油':['no','官方称 BEV-dedicated 平台，无燃油量产。'],
+    'e-TNGA|HEV':['part','部分二手资料称保留多动力空间，但未见 HEV 量产；按官方口径视为预留/争议。'],
+    'e-TNGA|PHEV':['part','同上：预留/争议，非量产落点。'],
+    'e-TNGA|BEV':['yes','bZ4X / bZ3、雷克萨斯 RZ、斯巴鲁 Solterra 等。'],
+    'e-TNGA|FCEV':['part','有资料称可留氢燃料空间，但无量产；丰田 FCEV 目前主要在 GA-L。']
+  };
+  var mxt=document.getElementById('mxTable'),mxd=document.getElementById('mxDetail');
+  function mxRender(){
+    var h='<thead><tr><th>动力形式</th>'+MXCOLS.map(function(c){return '<th>'+esc(c.k)+'<br><span style="font-weight:400;color:var(--dim)">'+esc(c.n)+'</span></th>';}).join('')+'</tr></thead><tbody>';
+    MXROWS.forEach(function(r){
+      h+='<tr><td>'+esc(r)+'</td>';
+      MXCOLS.forEach(function(c){
+        var k=c.k+'|'+r,d=MXDATA[k]||['no','公开资料中未见量产落点。'];
+        h+='<td><div class="mxcell '+d[0]+'" data-k="'+esc(k)+'" role="button" tabindex="0" title="'+esc(d[1])+'">'+(d[0]==='yes'?'●':d[0]==='part'?'◐':'—')+'</div></td>';
+      });
+      h+='</tr>';
+    });
+    h+='</tbody>';
+    mxt.innerHTML=h;
+    mxt.querySelectorAll('.mxcell').forEach(function(el){
+      var show=function(){
+        var k=el.dataset.k,d=MXDATA[k];
+        var parts=k.split('|');
+        mxd.innerHTML='<h3>'+esc(parts[0])+' × '+esc(parts[1])+'</h3><p>'+esc(d[1])+'</p>';
+      };
+      el.onclick=show;
+      el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}};
+    });
+    var first=mxt.querySelector('.mxcell[data-k="GA-K|HEV"]');
+    if(first) first.click();
+  }
+  mxRender();
+
+  /* ===== 视频懒加载 ===== */
+  var sec=document.getElementById('adVidGrid_toyota-architecture');
+  if(sec){
+    sec.querySelectorAll('.vgBox').forEach(function(box){
+      var load=function(){
+        if(box.dataset.loaded) return;
+        box.dataset.loaded='1';
+        var v=document.createElement('video');
+        v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+        v.controls=true;v.playsInline=true;v.preload='auto';
+        v.setAttribute('controlsList','nodownload noremoteplayback');
+        v.disablePictureInPicture=true;
+        v.addEventListener('contextmenu',function(e){e.preventDefault();});
+        box.innerHTML='';box.appendChild(v);box.style.cursor='default';
+        v.play().catch(function(){});
+      };
+      box.addEventListener('click',load);
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+    });
+  }
+})();
+</script>
+</body></html>
