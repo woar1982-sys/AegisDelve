@@ -80,8 +80,8 @@ const tyCard=home.querySelector('a.work[data-w="w35"]');
 ok(!!tyCard,'首页新增 w35 丰田卡片');
 ok(tyCard&&tyCard.getAttribute('href')==='/toyota-architecture/','首页卡片链接正确');
 ok(tyCard&&tyCard.textContent.includes('多动力共线'),'首页卡片标题正确');
-ok(home.querySelector('[data-f="all"] i').textContent==='37','全部目录计数 37');
-ok(home.querySelector('[data-f="ev"] i').textContent==='08','新能源汽车计数 08');
+ok(home.querySelector('[data-f="all"] i').textContent==='38','全部目录计数 38');
+ok(home.querySelector('[data-f="ev"] i').textContent==='09','新能源汽车计数 09');
 const ov=load('web/auto-architecture-overview/index.html').document;
 ok([].slice.call(ov.querySelectorAll('.dcard a')).some(a=>a.getAttribute('href')==='/toyota-architecture/'),'总览页丰田卡片有入口');
 

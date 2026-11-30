@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>特斯拉汽车架构平台 · 反平台与制造革命 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/tesla-architecture/">
+<meta name="description" content="特斯拉的命题是反平台：官方从不给平台命名，只有车型代号——平台收敛的对象不是「车」，是「工厂工序」。本页先做名实之辨（硬件全无名，CCM+FSD 双真架构），再补革命回目：马斯克在设计、车用软件、制造、供应链、销售五方面对传统的革命；然后沿四代产线、一体化压铸与 unboxed、零件收敛实验台、四代产线矩阵、4680+CTC、FSD 与 Robotaxi、2026 战略转向与中国坐标走一遍。">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .back{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.hl{color:var(--coral);font-weight:500}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--teal)}
+.term.plat{border-top-color:var(--blue)}
+.term.tech{border-top-color:var(--amber)}
+.term.sw{border-top-color:#7a4fb3}
+.term .abbr{font:600 15px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:.02em}
+.term .full{font-size:11px;color:var(--teal);margin:4px 0 6px;line-height:1.5}
+.term.plat .full{color:var(--blue)}
+.term.tech .full{color:var(--amber)}
+.term.sw .full{color:#7a4fb3}
+.term .desc{font-size:12px;color:var(--muted);line-height:1.65}
+.term .meta{font-size:10.5px;color:var(--dim);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.termgrp{font-size:12px;color:var(--dim);margin:16px 0 0;letter-spacing:.03em}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.vc.ok{border-top:3px solid var(--teal)}
+.vc.plat{border-top:3px solid var(--blue)}
+.vc.sw{border-top:3px solid #7a4fb3}
+.vc .vt{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.vc p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.75}
+.vc .tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--tealbg);color:var(--teal);margin-top:7px}
+.vc.plat .tag{background:var(--bluebg);color:var(--blue)}
+.vc.sw .tag{background:#f1e8f7;color:#7a4fb3}
+.tline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.tlstep{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;border-top:3px solid var(--blue)}
+.tlstep.elec{border-top-color:var(--teal)}
+.tlstep .y{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue)}
+.tlstep.elec .y{color:var(--teal)}
+.tlstep h4{font-size:12.5px;font-weight:500;margin:4px 0 5px}
+.tlstep p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.axis{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.axis .ax-t{font-size:13px;font-weight:500;color:var(--teal);margin-bottom:9px}
+.axis.hw .ax-t{color:var(--blue)}
+.axis.sw .ax-t{color:#7a4fb3}
+.axis .ax-row{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
+.axis .ax-row:first-of-type{border-top:0}
+.axis .ax-row b{color:var(--ink);font-weight:500}
+.axis .ax-row span{color:var(--muted)}
+.statwrap{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:14px}
+.statwrap svg{width:100%;height:auto;display:block}
+.lab-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.lab-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 14px;font-size:12.5px;line-height:1.6}
+.lab-tab:hover{border-color:var(--teal);color:var(--teal)}
+.lab-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px}
+.lab-view{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0}
+.lab-view svg{width:100%;height:auto;display:block}
+.lab-side{min-width:0}
+.lab-h{font-size:13px;font-weight:500;margin:0 0 7px;color:var(--ink)}
+.lab-meta{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.lab-meta b{color:var(--ink);font-weight:500}
+.fixrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.fixchip{font-size:11.5px;border:1px solid #e6c9be;background:var(--coralbg);color:var(--coral);border-radius:999px;padding:4px 11px}
+.fixchip b{font-weight:500}
+.varlist{font-size:11.5px;color:var(--muted);line-height:1.9}
+.varlist em{font-style:normal;color:var(--teal);font-weight:500}
+.lab-lg{font-size:11px;color:var(--dim);line-height:1.8;margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+.lab-lg em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.mxwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:760px}
+table.mx th,table.mx td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+table.mx th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.mx th:first-child,table.mx td:first-child{text-align:left;white-space:nowrap;font-weight:500;background:var(--paper);color:var(--ink)}
+.mxcell{cursor:pointer;border-radius:6px;padding:5px 0;transition:.15s;font-size:11px;line-height:1.5}
+.mxcell.yes{background:var(--tealbg);color:var(--teal)}
+.mxcell.part{background:var(--amberbg);color:var(--amber)}
+.mxcell.info{background:#f4f7f4;color:#42564e}
+.mxcell:hover{outline:2px solid var(--teal)}
+.mxdetail{margin-top:12px}
+.mxdetail .tagcut{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--tealbg);color:var(--teal);margin-left:8px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.pcard .pt{font-size:14px;font-weight:500;color:var(--ink)}
+.pcard .pp{font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;margin:2px 0 9px}
+.pcard p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.7}
+.pcard p b{color:var(--ink);font-weight:500}
+.pcard.stop{border-top:3px solid var(--coral)}
+.adVidGrid{margin:18px auto 0;padding:17px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:var(--wide)}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer;max-width:720px}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0;max-width:720px}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.adVidGrid .vgCredit b{color:var(--teal)}
+.adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+details.srcfold{margin-top:34px}
+details.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0;scroll-margin-top:70px}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+details.srcfold>summary h2{font-size:20px;font-weight:500;margin:0;display:inline}
+details.srcfold>summary .hint{font-size:12.5px;color:var(--dim)}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold>summary:hover h2{color:var(--teal)}
+details.srcfold .panel{margin-top:12px}
+details.srcfold .panel p{font-size:12.5px;line-height:1.9}
+details.srcfold .panel a{text-decoration:none;border-bottom:1px solid #a9c9bf}
+footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+@media(max-width:980px){.terms,.tline,.prod,.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.terms,.tline,.prod,.axes,.verdict{grid-template-columns:1fr}.adVidGrid .vgRow{grid-template-columns:1fr}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#terms">名词</a>
+      <a href="#reality">名实之辨</a>
+      <a href="#manifesto">革命回目</a>
+      <a href="#generations">四代产线</a>
+      <a href="#manufacturing">制造范式</a>
+      <a href="#lab">收敛实验台</a>
+      <a href="#matrix">产线矩阵</a>
+      <a href="#battery">4680·CTC</a>
+      <a href="#ee">电子电气</a>
+      <a href="#fsd">FSD</a>
+      <a href="#pivot">战略转向</a>
+      <a href="#china">中国坐标</a>
+      <a href="#videos">视频</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">新能源汽车 · 特斯拉架构专题</div>
+    <h1>不给平台起名，把工厂当产品：<em>一场反平台的制造革命</em></h1>
+    <p class="sub">特斯拉是六家里唯一「反平台」的样本：官方从不给平台命名，只有车型代号——大众有 MQB/MEB、丰田有 TNGA、比亚迪有 e平台、奔驰有 MMA，特斯拉什么都没有。这不是命名懒惰，而是产品哲学：<b>平台收敛的对象不是「车」，是「工厂工序」</b>——零件（压铸 70→1、前后机舱 171→2）、工位（unboxed 并行装配，占地 -40%）、工序（CTC 取消电池包壳体）。这一页先名实之辨，再补一个革命回目：马斯克对设计、软件、制造、供应链、销售的五路革命；然后沿四代产线、制造范式、互动实验台、FSD 与 Robotaxi、2026 战略转向走一遍。</p>
+    <a class="back" href="/auto-architecture-overview/">← 回到六家车企总览</a>
+  </section>
+
+  <section class="sec" id="terms">
+    <div class="sec-h"><span class="no">00</span><h2>先读懂这些缩写 · 权威口径与释义</h2><span class="hint">制造 · 电池 · 电子电气 · 软件</span></div>
+    <p class="lead">特斯拉话术的特殊之处：<b>官方词汇表里没有「平台」</b>，马斯克的说法是 the machine that builds the machine——工厂才是它的「平台」。所以本页名词卡比别家多出一组「工作法」词条：The Algorithm、傻瓜指数、Master Plan，它们不是技术名词，是这套体系的操作系统。分组看：制造范式与工作法 / 电池与底盘 / 电子电气与计算 / 软件、智驾与商业。</p>
+
+    <p class="termgrp">■ 制造范式与工作法</p>
+    <div class="terms">
+      <div class="term tech"><div class="abbr">Giga Casting</div><div class="full">一体化压铸 · 压铸机制造商 IDRA 称 Giga Press</div><div class="desc">6000 吨级压铸机（力劲/IDRA OL6100CS，特斯拉为首个客户）把 Model Y 后底板约 70 个冲压焊装件变成 1 件，装配时间 1–2 小时→80–90 秒；Cybertruck 用 9000 吨级。免热处理铝合金配方为自研。</div><div class="meta">2020 Model Y 起 · 6000→9000 吨</div></div>
+      <div class="term tech"><div class="abbr">unboxed</div><div class="full">未命名总成并行装配工艺（2023-03 投资者日公布）</div><div class="desc">整车拆成前舱、后舱、结构电池包、内饰座舱、预涂装外覆盖件等约六大总成并行生产、最后一次合拢：省去整车喷涂，工厂占地约 -40%，节拍目标 5–10 秒（对照上海工厂 Model Y 单车 33 秒）。2025-09 获美国专利；Cybercab 为首个量产落地。</div><div class="meta">2026 Cybercab 起</div></div>
+      <div class="term tech"><div class="abbr">CTC</div><div class="full">Cell to Chassis · 电芯底盘一体化</div><div class="desc">电芯直接成为车身结构件：取消模组与电池包壳体，座椅直接固定在底板上。官方口径整车减重约 10%、扭转刚度提升、空间 +5%。Cybertruck 123 kWh 结构电池包是量产样本。</div><div class="meta">Cybertruck 量产</div></div>
+      <div class="term"><div class="abbr">The Algorithm</div><div class="full">五步工作法（Isaacson《Elon Musk》2023 记录）</div><div class="desc">质疑每项要求（署名到人）→ 删除所有能删的零件与流程 → 简化与优化 → 加快周期 → 自动化放最后。成型于 2017–18 Model 3 产能地狱；铁律：唯一不可违反的规则是物理定律，其余都只是建议。</div><div class="meta">2018 成型 · 跨 Tesla/SpaceX</div></div>
+      <div class="term"><div class="abbr">Idiot Index</div><div class="full">傻瓜指数 = 成品价格 ÷ 原材料成本</div><div class="desc">指数过高说明制造环节低效，直接指向自研自制——它是马斯克判定「该不该自己做一把零件」的尺子，也是垂直整合的量化起点。</div><div class="meta">Isaacson 传记记录</div></div>
+      <div class="term"><div class="abbr">Master Plan</div><div class="full">秘密宏图三部曲（2006 / 2016 / 2023 官方原文）</div><div class="desc">Part 1：造跑车→用利润造平价车→再造更便宜的车，同时提供零排放发电；Part 2：太阳能+储能、覆盖主要细分市场、车队学习做到比人类安全 10 倍、车辆闲置共享；Part 3：240 TWh 储能 + 30 TW 可再生发电的全地球能源方案。</div><div class="meta">2006-08-02 / 2016-07-20 / 2023-03-01</div></div>
+    </div>
+
+    <p class="termgrp">■ 电池与底盘</p>
+    <div class="terms">
+      <div class="term plat"><div class="abbr">4680</div><div class="full">46 mm × 80 mm 全极耳大圆柱电芯</div><div class="desc">全极耳结构把内阻降至约 1/5；干电极工艺省去溶剂与百米烘箱。2026-01 股东信确认干电极正负极在得州规模化量产、自产电芯已装上部分 Model Y——马斯克 2025-11 曾自嘲押注干法「可能是错误决定」，一年后兑现。</div><div class="meta">2020 Battery Day · 2026 兑现</div></div>
+      <div class="term plat"><div class="abbr">结构电池包</div><div class="full">Structural Battery · Cybertruck 123 kWh</div><div class="desc">电芯即结构件 + CTC：取消电池包壳体、座椅直接固定在底板，「电池是底盘的一部分」。与一体化压铸组合，官方称全车减重约 10%、减约 370 个零件。</div><div class="meta">Cybertruck 2023</div></div>
+    </div>
+
+    <p class="termgrp">■ 电子电气与计算</p>
+    <div class="terms">
+      <div class="term sw"><div class="abbr">CCM</div><div class="full">中央计算模块 Central Computing Module + 左/右车身控制器</div><div class="desc">Model 3 起的集中式电子电气架构：一个中央大脑加两个区域控制器。行业最早的集中式量产之一；线束从 Model S 约 3 km 降到 1.5 km——这是「真架构」的硬证据。</div><div class="meta">2017 Model 3 起</div></div>
+      <div class="term sw"><div class="abbr">Etherloop</div><div class="full">Cybertruck 环形以太网骨干（48V 电气系统）</div><div class="desc">控制器沿环形以太网互联，互为冗余；48V 低压系统让线径减半、线束约 1 km。48V 大规模量产属行业首次，福特随后跟进 48V 供电。</div><div class="meta">2023 Cybertruck</div></div>
+      <div class="term sw"><div class="abbr">steer-by-wire</div><div class="full">线控转向 · 方向盘与转向机之间无机械硬连接</div><div class="desc">Cybertruck 量产首搭之一：转向指令完全电信号传递，方向盘转比可变。Cybercab 连方向盘本身也取消——「方向盘存在的唯一前提是有人要开车」。</div><div class="meta">Cybertruck 2023 · Cybercab 无方向盘</div></div>
+      <div class="term sw"><div class="abbr">AI4 / HW4</div><div class="full">第四代自动驾驶计算机 · 720 TOPS</div><div class="desc">500 万像素摄像头纯视觉 + 舱内雷达（反向验证驾驶员状态）；FSD v15 仅支持 AI4。2026-11-22 马斯克原话「Cars will remain at AI4」——AI5 算力优先给 Optimus。</div><div class="meta">量产中 · 720 TOPS</div></div>
+      <div class="term sw"><div class="abbr">AI5</div><div class="full">第五代自研芯片 · 算力数倍于 AI4</div><div class="desc">下一代自研计算平台；官方资源分配上优先供 Optimus 人形机器人而非汽车——汽车保持 AI4。这是「汽车业务收缩、机器人接棒」叙事的硬件注脚。</div><div class="meta">优先 Optimus</div></div>
+    </div>
+
+    <p class="termgrp">■ 软件、智驾与商业</p>
+    <div class="terms">
+      <div class="term sw"><div class="abbr">FSD v15</div><div class="full">纯视觉端到端自动驾驶 · UVE 通用视觉编码器</div><div class="desc">V12（2024-01 推送）起城市驾驶堆栈换成端到端神经网络：C++ 规则代码 30 多万行→约 2000 行，官方口径 photon in, controls out（光子进、控制出）。v15 引入 UVE，由 FSD、Robotaxi、Optimus 三端共用同一套「眼睛」。</div><div class="meta">V12 2024-01 · v15 2026-11</div></div>
+      <div class="term sw"><div class="abbr">Robotaxi</div><div class="full">无监督自动驾驶运营车队</div><div class="desc">得州车队 1507 辆（Cybercab 773 + Model Y 734），规模超 Waymo 同期；内华达批准 5000 辆额度。NHTSA 已对无方向盘 Cybercab 的自我认证启动审查——监管是本页最大的不确定项。</div><div class="meta">2026 得州运营</div></div>
+      <div class="term sw"><div class="abbr">OTA</div><div class="full">Over-the-Air 整车软件升级</div><div class="desc">2012 年 Model S 是首个支持整车 OTA 的量产车：不依赖年款改款、产品「在生产线上才完成 50%」——车用软件革命的起点，也是官方敢于不给平台命名而只发软件版本的底气。</div><div class="meta">2012 Model S 起</div></div>
+      <div class="term sw"><div class="abbr">NACS</div><div class="full">North American Charging Standard · 北美充电标准</div><div class="desc">2021 超充网络向非特斯拉车辆开放，2022 公开接口标准，福特/通用/Rivian 相继采用，2024-09 被 SAE 标准化为 J3400——自建补能网络反过来成了行业标准制定权。</div><div class="meta">SAE J3400 · 2024-09</div></div>
+      <div class="term sw"><div class="abbr">Optimus</div><div class="full">人形机器人 · 与 FSD 共享视觉与芯片栈</div><div class="desc">S/X 停产后 Fremont 产线转产 Optimus，AI5 算力优先供给——特斯拉正在把「造车机器」复制到第二条产品线上，Master Plan 的方法论第一次离开汽车。</div><div class="meta">量产筹备中</div></div>
+    </div>
+    <div class="note"><b>口径纪律：</b>特斯拉官网与投资者日材料中不存在「Tesla XX 平台」这类官方命名；本页提到的 Model 3/Y 底盘、Cybertruck 架构均为按本站标尺（ISO 42010：硬件共性与接口关系 + 软件生态=架构；仅硬件共用=平台）的第三方判定。All-in-one 词源：Giga 工厂来自「Gigafactory 1」（2014 内华达，电池产能以 GWh 计得名）。</div>
+  </section>
+
+  <section class="sec" id="reality">
+    <div class="sec-h"><span class="no">01</span><h2>名实之辨 · 命名最沉默的一家，谁是真架构</h2><span class="hint">先定作用域，再给评价</span></div>
+    <p class="lead">特斯拉是四个样本里<b>命名最「沉默」的一家</b>：官方一个平台名都不给。但按同一把尺子（ISO 42010）逐个判完，结论依然干净——硬件有三套平台、电子电气有真架构、软件还有一套 FSD 架构。<span class="hl">命名缺席不等于平台缺席</span>。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>名称</th><th>官方口径</th><th>按 ISO 42010 判定</th><th>本页口径</th></tr></thead>
+      <tbody>
+        <tr><td>Model 3 / Y 底盘</td><td>官方无命名；第三方资料约 75% 零件共享</td><td><b>平台</b>（硬件共用与硬点）</td><td>平台；3/Y 共用底盘，走量主力</td></tr>
+        <tr><td>Cybertruck 车身架构</td><td>官方称 exoskeleton / architecture，不称平台</td><td><b>平台</b>（800V/48V 硬点族）</td><td>平台；Etherloop 环网属于其上的架构层</td></tr>
+        <tr><td>Cybercab / unboxed</td><td>官方称 manufacturing process（工艺）</td><td><b>平台 + 制造工艺</b></td><td>平台；真正的新东西在工序层，见 05 实验台</td></tr>
+        <tr><td>CCM 集中式 EEA</td><td>官方称 hardware architecture</td><td><b>真架构</b>（作用域=整车电子电气）</td><td>CCM + 左/右车身控制器 + 区域化演进，最早落地的一批</td></tr>
+        <tr><td>FSD 硬件 + 数据闭环</td><td>官方称 Full Self-Driving</td><td><b>软件架构</b></td><td>AI4→AI5 + 车队数据闭环，软件定义汽车的最重注</td></tr>
+        <tr><td>Giga Casting 一体化压铸</td><td>官方归入 manufacturing</td><td><b>制造技术</b></td><td>不是平台也不是 E/E 架构——是「用工序替代零件」的载体</td></tr>
+        <tr><td>CTC</td><td>官方称 Cell to Chassis</td><td><b>结构技术</b></td><td>取消电池包壳体=零件删除思想的物理实现</td></tr>
+        <tr><td>官方平台命名</td><td>不存在</td><td>—</td><td>命名最沉默：第三方只能用描述性标签描述四套在产架构</td></tr>
+      </tbody>
+    </table></div>
+    <div class="verdict">
+      <div class="vc plat"><div class="vt">① 硬件全无名，命名最沉默</div><p>大众有 MQB/MEB、丰田有 TNGA、比亚迪有 e平台、奔驰有 MMA——特斯拉只有 Model/Cyber 前缀。硬件上 3/Y 共用底盘、Cybertruck 有自己的硬点族，按标尺都是平台，但官方就是不叫。</p><span class="tag">平台级</span></div>
+      <div class="vc ok"><div class="vt">② 第三方只能用描述性标签</div><p>ElectronsX 等第三方资料只能用 descriptive labels 描述四套在产架构——因为官方词汇表是空的。这个「空」本身就是信息：特斯拉认为值得命名的是工厂与软件，不是车身硬点。</p><span class="tag">命名观察</span></div>
+      <div class="vc sw"><div class="vt">③ CCM + FSD 双真架构</div><p>CCM 中央计算 + 左/右车身控制器 + 区域化演进，是六家里最早的集中式真架构落地之一；FSD 硬件 + 数据闭环是软件架构。与奔驰互为镜像：奔驰硬件全平台 + MB.OS 唯一真架构；特斯拉硬件全无名 + 双真架构，但都把「软件定义」推到前台。</p><span class="tag">架构级</span></div>
+    </div>
+    <div class="note"><b>一句话：</b>比亚迪命名最「诚实」（硬件全叫平台），特斯拉命名最「沉默」（一个平台名都不给）——两极在同一个方法论下闭环。冷知识：马斯克的原话是 the machine that builds the machine——「设计造车的机器与设计车本身同等重要」「设计车的大脑消耗远小于设计工厂」（Isaacson《Elon Musk》）。与<a href="/geely-architecture/#reality">吉利页</a>、<a href="/toyota-architecture/#reality">丰田页</a>、<a href="/mercedes-architecture/#reality">奔驰页</a>、<a href="/byd-architecture/#reality">比亚迪页</a>同一把尺子。</div>
+  </section>
+
+  <section class="sec" id="manifesto">
+    <div class="sec-h"><span class="no">02</span><h2>革命回目 · 马斯克五路改造传统汽车业</h2><span class="hint">设计 · 软件 · 制造 · 供应链 · 销售</span></div>
+    <p class="lead">这一章是特斯拉页独有的回目：马斯克对传统汽车业的革命不落在某个单点技术，而是一套贯穿五个领域的方法论。本节按权威资料梳理——<b>Master Plan 三部曲原文、Isaacson《Elon Musk》传记、Munro &amp; Associates 拆解报告、特斯拉股东信</b>——每个领域沿「传统做法 → 策略思想 → 落地实践」三步走。先看这套方法论的核心：<span class="hl">The Algorithm 五步工作法，顺序不可颠倒</span>。</p>
+    <div class="statwrap" id="algoView"></div>
+    <div class="prod">
+      <div class="pcard"><div class="pt">① 整车设计 · 第一性原理</div><div class="pp">THE BEST PART IS NO PART</div>
+        <p><b>传统</b>：分级供应商体系 + 年款改款；降本靠减配、降标准。</p>
+        <p><b>思想</b>：把问题拆到物理层——电池被媒体说 600 美元/kWh 降不下来，马斯克拆到伦敦金属交易所原材料报价约 80 美元/kWh，「剩下的问题是设计出把它们组合起来的巧妙方法」。<b>最好的零件是没有零件</b>；傻瓜指数（成品价÷原材料成本）决定自制边界。</p>
+        <p><b>落地</b>：Model S 一级供应商零件 3400 个 → Model 3 约 2100 个；压铸 70→1、CTC 取消壳体——把「删除」写进车身结构。</p></div>
+      <div class="pcard"><div class="pt">② 车用软件 · 车是软件平台</div><div class="pp">PHOTON IN, CONTROLS OUT</div>
+        <p><b>传统</b>：ECU 黑盒来自 Tier1，功能出厂即定格，改款靠年款。</p>
+        <p><b>思想</b>：车出厂时只完成 50%——软件让车持续进化；关键能力自研，不外包给黑盒。</p>
+        <p><b>落地</b>：2012 Model S 成为首个整车 OTA 量产车；2019 HW3 上自研 FSD 芯片（感知-规划-控制全栈自研）；FSD V12 端到端把 30 多万行 C++ 规则代码换成神经网络（约 2000 行）；FSD/Robotaxi/Optimus 三端共用 UVE 视觉编码器。</p></div>
+      <div class="pcard"><div class="pt">③ 制造 · 工厂是第一产品</div><div class="pp">THE MACHINE THAT BUILDS THE MACHINE</div>
+        <p><b>传统</b>：1913 年福特流水线范式沿用百年；乔布斯只把概念和软件做对、制造外包。</p>
+        <p><b>思想</b>：「设计造车的机器与设计车本身同等重要」「设计车的大脑消耗远小于设计工厂」——马斯克在装配线上走动的时间多于设计室；工程师工位直接放在产线边，让设计者每天看到红灯。</p>
+        <p><b>落地</b>：The Algorithm 五步法；一体化压铸；unboxed 并行装配（占地 -40%、节拍目标 5–10 秒）；2025-09 unboxed 专利公开，马斯克称欢迎善意使用。</p></div>
+      <div class="pcard"><div class="pt">④ 供应链 · 垂直整合到芯片层</div><div class="pp">IDIOT INDEX 决定自制边界</div>
+        <p><b>传统</b>：外包约 80% 零部件，只聚焦发动机与总装（高盛口径）。</p>
+        <p><b>思想</b>：傻瓜指数过高就自己造；供应商物料直送车间门口，取消中间检测与中转库。</p>
+        <p><b>落地</b>：高盛口径 2016 年垂直整合度约 60%；Model S 3400 个一级供应商零件 → Model 3 约 2100 个；2021 缺芯危机自研 19 种 MCU 变体固件适配替代芯片——大众 CEO 迪斯盛赞「特斯拉能在 2–3 周内改写软件」；当年交付 93.6 万辆同比 +87%，连续六季刷新纪录，被称为「芯片危机中的大赢家」。</p></div>
+      <div class="pcard"><div class="pt">⑤ 销售 · 渠道即数据回路</div><div class="pp">DIRECT SALES, NO FRANCHISE</div>
+        <p><b>传统</b>：特许经销商网络 + 广告投放 + 第三方补能。</p>
+        <p><b>思想</b>：经销商利润来自燃油车保养与金融，没有动力讲清电动车——利益冲突是结构性的；自营渠道「把客户信息直接回流到制造与车辆设计」；把营销预算换成产品降价与研发。</p>
+        <p><b>落地</b>：全球至今未授予任何经销特许权，与美国 50 州特许经营法逐州诉讼（得州全禁、部分州限门店数）；近二十年几乎零广告（2023 年才试水投放）；超充网络自建→2022 公开 NACS→2024-09 成为 SAE J3400 标准。</p></div>
+      <div class="pcard"><div class="pt">⑥ 因果链 · 把革命串起来</div><div class="pp">FIRST PRINCIPLES → FACTORY → FLEET</div>
+        <p><b>链条</b>：第一性原理（拆到材料与物理）→ 删零件（The Algorithm）→ 整合结构（压铸、CTC、unboxed）→ 自研关键件（芯片、固件、电池、软件）→ 自建渠道与补能（直营、超充）→ 车队数据反哺端到端 → 回到「车」的重新定义（无方向盘 Cybercab）。</p>
+        <p><b>读法</b>：市场在 2025 年营收首次下滑（948 亿美元，-2.9%、净利 -46.8%）后仍给万亿美元级估值，买的不是今年的车——是这条链能否在 Robotaxi 与 Optimus 上再跑一遍。</p></div>
+    </div>
+    <div class="note"><b>反面教训（同源口径）：</b>① 过度自动化——2018-04 马斯克承认「产能爬坡时过度自动化是我的错误，人类被低估了（humans are underrated）」，The Algorithm 的「自动化放最后」就是这条教训的制度化；② 降制造成本 ≠ 降用户总拥有成本——一体化压铸的「以换代修」推高维修与保险成本，中国监管已要求开放维修技术授权；③ 思想兑现需要需求端配合——Cybertruck 三年累计约 7.1 万辆 vs 25 万年销目标，革命不是单点突破能自动闭环的。</div>
+  </section>
+
+  <section class="sec" id="generations">
+    <div class="sec-h"><span class="no">03</span><h2>四代产线演进 · 从 44 个 ECU 到无方向盘</h2><span class="hint">官方没有平台代际，只有车型代际</span></div>
+    <p class="lead">特斯拉没有「第几代平台」的官方说法，产线代际只能按车型划分。但代际之间的跃迁是真实的：<span class="hl">电压从 400V 到 800V、低压从 12V 到 48V、计算从 44 个分布式 ECU 到一个 CCM、工艺从流水线到 unboxed</span>。</p>
+    <div class="tline">
+      <div class="tlstep"><div class="y">2012–2026 · 停产</div><h4>S / X · 分布式起点</h4><p>400V/12V；约 44 个 ECU 分布式；线束约 3 km；传统冲压焊装。首个整车 OTA（2012）。2026Q2 停产，Fremont 产线转产 Optimus。</p></div>
+      <div class="tlstep"><div class="y">2017–</div><h4>3 / Y · 集中式 + 压铸</h4><p>400V/16V；CCM 中央计算 + 左/右车身控制器，线束 1.5 km；mega casting 后底板 70→1、前后机舱 171→2；HW3→AI4。与 Model 3 约 75% 零件共享。</p></div>
+      <div class="tlstep elec"><div class="y">2023–</div><h4>Cybertruck · 800V/48V</h4><p>800V 高压 + 48V 低压（大规模量产首例）；Etherloop 环形以太网 + 线控转向；4680 结构电池 123 kWh；9000 吨级压铸 + 外骨骼车身。计划 2027 年中停产。</p></div>
+      <div class="tlstep elec"><div class="y">2026–</div><h4>Cybercab · unboxed</h4><p>unboxed 工艺首个量产产品；无方向盘无踏板；48 kWh、163 kW 前驱；AI4（官方称 Cars will remain at AI4）。2026-02 得州投产，Robotaxi 主力。</p></div>
+    </div>
+    <div class="note"><b>戏剧线：</b>四代里两代已在退场——S/X 停产转 Optimus、Cybertruck 将停产转 Cybercab，详见「10 战略转向」。产线代际的收敛对象始终是工序与算力，不是车型数量。</div>
+  </section>
+
+  <section class="sec" id="manufacturing">
+    <div class="sec-h"><span class="no">04</span><h2>制造范式 · 一体化压铸 + unboxed</h2><span class="hint">用工序替代零件：数字都指向「删」</span></div>
+    <p class="lead">Model Y 后底板是这场革命的样板间：传统冲压焊装要 70 个零件、1600+ 焊点、约 300 台机器人、1–2 小时；6000 吨 Giga Press 一次压出，<span class="hl">1 个零件、80–90 秒</span>。unboxed 再把「删」从零件层推到工位层。</p>
+    <div class="statwrap" id="castView"></div>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">一体化压铸 · Giga Casting</div>
+        <div class="ax-row"><b>设备</b><span>6000 吨级（力劲/IDRA OL6100CS，特斯拉首个客户）→ Cybertruck 9000 吨级；压铸机自重超 410 吨。</span></div>
+        <div class="ax-row"><b>材料</b><span>免热处理铝合金自研配方：压铸后无需热处理即可满足结构强度，省去整条热处理线。</span></div>
+        <div class="ax-row"><b>收敛</b><span>后底板 70→1；前+后机舱 171→2；焊点 -1600+；约 300 台机器人免除；车身车间占地 -30%。</span></div>
+        <div class="ax-row"><b>验证</b><span>Thatcham Research 与安联技术中心实车研究：15 km/h 低速碰撞铸件无结构性损伤。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">unboxed · 并行装配工艺</div>
+        <div class="ax-row"><b>思路</b><span>放弃一条长流水线：前舱铸件、后舱铸件、结构电池包、内饰座舱、预涂装外覆盖件等六大总成并行生产，最后一次性合拢。</span></div>
+        <div class="ax-row"><b>目标</b><span>占地约 -40%；Model Y 级车型制造成本目标降近一半；节拍目标 5–10 秒（上海工厂现状 33 秒）。</span></div>
+        <div class="ax-row"><b>专利</b><span>2025-09 美国专利商标局授予权利；沿 2014 年专利承诺口径，马斯克称欢迎善意使用。</span></div>
+        <div class="ax-row"><b>落地</b><span>Cybercab 首个量产（2026-02 得州）；Model 3/Y/Cybertruck 尚未完整采用——新工艺只配新产品，老产品不动刀。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>口径：</b>70→1、171→2、焊点 -1600+、-300 台机器人、占地 -30%/-40% 为特斯拉官方与媒体通行口径；「节拍 80–90 秒/件」指单件压铸周期。压铸的账并非全正面：整体更换式维修推高保费（见 02 反面教训）。</div>
+  </section>
+
+  <section class="sec" id="lab">
+    <div class="sec-h"><span class="no">05</span><h2>核心互动 A · 零件收敛实验台</h2><span class="hint">三种制造范式，看零件怎么被删掉</span></div>
+    <p class="lead">工厂视角是特斯拉页独有的互动（五家页里没有同类）。点三种范式切换：传统冲压焊装 / 一体压铸 / unboxed 并行装配——同一辆车，<span class="hl">看零件、焊点、机器人、时间四个数字怎么塌缩</span>。</p>
+    <div class="lab" id="castLab">
+      <div class="lab-tabs" id="clTabs"></div>
+      <div class="lab-grid">
+        <div><div class="lab-view" id="clView"></div></div>
+        <div class="lab-side">
+          <h3 class="lab-h" id="clTitle">传统冲压焊装</h3>
+          <p class="lab-meta" id="clMeta"></p>
+          <div class="fixrow"><span class="fixchip"><b>参照</b> Model Y 后底板</span><span class="fixchip"><b>对照</b> 上海节拍 33s</span><span class="fixchip"><b>口径</b> 官方+媒体通行值</span></div>
+          <h3 class="lab-h" style="margin-top:12px">这一范式的关键数字</h3>
+          <div class="varlist" id="clVar"></div>
+          <div class="lab-lg"><em style="background:#5f5e5a"></em>传统冲压焊装件　<em style="background:#007d7b"></em>一体压铸件　<em style="background:#185fa5"></em>unboxed 总成　<em style="background:#993c1d"></em>外覆盖件（预涂装）<br><b>口径：</b>部件位置为教学示意，非真实工程坐标；车身侧影取自 SVG Repo #97247 家用三厢车采样，按比例重绘，不对应具体车型。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="matrix">
+    <div class="sec-h"><span class="no">06</span><h2>核心互动 B · 四代产线矩阵</h2><span class="hint">产线 × 工艺 · 点格子看说明</span></div>
+    <p class="lead">丰田页的矩阵是平台×动力、比亚迪页是电压×平台，特斯拉页给第三种维度：<span class="hl">产线×工艺</span>。四代产线横排，高压、低压、电池、工艺、计算、电子电气竖排——「反平台」的真实含义在矩阵里一目了然：变的是工序与算力，不是车型家族。</p>
+    <div class="mxwrap"><table class="mx" id="mxTable"></table></div>
+    <div class="panel mxdetail" id="mxDetail"></div>
+    <div class="note"><b>读法：</b>Cybertruck 一行集中了三处「行业首次」（800V 皮卡、48V 大规模量产、Etherloop 环网），Cybercab 一行的核心在工艺列——unboxed 不是更快的流水线，是取消流水线。</div>
+  </section>
+
+  <section class="sec" id="battery">
+    <div class="sec-h"><span class="no">07</span><h2>电池与底盘 · 4680 干电极 + CTC</h2><span class="hint">自产电芯的最后一关：干法</span></div>
+    <p class="lead">4680 是「垂直整合到电芯层」的答卷：全极耳解决内阻，干电极解决工厂——但干法一度是最大瓶颈，马斯克 2025-11 甚至自嘲「可能是错误决定」；2026-01 股东信确认<span class="hl">干电极正负极规模化量产、自产电芯装上 Model Y</span>，这关算是过了。</p>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">4680 · 全极耳大圆柱</div>
+        <div class="ax-row"><b>结构</b><span>46 mm × 80 mm；全极耳把电流路径缩短，内阻降至约 1/5，发热与快充能力同步改善。</span></div>
+        <div class="ax-row"><b>工艺</b><span>干电极：省去溶剂与百米烘箱，官方口径能耗与碳排放显著下降、工厂面积与工序大幅简化。</span></div>
+        <div class="ax-row"><b>兑现</b><span>2026-01 股东信：得州正负极均为干电极工艺的 4680 量产、自产电芯电池包已装部分 Model Y；得州正极产线、内华达 LFP 产线 2026 投产。</span></div>
+        <div class="ax-row"><b>波折</b><span>2025-11 股东大会马斯克称押注干法「可能是错误决定」——一年内被自己的股东信纠正。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">CTC · 电芯即结构件</div>
+        <div class="ax-row"><b>结构</b><span>取消模组与电池包壳体，电芯直接融入底盘；座椅固定在底板上——「电池是底盘的一部分」。</span></div>
+        <div class="ax-row"><b>收益</b><span>官方口径整车减重约 10%、扭转刚度提升、乘坐空间 +5%；与压铸组合减约 370 个零件。</span></div>
+        <div class="ax-row"><b>样本</b><span>Cybertruck 123 kWh 结构电池包：电芯兼作结构件承受整车载荷。</span></div>
+        <div class="ax-row"><b>代价</b><span>电芯与底盘生命周期绑定，维修粒度变大——这是 CTC 与压铸共同的维修经济学问题。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>对照比亚迪：</b>比亚迪 CTB（Cell to Body）与特斯拉 CTC 是同题不同解——比亚迪保电池包上盖与地板合一、维修粒度更友好；特斯拉删得更彻底。结构电池技术对比详见<a href="/byd-architecture/#evolt">比亚迪页电压演进</a>。</div>
+  </section>
+
+  <section class="sec" id="ee">
+    <div class="sec-h"><span class="no">08</span><h2>电子电气 · 从 44 个 ECU 到 CCM 与 Etherloop</h2><span class="hint">真架构章节：线束长度是硬证据</span></div>
+    <p class="lead">判定「真架构」最诚实的硬证据是线束：Model S 约 3 km → Model 3 约 1.5 km → Cybertruck 约 1 km。<span class="hl">线束缩短不是省钱，是控制方式变了</span>——从 ECU 各管一摊，到一个中央大脑加区域控制器，再到环网冗余。</p>
+    <div class="statwrap" id="eeView"></div>
+    <div class="note"><b>口径：</b>44 ECU 为 2012 年 Model S 公开拆解通行口径；线束长度为特斯拉官方与媒体通行口径（马斯克曾放话「100 米线束」目标，未在量产车兑现）。48V 让线径减半、Etherloop 让控制器互为冗余——Cybertruck 是 48V 大规模量产首例，福特随后跟进。</div>
+  </section>
+
+  <section class="sec" id="fsd">
+    <div class="sec-h"><span class="no">09</span><h2>FSD 与 Robotaxi · 软件第三轴</h2><span class="hint">对应奔驰 MB.OS / 比亚迪璇玑章</span></div>
+    <p class="lead">FSD 是特斯拉软件架构的第二条真命：<b>纯视觉端到端</b>——不依赖激光雷达与高精地图，靠 8 摄像头 + 神经网络直接输出控制。V12 起规则代码让位给神经网络，v15 把三端「眼睛」统一到 UVE。</p>
+    <div class="axes">
+      <div class="axis sw"><div class="ax-t">端到端 · 光子进控制出</div>
+        <div class="ax-row"><b>V12</b><span>2024-01 推送：城市驾驶堆栈换成端到端神经网络，C++ 规则代码 30 多万行→约 2000 行；训练数据为车队视频（官方口径一个季度 1000 万段）。</span></div>
+        <div class="ax-row"><b>V15</b><span>2026-11 推送：引入通用视觉编码器 UVE，FSD、Robotaxi、Optimus 三端共用；驾驶策略与机器人策略分开——底层共享、上层分叉。</span></div>
+        <div class="ax-row"><b>硬件</b><span>AI4 720 TOPS、500 万像素纯视觉 + 舱内雷达；FSD v15 仅支持 AI4。</span></div>
+        <div class="ax-row"><b>路线</b><span>无激光雷达、无高精地图——与国内多传感器融合路线正面分叉，与比亚迪天神之眼 C 三目版 closest in spirit。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">Robotaxi · 车队即产品</div>
+        <div class="ax-row"><b>规模</b><span>得州车队 1507 辆（Cybercab 773 + Model Y 734），超 Waymo 同期；内华达批准 5000 辆额度。</span></div>
+        <div class="ax-row"><b>产品</b><span>Cybercab：无方向盘无踏板、两排长椅、48 kWh、163 kW 前驱；unboxed 工艺首个量产产品。</span></div>
+        <div class="ax-row"><b>监管</b><span>NHTSA 已对无方向盘 Cybercab 的自我认证启动审查——与奔驰页「搁置/退市」标记同款的戏剧元素。</span></div>
+        <div class="ax-row"><b>经济</b><span>官方叙事：车辆闲置时共享（Master Plan Part 2 的 Robotaxi 经济性）；2027 年前 Robotaxi 收入尚不构成财务主要变量。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>对照国内：</b>纯视觉 vs 多传感器融合是行业通用话题，总览页智驾表已横向覆盖；本页只保留特斯拉独有的一面——<b>车队数据闭环是它敢删代码的底气</b>：100 万段视频「勉强能用」、300 万「会 Wow」、1000 万「难以置信」（马斯克原话口径）。</div>
+  </section>
+
+  <section class="sec" id="pivot">
+    <div class="sec-h"><span class="no">10</span><h2>战略转向 · 2026 的收缩与接棒</h2><span class="hint">特斯拉版「战略回调」</span></div>
+    <p class="lead">与奔驰页的「收敛与回调」同构：2026 年的特斯拉在收缩汽车矩阵——<span class="hl">两代产线退场、低价车改道、AI5 让位机器人</span>。这不是失败叙事，而是把「造车机器」复制到第二条产品线前的资源重排。</p>
+    <div class="prod">
+      <div class="pcard stop"><div class="pt">Model S / X 停产</div><div class="pp">2026Q2 · 官方宣布</div><p>Fremont 产线转产 Optimus；S/X 的分布式 EEA（44 ECU、线束 3 km）作为历史样本退场。四代产线里第一代谢幕。</p></div>
+      <div class="pcard stop"><div class="pt">Cybertruck 将停产</div><div class="pp">计划 2027 年中 · 为 Cybercab 腾产能</div><p>三年累计约 7.1 万辆 vs 25 万年销目标、12.5 万产能——需求端没接住制造端的革命；800V/48V/Etherloop 的技术遗产转入 Cybercab。</p></div>
+      <div class="pcard stop"><div class="pt">低价车计划改道</div><div class="pp">2025-10 · 被 Standard 版取代</div><p>原「下一代平台 2.5 万美元车型」目标被「Standard 版」取代（现有车型减配降价路线）——unboxed 专属的全新低价车让位给了 Cybercab。</p></div>
+      <div class="pcard stop"><div class="pt">AI5 优先 Optimus</div><div class="pp">2026-11-22 · 马斯克原话</div><p>「Cars will remain at AI4」——下一代自研算力优先供人形机器人而非汽车。汽车在算力竞赛里被主动降级为成熟平台。</p></div>
+      <div class="pcard stop"><div class="pt">2027 下半年无新车</div><div class="pp">官方口径 · 产品空窗</div><p>汽车业务收缩、自动驾驶叙事接棒：Robotaxi 扩张（内华达 5000 辆额度）+ Optimus 量产筹备，是未来 18 个月的两个主战场。</p></div>
+    </div>
+    <div class="note"><b>读法：</b>五张卡里没有一张是「新产品发布」——这与奔驰页「搁置/退市」标记组件的用法呼应：六家专属页里，两家的 2026 主叙事都是收缩。区别在方向：奔驰把资源收回到 4 个平台等 MMA；特斯拉把资源搬出汽车，押 Robotaxi 与 Optimus。</div>
+  </section>
+
+  <section class="sec" id="china">
+    <div class="sec-h"><span class="no">11</span><h2>中国坐标 · 上海工厂与 FSD 的两种节奏</h2><span class="hint">特斯拉页独家增量</span></div>
+    <p class="lead">大众的中国坐标是「研发反哺全球」，奔驰是「中国专属写进立项」，比亚迪是「规模兑换普及速度」——特斯拉的中国坐标是第五种：<b>上海工厂是全球效率标杆，FSD 入华是另一种慢</b>。</p>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">出口与工厂 · 效率标杆</div>
+        <div class="ax-row"><b>出口中心</b><span>上海超级工厂是特斯拉全球出口中心：2026-06 单月出口 3.62 万辆、同比 +257%。</span></div>
+        <div class="ax-row"><b>节拍</b><span>Model Y 单车节拍 33 秒——unboxed「5–10 秒」目标的现实对标基准。</span></div>
+        <div class="ax-row"><b>专供</b><span>Model Y L 六座版上海制造、出口亚太；2026 款长续航后驱 CLTC 821 km。</span></div>
+        <div class="ax-row"><b>召回</b><span>Model Y L 后弹簧免费更换活动等本土化质量响应——出口中心的售后半径以中国为圆心。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">智驾与标准 · 另一种慢</div>
+        <div class="ax-row"><b>FSD 入华</b><span>截至 2026-09 公开可查仅 5000 辆 HW4 车辆灰度测试，未全面落地——与得州 1507 辆 Robotaxi 形成两种节奏。</span></div>
+        <div class="ax-row"><b>国标</b><span>2026-06 L2 级自动驾驶国标发布、2027-01 实施——FSD 在华路径将按国标口径重写。</span></div>
+        <div class="ax-row"><b>超充</b><span>在华超充站 2600+、桩 13000+；全球口径超充自建成本约为竞品一半，NACS 已成 SAE J3400。</span></div>
+        <div class="ax-row"><b>口径</b><span>灰度数量与出口数字均按公开报道口径，不与官方财报混写；如与官方最新披露冲突，以官方为准。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>一句话：</b>中国给了特斯拉制造效率的极值样本，也给它设置了智驾落地的最高门槛——上海节拍 33 秒是「机器造机器」的现有上限，FSD 灰度 5000 辆是「软件定义汽车」在华的现实下限。</div>
+  </section>
+
+  <section class="sec" id="systems">
+    <div class="sec-h"><span class="no">12</span><h2>五大系统 × 特斯拉 · 纵深表</h2><span class="hint">只看特斯拉这一列</span></div>
+    <p class="lead">总览页做六家横向对比，这里把特斯拉这一列抽出来做纵深：每个系统沿「S/X 时代 → 3/Y 时代 → Cybertruck 与 Cybercab」看它怎么变。想看和其他五家的对表，请回总览页。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>系统</th><th>S/X 时代（2012–2026）</th><th>3/Y 时代（2017–）</th><th>Cybertruck 与 Cybercab（2023–）</th></tr></thead>
+      <tbody>
+        <tr><td>动力</td><td>400V/12V；双电机/三电机Performance；分布式供电</td><td>400V/16V；效率导向的单电机/双电机；SiC 电控</td><td>800V + 48V 双电气系统；Cybercab 48 kWh 163 kW 前驱</td></tr>
+        <tr><td>底盘</td><td>传统钢铝混合；空气悬架（S/X）</td><td>与 Model 3 共用底盘（约 75% 零件共享）；一体化压铸后底板</td><td>9000 吨压铸 + 外骨骼不锈钢车身；线控转向</td></tr>
+        <tr><td>车身</td><td>传统冲压焊装；铝门板等轻量化</td><td>mega casting：后底板 70→1、前后机舱 171→2、焊点 -1600+</td><td>CTC 结构电池包 123 kWh；unboxed 六总成并行合拢</td></tr>
+        <tr><td>电子电气</td><td>约 44 个 ECU 分布式；线束约 3 km</td><td>CCM 中央计算 + 左/右车身控制器；线束 1.5 km</td><td>Etherloop 环形以太网 + 区域化；线束约 1 km；无方向盘无踏板</td></tr>
+        <tr><td>智能驾驶</td><td>HW1（Mobileye）→ HW2/HW2.5；Autopilot 起步</td><td>HW3 自研 FSD 芯片 → AI4 720 TOPS；纯视觉路线定型</td><td>FSD v15 + UVE 三端共用；Robotaxi 1507 辆运营、NHTSA 审查中</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>口径：</b>与总览页五大系统表同源，纵向补充官方口径；完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="sec-h"><span class="no">13</span><h2>产品矩阵 · 大单品与退场标记</h2><span class="hint">按产线代际归属看代表车型</span></div>
+    <p class="lead">特斯拉的产品矩阵在 2026 年出现六家独一份的景象：<span class="hl">在售车型比在研平台少</span>——S/X 停产、Cybertruck 将停，矩阵向 Cybercab 与 Optimus 收拢。带 <b style="color:#993c1d">■</b> 标记的为退场车型。</p>
+    <div class="prod">
+      <div class="pcard"><div class="pt">Model 3</div><div class="pp">3/Y 产线 · 400V · CCM</div><p>焕新版走量轿车；与 Model Y 约 75% 零件共享；AI4 硬件全系标配。</p></div>
+      <div class="pcard"><div class="pt">Model Y</div><div class="pp">3/Y 产线 · mega casting 首量产</div><p>全球销量支柱；Y L 六座上海造出口亚太；2026 款长续航后驱 CLTC 821 km；后底板 70→1 的样板车。</p></div>
+      <div class="pcard stop"><div class="pt">■ Model S / Model X</div><div class="pp">第一代产线 · 2026Q2 停产</div><p>2012 OTA 起点、44 ECU 分布式样本；停产转产 Optimus——旗舰位置由 Cybercab 叙事接棒。</p></div>
+      <div class="pcard stop"><div class="pt">■ Cybertruck</div><div class="pp">2023– · 计划 2027 年中停产</div><p>800V/48V/Etherloop/线控转向/4680 结构电池的技术旗舰；三年约 7.1 万辆，需求端未兑现。</p></div>
+      <div class="pcard"><div class="pt">Cybercab</div><div class="pp">unboxed 首量产 · 2026-02 得州</div><p>无方向盘无踏板、48 kWh、163 kW 前驱；Robotaxi 主力（得州 773 辆）；AI4。</p></div>
+      <div class="pcard"><div class="pt">Semi</div><div class="pp">商用车线 · 内华达</div><p>纯电半挂卡车；800V 高压与 Cybertruck 同代电气思路；商用车队运营先行。</p></div>
+      <div class="pcard"><div class="pt">Optimus</div><div class="pp">机器人线 · AI5 优先供给</div><p>人形机器人：与 FSD 共享 UVE 视觉与芯片栈；S/X 停产后 Fremont 产线转产——「造车机器」的第二个应用。</p></div>
+      <div class="pcard"><div class="pt">Megapack / 能源</div><div class="pp">储能线 · Master Plan Part 3</div><p>2025 年储能收入 128 亿美元、同比 +27%，增速超汽车——240 TWh 蓝图的产品化落点。</p></div>
+    </div>
+    <div class="note"><b>文化坐标：</b>比亚迪用「技术鱼池 + 品牌分层」扩大覆盖，特斯拉用「大单品 + 工艺收敛」收缩覆盖——同一个垂直整合命题的两端。矩阵的下一步不取决于工厂（工厂已领先），而取决于监管（NHTSA 审查、中国国标）与需求端。</div>
+  </section>
+
+  <section class="sec" id="videos">
+    <div class="sec-h"><span class="no">14</span><h2>视频 · 特斯拉专题的九种视角</h2><span class="hint">点击加载 · 一行三列 · 第三行为压铸与工厂专片</span></div>
+    <div class="adVidGrid" id="adVidGrid_tesla-architecture">
+      <div class="vgTitle">视频 · 九条特斯拉专属视角（点击加载）</div>
+      <div class="vgRow">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-1.mp4" data-poster="https://aegisdelve.com/videos/tsla-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-1-poster.jpg" alt="视频封面：拆解特斯拉4680电池" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd1">拆解特斯拉 4680 电池：电芯结构、电极材料分析与 2170 对比——全极耳与干电极的原理解读，对应「4680+CTC」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-2.mp4" data-poster="https://aegisdelve.com/videos/tsla-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-2-poster.jpg" alt="视频封面：别再问我什么是端到端了" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd2">「别再问我什么是端到端了，十分钟包懂」——端到端神经网络的原理科普，对应「FSD 与 Robotaxi」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-3.mp4" data-poster="https://aegisdelve.com/videos/tsla-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-3-poster.jpg" alt="视频封面：特斯拉FSD V15画面像GTA" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd3">特斯拉 FSD V15 画面像 GTA，却只用一部手机的算力？——v15 与 AI4 算力的实机解读，对应「FSD 与 Robotaxi」。</p>
+        </div>
+      </div>
+      <div class="vgRow" style="margin-top:16px">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-4.mp4" data-poster="https://aegisdelve.com/videos/tsla-4-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-4-poster.jpg" alt="视频封面：第一人称沉浸特斯拉无方向盘Cybercab" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd4">第一人称沉浸：特斯拉无方向盘 Cybercab 从上车到下车——unboxed 首量产产品的实车体验，对应「四代产线」与「战略转向」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-5.mp4" data-poster="https://aegisdelve.com/videos/tsla-5-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-5-poster.jpg" alt="视频封面：特斯拉赛博皮卡4680圆柱三元高镍LG电芯拆解" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd5">特斯拉赛博皮卡 4680 圆柱三元高镍 LG 电芯拆解——外供与自产双线并行的电芯实样本，对应「4680+CTC」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-6.mp4" data-poster="https://aegisdelve.com/videos/tsla-6-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-6-poster.jpg" alt="视频封面：焕新特斯拉Model Y超详细体验测评" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd6">焕新特斯拉 Model Y 超详细体验测评——走量主力与 mega casting 首量产车型的产品实感，对应「产品矩阵」。</p>
+        </div>
+      </div>
+      <div class="vgRow" style="margin-top:16px">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-7.mp4" data-poster="https://aegisdelve.com/videos/tsla-7-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-7-poster.jpg" alt="视频封面：一体化压铸 特斯拉降价幕后推手" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd7">一体化压铸：特斯拉降价幕后推手？还要颠覆汽车业？——Giga Casting 的成本逻辑与行业冲击，对应「制造范式」与「零件收敛实验台」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-8.mp4" data-poster="https://aegisdelve.com/videos/tsla-8-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-8-poster.jpg" alt="视频封面：打个飞的去上海参观特斯拉上海超级工厂" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd8">打个飞的去上海参观特斯拉上海超级工厂——出口中心与 33 秒节拍的实地探访，对应「中国坐标」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/tsla-9.mp4" data-poster="https://aegisdelve.com/videos/tsla-9-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/tsla-9-poster.jpg" alt="视频封面：GigaFactory 特斯拉高科技工厂揭秘" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd9">【翻译】GigaFactory · 特斯拉高科技工厂揭秘——「the machine that builds the machine」的工厂本体，对应「革命回目·制造」。</p>
+        </div>
+      </div>
+      <p class="vgCredit" id="vgCredit"><b>引用声明：</b>以上 9 条视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b><a href="https://www.bilibili.com/video/BV1Ca411S7Yp" target="_blank" rel="noopener noreferrer">EV观察员</a>（4680 拆解）、<a href="https://www.bilibili.com/video/BV1Ky2RYsEqK" target="_blank" rel="noopener noreferrer">42号车库</a>（端到端十分钟）、<a href="https://www.bilibili.com/video/BV141yDzSEeA" target="_blank" rel="noopener noreferrer">三驱兄弟</a>（FSD V15）、<a href="https://www.bilibili.com/video/BV1pzbn6ME7o" target="_blank" rel="noopener noreferrer">知行合one_</a>（Cybercab 沉浸）、<a href="https://www.bilibili.com/video/BV1v6WL6eED3" target="_blank" rel="noopener noreferrer">艾驰腾新能源三电专修</a>（LG 4680 拆解）、<a href="https://www.bilibili.com/video/BV1FYyVzPErJ" target="_blank" rel="noopener noreferrer">对的时间点灬</a>（焕新 Model Y）、<a href="https://www.bilibili.com/video/BV1SY4y1D7Nt" target="_blank" rel="noopener noreferrer">X科技实验室</a>（一体化压铸）、<a href="https://www.bilibili.com/video/BV1HL411B7N7" target="_blank" rel="noopener noreferrer">极客阿来</a>（上海超级工厂探访）、<a href="https://www.bilibili.com/video/BV1g7411J7zD" target="_blank" rel="noopener noreferrer">老叶的特斯拉</a>（GigaFactory 揭秘）。特别感谢各位 UP 主对知识的公开分享。</p>
+    </div>
+  </section>
+
+  <details class="srcfold" id="source">
+    <summary><span class="no">15</span><h2>口径与来源</h2><span class="hint">点击展开</span></summary>
+    <div class="panel">
+      <p><b>Master Plan 三部曲（原文）：</b><a href="https://www.tesla.com/blog/secret-tesla-motors-master-plan" target="_blank" rel="noopener noreferrer">The Secret Tesla Motors Master Plan（2006-08-02）</a>、<a href="https://www.tesla.com/blog/master-plan-part-deux" target="_blank" rel="noopener noreferrer">Master Plan, Part Deux（2016-07-20）</a>、Master Plan Part 3（2023-03-01 投资者日：240 TWh 储能、30 TW 可再生、约 10 万亿美元制造投资）。</p>
+      <p><b>The Algorithm 与制造思想：</b>Walter Isaacson《Elon Musk》（2023）——五步工作法、傻瓜指数、「the machine that builds the machine」「设计车的大脑消耗远小于设计工厂」、工程师工位放产线边、2018-04「过度自动化是我的错误，人类被低估了」。思想梳理为二手归纳，原文以传记为准。</p>
+      <p><b>一体化压铸：</b><a href="http://sae.org.cn/articles/2020072202" target="_blank" rel="noopener noreferrer">SAE 国际汽车工程师学会 · 特斯拉压铸轻量化结构策略</a>（IDRA OL6100CS 首客户、Munro 评价）、<a href="https://m.sfccn.com/2026/9-10/wNMDE1MDhfMjIzNzUwNw.html" target="_blank" rel="noopener noreferrer">南方财经 · 万吨压铸争议与力劲 6000 吨始末</a>（70 件→2 件、焊点 -1000+、1–2h→80–90s、成本 -20%、9000 吨级）。</p>
+      <p><b>Munro 拆解闭环：</b>Model 3 拆解 227 改进点、Model Y 后底板 70 件点数核对、2020Q1 财报公开致谢——外部拆解→承认→改设计的完整证据链。</p>
+      <p><b>unboxed：</b>2023-03 投资者日（六大总成并行、占地 -40%）、2025-09 美国专利授权、2026-02 Cybercab 得州投产；节拍目标 5–10 秒对照上海 33 秒（公开报道口径）。</p>
+      <p><b>缺芯与垂直整合：</b><a href="https://view.inews.qq.com/k/20220204A01SD200" target="_blank" rel="noopener noreferrer">集微网 · 特斯拉「不缺芯」背后</a>（19 种 MCU 变体、迪斯「2–3 周改写软件」、93.6 万辆 +87%）、Wikipedia Tesla US dealership disputes（高盛口径 2016 垂直整合度 60%、直营法理与 50 州格局、自营信息回流口径）。</p>
+      <p><b>直营与超充：</b>Wikipedia Tesla US dealership disputes（无特许、三州格局）、<a href="https://en.wikipedia.org/wiki/Supercharger_network" target="_blank" rel="noopener noreferrer">Wikipedia Supercharger network</a>（V3 250 kW/V3+ 325 kW/V4 500 kW·800V、NACS→SAE J3400 2024-09、建桩成本约竞品一半）。</p>
+      <p><b>FSD 端到端：</b><a href="https://m.nbd.com.cn/shendu/2023-11-28/3136389.html" target="_blank" rel="noopener noreferrer">每日经济新闻 · FSD V12 代码 30 万行→2000 行</a>、<a href="https://thepaper.cn/newsDetail_forward_25460026" target="_blank" rel="noopener noreferrer">澎湃新闻 · V12 99% 依赖神经网络</a>（photon in, controls out）；v15 UVE 与 AI4-only 口径按 2026-11 公开报道。</p>
+      <p><b>Robotaxi 与监管：</b>得州车队 1507 辆（Cybercab 773 + Model Y 734）、内华达 5000 辆额度、NHTSA 对 Cybercab 无方向盘自我认证启动审查——均为 2026 公开报道口径。</p>
+      <p><b>4680 与财务：</b>2026-01 股东信（干电极正负极规模化量产、自产电芯装 Model Y）、2025-11 股东大会「可能是错误决定」口径；2025 财年营收 948.27 亿美元 -2.9%、归母净利 37.94 亿 -46.8%（4Q25 财报）；Cybertruck 三年约 7.1 万辆（公开上险/交付口径）。</p>
+      <p><b>中国坐标：</b>2026-06 上海单月出口 3.62 万辆 +257%、Model Y L 六座出口亚太、FSD 入华 5000 辆 HW4 灰度（截至 2026-09 公开可查）、2026-06 L2 国标发布 2027-01 实施、在华超充 2600+ 站 13000+ 桩——均按公开报道口径。</p>
+      <p><b>车身侧影：</b><a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo #97247 家用三厢车侧影</a>（SVG Repo License，免费商用可改），按比例重绘，不对应具体车型，与吉利/大众/丰田/奔驰/比亚迪独立页、六家总览页同一套视觉语言。</p>
+      <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见视频区引用声明。</p>
+      <p><b>规划口径：</b>unboxed 节拍、Robotaxi 扩张、AI5 量产节奏、FSD 入华路径均为规划或报道口径，不与已量产内容混写；如与官方最新发布冲突，以官方为准。</p>
+    </div>
+  </details>
+</main>
+
+<footer>特斯拉汽车架构平台 · 反平台与制造革命 · v1.0 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 六家车企总览</a>　·　<a href="/byd-architecture/">比亚迪页 →</a>　·　<a href="/mercedes-architecture/">奔驰页 →</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
+<script>
+(function(){
+  var CARPTS=[[1.075,1.007],[1.073,1.008],[1.064,1.015],[1.048,1.026],[1.024,1.041],[0.995,1.06],[0.959,1.083],[0.917,1.107],[0.871,1.134],[0.819,1.162],[0.764,1.191],[0.704,1.221],[0.641,1.25],[0.576,1.278],[0.507,1.304],[0.437,1.329],[0.364,1.351],[0.291,1.37],[0.239,1.381],[0.154,1.394],[0.059,1.404],[-0.041,1.412],[-0.147,1.417],[-0.257,1.42],[-0.368,1.42],[-0.479,1.419],[-0.589,1.417],[-0.696,1.413],[-0.799,1.408],[-0.895,1.402],[-0.983,1.396],[-1.061,1.389],[-1.128,1.383],[-1.182,1.376],[-1.222,1.37],[-1.246,1.365],[-1.287,1.354],[-1.336,1.34],[-1.39,1.324],[-1.448,1.304],[-1.509,1.284],[-1.572,1.262],[-1.634,1.239],[-1.696,1.216],[-1.756,1.194],[-1.812,1.173],[-1.862,1.154],[-1.907,1.137],[-1.944,1.123],[-1.972,1.112],[-1.99,1.105],[-1.996,1.102],[-1.998,1.103],[-2.011,1.104],[-2.033,1.107],[-2.062,1.11],[-2.098,1.113],[-2.138,1.115],[-2.182,1.117],[-2.228,1.118],[-2.273,1.117],[-2.318,1.113],[-2.36,1.108],[-2.398,1.099],[-2.43,1.087],[-2.455,1.072],[-2.471,1.052],[-2.477,1.028],[-2.472,0.998],[-2.465,0.978],[-2.457,0.951],[-2.452,0.928],[-2.45,0.908],[-2.45,0.891],[-2.453,0.875],[-2.457,0.861],[-2.463,0.848],[-2.47,0.836],[-2.478,0.822],[-2.487,0.808],[-2.496,0.792],[-2.506,0.774],[-2.515,0.753],[-2.524,0.729],[-2.533,0.701],[-2.54,0.668],[-2.544,0.645],[-2.547,0.612],[-2.547,0.581],[-2.545,0.552],[-2.541,0.525],[-2.535,0.5],[-2.527,0.478],[-2.519,0.457],[-2.51,0.438],[-2.501,0.422],[-2.492,0.408],[-2.483,0.396],[-2.475,0.386],[-2.468,0.378],[-2.463,0.372],[-2.459,0.369],[-2.458,0.368],[-2.342,0.311],[-2.315,0.31],[-2.29,0.31],[-2.265,0.31],[-2.24,0.31],[-2.216,0.309],[-2.192,0.309],[-2.168,0.308],[-2.146,0.307],[-2.123,0.306],[-2.101,0.305],[-2.079,0.304],[-2.058,0.303],[-2.038,0.302],[-2.017,0.301],[-1.998,0.299],[-1.978,0.298],[-1.965,0.297],[-1.966,0.298],[-1.966,0.299],[-1.966,0.301],[-1.966,0.302],[-1.966,0.303],[-1.966,0.304],[-1.966,0.305],[-1.966,0.307],[-1.966,0.308],[-1.966,0.309],[-1.966,0.31],[-1.966,0.312],[-1.967,0.313],[-1.967,0.314],[-1.967,0.315],[-1.967,0.316],[-1.967,0.317],[-1.965,0.355],[-1.958,0.392],[-1.948,0.428],[-1.934,0.463],[-1.917,0.495],[-1.896,0.527],[-1.872,0.556],[-1.845,0.583],[-1.816,0.608],[-1.784,0.63],[-1.749,0.65],[-1.713,0.667],[-1.674,0.681],[-1.634,0.692],[-1.592,0.7],[-1.549,0.704],[-1.52,0.705],[-1.476,0.703],[-1.433,0.698],[-1.392,0.689],[-1.353,0.677],[-1.315,0.662],[-1.279,0.644],[-1.245,0.623],[-1.214,0.6],[-1.185,0.574],[-1.159,0.546],[-1.137,0.516],[-1.117,0.485],[-1.101,0.451],[-1.088,0.416],[-1.079,0.38],[-1.074,0.343],[-1.073,0.317],[-1.073,0.312],[-1.073,0.307],[-1.073,0.302],[-1.074,0.297],[-1.074,0.292],[-1.075,0.287],[-1.075,0.282],[-1.076,0.277],[-1.076,0.272],[-1.077,0.267],[-1.078,0.262],[-1.079,0.257],[-1.08,0.252],[-1.081,0.247],[-1.082,0.242],[-1.083,0.237],[1.084,0.234],[1.083,0.237],[1.082,0.242],[1.081,0.247],[1.08,0.252],[1.079,0.257],[1.078,0.262],[1.077,0.267],[1.077,0.272],[1.076,0.277],[1.075,0.282],[1.075,0.287],[1.075,0.292],[1.074,0.297],[1.074,0.302],[1.074,0.307],[1.074,0.312],[1.074,0.317],[1.074,0.343],[1.079,0.38],[1.088,0.416],[1.101,0.451],[1.117,0.485],[1.137,0.516],[1.16,0.546],[1.186,0.574],[1.214,0.6],[1.246,0.623],[1.279,0.644],[1.315,0.662],[1.353,0.677],[1.393,0.689],[1.434,0.698],[1.476,0.703],[1.52,0.705],[1.55,0.704],[1.593,0.7],[1.634,0.692],[1.675,0.681],[1.713,0.667],[1.75,0.65],[1.784,0.63],[1.816,0.608],[1.846,0.583],[1.872,0.556],[1.896,0.527],[1.917,0.495],[1.935,0.463],[1.949,0.428],[1.959,0.392],[1.965,0.355],[1.967,0.317],[1.967,0.314],[1.967,0.309],[1.967,0.304],[1.967,0.298],[1.966,0.293],[1.966,0.288],[1.965,0.283],[1.965,0.278],[1.964,0.273],[1.963,0.268],[1.963,0.263],[1.962,0.258],[1.961,0.253],[1.96,0.249],[1.959,0.244],[1.958,0.239],[1.957,0.234],[2.279,0.237],[2.287,0.246],[2.295,0.254],[2.304,0.26],[2.313,0.266],[2.323,0.271],[2.332,0.276],[2.342,0.279],[2.351,0.282],[2.36,0.285],[2.368,0.287],[2.376,0.288],[2.382,0.289],[2.388,0.29],[2.392,0.29],[2.395,0.29],[2.397,0.29],[2.402,0.294],[2.416,0.306],[2.428,0.321],[2.438,0.339],[2.448,0.358],[2.455,0.379],[2.462,0.401],[2.467,0.424],[2.471,0.447],[2.474,0.47],[2.477,0.493],[2.478,0.514],[2.479,0.534],[2.48,0.553],[2.48,0.569],[2.48,0.583],[2.479,0.594],[2.479,0.6],[2.476,0.609],[2.471,0.619],[2.465,0.629],[2.457,0.641],[2.448,0.653],[2.439,0.664],[2.428,0.676],[2.418,0.688],[2.407,0.699],[2.397,0.709],[2.387,0.719],[2.379,0.727],[2.371,0.734],[2.365,0.74],[2.361,0.744],[2.359,0.745],[2.34,0.755],[2.274,0.784],[2.197,0.811],[2.11,0.837],[2.015,0.86],[1.915,0.883],[1.812,0.903],[1.707,0.922],[1.604,0.939],[1.504,0.954],[1.409,0.967],[1.322,0.979],[1.245,0.988],[1.18,0.996],[1.128,1.002],[1.093,1.005],[1.076,1.007]];
+  var f=function(n){return Math.round(n*10)/10;};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  /* ===== 02 The Algorithm 五步 SVG ===== */
+  (function(){
+    var v=document.getElementById('algoView');
+    if(!v) return;
+    var steps=[
+      ['1 · 质疑每项要求','署名到人，不许是部门；','聪明人提的要求最危险'],
+      ['2 · 删除','删掉所有能删的零件与流程；','加回 10% 才算删够'],
+      ['3 · 简化优化','放在删除之后；','别优化不该存在的东西'],
+      ['4 · 加快周期','缩短循环时间；','先简单，再提速'],
+      ['5 · 自动化','最后一步；','先自动化 = 2018 年的教训']
+    ];
+    var s='<svg viewBox="0 0 920 190" role="img" aria-label="The Algorithm 五步工作法：质疑、删除、简化、加速、自动化">';
+    s+='<rect x="0" y="0" width="920" height="190" fill="#f7faf8"/>';
+    s+='<text x="26" y="24" font-size="11" fill="#88938a">Isaacson《Elon Musk》· 成型于 2017–18 Model 3 产能地狱 · 顺序不可颠倒</text>';
+    steps.forEach(function(d,i){
+      var x=26+i*178,w=158,h=86,y=40;
+      s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>';
+      s+='<text x="'+(x+w/2)+'" y="'+(y+22)+'" font-size="12.5" font-weight="600" text-anchor="middle" fill="#007d7b">'+esc(d[0])+'</text>';
+      d.slice(1).forEach(function(ln,j){
+        s+='<text x="'+(x+w/2)+'" y="'+(y+44+j*17)+'" font-size="9.5" text-anchor="middle" fill="#42564e">'+esc(ln)+'</text>';
+      });
+      if(i>0){
+        s+='<path d="M'+(x-12)+' '+(y+43)+' L'+(x-3)+' '+(y+43)+'" stroke="#007d7b" stroke-width="1.4" marker-end="url(#algA)"/>';
+      }
+    });
+    s+='<defs><marker id="algA" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#007d7b"/></marker></defs>';
+    s+='<text x="460" y="158" font-size="11.5" text-anchor="middle" fill="#993c1d">配套铁律：唯一不可违反的规则是物理定律，其余都只是建议</text>';
+    s+='<text x="460" y="176" font-size="10.5" text-anchor="middle" fill="#647770">反面注脚：2018-04 马斯克承认「过度自动化是我的错误，人类被低估了」——第 5 步放最后就是这条教训的制度化</text>';
+    s+='</svg>';
+    v.innerHTML=s;
+  })();
+
+  /* ===== 04 压铸收敛对比 SVG ===== */
+  (function(){
+    var v=document.getElementById('castView');
+    if(!v) return;
+    var rows=[
+      ['后底板零件','70 件','1 件',400,7],
+      ['焊点','1600+','0',400,4],
+      ['装配时间','1–2 小时','80–90 秒',400,9],
+      ['参与机器人','约 300 台','免除',400,5]
+    ];
+    var s='<svg viewBox="0 0 920 236" role="img" aria-label="Model Y 后底板：传统冲压焊装与一体化压铸对比">';
+    s+='<rect x="0" y="0" width="920" height="236" fill="#f7faf8"/>';
+    s+='<text x="26" y="26" font-size="12.5" font-weight="600" fill="#183e3b">Model Y 后底板 · 传统冲压焊装 vs 一体化压铸（6000 吨 Giga Press）</text>';
+    rows.forEach(function(r,i){
+      var y=52+i*44;
+      s+='<text x="26" y="'+(y+13)+'" font-size="11.5" fill="#183e3b">'+esc(r[0])+'</text>';
+      s+='<rect x="140" y="'+y+'" width="'+r[3]+'" height="16" rx="8" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.8"/>';
+      s+='<text x="'+(140+r[3]+10)+'" y="'+(y+13)+'" font-size="11" fill="#5f5e5a">传统 '+esc(r[1])+'</text>';
+      s+='<rect x="140" y="'+(y+20)+'" width="'+r[4]+'" height="16" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>';
+      s+='<text x="'+(140+r[4]+10)+'" y="'+(y+33)+'" font-size="11" fill="#007d7b">压铸 '+esc(r[2])+'</text>';
+    });
+    s+='<text x="26" y="226" font-size="10.5" fill="#88938a">另：前+后机舱 171 件→2 件、焊点 -1600+；车身车间占地 -30%；与 CTC 组合全车减重约 10%、减约 370 个零件（官方口径）</text>';
+    s+='</svg>';
+    v.innerHTML=s;
+  })();
+
+  /* ===== 05 零件收敛实验台 ===== */
+  var CL=[
+    {n:'传统冲压焊装',tag:'串联四车间 · 70 件拼一个底板',
+     meta:'<b>范式：</b>冲压→焊装→涂装→总装四车间顺序流转。后底板由约 70 个冲压件拼焊，前后机舱合计 171 件，焊点 1600+，约 300 台机器人参与，装配 1–2 小时。',
+     vars:'<em>后底板 70 件</em>（图示取代表性 12 格）；<em>焊点 1600+</em>；<em>300 台机器人</em>；<em>工时 1–2 h</em>——每一个数字都是「加法」堆出来的。'},
+    {n:'一体压铸',tag:'6000 吨 Giga Press · 一次成型',
+     meta:'<b>范式：</b>熔炼铝液高压射入模具，后底板一次压出：70→1、前后机舱 171→2；免热处理铝合金省去整条热处理线。',
+     vars:'<em>70→1</em>；<em>171→2</em>；<em>焊点 -1600+</em>；<em>300 台机器人免除</em>；<em>1–2 h → 80–90 秒</em>——The Algorithm 第 2 步「删除」的物理版。'},
+    {n:'unboxed 并行装配',tag:'六大总成 · 一次合拢',
+     meta:'<b>范式：</b>放弃一条长流水线：前舱、后舱、结构电池包、座舱、预涂装外覆盖件并行生产，最后一次性合拢；省去整车喷涂工序。',
+     vars:'<em>六大总成并行</em>；<em>一次合拢</em>；<em>占地 -40%</em>；<em>节拍目标 5–10 秒</em>（对照上海 33 秒）——删除的对象从零件升级为工位。'}
+  ];
+  var clCur=0;
+  var clTabs=document.getElementById('clTabs'),clView=document.getElementById('clView'),
+      clMeta=document.getElementById('clMeta'),clVar=document.getElementById('clVar'),
+      clTitle=document.getElementById('clTitle');
+  function clDraw(){
+    var S=0.086,xF=162,yG=204,wb=2790,ln=4830,ht=1495;
+    var xR=xF+wb*S,non=Math.max(0,ln-wb),fo=non*0.42,ro=non*0.58;
+    var xN=xF-fo*S,xT=xR+ro*S;
+    var X0=-2.547,X1=2.48,WA=1.515,Y0=0.234,Y1=1.42;
+    var SY=(ht*S)/(Y1-Y0);
+    function mx(x){
+      if(x>=WA) return xN+(X1-x)/(X1-WA)*(xF-xN);
+      if(x<=-WA) return xR+(-WA-x)/(-WA-X0)*(xT-xR);
+      return xF+(WA-x)/(2*WA)*(xR-xF);
+    }
+    function my(y){return yG-(y-Y0)*SY;}
+    var body=CARPTS.map(function(p,i){return (i?'L':'M')+f(mx(p[0]))+' '+f(my(p[1]));}).join('')+'Z';
+    var cy=my(0.30),R=0.40*(xR-xF)/(2*WA),groundY=cy+R;
+    var mid=(xF+xR)/2;
+    var s='<svg viewBox="0 0 640 320" role="img" aria-label="零件收敛实验台：三种制造范式下的 Model Y 后底板与机舱">';
+    s+='<rect x="0" y="0" width="640" height="320" fill="#f7faf8"/>';
+    s+='<defs>';
+    [['clB','#007d7b'],['clG','#5f5e5a'],['clL','#185fa5'],['clC','#993c1d']].forEach(function(mk){
+      s+='<marker id="'+mk[0]+'" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+mk[1]+'"/></marker>';
+    });
+    s+='</defs>';
+    s+='<line x1="34" y1="'+f(groundY)+'" x2="606" y2="'+f(groundY)+'" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<path d="'+body+'" fill="#eef3f1" stroke="#007d7b" stroke-width="1.5" stroke-linejoin="round"/>';
+    var z1a=xF+42,z1b=mid-6,z2a=mid+6,z2b=xR-42,by=176,bh=32;
+    if(clCur===0){
+      // 传统：后底板 6x2 网格 + 前舱 4x2 网格
+      var cols1=6,rows1=2,gap=2,w1=(z2b-z2a-gap*(cols1-1))/cols1,h1=(bh-gap*(rows1-1))/rows1;
+      for(var c=0;c<cols1;c++)for(var r=0;r<rows1;r++){
+        s+='<rect x="'+f(z2a+c*(w1+gap))+'" y="'+(by+r*(h1+gap))+'" width="'+f(w1)+'" height="'+f(h1)+'" rx="2" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.7"/>';
+      }
+      var cols2=4,w2=(z1b-z1a-gap*(cols2-1))/cols2;
+      for(var c2=0;c2<cols2;c2++)for(var r2=0;r2<rows1;r2++){
+        s+='<rect x="'+f(z1a+c2*(w2+gap))+'" y="'+(by+r2*(h1+gap))+'" width="'+f(w2)+'" height="'+f(h1)+'" rx="2" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.7"/>';
+      }
+      s+='<text x="'+f(mid)+'" y="164" font-size="9.5" text-anchor="middle" fill="#5f5e5a">后底板 70 件（示意 12 格）+ 前机舱拼焊</text>';
+    }else if(clCur===1){
+      s+='<rect x="'+f(z2a)+'" y="'+by+'" width="'+f(z2b-z2a)+'" height="'+bh+'" rx="4" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.4"/>';
+      s+='<text x="'+f((z2a+z2b)/2)+'" y="'+(by-8)+'" font-size="10" text-anchor="middle" fill="#007d7b">后底板铸件 ×1</text>';
+      s+='<rect x="'+f(z1a)+'" y="'+by+'" width="'+f(z1b-z1a)+'" height="'+bh+'" rx="4" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.4"/>';
+      s+='<text x="'+f((z1a+z1b)/2)+'" y="'+(by-8)+'" font-size="10" text-anchor="middle" fill="#007d7b">前机舱铸件 ×1</text>';
+      s+='<path d="M'+f(z1a+12)+' '+(by+bh+26)+' L'+f(z1a+12)+' '+(by+bh+4)+'" stroke="#007d7b" stroke-width="1.3" marker-end="url(#clB)"/>';
+      s+='<text x="'+f(z1a+12)+'" y="'+(by+bh+40)+'" font-size="9.5" text-anchor="middle" fill="#007d7b">Giga Press</text>';
+    }else{
+      var mw=z2b-z2a;
+      s+='<rect x="'+f(z1a)+'" y="'+by+'" width="'+f(z1b-z1a)+'" height="'+bh+'" rx="4" fill="#faeeda" stroke="#854f0b" stroke-width="1.2"/>';
+      s+='<text x="'+f((z1a+z1b)/2)+'" y="'+(by-8)+'" font-size="10" text-anchor="middle" fill="#854f0b">前舱总成</text>';
+      var cx1=z2a,cw1=mw*0.32,cx2=cx1+cw1+6,cw2=mw*0.36,cx3=cx2+cw2+6,cw3=mw-cw1-cw2-12;
+      s+='<rect x="'+f(cx1)+'" y="'+by+'" width="'+f(cw1)+'" height="'+bh+'" rx="4" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>';
+      s+='<text x="'+f(cx1+cw1/2)+'" y="'+(by-8)+'" font-size="9" text-anchor="middle" fill="#007d7b">电池包</text>';
+      s+='<rect x="'+f(cx2)+'" y="'+by+'" width="'+f(cw2)+'" height="'+bh+'" rx="4" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>';
+      s+='<text x="'+f(cx2+cw2/2)+'" y="'+(by-24)+'" font-size="9" text-anchor="middle" fill="#185fa5">座舱</text>';
+      s+='<rect x="'+f(cx3)+'" y="'+by+'" width="'+f(cw3)+'" height="'+bh+'" rx="4" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>';
+      s+='<text x="'+f(cx3+cw3/2)+'" y="'+(by-8)+'" font-size="9" text-anchor="middle" fill="#007d7b">后舱</text>';
+      s+='<text x="'+f(mid)+'" y="138" font-size="9.5" text-anchor="middle" fill="#993c1d">外覆盖件预涂装 · 省去整车喷涂（虚线=并行产线）</text>';
+      s+='<path d="M'+f(z1a-14)+' '+(by+bh+18)+' L'+f(z1a+18)+' '+(by+2)+'" stroke="#993c1d" stroke-width="1" stroke-dasharray="4 3"/>';
+      s+='<path d="M'+f(cx1-2)+' '+(by+bh+18)+' L'+f(cx1+10)+' '+(by+2)+'" stroke="#993c1d" stroke-width="1" stroke-dasharray="4 3"/>';
+      s+='<path d="M'+f(cx3+14)+' '+(by+bh+18)+' L'+f(cx3-6)+' '+(by+2)+'" stroke="#993c1d" stroke-width="1" stroke-dasharray="4 3"/>';
+    }
+    [xF,xR].forEach(function(cx){
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
+    });
+    s+='<text x="'+f(mid)+'" y="296" font-size="10.5" text-anchor="middle" fill="#647770">'+esc(CL[clCur].n)+' · '+esc(CL[clCur].tag)+'</text>';
+    s+='</svg>';
+    clView.innerHTML=s;
+    clTitle.textContent=CL[clCur].n+' · '+CL[clCur].tag;
+    clMeta.innerHTML=CL[clCur].meta;
+    clVar.innerHTML=CL[clCur].vars;
+  }
+  function clRender(){
+    clTabs.innerHTML=CL.map(function(d,i){return '<button type="button" class="lab-tab'+(i===clCur?' on':'')+'" data-i="'+i+'">'+esc(d.n)+'</button>';}).join('');
+    clTabs.querySelectorAll('.lab-tab').forEach(function(b){b.onclick=function(){clCur=+b.dataset.i;clRender();};});
+    clDraw();
+  }
+  clRender();
+
+  /* ===== 06 四代产线矩阵 ===== */
+  var MROWS=['S / X','Model 3 / Y','Cybertruck','Cybercab'];
+  var MCOLS=['高压','低压','电池','车身工艺','计算','电子电气'];
+  var MDATA={
+    'S / X|高压':['info','400V','第一代电气系统；OTA 起点车型（2012）。'],
+    'S / X|低压':['info','12V','传统 12V 低压供电。'],
+    'S / X|电池':['info','18650 圆柱','早期 NCA 18650 电池包，模组式结构。'],
+    'S / X|车身工艺':['info','传统冲压焊装','四车间串联工艺；2026Q2 停产转产 Optimus。'],
+    'S / X|计算':['info','HW1→HW3','Mobileye 起步 → 自研 FSD 芯片（HW3，2019 更新计划）。'],
+    'S / X|电子电气':['info','44 ECU 分布式','约 44 个 ECU 各管一摊；线束约 3 km——「真架构」的反面教材。'],
+    'Model 3 / Y|高压':['info','400V','走量主力电气系统；SiC 电控。'],
+    'Model 3 / Y|低压':['info','16V','12V 升 16V：低压系统降压运行、线径减半的第一步。'],
+    'Model 3 / Y|电池':['info','2170 / LFP','2170 圆柱与磷酸铁锂并行；与 Model 3 约 75% 零件共享。'],
+    'Model 3 / Y|车身工艺':['yes','70→1 mega casting','后底板 70 件→1 件、前后机舱 171→2、焊点 -1600+——一体化压铸首量产。'],
+    'Model 3 / Y|计算':['info','HW3→AI4','AI4 720 TOPS 现役标配；FSD v15 仅支持 AI4。'],
+    'Model 3 / Y|电子电气':['yes','CCM 集中式','CCM 中央计算 + 左/右车身控制器；线束 3 km→1.5 km——六家里最早的集中式真架构之一。'],
+    'Cybertruck|高压':['yes','800V','首个 800V 量产皮卡；配合 4680 与 9000 吨压铸。'],
+    'Cybertruck|低压':['yes','48V','48V 大规模量产首例：线径减半、线束约 1 km；福特随后跟进。'],
+    'Cybertruck|电池':['yes','4680 结构电池','123 kWh 结构电池包：电芯即结构件 + CTC 取消壳体。'],
+    'Cybertruck|车身工艺':['info','9000 吨压铸+外骨骼','超大型压铸 + 不锈钢外骨骼车身；计划 2027 年中停产。'],
+    'Cybertruck|计算':['info','AI4','720 TOPS、500 万像素纯视觉 + 舱内雷达。'],
+    'Cybertruck|电子电气':['yes','Etherloop 环网','环形以太网骨干互为冗余 + 线控转向量产首搭。'],
+    'Cybercab|高压':['info','未公开','48 kWh 小电池组，官方未公布电压等级。'],
+    'Cybercab|低压':['info','未公开','官方未公布；沿用 Cybertruck 48V 思路为通行推测。'],
+    'Cybercab|电池':['info','48 kWh · 163 kW','前驱单电机；Robotaxi 运营工况按低能耗标定。'],
+    'Cybercab|车身工艺':['yes','unboxed 首量产','六大总成并行装配、一次合拢；2026-02 得州投产；2025-09 获专利。'],
+    'Cybercab|计算':['info','AI4','官方称 Cars will remain at AI4——AI5 优先供 Optimus。'],
+    'Cybercab|电子电气':['info','无方向盘无踏板','线控指令完全替代机械件——「方向盘存在的唯一前提是有人要开车」。']
+  };
+  var mxt=document.getElementById('mxTable'),mxd=document.getElementById('mxDetail');
+  function mxRender(){
+    var h='<thead><tr><th>产线代际</th>'+MCOLS.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+    MROWS.forEach(function(r){
+      h+='<tr><td>'+esc(r)+'</td>';
+      MCOLS.forEach(function(c){
+        var k=r+'|'+c,d=MDATA[k]||['no','—','公开资料中无节点。'];
+        h+='<td><div class="mxcell '+d[0]+'" data-k="'+esc(k)+'" role="button" tabindex="0" title="'+esc(d[2])+'">'+esc(d[1])+'</div></td>';
+      });
+      h+='</tr>';
+    });
+    h+='</tbody>';
+    mxt.innerHTML=h;
+    mxt.querySelectorAll('.mxcell').forEach(function(el){
+      var show=function(){
+        var k=el.dataset.k,d=MDATA[k],parts=k.split('|');
+        var tag=d[0]==='yes'?'<span class="tagcut">行业首次级</span>':'';
+        mxdetail_html(parts,tag,d);
+      };
+      el.onclick=show;
+      el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}};
+    });
+    var first=mxt.querySelector('.mxcell.yes')||mxt.querySelector('.mxcell.info');
+    if(first) first.click();
+  }
+  function mxdetail_html(parts,tag,d){
+    mxd.innerHTML='<h3>'+esc(parts[0])+' × '+esc(parts[1])+tag+'</h3><p>'+esc(d[2])+'</p>';
+  }
+  mxRender();
+
+  /* ===== 08 电子电气演进 SVG ===== */
+  (function(){
+    var v=document.getElementById('eeView');
+    if(!v) return;
+    var s='<svg viewBox="0 0 920 250" role="img" aria-label="特斯拉电子电气三代演进：分布式、集中式、环网">';
+    s+='<rect x="0" y="0" width="920" height="250" fill="#f7faf8"/>';
+    // Stage 1 Model S
+    s+='<rect x="22" y="20" width="280" height="170" rx="10" fill="#fff" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<text x="162" y="42" font-size="12.5" font-weight="600" text-anchor="middle" fill="#5f5e5a">Model S · 2012 分布式</text>';
+    for(var i=0;i<8;i++){
+      var ex=44+(i%4)*62,ey=58+Math.floor(i/4)*44;
+      s+='<rect x="'+ex+'" y="'+ey+'" width="46" height="26" rx="4" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.8"/>';
+      s+='<text x="'+(ex+23)+'" y="'+(ey+17)+'" font-size="8.5" text-anchor="middle" fill="#5f5e5a">ECU</text>';
+    }
+    s+='<text x="162" y="176" font-size="10.5" text-anchor="middle" fill="#647770">约 44 个 ECU · 线束约 3 km</text>';
+    // Stage 2 Model 3
+    s+='<rect x="330" y="20" width="280" height="170" rx="10" fill="#fff" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<text x="470" y="42" font-size="12.5" font-weight="600" text-anchor="middle" fill="#185fa5">Model 3 · 2017 集中式</text>';
+    s+='<rect x="400" y="56" width="140" height="40" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>';
+    s+='<text x="470" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#185fa5">CCM 中央计算</text>';
+    s+='<text x="470" y="88" font-size="8.5" text-anchor="middle" fill="#42564e">中央大脑</text>';
+    [['左车身控制器',362],['右车身控制器',468]].forEach(function(d){
+      s+='<rect x="'+d[1]+'" y="112" width="110" height="34" rx="6" fill="#fff" stroke="#185fa5" stroke-width="1"/>';
+      s+='<text x="'+(d[1]+55)+'" y="133" font-size="9.5" text-anchor="middle" fill="#185fa5">'+d[0]+'</text>';
+      s+='<path d="M470 96 L'+(d[1]+55)+' 112" fill="none" stroke="#185fa5" stroke-width="1" marker-end="url(#eeA)"/>';
+    });
+    s+='<text x="470" y="176" font-size="10.5" text-anchor="middle" fill="#647770">CCM + 左/右控制器 · 线束 1.5 km</text>';
+    // Stage 3 Cybertruck
+    s+='<rect x="638" y="20" width="260" height="170" rx="10" fill="#fff" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<text x="768" y="42" font-size="12.5" font-weight="600" text-anchor="middle" fill="#007d7b">Cybertruck · 2023 环网</text>';
+    s+='<ellipse cx="768" cy="106" rx="86" ry="46" fill="none" stroke="#007d7b" stroke-width="1.4" stroke-dasharray="6 4"/>';
+    var nodes=[[768,60,'中央'],[696,130,'区域 A'],[840,130,'区域 B']];
+    nodes.forEach(function(nd){
+      s+='<rect x="'+(nd[0]-34)+'" y="'+(nd[1]-13)+'" width="68" height="26" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="1"/>';
+      s+='<text x="'+nd[0]+'" y="'+(nd[1]+3)+'" font-size="9.5" text-anchor="middle" fill="#007d7b">'+nd[2]+'</text>';
+    });
+    s+='<text x="768" y="176" font-size="10.5" text-anchor="middle" fill="#647770">Etherloop 环网 · 48V · 线控转向 · 线束约 1 km</text>';
+    s+='<defs><marker id="eeA" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#185fa5"/></marker></defs>';
+    s+='<text x="460" y="222" font-size="12" text-anchor="middle" fill="#007d7b">线束 3 km → 1.5 km → 约 1 km：控制方式变了，不只是省线</text>';
+    s+='<text x="460" y="240" font-size="10.5" text-anchor="middle" fill="#647770">2021 缺芯危机的组织红利：更少 ECU + 自研固件，19 种 MCU 变体 2–3 周完成适配（迪斯口径）</text>';
+    s+='</svg>';
+    v.innerHTML=s;
+  })();
+
+  /* ===== 视频懒加载 ===== */
+  var sec=document.getElementById('adVidGrid_tesla-architecture');
+  if(sec){
+    sec.querySelectorAll('.vgBox').forEach(function(box){
+      var load=function(){
+        if(box.dataset.loaded) return;
+        box.dataset.loaded='1';
+        var v=document.createElement('video');
+        v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+        v.controls=true;v.playsInline=true;v.preload='auto';
+        v.setAttribute('controlsList','nodownload noremoteplayback');
+        v.disablePictureInPicture=true;
+        v.addEventListener('contextmenu',function(e){e.preventDefault();});
+        box.innerHTML='';box.appendChild(v);box.style.cursor='default';
+        v.play().catch(function(){});
+      };
+      box.addEventListener('click',load);
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+    });
+  }
+})();
+</script>
+</body></html>
