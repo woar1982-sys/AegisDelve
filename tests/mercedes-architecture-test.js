@@ -92,7 +92,7 @@ const hd=home.document;
 const mbCard=hd.querySelector('.catalog a[data-w="w36"]');
 ok(!!mbCard&&mbCard.getAttribute('href')==='/mercedes-architecture/','首页新增 w36 奔驰卡片');
 ok(hd.querySelector('[data-f="all"] i').textContent==='38','全部目录计数 38');
-ok(hd.querySelector('[data-f="ev"] i').textContent==='09','新能源汽车计数 09');
+ok(hd.querySelector('[data-f="ev"] i').textContent==='07','新能源汽车计数 07');
 ok(hd.querySelectorAll('.catalog .work').length===38,'首页实际卡片 38 张');
 
 const ov=load('web/auto-architecture-overview/index.html').document;

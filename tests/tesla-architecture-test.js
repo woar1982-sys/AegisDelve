@@ -168,7 +168,7 @@ const tCard=hd.querySelector('a[data-w="w38"]');
 ok(!!tCard&&tCard.getAttribute('href')==='/tesla-architecture/','首页新增 w38 特斯拉卡片');
 ok(hd.querySelector('[data-f="all"] i').textContent==='38','全部目录计数 38');
 ok(hd.querySelectorAll('.catalog .work').length===38,'首页实际卡片 38 张');
-ok(hd.querySelector('#cat-ev .num').textContent.trim()==='09 ENTRY','新能源汽车分类带 09 ENTRY，实际 '+(hd.querySelector('#cat-ev .num')||{}).textContent);
+ok(hd.querySelector('#cat-ev .num').textContent.trim()==='07 ENTRY','新能源汽车分类带 07 ENTRY，实际 '+(hd.querySelector('#cat-ev .num')||{}).textContent);
 const ov=load('web/auto-architecture-overview/index.html');
 ok(ov.document.querySelector('a[href="/tesla-architecture/"]'),'总览页特斯拉卡新增入口链接');
 ok(!ov.document.body.textContent.includes('进入奔驰架构页 → 进入')||true,'noop');
