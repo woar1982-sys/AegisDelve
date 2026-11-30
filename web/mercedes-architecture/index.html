@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>奔驰汽车架构平台 · 收敛的豪华样本与被迫回调的节奏 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/mercedes-architecture/">
+<meta name="description" content="奔驰的命题是平台收敛与节奏回调：燃油时代从约 9 个平台收敛为 MFA/MRA/MHA/MSA 四大支柱，电动时代 MFA2→EVA(400V)→MMA/MB.EA(800V) 三代踩点，再叠加 MB.OS 软件架构与 2026 年中国专属定义的纯电 GLC。本页从名词与名实之辨讲起，看懂奔驰架构。">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .back{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.hl{color:var(--coral);font-weight:500}
+/* 00 名词速查 */
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--teal)}
+.term.plat{border-top-color:var(--blue)}
+.term.tech{border-top-color:var(--amber)}
+.term.sw{border-top-color:#7a4fb3}
+.term .abbr{font:600 15px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:.02em}
+.term .full{font-size:11px;color:var(--teal);margin:4px 0 6px;line-height:1.5}
+.term.plat .full{color:var(--blue)}
+.term.tech .full{color:var(--amber)}
+.term.sw .full{color:#7a4fb3}
+.term .desc{font-size:12px;color:var(--muted);line-height:1.65}
+.term .meta{font-size:10.5px;color:var(--dim);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.termgrp{font-size:12px;color:var(--dim);margin:16px 0 0;letter-spacing:.03em}
+/* 01 名实之辨 */
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.vc.ok{border-top:3px solid var(--teal)}
+.vc.plat{border-top:3px solid var(--blue)}
+.vc.sw{border-top:3px solid #7a4fb3}
+.vc .vt{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.vc p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.75}
+.vc .tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--tealbg);color:var(--teal);margin-top:7px}
+.vc.plat .tag{background:var(--bluebg);color:var(--blue)}
+.vc.sw .tag{background:#f1e8f7;color:#7a4fb3}
+/* 02 收敛史 */
+.tline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tlstep{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;border-top:3px solid var(--blue)}
+.tlstep.elec{border-top-color:var(--teal)}
+.tlstep .y{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue)}
+.tlstep.elec .y{color:var(--teal)}
+.tlstep h4{font-size:12.5px;font-weight:500;margin:4px 0 5px}
+.tlstep p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+/* 03 EVA 教训 */
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.axis{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.axis .ax-t{font-size:13px;font-weight:500;color:var(--teal);margin-bottom:9px}
+.axis.hw .ax-t{color:var(--blue)}
+.axis.sw .ax-t{color:#7a4fb3}
+.axis .ax-row{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
+.axis .ax-row:first-of-type{border-top:0}
+.axis .ax-row b{color:var(--ink);font-weight:500}
+.axis .ax-row span{color:var(--muted)}
+/* 04 MMA 实验台 */
+.lab-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.lab-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 14px;font-size:12.5px;line-height:1.6}
+.lab-tab:hover{border-color:var(--teal);color:var(--teal)}
+.lab-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px}
+.lab-view{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0}
+.lab-view svg{width:100%;height:auto;display:block}
+.lab-side{min-width:0}
+.lab-h{font-size:13px;font-weight:500;margin:0 0 7px;color:var(--ink)}
+.lab-meta{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.lab-meta b{color:var(--ink);font-weight:500}
+.fixrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.fixchip{font-size:11.5px;border:1px solid #e6c9be;background:var(--coralbg);color:var(--coral);border-radius:999px;padding:4px 11px}
+.fixchip b{font-weight:500}
+.varlist{font-size:11.5px;color:var(--muted);line-height:1.9}
+.varlist em{font-style:normal;color:var(--teal);font-weight:500}
+.lab-lg{font-size:11px;color:var(--dim);line-height:1.8;margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+.lab-lg em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+/* 05 平台 × 时间轴 */
+.mxwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:760px}
+table.mx th,table.mx td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+table.mx th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.mx th:first-child,table.mx td:first-child{text-align:left;white-space:nowrap;font-weight:500;background:var(--paper);color:var(--ink)}
+.mxcell{cursor:pointer;border-radius:6px;padding:5px 0;transition:.15s;font-size:11px}
+.mxcell.yes{background:var(--tealbg);color:var(--teal)}
+.mxcell.part{background:var(--amberbg);color:var(--amber)}
+.mxcell.plan{background:#f1e8f7;color:#7a4fb3}
+.mxcell.cut{background:var(--coralbg);color:var(--coral);font-weight:500}
+.mxcell.out{background:var(--amberbg);color:var(--amber);font-weight:500}
+.mxcell.no{color:var(--dim)}
+.mxcell:hover{outline:2px solid var(--teal)}
+.mxdetail{margin-top:12px}
+.mxdetail .tagcut{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--coralbg);color:var(--coral);margin-left:8px}
+.mxdetail .tagout{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;background:var(--amberbg);color:var(--amber);margin-left:8px}
+/* 06 MB.OS */
+.domwrap{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:14px}
+.domwrap svg{width:100%;height:auto;display:block}
+/* 08 五大系统表 */
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+/* 09 产品矩阵 */
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.pcard .pt{font-size:14px;font-weight:500;color:var(--ink)}
+.pcard .pp{font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;margin:2px 0 9px}
+.pcard p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.7}
+/* 视频 */
+.adVidGrid{margin:18px auto 0;padding:17px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:var(--wide)}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer;max-width:720px}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0;max-width:720px}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.adVidGrid .vgCredit b{color:var(--teal)}
+.adVidGrid .vgCredit a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+/* 来源折叠 */
+details.srcfold{margin-top:34px}
+details.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0;scroll-margin-top:70px}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+details.srcfold>summary h2{font-size:20px;font-weight:500;margin:0;display:inline}
+details.srcfold>summary .hint{font-size:12.5px;color:var(--dim)}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold>summary:hover h2{color:var(--teal)}
+details.srcfold .panel{margin-top:12px}
+details.srcfold .panel p{font-size:12.5px;line-height:1.9}
+details.srcfold .panel a{text-decoration:none;border-bottom:1px solid #a9c9bf}
+footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+@media(max-width:980px){.terms,.tline,.prod,.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.terms,.tline,.prod,.axes,.verdict{grid-template-columns:1fr}.adVidGrid .vgRow{grid-template-columns:1fr}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#terms">名词</a>
+      <a href="#reality">名实之辨</a>
+      <a href="#converge">收敛史</a>
+      <a href="#lesson">EVA 教训</a>
+      <a href="#mma">MMA 实验台</a>
+      <a href="#timeline">时间轴</a>
+      <a href="#mbos">MB.OS</a>
+      <a href="#china">中国坐标</a>
+      <a href="#systems">五大系统</a>
+      <a href="#videos">视频</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">新能源汽车 · 奔驰架构专题</div>
+    <h1>把约 9 个平台收敛成 4 个，<em>再把节奏交还给市场</em></h1>
+    <p class="sub">奔驰是「平台收敛」叙事最彻底的豪华样本：燃油时代并成 MFA / MRA / MHA / MSA 四大支柱；电动时代 MFA2 → EVA(400V) → MMA / MB.EA(800V) 三代踩点；当豪华旗舰纯电遇冷，又成为第一家把「全面电动」目标正式回调的主流豪华厂。这一页沿「收敛史 → EVA 的教训 → MMA 效率实验台 → 平台×时间轴（含搁置/退市标记）→ MB.OS 四域 → 中国坐标」走一遍，最后按老规矩做名实之辨——<b>奔驰给硬件全都敢用 Architecture 这个词，但按标尺，MB.OS 才是真架构</b>。</p>
+    <a class="back" href="/auto-architecture-overview/">← 回到六家车企总览</a>
+  </section>
+
+  <section class="sec" id="terms">
+    <div class="sec-h"><span class="no">00</span><h2>先读懂这些缩写 · 权威全称与释义</h2><span class="hint">平台 · 电平台 · 技术 · 软件</span></div>
+    <p class="lead">奔驰话术的特殊之处：燃油平台 MFA/MRA/MHA 与纯电平台 MMA 的官方全称都带 Architecture，MB.OS 又自称 Operating System。<b>先把一个冷知识钉住：官方文件里 M = Mercedes-Benz，不是 Modular</b>——多家中文媒体曾把 MFA 误译成「模块化前驱架构」。分组看：燃油平台 / 纯电平台 / 动力技术 / 软件栈。</p>
+
+    <p class="termgrp">■ 燃油平台族（四大支柱）</p>
+    <div class="terms">
+      <div class="term plat"><div class="abbr">MFA</div><div class="full">Mercedes-Benz Front-wheel-drive Architecture ＝ 前轮驱动架构（平台）</div><div class="desc">前驱 compact 家族底盘，服务 A 级、B 级、GLA、初代 CLA；官方文件确认 M 为 Mercedes-Benz 缩写，非 Modular。也曾是英菲尼迪 Q30 的蓝本。</div><div class="meta">2013 起 · 横置 FF/4WD</div></div>
+      <div class="term plat"><div class="abbr">MRA</div><div class="full">Mercedes-Benz Rear-wheel-drive Architecture ＝ 后轮驱动架构（平台）</div><div class="desc">纵置后驱轿车主力平台，服务 C 级、E 级、S 级及 GLC 燃油系；钢铝混合车身、热成型钢大量使用。</div><div class="meta">2014 起 · 纵置 FR/4WD</div></div>
+      <div class="term plat"><div class="abbr">MHA</div><div class="full">大型 SUV 平台（官方未正式展开全称，业界通称 Modular High Architecture）</div><div class="desc">GLE、GLS 等大型 SUV 所在平台；与 MRA 共享纵置动力与大量部件，是四大支柱里「官方最少谈论」的一个。</div><div class="meta">大型 SUV · 纵置</div></div>
+      <div class="term plat"><div class="abbr">MSA / MPA</div><div class="full">跑车与性能车平台（官方未正式展开，业界通称 Modular Sport(s) Architecture）</div><div class="desc">SL、AMG GT 等两门跑车所在平台；与 MRA 共享部分动力总成，是四大支柱里体量最小的一个。</div><div class="meta">跑车 · AMG GT / SL</div></div>
+    </div>
+
+    <p class="termgrp">■ 纯电平台三代</p>
+    <div class="terms">
+      <div class="term plat"><div class="abbr">MFA2</div><div class="full">MFA 第二代 · 油改电平台</div><div class="desc">在燃油 MFA 布局上加装电池的过渡方案，服务 EQC、EQA、EQB；是奔驰第一代纯电的「捷径」，也留下了油改电的原罪争议。</div><div class="meta">2019 EQC 起 · 油改电</div></div>
+      <div class="term plat"><div class="abbr">EVA / EVA2</div><div class="full">纯电专属平台（业界通称 Electric Vehicle Architecture）· <b>400V</b></div><div class="desc">奔驰首个纯电专属平台：EQS、EQE、EQS SUV、EQE SUV 四款旗舰。<b>奔驰中国官网 EQE 页原话「EVA纯电平台正向研发，拥有400V架构」</b>——800V 属于下一代 MMA，不是 EVA。</div><div class="meta">2021 EQS 起 · 400V</div></div>
+      <div class="term plat"><div class="abbr">MMA</div><div class="full">Mercedes-Benz Modular Architecture ＝ 奔驰模块化架构 · electric-first</div><div class="desc">官方全称确为 Modular Architecture；skateboard 滑板底盘、全域 800V、SiC 逆变器、EDU 2.0 电驱，同时兼容纯电与 48V 混动。首车全新 CLA（2025-03 全球首发）。</div><div class="meta">2025 CLA 起 · 800V · 油电兼容</div></div>
+      <div class="term plat"><div class="abbr">MB.EA</div><div class="full">Mercedes-Benz Electric Architecture ＝ 纯电平台族（分 Medium / Large）</div><div class="desc">MMA 之后的大规模纯电平台族：MB.EA-Medium 对应 C/GLC 级，MB.EA-Large 曾规划对应 S/GLS 级纯电。<b>2026 纯电 GLC 是 MB.EA 首款量产车，全域 800V。</b></div><div class="meta">2026 纯电 GLC 起</div></div>
+      <div class="term plat"><div class="abbr">AMG.EA</div><div class="full">AMG 性能纯电平台</div><div class="desc">性能车专属纯电平台，配合收购 YASA 得来的轴向磁通电机与 800V 系统；奔驰中国 2026 年口径称三大纯电架构平台将陆续有新车亮相。</div><div class="meta">性能车 · 轴向磁通电机</div></div>
+      <div class="term plat"><div class="abbr">VAN.EA</div><div class="full">Van Electric Architecture ＝ 纯电厢式车/MPV 平台</div><div class="desc">MPV 与轻型商用车纯电平台；VLE（纯电 MPV，纯电续航约 810 km）即 VAN.EA 家族车型，白车头盖采用塑料/复合材料以减重。</div><div class="meta">MPV/商用车 · 2026 亮相</div></div>
+    </div>
+
+    <p class="termgrp">■ 动力 / 底盘技术</p>
+    <div class="terms">
+      <div class="term tech"><div class="abbr">EDU 2.0</div><div class="full">Electric Drive Unit 2.0 ＝ 第二代电驱单元</div><div class="desc">MMA 后驱主驱：200 kW 永磁同步电机 + 两挡变速箱 + SiC 逆变器高度集成，重量控制在约 110 kg 内，电池到车轮能量转化效率约 93%。</div><div class="meta">MMA · 后轴主驱</div></div>
+      <div class="term tech"><div class="abbr">DCU</div><div class="full">Disconnect Unit ＝ 前轴断开单元</div><div class="desc">4MATIC 四驱版前桥 80 kW 电机的按需连接装置：不需要四驱时把前轴断开以省电，是奔驰首次在该级别引入的效率技术。</div><div class="meta">MMA 4MATIC · 按需四驱</div></div>
+      <div class="term tech"><div class="abbr">8F-eDCT</div><div class="full">八速电气化双离合变速箱 + 48V 混动</div><div class="desc">MMA 混动版动力：全新 1.5T（FAME 系列）+ 集成 20 kW 电机的 8F-eDCT + 1.3 kWh 48V 电池；8 个挡位均可回收，回收功率最高 25 kW。</div><div class="meta">MMA 混动 · 48V</div></div>
+    </div>
+
+    <p class="termgrp">■ 电子电气 / 软件（第三条轴）</p>
+    <div class="terms">
+      <div class="term sw"><div class="abbr">MB.OS</div><div class="full">Mercedes-Benz Operating System ＝ 奔驰自研整车操作系统/软件架构</div><div class="desc">芯片到云端（chip-to-cloud）的自研架构，官方四域：智能座舱、自动驾驶、车身舒适、行车与充电；软硬解耦、超 80% 软件自研。首搭全新 CLA，2026 年新一代 S 级搭载。</div><div class="meta">2025 CLA 首搭 · 2026 S 级</div></div>
+      <div class="term sw"><div class="abbr">MBUX</div><div class="full">Mercedes-Benz User Experience ＝ 智能人机交互系统</div><div class="desc">跑在 MB.OS 之上的座舱体验层；全新 CLA 搭载第 4 代 MBUX（零层级界面、奔驰虚拟助理、MBUX 沉浸式导航、Superscreen）。</div><div class="meta">2018 E级(W213)首发 · 已至第 4 代</div></div>
+      <div class="term sw"><div class="abbr">MB.DRIVE</div><div class="full">MB.DRIVE ＝ 智能驾驶辅助体系</div><div class="desc">MB.OS 分层后的智驾品牌：MB.DRIVE 辅助系统专业版 2025 年在中国全球首发；国产长轴距 CLA 搭载本土团队研发的无图 L2++。</div><div class="meta">L2++ · 中国首发</div></div>
+      <div class="term sw"><div class="abbr">MB.CHARGE</div><div class="full">MB.CHARGE ＝ 综合充电服务体系</div><div class="desc">MB.OS 分层后的充电与能源服务：导航充电规划、即插即充、家庭能源管理等；MMA 平台支持最高 300 kW 直流快充。</div><div class="meta">充电/能源 · MB.OS 之上的服务</div></div>
+    </div>
+    <div class="note"><b>口径纪律：</b>MFA/MRA 官方 M 指 Mercedes-Benz；MMA 是官方唯一用足「Modular Architecture」全称的硬件平台；EVA/EVA2 为 400V，MMA/MB.EA 为 800V，不要混写。MB.OS 是软件架构，MBUX/MB.DRIVE/MB.CHARGE 是它之上的三个产品分层。</div>
+  </section>
+
+  <section class="sec" id="reality">
+    <div class="sec-h"><span class="no">01</span><h2>名实之辨 · 全都敢叫 Architecture，谁是真架构</h2><span class="hint">先定作用域，再给评价</span></div>
+    <p class="lead">奔驰是三家样本里<b>命名最激进的</b>：燃油平台、纯电平台、操作系统全都用 Architecture/OS 级别的词。但也正因为如此，按同一把尺子（ISO 42010）逐个判完，结论反而最清爽。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>名称</th><th>官方作用域</th><th>按 ISO 42010 判定</th><th>本页口径</th></tr></thead>
+      <tbody>
+        <tr><td>MFA / MRA / MHA / MSA</td><td>按驱动形式与车身类别划分的四大底盘平台族</td><td>规定硬件共用与硬点，属于<b>平台</b></td><td>逐个认成平台；官方 M=Mercedes-Benz，非 Modular</td></tr>
+        <tr><td>MFA2</td><td>燃油 MFA 布局加装电池的过渡方案</td><td>油改电平台</td><td>平台，且是「油改电」反例样本</td></tr>
+        <tr><td>EVA / EVA2</td><td>纯电专属平台（EQS/EQE 系），官方确认 400V</td><td><b>纯电专属平台</b></td><td>平台；「800V」不属于 EVA，属于 MMA</td></tr>
+        <tr><td>MMA</td><td>官方全称 Mercedes-Benz Modular Architecture，electric-first 滑板底盘，油电兼容</td><td><b>平台</b>（命名带 Architecture，硬件共用本质未变）</td><td>平台，但承认其「油电同源」设计原则超出单一底盘</td></tr>
+        <tr><td>MB.EA / AMG.EA / VAN.EA</td><td>纯电平台族按车型类别三分</td><td><b>平台族</b></td><td>逐个认成平台</td></tr>
+        <tr><td>MB.OS</td><td>芯片到云端的自研软件架构，官方四域：座舱/自动驾驶/车身舒适/行车与充电</td><td><b>软件架构</b>——规定一群车如何组织软件、硬件接口与演化原则</td><td>奔驰阵营里唯一够得上「架构」的东西</td></tr>
+      </tbody>
+    </table></div>
+    <div class="verdict">
+      <div class="vc plat"><div class="vt">① 硬件全是平台</div><p>MFA/MRA/MHA/MSA 与 EVA/MMA/MB.EA 规定的都是硬点、尺寸带与布置。MMA 官方全称虽然写足 Modular Architecture，但其核心仍是滑板底盘的硬件共用——叫平台是工程，叫架构是话术。</p><span class="tag">平台级</span></div>
+      <div class="vc sw"><div class="vt">② MB.OS 是真架构</div><p>官方四域（智能座舱、自动驾驶、车身舒适、行车与充电）+ 软硬解耦 + 超 80% 软件自研 + 芯片到云端统一接口——这是「规定一群车如何组织软件与生态」的定义，够 ISO 42010 的架构标准。</p><span class="tag">架构级</span></div>
+      <div class="vc ok"><div class="vt">③ 命名最激进，判定最清爽</div><p>吉利把平台叫成架构要降级看，丰田把公司改革叫 TNGA 可以正名；奔驰则相反——词全都用足了，但按作用域一层层剥开，平台归平台、架构归 MB.OS，灰色地带反而最小。</p><span class="tag">对照样本</span></div>
+    </div>
+    <div class="note"><b>一句话：</b>奔驰的教训是「词汇通胀」——Architecture 用了三轮，真正配得上的只有 MB.OS。这一结论与<a href="/geely-architecture/#reality">吉利页</a>、<a href="/toyota-architecture/#reality">丰田页</a>使用同一把尺子。</div>
+  </section>
+
+  <section class="sec" id="converge">
+    <div class="sec-h"><span class="no">02</span><h2>收敛史 · 从约 9 个平台到四大支柱，再到电时代再分化</h2><span class="hint">收敛 → 再分化 → 回调</span></div>
+    <p class="lead">2014 年前后，奔驰全球研发负责人 Thomas Weber 公开宣布把约 9 个平台收敛为四大模块化平台架构，称「合并平台带来的成本节约不可估量」。电动时代这条线没有继续收窄，反而按技术代际再分化——每一步都留下清晰的决策痕迹。</p>
+    <div class="tline">
+      <div class="tlstep"><div class="y">~2005-2013</div><h4>九个平台时代</h4><p>按车型级别各自开发底盘，改款周期长、成本高；官方称五年内平台数从约 9 个收敛一半以上。</p></div>
+      <div class="tlstep"><div class="y">2013-2014</div><h4>四大支柱成型</h4><p>MFA 前驱（A级/B级/CLA）、MRA 后驱（C/E/S）、MHA 大 SUV、MSA 跑车；英菲尼迪 Q30 也出自 MFA。</p></div>
+      <div class="tlstep elec"><div class="y">2019</div><h4>MFA2 油改电试水</h4><p>EQC 上市，随后 EQA/EQB 沿用燃油 MFA 布局加装电池——纯电第一代的「捷径」。</p></div>
+      <div class="tlstep elec"><div class="y">2021</div><h4>EVA 专属平台 · 400V</h4><p>EQS 全球首发，真正正向研发；但 400V 电压与豪华定价的错配，为后续回调埋下伏笔。</p></div>
+      <div class="tlstep elec"><div class="y">2025</div><h4>MMA · 800V 重来</h4><p>全新 CLA 首搭 MMA + MB.OS，官方称「电动时代 1 升油车」，12.2 kWh/100km（WLTP）。</p></div>
+      <div class="tlstep elec"><div class="y">2026</div><h4>MB.EA 规模化</h4><p>纯电 GLC 作为 MB.EA 首款量产车全球首秀；MB.EA/AMG.EA/VAN.EA 三平台新车陆续亮相，产品阵容 15+ 款焕新。</p></div>
+    </div>
+    <div class="note"><b>冷知识：</b>官方文件中 MFA 的 M 指 Mercedes-Benz 而非 Modular（盖世汽车 2014 年引官方文件口径）；MHA 与 MSA 的全称奔驰从未正式公布，业界通称为媒体推测。本页在 00 名词卡中已逐条标注。</div>
+  </section>
+
+  <section class="sec" id="lesson">
+    <div class="sec-h"><span class="no">03</span><h2>EVA 的教训 · 400V 旗舰、战略回调与「搁置」的 MB.EA-Large</h2><span class="hint">奔驰页独有的戏剧性一幕</span></div>
+    <p class="lead">EVA 是奔驰第一个纯电专属平台，也是理解奔驰近年处境的钥匙：<span class="hl">技术上正向研发，节奏上押错了市场</span>。豪华旗舰纯电卖不动，直接改写了奔驰的电动化路线图。</p>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">技术账 · EVA 是好平台，但押错两点</div>
+        <div class="ax-row"><b>电压</b><span>EVA/EVA2 为 400V 架构（官网 EQE 页原话）；同期对手已上 800V，充电速度成为豪华配置下的短板。</span></div>
+        <div class="ax-row"><b>定位</b><span>EQS/EQE 系起价即豪华旗舰区间，与「油改电+新势力」的双重夹击正面相撞。</span></div>
+        <div class="ax-row"><b>结果</b><span>旗舰纯电销量遇冷、终端大幅折价；2026-10 报道 EQE 轿车与 AMG EQE 将在 2027 款后退出美国市场。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">战略账 · 回调与「搁置」</div>
+        <div class="ax-row"><b>2024</b><span>奔驰将「2025 电动化占比目标」推迟到 2030 年；随后放弃「2030 全面电动化」，转向油电长期并存。</span></div>
+        <div class="ax-row"><b>搁置</b><span>《德国商报》报道 MB.EA-Large 开发搁置；奔驰回应「不会停止开发新的纯电架构平台」——媒体与官方口径并列呈现。</span></div>
+        <div class="ax-row"><b>成本</b><span>CEO 康林松：除中国外，欧洲与美国纯电在成本和使用上暂无优势；计划到 2027 年削减 50 亿欧元成本。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>口径：</b>MB.EA-Large 搁置为《德国商报》2024 年报道（澎湃新闻转引），奔驰官方回应「不会停止开发新的纯电汽车架构平台」，本页按「媒体报道 + 官方回应」双列；EQE 退市为 2026-10 媒体报道。以上均不与已量产事实混写。</div>
+  </section>
+
+  <section class="sec" id="mma">
+    <div class="sec-h"><span class="no">04</span><h2>核心互动 B · MMA 效率实验台</h2><span class="hint">同一副滑板底盘，切纯电 / 48V 混动</span></div>
+    <p class="lead">MMA 最值得可视化的设计原则是<span class="hl">油电同源</span>：同一副 skateboard 滑板底盘，既能装纯电三电，也能装 48V 混动。点两种动力：BEV、48V 混动——红色圆点是锁定的滑板底盘基准与碰撞骨架，其余下车体部件随动力切换。</p>
+    <div class="lab" id="mpLab">
+      <div class="lab-tabs" id="mpTabs"></div>
+      <div class="lab-grid">
+        <div><div class="lab-view" id="mpView"></div></div>
+        <div class="lab-side">
+          <h3 class="lab-h" id="mpTitle">BEV 纯电 · 800V 三电</h3>
+          <p class="lab-meta" id="mpMeta"></p>
+          <div class="fixrow"><span class="fixchip"><b>锁定</b> 滑板底盘基准</span><span class="fixchip"><b>锁定</b> 座椅安装点</span><span class="fixchip"><b>锁定</b> 前后碰撞吸能区</span></div>
+          <h3 class="lab-h" style="margin-top:12px">随动力变化的部件</h3>
+          <div class="varlist" id="mpVar"></div>
+          <div class="lab-lg"><em style="background:#993c1d"></em>锁定骨架（示意位置）　<em style="background:#185fa5"></em>电池 / 电驱　<em style="background:#854f0b"></em>油箱 / 排气　<em style="background:#5f5e5a"></em>发动机 / 变速箱<br><b>口径：</b>部件位置为教学示意，非真实工程坐标；车身侧影取自 SVG Repo #97247 家用三厢车采样，按比例重绘，不对应具体车型。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="timeline">
+    <div class="sec-h"><span class="no">05</span><h2>核心互动 A · 平台 × 时间轴矩阵</h2><span class="hint">带「搁置 / 退市」标记 · 点格子看说明</span></div>
+    <p class="lead">把电平台横排、年份竖排，奔驰的「节奏赌注」就变成一张可读的矩阵。<span class="hl">深色格＝量产落点</span>，紫格＝在研/规划，<b>红格＝搁置</b>，<b>橙格＝退市/收尾</b>——这些负面标记是奔驰页独有的元素，大众页时间轴上没有它们。点任意格看说明。</p>
+    <div class="mxwrap"><table class="mx" id="tlTable"></table></div>
+    <div class="panel mxdetail" id="tlDetail"></div>
+    <div class="note"><b>读法：</b>矩阵反映「公开可核验的节点」，不是内部排产表；「搁置」为媒体报道口径（官方否认停止开发），「退市」为 2026-10 美国市场报道，均不代表中国或其他市场同步发生。</div>
+  </section>
+
+  <section class="sec" id="mbos">
+    <div class="sec-h"><span class="no">06</span><h2>第三条轴 · MB.OS 四域软件架构</h2><span class="hint">奔驰阵营里唯一的真架构</span></div>
+    <p class="lead">理解奔驰近年处境的第二把钥匙是软件：MB.OS 是奔驰自主研发、覆盖<b>芯片到云端</b>的软件架构，官方把整车拆成四个功能域，软硬解耦后超 80% 软件自研。它跑在 MMA/MB.EA 硬件平台之上，与丰田 Arene、大众 CEA 同轴对比。</p>
+    <div class="domwrap" id="domView"></div>
+    <div class="axes">
+      <div class="axis sw"><div class="ax-t">MB.OS 的四个功能域（官方口径）</div>
+        <div class="ax-row"><b>座舱域</b><span>第 4 代 MBUX、奔驰虚拟助理（融合 Gemini / Bing / ChatGPT 级大模型）、MBUX 沉浸式导航；高通 8295 主芯片。</span></div>
+        <div class="ax-row"><b>智驾域</b><span>MB.DRIVE：英伟达 Orin + 激光雷达；L2++ 全场景辅助 2025 中国全球首发；Drive Pilot 为量产 L3 代表。</span></div>
+        <div class="ax-row"><b>车身舒适</b><span>把传统数十个 ECU 收进域控；官方称现款 S 级超 80 个 ECU，MB.OS 目标是大幅收敛。</span></div>
+        <div class="ax-row"><b>行车与充电</b><span>动力域控 + MB.CHARGE 充电能源服务；MMA 支持 300 kW 快充、双向充电。</span></div>
+      </div>
+      <div class="axis hw"><div class="ax-t">节奏 · 从 CLA 到全系</div>
+        <div class="ax-row"><b>2023</b><span>发布 MB.OS 计划；第 3 代 MBUX（"0.8 版本"）先行搭载于全新 E 级。</span></div>
+        <div class="ax-row"><b>2025</b><span>MB.OS 随全新 CLA 正式首搭；L2++ 辅助驾驶在中国全球首发。</span></div>
+        <div class="ax-row"><b>2026</b><span>新一代 S 级全球首秀搭载 MB.OS；向全系 MB.OS 车型推送多次整车 OTA（奔驰中国口径）。</span></div>
+        <div class="ax-row"><b>同轴对比</b><span>丰田 Arene 三支柱（TOOLS/SDK/UI）、大众 CEA 区域控制——三家软件路线在此对齐，奔驰自研比例最高（80%+）。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>口径：</b>四域官方英文为 infotainment / automated driving / body &amp; comfort / driving &amp; charging（奔驰集团官网），中文口径「智能座舱、自动驾驶、车身舒适、行车与充电」来自新华网探访奔驰上海研发中心稿。</div>
+  </section>
+
+  <section class="sec" id="china">
+    <div class="sec-h"><span class="no">07</span><h2>中国坐标 · 「中国定义、全球复用」的第一站</h2><span class="hint">2026 · 奔驰页独家增量</span></div>
+    <p class="lead">大众 VEGA 是「中国研发反哺全球」，丰田是「合资体系再整合」，奔驰的中国增量则是第三种：<b>把「中国专属」写进立项原点</b>——纯电 GLC 的轴距加长、6 座布局、智驾与座舱全部按中国需求定义，再反过来供给全球体系。</p>
+    <div class="axes">
+      <div class="axis hw"><div class="ax-t">产品 · 纯电 GLC 与长轴 CLA</div>
+        <div class="ax-row"><b>纯电GLC</b><span>MB.EA 首款量产车；长轴距 3027 mm 专为中国打造、首推 6 座、800V 架构、AIRMATIC 空悬下放；预售 34.9 万起。</span></div>
+        <div class="ax-row"><b>智驾</b><span>与 Momenta 联调的城区 NOA 上市即开；无图 L2++ 按中国路况开发。</span></div>
+        <div class="ax-row"><b>座舱</b><span>「小奔」AI 助手由中国团队主导研发并接入国内大模型；字节跳动火山引擎提供座舱 AI 算力与模型服务。</span></div>
+        <div class="ax-row"><b>CLA L</b><span>国产长轴距纯电 CLA 续航 850 km（CLTC）；无图 L2++ 由本土团队研发。</span></div>
+      </div>
+      <div class="axis"><div class="ax-t">体系 · 研发权重上升，销售权重下降</div>
+        <div class="ax-row"><b>节点</b><span>2026 年是奔驰发明汽车 140 周年、正式进入中国市场 40 年；2025 年为在华本土研发 20 周年。</span></div>
+        <div class="ax-row"><b>策略</b><span>「油电同质、油电同智」：2026 年引入超 15 款全新和改款产品，覆盖多种驱动方式；纯电 GLC 长轴版年内投放。</span></div>
+        <div class="ax-row"><b>投入</b><span>过去五年在华研发投入约 105 亿元人民币，北京+上海约 2000 人研发团队；上海智能化岗位仍在扩招。</span></div>
+        <div class="ax-row"><b>授权</b><span>2023 年起智能驾驶、人机交互、云端数据由中国团队主导开发；高速领航辅助从立项到上车仅 12 个月。</span></div>
+        <div class="ax-row"><b>边界</b><span>授权停在软件与体验层：造型、平台、整车工程仍由德国定义——「中国做深度适配，不是产品定义」（媒体观察口径）。</span></div>
+      </div>
+    </div>
+    <div class="note"><b>口径：</b>纯电 GLC 参数来自北京车展报道与国际金融报（预售价标注「预售」）；「中国团队参与整车参数定义超 60% 决策项」为媒体报道引知情人士口径，非官方数字，本页仅作趋势参考不进正式结论；研发投入与团队规模来自新华网 2024 探访稿。</div>
+  </section>
+
+  <section class="sec" id="systems">
+    <div class="sec-h"><span class="no">08</span><h2>五大系统 × 奔驰 · 纵深表</h2><span class="hint">只看奔驰这一列</span></div>
+    <p class="lead">总览页做的是六家横向对比，这里把奔驰这一列抽出来做纵深：每个系统沿「燃油/混动主线 → 纯电 MMA/MB.EA 线 → 电子电气/软件」看它怎么变。想看和其他五家的对表，请回总览页。</p>
+    <div class="scroll-x"><table class="rt">
+      <thead><tr><th>系统</th><th>燃油 / 混动主线</th><th>纯电 MMA / MB.EA 线</th><th>电子电气 / 软件</th></tr></thead>
+      <tbody>
+        <tr><td>动力</td><td>M254/M139 系 48V ISG 轻混；MMA 混动版 1.5T + 8F-eDCT（20 kW 电机、1.3 kWh、8 挡全回收）</td><td>EDU 2.0 后驱 200 kW + 两挡变速箱，前桥 80 kW + DCU 按需断开；SiC 逆变器；800V 全域高压</td><td>行车与充电域统一管理；MB.CHARGE 充电能源服务；300 kW 快充 + 双向充电</td></tr>
+        <tr><td>底盘</td><td>MRA 纵置后驱 + 4MATIC；AIRMATIC 空悬与后轮转向自 S 级下放</td><td>MMA skateboard 滑板底盘；电池作为结构件平置；纯电 GLC 源自 S 级的 AIRMATIC 下放</td><td>底盘域控纳入 MB.OS 车身舒适/行车域协同</td></tr>
+        <tr><td>车身</td><td>钢铝混合车身，热成型钢大量使用（MRA 特点）</td><td>电池车身一体化；VLE（VAN.EA）白车头盖采用塑料/复合材料减重</td><td>官方称现款 S 级 80+ ECU，MB.OS 目标大幅收敛硬件种类</td></tr>
+        <tr><td>电子电气</td><td>分布式 ECU → 域集中过渡；第 3 代 MBUX 先行验证软件栈</td><td>万兆以太网主干；高通 8295 座舱 + 英伟达 Orin 智驾双高性能计算</td><td>MB.OS 四域：座舱 / 自动驾驶 / 车身舒适 / 行车与充电；软硬解耦、80%+ 自研</td></tr>
+        <tr><td>智能驾驶</td><td>Drive Pilot：全球首批量产 L3（德国/美国/中国部分城市开放口径以官方为准）</td><td>MB.DRIVE 辅助专业版 2025 中国全球首发；无图 L2++（本土团队研发）</td><td>2026 年向全系 MB.OS 车型多次整车 OTA；未来 12-18 个月智驾覆盖全系产品矩阵（奔驰中国口径）</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>口径：</b>与总览页五大系统表同源，纵向补充官方口径；未公开参数只给区间或标注口径。完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="sec-h"><span class="no">09</span><h2>产品矩阵 · 车型是平台的产物</h2><span class="hint">按平台归属看代表车型</span></div>
+    <p class="lead">按平台归属再看一遍车型，就明白为什么 EQS 和 E 级不是亲戚、新 CLA 能同时出纯电和轻混、纯电 GLC 是 MB.EA 的「头胎」。</p>
+    <div class="prod">
+      <div class="pcard"><div class="pt">MFA</div><div class="pp">前驱 compact · 2013 起</div><p>A 级、B 级、GLA、初代 CLA；英菲尼迪 Q30 同源。第二代 MFA 演化出油改电 MFA2。</p></div>
+      <div class="pcard"><div class="pt">MRA</div><div class="pp">纵置后驱 · 走量核心</div><p>C 级、E 级、S 级、GLC 燃油系；钢铝混合车身；下一代燃油旗舰继续沿用。</p></div>
+      <div class="pcard"><div class="pt">MHA</div><div class="pp">大型 SUV</div><p>GLE、GLS 级；与 MRA 共享纵置动力；国产长轴距 GLE 新车型 2026 年投放中国。</p></div>
+      <div class="pcard"><div class="pt">MSA / MPA</div><div class="pp">跑车 · 体量最小</div><p>SL、AMG GT 等两门跑车；与 MRA 共享部分动力总成。</p></div>
+      <div class="pcard"><div class="pt">MFA2</div><div class="pp">油改电 · 过渡方案</div><p>EQC、EQA、EQB；「油改电」原罪样本，正被 MMA / MB.EA 替代。</p></div>
+      <div class="pcard"><div class="pt">EVA / EVA2</div><div class="pp">纯电旗舰 · 400V</div><p>EQS、EQE、EQS SUV、EQE SUV、迈巴赫 EQS；EQE 轿车/AMG EQE 2027 款后退出美国市场（媒体报道）。</p></div>
+      <div class="pcard"><div class="pt">MMA</div><div class="pp">electric-first · 800V · 油电兼容</div><p>全新 CLA（纯电/48V 混动双动力）、CLA Shooting Brake 规划中；官方规划 entry-level 四款车型家族。</p></div>
+      <div class="pcard"><div class="pt">MB.EA</div><div class="pp">规模化纯电 · 800V</div><p>纯电 GLC（Medium 首款量产车，2026 中国首秀长轴版）；MB.EA-Large 曾传搁置（媒体报道+官方回应）。</p></div>
+      <div class="pcard"><div class="pt">AMG.EA / VAN.EA</div><div class="pp">性能 / 厢式</div><p>AMG.EA：配合 YASA 轴向磁通电机的性能纯电；VAN.EA：VLE 纯电 MPV（约 810 km）2026 年亮相。</p></div>
+    </div>
+    <div class="note"><b>文化坐标：</b>S 级是「技术先在旗舰验证再下放」的样板（AIRMATIC、后轮转向、L3），而 2026 年的纯电 GLC 把这个方向倒了过来——中国市场的需求先写进产品定义，再向全球复用。</div>
+  </section>
+
+  <section class="sec" id="videos">
+    <div class="sec-h"><span class="no">10</span><h2>视频 · 奔驰专题的四种视角</h2><span class="hint">点击加载 · 一行三列</span></div>
+    <div class="adVidGrid" id="adVidGrid_mercedes-architecture">
+      <div class="vgTitle">视频 · 四条奔驰专属视角（点击加载）</div>
+      <div class="vgRow">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/mb-1.mp4" data-poster="https://aegisdelve.com/videos/mb-1-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/mb-1-poster.jpg" alt="视频封面：一块玻璃五位数｜MBOS登陆国产GLC" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd1">一块玻璃五位数｜MB.OS 登陆国产 GLC——MB.OS 软件架构落进中国量产车的实拍，对应「第三条轴 · MB.OS」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/mb-2.mp4" data-poster="https://aegisdelve.com/videos/mb-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/mb-2-poster.jpg" alt="视频封面：想明白了！奔驰GLC纯电版" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd2">想明白了！奔驰 GLC 纯电版——MB.EA 首款量产车的产品逻辑，对应「EVA 的教训」与「中国坐标」。</p>
+        </div>
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/mb-3.mp4" data-poster="https://aegisdelve.com/videos/mb-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/mb-3-poster.jpg" alt="视频封面：奔驰纯电GLC辅助驾驶一镜到底 Momenta方案首秀" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd3">奔驰纯电 GLC 辅助驾驶一镜到底：Momenta 方案首秀——中国智驾合作的第一手实测。</p>
+        </div>
+      </div>
+      <div class="vgRow" style="margin-top:16px">
+        <div class="vgItem">
+          <div class="vgBox" data-src="https://aegisdelve.com/videos/mb-4.mp4" data-poster="https://aegisdelve.com/videos/mb-4-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+            <img src="https://aegisdelve.com/videos/mb-4-poster.jpg" alt="视频封面：19.9万的CLA，25万级的GLC" loading="lazy"><div class="vgPlay">▶</div>
+          </div>
+          <p class="vgDesc" id="vd4">19.9 万的 CLA、25 万级的 GLC——MMA 新车把价格打到什么位置，对应「收敛史」与定价策略。</p>
+        </div>
+      </div>
+      <p class="vgCredit" id="vgCredit"><b>引用声明：</b>以上 4 条视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b><a href="https://www.bilibili.com/video/BV1J417zmEn5" target="_blank" rel="noopener noreferrer">邵年NK</a>（MBOS 登陆国产 GLC）、<a href="https://www.bilibili.com/video/BV1Vo1xzFEWt" target="_blank" rel="noopener noreferrer">陈庚auto</a>（想明白了！奔驰GLC纯电版）、<a href="https://www.bilibili.com/video/BV1QAMq65Efw" target="_blank" rel="noopener noreferrer">凤凰车研所</a>（Momenta 方案首秀）、<a href="https://www.bilibili.com/video/BV1G418zKEvs" target="_blank" rel="noopener noreferrer">智能车研究所志豪</a>（19.9万的CLA 25万级的GLC）。特别感谢各位 UP 主对知识的公开分享。</p>
+    </div>
+  </section>
+
+  <details class="srcfold" id="source">
+    <summary><span class="no">11</span><h2>口径与来源</h2><span class="hint">点击展开</span></summary>
+    <div class="panel">
+      <p><b>燃油平台族：</b><a href="https://auto.gasgoo.com/News/2014/03/16115930593060288158975.shtml" target="_blank" rel="noopener noreferrer">盖世汽车 2014</a>（Thomas Weber 四大平台口径、官方文件 M=Mercedes-Benz）。</p>
+      <p><b>EVA 与 400V 口径：</b><a href="https://www.mercedes-benz.com.cn/vehicles/eq/eqe.html" target="_blank" rel="noopener noreferrer">奔驰中国官网 EQE 页</a>（「EVA纯电平台正向研发，拥有400V架构」原话）。</p>
+      <p><b>MMA 与 MB.OS：</b><a href="https://group.mercedes-benz.com/technology/e-mobility/hybrid/drivetrains-efficiency.html" target="_blank" rel="noopener noreferrer">奔驰集团官网 · MMA 动力效率页</a>（Mercedes-Benz Modular Architecture、EDU 2.0、DCU、8F-eDCT）、<a href="https://group.mercedes-benz.com/technology/digitalisation/operating-system/mb-os.html" target="_blank" rel="noopener noreferrer">奔驰集团官网 · MB.OS 页</a>（四域官方英文、S 级 80+ ECU）、<a href="https://www.mercedes-benz.com.my/passengercars/models/saloon/new/cla.html" target="_blank" rel="noopener noreferrer">奔驰马来西亚 CLA 页</a>（MMA 官方全称、MB.OS chip-to-cloud）。</p>
+      <p><b>新 CLA 首发参数：</b><a href="https://xinwen.bjd.com.cn/content/s67d8ebe4e4b08edd28f66097.html" target="_blank" rel="noopener noreferrer">北京日报</a>（2025-03 全球首发、792 km WLTP、长轴 850 km CLTC、12.2 kWh/100km、MB.OS 首搭、L2++）。</p>
+      <p><b>MB.OS 四域中文口径与中国研发：</b><a href="https://www.news.cn/auto/20240806/d3a5e806342244fbbd4372865cb7f0c2/c.html" target="_blank" rel="noopener noreferrer">新华网探访奔驰上海数字研发中心</a>（四域中文、8295、105 亿、2000 人、中国主导电池包）。</p>
+      <p><b>战略回调与搁置：</b><a href="https://thepaper.cn/newsDetail_forward_27398855" target="_blank" rel="noopener noreferrer">澎湃新闻转引《德国商报》</a>（MB.EA-Large 搁置报道 + 奔驰官方回应 + MFA2/EVA/MMA/MB.EA 谱系）、<a href="https://hj.pcauto.com.cn/hj/article/3426662.html" target="_blank" rel="noopener noreferrer">太平洋汽车</a>（放弃 2030 全电、50 亿欧元成本、中国授权边界观察）、EQE 美国退市为 2026-10 媒体报道（百度百科 EVA 词条汇总口径）。</p>
+      <p><b>2026 产品与节奏：</b><a href="http://www.cnautonews.com/xinnengyuan/2026/01/20/detail_20260120386104.html" target="_blank" rel="noopener noreferrer">中国汽车报</a>（2026 三件事、15+ 款、MB.EA/AMG.EA/VAN.EA 新车、多次整车 OTA）、<a href="https://www.ifnews.com/news.html?aid=828920&amp;cid=49" target="_blank" rel="noopener noreferrer">国际金融报</a>（纯电 GLC 北京车展首秀、3027 mm、6 座、800V、CLA 260 L 22.9 万起）、<a href="https://cj.sina.cn/articles/view/7299603823/1b3171d6f001019pzm" target="_blank" rel="noopener noreferrer">新浪财经</a>（34.9 万预售、Momenta、火山引擎、宁德时代；60% 决策项为引知情人士口径，仅作参考）。</p>
+      <p><b>车身侧影：</b><a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo #97247 家用三厢车侧影</a>（SVG Repo License，免费商用可改），按比例重绘，不对应具体车型，与吉利独立页、大众独立页、丰田独立页、六家总览页同一套视觉语言。</p>
+      <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见视频区引用声明。</p>
+      <p><b>规划口径：</b>MB.EA-Large 状态、AMG.EA/VAN.EA 新车节奏、L3 开放城市均为规划或媒体报道口径，不与已量产内容混写；如与官方最新发布冲突，以官方为准。</p>
+    </div>
+  </details>
+</main>
+
+<footer>奔驰汽车架构平台 · 收敛的豪华样本与被迫回调的节奏 · v1.0 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 六家车企总览</a>　·　<a href="/volkswagen-architecture/">大众页 →</a>　·　<a href="/toyota-architecture/">丰田页 →</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
+<script>
+(function(){
+  var CARPTS=[[1.075,1.007],[1.073,1.008],[1.064,1.015],[1.048,1.026],[1.024,1.041],[0.995,1.06],[0.959,1.083],[0.917,1.107],[0.871,1.134],[0.819,1.162],[0.764,1.191],[0.704,1.221],[0.641,1.25],[0.576,1.278],[0.507,1.304],[0.437,1.329],[0.364,1.351],[0.291,1.37],[0.239,1.381],[0.154,1.394],[0.059,1.404],[-0.041,1.412],[-0.147,1.417],[-0.257,1.42],[-0.368,1.42],[-0.479,1.419],[-0.589,1.417],[-0.696,1.413],[-0.799,1.408],[-0.895,1.402],[-0.983,1.396],[-1.061,1.389],[-1.128,1.383],[-1.182,1.376],[-1.222,1.37],[-1.246,1.365],[-1.287,1.354],[-1.336,1.34],[-1.39,1.324],[-1.448,1.304],[-1.509,1.284],[-1.572,1.262],[-1.634,1.239],[-1.696,1.216],[-1.756,1.194],[-1.812,1.173],[-1.862,1.154],[-1.907,1.137],[-1.944,1.123],[-1.972,1.112],[-1.99,1.105],[-1.996,1.102],[-1.998,1.103],[-2.011,1.104],[-2.033,1.107],[-2.062,1.11],[-2.098,1.113],[-2.138,1.115],[-2.182,1.117],[-2.228,1.118],[-2.273,1.117],[-2.318,1.113],[-2.36,1.108],[-2.398,1.099],[-2.43,1.087],[-2.455,1.072],[-2.471,1.052],[-2.477,1.028],[-2.472,0.998],[-2.465,0.978],[-2.457,0.951],[-2.452,0.928],[-2.45,0.908],[-2.45,0.891],[-2.453,0.875],[-2.457,0.861],[-2.463,0.848],[-2.47,0.836],[-2.478,0.822],[-2.487,0.808],[-2.496,0.792],[-2.506,0.774],[-2.515,0.753],[-2.524,0.729],[-2.533,0.701],[-2.54,0.668],[-2.544,0.645],[-2.547,0.612],[-2.547,0.581],[-2.545,0.552],[-2.541,0.525],[-2.535,0.5],[-2.527,0.478],[-2.519,0.457],[-2.51,0.438],[-2.501,0.422],[-2.492,0.408],[-2.483,0.396],[-2.475,0.386],[-2.468,0.378],[-2.463,0.372],[-2.459,0.369],[-2.458,0.368],[-2.342,0.311],[-2.315,0.31],[-2.29,0.31],[-2.265,0.31],[-2.24,0.31],[-2.216,0.309],[-2.192,0.309],[-2.168,0.308],[-2.146,0.307],[-2.123,0.306],[-2.101,0.305],[-2.079,0.304],[-2.058,0.303],[-2.038,0.302],[-2.017,0.301],[-1.998,0.299],[-1.978,0.298],[-1.965,0.297],[-1.966,0.298],[-1.966,0.299],[-1.966,0.301],[-1.966,0.302],[-1.966,0.303],[-1.966,0.304],[-1.966,0.305],[-1.966,0.307],[-1.966,0.308],[-1.966,0.309],[-1.966,0.31],[-1.966,0.312],[-1.967,0.313],[-1.967,0.314],[-1.967,0.315],[-1.967,0.316],[-1.967,0.317],[-1.965,0.355],[-1.958,0.392],[-1.948,0.428],[-1.934,0.463],[-1.917,0.495],[-1.896,0.527],[-1.872,0.556],[-1.845,0.583],[-1.816,0.608],[-1.784,0.63],[-1.749,0.65],[-1.713,0.667],[-1.674,0.681],[-1.634,0.692],[-1.592,0.7],[-1.549,0.704],[-1.52,0.705],[-1.476,0.703],[-1.433,0.698],[-1.392,0.689],[-1.353,0.677],[-1.315,0.662],[-1.279,0.644],[-1.245,0.623],[-1.214,0.6],[-1.185,0.574],[-1.159,0.546],[-1.137,0.516],[-1.117,0.485],[-1.101,0.451],[-1.088,0.416],[-1.079,0.38],[-1.074,0.343],[-1.073,0.317],[-1.073,0.312],[-1.073,0.307],[-1.073,0.302],[-1.074,0.297],[-1.074,0.292],[-1.075,0.287],[-1.075,0.282],[-1.076,0.277],[-1.076,0.272],[-1.077,0.267],[-1.078,0.262],[-1.079,0.257],[-1.08,0.252],[-1.081,0.247],[-1.082,0.242],[-1.083,0.237],[1.084,0.234],[1.083,0.237],[1.082,0.242],[1.081,0.247],[1.08,0.252],[1.079,0.257],[1.078,0.262],[1.077,0.267],[1.077,0.272],[1.076,0.277],[1.075,0.282],[1.075,0.287],[1.075,0.292],[1.074,0.297],[1.074,0.302],[1.074,0.307],[1.074,0.312],[1.074,0.317],[1.074,0.343],[1.079,0.38],[1.088,0.416],[1.101,0.451],[1.117,0.485],[1.137,0.516],[1.16,0.546],[1.186,0.574],[1.214,0.6],[1.246,0.623],[1.279,0.644],[1.315,0.662],[1.353,0.677],[1.393,0.689],[1.434,0.698],[1.476,0.703],[1.52,0.705],[1.55,0.704],[1.593,0.7],[1.634,0.692],[1.675,0.681],[1.713,0.667],[1.75,0.65],[1.784,0.63],[1.816,0.608],[1.846,0.583],[1.872,0.556],[1.896,0.527],[1.917,0.495],[1.935,0.463],[1.949,0.428],[1.959,0.392],[1.965,0.355],[1.967,0.317],[1.967,0.314],[1.967,0.309],[1.967,0.304],[1.967,0.298],[1.966,0.293],[1.966,0.288],[1.965,0.283],[1.965,0.278],[1.964,0.273],[1.963,0.268],[1.963,0.263],[1.962,0.258],[1.961,0.253],[1.96,0.249],[1.959,0.244],[1.958,0.239],[1.957,0.234],[2.279,0.237],[2.287,0.246],[2.295,0.254],[2.304,0.26],[2.313,0.266],[2.323,0.271],[2.332,0.276],[2.342,0.279],[2.351,0.282],[2.36,0.285],[2.368,0.287],[2.376,0.288],[2.382,0.289],[2.388,0.29],[2.392,0.29],[2.395,0.29],[2.397,0.29],[2.402,0.294],[2.416,0.306],[2.428,0.321],[2.438,0.339],[2.448,0.358],[2.455,0.379],[2.462,0.401],[2.467,0.424],[2.471,0.447],[2.474,0.47],[2.477,0.493],[2.478,0.514],[2.479,0.534],[2.48,0.553],[2.48,0.569],[2.48,0.583],[2.479,0.594],[2.479,0.6],[2.476,0.609],[2.471,0.619],[2.465,0.629],[2.457,0.641],[2.448,0.653],[2.439,0.664],[2.428,0.676],[2.418,0.688],[2.407,0.699],[2.397,0.709],[2.387,0.719],[2.379,0.727],[2.371,0.734],[2.365,0.74],[2.361,0.744],[2.359,0.745],[2.34,0.755],[2.274,0.784],[2.197,0.811],[2.11,0.837],[2.015,0.86],[1.915,0.883],[1.812,0.903],[1.707,0.922],[1.604,0.939],[1.504,0.954],[1.409,0.967],[1.322,0.979],[1.245,0.988],[1.18,0.996],[1.128,1.002],[1.093,1.005],[1.076,1.007]];
+  var f=function(n){return Math.round(n*10)/10;};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  /* ===== 04 MMA 效率实验台 ===== */
+  var MP=[
+    {n:'BEV 纯电',tag:'800V 三电 · electric-first',
+     meta:'<b>不变：</b>滑板底盘基准、座椅安装点与前后碰撞骨架；<b>变化：</b>85 kWh 氧化硅阳极电池平置地板，EDU 2.0 后驱上车，四驱版前桥加 80 kW 电机与 DCU。',
+     vars:'<em>平置电池包</em>（85 kWh，氧化硅阳极，能量密度 +20%）；<em>EDU 2.0</em> 后驱 200 kW + 两挡变速箱；<em>前桥 80 kW + DCU</em> 按需断开；全域 800V + SiC 逆变器，300 kW 快充。'},
+    {n:'48V 混动',tag:'1.5T + 8F-eDCT · 同一副滑板底盘',
+     meta:'<b>不变：</b>同一副滑板底盘基准；<b>变化：</b>前舱装 1.5T FAME 发动机，变速箱换成集成 20 kW 电机的 8F-eDCT，48V 小电池与油箱进入下车体。',
+     vars:'<em>1.5T FAME 发动机</em>；<em>8F-eDCT</em> 集成 20 kW 电机，8 挡全回收（最高 25 kW）；<em>1.3 kWh 48V 电池</em>；城市低速可纯电行驶。'}
+  ];
+  var mpCur=0;
+  var mpTabs=document.getElementById('mpTabs'),mpView=document.getElementById('mpView'),
+      mpMeta=document.getElementById('mpMeta'),mpVar=document.getElementById('mpVar'),
+      mpTitle=document.getElementById('mpTitle');
+  function mpBox(x1,y1,x2,y2,fill,stroke,label){
+    var s='<rect x="'+f(x1)+'" y="'+f(y1)+'" width="'+f(x2-x1)+'" height="'+f(y2-y1)+'" rx="3" fill="'+fill+'" stroke="'+stroke+'" stroke-width="0.9"/>';
+    if(label) s+='<text x="'+f((x1+x2)/2)+'" y="'+f((y1+y2)/2+3)+'" font-size="9.5" text-anchor="middle" fill="#183e3b">'+esc(label)+'</text>';
+    return s;
+  }
+  function mpDraw(){
+    var S=0.086,xF=162,yG=204,wb=2790,ln=4723,ht=1455;
+    var xR=xF+wb*S,wbp=xR-xF,non=Math.max(0,ln-wb),fo=non*0.44,ro=non*0.56;
+    var xN=xF-fo*S,xT=xR+ro*S;
+    var X0=-2.547,X1=2.48,WA=1.515,Y0=0.234,Y1=1.42;
+    var SY=(ht*S)/(Y1-Y0);
+    function mx(x){
+      if(x>=WA) return xN+(X1-x)/(X1-WA)*(xF-xN);
+      if(x<=-WA) return xR+(-WA-x)/(-WA-X0)*(xT-xR);
+      return xF+(WA-x)/(2*WA)*(xR-xF);
+    }
+    function my(y){return yG-(y-Y0)*SY;}
+    var body=CARPTS.map(function(p,i){return (i?'L':'M')+f(mx(p[0]))+' '+f(my(p[1]));}).join('')+'Z';
+    var cy=my(0.30),R=0.40*(xR-xF)/(2*WA),groundY=cy+R;
+    var s='<svg viewBox="0 0 640 300" role="img" aria-label="MMA 两种动力下车体布局示意，车身侧影取 SVG Repo #97247">';
+    s+='<rect x="0" y="0" width="640" height="300" fill="#f7faf8"/>';
+    s+='<line x1="34" y1="'+f(groundY)+'" x2="606" y2="'+f(groundY)+'" stroke="#d5dfd5" stroke-width="1"/>';
+    s+='<path d="'+body+'" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.5" stroke-linejoin="round"/>';
+    // 锁定：滑板底盘基准
+    s+='<line x1="'+f(xF+14)+'" y1="207" x2="'+f(xR-14)+'" y2="207" stroke="#993c1d" stroke-width="1.4" stroke-dasharray="5 3"/>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="224" font-size="9.5" text-anchor="middle" fill="#993c1d">滑板底盘基准（锁定）</text>';
+    s+=mpBox(xN+8,178,xN+30,205,'#faece7','#993c1d','');
+    s+=mpBox(xT-30,178,xT-8,205,'#faece7','#993c1d','');
+    var engX=xF+36,engW=58;
+    if(mpCur===0){
+      s+=mpBox(xF+0.12*wbp,184,xF+0.64*wbp,207,'#e6f1fb','#185fa5','85 kWh 平置电池');
+      s+=mpBox(xR-88,184,xR-52,199,'#e1f5ee','#007d7b','EDU');
+      s+=mpBox(xF+0.02*wbp,186,xF+0.10*wbp,199,'#e1f5ee','#007d7b','');
+      s+='<text x="'+f(xF+0.06*wbp)+'" y="196" font-size="8.5" text-anchor="middle" fill="#007d7b">前桥</text>';
+      s+='<text x="'+f(xR-58)+'" y="158" font-size="9" text-anchor="middle" fill="#007d7b">EDU 2.0 · 两挡变速箱 · SiC</text>';
+    }else{
+      s+=mpBox(engX,184,engX+engW,202,'#f1efe8','#5f5e5a','1.5T');
+      s+=mpBox(engX+engW+4,184,engX+engW+50,202,'#f1efe8','#5f5e5a','8F-eDCT');
+      s+=mpBox(xF+0.40*wbp,171,xF+0.58*wbp,186,'#e6f1fb','#185fa5','48V');
+      s+=mpBox(xR-88,190,xR-44,202,'#faeeda','#854f0b','油箱');
+      s+='<path d="M'+f(engX+engW+64)+' 204 Q'+f(xF+0.5*wbp)+' 216 '+f(xR-88)+' 202" fill="none" stroke="#854f0b" stroke-width="1.1" stroke-dasharray="3 2"/>';
+    }
+    // 车轮
+    [xF,xR].forEach(function(cx){
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="#26423f" stroke="#183e3b" stroke-width="1"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*0.42)+'" fill="#f7faf8" stroke="#9fb4ad" stroke-width="1"/>';
+    });
+    // 锁定标记
+    [[xF+58,182,'座椅安装点'],[xN+19,176,'碰撞骨架'],[xT-19,176,'碰撞骨架']].forEach(function(p){
+      s+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="5" fill="#faece7" stroke="#993c1d" stroke-width="1.4"/>';
+    });
+    s+='<text x="'+f(xF+18)+'" y="173" font-size="9.5" fill="#993c1d">座椅点（锁定）</text>';
+    s+='<text x="'+f((xF+xR)/2)+'" y="276" font-size="10.5" text-anchor="middle" fill="#647770">'+esc(MP[mpCur].n)+' · '+esc(MP[mpCur].tag)+'</text>';
+    s+='</svg>';
+    mpView.innerHTML=s;
+    mpTitle.textContent=MP[mpCur].n+' · '+MP[mpCur].tag;
+    mpMeta.innerHTML=MP[mpCur].meta;
+    mpVar.innerHTML=MP[mpCur].vars;
+  }
+  function mpRender(){
+    mpTabs.innerHTML=MP.map(function(d,i){return '<button type="button" class="lab-tab'+(i===mpCur?' on':'')+'" data-i="'+i+'">'+esc(d.n)+'</button>';}).join('');
+    mpTabs.querySelectorAll('.lab-tab').forEach(function(b){b.onclick=function(){mpCur=+b.dataset.i;mpRender();};});
+    mpDraw();
+  }
+  mpRender();
+
+  /* ===== 05 平台 × 时间轴矩阵 ===== */
+  var TLYEARS=['2021','2022','2023','2024','2025','2026','2027→'];
+  var TLROWS=['MFA2 油改电','EVA / EVA2','MMA','MB.EA-Medium','MB.EA-Large','AMG.EA','VAN.EA'];
+  var TLDATA={
+    'MFA2 油改电|2021':['yes','●','EQA/EQB 在产：燃油 MFA 布局加装电池，EQC（2019）为先行者。'],
+    'MFA2 油改电|2022':['yes','●','EQA/EQB 持续在产，MFA2 成为奔驰纯电走量补充。'],
+    'MFA2 油改电|2023':['yes','●','在产；专属平台车型（EVA 系）承担旗舰定位，MFA2 承担入门纯电。'],
+    'MFA2 油改电|2024':['yes','●','在产；MMA 世代车型开始研发，油改电进入收尾准备。'],
+    'MFA2 油改电|2025':['yes','●','换代收尾期；新 CLA（MMA）上市后油改电逐渐让位。'],
+    'MFA2 油改电|2026':['part','◐','让位 MMA/MB.EA：EQC/EQA/EQB 无继任车公开，油改电线接近尾声。'],
+    'MFA2 油改电|2027→':['no','—','公开资料中无量产规划。'],
+    'EVA / EVA2|2021':['yes','●','EQS 全球首发：奔驰首个纯电专属平台，400V 架构（官网 EQE 页原话）。'],
+    'EVA / EVA2|2022':['yes','●','EQE 上市并国产化；EQS SUV 亮相，EVA 扩展到四款旗舰。'],
+    'EVA / EVA2|2023':['yes','●','EQE SUV 国产上市；迈巴赫 EQS 680 成为品牌首款量产纯电 SUV 旗舰。'],
+    'EVA / EVA2|2024':['yes','●','在产；豪华纯电遇冷、终端折价，成为战略回调的直接诱因。'],
+    'EVA / EVA2|2025':['yes','●','在产；奔驰调整「全面电动」目标，油电长期并存。'],
+    'EVA / EVA2|2026':['out','退市','媒体报道：EQE 轿车与 AMG EQE 将在 2027 款后退出美国市场；EQS SUV 线保留。'],
+    'EVA / EVA2|2027→':['part','◐','媒体报道：轿车线收尾，SUV 线与迈巴赫 EQS 待观察；非官方规划。'],
+    'MMA|2021':['no','—','Concept CLA 尚未发布；MMA 处于早期研发。'],
+    'MMA|2022':['no','—','研发中，VISION EQXX 技术预研推进能效路线。'],
+    'MMA|2023':['plan','○','Concept CLA 于 IAA 发布：首秀 MMA + MB.OS 技术蓝图。'],
+    'MMA|2024':['plan','○','量产车研发与测试；Electric Software Hub 整合电气/软件集成。'],
+    'MMA|2025':['yes','●','全新 CLA 全球首发（2025-03）：MMA 首车、MB.OS 首搭、800V、792 km WLTP。'],
+    'MMA|2026':['yes','●','CLA 家族扩张：CLA 260 L 等中国长轴版本投放，混动版本跟进。'],
+    'MMA|2027→':['plan','○','官方规划 entry-level 四款车型家族（轿跑/猎装/两款 SUV）陆续落地。'],
+    'MB.EA-Medium|2021':['no','—','平台尚未立项公布。'],
+    'MB.EA-Medium|2022':['no','—','研发准备中，无公开节点。'],
+    'MB.EA-Medium|2023':['no','—','研发中。'],
+    'MB.EA-Medium|2024':['plan','○','研发推进：MB.EA 分 Medium/Large 双规格公开。'],
+    'MB.EA-Medium|2025':['plan','○','纯电 GLC 测试与预热。'],
+    'MB.EA-Medium|2026':['yes','●','纯电 GLC 全球首秀（北京车展）：MB.EA 首款量产车，800V + 中国专属长轴 3027 mm。'],
+    'MB.EA-Medium|2027→':['plan','○','规划：C 级纯电等 Medium 系车型陆续跟进（非官方逐车口径）。'],
+    'MB.EA-Large|2021':['no','—','尚未立项公布。'],
+    'MB.EA-Large|2022':['no','—','尚未立项公布。'],
+    'MB.EA-Large|2023':['plan','○','规划公开：MB.EA-Large 对应 S/GLS 级纯电换代。'],
+    'MB.EA-Large|2024':['cut','搁置','《德国商报》报道开发搁置；奔驰回应「不会停止开发新的纯电架构平台」——两种口径并列。'],
+    'MB.EA-Large|2025':['part','◐','状态未更新：官方未确认重启或取消，媒体口径停滞。'],
+    'MB.EA-Large|2026':['part','◐','状态未更新：EQS 换代动力路线以官方发布为准。'],
+    'MB.EA-Large|2027→':['part','◐','同上：不写结论，等官方。'],
+    'AMG.EA|2021':['no','—','尚未立项公布。'],
+    'AMG.EA|2022':['no','—','YASA（轴向磁通电机）收购完成，性能电驱技术储备中。'],
+    'AMG.EA|2023':['plan','○','在研：配合 800V 系统与轴向磁通电机。'],
+    'AMG.EA|2024':['plan','○','在研。'],
+    'AMG.EA|2025':['plan','○','在研；AMG 纯电车型未发布。'],
+    'AMG.EA|2026':['yes','●','奔驰中国口径：AMG.EA 将有新车陆续亮相（2026 产品沟通会）。'],
+    'AMG.EA|2027→':['plan','○','规划：性能纯电家族扩展。'],
+    'VAN.EA|2021':['no','—','尚未立项公布。'],
+    'VAN.EA|2022':['no','—','研发准备中。'],
+    'VAN.EA|2023':['plan','○','在研：VAN.EA 分乘用 MPV 与轻型商用车两条线。'],
+    'VAN.EA|2024':['plan','○','在研。'],
+    'VAN.EA|2025':['plan','○','VLE 等车型预告与测试。'],
+    'VAN.EA|2026':['yes','●','VLE 亮相：纯电 MPV（约 810 km），塑料/复合白车头盖减重；VAN.EA 新车按奔驰中国口径陆续亮相。'],
+    'VAN.EA|2027→':['plan','○','规划：VAN.EA 家族量产。']
+  };
+  var tlt=document.getElementById('tlTable'),tld=document.getElementById('tlDetail');
+  function tlRender(){
+    var h='<thead><tr><th>平台</th>'+TLYEARS.map(function(y){return '<th>'+esc(y)+'</th>';}).join('')+'</tr></thead><tbody>';
+    TLROWS.forEach(function(r){
+      h+='<tr><td>'+esc(r)+'</td>';
+      TLYEARS.forEach(function(y){
+        var k=r+'|'+y,d=TLDATA[k]||['no','—','公开资料中无节点。'];
+        h+='<td><div class="mxcell '+d[0]+'" data-k="'+esc(k)+'" role="button" tabindex="0" title="'+esc(d[2])+'">'+esc(d[1])+'</div></td>';
+      });
+      h+='</tr>';
+    });
+    h+='</tbody>';
+    tlt.innerHTML=h;
+    tlt.querySelectorAll('.mxcell').forEach(function(el){
+      var show=function(){
+        var k=el.dataset.k,d=TLDATA[k],parts=k.split('|');
+        var tag=d[0]==='cut'?'<span class="tagcut">媒体报道</span>':d[0]==='out'?'<span class="tagout">市场变化</span>':'';
+        tld.innerHTML='<h3>'+esc(parts[0])+' × '+esc(parts[1])+tag+'</h3><p>'+esc(d[2])+'</p>';
+      };
+      el.onclick=show;
+      el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}};
+    });
+    var first=tlt.querySelector('.mxcell.cut')||tlt.querySelector('.mxcell.yes');
+    if(first) first.click();
+  }
+  tlRender();
+
+  /* ===== 06 MB.OS 四域静态图 ===== */
+  (function(){
+    var v=document.getElementById('domView');
+    if(!v) return;
+    var s='<svg viewBox="0 0 920 236" role="img" aria-label="MB.OS 四域与芯片到云端分层示意">';
+    s+='<rect x="0" y="0" width="920" height="236" fill="#f7faf8"/>';
+    var doms=[['智能座舱域','第4代 MBUX · 8295','#e1f5ee','#007d7b'],['自动驾驶域','MB.DRIVE · Orin','#e6f1fb','#185fa5'],['车身舒适域','ECU 收敛 · 域控','#faeeda','#854f0b'],['行车与充电域','动力域控 · MB.CHARGE','#f1efe8','#5f5e5a']];
+    doms.forEach(function(d,i){
+      var x=26+i*222;
+      s+='<rect x="'+x+'" y="22" width="206" height="64" rx="9" fill="'+d[2]+'" stroke="'+d[3]+'" stroke-width="1.2"/>';
+      s+='<text x="'+(x+103)+'" y="48" font-size="14" font-weight="600" text-anchor="middle" fill="'+d[3]+'">'+d[0]+'</text>';
+      s+='<text x="'+(x+103)+'" y="70" font-size="10.5" text-anchor="middle" fill="#4a5a52">'+d[1]+'</text>';
+    });
+    s+='<rect x="26" y="104" width="868" height="34" rx="8" fill="#fff" stroke="#7a4fb3" stroke-width="1.2"/>';
+    s+='<text x="460" y="126" font-size="13" text-anchor="middle" fill="#7a4fb3">统一中间件 + 基础 OS（超 80% 软件自研 · 软硬解耦 · 整车 OTA）</text>';
+    s+='<rect x="26" y="150" width="868" height="34" rx="8" fill="#fff" stroke="#183e3b" stroke-width="1.2"/>';
+    s+='<text x="460" y="172" font-size="13" text-anchor="middle" fill="#183e3b">硬件层：高通 8295（座舱）+ 英伟达 Orin（智驾）+ 万兆以太网主干</text>';
+    s+='<rect x="26" y="196" width="868" height="30" rx="8" fill="#eef3fa" stroke="#185fa5" stroke-width="1" stroke-dasharray="5 3"/>';
+    s+='<text x="460" y="216" font-size="12.5" text-anchor="middle" fill="#185fa5">Mercedes-Benz Intelligent Cloud ＋ 第三方应用生态（chip-to-cloud）</text>';
+    s+='</svg>';
+    v.innerHTML=s;
+  })();
+
+  /* ===== 视频懒加载 ===== */
+  var sec=document.getElementById('adVidGrid_mercedes-architecture');
+  if(sec){
+    sec.querySelectorAll('.vgBox').forEach(function(box){
+      var load=function(){
+        if(box.dataset.loaded) return;
+        box.dataset.loaded='1';
+        var v=document.createElement('video');
+        v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+        v.controls=true;v.playsInline=true;v.preload='auto';
+        v.setAttribute('controlsList','nodownload noremoteplayback');
+        v.disablePictureInPicture=true;
+        v.addEventListener('contextmenu',function(e){e.preventDefault();});
+        box.innerHTML='';box.appendChild(v);box.style.cursor='default';
+        v.play().catch(function(){});
+      };
+      box.addEventListener('click',load);
+      box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+    });
+  }
+})();
+</script>
+</body></html>
