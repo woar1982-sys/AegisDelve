@@ -17,6 +17,12 @@ const secIds=['terms','reality','manifesto','generations','manufacturing','lab',
 secIds.forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
 ok(d.querySelectorAll('main section.sec').length===15,'共 15 个内容章节，实际 '+d.querySelectorAll('main section.sec').length);
 ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'口径与来源 details 默认折叠');
+ok(!!d.getElementById('masterplan')&&d.getElementById('masterplan').tagName==='DETAILS'&&!d.getElementById('masterplan').hasAttribute('open'),'Master Plan 附录默认折叠');
+const mp=d.getElementById('masterplan').textContent;
+ok(d.getElementById('masterplan').previousElementSibling&&d.getElementById('masterplan').previousElementSibling.id==='videos'&&d.getElementById('masterplan').nextElementSibling.id==='source','附录位于视频与口径之间');
+['mine-and-burn','Don\x27t tell anyone','别告诉任何人','solar roofs','覆盖所有主要细分市场','master-plan-prrt-3-zh-cn.pdf','240 TWh','10 万亿美元','2050'].forEach(t=>ok((t.includes('pdf')?d.getElementById('masterplan').innerHTML:mp).includes(t),'附录含 '+t));
+const srcNo=d.querySelector('#source summary .no').textContent.trim();
+ok(srcNo==='16','口径与来源编号顺延为 16，实际 '+srcNo);
 const txt=d.body.textContent;
 
 console.log('-- 00 名词速查 --');
@@ -151,7 +157,7 @@ ok(d.getElementById('vgCredit').textContent.includes('引用声明')&&d.getEleme
 });
 ok(txt.includes('压铸与工厂专片')||txt.includes('第三行为压铸'),'第三行定位说明');
 
-console.log('-- 15 口径与来源 --');
+console.log('-- 16 口径与来源 --');
 const src=d.getElementById('source').textContent;
 ['Master Plan','Isaacson','SAE 国际汽车工程师学会','南方财经','集微网','每日经济新闻','澎湃新闻','Wikipedia','SVG Repo #97247','规划口径'].forEach(t=>ok(src.includes(t),'来源含：'+t));
 
