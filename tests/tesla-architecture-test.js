@@ -12,7 +12,7 @@ const tw=load('web/tesla-architecture/index.html');
 const d=tw.document;
 ok(d.title.includes('特斯拉')&&d.title.includes('反平台'),'特斯拉页标题正确');
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/tesla-architecture/','canonical 路径为 /tesla-architecture/');
-ok(d.documentElement.getAttribute('data-content-ver')==='1.1','内容版本号 1.1');
+ok(d.documentElement.getAttribute('data-content-ver')==='1.2','内容版本号 1.2');
 const secIds=['terms','reality','manifesto','generations','manufacturing','lab','matrix','battery','ee','fsd','pivot','china','systems','products','videos'];
 secIds.forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
 ok(d.querySelectorAll('main section.sec').length===15,'共 15 个内容章节，实际 '+d.querySelectorAll('main section.sec').length);
