@@ -73,6 +73,57 @@ table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
 .dir p{font-size:12px;color:var(--muted);margin:4px 0}
 .dir b{color:var(--ink);font-weight:500}
 .note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+details.srcfold{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:14px;padding:0 18px}
+details.srcfold>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:14px 0;list-style:none}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal)}
+details.srcfold>summary h2{font-size:15px;font-weight:500;margin:0;flex:1}
+details.srcfold>summary .hint{font-size:12px;color:var(--dim)}
+details.srcfold>summary:hover h2{color:var(--teal)}
+details.srcfold .panel{margin-top:0;padding-bottom:14px}
+details.srcfold .panel p{font-size:12.5px;line-height:1.9}
+/* 03a 品牌群 × 架构矩阵 */
+.bgmx{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px 18px;margin-top:14px}
+.bgmx *{box-sizing:border-box}
+.bgmx .mxScroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bgmx table{border-collapse:separate;border-spacing:4px;width:100%;min-width:850px;margin:0}
+.bgmx th{font-size:11.5px;font-weight:500;color:var(--muted);padding:6px 8px;text-align:center;line-height:1.5}
+.bgmx th.rowhead{text-align:left;width:112px;color:var(--ink)}
+.bgmx td.rowhead{font-size:12.5px;font-weight:500;color:var(--ink);text-align:left;padding:8px 10px;background:#f7faf8;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.bgmx td.rowhead small{display:block;font:10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);font-weight:400}
+.bgmx .cell{border:1px solid var(--line);border-radius:8px;min-height:52px;padding:7px 8px;cursor:pointer;text-align:center;font-size:11.5px;line-height:1.5;transition:transform .15s,box-shadow .15s;color:var(--muted);background:#fff}
+.bgmx .cell:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,80,70,.1)}
+.bgmx .cell.on{outline:2px solid var(--teal);outline-offset:1px}
+.bgmx .cell.main{background:#007d7b;border-color:#007d7b;color:#fff}
+.bgmx .cell.derived{background:#cdeee4;border-color:#8ecdc0;color:#0a5f5d}
+.bgmx .cell.except{background:#faeeda;border-color:#e6c58f;color:#854f0b}
+.bgmx .cell.tech{background:#eef3fc;border-color:#b9cdea;color:#185fa5}
+.bgmx .cell.na{background:#fafbf8;color:#adb8ae;cursor:default}
+.bgmx .cell.na:hover{transform:none;box-shadow:none}
+.bgmx .cell b{display:block;font-size:12px;font-weight:600}
+.bgmx .cell span{font-size:10.5px;opacity:.9}
+.bgmx .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:12px 0 2px}
+.bgmx .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.bgmx .detail{margin-top:12px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:9px;background:#fff;padding:12px 15px;min-height:88px}
+.bgmx .detail h4{font-size:13px;font-weight:600;margin:0 0 5px;color:var(--teal)}
+.bgmx .detail p{font-size:12px;color:var(--muted);margin:3px 0}
+.bgmx .detail b{color:var(--ink);font-weight:500}
+.bgsets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
+.bgset{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bgset h3{font-size:14px;font-weight:600;margin:0 0 3px;color:var(--ink)}
+.bgset .pos{font:10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.03em}
+.bgset dl{margin:9px 0 0;font-size:12px;line-height:1.75}
+.bgset dt{color:var(--dim);float:left;clear:left;width:64px}
+.bgset dd{margin:0 0 0 68px;color:var(--muted)}
+.bgset dd b{color:var(--ink);font-weight:500}
+.origin{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-top:14px}
+.origin h3{font-size:14px;font-weight:600;margin:0 0 10px;color:var(--ink)}
+.origin table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7}
+.origin th,.origin td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.origin th{color:var(--dim);font-weight:500;font-size:11px;white-space:nowrap}
+.origin td:first-child{white-space:nowrap;color:var(--teal);font-weight:600}
+.origin tr:last-child th,.origin tr:last-child td{border-bottom:none}
+.origin .date{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);white-space:nowrap}
 footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #backhome:hover{border-color:#15715c;color:#15715c}
@@ -155,6 +206,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <a href="#lab">互动实验台</a>
       <a href="#timeline">脉络与血缘</a>
       <a href="#models">产品矩阵</a>
+      <a href="#bgmx">品牌群×架构</a>
       <a href="#rivals">竞品</a>
       <a href="#next">下一代</a>
     </nav>
@@ -268,7 +320,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
 
   <section class="sec" id="models">
     <div class="sec-h"><span class="no">03</span><h2>主要产品矩阵</h2><span class="hint">按架构归属整理，含已停产与在售</span></div>
-    <p class="lead">同一架构会跨多个品牌使用，这也是吉利摊薄开发成本的主要手段。下表按公开资料可确认的归属整理。</p>
+    <p class="lead">同一架构会跨多个品牌使用，这也是吉利摊薄开发成本的主要手段。下表按架构 → 车型组织；<b>下一节反过来按品牌群 → 架构组织</b>，两节合看才知道共享在哪里、差异在哪里。</p>
     <table class="rt">
       <thead><tr><th>架构</th><th>主要车型</th><th>品牌分布</th><th>状态</th></tr></thead>
       <tbody>
@@ -276,12 +328,88 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <tr><td>SPA</td><td>沃尔沃 XC90 / S90 / V90 / XC60 / S60、领克 09、极星 1；SPA2：EX90、Polestar 3</td><td>沃尔沃 / 领克 / 极星</td><td>在售与换代并存</td></tr>
         <tr><td>SPA Evo</td><td>领克 900、领克 900L（加长七座版）</td><td>领克</td><td>在售 / 即将推出</td></tr>
         <tr><td>SEA</td><td>极氪 001 / 009 / 007 / 7X / MIX、领克 Z10、极星 4 / 5、路特斯 Eletre / Emeya、银河 E8</td><td>极氪 / 领克 / 极星 / 路特斯 / 银河</td><td>在售</td></tr>
-        <tr><td>SEA-S</td><td>极氪 9X</td><td>极氪</td><td>目前唯一车型</td></tr>
+        <tr><td>SEA-S</td><td>极氪 9X / 8X（浩瀚超级电混）</td><td>极氪</td><td>在售 / 即将推出</td></tr>
+        <tr><td>SEA-M</td><td>极氪 MIX / RT</td><td>极氪</td><td>在售 / 即将推出</td></tr>
         <tr><td>GEA</td><td>银河 E5 / 星舰 7 / 星耀 8</td><td>吉利银河</td><td>在售</td></tr>
         <tr><td>GEA Evo</td><td>银河 M9 / M7 / V900 / TT</td><td>吉利银河</td><td>在售 / 即将推出</td></tr>
         <tr><td>GTA</td><td>吉利银河战舰 700</td><td>吉利银河</td><td>2026 年上市</td></tr>
+        <tr><td>M.A.P 瀚海</td><td>雷达地平线 / 金刚 / RD6（皮卡）</td><td>雷达 RADAR（品牌归中国星序列）</td><td>SEA 衍生的原生皮卡平台，在售</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section class="sec" id="bgmx">
+    <div class="sec-h"><span class="no">03a</span><h2>品牌群 × 架构 · 四大区域各自站在哪套底座上</h2><span class="hint">点格子看代表车型与官方口径</span></div>
+    <p class="lead">架构是技术资产，品牌群是市场组织；交叉看才知道共享在哪里、差异在哪里。下表把「四大区域」与后并入的雷达皮卡，按主力 / 派生 / 例外 / 技术蓝本四档摆到同一张图上——<b>品牌归属 ≠ 架构归属</b>，这是本节最要紧的一句话。</p>
+
+    <div class="bgmx">
+      <div class="mxScroll">
+        <table id="bgTable">
+          <thead><tr>
+            <th class="rowhead">品牌群 ＼ 架构</th>
+            <th>CMA 系</th><th>SPA 系</th><th>SEA 系</th><th>GEA 系</th><th>GTA</th><th>M.A.P</th>
+          </tr></thead>
+          <tbody id="bgBody"></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i style="background:#007d7b"></i>主力</span>
+        <span><i style="background:#cdeee4;border:1px solid #8ecdc0"></i>派生 / 子平台</span>
+        <span><i style="background:#faeeda;border:1px solid #e6c58f"></i>历史 / 例外</span>
+        <span><i style="background:#eef3fc;border:1px solid #b9cdea"></i>技术蓝本（非本品牌架构）</span>
+        <span><i style="background:#fafbf8;border:1px solid var(--line)"></i>无关联</span>
+      </div>
+      <div class="detail" id="bgDetail"><h4>点击任意有色格子查看依据</h4><p>矩阵基于官方分散表述归纳，官方未发布过「一个品牌一个架构」的对照表。</p></div>
+    </div>
+
+    <div class="bgsets" id="bgSets"></div>
+
+    <div class="note"><b>雷达为什么单列：</b>品牌上，雷达 RADAR 于 2026-05 由吉利以 2.18 亿港交所公告全资收购、并入中国星皮卡业务线；平台上，它用的是 <b>M.A.P 瀚海平台</b>——以 SEA 为技术蓝本正向研发的原生皮卡架构，不是 CMA。所以「雷达属中国星」和「雷达用 SEA 衍生平台」两件事同时成立，不能混为一谈。</div>
+
+    <div class="origin">
+      <h3>四大品牌群是怎么来的 · 由来与明确时间</h3>
+      <table>
+        <thead><tr><th>品牌群</th><th>正式明确时间</th><th>由来与定性</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>领克</td>
+            <td class="date">2016-10-20<br>2017-08-04</td>
+            <td>吉利与沃尔沃在德国柏林联合发布高端品牌 LYNK &amp; CO，首款车领克 01 同场首秀；2017-04 国内正式发布、2017-08 三方合资公司签约成立。基于沃尔沃主导开发的 CMA 架构，是四大群里起步最早的一个。</td>
+          </tr>
+          <tr>
+            <td>中国星</td>
+            <td class="date">2021-07-20</td>
+            <td>借星越 L 全球上市，吉利在杭州奥体中心正式发布吉利品牌 CMA 高端系列并命名「中国星」，首批含星越 L / 星瑞 / 星越 S。注意：常被认为的「2022 年提出」是误记——2022 年只是系列传播延续与销量节点。</td>
+          </tr>
+          <tr>
+            <td>极氪</td>
+            <td class="date">2021-03-23<br>2021-04-15</td>
+            <td>3 月 23 日吉利汽车（00175.HK）与吉利控股订立框架协议成立合资公司 ZEEKR TECHNOLOGY；4 月 15 日在宁波杭州湾举行品牌与产品发布会，首款车 ZEEKR 001 首发并开启预订。2024-05 纽交所上市，2025-12 私有化并入吉利汽车。</td>
+          </tr>
+          <tr>
+            <td>银河</td>
+            <td class="date">2023-02-23</td>
+            <td>2 月 16 日定名「吉利银河」，2 月 23 日在杭州亚运会主场馆正式发布——定位吉利品牌旗下中高端新能源系列（非 5 月；5 月 31 日是首款车银河 L7 上市）。2024-10 几何并入，2025-03 升级为独立品牌，成为四大群里的新能源主力。</td>
+          </tr>
+          <tr>
+            <td>四大群定型</td>
+            <td class="date">2024-09 起<br>2026-08-02</td>
+            <td>2024-09《台州宣言》定调「一个吉利」，随后几何并入银河、极氪收购领克 51%、银河升品牌、极氪私有化，品牌数由 6 精简为 4。2026-08-02 吉利汽车集团销售总公司成立，下设中国星/银河/领克/极氪四家品牌销售公司等 6 个一级组织（营销前台统一、中后台共享）——这就是「四大区域」的组织来源。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">时间以发布会现场报道、吉利公告与新华社/中证网/央视网口径为准；早期事件的港交所公告原件已难直接调取，采用多源一致的公司大事记口径。四家品牌销售公司是销售总公司下设的 6 个一级组织中的 4 个，另两个为用户服务公司与领吉商贸公司。</div>
+    </div>
+
+    <details class="srcfold" id="bgSrc">
+      <summary><span class="no">口径</span><h2>本维度口径说明</h2><span class="hint">点击展开</span></summary>
+      <div class="panel">
+        <p>① 官方从未发布「一个品牌对应一个架构」的对照表，本矩阵是基于集团架构页、各品牌官网发布稿、年报与主流媒体报道的归纳，同一品牌跨多套架构是常态（领克尤其明显：CMA Evo 为主、SPA 与 SPA Evo 为辅）。</p>
+        <p>② 整车架构（CMA / SPA / SEA / GEA / GTA / M.A.P）与电子电气架构（GEEA 2.0 / 3.0 / 4.0、LKEEA、EEA4.0）不是同一维度——后者跨品牌共用，不并入本矩阵。</p>
+        <p>③ 星愿的架构口径存在「GEA 赋能 / GEA 延伸」的细化表述，本表按 GEA 系归主；银河 E8 是银河体系里少见的 SEA 例外，已在矩阵中单列标注。</p>
+        <p>④ 2026 前三季销量量级：银河约 87.7 万、中国星约 87.4 万、极氪约 28.8 万、领克约 19.6 万，仅用于体感对照，非严格同口径统计。</p>
+      </div>
+    </details>
   </section>
 
   <section class="sec" id="rivals">
@@ -644,6 +772,116 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     });
   }
 
+
+})();
+
+/* 03a 品牌群 × 架构互动矩阵 */
+(function(){
+  var body=document.getElementById('bgBody');
+  if(!body) return;
+  // 列：整车架构六族；档位 main主力 / derived派生 / except历史例外 / tech技术蓝本
+  var COLS=['CMA','SPA','SEA','GEA','GTA','MAP'];
+  var ROWS=[
+    {id:'cnstar',name:'中国星',sub:'燃油基本盘',cells:{
+      CMA:['main','CMA / 全新一代 CMA','星越L·星瑞']
+    }},
+    {id:'lynk',name:'领克',sub:'潮流·运动·个性',cells:{
+      CMA:['main','CMA / CMA Evo','01·03·08·10'],
+      SPA:['main','SPA / SPA Evo','09·900·900L'],
+      SEA:['derived','SEA 派生 Z10','纯电轿车']
+    }},
+    {id:'zeekr',name:'极氪',sub:'豪华·极致·科技',cells:{
+      SEA:['main','SEA 浩瀚 + M/S 派生','001·MIX·9X']
+    }},
+    {id:'galaxy',name:'银河',sub:'高价值主流新能源',cells:{
+      GEA:['main','GEA / GEA Evo','E5·星愿·M9·M7'],
+      GTA:['derived','GTA 原生越野','战舰700'],
+      SEA:['except','银河 E8（例外）','早期 SEA 车型']
+    }},
+    {id:'radar',name:'雷达 RADAR',sub:'皮卡·并入中国星',cells:{
+      MAP:['main','M.A.P 瀚海','地平线·金刚·RD6'],
+      SEA:['tech','SEA 为技术蓝本','非直接套用']
+    }}
+  ];
+  var INFO={
+    'cnstar|CMA':['中国星 × CMA · 主力','吉利品牌 CMA 高端系列，2021-07-20 借星越 L 上市正式定名。2026 年升级「全新一代 CMA 旗舰架构」，星越 L PLUS 首搭。代表车型：星越 L、星瑞、星越 S。','官方口径：CMA 超级母体中高端系列；连续 9 年中国品牌燃油乘用车销量冠军。'],
+    'lynk|CMA':['领克 × CMA / CMA Evo · 主力','领克品牌 2016 年柏林发布即基于 CMA；2023 上海车展发布 CMA Evo，首款战略车型领克 08。代表车型：01、03、05、08、10 EM-P。','官方口径：CMA Evo 为新一代高端电混架构。'],
+    'lynk|SPA':['领克 × SPA / SPA Evo · 主力','领克 09 用原版 SPA；2026-11-16 发布 SPA Evo 大型电混专属架构，GEEA 4.0 数字基座，首搭领克 900 / 900L。','名实之辨：领克不是单一 CMA，而是双轨甚至三轨。'],
+    'lynk|SEA':['领克 × SEA 派生 · 派生','领克 Z10 基于 SEA 派生平台打造的纯电轿车，属跨品牌共享 SEA 技术资产。','共享而非专属：SEA 是集团级技术资产。'],
+    'zeekr|SEA':['极氪 × SEA 浩瀚家族 · 主力','极氪 2021-04-15 品牌发布，首款车 001 即基于 SEA 浩瀚架构。代表车型：001、007、7X、009；派生 SEA-M（MIX / RT）与 SEA-S 浩瀚超级电混（9X / 8X）。','官方口径：SEA 是吉利集团耗时 4 年、投资 180 亿元研发的智能电动架构。'],
+    'galaxy|GEA':['银河 × GEA / GEA Evo · 主力','集团官网架构页明文「GEA 主要搭载在吉利银河」。代表车型：E5、星愿、星舰 7、星耀 8、A7；GEA Evo：M9、M7、V900、TT。','官方口径：GEA 为银河专属全球新一代新能源架构。'],
+    'galaxy|GTA':['银河 × GTA · 派生','2026-08-28 新华社报道 GTA 原生越野架构，首搭银河战舰 700，比坦克平台更轻、比易四方成本更低。','GTA 是 GEA 体系外的独立越野分支。'],
+    'galaxy|SEA':['银河 × SEA · 例外','银河 E8 是银河体系里少见的 SEA 车型，属早期跨平台产品；银河主力已转向 GEA / GEA Evo。','名实之辨：极氪 SEA ≠ 银河 GEA，字母相近但体系完全不同。'],
+    'radar|MAP':['雷达 × M.A.P 瀚海 · 主力','M.A.P（SEA Multiplex Attached Platform）是以 SEA 为技术蓝本正向研发的原生皮卡平台，支持纯电 / 增程 / 插混，车身扭转刚度 30300 N·m/deg。代表车型：地平线、金刚、RD6。','2026-05 吉利以 2.18 亿港交所公告全资收购雷达，品牌并入中国星序列——但平台不是 CMA。'],
+    'radar|SEA':['雷达 × SEA · 技术蓝本','M.A.P 以 SEA 为技术蓝本研发，但这是技术溯源，不是把 SEA 直接套到皮卡上。','名实之辨：品牌归属（中国星）≠ 架构归属（M.A.P）≠ 技术蓝本（SEA）。']
+  };
+  ROWS.forEach(function(row){
+    var tr=document.createElement('tr');
+    var th=document.createElement('td');
+    th.className='rowhead';
+    th.innerHTML=row.name+'<small>'+row.sub+'</small>';
+    tr.appendChild(th);
+    COLS.forEach(function(col){
+      var td=document.createElement('td');
+      var spec=row.cells[col];
+      if(!spec){
+        td.className='cell na';
+        td.textContent='—';
+      }else{
+        var key=row.id+'|'+col;
+        td.className='cell '+spec[0];
+        td.dataset.k=key;
+        td.setAttribute('role','button');
+        td.setAttribute('tabindex','0');
+        td.innerHTML='<b>'+spec[1]+'</b><span>'+spec[2]+'</span>';
+      }
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  function show(key){
+    var info=INFO[key];
+    var box=document.getElementById('bgDetail');
+    if(!info||!box) return;
+    box.innerHTML='<h4>'+info[0]+'</h4><p>'+info[1]+'</p><p><b>'+info[2]+'</b></p>';
+    Array.prototype.forEach.call(body.querySelectorAll('.cell.on'),function(el){el.classList.remove('on');});
+    var cur=body.querySelector('.cell[data-k="'+key+'"]');
+    if(cur) cur.classList.add('on');
+  }
+  function activate(el){
+    if(!el||!el.dataset||!el.dataset.k) return;
+    show(el.dataset.k);
+  }
+  body.addEventListener('click',function(e){
+    var el=e.target.closest?e.target.closest('.cell'):null;
+    if(el) activate(el);
+  });
+  body.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.k){
+      e.preventDefault();activate(e.target);
+    }
+  });
+  var SETS=[
+    ['中国星','燃油基本盘 · 2021-07-20 定名','CMA（2026 全新一代 CMA）','星越 L · 星瑞 · 星越 S','约 87.4 万辆（2026 前三季）','吉利品牌 CMA 高端系列，借星越 L 上市正式发布。'],
+    ['领克','潮流运动个性 · 2016-10-20 柏林发布','CMA / CMA Evo（主力）+ SPA / SPA Evo','01 · 03 · 08 · 10 EM-P · 09 · 900','约 19.6 万辆（2026 前三季）','四家里架构跨度最大：CMA 与 SPA 双轨并行。'],
+    ['极氪','豪华极致科技 · 2021-04-15 品牌发布','SEA 浩瀚 / SEA-M / SEA-S','001 · 007 · 7X · 009 · MIX · 9X','约 28.8 万辆（2026 前三季）','2025-12 私有化并入吉利汽车，SEA 家族最集中承载者。'],
+    ['银河','高价值主流新能源 · 2023-02-23 发布','GEA / GEA Evo（主力）+ GTA 越野','E5 · 星愿 · 星舰 7 · M9 · 战舰 700 · E8','约 87.7 万辆（2026 前三季）','几何 2024-10 并入、2025-03 升为独立品牌，四家中销量最高。'],
+    ['雷达 RADAR','皮卡 · 2026-05 并入中国星序列','M.A.P 瀚海（SEA 技术蓝本）','地平线 · 金刚 · RD6','皮卡细分，体量较小','港交所公告 2.18 亿全资收购；品牌归中国星，平台不是 CMA。']
+  ];
+  var wrap=document.getElementById('bgSets');
+  if(wrap){
+    SETS.forEach(function(s){
+      var el=document.createElement('div');
+      el.className='bgset';
+      el.innerHTML='<h3>'+s[0]+'</h3><div class="pos">'+s[1]+'</div>'+
+        '<dl><dt>主力架构</dt><dd><b>'+s[2]+'</b></dd>'+
+        '<dt>代表车型</dt><dd>'+s[3]+'</dd>'+
+        '<dt>销量量级</dt><dd>'+s[4]+'</dd>'+
+        '<dt>官方依据</dt><dd>'+s[5]+'</dd></dl>';
+      wrap.appendChild(el);
+    });
+  }
+  show('cnstar|CMA');
 })();
 </script>
 
