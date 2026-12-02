@@ -78,9 +78,9 @@ const hd=load('web/index.html').document;
 const w32=hd.querySelector('[data-w="w32"]'),w33=hd.querySelector('[data-w="w33"]');
 ok(w32&&w32.dataset.cat==='ev'&&w32.getAttribute('href')==='/auto-architecture-overview/','总览页卡片挂载到 ev 分类');
 ok(w33&&w33.dataset.cat==='ev'&&w33.getAttribute('href')==='/geely-architecture/','吉利页卡片挂载到 ev 分类');
-ok(hd.querySelector('[data-f="all"] i').textContent==='43','全部目录计数 43');
+ok(hd.querySelector('[data-f="all"] i').textContent==='44','全部目录计数 44');
 ok(hd.querySelector('[data-f="ev"] i').textContent==='07','新能源汽车计数 07');
-ok(hd.querySelectorAll('.catalog .work').length===43,'首页实际卡片 43 张');
+ok(hd.querySelectorAll('.catalog .work').length===44,'首页实际卡片 44 张');
 
 console.log('\n通过 '+pass+' / 失败 '+fail);
 process.exit(fail?1:0);

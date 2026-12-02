@@ -71,17 +71,17 @@ ok(d.getElementById('labFind').textContent.includes('分布式需 175 个 ECU'),
 
 console.log('== 首页新分类入口 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f="all"] i').textContent==='43','全部目录计数 43');
+ok(hd.querySelector('[data-f="all"] i').textContent==='44','全部目录计数 44');
 ok(!!hd.querySelector('[data-f="veh"]'),'整车技术 chip 存在');
-ok(hd.querySelector('[data-f="veh"] i').textContent==='01','整车技术 chip 计数 01');
+ok(hd.querySelector('[data-f="veh"] i').textContent==='02','整车技术 chip 计数 02');
 ok(!!hd.getElementById('cat-veh'),'整车技术分类带存在');
-ok(hd.querySelector('#cat-veh .num').textContent.trim()==='01 ENTRY','整车技术分类带 01 ENTRY');
+ok(hd.querySelector('#cat-veh .num').textContent.trim()==='02 ENTRY','整车技术分类带 02 ENTRY');
 ok(hd.querySelector('#cat-veh .no').textContent==='03','整车技术分类带序号 03');
 ok(hd.querySelector('#cat-fuel .no').textContent==='04','动力系统分类带顺延为 04');
 ok(hd.querySelector('#cat-water .no').textContent==='10','中国地理分类带顺延为 10');
 ok(hd.querySelector('[data-f="fuel"] i').textContent==='07','动力系统 chip 计数仍为 07');
 const vehCards=Array.from(hd.getElementById('cat-veh').nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
-ok(vehCards.join(',')==='w43','整车技术分类下仅 w43，实际 '+vehCards.join(','));
+ok(vehCards.join(',')==='w43,w44','整车技术卡片顺序 w43→w44，实际 '+vehCards.join(','));
 const wc=hd.querySelector('[data-w="w43"]');
 ok(!!wc&&wc.getAttribute('href')==='/vehicle-tech-overview/','w43 卡片指向总览页');
 ok(!!wc.querySelector('[data-edit="w43.title"]'),'w43 卡片含内容编辑字段');
@@ -93,7 +93,7 @@ const old=JSON.stringify({cats:['aero','ev','fuel','mech','theory','mat','chip',
 const od=load('web/index.html',old).document;
 const ocats=Array.from(od.querySelectorAll('.catalog > .cat-band')).map(b=>b.id.replace('cat-',''));
 ok(ocats.join(',')==='aero,ev,veh,fuel,mech,theory,mat,chip,supply,water','旧排序下新分类自动插入正确位置');
-ok(od.querySelector('[data-f="all"] i').textContent==='43','旧排序下全部计数 43');
+ok(od.querySelector('[data-f="all"] i').textContent==='44','旧排序下全部计数 43');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

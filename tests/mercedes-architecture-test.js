@@ -91,9 +91,9 @@ const home=load('web/index.html');
 const hd=home.document;
 const mbCard=hd.querySelector('.catalog a[data-w="w36"]');
 ok(!!mbCard&&mbCard.getAttribute('href')==='/mercedes-architecture/','首页新增 w36 奔驰卡片');
-ok(hd.querySelector('[data-f="all"] i').textContent==='43','全部目录计数 43');
+ok(hd.querySelector('[data-f="all"] i').textContent==='44','全部目录计数 44');
 ok(hd.querySelector('[data-f="ev"] i').textContent==='07','新能源汽车计数 07');
-ok(hd.querySelectorAll('.catalog .work').length===43,'首页实际卡片 43 张');
+ok(hd.querySelectorAll('.catalog .work').length===44,'首页实际卡片 44 张');
 
 const ov=load('web/auto-architecture-overview/index.html').document;
 ok(ov.body.textContent.includes('进入奔驰架构页'),'总览页奔驰卡片含入口');

@@ -1,0 +1,374 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>智能底盘 · 从机械总成到整车运动控制 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/chassis-architecture/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:1060px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.subhalf{font-size:15px;font-weight:500;margin:22px 0 0;color:var(--amber);padding-left:10px;border-left:3px solid var(--amber)}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2,.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.big .mv{font-size:19px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.evo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.evo-step{padding:14px 13px;border-right:1px solid var(--line);position:relative}
+.evo-step:last-child{border-right:none}
+.evo-step .gen{font:10px/1 ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.06em}
+.evo-step .st{font-size:14px;font-weight:500;margin:7px 0 6px}
+.evo-step .en{font-size:10px;color:var(--dim);letter-spacing:.03em;margin-bottom:8px}
+.evo-step p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.65}
+.evo-step.d1{background:#f7faf6}.evo-step.d2{background:#f5f8f3}.evo-step.d3{background:#f0f6ef}.evo-step.d4{background:var(--amberbg)}
+.evo-step .badge{position:absolute;top:0;left:0;right:0;height:3px;background:var(--line)}
+.evo-step.d2 .badge{background:#a8cbb4}.evo-step.d3 .badge{background:#d8b877}.evo-step.d4 .badge{background:var(--amber)}
+.xyz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.mcard .tag{font-size:10.5px;letter-spacing:.08em;color:var(--amber)}
+.mcard h4{font-size:14px;font-weight:500;margin:7px 0 6px;color:var(--ink)}
+.mcard p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#evo">演进主线</a><a href="#blocks">四大板块</a><a href="#lab1">制动实验台</a><a href="#lab2">域控实验台</a><a href="#iface">跨域接口</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">整车技术 · 智能底盘专题</div>
+<h1>底盘不是"四个轮子一根轴"：<em>智驾域唯一的物理出口</em></h1>
+<p class="sub">自动驾驶再聪明，最后都要落到轮胎与地面的那一小块接触斑上——<b>底盘是智驾域唯一的物理出口</b>。这一页按机械背景的视角，从机械底盘、线控底盘、智能底盘、底盘域控四个词的边界讲起，沿 EHB→EMB、EPS→SBW 的线控化主线看机械连接怎么被电信号替代，再拆四大板块（制动 / 转向 / 悬架 / 域控），最后落到 X-Y-Z 三轴六自由度的协同控制。<b>2026 年是分水岭</b>：制动与转向两项强制国标同年实施，机械备份的合法性边界被重新划定。</p>
+<div class="tags"><span>VEHICLE TECH · 整车技术</span><span>2026 两项强制国标落地</span><span>数据口径截至 2026-12-02</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 四个词的确切边界</h2><span class="hint">机械底盘 / 线控底盘 / 智能底盘 / 底盘域控</span></div>
+<p class="lead">这四个词经常被混用，尤其"线控"和"智能"、"底盘域控"和"ESC/EPS"。先把各自的边界钉死。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>机械底盘<span class="en">MECHANICAL</span></h3><p>传动、制动、转向、悬架四大系统，靠机械 / 液压连接传递力和运动。踏板和车轮之间是物理硬连接。</p><div class="k"><b>边界：</b>驾驶员是唯一的决策者，系统只放大人的输入。</div></div>
+<div class="card"><span class="no">02</span><h3>线控底盘<span class="en">X-BY-WIRE</span></h3><p>用电信号替代机械 / 液压连接——踏板、方向盘与执行机构解耦。BbW / SbW / 悬架线控是它的三个分支。</p><div class="k"><b>边界：</b>讲的是"连接方式"，不等于智能。EHB 保留液压，只算半线控。</div></div>
+<div class="card"><span class="no">03</span><h3>智能底盘<span class="en">INTELLIGENT</span></h3><p>在线控之上叠加感知、域控与协同算法，能主动调姿态、预判路面、配合智驾做运动规划。</p><div class="k"><b>边界：</b>讲的是"能力上限"，一套机械底盘也可以很智能。</div></div>
+<div class="card"><span class="no">04</span><h3>底盘域控<span class="en">CDCU / VMC</span></h3><p>把制动、转向、悬架、驱动的协调决策集中到一个计算单元，统一分配纵向力 Fx、横向力 Fy、横摆力矩 Mz。</p><div class="k"><b>边界：</b>是"协调者"不是"执行器"——底层毫秒级闭环仍在各执行器 ECU。</div></div>
+</div>
+<div class="flow">
+<svg viewBox="0 0 1200 210" role="img" aria-label="底盘四个概念的关系：机械底盘是本体，线控改变连接方式，智能叠加感知与协同，底盘域控是协调中枢">
+<rect width="1200" height="210" fill="#fafbf6"/>
+<text x="20" y="24" font-size="11" fill="#88938a" letter-spacing="1.5">四个词不是并列的四种底盘，而是叠在同一具本体上的四层含义</text>
+<rect x="55" y="48" width="1090" height="130" rx="14" fill="#f5f8f3" stroke="#d5dfd5"/>
+<text x="80" y="74" font-size="11" fill="#854f0b">智能底盘 · 感知 + 决策 + 协同</text>
+<rect x="80" y="88" width="1040" height="72" rx="10" fill="#fafbf6" stroke="#e6c9a8"/>
+<text x="104" y="112" font-size="11" fill="#185fa5">线控底盘 · 电信号替代机械/液压连接</text>
+<rect x="104" y="122" width="992" height="30" rx="7" fill="#e1f5ee" stroke="#8ec5b4"/>
+<text x="126" y="142" font-size="11.5" fill="#007d7b">机械底盘本体 · 传动 / 制动 / 转向 / 悬架（轮胎力圆是物理上限）</text>
+<rect x="900" y="48" width="220" height="34" rx="8" fill="#854f0b"/>
+<text x="1010" y="70" font-size="11.5" fill="#fff" text-anchor="middle">底盘域控 = 协调中枢</text>
+<text x="1010" y="96" font-size="10" fill="#88938a" text-anchor="middle">跨在三层之上，统一分配 Fx / Fy / Mz</text>
+</svg>
+<div class="cap">概念关系图 · 机械是本体，线控改连接，智能加能力，域控做协调</div>
+</div>
+<div class="note"><b>为什么底盘最"对口"：</b>它是机械总成 + 控制的结合体——齿轮、螺栓、传动、悬架几何这些机械底蕴，正好是理解线控执行器的基础。变的是连接方式与控制架构，不变的是轮胎摩擦圆、横摆稳定性这些物理约束。</div>
+</section>
+
+<section class="sec" id="evo">
+<div class="sec-h"><span class="no">01</span><h2>演进主线 · 机械连接是怎么被"剪断"的</h2><span class="hint">从硬连接到全域线控</span></div>
+<p class="lead">线控化不是一步到位：制动从 Two-box 到 One-box 再到 EMB，转向从 EPS 到 SBW，中间还有 BWA+ESP 这样的过渡方案。每一步都在回答同一个问题——<b>机械备份什么时候可以拿掉，拿掉之后靠什么兜底</b>。</p>
+<div class="evo">
+<div class="evo-step d1"><div class="badge"></div><div class="gen">第一代 · 机械 / 液压</div><div class="st">真空助力 + 液压</div><div class="en">HYDRAULIC</div><p>踏板推主缸，液压油传力。制动响应 200–300 ms，机械连接完整，失效可人力踩停。</p></div>
+<div class="evo-step d2"><div class="badge"></div><div class="gen">第二代 · 半线控</div><div class="st">EHB Two-box</div><div class="en">eBooster + ESP</div><p>电子助力器与 ESP 独立布置，踏板通常不解耦。冗余度高但两套 ECU、体积大。</p></div>
+<div class="evo-step d2"><div class="badge"></div><div class="gen">第二代 · 半线控</div><div class="st">EHB One-box</div><div class="en">INTEGRATED</div><p>助力与稳定控制集于一模块，响应约 150 ms。当前主流，One-box 占 EHB 约 76%。</p></div>
+<div class="evo-step d3"><div class="badge"></div><div class="gen">过渡 · 完全解耦</div><div class="st">BWA + ESP</div><div class="en">BRIDGE</div><p>踏板与主缸完全分离、纯电信号，BWA 建压、ESP 稳控，二者互为冗余。响应 100–120 ms。</p></div>
+<div class="evo-step d4"><div class="badge"></div><div class="gen">第三代 · 全域线控</div><div class="st">EMB + SBW</div><div class="en">FULL DRIVE-BY-WIRE</div><p>EMB 取消液压、轮端电机直驱；SBW 取消转向柱。2026 两项国标同期落地，量产元年。</p></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>代际</th><th>响应时间</th><th>机械备份</th><th>冗余方式</th><th>能量回收</th><th>量产状态 / 法规节点</th></tr></thead>
+<tbody>
+<tr><td>传统液压</td><td>200–300 ms</td><td>有（人力直推）</td><td>双回路液压</td><td>无 / 弱</td><td>逐步淘汰</td></tr>
+<tr><td>EHB Two-box</td><td>100–150 ms</td><td>有（ESP 独立建压）</td><td>两套 ECU 互为冗余</td><td>约 0.3 g</td><td>成熟，占比退潮至约 24%</td></tr>
+<tr><td>EHB One-box</td><td>约 150 ms</td><td>有（双腔主缸，500 N 踏力 ≥2.44 m/s²）</td><td>L3 需加 RBU 独立制动单元</td><td>0.3–0.5 g 协调回收</td><td>2025 年 EHB 渗透率 58.1%，One-box 占 76%</td></tr>
+<tr><td>BWA + ESP</td><td>100–120 ms</td><td>无（踏板完全解耦）</td><td>BWA 与 ESP 互为冗余</td><td>协调回收</td><td>过渡方案，改动小成本低</td></tr>
+<tr class="trend"><td>EMB 全干式</td><td>≤ 100 ms（80–100）</td><td><b>无</b>（纯电子）</td><td>双电源 + 双控制器 + 四轮互备；ASIL-D，失效概率 &lt; 1 FIT</td><td>零拖滞，回收效率 85–90%</td><td>星途 EX7 全球首款量产；2026 年 1 月 GB 21670—2025 实施</td></tr>
+</tbody></table></div>
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>2026 两项强制国标：把"敢不敢做"变成"有标可依"</h3>
+<p><b>GB 21670—2025《乘用车制动系统技术要求及试验方法》</b>：2026-01-01 实施，近 20 年最大改版。首次纳入电力传输制动系统（ETBS），把全干式 EMB 与无机械备份 EHB 纳入强制标准，同时维持最高 <b>ASIL-D</b> 要求；并规定默认状态下"仅松加速踏板不应使车辆减速至停车"，限制单踏板模式。</p>
+<p><b>GB 17675—2025《汽车转向系 基本要求》</b>：2025-12-03 发布、2026-07-01 实施，由蔚来、理想、小鹏、比亚迪等共同起草。<b>删除延续百年的"必须保留机械连接"强制条款</b>，为 SBW 发证；同时要求转向电子控制系统满足 ISO 26262，并强制配备数据留存装置（"汽车黑匣子"）用于事故溯源。</p></div>
+<div class="panel"><h3>机械备份消失 ≠ 安全性下降</h3>
+<p>EMB 没有液压备份，但它把冗余换了个形态：双电源独立供电、双通信链路、双控制芯片、四轮执行器互备——任一单点失效不影响制动。这套逻辑和航空电传飞控同源。</p>
+<p>代价是可靠性必须靠<b>大规模市场验证与长周期数据积累</b>。ET9 的线控转向用"四重冗余 + 千兆以太环网"，失去转向能力概率 4.5 FIT（10 亿小时 4.5 次），比传统 EPS 可靠性提升 2.2 倍——这类数字是它敢拿掉机械连接的底气。</p></div>
+</div>
+</section>
+
+<section class="sec" id="blocks">
+<div class="sec-h"><span class="no">02</span><h2>四大板块拆解 · 执行器与它的中枢</h2><span class="hint">制动 / 转向 / 悬架 / 域控</span></div>
+<div class="cards c2">
+<div class="card"><span class="no">01</span><h3>线控制动<span class="en">BRAKE-BY-WIRE</span></h3>
+<p>EHB One-box 保留液压、电机建压，双腔主缸留有人力应急通路；EMB 由轮端电机经行星齿轮减速 + 滚珠丝杠直驱卡钳，形成"电流环→转速环→位置/力环"三环串级控制（0.1–0.5 / 1–2 / 5–10 ms）。</p>
+<div class="k"><b>代表方案：</b>博世 iBooster / IPB、伯特利 One-box 与 ASIL-D 认证 EMB；EMB 响应 ≤100 ms，100 km/h 制动距离缩短约 2.62 m。单套成本 EHB 约 1500–2000 元，EMB 约 3000–5000 元。</div></div>
+<div class="card"><span class="no">02</span><h3>线控转向<span class="en">STEER-BY-WIRE</span></h3>
+<p>方向盘与车轮之间没有转向柱，转角传感器信号经 ECU 驱动轮端转向电机。冗余靠"双重供电、双重通信、双重硬件、双重软件"——ET9 采用双电源 + 千兆以太环网实现关键信息安全传输。</p>
+<div class="k"><b>代表方案：</b>蔚来 ET9（2024-11 首款获准量产、2025-05 通过 E-Mark）、采埃孚供货；2026 年理想 L9、智己 / 小鹏相继量产。成本仍比 EPS 高约 30%，外资黑盒 7000–9000 元。</div></div>
+<div class="card"><span class="no">03</span><h3>线控悬架<span class="en">SUSPENSION</span></h3>
+<p>空气弹簧调刚度与车身高度、CDC 连续可变阻尼调阻尼，主动悬架则用电机 / 电液执行器直接输出力。三者是 X-Y-Z 里 Z 向（垂向）控制的主要 executing 机构。</p>
+<div class="k"><b>代表方案：</b>空气悬架渗透率从 2022 年 1.4% 升至 2025 年 5.6%，三年 CAGR 66%，已下探至 20 万级；蔚来电液集成式全主动悬架每秒 1000 次调节，双腔空悬精度 ±5 mm。</div></div>
+<div class="card"><span class="no">04</span><h3>底盘域控<span class="en">CDCU / VMC</span></h3>
+<p>行业比喻为"小脑与脊髓"：上层运动决策大脑（轨迹规划、避障）→ 中层运动协调小脑（VMC/CDCU，负责 Fx/Fy/Mz 分配与执行器仲裁）→ 下层脊髓反射层（BbW/SbW 执行器 ECU 做毫秒级闭环）。</p>
+<div class="k"><b>代表方案：</b>博世 Vehicle Motion Management、采埃孚 cubiX（硬件无关）、吉利 VMC（2026 国家科技进步二等奖）。域控算力 10–100 TOPS，通信从 CAN 升级到车载以太网（100 Mbps–1 Gbps，延迟 &lt;10 ms）。</div></div>
+</div>
+<p class="subhalf">X-Y-Z 三轴六自由度 · 底盘域控的坐标系</p>
+<div class="xyz">
+<div class="mcard"><div class="tag">X · 纵向</div><h4>驱动 / 制动</h4><p>沿前进方向的力 Fx。加速与制动分配、扭矩矢量、能量回收协调都落在这条轴上，是线控制动的主战场。</p></div>
+<div class="mcard"><div class="tag">Y · 横向</div><h4>转向 / 横摆</h4><p>横向力 Fy 与绕 Z 轴的横摆力矩 Mz。前轮 / 后轮转向、ESP 稳定控制、侧倾抑制归这条轴。</p></div>
+<div class="mcard"><div class="tag">Z · 垂向</div><h4>悬架 / 姿态</h4><p>垂向力 Fz 与俯仰、滚转。空气悬架、CDC、主动稳定杆负责滤振、抑制飞坡俯仰与扭曲路侧倾。</p></div>
+</div>
+<div class="note"><b>六自由度 = 三个移动 + 三个转动：</b>沿 X/Y/Z 的移动，加绕三轴的滚转（Roll）、俯仰（Pitch）、偏航（Yaw）。VMC 的目标是把车当整体管，而不是让 ESC、EPS、CDC 各算各的。蔚来天行 VMC 管理 50+ 传感器、10+ 执行器、2100+ 个 XYZ 参数与 140+ 底盘原子化能力，单任务延时 &lt;10 ms、多域最低 1 ms 通信协同。</div>
+</section>
+
+<section class="sec" id="lab1">
+<div class="sec-h"><span class="no">03</span><h2>互动实验台 A · 线控制动方案切换</h2><span class="hint">方案 × 车速 → 响应 / 制动距离 / 备份 / 冗余</span></div>
+<p class="lead">切换制动方案并拖动车速，看响应时间、相对制动距离、机械备份和冗余通道怎么变。这是简化模型，用来看懂代际差异的量级，不是任何一款车的标定值。</p>
+<div class="lab">
+<div class="lab-h"><h3>从液压到 EMB：机械备份消失的代价与收益</h3><span class="bd">模型：代际响应时间基准 + 制动距离 ∝ v² / 冗余通道按架构计数</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>制动方案</label><div class="seg" id="brSeg"><button data-b="hyd">传统液压</button><button data-b="ehb2">EHB Two-box</button><button data-b="ehb1" class="on">EHB One-box</button><button data-b="bwa">BWA + ESP</button><button data-b="emb">EMB 全干式</button></div></div>
+<div class="grp"><label>制动初速 <span class="rv" id="spdVal">100 km/h</span></label><input type="range" id="rngSpd" min="40" max="140" step="10" value="100"></div>
+<div class="grp"><label>智驾等级</label><div class="seg" id="lvSeg"><button data-l="2" class="on">L2+</button><button data-l="3">L3 及以上</button></div></div>
+<div class="grp"><label>快捷对比</label><div class="qbtns" id="brQuick"><button data-b="ehb1" data-l="2">主流 One-box</button><button data-b="ehb1" data-l="3">One-box + RBU</button><button data-b="emb" data-l="3">EMB 量产</button></div></div>
+</div>
+<div class="lab-vis"><div id="brSvg"></div><div class="cap">各方案响应时间对比 · 深色为当前方案</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">响应时间</span><span class="mv" id="oResp">—<small>ms</small></span></div>
+<div class="metric"><span class="mn">相对基准制动距离</span><span class="mv" id="oDist">—<small>m</small></span></div>
+<div class="metric"><span class="mn">机械备份</span><span class="mv" id="oBackup">—</span></div>
+<div class="metric"><span class="mn">冗余通道数</span><span class="mv" id="oRedun">—</span></div>
+<div class="metric hi"><span class="mn">功能安全等级</span><span class="mv" id="oAsil">—</span></div>
+<div class="metric big"><span class="mn">单套成本区间</span><span class="mv" id="oCost">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="brFind">—</div>
+<div class="src">模型说明：响应时间取各代际典型区间中值（液压 250、EHB Two-box 180、One-box 150、BWA+ESP 110、EMB 90 ms）。距离差以 One-box（150 ms）为基准 0 m，其它方案按响应时间差 × 车速线性外推（负值为缩短），EMB 单独采用公开口径的 100 km/h 缩短 2.62 m 并按速度平方缩放——这是工程近似，不是制动距离仿真。冗余通道按架构计数（液压双回路 2、Two-box 双 ECU 2、One-box L3 加 RBU 为 2、EMB 四轮互备 4）。L3 场景要求单点失效后仍可安全停车，One-box 必须加 RBU。真实制动距离还受轮胎、路面、ABS 标定影响，本台只用于理解相对关系。</div>
+</div>
+</section>
+
+<section class="sec" id="lab2">
+<div class="sec-h"><span class="no">04</span><h2>互动实验台 B · 底盘域控调度与三轴联动</h2><span class="hint">智驾场景 × 控制架构 → 指令链 / 参与轴 / 延迟</span></div>
+<p class="lead">选一个智驾场景和控制架构，看一条规划轨迹怎样被翻译成执行器动作、哪些轴参与、通信延迟是多少。核心结论：<b>底盘是智驾唯一的物理出口，但出口的能力边界由轮胎和物理定律划定，软件不能突破</b>。</p>
+<div class="lab">
+<div class="lab-h"><h3>一条轨迹请求的执行链</h3><span class="bd">模型：分布式 ECU 经 CAN 多跳 vs 域控经以太网集中仲裁</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>智驾场景</label><div class="seg" id="scSeg"><button data-s="aeb">AEB 紧急制动</button><button data-s="lc" class="on">变道避障</button><button data-s="hp">高速过弯</button><button data-s="bt">爆胎稳控</button></div></div>
+<div class="grp"><label>控制架构</label><div class="seg" id="arSeg"><button data-r="dist">分布式 ECU</button><button data-r="cdcu" class="on">底盘域控 VMC</button></div></div>
+<div class="grp"><label>车速 <span class="rv" id="vVal">100 km/h</span></label><input type="range" id="rngV" min="40" max="140" step="10" value="100"></div>
+<div class="grp"><label>快捷场景</label><div class="qbtns" id="vmQuick"><button data-s="aeb" data-r="dist">老架构 AEB</button><button data-s="lc" data-r="cdcu">域控变道</button><button data-s="bt" data-r="cdcu">域控爆胎稳控</button></div></div>
+</div>
+<div class="lab-vis"><div id="vmSvg"></div><div class="cap">X / Y / Z 三轴参与度 · 深色为当前场景实际调用</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">指令翻译链</span><span class="mv" id="oChain" style="font-size:12px">—</span></div>
+<div class="metric"><span class="mn">参与轴</span><span class="mv" id="oAxes" style="font-size:13px">—</span></div>
+<div class="metric"><span class="mn">通信延迟</span><span class="mv" id="oLat">—<small>ms</small></span></div>
+<div class="metric"><span class="mn">协同执行器</span><span class="mv" id="oAct">—<small>个</small></span></div>
+<div class="metric hi"><span class="mn">仲裁 / 协调者</span><span class="mv" id="oArb" style="font-size:13px">—</span></div>
+<div class="metric big"><span class="mn">物理边界</span><span class="mv" id="oLim" style="font-size:13px">轮胎力圆</span></div>
+</div>
+</div>
+<div class="lab-find" id="vmFind">—</div>
+<div class="src">模型说明：分布式架构通信延迟取 CAN 总线 10–100 ms 区间的典型值 40 ms，域控架构取车载以太网 &lt;10 ms 典型值 8 ms（工程目标可到 1 ms 级）；执行器数量按场景计数。三轴参与度为教学示意，不代表某车型实际标定。物理边界不可被软件突破——冰雪路面的附着极限决定了再强的控制也无法凭空造出轮胎力。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">05</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么 / 数据出处</span></div>
+<div class="duo">
+<div class="panel"><h3>智驾与底盘之间：两条指令，一条边界</h3>
+<p><b>向下（智驾→底盘）：</b>下发规划轨迹与运动请求（目标加速度、目标横摆角速度、期望姿态），经 VMC 仲裁后分配给各执行器。链路要求低延迟与确定性——CAN 时代 10–100 ms 不够用，以太网 TSN 把延迟压到 10 ms 以内。</p>
+<p><b>向上（底盘→智驾）：</b>回传执行器能力边界——ESP 的附着极限、EPS 的助力与转角上限、悬架行程、当前轮胎附着估计。<b>智驾的规划必须落在底盘能做到的包络里</b>，否则再漂亮的轨迹也无法跟踪。</p>
+<p><b>边界判据：</b>① 底盘是唯一物理出口，没有第二条路；② 软件不能突破轮胎力圆、横摆稳定与 μ-slip 特性；③ 底层稳定控制周期 1–5 ms、ASIL-D，AI 不替代 ESC 而是增强它；④ 运动决策权归属决定责任主体（谁决策谁担责）。</p></div>
+<div class="panel"><h3>与相邻专题的边界 · 数据口径</h3>
+<ul class="srclist">
+<li>线控制动代际、国标与量产：<a href="https://www.eet-china.com/mp/a536633.html" target="_blank" rel="noopener noreferrer">中国汽车线控技术专家委员会 · EMB 与 EHB 技术路线之争</a>；<a href="http://mp.weixin.qq.com/s?__biz=MzY5NzQ2ODU2MA==&mid=2247483675&idx=1&sn=d2145357aedddcc32fd895dad3860e32" target="_blank" rel="noopener noreferrer">线控制动发展现状与未来趋势</a>（GB 21670—2025 解读）；<a href="https://www.cqn.com.cn/auto/content/2026-08/07/content_9167729.htm" target="_blank" rel="noopener noreferrer">中国质量新闻网 · 干式与湿式线控制动</a></li>
+<li>线控转向国标与量产：<a href="http://dz.jjckb.cn/www/pages/webpage2009/html/2025-12/11/content_112281.htm" target="_blank" rel="noopener noreferrer">经济参考报 · 蔚来等多家单位共同发布线控转向标准</a>；<a href="http://www.cnautonews.com/lingbujian/2026/09/07/detail_20260907393150.html" target="_blank" rel="noopener noreferrer">中国汽车报 · 线控底盘革命</a></li>
+<li>域控与三轴融合：<a href="https://d1ev.com/news/shichang/280919" target="_blank" rel="noopener noreferrer">第一电动 · 线控转向新国标发布，底盘三轴融合加速</a>（博世 VMM / 采埃孚 cubiX / 通信与算力口径）；<a href="https://baike.baidu.com/item/%E8%BD%A6%E8%BE%86%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%EF%BC%88VMC%EF%BC%89/68182511" target="_blank" rel="noopener noreferrer">车辆运动控制系统（VMC）</a></li>
+<li>量产与渗透率：高工智能汽车研究院《2026 年中国乘用车智能底盘行业研究报告》；<a href="https://news.qq.com/rain/a/20260816A047YG00" target="_blank" rel="noopener noreferrer">腾讯新闻 · 万元级线控悬架与国产洗牌</a>；蔚来天行智能底盘 2026 智能底盘大会公开数据</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>渗透率、成本、响应时间与可靠性指标来自公开研究与企业宣称，统计边界（前装标配 / 全车型 / 定点价 vs 黑盒价）差异较大。本页为教学梳理，不构成选购或投资建议。</div>
+<div class="note warn"><b>归属分歧说明：</b>底盘域控究竟走"中央集权"还是"分层控制"，业内仍有争论；主流工程口径是"中央决策 + 分布执行、智能集中 + 实时分层"。本页采用这一口径，不代表标准结论。</div></div>
+</div>
+<div class="note"><b>互链：</b>E/E 骨架与域 / 区域的正交关系见<a href="/vehicle-tech-overview/">整车技术总览页</a>；具体车企的底盘与车身落地（特斯拉线控转向、吉利、比亚迪等）见<a href="/auto-architecture-overview/">车企架构总览</a>与各家架构页；功率器件与 VCU 转矩决策见<a href="/power-electronics/">电控页</a>。</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var BR={
+ hyd:{name:'传统液压',resp:250,backup:'有 · 人力直推',rn:2,asil:'—',cost:'成熟低成本',color:'#5f5e5a',bg:'#f1efe8'},
+ ehb2:{name:'EHB Two-box',resp:180,backup:'有 · ESP 独立建压',rn:2,asil:'ASIL-D',cost:'中',color:'#185fa5',bg:'#e6f1fb'},
+ ehb1:{name:'EHB One-box',resp:150,backup:'有 · 双腔主缸',rn:2,asil:'ASIL-D',cost:'1500–2000 元',color:'#185fa5',bg:'#e6f1fb'},
+ bwa:{name:'BWA + ESP',resp:110,backup:'无 · 互为冗余',rn:2,asil:'ASIL-D',cost:'中',color:'#854f0b',bg:'#faeeda'},
+ emb:{name:'EMB 全干式',resp:90,backup:'无 · 纯电子冗余',rn:4,asil:'ASIL-D <1 FIT',cost:'3000–5000 元',color:'#007d7b',bg:'#e1f5ee'}
+};
+var SC={
+ aeb:{name:'AEB 紧急制动',axes:['X'],axTxt:'X（纵向）',act:3,chain:'感知 → 决策 → VMC → 制动',find:'纯纵向场景：制动请求直接落到 X 轴。EMB 的毫秒级响应能把 100 km/h 制动距离缩短约 2.62 m，这是"执行快"直接换算成"安全收益"的典型。'},
+ lc:{name:'变道避障',axes:['X','Y'],axTxt:'X + Y（纵横向）',act:5,chain:'轨迹请求 → VMC 仲裁 → 转向+制动+驱动',find:'变道需要横向换道 + 纵向调速配合：VMC 把一条轨迹拆成转向角与前轴制动力，同时校核轮胎附着。分布式架构下这些请求经 CAN 多跳转发，40 ms 延迟在高速变道里已相当可观。'},
+ hp:{name:'高速过弯',axes:['X','Y','Z'],axTxt:'X + Y + Z（三轴）',act:7,chain:'姿态目标 → VMC → 转向+悬架+扭矩矢量',find:'过弯要同时管横向抓地（Y）、内侧车轮载荷转移（Z）与车速（X），是三轴协同的教科书场景。主动悬架每秒上千次调节，就是为了让轮胎始终贴地。'},
+ bt:{name:'爆胎稳控',axes:['X','Y','Z'],axTxt:'X + Y + Z（三轴）',act:10,chain:'TPMS 检测 → VMC 30ms 协调 → 10 子系统',find:'小米公开数据：TPMS 最快 150 ms 检出爆胎，VMC 在 30 ms 内协调 10 个子系统做防横摆、防跑偏。这类场景最能体现"域控 + 分布执行"的价值——大脑决策上移，毫秒闭环留在执行器。'}
+};
+var br='ehb1',lv=2,sc='lc',ar='cdcu';
+function brCalc(){
+ var B=BR[br],spd=+$('rngSpd').value,rn=B.rn+(lv===3&&br==='ehb1'?1:0);
+ /* 距离差：以 One-box(150ms) 为基准，按响应时间差线性外推；EMB 采用公开口径 2.62m@100km/h 并按速度平方缩放 */
+ var dist=br==='emb' ? -Math.round(2.62*Math.pow(spd/100,2)*100)/100 : Math.round((B.resp-150)/1000*(spd/3.6)*10)/10;
+ $('spdVal').textContent=spd+' km/h';
+ $('oResp').innerHTML=B.resp+'<small>ms</small>';
+ $('oDist').innerHTML=(dist>0?'+':'')+dist+'<small>m</small>';
+ $('oBackup').textContent=B.backup;
+ $('oRedun').innerHTML=rn+'<small>通道</small>';
+ $('oAsil').textContent=B.asil;
+ $('oCost').innerHTML=B.cost;
+ var note=lv===3?'L3 及以上要求单点失效后仍可安全停车，':'';
+ $('brFind').innerHTML='<b>读这组数：</b>'+spd+' km/h 下，'+B.name+'的制动响应约 <b>'+B.resp+' ms</b>，'+note+'机械备份为「'+B.backup+'」，冗余通道约 '+rn+' 个。'+(br==='emb'?'EMB 用四轮电子互备替代机械备份，100 km/h 制动距离较 One-box 缩短约 2.62 m；但代价是纯电控架构必须靠长周期数据证明可靠性。':'保留机械备份的方案在人力应急上更直观，但线控化程度低、响应与能量回收受限。')+'成本区间 '+B.cost+'，是真伪线控落地节奏的关键变量。';
+ drawBr();
+}
+function drawBr(){
+ var keys=['hyd','ehb2','ehb1','bwa','emb'],W=280,x0=112,mx=260;
+ var s='<svg viewBox="0 0 620 214" role="img" aria-label="五种制动方案响应时间对比，当前为'+BR[br].name+'">';
+ s+='<rect width="620" height="214" fill="#ffffff"/>';
+ s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">BRAKE RESPONSE · LOWER IS BETTER</text>';
+ for(var i=0;i<keys.length;i++){
+  var k=keys[i],B=BR[k],w=W*B.resp/mx,y=32+i*27;
+  s+='<text x="14" y="'+(y+12)+'" font-size="10" fill="#647770">'+B.name+'</text>';
+  s+='<rect x="'+x0+'" y="'+y+'" width="'+W+'" height="18" rx="4" fill="'+B.bg+'"/>';
+  s+='<rect x="'+x0+'" y="'+y+'" width="'+w.toFixed(1)+'" height="18" rx="4" fill="'+B.color+'" opacity="'+(k===br?1:0.3)+'"/>';
+  s+='<text x="'+(x0+w+6).toFixed(1)+'" y="'+(y+13)+'" font-size="10" fill="'+B.color+'">'+B.resp+' ms</text>';
+ }
+ s+='<text x="14" y="204" font-size="10" fill="#88938a">深色为当前方案 · 响应时间为代际典型值中值</text>';
+ s+='</svg>';
+ $('brSvg').innerHTML=s;
+}
+function vmCalc(){
+ var S=SC[sc],lat=ar==='dist'?40:8,act=S.act+(ar==='dist'?0:1);
+ $('vVal').textContent=+$('rngV').value+' km/h';
+ $('oChain').textContent=S.chain;
+ $('oAxes').textContent=S.axTxt;
+ $('oLat').innerHTML=lat+'<small>ms</small>';
+ $('oAct').innerHTML=act+'<small>个</small>';
+ $('oArb').textContent=ar==='dist'?'各 ECU 各自为政':(sc==='bt'?'VMC + 10 子系统协同':'VMC 统一仲裁');
+ $('vmFind').innerHTML='<b>读这组数：</b>'+S.name+'在'+(ar==='dist'?'分布式 ECU':'底盘域控 VMC')+'架构下，指令链为 '+S.chain+'，涉及 '+S.axTxt+'，协同约 '+act+' 个执行器，通信延迟约 <b>'+lat+' ms</b>。'+S.find+'<b>不变的边界：</b>底盘是智驾唯一的物理出口，但轮胎力圆、横摆稳定与附着极限是软件无法突破的物理约束。';
+ drawVm();
+}
+function drawVm(){
+ var S=SC[sc],ax=['X','Y','Z'],zh=['纵向 · 驱/制动','横向 · 转向/横摆','垂向 · 悬架/姿态'];
+ var s='<svg viewBox="0 0 620 214" role="img" aria-label="当前场景三轴参与度，'+S.name+'调用'+S.axTxt+'">';
+ s+='<rect width="620" height="214" fill="#ffffff"/>';
+ s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">X-Y-Z ACTIVATION · '+S.name+'</text>';
+ for(var i=0;i<3;i++){
+  var on=S.axes.indexOf(ax[i])>=0,y=36+i*50;
+  var col=on?'#854f0b':'#c8d2c9',bg=on?'#faeeda':'#f6f7f4';
+  s+='<rect x="18" y="'+y+'" width="584" height="42" rx="8" fill="'+bg+'" stroke="'+(on?'#dfc491':'#e6ebe4')+'"/>';
+  s+='<circle cx="46" cy="'+(y+21)+'" r="13" fill="'+col+'"/>';
+  s+='<text x="46" y="'+(y+26)+'" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">'+ax[i]+'</text>';
+  s+='<text x="72" y="'+(y+26)+'" font-size="11.5" fill="'+(on?'#854f0b':'#88938a')+'">'+zh[i]+'</text>';
+  s+='<text x="580" y="'+(y+26)+'" font-size="10.5" fill="'+(on?'#854f0b':'#aab5ab')+'" text-anchor="end">'+(on?'参与':'待命')+'</text>';
+ }
+ s+='<text x="18" y="204" font-size="10" fill="#88938a">当前场景调用 '+S.axTxt+' · 三轴协调由底盘域控统一仲裁</text>';
+ s+='</svg>';
+ $('vmSvg').innerHTML=s;
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');this.classList.add('on');fn(this.getAttribute(attr));});}}
+bind('brSeg','data-b',function(v){br=v;brCalc();});
+bind('lvSeg','data-l',function(v){lv=+v;brCalc();});
+bind('scSeg','data-s',function(v){sc=v;vmCalc();});
+bind('arSeg','data-r',function(v){ar=v;vmCalc();});
+$('rngSpd').addEventListener('input',brCalc);
+$('rngV').addEventListener('input',vmCalc);
+function quick(id,fn){var qs=document.querySelectorAll('#'+id+' button');for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){fn(this);});}}
+quick('brQuick',function(b){br=b.getAttribute('data-b');lv=+b.getAttribute('data-l');
+ var x=document.querySelectorAll('#brSeg button');for(var i=0;i<x.length;i++)x[i].classList.toggle('on',x[i].getAttribute('data-b')===br);
+ var y=document.querySelectorAll('#lvSeg button');for(var j=0;j<y.length;j++)y[j].classList.toggle('on',+y[j].getAttribute('data-l')===lv);brCalc();});
+quick('vmQuick',function(b){sc=b.getAttribute('data-s');ar=b.getAttribute('data-r');
+ var x=document.querySelectorAll('#scSeg button');for(var i=0;i<x.length;i++)x[i].classList.toggle('on',x[i].getAttribute('data-s')===sc);
+ var y=document.querySelectorAll('#arSeg button');for(var j=0;j<y.length;j++)y[j].classList.toggle('on',y[j].getAttribute('data-r')===ar);vmCalc();});
+brCalc();vmCalc();
+})();
+</script>
+</body></html>

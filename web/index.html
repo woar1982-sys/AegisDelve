@@ -347,10 +347,10 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>43</i></span>
+<span class="chip on" data-f="all">全部目录 <i>44</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>07</i></span>
-<span class="chip" data-f="veh">整车技术 <i>01</i></span>
+<span class="chip" data-f="veh">整车技术 <i>02</i></span>
 <span class="chip" data-f="fuel">动力系统 <i>07</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
@@ -610,7 +610,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">01 ENTRY</span></div>
+        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="veh" href="/vehicle-tech-overview/" data-w="w43">
         <div class="work-cover" style="background:#f0f7f4">
@@ -643,6 +643,31 @@
           <p class="lead" data-edit="w43.lead">底盘、智驾、座舱为什么放在一起？因为它们都架在同一副电子骨架上。以 E/E 演进为主线，讲清从 ECU 满天飞到中央计算 + 区域控制的路径。</p>
           <p class="story" data-edit="w43.story">先做名实之辨：分清 ECU / DCU / 域控制器 / 区域控制器 / 中央计算的层级，点明"域是 E/E 架构的内容、架构是域的组织方式"——博世五域是电子功能视角，与机械视角的五大系统不是一个层面。沿博世三段六步走完演进主线，看 ECU 从 80–120 个收敛到 25–35 个、线束缩短 40%–50%。核心一节辨析最容易讲错的正交关系：域按功能切（诸侯制）、区域按位置切（郡县制），二者长期并存而非互相替代。再补通信主干 CAN→以太网 TSN、L3 双路供电冗余、SOA 软件分层三条横切约束，并说明 CAN 为何不会被全面取代。实验台切换三种架构与算力档位，实时估算节点数、线束长度、OTA 时长和算力利用率。收尾用一张功能域地图把全站串起来，划清与电控页、电池页、车企页的边界。</p>
           <div class="work-foot"><span class="seed" data-edit="w43.seed">源于 · "博世五域和五大系统不是一回事"的那次纠偏</span><span class="go">进入总览页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="veh" href="/chassis-architecture/" data-w="w44">
+        <div class="work-cover" style="background:#faf7ed">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="智能底盘三轴示意：XYZ 坐标轴与线控制动转向悬架执行器">
+            <rect width="300" height="220" fill="#faf7ed"/>
+            <text x="18" y="28" font-size="9.5" fill="#854f0b" letter-spacing="1">CHASSIS · X-Y-Z</text>
+            <g stroke="#c9b487" stroke-width="1"><line x1="70" y1="150" x2="70" y2="52"/><line x1="70" y1="150" x2="180" y2="150"/><line x1="70" y1="150" x2="36" y2="176"/></g>
+            <g fill="#854f0b" font-size="10" font-weight="600"><text x="76" y="58">Z</text><text x="186" y="154">X</text><text x="26" y="188">Y</text></g>
+            <g stroke="#854f0b" stroke-width="1.5"><path d="M70 52l-4 7h8z"/><path d="M180 150l-7-4v8z"/><path d="M36 176l-7 4 7 4z"/></g>
+            <rect x="100" y="86" width="172" height="96" rx="10" fill="#fffdf6" stroke="#854f0b" stroke-width="1.6"/>
+            <g fill="#faeeda" stroke="#854f0b" stroke-width="1"><rect x="112" y="98" width="70" height="32" rx="5"/><rect x="190" y="98" width="70" height="32" rx="5"/></g>
+            <g font-size="9" fill="#854f0b" text-anchor="middle"><text x="147" y="118">线控制动</text><text x="225" y="118">线控转向</text></g>
+            <rect x="112" y="140" width="148" height="28" rx="5" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>
+            <text x="186" y="158" font-size="9.5" fill="#007d7b" text-anchor="middle">底盘域控 VMC · 小脑与脊髓</text>
+            <text x="150" y="204" font-size="10.5" fill="#854f0b" text-anchor="middle">智驾域唯一的物理出口</text>
+          </svg>
+          <span class="cat" data-edit="w44.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">整车技术 · 智能底盘</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w44.meta">No.44 · Chassis Architecture</div>
+          <h3 data-edit="w44.title">智能底盘 · 从机械总成到整车运动控制</h3>
+          <p class="lead" data-edit="w44.lead">底盘是智驾域唯一的物理出口。从 EHB 到 EMB、从 EPS 到 SBW，看机械连接怎么被电信号替代，2026 两项强制国标如何重新划定机械备份的边界。</p>
+          <p class="story" data-edit="w44.story">先分清机械底盘、线控底盘、智能底盘、底盘域控四个词的边界——线控讲的是连接方式，智能讲的是能力上限，域控是协调中枢而非执行器。沿 EHB Two-box→One-box→BWA+ESP→EMB 的制动主线，看响应时间从 250 ms 压到 90 ms，以及 2026 年 GB 21670—2025（制动，1 月实施）与 GB 17675—2025（转向，7 月实施）如何为全干式 EMB 与无机械连接 SBW 发证。四大板块拆开：线控制动的三环串级控制、线控转向的四重冗余（ET9 失去转向概率 4.5 FIT）、线控悬架的空悬与 CDC、底盘域控的"大脑—小脑—脊髓"三层架构。两个互动台：制动方案切换看响应/制动距离/机械备份/冗余通道如何变，域控调度看一条轨迹请求怎样被翻译成 X-Y-Z 三轴动作。收尾讲清智驾与底盘的双向接口——下发轨迹、回传能力边界，而轮胎力圆永远是软件不能突破的物理约束。</p>
+          <div class="work-foot"><span class="seed" data-edit="w44.seed">源于 · "线控底盘不就是把机械连接换成电信号吗"的追问</span><span class="go">进入底盘页 →</span></div>
         </div>
       </a>
         </div>
@@ -1957,7 +1982,7 @@ var AegisOrder=(function(){
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38'],
-      veh:['w43'],
+      veh:['w43','w44'],
       fuel:['w40','w41','w42','w10','w11','w13','w14'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],
