@@ -1,0 +1,392 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>电控系统 · 从功率器件到整车控制 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/power-electronics/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#mcu">MCU</a><a href="#device">功率器件</a><a href="#power">车载电源</a><a href="#vcu">VCU</a><a href="#lab">实验台</a><a href="#cost">成本</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">动力系统 · 电控专题</div>
+<h1>电控不是一块板子：<em>从功率器件到转矩决策</em></h1>
+<p class="sub">"三电"里的电控，多数人第一反应是那块绿色的电机控制器。但一辆电车真正决定<b>电怎么变成轮上扭矩、充进去的电怎么管、踏板深度怎么变成全车协同动作</b>的，是 MCU、VCU 和一组功率电子器件共同完成的。本页按工程口径拆开：先说清"电控"在各个语境里指什么，再沿 MCU 控制链 → 功率器件（IGBT/SiC）→ 车载电源（OBC/DC-DC/PDU）→ VCU 整车控制走完，用实验台把器件与电压平台拨到任意组合，看损耗、电流与年用电怎么变，最后落到成本与集成。</p>
+<div class="tags"><span>POWERTRAIN · 动力系统</span><span>数据口径截至 2026-12-02</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · "电控"有四个指法</h2><span class="hint">先把词说清楚，再谈技术</span></div>
+<p class="lead">"电控"是汽车圈最容易被一句话带过的词：采购说电控，指的是那台电机控制器；做架构的人说电控，是指整个动力域的电子电气；老师傅说电控，可能连 OBC 都算进去。四种指法对应四套边界，混着讲就会把 BMS 的功能算到 MCU 头上。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>电机控制器<span class="en">MCU</span></h3><p>狭义的"电控"。把动力电池的直流电逆变成三相交流，按转矩请求驱动电机，并承担再生制动。</p><div class="k"><b>核心：</b>逆变器 + FOC 控制 + 功率模块</div></div>
+<div class="card"><span class="no">02</span><h3>整车控制器<span class="en">VCU</span></h3><p>动力域的"决策中枢"：解析驾驶意图、仲裁转矩、管理上下电与故障诊断，向 MCU 与 BMS 下发目标。</p><div class="k"><b>核心：</b>转矩仲裁 + 状态机 + 能量管理</div></div>
+<div class="card"><span class="no">03</span><h3>功率电子<span class="en">Power Electronics</span></h3><p>逆变器、OBC、DC-DC、PDU 这一类"电能变换与分配"硬件。它们不决策，只做电压/电流/方向的转换。</p><div class="k"><b>核心：</b>AC⇄DC、HV⇄LV、功率开关</div></div>
+<div class="card"><span class="no">04</span><h3>电池管理<span class="en">BMS</span></h3><p>管电芯状态、均衡与安全保护。它属于"三电"，但不属于本页的电控——状态估算在电池页讲。</p><div class="k"><b>在本页的角色：</b>只作为转矩/功率的上限约束出现</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>语境</th><th>"电控"指什么</th><th>典型包含件</th><th>常见误解</th></tr></thead>
+<tbody>
+<tr><td>三电口径</td><td>电池 / 电机 / 电控三件套里的"电控" = <b>MCU 电机控制器</b></td><td>逆变器 + 控制板 + 功率模块</td><td>把 OBC、DC-DC 也算进"三电电控"</td></tr>
+<tr><td>供应链口径</td><td>电控系统 = 一组电子控制单元</td><td>MCU、VCU、OBC、DC-DC、PDU</td><td>以为 VCU 和 MCU 是同一块板</td></tr>
+<tr><td>E/E 架构口径</td><td>动力域控制器 / 域内电子节点</td><td>上述控制器的通信与部署位置</td><td>把"域"和"控制器"当成同一个东西</td></tr>
+<tr><td>用户口语</td><td>"电控效率"通常指逆变器效率</td><td>96–98.5%（随器件与工况）</td><td>拿逆变器峰值效率当整车能耗</td></tr>
+<tr class="trend"><td colspan="4"><b>本页约定：</b>讲"电机怎么被控制"归 MCU，讲"电怎么变换"归功率电子，讲"谁来做决策"归 VCU。BMS 的 SOC/SOH/均衡见<a href="/battery-tech/#bms">电池页</a>；这些控制器在全车通信骨架上的位置见整车技术总览页。三页互链，不重复内容。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="mcu">
+<div class="sec-h"><span class="no">01</span><h2>MCU · 直流变交流，还要精准到毫秒</h2><span class="hint">控制链 / FOC / SVPWM / 四象限</span></div>
+<p class="lead">电机控制器（Motor Control Unit）的核心任务只有一句：把电池来的直流电，按 VCU 要的转矩，变成频率、幅值、相位都合适的三相交流送进电机。做起来却是一整条闭环——从转矩请求到相电流，响应时间以毫秒计。</p>
+<div class="flow">
+<svg viewBox="0 0 1000 128" role="img" aria-label="MCU 控制链：VCU 转矩请求经转矩环、电流环、SVPWM、三相桥到电机，转子位置反馈回控制环">
+<rect width="1000" height="128" fill="#fafbf6"/>
+<g font-size="11" fill="#183e3b">
+<rect x="14" y="30" width="120" height="46" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="74" y="49" text-anchor="middle" font-weight="600">VCU</text><text x="74" y="65" text-anchor="middle" font-size="9.5" fill="#647770">转矩请求</text>
+<rect x="164" y="30" width="120" height="46" rx="8" fill="#fff" stroke="#854f0b"/><text x="224" y="49" text-anchor="middle" font-weight="600">转矩环</text><text x="224" y="65" text-anchor="middle" font-size="9.5" fill="#647770">限转矩 / 限功率</text>
+<rect x="314" y="30" width="120" height="46" rx="8" fill="#fff" stroke="#854f0b"/><text x="374" y="49" text-anchor="middle" font-weight="600">电流环</text><text x="374" y="65" text-anchor="middle" font-size="9.5" fill="#647770">FOC + PI</text>
+<rect x="464" y="30" width="120" height="46" rx="8" fill="#fff" stroke="#854f0b"/><text x="524" y="49" text-anchor="middle" font-weight="600">SVPWM</text><text x="524" y="65" text-anchor="middle" font-size="9.5" fill="#647770">六路 PWM</text>
+<rect x="614" y="30" width="130" height="46" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="679" y="49" text-anchor="middle" font-weight="600">三相桥 + 电机</text><text x="679" y="65" text-anchor="middle" font-size="9.5" fill="#647770">IGBT / SiC 模块</text>
+<rect x="784" y="30" width="110" height="46" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="839" y="49" text-anchor="middle" font-weight="600">旋转变压器</text><text x="839" y="65" text-anchor="middle" font-size="9.5" fill="#647770">位置 / 转速</text>
+</g>
+<g stroke="#854f0b" stroke-width="1.6" fill="none"><path d="M134 53 h30 M284 53 h30 M434 53 h30 M584 53 h30 M744 53 h40"/></g>
+<path d="M839 84 v18 H374 v-18" fill="none" stroke="#185fa5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="600" y="116" font-size="10" fill="#185fa5" text-anchor="middle">转子位置 / 电流反馈闭环</text>
+<text x="14" y="20" font-size="10" fill="#88938a" letter-spacing="1">TORQUE COMMAND → PHASE CURRENT → THREE-PHASE BRIDGE</text>
+</svg>
+<div class="cap">控制链示意：指令向下传递、测量向上反馈；功率流单向，控制流闭环。</div>
+</div>
+<div class="duo">
+<div class="panel"><h3>FOC：把交流电机"假装"成直流电机来控</h3>
+<p>永磁同步电机的三相电流彼此耦合，直接调很别扭。<b>磁场定向控制（FOC）</b>用坐标变换把三相电流投影到转子的 d-q 坐标系：d 轴管磁通、q 轴管转矩，于是可以像控制直流电机一样分别用 PI 调节器闭环。</p>
+<div class="fml">Clark 变换：<b>三相 abc → 两相 αβ</b><br>Park 变换：<b>αβ → 随转子旋转的 d-q</b><br>q 轴电流 <b>iq ∝ 转矩</b>，d 轴电流 <b>id</b> 用于弱磁</div>
+<p>实测电流经 ADC 采样、旋变解码得到转子位置，两路 PI 输出再经反 Park 变换变回三相电压指令，由 SVPWM 生成六路 PWM 驱动功率模块。</p></div>
+<div class="panel"><h3>SVPWM、弱磁与四象限</h3>
+<p><b>SVPWM（空间矢量脉宽调制）</b>用六个基本电压矢量合成目标电压，比传统 SPWM 电压利用率高约 <b>15%</b>，开关损耗更低，是主流调制方式。</p>
+<p><b>弱磁控制：</b>转速升高后反电势逼近母线电压，需注入负的 d 轴电流削弱气隙磁场，才能继续提速——这是高速区效率下降、转矩衰减的根因，不是"电机没劲了"。</p>
+<p><b>四象限运行：</b>电机既可正转/反转做驱动，也可在车轮反拖时进入发电状态，把动能回馈电池（再生制动）。回收功率受 BMS 给出的<b>最大允许充电功率</b>限制：低温或满电时回收会明显变弱。</p></div>
+</div>
+<div class="note"><b>软件也是电控的一部分：</b>量产控制器普遍采用 AUTOSAR 分层——底层驱动（ADC/PWM/CAN）→ 中间件（通信、诊断、XCP 标定）→ 应用层（FOC、状态机、转矩仲裁）。换芯片时主要改底层，应用层策略可平移。MCU 应用层的核心算法正是 FOC 的 PI 调节、弱磁、死区补偿与过调制。</div>
+</section>
+
+<section class="sec" id="device">
+<div class="sec-h"><span class="no">02</span><h2>功率器件 · IGBT 与 SiC 的分水岭</h2><span class="hint">材料 → 器件 → 系统收益</span></div>
+<p class="lead">同样主驱，为什么 2020 年前后是 IGBT 的天下，2025 年后 20 万元以上车型几乎清一色 SiC？答案在材料的物理极限：碳化硅的禁带宽度约为硅的 3 倍、击穿场强约 10 倍、热导率约 3 倍，于是能在更高电压、更高频率、更高温度下工作。这不是"工艺改良"，是换材料。</p>
+<div class="cards tri">
+<div class="card"><h3>硅基 IGBT<span class="en">Insulated Gate Bipolar Transistor</span></h3><p>400V 平台长期主力。成熟、便宜、可靠，但开关损耗大，频率提不上去（典型 ≤20 kHz）。</p><div class="k"><b>峰值效率：</b>约 96–97%<small class="en"> · 结温约 150℃</small></div></div>
+<div class="card"><h3>碳化硅 SiC<span class="en">SiC MOSFET</span></h3><p>800V 平台的首选。开关损耗大幅下降、频率可达 40–100 kHz，高频化让电感、电容、散热器都能缩小。</p><div class="k"><b>峰值效率：</b>98%+<small class="en"> · 结温可达 200℃</small></div></div>
+<div class="card"><h3>氮化镓 GaN<span class="en">Gallium Nitride</span></h3><p>电子迁移率更高，适合高频中小功率。目前在 OBC 中渗透率约 6%（2025），主驱大电流工况仍在探索。</p><div class="k"><b>定位：</b>前沿补充，未成主驱主流</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>维度</th><th>硅基 IGBT</th><th>碳化硅 SiC MOSFET</th><th>工程后果</th></tr></thead>
+<tbody>
+<tr><td>禁带宽度</td><td>约 1.1 eV（Si）</td><td>约 3.2 eV</td><td>耐高温、抗辐照，漏电更小</td></tr>
+<tr><td>击穿场强</td><td>约 0.3 MV/cm</td><td>约 3 MV/cm（≈10×）</td><td>同耐压可做更薄漂移层，导通电阻更低</td></tr>
+<tr><td>热导率</td><td>约 1.5 W/cm·K</td><td>约 4.9 W/cm·K（≈3×）</td><td>散热系统减重可达 30–35%</td></tr>
+<tr><td>典型开关频率</td><td>≤20 kHz</td><td>40–100 kHz</td><td>电感/电容体积可缩约 50%，电流纹波小</td></tr>
+<tr><td>开关损耗</td><td>高（反向恢复损耗显著）</td><td>较同规格 IGBT 低约 60%+（厂商实测）</td><td>高频下仍保持效率优势</td></tr>
+<tr><td>逆变器峰值效率</td><td>约 96–97%</td><td>98–98.5%+</td><td>工况续航增益约 5%（小鹏 G9 口径约 5.2%）</td></tr>
+<tr><td>系统成本</td><td>模块单价低（车规 IGBT 模块约千元量级）</td><td>器件更贵，但电容/散热/铜材可省 25–35%</td><td>系统级价差正在收窄</td></tr>
+<tr class="trend"><td colspan="4"><b>不要被"提升 70–80%"绕进去：</b>那通常指<b>开关损耗</b>这一项的降幅，不是整车能耗降幅。逆变器效率从 96.5% 到 98.5%，绝对差只有 2 个百分点；折算到整车续航大约 5%，到年电费更有限。SiC 真正的价值是三件事叠加——<b>高频小型化、高耐压适配 800V、高温下更稳</b>，最终让"充电快 + 车重轻 + 散热小"同时成立。</td></tr>
+</tbody></table></div>
+<div class="duo">
+<div class="panel"><h3>为什么 800V 需要 SiC，而不是反过来</h3>
+<p>功率一定时 <b>P = U × I</b>：400V 平台做到 200 kW 需要约 500 A，已经逼近现有连接器与线束的电流上限；升到 800V，同功率电流减半到 250 A，快充功率有机会突破 350 kW。</p>
+<div class="fml">线束损耗 <b>P = I²R</b>：电流减半 → 线束发热降到 1/4<br>保时捷 Taycan 800V 架构：高压线束截面积减约 <b>50%</b>、减重约 4.2 kg</div>
+<p>但 800V 要求器件耐压从 650/750V 抬到 1200V 级，硅基 IGBT 在这个电压电流组合下损耗与散热都吃紧——SiC 是让 800V 划算的<b>使能技术</b>，不是锦上添花。</p></div>
+<div class="panel"><h3>兼容旧桩：升压 DC-DC 这一课</h3>
+<p>现实里多数公共直流桩仍是 400V 级（典型 500 A 限流，约 200 kW）。800V 电池不能直接接 400V 桩，行业有三条兼容路线：</p>
+<p><b>① 独立升压 DC-DC：</b>先把桩的 400V 升到 800V 再充电——直接、可靠，但多一个部件与一层损耗；<b>② 电驱复用升压：</b>利用电机绕组当电感、逆变器当斩波器，省掉独立硬件，是主流宣称的降本路线；<b>③ 电池灵活串并联：</b>充电时切并联呈 400V、行车时切串联呈 800V——结构复杂，应用较少。</p>
+<div class="note warn" style="margin-top:10px"><b>口径提醒：</b>"全域 800V / 局部 800V / 充电 800V"是三种不同架构，只看宣传里的"800V"三个字不够。若只有充电相关部件是 800V、其余仍是 400V，就需要多处 DC-DC 降压，收益会被中间损耗吃掉一截。</div></div>
+</div>
+</section>
+
+<section class="sec" id="power">
+<div class="sec-h"><span class="no">03</span><h2>车载电源 · OBC / DC-DC / PDU 三件套</h2><span class="hint">谁把电充进去、谁把电压降下来、谁负责分配</span></div>
+<p class="lead">如果说逆变器管"放电驱动"，这三件套管的是"充电与配电"。它们同属高压系统，却常被多合一集成到一个壳体里，名字也就混着叫。分清职责，才知道 V2G 为什么是 OBC 的事而不是充电桩的事。</p>
+<div class="cards tri">
+<div class="card"><h3>OBC<span class="en">On-Board Charger · 车载充电机</span></h3><p>把交流慢充桩的 AC 转成可给电池充的 DC。功率等级从 3.3 / 6.6 kW 向 11 / 22 kW 迁移。</p><div class="k"><b>2025 装机结构：</b>3.3 kW 占 22.6%、6.6 kW 占 69.3%</div></div>
+<div class="card"><h3>DC-DC<span class="en">高压转低压</span></h3><p>把动力电池的几百伏直流降到 12V/48V，给车灯、控制器、低压电池供电——没有它，全车低压电器都无法工作。</p><div class="k"><b>趋势：</b>高压化、双向化、高功率密度</div></div>
+<div class="card"><h3>PDU<span class="en">Power Distribution Unit · 高压配电盒</span></h3><p>高压母线的"接线与保护中枢":把电池的电分给 MCU、OBC、DC-DC、空调压缩机、PTC，内含继电器、熔断器与电流采样。</p><div class="k"><b>趋势：</b>正被多合一集成吸收</div></div>
+</div>
+<div class="duo">
+<div class="panel"><h3>双向 OBC：车从负载变成电源</h3>
+<p>传统 OBC 只能 AC→DC 单向充电。<b>双向 OBC</b>增加 DC→AC 逆变能力，于是有了三个场景：<b>V2L</b>（对外放电，露营供电）、<b>V2H</b>（给家供电）、<b>V2G</b>（向电网回馈）。</p>
+<p>搭载率正在抬升：V2G/V2H 新车型渗透率从 2024 年约 18.7%、2025 年 34.2%，走到 2026 年新车型约 <b>44%</b>。但放电功率受 OBC 额定功率限制——6.6 kW 的双向 OBC 只能以 6.6 kW 对外供电，跟直流快充的几十千瓦不是一个量级。</p>
+<div class="fml">效率：<b>台达 11 kW 双向 OBC 效率 96.5%</b><br>待机功耗已压到 <b>&lt;10 W</b>（SiC/GaN + 单级拓扑）<br>单级 GaN 6.6 kW 二合一 BOM 约 700–800 元（此前约 1000 元）</div></div>
+<div class="panel"><h3>集成化：从七个盒子到一两个</h3>
+<p>早期车型里 VCU、BMS、MCU、OBC、DC-DC、PDU 各自独立、点对点接线，整车线束可达数公里、重超 <b>50 kg</b>。新一代平台把电源与驱动深度集成：</p>
+<p><b>OBC + DC-DC + PDU 合为"多合一电源"</b>，再进一步与 MCU、电机、减速器合成"多合一电驱"。公开口径是线束缩短 <b>40%+</b>、功率密度提升 <b>30%+</b>。2025 年集成型 OBC 渗透率已超 <b>71%</b>，独立式预计到 2028 年降到 15% 以下。</p>
+<p>代价同样明确：单件失效往往整块总成更换，维修经济性与可拆解性变差——这一点和电池 CTB/CTC 的集成逻辑是同一枚硬币的两面。</p></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>部件</th><th>能量变换</th><th>典型功率 / 等级</th><th>接在高压母线的哪一侧</th><th>2025–2026 关键动向</th></tr></thead>
+<tbody>
+<tr><td>逆变器（MCU 内）</td><td>DC → AC（驱动）/ AC → DC（回收）</td><td>100–250 kW 量级</td><td>电池 ↔ 电机</td><td>SiC 渗透率快速上升，800V 主驱口径已达 70%+（部分统计）</td></tr>
+<tr><td>OBC</td><td>AC → DC（及反向）</td><td>3.3 / 6.6 / 11 / 22 kW</td><td>交流充电口 ↔ 电池</td><td>集成型 &gt;71%；SiC 渗透 31%、GaN 约 6%（2025）</td></tr>
+<tr><td>DC-DC</td><td>HV → LV（及双向）</td><td>1.5–5 kW 量级</td><td>高压母线 ↔ 12V/48V</td><td>适配 800V、高功率密度、双向化</td></tr>
+<tr><td>PDU</td><td>不变换，只分配与保护</td><td>随整车高压电流等级</td><td>电池 ↔ 各高压负载</td><td>被多合一吸收，独立价值量下降</td></tr>
+<tr class="trend"><td colspan="5"><b>国产化已经完成：</b>OBC 国产占比从 2022 年约 88% 升到 2026 上半年约 <b>95%</b>，外资仅剩个别品牌在前十；2025 年国内乘用车 OBC 装机 <b>1221 万套</b>（+17.17%），2026 上半年 449 万套（-13.21%）——下降主要来自集成化导致独立件被吸收，不是需求萎缩。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="vcu">
+<div class="sec-h"><span class="no">04</span><h2>VCU · 只做决策，不碰执行</h2><span class="hint">转矩仲裁 / 上下电 / 功能安全</span></div>
+<p class="lead">VCU（Vehicle Control Unit）是动力域的"总指挥"，却几乎不直接驱动任何执行器。它采集踏板、挡位、车速，结合 BMS 的功率边界与 MCU 的状态，算出整车该输出多少转矩、怎么分配、能不能回收，再把目标值下发。理解这条边界，比记住七大功能更重要。</p>
+<div class="duo">
+<div class="panel"><h3>VCU 的七件事</h3>
+<p><b>① 驾驶意图解析：</b>加速踏板开度、制动、挡位、驾驶模式 → 需求转矩；<b>② 转矩决策与分配：</b>前后轴/双电机怎么分，混动时油电怎么协同；<b>③ 能量管理：</b>驱动与回收的分配、效率最优工作点；</p>
+<p><b>④ 高低压上下电管理：</b>预充 → 主正/主负继电器闭合 → 就绪，熄火时反向断开；<b>⑤ 故障诊断与跛行：</b>分级处理（警告 / 降功率 / 停机）；<b>⑥ 网络管理与休眠唤醒；</b><b>⑦ 热管理协调：</b>向空调、电驱、电池冷却系统发出需求功率，不指定其内部执行参数。</p></div>
+<div class="panel"><h3>分层协同：谁定目标，谁守边界</h3>
+<p>一个好用的类比：<b>VCU 是 CEO，BMS 是 CFO（管能量与结算），MCU 是 COO（管执行）</b>。三者通过 CAN/CAN FD 交换目标值与状态量，另配硬线做安全兜底——CAN 被干扰或堵塞时，硬线可在毫秒级切断动力输出，这是 ISO 26262 的功能安全要求。</p>
+<div class="fml">VCU → MCU：<b>目标转矩 / 转速指令</b><br>BMS → VCU：<b>最大允许充放电功率</b>（低温、满电时收紧）<br>MCU → VCU：<b>实际转矩、IGBT 结温、故障状态</b></div>
+<p>硬件普遍采用车规多核 MCU（如 S32K3 系列、160 MHz、硬件浮点），功能安全等级做到 <b>ASIL-D</b>，可在单点失效下进入安全状态。</p></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>职责</th><th>VCU 必须做</th><th>BMS 必须做</th><th>MCU 必须做</th></tr></thead>
+<tbody>
+<tr><td>高压上下电</td><td>生成预充使能、继电器控制时序</td><td>执行继电器吸合/断开、报绝缘状态</td><td>监听指令，管理母线预充</td></tr>
+<tr><td>能量回收</td><td>制定回收强度、协调电液制动比例</td><td>给出充电功率上限（Regen Power Limit）</td><td>执行再生转矩、四象限运行</td></tr>
+<tr><td>热管理</td><td>提出整车制冷/加热需求（如 5 kW）</td><td>按电芯温差控制阀门、加热膜</td><td>控制电机水泵、散热风扇</td></tr>
+<tr><td>故障诊断</td><td>整车级故障分级与降级策略</td><td>单体级过压/欠压/过温诊断</td><td>IGBT、电流传感器、旋变硬件诊断</td></tr>
+<tr class="trend"><td colspan="4"><b>黄金法则：</b>VCU 只做跨域决策、不做域内执行；只发目标指令、不碰底层参数；只信状态结果、不猜过程原因。真实项目里的越界案例——VCU 直接控制 BMS 的继电器驱动芯片，结果 BMS 过压时无法自主断开；或 VCU 越权指定"加热膜全功率"，绕过了电芯温差保护——都会把安全边界捅破。</td></tr>
+</tbody></table></div>
+<div class="note"><b>预充电为什么必须存在：</b>MCU 母线侧有大电容。上电瞬间若直接闭合主继电器，电容相当于短路，浪涌电流会烧蚀触点与熔断器。所以先经预充电阻给电容缓慢充电，待母线电压接近电池电压后再闭合主继电器、旁路预充回路。这是"电控"里最朴素也最不能省的一步。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">05</span><h2>核心互动实验台 · 器件、电压与损耗</h2><span class="hint">把器件与平台拨到任意组合，看损耗落在哪里</span></div>
+<p class="lead">选功率器件与电压平台，再定当前工况的输出功率和年里程，实验台按简化模型算出逆变器损耗、母线电流、线束损耗，并以 IGBT + 400V 同工况为基准给出节省量。数字用于看懂趋势，不是标定值。</p>
+<div class="lab">
+<div class="lab-h"><h3>效率 / 电流 / 年用电换算台</h3><span class="bd">模型口径：峰值效率取 96.5%（IGBT）/ 98.5%（SiC），直流侧电流 I ≈ P/U，母线等效电阻 0.5 mΩ，平均车速 40 km/h</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>功率器件</label><div class="seg" id="devSeg"><button data-dev="igbt" class="on">硅基 IGBT</button><button data-dev="sic">碳化硅 SiC</button></div></div>
+<div class="grp"><label>电压平台</label><div class="seg" id="voltSeg"><button data-v="400" class="on">400 V</button><button data-v="800">800 V</button></div></div>
+<div class="grp"><label>电机输出功率 <span class="rv" id="pVal">30 kW</span></label><input type="range" id="rngP" min="10" max="160" step="5" value="30"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="pQuick"><button data-p="20">城市 20 kW</button><button data-p="30" class="on">高速 30 kW</button><button data-p="80">加速 80 kW</button><button data-p="160">峰值 160 kW</button></div></div>
+<div class="grp"><label>年行驶里程 <span class="rv" id="kmVal">15000 km</span></label><input type="range" id="rngKm" min="5000" max="30000" step="1000" value="15000"></div>
+</div>
+<div class="lab-vis"><div id="flowSvg"></div><div class="cap">功率流与电流对比 · 条宽按当前工况数值等比绘制</div></div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">逆变器效率（峰值口径）</span><span class="mv" id="oEta">—<small>%</small></span></div>
+<div class="metric"><span class="mn">逆变器损耗</span><span class="mv" id="oLoss">—<small>kW</small></span></div>
+<div class="metric"><span class="mn">母线电流</span><span class="mv" id="oCur">—<small>A</small></span></div>
+<div class="metric"><span class="mn">线束损耗</span><span class="mv" id="oLine">—<small>W</small></span></div>
+<div class="metric lo"><span class="mn">较 IGBT+400V 省功率</span><span class="mv" id="oSave">—<small>W</small></span></div>
+<div class="metric hi"><span class="mn">年节省电量（估算）</span><span class="mv" id="oKWh">—<small>kWh</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind">—</div>
+<div class="src">模型说明：效率取器件<b>峰值</b>而非全工况平均，实际城市低速轻载时效率会更低；直流电流按 P/U 近似（未计功率因数与三相纹波）；线束等效电阻取 0.5 mΩ，仅用于体现 I²R 关系；年节电按"节省功率 × 年行驶小时（里程÷40 km/h）"估算，假设损耗差在全行驶时间生效，属乐观口径。真实节电还受气温、驾驶风格、空调负载与回收效率影响，量级可能与这里差 2–3 倍。</div>
+</div>
+</section>
+
+<section class="sec" id="cost">
+<div class="sec-h"><span class="no">06</span><h2>成本与集成 · 电驱为什么越升级越贵</h2><span class="hint">单车价值量 / 器件成本 / 国产化</span></div>
+<p class="lead">电池在降价，电驱却在涨价——这不是矛盾，是技术升级带来的含量上升。2025 年电驱系统单车价值量从 8200 元抬到 9600 元，涨幅约 17%，驱动力是 800V 与 SiC。理解这笔账，才知道"降本"在电控这一侧到底降的是什么。</p>
+<div class="duo">
+<div class="panel"><h3>三层成本账</h3>
+<p><b>整车层：</b>功率器件约占整车成本 <b>7–10%</b>（传统硅基 IGBT 方案测算）；电驱系统是少数单车价值量上升的模块。</p>
+<p><b>系统层：</b>单车电驱价值量 8200 元（2024）→ <b>9600 元</b>（2025）；400V IGBT 逆变器约 1700 元，800V SiC 方案高约 40–60%；400V 成熟三合一明显更低，高端 800V 电驱可达 2000–4000 美元。</p>
+<p><b>器件层：</b>车规 IGBT 模块约千元量级；SiC 器件单价仍高，但高频化让电容少用 30%、散热器减重 35%、铜材少用 25%，系统级价差正在被吃掉。</p></div>
+<div class="panel"><h3>降本的主战场：集成与国产化</h3>
+<p><b>集成化：</b>多合一把七个物理单元压到 1–2 个，线束缩短 40%+、功率密度提升 30%+，是当下最有效的降本手段——省的是壳体、线束、连接器与装配工时。</p>
+<p><b>国产化：</b>OBC 国产占比约 95%（2026H1）；IGBT 龙头车规模块市占率超 15%；SiC 衬底、外延与模块国产化加速，6→8 英寸产线陆续通线。国产 SiC 模块批量装车，正把成本往 IGBT 靠。</p>
+<div class="note warn" style="margin-top:10px"><b>一句提醒：</b>"SiC 模块价格与 IGBT 持平"出现在部分 2025–2026 的产业报道里，但口径多为特定规格的国产模块批量价，不代表全行业。看成本要看系统 BOM，而不是单看器件报价。</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>成本项</th><th>口径 / 数值</th><th>方向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>单车电驱系统价值量</td><td><b>9600 元</b>（2025，2024 为 8200）</td><td>↑ 17%</td><td>技术升级带来的含量增加，不是涨价</td></tr>
+<tr><td>功率器件占整车成本</td><td>约 <b>7–10%</b></td><td>持平偏高</td><td>按传统硅基 IGBT 方案测算</td></tr>
+<tr><td>400V IGBT 逆变器</td><td>约 1700 元/车</td><td>—</td><td>800V SiC 方案高出约 40–60%</td></tr>
+<tr><td>SiC 模块成本趋势</td><td>每年降约 15–20%（产业口径）</td><td>↓</td><td>6 英寸量产、良率提升与规模效应</td></tr>
+<tr><td>OBC 单车价值量</td><td>800V 车型较 400V 增约 <b>800–1000 元</b></td><td>↑</td><td>耐压从 650/750V 抬到 1200V，功率升到 11/22 kW</td></tr>
+<tr><td>集成化收益</td><td>线束 −40%+、功率密度 +30%</td><td>↓ 成本</td><td>但维修经济性与可拆解性变差</td></tr>
+<tr class="trend"><td colspan="4"><b>怎么看"电驱变贵"：</b>电池成本下行与电驱成本上行是对冲关系——单看模块会得出相反结论，看整车"每公里成本"才是正确口径。SiC 让同样电池跑更远，等价于省下电池容量；这部分收益不会出现在电驱的报价单上。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料来源</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>电池页：</b>SOC/SOH 估算、均衡、电芯热窗口、CTP/CTB 成组结构与成本，归<a href="/battery-tech/">动力电池页</a>。本页只在"转矩上限受 BMS 充电功率约束"时出现 BMS。</p>
+<p><b>整车技术总览页：</b>各功能域怎么划分、区域控制器按位置接入、CAN FD/以太网的通信骨架与算力集中，归整车技术页。本页只讲动力域内部三类控制器的分工，不展开全车 E/E 架构。</p>
+<p><b>热管理页（待建）：</b>四条热回路、热泵替代 PTC、电驱与电池冷却的耦合，归热管理页。本页只提 IGBT/SiC 结温与散热对器件选型的影响。</p>
+<p><b>车企架构页：</b>800V 在具体车型上的落地（小鹏 G9、保时捷 Taycan、比亚迪 e 平台 3.0 等）已在六家车企页的对应维度覆盖，本页只讲电压平台的通用工程逻辑。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>器件与效率：<a href="https://news.ca168.com/202504/137633.html" target="_blank" rel="noopener noreferrer">Yole Group 三款主驱逆变器拆解</a>（SiC 能量损失约 −66%）；英飞凌 HybridPACK Drive 开关频率与损耗口径；小鹏 G9 SiC 续航增益约 5.2%</li>
+<li>800V 平台：<a href="https://www.eet-china.com/mp/a106832.html" target="_blank" rel="noopener noreferrer">电子工程专辑 · 800V 高压平台技术</a>；电流/线束/快充功率与兼容桩的五种架构</li>
+<li>VCU 与三电协同：<a href="https://mbb.eet-china.com/tech/t2/185711.html" target="_blank" rel="noopener noreferrer">面包板社区 · 三电核心控制系统（动力域）</a>；职责边界与越界案例来自工程实践文章</li>
+<li>OBC 与成本：产业研究报告聚合口径（2025–2026）——装机量、功率结构、双向渗透率、集成化与单车价值量</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>效率、损耗、成本与渗透率均为公开报道的典型值、区间值或企业宣称值，未独立复核；同一指标不同机构口径差异可达数个百分点。本页为教学梳理，不构成选购或投资建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var ETA={igbt:0.965,sic:0.985},NAMES={igbt:'硅基 IGBT',sic:'碳化硅 SiC'},RLINE=0.0005,SPEED=40;
+var dev='igbt',volt=400;
+function calc(){
+  var p=+$('rngP').value, km=+$('rngKm').value;
+  var eta=ETA[dev], loss=p*(1/eta-1), cur=p*1000/volt, line=cur*cur*RLINE/1000;
+  var l0=p*(1/ETA.igbt-1), c0=p*1000/400, n0=c0*c0*RLINE/1000;
+  var save=(l0+n0)-(loss+line);
+  var hours=km/SPEED, kwh=save*hours;
+  $('pVal').textContent=p+' kW';$('kmVal').textContent=km+' km';
+  $('oEta').innerHTML=(eta*100).toFixed(1)+'<small>%</small>';
+  $('oLoss').innerHTML=loss.toFixed(2)+'<small>kW</small>';
+  $('oCur').innerHTML=Math.round(cur)+'<small>A</small>';
+  $('oLine').innerHTML=(line*1000).toFixed(1)+'<small>W</small>';
+  $('oSave').innerHTML=(save>=0?'':'−')+Math.abs(save*1000).toFixed(0)+'<small>W</small>';
+  $('oKWh').innerHTML=(kwh>=0?'':'−')+Math.abs(Math.round(kwh))+'<small>kWh</small>';
+  drawFlow(p,loss,line,cur);
+  var vText=volt===800?'800V 相对 400V 同功率电流减半、线束 I²R 降到 1/4':'当前为 400V 基准电压平台';
+  $('labFind').innerHTML='<b>读这组数：</b>'+NAMES[dev]+'在 '+p+' kW 输出下效率约 <b>'+(eta*100).toFixed(1)+'%</b>，逆变器损耗 <b>'+loss.toFixed(2)+' kW</b>，'+volt+'V 母线电流约 <b>'+Math.round(cur)+' A</b>、线束损耗约 '+(line*1000).toFixed(1)+' W。相较 IGBT + 400V 同工况，功率损耗'+(save>=0?'减少 <b>':'增加 <b>')+Math.abs(save*1000).toFixed(0)+' W</b>；按年行驶 '+km.toLocaleString('zh-CN')+' km 估算，年用电约'+(kwh>=0?'节省 <b>':'增加 <b>')+Math.abs(Math.round(kwh))+' kWh</b>。'+vText+'。注意这是峰值效率口径的乐观估算。';
+}
+function drawFlow(p,loss,line,cur){
+  var total=p+loss+line, W=520, x0=52, y0=34;
+  var wU=Math.max(3,W*p/total), wI=Math.max(3,W*loss/total), wL=Math.max(3,W*line/total);
+  var s='<svg viewBox="0 0 620 214" role="img" aria-label="功率流与电流对比：'+NAMES[dev]+'，'+volt+'伏，'+p+'千瓦">';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">POWER FLOW · '+NAMES[dev]+' / '+volt+'V</text>';
+  s+='<text x="14" y="'+(y0+14)+'" font-size="10.5" fill="#647770">输入</text>';
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+wU.toFixed(1)+'" height="28" fill="#007d7b"/>';
+  s+='<rect x="'+(x0+wU).toFixed(1)+'" y="'+y0+'" width="'+wI.toFixed(1)+'" height="28" fill="#854f0b"/>';
+  s+='<rect x="'+(x0+wU+wI).toFixed(1)+'" y="'+y0+'" width="'+wL.toFixed(1)+'" height="28" fill="#993c1d"/>';
+  s+='<text x="'+(x0+6)+'" y="'+(y0+19)+'" font-size="11" fill="#fff">有效 '+p+' kW</text>';
+  s+='<text x="'+(x0+W+8)+'" y="'+(y0+19)+'" font-size="10" fill="#647770">'+total.toFixed(2)+' kW</text>';
+  var ly=y0+50;
+  s+='<circle cx="'+(x0+2)+'" cy="'+(ly+8)+'" r="4" fill="#007d7b"/><text x="'+(x0+14)+'" y="'+(ly+12)+'" font-size="10.5" fill="#007d7b">电机有效功率</text>';
+  s+='<circle cx="'+(x0+140)+'" cy="'+(ly+8)+'" r="4" fill="#854f0b"/><text x="'+(x0+152)+'" y="'+(ly+12)+'" font-size="10.5" fill="#854f0b">逆变器损耗 '+loss.toFixed(2)+' kW</text>';
+  s+='<circle cx="'+(x0+372)+'" cy="'+(ly+8)+'" r="4" fill="#993c1d"/><text x="'+(x0+384)+'" y="'+(ly+12)+'" font-size="10.5" fill="#993c1d">线束损耗</text>';
+  var by=112, scale=520/400;
+  s+='<text x="14" y="'+(by-8)+'" font-size="10.5" fill="#647770">同功率母线电流（400A 满刻度）</text>';
+  s+='<text x="14" y="'+(by+13)+'" font-size="11" fill="#185fa5">400V</text>';
+  s+='<rect x="'+x0+'" y="'+by+'" width="'+(400*scale).toFixed(1)+'" height="18" rx="3" fill="#e6f1fb" stroke="#185fa5"/>';
+  s+='<text x="'+(x0+400*scale-6)+'" y="'+(by+13)+'" font-size="10.5" fill="#185fa5" text-anchor="end">'+Math.round(p*1000/400)+' A</text>';
+  var by2=158;
+  s+='<text x="14" y="'+(by2+13)+'" font-size="11" fill="#007d7b">800V</text>';
+  s+='<rect x="'+x0+'" y="'+by2+'" width="'+(p*1000/800*scale).toFixed(1)+'" height="18" rx="3" fill="#e1f5ee" stroke="#007d7b"/>';
+  s+='<text x="'+(x0+p*1000/800*scale+8).toFixed(1)+'" y="'+(by2+13)+'" font-size="10.5" fill="#007d7b">'+Math.round(p*1000/800)+' A</text>';
+  s+='<text x="14" y="200" font-size="10" fill="#88938a">电流减半 → 线束发热降到 1/4（P=I²R）</text>';
+  s+='</svg>';
+  $('flowSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn,key){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));
+    if(key==='dev')dev=this.getAttribute(attr);else volt=+this.getAttribute(attr);
+    calc();
+  });}
+}
+bindSeg('devSeg','data-dev',function(v){},'dev');
+bindSeg('voltSeg','data-v',function(v){},'volt');
+['rngP','rngKm'].forEach(function(id){$(id).addEventListener('input',calc)});
+var qs=document.querySelectorAll('#pQuick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  $('rngP').value=this.getAttribute('data-p');
+  for(var j=0;j<qs.length;j++)qs[j].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>

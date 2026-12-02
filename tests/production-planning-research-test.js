@@ -109,7 +109,7 @@ ok(supply[supply.length-1]===card,'新卡片位于供应链分类最后一位');
 ok(supply.length===12,'供应链卡片数 12，实际 '+supply.length);
 ok(hd.querySelector('[data-f=supply] i').textContent.trim()==='12','供应链 chip 计数 12');
 ok(hd.querySelector('#cat-supply .num').textContent.trim()==='12 ENTRY','供应链分类条 12 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent.trim()==='40','全部目录计数 40');
+ok(hd.querySelector('[data-f=all] i').textContent.trim()==='41','全部目录计数 41');
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(s=>s.trim()).pop()==="'w39'",'顺序引擎 supply 数组以 w39 收尾');
 ok(card&&card.querySelectorAll('[data-edit^="w39."]').length>=4,'w39 卡片含可编辑字段');

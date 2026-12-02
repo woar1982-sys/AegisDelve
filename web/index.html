@@ -347,10 +347,10 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>40</i></span>
+<span class="chip on" data-f="all">全部目录 <i>41</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>07</i></span>
-<span class="chip" data-f="fuel">动力系统 <i>05</i></span>
+<span class="chip" data-f="fuel">动力系统 <i>06</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
 <span class="chip" data-f="mat">材料 <i>02</i></span>
@@ -609,7 +609,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-fuel"><span class="no">03</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">05 ENTRY</span></div>
+        <div class="cat-band" id="cat-fuel"><span class="no">03</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">06 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="fuel" href="/battery-tech/" data-w="w40">
         <div class="work-cover" style="background:#faf7ed">
@@ -632,6 +632,44 @@
           <p class="lead" data-edit="w40.lead">四层身份、三条化学路线、从 CTM 到 CTC 的成组演进，再加一本章本账——把"电池"按工程口径拆开，看 BMS、成本与 2026 年新国标。</p>
           <p class="story" data-edit="w40.story">先分清电芯、模组、电池包、电池系统四个层级，再对比磷酸铁锂、三元与固态的能量密度、安全性和成本口径；沿 CTM→CTP→CTB/CTC 看"砍掉不装电芯的空间"这条主线，理解 72% 体积利用率之后的物理下限与维修代价。BMS 一章讲清 SOC 三算法、SOH/SOCE、均衡与热管理；互动实验台把化学体系和成组方式拨到任意组合，实时算出系统能量密度、整包质量与同重续航。成本章把账拆到矿端：锂/镍/钴/石墨的来源与成本曲线、碳酸锂从 5.9 万到 59.7 万再回到 8.5 万的价格周期，以及一套把锂价换算成电芯成本的实验台。结尾落在 GB 38031—2025 的四条硬要求。</p>
           <div class="work-foot"><span class="seed" data-edit="w40.seed">源于 · "参数表中的 Wh/kg 到底是哪一层"的追问</span><span class="go">进入电池页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="fuel" href="/power-electronics/" data-w="w41">
+        <div class="work-cover" style="background:#f0f6f4">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="电控系统示意：左侧直流母线进入三相逆变器桥臂，经六只功率开关输出三相交流驱动右侧电机">
+            <rect width="300" height="220" fill="#f0f6f4"/>
+            <text x="18" y="30" font-size="9" fill="#007d7b" letter-spacing="1">DC → AC · 3-PHASE BRIDGE</text>
+            <rect x="14" y="86" width="52" height="52" rx="7" fill="#faeeda" stroke="#854f0b" stroke-width="1.6"/>
+            <text x="40" y="108" font-size="11" fill="#854f0b" text-anchor="middle" font-weight="600">电池</text>
+            <text x="40" y="124" font-size="9" fill="#854f0b" text-anchor="middle">直流母线</text>
+            <line x1="66" y1="100" x2="108" y2="100" stroke="#854f0b" stroke-width="2"/>
+            <line x1="66" y1="124" x2="108" y2="124" stroke="#854f0b" stroke-width="2"/>
+            <rect x="108" y="70" width="96" height="84" rx="8" fill="#fff" stroke="#007d7b" stroke-width="1.8"/>
+            <g stroke="#007d7b" stroke-width="1.2">
+              <line x1="120" y1="90" x2="192" y2="90"/><line x1="120" y1="112" x2="192" y2="112"/><line x1="120" y1="134" x2="192" y2="134"/>
+              <line x1="136" y1="80" x2="136" y2="144"/><line x1="164" y1="80" x2="164" y2="144"/><line x1="192" y1="80" x2="192" y2="144"/>
+            </g>
+            <g fill="#e1f5ee" stroke="#007d7b" stroke-width="1.1">
+              <circle cx="136" cy="90" r="5"/><circle cx="164" cy="90" r="5"/><circle cx="192" cy="90" r="5"/>
+              <circle cx="136" cy="134" r="5"/><circle cx="164" cy="134" r="5"/><circle cx="192" cy="134" r="5"/>
+            </g>
+            <text x="156" y="166" font-size="9" fill="#007d7b" text-anchor="middle">IGBT / SiC 三相桥</text>
+            <g stroke="#185fa5" stroke-width="1.4" fill="none">
+              <path d="M204 84 q6 -10 12 0 t12 0"/><path d="M204 112 q6 -10 12 0 t12 0"/><path d="M204 140 q6 -10 12 0 t12 0"/>
+            </g>
+            <circle cx="264" cy="112" r="25" fill="#dceee8" stroke="#007d7b" stroke-width="2"/>
+            <circle cx="264" cy="112" r="12" fill="none" stroke="#007d7b" stroke-width="1.4"/>
+            <text x="264" y="156" font-size="9.5" fill="#007d7b" text-anchor="middle">驱动电机</text>
+            <text x="18" y="206" font-size="9" fill="#708278" letter-spacing="1">MCU · OBC · DC-DC · VCU</text>
+          </svg>
+          <span class="cat" data-edit="w41.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">动力系统 · 电控技术</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w41.meta">No.41 · Power Electronics</div>
+          <h3 data-edit="w41.title">电控系统 · 从功率器件到转矩决策</h3>
+          <p class="lead" data-edit="w41.lead">"三电"里的电控到底是哪块板子？沿 MCU 控制链、IGBT/SiC 功率器件、OBC/DC-DC 车载电源到 VCU 整车控制走一遍，看电怎么变成轮上的扭矩。</p>
+          <p class="story" data-edit="w41.story">先把"电控"在采购、供应链、用户口语里的四种指法分开，再钻进 MCU：FOC 把交流电机当成直流来控，SVPWM 生成六路 PWM，四象限运行把制动动能还回电池。功率器件一章讲清 SiC 相对 IGBT 的真实收益——开关损耗降六成不等于整车省电六成，峰值效率 96.5% 到 98.5% 之间只差两个百分点，真正值钱的是高频小型化与 800V 适配。车载电源拆开 OBC、DC-DC、PDU，讲双向充电与多合一集成；VCU 一章守住"只做决策、不碰执行"的边界，用转矩仲裁与预充电时序说明功能安全落在哪里。实验台把器件与电压平台拨到任意组合，实时算出逆变器损耗、母线电流、线束损耗与年用电差。</p>
+          <div class="work-foot"><span class="seed" data-edit="w41.seed">源于 · "说电控效率时，到底在说哪一块的效率"</span><span class="go">进入电控页 →</span></div>
         </div>
       </a>
           <a class="work" data-cat="fuel" href="/ev-motor/" data-w="w10">
@@ -1847,7 +1885,7 @@ var AegisOrder=(function(){
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38'],
-      fuel:['w10','w11','w13','w14'],
+      fuel:['w40','w41','w10','w11','w13','w14'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],
       mat:['w4','w22'],
