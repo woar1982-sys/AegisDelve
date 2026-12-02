@@ -347,10 +347,10 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>45</i></span>
+<span class="chip on" data-f="all">全部目录 <i>46</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>07</i></span>
-<span class="chip" data-f="veh">整车技术 <i>03</i></span>
+<span class="chip" data-f="veh">整车技术 <i>04</i></span>
 <span class="chip" data-f="fuel">动力系统 <i>07</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
@@ -610,7 +610,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">03 ENTRY</span></div>
+        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">04 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="veh" href="/vehicle-tech-overview/" data-w="w43">
         <div class="work-cover" style="background:#f0f7f4">
@@ -698,6 +698,36 @@
           <p class="lead" data-edit="w45.lead">不写算法教程。守着整车视角看三件事：感知与决策怎样和整车耦合、安全三件套各管哪一层、出了事谁负责——把"智驾"从营销词拉回分级与责任的地面上。</p>
           <p class="story" data-edit="w45.story">先分清 ADAS、L2+、NOA、FSD 这些名字与 GB/T 40429—2021 的 L0–L5 根本不对齐：2026 年量产车上所有宣称"全场景"的方案，法律定性仍是 L2，驾驶主体是人。三层链路各画一张图——感知把物理世界变成结构化环境模型、决策输出规划轨迹、执行由底盘域控翻译成 X-Y-Z 三轴动作，落点是"底盘是唯一物理出口"。安全三件套按"系统不坏 / 系统够用 / 系统不被攻破"拆开：ISO 26262 管硬件随机失效（ASIL-D）、SOTIF 21448 管无失效的功能不足、ISO 21434 管恶意攻击，三者是全生命周期投入而非一次性认证。数据闭环讲影子模式与场景库，Robotaxi 讲清"单车盈利转正不等于公司盈利"——2026 年二季度小马与文远仍分别亏损 3.08 亿、4.01 亿。互动台按感知方案×算力×目标等级联动，判定硬件门槛与责任主体，并明说硬件达标不等于可以上市：大量"L2.9"硬件已超 L3 门槛却仍按 L2 管理。另有 2026 三次法律推进：GB 44721—2026 首部 L3/L4 强制国标、首批 L3 准入与道交法修订草案的自动驾驶专章。</p>
           <div class="work-foot"><span class="seed" data-edit="w45.seed">源于 · "能开和能负责，是两件事"的那次追问</span><span class="go">进入智驾页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="veh" href="/cockpit-architecture/" data-w="w46">
+        <div class="work-cover" style="background:#f1f6fb">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="智能座舱示意：SoC与MCU双芯桥、多屏与安全闸门">
+            <rect width="300" height="220" fill="#f1f6fb"/>
+            <text x="16" y="24" font-size="9.5" fill="#185fa5" letter-spacing="1">COCKPIT · SOC + MCU BRIDGE</text>
+            <rect x="18" y="40" width="120" height="70" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.4"/>
+            <text x="78" y="62" font-size="10" fill="#185fa5" text-anchor="middle">座舱 SoC</text>
+            <text x="78" y="78" font-size="8.5" fill="#647770" text-anchor="middle">QNX + Android</text>
+            <text x="78" y="94" font-size="8.5" fill="#647770" text-anchor="middle">聪明 · 可能死机</text>
+            <rect x="162" y="40" width="120" height="70" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1.4"/>
+            <text x="222" y="62" font-size="10" fill="#854f0b" text-anchor="middle">伴生 MCU</text>
+            <text x="222" y="78" font-size="8.5" fill="#647770" text-anchor="middle">AUTOSAR · ASIL-B</text>
+            <text x="222" y="94" font-size="8.5" fill="#647770" text-anchor="middle">可靠 · 确定性</text>
+            <g font-size="8.5" text-anchor="middle"><rect x="18" y="124" width="54" height="20" rx="5" fill="#f1efe8" stroke="#d5dfd5"/><text x="45" y="138" fill="#5f5e5a">仪表</text><rect x="80" y="124" width="54" height="20" rx="5" fill="#f1efe8" stroke="#d5dfd5"/><text x="107" y="138" fill="#5f5e5a">中控</text><rect x="142" y="124" width="54" height="20" rx="5" fill="#f1efe8" stroke="#d5dfd5"/><text x="169" y="138" fill="#5f5e5a">语音</text><rect x="204" y="124" width="78" height="20" rx="5" fill="#f1efe8" stroke="#d5dfd5"/><text x="243" y="138" fill="#5f5e5a">DMS/OMS</text></g>
+            <path d="M78 110 L78 122 M222 110 L222 122" stroke="#c9d5cc" stroke-width="1"/>
+            <rect x="18" y="158" width="264" height="34" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1.3"/>
+            <text x="150" y="172" font-size="10" fill="#993c1d" text-anchor="middle">安全闸门 · 独立于大模型的确定性校验</text>
+            <text x="150" y="186" font-size="8.5" fill="#993c1d" text-anchor="middle">座舱发请求 · MCU 执行 · 大模型无权驱动执行器</text>
+            <text x="150" y="210" font-size="9.5" fill="#647770" text-anchor="middle">座舱是机械四分法里没有对应物的纯 HMI 域</text>
+          </svg>
+          <span class="cat" data-edit="w46.cat" style="color:#185fa5;border:1px solid #b4d0e8;background:#e6f1fb">整车技术 · 智能座舱</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w46.meta">No.46 · Cockpit Architecture</div>
+          <h3 data-edit="w46.title">智能座舱 · 从双芯桥到一句话控车</h3>
+          <p class="lead" data-edit="w46.lead">整车技术分类里最特殊的一页：座舱在机械四分法里没有对应物，是纯 HMI 域。讲清 SoC+MCU 双芯桥为什么是安全底线，以及一句"有点冷"怎么穿过五层链路变成物理动作。</p>
+          <p class="story" data-edit="w46.story">先说定性：座舱是一组屏幕、麦克风和软件的集合，它讲安全的方式不是保护结构而是约束权限。硬件骨架是双芯桥——座舱 SoC 跑 QNX+Android、大算力秒级响应、可能死机；伴生 MCU 跑 AUTOSAR 实时系统、只做确定性控制、SoC 死机它照常工作。一芯多屏靠 Hypervisor 隔离，QNX 仪表侧 ASIL-D 认证。三条硬件路线并行：单 SoC（渗透率 63.2% 的主流形态）、双 SoC（领克 900 双 8295）、单芯片舱驾一体（8775P，10-15 万入门）。一句话控车的五层链路：麦克风阵列声源定位→前端降噪→唤醒断句→大模型 Function Calling 输出结构化请求→独立于大模型的确定性安全校验→MCU 转译执行。权限三级：转向/制动/驱动 AI 无权触碰，车灯/空调/车窗受行车状态约束（法规已禁止语音关闭灯具），导航/收音机自由调用。实验台按架构×屏幕×功能联动算力供需与 ECU 收拢，结论钉死：无论哪种架构，执行器永远只听 MCU 的。舱驾一体的代价如实写：安全等级错配（座舱 QM vs 智驾 ASIL-D）、物理资源共享、虚拟化开销——所以主流务实路线是紧耦合而非单芯融合。</p>
+          <div class="work-foot"><span class="seed" data-edit="w46.seed">源于 · "大模型再聪明，凭什么它能动车窗"的那次追问</span><span class="go">进入座舱页 →</span></div>
         </div>
       </a>
         </div>
@@ -2012,7 +2042,7 @@ var AegisOrder=(function(){
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38'],
-      veh:['w43','w44','w45'],
+      veh:['w43','w44','w45','w46'],
       fuel:['w40','w41','w42','w10','w11','w13','w14'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],

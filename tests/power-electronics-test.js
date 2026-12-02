@@ -59,8 +59,8 @@ ok(!!card&&card.getAttribute('data-cat')==='fuel','电控卡归入动力系统�
 ok(card&&card.textContent.includes('电控系统 · 从功率器件到转矩决策'),'卡片标题正确');
 ok(hd.querySelector('[data-f=fuel] i').textContent==='07','动力系统 chip 计数 07');
 ok(hd.querySelector('#cat-fuel .num').textContent.trim()==='07 ENTRY','动力系统分类带 07 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent==='45','全部目录计数 45');
-ok(hd.querySelectorAll('.catalog .work').length===45,'首页实际卡片 45 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelector('[data-f=all] i').textContent==='46','全部目录计数 46');
+ok(hd.querySelectorAll('.catalog .work').length===46,'首页实际卡片 46 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 const fuelBand=hd.getElementById('cat-fuel');
 const fuelCards=Array.from(fuelBand.nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
 ok(fuelCards.join(',')==='w40,w41,w42,w10,w11,w13,w14','动力系统聚拢顺序：电池→电控→热管理→电机→电机制造→内燃机→发动机产线（实际 '+fuelCards.join(',')+'）');

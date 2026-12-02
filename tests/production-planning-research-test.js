@@ -22,15 +22,15 @@ ok(d.querySelector('.hero .kick').textContent.includes('生产计划调研'),'ey
 ok(!/^\s*[A-Z]{4,}/.test(d.querySelector('.hero .kick').textContent.trim()),'首屏无英文 kick');
 
 const cards=[].slice.call(d.querySelectorAll('.vcard'));
-ok(cards.length===25,'片源卡 25 张，实际 '+cards.length);
+ok(cards.length===26,'片源卡 26 张，实际 '+cards.length);
 const counts={road:0,factory:0,plan:0};
 cards.forEach(c=>{const k=c.getAttribute('data-cat');if(k in counts)counts[k]++;});
-ok(counts.road===8&&counts.factory===9&&counts.plan===8,'三线数量为 8/9/8，实际 '+counts.road+'/'+counts.factory+'/'+counts.plan);
-ok(d.querySelectorAll('#sec-road .vcard').length===8&&d.querySelectorAll('#sec-factory .vcard').length===9&&d.querySelectorAll('#sec-plan .vcard').length===8,'章节内卡片数与筛选标签一致');
+ok(counts.road===8&&counts.factory===10&&counts.plan===8,'三线数量为 8/10/8，实际 '+counts.road+'/'+counts.factory+'/'+counts.plan);
+ok(d.querySelectorAll('#sec-road .vcard').length===8&&d.querySelectorAll('#sec-factory .vcard').length===10&&d.querySelectorAll('#sec-plan .vcard').length===8,'章节内卡片数与筛选标签一致');
 cards.forEach(c=>ok(c.querySelector('h3')&&c.querySelector('.why')&&c.querySelector('.pts'),'卡片写明片名、定位与看点：'+(c.querySelector('h3')||{}).textContent));
 
 const ext=[].slice.call(d.querySelectorAll('a[href^="http"]'));
-ok(ext.length>=25,'外链不少于 25 条，实际 '+ext.length);
+ok(ext.length>=26,'外链不少于 26 条，实际 '+ext.length);
 ok(ext.every(a=>a.getAttribute('target')==='_blank'&&/noopener/.test(a.getAttribute('rel')||'')),'所有外链均带 _blank 与 noopener');
 ok(d.querySelector('.vcard.dead')&&d.querySelector('.vcard.dead').textContent.includes('已下架'),'失效片源明确标注已下架');
 
@@ -83,7 +83,7 @@ console.log('== 筛选与总览跳转 ==');
 const chips=[].slice.call(d.querySelectorAll('.fchip'));
 ok(chips.length===4,'筛选条四档，实际 '+chips.length);
 chips[1].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-ok(d.querySelectorAll('.vcard.dim').length===17,'筛选城市道路后其余 17 张置灰，实际 '+d.querySelectorAll('.vcard.dim').length);
+ok(d.querySelectorAll('.vcard.dim').length===18,'筛选城市道路后其余 18 张置灰，实际 '+d.querySelectorAll('.vcard.dim').length);
 ok(d.querySelectorAll('.vcard[data-cat=road]:not(.dim)').length===8,'城市道路 8 张保持点亮');
 ok(d.getElementById('fcnt').textContent.includes('8'),'计数文案显示 8 条');
 chips[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
@@ -109,7 +109,7 @@ ok(supply[supply.length-1]===card,'新卡片位于供应链分类最后一位');
 ok(supply.length===12,'供应链卡片数 12，实际 '+supply.length);
 ok(hd.querySelector('[data-f=supply] i').textContent.trim()==='12','供应链 chip 计数 12');
 ok(hd.querySelector('#cat-supply .num').textContent.trim()==='12 ENTRY','供应链分类条 12 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent.trim()==='45','全部目录计数 45');
+ok(hd.querySelector('[data-f=all] i').textContent.trim()==='46','全部目录计数 46');
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(s=>s.trim()).pop()==="'w39'",'顺序引擎 supply 数组以 w39 收尾');
 ok(card&&card.querySelectorAll('[data-edit^="w39."]').length>=4,'w39 卡片含可编辑字段');

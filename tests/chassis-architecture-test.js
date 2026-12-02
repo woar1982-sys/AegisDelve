@@ -75,11 +75,11 @@ ok(d.getElementById('vmFind').textContent.includes('轮胎力圆'),'结论句强
 
 console.log('== 首页新卡片入口 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f="all"] i').textContent==='45','全部目录计数 45');
-ok(hd.querySelector('[data-f="veh"] i').textContent==='03','整车技术 chip 计数 03');
-ok(hd.querySelector('#cat-veh .num').textContent.trim()==='03 ENTRY','整车技术分类带 03 ENTRY');
+ok(hd.querySelector('[data-f="all"] i').textContent==='46','全部目录计数 46');
+ok(hd.querySelector('[data-f="veh"] i').textContent==='04','整车技术 chip 计数 04');
+ok(hd.querySelector('#cat-veh .num').textContent.trim()==='04 ENTRY','整车技术分类带 04 ENTRY');
 const cards=Array.from(hd.getElementById('cat-veh').nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
-ok(cards.join(',')==='w43,w44,w45','整车技术卡片顺序 w43→w44→w45，实际 '+cards.join(','));
+ok(cards.join(',')==='w43,w44,w45,w46','整车技术卡片顺序 w43→w46，实际 '+cards.join(','));
 const wc=hd.querySelector('[data-w="w44"]');
 ok(!!wc&&wc.getAttribute('href')==='/chassis-architecture/','w44 卡片指向底盘页');
 ok(!!wc.querySelector('[data-edit="w44.title"]'),'w44 卡片含内容编辑字段');

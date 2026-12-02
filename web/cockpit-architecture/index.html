@@ -1,0 +1,318 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>智能座舱 · 从双芯桥到一句话控车 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/cockpit-architecture/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:1060px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2,.cards.c3,.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber);font-weight:500}
+.tgl{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tgl button{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.tgl button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:15px;font-weight:500;color:var(--ink);text-align:right}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}.metric.big .mv{font-size:16px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.bcard .tag{font-size:10.5px;letter-spacing:.08em;color:var(--blue)}
+.bcard h4{font-size:14px;font-weight:500;margin:7px 0 6px;color:var(--ink)}
+.bcard p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#bridge">双芯桥</a><a href="#chain">控车链路</a><a href="#lab">实验台</a><a href="#iface">跨域接口</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">VEHICLE TECHNOLOGY / 05</div>
+<h1>智能座舱 · 从双芯桥到<em>一句话控车</em></h1>
+<p class="sub">这是整车技术分类里最特殊的一页：座舱在机械四分法里<b>没有对应物</b>——底盘、动力、车身都造得出实物，座舱造出来的是"人与车的对话界面"。这页只讲两件事：<b>SoC+MCU 双芯桥为什么是安全底线</b>，以及一句话控车的指令怎么穿过五层链路变成物理动作。</p>
+<p class="sub">先把结论放在最前面：<b>大模型再聪明，它也无权直接驱动任何一个执行器</b>——座舱发请求、车控域执行，中间横着一道不依赖大模型的确定性安全闸门。</p>
+<div class="tags"><span>SoC + MCU 双芯</span><span>Hypervisor · QNX ASIL-D</span><span>一芯多屏</span><span>舱驾一体</span><span>渗透率 63.2%</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 没有机械对应物的域</h2><span class="hint">座舱 / 智能座舱 / 座舱域控 / 舱驾一体</span></div>
+<p class="lead">全站其他页讲的都是"造得出实物"的总成——齿轮、电池包、制动卡钳。座舱不一样：它是一组屏幕、麦克风和软件的集合，是整车唯一的纯 HMI 域。这决定了它讲安全的方式也和别的域不同：不是保护结构，而是<b>约束权限</b>。</p>
+<div class="cards c2">
+<div class="card"><h3>座舱 <span class="en">Cockpit</span></h3><p>物理概念：驾驶员周围的操作与显示区域，从方向盘、仪表、中控屏到空调出风口。机械时代就有，不是电子产物。</p><div class="k">覆盖 <b>仪表 + 中控 + HVAC 控制</b></div></div>
+<div class="card"><h3>智能座舱 <span class="en">Intelligent Cockpit</span></h3><p>产品概念：把传统座舱的机械按键换成屏幕、语音与多模态交互。核心变化是交互媒介，不是结构。</p><div class="k">2026 年国内新车渗透率约 <b>63%</b></div></div>
+<div class="card"><h3>座舱域控 CDC <span class="en">Cockpit Domain Controller</span></h3><p>架构概念：把原来每屏一个 ECU 的分布式方案收拢成一颗高算力 SoC 的域集中方案，"一芯多屏"。是 E/E 架构演进在座舱内的落地。</p><div class="k">座舱域控市场 2026 预计 <b>527 亿元</b></div></div>
+<div class="card"><h3>舱驾一体 <span class="en">Cockpit-AD Fusion</span></h3><p>演进概念：座舱域与智驾域合并为一个计算节点。是"成本敏感场景的合并"，不是全场景的全面替代——真正量产的车型还不多。</p><div class="k">主战场 <b>10–15 万元入门车型</b></div></div>
+</div>
+<div class="panel"><h3>三条硬件路线并行 · 没有谁淘汰谁</h3>
+<p><b>单 SoC（出货量最大）：</b>一颗高通 8295 级芯片（5nm、30 TOPS AI）驱动中控、仪表、副驾屏与舱内感知，最多支持 10 块屏 + 16 路摄像头。2026 年 8 月国内座舱 SoC 装机中，8295 占约 20%，8155、778G 与其合计约 61%。</p>
+<p><b>双 SoC（旗舰定位）：</b>算力和通道数不够时叠两颗芯片，如领克 900 搭载双 8295。物理层面分担负载，单芯片异常还能保留基础座舱；代价是物料成本与板级复杂度，尚未下沉到主流价位。</p>
+<p><b>单芯片舱驾一体（跨界融合）：</b>高通 8775P 已量产并获 9 车型定点，一颗 SoC 同时跑座舱与辅助驾驶，替代两套域控。余凯测算融合可省约 50% 芯片空间、30% 器件成本，单车 BOM 降数千元。</p>
+</div>
+<div class="note warn"><b>芯片份额 ≠ 体验上限：</b>同一个 8295 平台，不同车型语音响应能差出几秒——有公开对比称某豪华车型多指令响应约 6.8 秒，而调校激进的车型可做到 0.23 秒唤醒。<b>座舱体验的上限在软件调校，芯片只是下限</b>。所以本页不按芯片型号分高下，只讲架构与安全边界。</div>
+</section>
+
+<section class="sec" id="bridge">
+<div class="sec-h"><span class="no">01</span><h2>双芯桥 · 座舱里的安全分工</h2><span class="hint">SoC 管聪明，MCU 管可靠</span></div>
+<p class="lead">座舱域控里其实住着两类芯片。理解了它们的分工，就理解了为什么语音指令不能直接控制车、为什么 SoC 死机不影响开车。</p>
+<div class="bridge">
+<div class="bcard"><div class="tag">SOC · 聪明但不可靠</div><h4>座舱 SoC · 大算力秒级响应</h4><p>跑 Linux / Android 这类通用系统，算力数十 TOPS，负责屏幕渲染、语音识别、大模型推理、应用生态。<b>特点是为复杂问题反应慢（秒级）且可能死机</b>——第三方应用内存泄漏、SDK 死循环、内核崩溃都可能发生。所以车控绝不放在它手上。</p></div>
+<div class="bcard"><div class="tag">MCU · 可靠但不聪明</div><h4>伴生 MCU · 小算力确定性控制</h4><p>跑 AUTOSAR 实时系统（很多连操作系统都没有），算力小、响应快、<b>只做确定性控制</b>：驱动电机、阀门、继电器。带 ECC 内存、双看门狗、故障收集单元（FCCU），普遍 ASIL-B 起步。<b>SoC 或系统死机，它照常工作</b>——这是"车还能开、仪表还在"的物理保证。</p></div>
+</div>
+<div class="flow"><svg viewBox="0 0 1080 170" role="img" aria-label="双芯桥架构：座舱SoC与伴生MCU分工，Hypervisor隔离仪表与娱乐，MCU对接车控执行器"><rect width="1080" height="170" fill="#ffffff"/>
+<text x="16" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">SOC + MCU BRIDGE / 双芯桥</text>
+<g font-size="11" text-anchor="middle">
+<rect x="16" y="40" width="230" height="112" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.4"/>
+<text x="131" y="62" fill="#185fa5" font-weight="500">座舱 SoC（QNX + Android）</text>
+<rect x="30" y="74" width="94" height="30" rx="6" fill="#faece7" stroke="#993c1d"/><text x="77" y="94" fill="#993c1d" font-size="10">QNX · 仪表</text>
+<rect x="138" y="74" width="94" height="30" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="185" y="94" fill="#5f5e5a" font-size="10">Android · 娱乐</text>
+<text x="131" y="126" fill="#647770" font-size="9.5">Hypervisor 虚拟化隔离</text>
+<text x="131" y="142" fill="#647770" font-size="9.5">QNX 侧已过 ASIL-D 认证</text>
+<rect x="296" y="58" width="120" height="76" rx="10" fill="#faeeda" stroke="#dfc491" stroke-width="1.4"/>
+<text x="356" y="86" fill="#854f0b" font-weight="500">伴生 MCU</text>
+<text x="356" y="104" fill="#854f0b" font-size="9.5">AUTOSAR / 裸机</text>
+<text x="356" y="120" fill="#854f0b" font-size="9.5">ASIL-B · 确定性</text>
+<g font-size="10" text-anchor="middle"><rect x="466" y="34" width="112" height="30" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="522" y="54" fill="#5f5e5a">车门 / 车窗</text><rect x="466" y="72" width="112" height="30" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="522" y="92" fill="#5f5e5a">空调 / 座椅</text><rect x="466" y="110" width="112" height="30" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="522" y="130" fill="#5f5e5a">后视镜 / 灯光</text></g>
+<g font-size="10" text-anchor="middle"><rect x="628" y="34" width="112" height="30" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="684" y="54" fill="#5f5e5a">10 块屏</text><rect x="628" y="72" width="112" height="30" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="684" y="92" fill="#5f5e5a">16 路摄像头</text><rect x="628" y="110" width="112" height="30" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="684" y="130" fill="#5f5e5a">语音 / HUD</text></g>
+<rect x="790" y="58" width="130" height="76" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.4"/>
+<text x="855" y="86" fill="#007d7b" font-weight="500">独立安全校验</text>
+<text x="855" y="104" fill="#007d7b" font-size="9.5">确定性规则引擎</text>
+<text x="855" y="120" fill="#007d7b" font-size="9.5">不依赖大模型</text>
+<rect x="950" y="58" width="114" height="76" rx="10" fill="#faece7" stroke="#e6c9be" stroke-width="1.4"/>
+<text x="1007" y="86" fill="#993c1d" font-weight="500">执行器</text>
+<text x="1007" y="104" fill="#993c1d" font-size="9.5">电机 / 阀门</text>
+<text x="1007" y="120" fill="#993c1d" font-size="9.5">继电器</text></g>
+<g stroke="#88938a" stroke-width="1.2" fill="none"><path d="M246 96 L294 96"/><path d="M416 96 L464 96"/><path d="M246 120 C272 150 560 150 626 130" stroke-dasharray="4 3"/><path d="M740 96 L788 96"/><path d="M920 96 L948 96"/></g>
+<g font-size="9.5" fill="#88938a"><text x="262" y="88">请求</text><text x="748" y="88">校验后放行</text><text x="922" y="88">驱动</text><text x="390" y="160">SPI / CAN-FD / 以太网</text></g>
+<text x="16" y="164" font-size="10" fill="#88938a">屏幕与感知接 SoC；执行器永远只听 MCU 的。SoC 想动执行器，必须经 MCU 转译——这就是双芯桥的安全本质。</text></svg><div class="cap">双芯桥架构 · SoC 与 MCU 的分工与物理隔离</div></div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>对照维度</th><th>座舱 SoC</th><th>伴生 MCU</th></tr></thead>
+<tbody>
+<tr><td>操作系统</td><td>QNX / Android / Linux（可多系统共存）</td><td>AUTOSAR 实时系统，甚至裸机</td></tr>
+<tr><td>算力与响应</td><td>数十 TOPS，复杂问题秒级响应</td><td>算力小，毫秒级确定性响应</td></tr>
+<tr><td>管什么</td><td>屏幕渲染、语音、大模型、应用生态、DMS/OMS</td><td>车门车窗、空调、座椅、灯光、电源管理</td></tr>
+<tr><td>失效后果</td><td>黑屏、语音失灵——车照常开</td><td>影响车控功能——所以冗余与诊断做到 ASIL-B 以上</td></tr>
+<tr><td>功能安全</td><td>仪表虚拟机侧可达 ASIL-D（QNX Hypervisor 认证）</td><td>ECC 内存 / 双看门狗 / FCCU 故障收集</td></tr>
+<tr class="trend"><td>一句话</td><td colspan="3"><b>SoC 负责"聪明"，MCU 负责"活着"。</b>执行器的控制权只在 MCU 手里，SoC 的任何指令都要经它转译与校验。</td></tr>
+</tbody></table></div>
+<div class="note"><b>一芯多屏的隔离层：</b>单 SoC 上仪表（安全）与娱乐（不安全）共存，靠 Hypervisor 划分虚拟机——QNX 承载仪表、Android 承载娱乐，共享内存完成低延迟数据交换。这不是纯软件把戏：QNX Hypervisor 的隔离层本身通过了 ISO 26262 ASIL-D 认证，是"仪表不许死机"的行业常规解法。</div>
+</section>
+
+<section class="sec" id="chain">
+<div class="sec-h"><span class="no">02</span><h2>一句话控车 · 五层链路与权限边界</h2><span class="hint">"有点冷"怎么变成空调、座椅、车窗的联动</span></div>
+<p class="lead">一句"有点冷"让空调升温、座椅加热、车窗升起——这句话穿过五层结构才变成物理动作。<b>重点不是语音算法多先进，而是权限被切成了三级</b>。</p>
+<div class="cards c2">
+<div class="card"><h3>五层链路 <span class="en">From sound to actuator</span></h3><p><b>① 声源定位：</b>车内 4–6 麦克风用时间差定位说话人，"打开车窗"只动主驾那扇。<b>② 前端处理：</b>从混响、音乐、风噪里捞出干净人声。<b>③ 唤醒与断句：</b>轻量神经网络常驻，控制误唤醒。<b>④ 识别与意图：</b>端云协同识别文字，大模型理解模糊语义（"有点冷"≠字面寒冷），并用 Function Calling 输出结构化调用请求。<b>⑤ 独立安全校验后执行：</b>确定性规则引擎校验车辆状态，放行后由车控框架翻译成 MCU 的电信号。</p><div class="k">免唤醒语音渗透率一年 <b>26% → 48%</b></div></div>
+<div class="card"><h3>大模型的角色 <span class="en">Think, not act</span></h3><p>大模型带来质变：模糊语义理解、多轮指代消解（"顺便找个咖啡店"知道是充电桩附近）、任务分解（把"有点冷"实时推理成一串动作，而非预设场景）。<b>但它只负责"想"</b>——车厂把车控能力封装成带名称与参数的函数，大模型输出的是调用请求，不是控制信号。</p><div class="k">机制：<b>Function Calling</b> 把想与做分开</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>权限级别</th><th>覆盖对象</th><th>AI 能做什么</th><th>约束条件</th></tr></thead>
+<tbody>
+<tr><td>高危 · 无权触碰</td><td>转向机、制动、驱动系统</td><td>只能建议，必须驾驶员手动确认</td><td>大模型无直接调用权限</td></tr>
+<tr><td>中危 · 受约束执行</td><td>车灯、空调、座椅、车窗</td><td>可根据指令自主执行</td><td>受行车状态约束；法规已禁止语音关闭灯具</td></tr>
+<tr><td>低危 · 自由调用</td><td>导航、收音机、氛围灯</td><td>AI 可自由调用</td><td>仍需过安全校验（如行驶中禁开后备箱）</td></tr>
+<tr class="trend"><td>不变量</td><td colspan="3"><b>无论哪一级，指令到达执行层之前都要过一道独立于大模型的确定性安全校验</b>——车辆状态约束（车速 120 km/h 时"打开后备箱"会被拦截）、参数合法性、动作合理性。法规渊源：某车型夜间因语音指令关闭外部照明导致事故后，照明安装标准明确禁止语音/手势关闭灯具。</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>这条边界为什么值得单独一节：</b>和智驾页的"底盘是唯一物理出口"呼应——<b>座舱侧的等价命题是"MCU 是执行器的唯一入口"</b>。大模型可以规划十个动作，没有 MCU 的转译与闸门，一个动作也落不了地。软件定义汽车定义的是体验，安全边界始终是硬件分层。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">03</span><h2>互动实验台 · 座舱架构选型联动</h2><span class="hint">屏幕 × 功能 × 架构 → 算力 / ECU 数 / 降级能力 / 权限边界</span></div>
+<p class="lead">选架构、拖屏幕数、勾功能，看算力够不够、ECU 收拢了多少、仪表在故障时保不保得住。<b>最后一行不变：无论哪种架构，车控指令都走 MCU 安全闸门</b>。</p>
+<div class="lab">
+<div class="lab-h"><h3>从分布式到舱驾一体：一座舱的架构账</h3><span class="bd">模型：渲染算力按屏计 + 功能固定开销 vs 架构算力供给</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>座舱架构</label><div class="seg" id="arSeg"><button data-a="dist">分布式 ECU</button><button data-a="s8155" class="on">单 SoC · 8155 级</button><button data-a="s8295">单 SoC · 8295 级</button><button data-a="dual">双 SoC</button><button data-a="fus">舱驾一体单芯</button></div></div>
+<div class="grp"><label>屏幕数量 <span class="rv" id="scrVal">4 块</span></label><input type="range" id="rngScr" min="1" max="10" step="1" value="4"></div>
+<div class="grp"><label>功能配置</label><div class="tgl" id="featTgl"><button data-f="dms" class="on">DMS/OMS 舱内感知</button><button data-f="llm">端侧大模型</button><button data-f="d3">3D HMI 渲染</button></div></div>
+<div class="grp"><label>快捷对比</label><div class="qbtns" id="cpQuick"><button data-a="dist" data-s="4" data-f="">传统分布式四屏</button><button data-a="s8155" data-s="4" data-f="dms,d3">主流单 SoC</button><button data-a="s8295" data-s="8" data-f="dms,llm,d3">8295 满配</button><button data-a="fus" data-s="6" data-f="dms,llm">舱驾一体入门</button></div></div>
+</div>
+<div class="lab-vis"><div id="cpSvg"></div><div class="cap">算力供需 + ECU 收拢对比 · 深色为当前架构</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">所需算力</span><span class="mv" id="oNeed">—<small>TOPS</small></span></div>
+<div class="metric"><span class="mn">架构算力供给</span><span class="mv" id="oHave">—<small>TOPS</small></span></div>
+<div class="metric"><span class="mn">座舱 ECU 数量</span><span class="mv" id="oEcu">—<small>个</small></span></div>
+<div class="metric hi"><span class="mn">故障降级能力</span><span class="mv" id="oDegr" style="font-size:12.5px">—</span></div>
+<div class="metric hi"><span class="mn">仪表安全隔离</span><span class="mv" id="oIso" style="font-size:12.5px">—</span></div>
+<div class="metric big"><span class="mn">车控执行通道</span><span class="mv" id="oGate" style="font-size:12.5px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="cpFind">—</div>
+<div class="src">模型说明：渲染算力按每屏 2 TOPS 计（含仪表虚拟化开销），DMS/OMS 双光路感知约 6 TOPS，端侧大模型推理 15–30 TOPS 取中值 20，3D HMI 引擎约 8 TOPS；架构算力供给取公开口径量级（8155 级约 8–10 TOPS AI、8295 约 30 TOPS、双 SoC 约 60、舱驾一体 8775P 级 100+ 且含智驾份额）；分布式方案每屏自带小芯片、不计入统一算力池。ECU 数：分布式＝屏数 + 独立功能盒，域控方案收拢为 1 个 CDC + 1 个伴生 MCU。<b>本台只算算力与结构账</b>：真实选型还要看生态成熟度、供货、成本与功能安全验证能力。芯片型号为代际代表而非推荐。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">04</span><h2>跨域接口与资料口径</h2><span class="hint">舱驾一体的代价 / 本页不写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>舱驾一体：省下的钱和躲不掉的坑</h3>
+<p><b>算得过账：</b>控制器合一省一颗芯片、一套内存、一套散热和部分线束，数据在同一内存池交换（语音连续指令、导航与规划、疲劳监测触发智驾接管可以协同闭环）。</p>
+<p><b>但安全等级错配是根本矛盾：</b>座舱通常 QM/ASIL-B，智驾要 ASIL-D。Hypervisor 只能做软件隔离，<b>CPU 核心、内存带宽、显示控制器这些物理资源仍然共享</b>——座舱侧一个第三方应用死循环，就可能通过资源争抢"偷走"分配给安全虚拟机的 CPU 周期，在高速场景下这种延迟可能是致命的。</p>
+<p><b>还有三笔隐性成本：</b>虚拟化本身吃掉一块算力与授权费；OTA 节奏互相掣肘（座舱每月想改 UI，智驾每次更新都要全链路回归）；散热集中与单点故障。所以主流务实路线是"座舱域控 + 智驾域控经以太网紧耦合"，等验证能力成熟再上单芯融合——10–15 万元入门车型先落地，正是"成本敏感场景的合并"。</p>
+</div>
+<div class="panel"><h3>与相邻专题的边界 · 数据口径</h3>
+<ul class="srclist">
+<li>双芯结构与语音控车链路：<a href="https://finance.sina.com.cn/jjxw/2026-11-06/doc-inixuuqw8796808.shtml" target="_blank" rel="noopener noreferrer">中国质量新闻网 · 一句话就能控制车内设备是如何实现的</a>（五层链路、Function Calling、权限三级与灯具禁令）</li>
+<li>座舱域控与芯片格局：<a href="https://www.bitauto.com/article/1003113467239" target="_blank" rel="noopener noreferrer">易车 · 座舱芯片是什么水准</a>（份额、8295 体验差异、国产厂商数据）；行业研究报告汇总的三条硬件路线与舱驾融合成本口径（机构统计边界存在差异）</li>
+<li>舱驾融合的代价：<a href="https://www.cqn.com.cn/auto/content/2026-11/24/content_9182256.htm" target="_blank" rel="noopener noreferrer">中国质量新闻网 · 舱驾融合是趋势还是噱头</a>（安全等级错配、虚拟化开销、OTA 掣肘）</li>
+<li>伴生 MCU：<a href="https://m.eefocus.com/article/2061377.html" target="_blank" rel="noopener noreferrer">与非网 · 伴生 MCU：软件定义汽车时代的隐形控制底座</a>（座舱 TRAVEO T2G ASIL-B / 智驾 AURIX ASIL-D）</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>渗透率、份额、算力与响应数据来自公开报道与行业研究，统计边界（前装标配/全车型、峰值/有效算力）差异较大。本页为教学梳理，不构成选购或投资建议。</div>
+<div class="note warn"><b>口径分歧说明：</b>"舱驾一体"各家叫法不一（舱驾融合/舱泊一体/中央计算+区域控制），本页统一用"舱驾一体"指代座舱与智驾合并计算节点的形态；语音响应时长对比来自媒体实测，受测试环境与固件版本影响，仅作量级参考。</div></div>
+</div>
+<div class="note"><b>本页不写：</b>UI/UX 设计、具体车型的屏幕供应商、大模型的网络结构与训练方法。E/E 骨架怎么组织座舱域见<a href="/vehicle-tech-overview/">整车技术总览页</a>；智驾与底盘的执行边界见<a href="/chassis-architecture/#iface">底盘页</a>与<a href="/autonomous-driving/">自动驾驶页</a>；车企座舱方案差异见<a href="/auto-architecture-overview/">车企架构总览</a>。</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+/* 架构算力供给与 ECU 结构：公开口径量级，芯片型号为代际代表 */
+var AR={
+ dist:{name:'分布式 ECU',have:0,ecuF:function(n){return n+2},degr:'各屏独立 · 单屏故障不连坐',iso:'仪表自带芯片 · 无统一隔离',gate:'每个功能盒各自为政'},
+ s8155:{name:'单 SoC · 8155 级',have:9,ecuF:function(){return 2},degr:'SoC 故障则全舱黑屏 · MCU 侧车控仍在',iso:'Hypervisor 隔离 · QNX 仪表侧 ASIL-D',gate:'MCU 安全闸门 · 统一转译'},
+ s8295:{name:'单 SoC · 8295 级',have:30,ecuF:function(){return 2},degr:'SoC 故障则全舱黑屏 · MCU 侧车控仍在',iso:'Hypervisor 隔离 · QNX 仪表侧 ASIL-D',gate:'MCU 安全闸门 · 统一转译'},
+ dual:{name:'双 SoC',have:60,ecuF:function(){return 3},degr:'单芯异常保留基础座舱 · 冗余最好',iso:'双芯分担 · 仪表可独占一颗',gate:'MCU 安全闸门 · 统一转译'},
+ fus:{name:'舱驾一体单芯',have:100,ecuF:function(){return 2},degr:'座舱与智驾同芯 · 隔离靠安全岛',iso:'资源池共享 · 物理隔离最弱',gate:'MCU 安全闸门 · 统一转译'}
+};
+var ar='s8155',scr=4,feat={dms:true,llm:false,d3:false};
+function calc(){
+ var A=AR[ar];
+ var need=scr*2+(feat.dms?6:0)+(feat.llm?20:0)+(feat.d3?8:0);
+ var ecu=A.ecuF(scr);
+ $('scrVal').textContent=scr+' 块';
+ $('oNeed').innerHTML=need+'<small>TOPS</small>';
+ $('oHave').innerHTML=ar==='dist'?'—<small>每屏自带</small>':A.have+'<small>TOPS</small>';
+ $('oEcu').innerHTML=ecu+'<small>个</small>';
+ $('oDegr').textContent=A.degr;
+ $('oIso').textContent=A.iso;
+ $('oGate').textContent=A.gate;
+ var pass=ar==='dist'?'（分布式不计入统一算力池）':(A.have>=need?'算力裕度 '+(Math.round(A.have/need*100)/100)+'×，架构可承载':'<b>算力不足</b>，超出 '+A.have+' TOPS 供给 '+ (need-A.have) +' TOPS——需升级架构或砍配置');
+ $('cpFind').innerHTML='<b>读这组数：</b>'+A.name+'驱动 '+scr+' 块屏'+(feat.dms?' + 舱内双光路感知':'')+(feat.llm?' + 端侧大模型':'')+(feat.d3?' + 3D HMI':'')+'，需要约 <b>'+need+' TOPS</b>'+pass+'。座舱 ECU 从分布式约 '+(scr+2)+' 个收拢到 <b>'+ecu+' 个</b>。'
+ +'<b>不变的三条：</b>① 仪表安全靠 QNX 侧虚拟机而非屏幕数量；② 舱驾一体省了钱但物理隔离最弱，安全等级错配是根本矛盾；③ <b>无论哪种架构，车控指令都要过独立于大模型的安全校验、由 MCU 转译执行</b>——大模型无权直接驱动任何执行器。';
+ drawCp();
+}
+function drawCp(){
+ var A=AR[ar];
+ var featKeys=[['dms','DMS/OMS'],['llm','大模型'],['d3','3D HMI']];
+ var s='<svg viewBox="0 0 620 286" role="img" aria-label="'+A.name+'算力供需与ECU收拢对比">';
+ s+='<rect width="620" height="286" fill="#ffffff"/>';
+ s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">COMPUTE &amp; CONSOLIDATION · '+A.name+'</text>';
+ /* 算力条 */
+ var need=scr*2+(feat.dms?6:0)+(feat.llm?20:0)+(feat.d3?8:0);
+ var W=400,x0=150,mx=120;
+ s+='<text x="14" y="50" font-size="10.5" fill="#647770">需求 '+need+'T</text>';
+ s+='<rect x="'+x0+'" y="38" width="'+Math.min(W,W*need/mx).toFixed(1)+'" height="18" rx="4" fill="#854f0b" opacity="0.8"/>';
+ s+='<text x="14" y="80" font-size="10.5" fill="#647770">'+(ar==='dist'?'无统一池':A.have+'T')+'</text>';
+ s+='<rect x="'+x0+'" y="68" width="'+(ar==='dist'?W:Math.min(W,W*A.have/mx)).toFixed(1)+'" height="18" rx="4" fill="#007d7b"/>';
+ /* 需求构成 */
+ s+='<text x="14" y="122" font-size="10.5" fill="#88938a" letter-spacing="1">DEMAND BREAKDOWN</text>';
+ var items=[['屏幕渲染 '+scr+'×2',scr*2,'#185fa5']];
+ if(feat.dms)items.push(['舱内感知',6,'#007d7b']);
+ if(feat.llm)items.push(['端侧大模型',20,'#993c1d']);
+ if(feat.d3)items.push(['3D HMI',8,'#854f0b']);
+ var y=136,tot=0;
+ for(var i=0;i<items.length;i++){
+  var w=items[i][1];tot+=w;
+  s+='<rect x="14" y="'+y+'" width="'+Math.max(8,W*w/mx).toFixed(1)+'" height="14" rx="3" fill="'+items[i][2]+'"/>';
+  s+='<text x="'+(14+Math.max(8,W*w/mx)+6).toFixed(1)+'" y="'+(y+12)+'" font-size="10" fill="#647770">'+items[i][0]+' · '+w+'T</text>';
+  y+=24;
+ }
+ /* ECU 收拢 */
+ s+='<text x="14" y="'+(y+22)+'" font-size="10.5" fill="#88938a" letter-spacing="1">ECU CONSOLIDATION</text>';
+ s+='<text x="14" y="'+(y+44)+'" font-size="10.5" fill="#647770">分布式</text>';
+ s+='<rect x="90" y="'+(y+32)+'" width="'+Math.min(200,(scr+2)*13).toFixed(0)+'" height="16" rx="4" fill="#f1efe8"/>';
+ s+='<text x="'+(94+Math.min(200,(scr+2)*13)).toFixed(0)+'" y="'+(y+45)+'" font-size="10" fill="#88938a">'+(scr+2)+' 个</text>';
+ s+='<text x="14" y="'+(y+70)+'" font-size="10.5" fill="#647770">当前</text>';
+ s+='<rect x="90" y="'+(y+58)+'" width="'+Math.min(200,A.ecuF(scr)*13).toFixed(0)+'" height="16" rx="4" fill="#007d7b"/>';
+ s+='<text x="'+(94+Math.min(200,A.ecuF(scr)*13)).toFixed(0)+'" y="'+(y+71)+'" font-size="10" fill="#007d7b">'+A.ecuF(scr)+' 个（CDC + 伴生 MCU）</text>';
+ s+='<text x="14" y="278" font-size="9.5" fill="#88938a">算力满量程 120 TOPS · 执行器永远只听 MCU 的</text>';
+ s+='</svg>';
+ $('cpSvg').innerHTML=s;
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){fn(this);});}}
+bind('arSeg','data-a',function(b){ar=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#arSeg button'),function(x){x.classList.toggle('on',x===b);});calc();});
+$('rngScr').addEventListener('input',function(){scr=+this.value;calc();});
+bind('featTgl','data-f',function(b){var f=b.getAttribute('data-f');feat[f]=!feat[f];b.classList.toggle('on',feat[f]);calc();});
+var qs=document.querySelectorAll('#cpQuick button');for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+ ar=this.getAttribute('data-a');scr=+this.getAttribute('data-s');
+ var fl=(this.getAttribute('data-f')||'').split(',');
+ feat={dms:fl.indexOf('dms')>=0,llm:fl.indexOf('llm')>=0,d3:fl.indexOf('d3')>=0};
+ Array.prototype.forEach.call(document.querySelectorAll('#arSeg button'),function(x){x.classList.toggle('on',x.getAttribute('data-a')===ar);});
+ $('rngScr').value=scr;
+ Array.prototype.forEach.call(document.querySelectorAll('#featTgl button'),function(x){x.classList.toggle('on',feat[x.getAttribute('data-f')]);});
+ calc();});}
+calc();
+})();
+</script>
+</body></html>
