@@ -2043,7 +2043,19 @@ var AegisOrder=(function(){
       if(!d.cards.hasOwnProperty(k))continue;
       var src=(o&&o.cards&&Array.isArray(o.cards[k]))?o.cards[k]:[],s2={},lst=[],j,id;
       for(j=0;j<src.length;j++){id=src[j];if(d.cards[k].indexOf(id)>=0&&!s2[id]){s2[id]=1;lst.push(id);}}
-      for(j=0;j<d.cards[k].length;j++){if(!s2[d.cards[k][j]]){s2[d.cards[k][j]]=1;lst.push(d.cards[k][j]);}}
+      /* 新增卡片按默认相对位置插入（与分类容错一致）：优先紧跟默认前一项，不再一律追加到末尾，
+         否则旧本地排序会把后加入的卡片挤到尾部、旧卡片卡在中间 */
+      var def=d.cards[k],m,n;
+      for(m=0;m<def.length;m++){
+        id=def[m];
+        if(s2[id])continue;
+        var pos=-1;
+        for(n=m-1;n>=0;n--){if(s2[def[n]]){pos=lst.indexOf(def[n])+1;break;}}
+        if(pos<0){for(n=m+1;n<def.length;n++){if(s2[def[n]]){pos=lst.indexOf(def[n]);break;}}}
+        if(pos<0)pos=lst.length;
+        lst.splice(pos,0,id);
+        s2[id]=1;
+      }
       out.cards[k]=lst;
     }
     return out;
