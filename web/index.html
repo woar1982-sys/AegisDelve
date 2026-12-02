@@ -347,10 +347,10 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>44</i></span>
+<span class="chip on" data-f="all">全部目录 <i>45</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>07</i></span>
-<span class="chip" data-f="veh">整车技术 <i>02</i></span>
+<span class="chip" data-f="veh">整车技术 <i>03</i></span>
 <span class="chip" data-f="fuel">动力系统 <i>07</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
@@ -610,7 +610,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">02 ENTRY</span></div>
+        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">03 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="veh" href="/vehicle-tech-overview/" data-w="w43">
         <div class="work-cover" style="background:#f0f7f4">
@@ -668,6 +668,36 @@
           <p class="lead" data-edit="w44.lead">底盘是智驾域唯一的物理出口。从 EHB 到 EMB、从 EPS 到 SBW，看机械连接怎么被电信号替代，2026 两项强制国标如何重新划定机械备份的边界。</p>
           <p class="story" data-edit="w44.story">先分清机械底盘、线控底盘、智能底盘、底盘域控四个词的边界——线控讲的是连接方式，智能讲的是能力上限，域控是协调中枢而非执行器。沿 EHB Two-box→One-box→BWA+ESP→EMB 的制动主线，看响应时间从 250 ms 压到 90 ms，以及 2026 年 GB 21670—2025（制动，1 月实施）与 GB 17675—2025（转向，7 月实施）如何为全干式 EMB 与无机械连接 SBW 发证。四大板块拆开：线控制动的三环串级控制、线控转向的四重冗余（ET9 失去转向概率 4.5 FIT）、线控悬架的空悬与 CDC、底盘域控的"大脑—小脑—脊髓"三层架构。两个互动台：制动方案切换看响应/制动距离/机械备份/冗余通道如何变，域控调度看一条轨迹请求怎样被翻译成 X-Y-Z 三轴动作。收尾讲清智驾与底盘的双向接口——下发轨迹、回传能力边界，而轮胎力圆永远是软件不能突破的物理约束。</p>
           <div class="work-foot"><span class="seed" data-edit="w44.seed">源于 · "线控底盘不就是把机械连接换成电信号吗"的追问</span><span class="go">进入底盘页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="veh" href="/autonomous-driving/" data-w="w45">
+        <div class="work-cover" style="background:#f7faf6">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="自动驾驶链路示意：感知、决策、执行三层与责任边界">
+            <rect width="300" height="220" fill="#f7faf6"/>
+            <text x="16" y="24" font-size="9.5" fill="#185fa5" letter-spacing="1">AD · PERCEPTION → DECISION → EXECUTION</text>
+            <g stroke="#c9d9cc" stroke-width="1" fill="none"><path d="M40 46 L140 46"/><path d="M160 46 L260 46"/><path d="M40 104 L260 104"/><path d="M40 162 L260 162"/></g>
+            <g fill="#e6f1fb" stroke="#185fa5" stroke-width="1.1"><rect x="16" y="34" width="24" height="24" rx="5"/><rect x="46" y="34" width="24" height="24" rx="5"/><rect x="76" y="34" width="24" height="24" rx="5"/></g>
+            <g fill="#185fa5" font-size="8" text-anchor="middle"><text x="28" y="50">CAM</text><text x="58" y="50">RAD</text><text x="88" y="50">LID</text></g>
+            <rect x="140" y="32" width="120" height="28" rx="6" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>
+            <text x="200" y="50" font-size="9.5" fill="#007d7b" text-anchor="middle">环境模型</text>
+            <rect x="40" y="86" width="100" height="36" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.2"/>
+            <text x="90" y="101" font-size="9.5" fill="#854f0b" text-anchor="middle">决策 · 规划轨迹</text>
+            <text x="90" y="115" font-size="8" fill="#854f0b" text-anchor="middle">端到端 / VLA</text>
+            <rect x="160" y="86" width="100" height="36" rx="6" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1.2"/>
+            <text x="210" y="101" font-size="9.5" fill="#5f5e5a" text-anchor="middle">底盘 VMC</text>
+            <text x="210" y="115" font-size="8" fill="#5f5e5a" text-anchor="middle">X-Y-Z 执行</text>
+            <rect x="40" y="144" width="220" height="36" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1.2"/>
+            <text x="150" y="159" font-size="10" fill="#993c1d" text-anchor="middle">责任边界 · L2 是人，L3 激活时是系统</text>
+            <text x="150" y="173" font-size="8.5" fill="#993c1d" text-anchor="middle">轮胎力圆 · 软件不能突破</text>
+          </svg>
+          <span class="cat" data-edit="w45.cat" style="color:#185fa5;border:1px solid #b4d0e8;background:#e6f1fb">整车技术 · 自动驾驶</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w45.meta">No.45 · Autonomous Driving</div>
+          <h3 data-edit="w45.title">自动驾驶 · 从感知决策到责任边界</h3>
+          <p class="lead" data-edit="w45.lead">不写算法教程。守着整车视角看三件事：感知与决策怎样和整车耦合、安全三件套各管哪一层、出了事谁负责——把"智驾"从营销词拉回分级与责任的地面上。</p>
+          <p class="story" data-edit="w45.story">先分清 ADAS、L2+、NOA、FSD 这些名字与 GB/T 40429—2021 的 L0–L5 根本不对齐：2026 年量产车上所有宣称"全场景"的方案，法律定性仍是 L2，驾驶主体是人。三层链路各画一张图——感知把物理世界变成结构化环境模型、决策输出规划轨迹、执行由底盘域控翻译成 X-Y-Z 三轴动作，落点是"底盘是唯一物理出口"。安全三件套按"系统不坏 / 系统够用 / 系统不被攻破"拆开：ISO 26262 管硬件随机失效（ASIL-D）、SOTIF 21448 管无失效的功能不足、ISO 21434 管恶意攻击，三者是全生命周期投入而非一次性认证。数据闭环讲影子模式与场景库，Robotaxi 讲清"单车盈利转正不等于公司盈利"——2026 年二季度小马与文远仍分别亏损 3.08 亿、4.01 亿。互动台按感知方案×算力×目标等级联动，判定硬件门槛与责任主体，并明说硬件达标不等于可以上市：大量"L2.9"硬件已超 L3 门槛却仍按 L2 管理。另有 2026 三次法律推进：GB 44721—2026 首部 L3/L4 强制国标、首批 L3 准入与道交法修订草案的自动驾驶专章。</p>
+          <div class="work-foot"><span class="seed" data-edit="w45.seed">源于 · "能开和能负责，是两件事"的那次追问</span><span class="go">进入智驾页 →</span></div>
         </div>
       </a>
         </div>
@@ -1982,7 +2012,7 @@ var AegisOrder=(function(){
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38'],
-      veh:['w43','w44'],
+      veh:['w43','w44','w45'],
       fuel:['w40','w41','w42','w10','w11','w13','w14'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],

@@ -1,0 +1,380 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>自动驾驶 · 从感知决策到责任边界 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/autonomous-driving/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:1060px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.subhalf{font-size:15px;font-weight:500;margin:22px 0 0;color:var(--amber);padding-left:10px;border-left:3px solid var(--amber)}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2,.cards.c3,.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink);text-align:right}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}.metric.big .mv{font-size:17px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.lvl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.lvl-step{padding:13px 12px;border-right:1px solid var(--line);position:relative}
+.lvl-step:last-child{border-right:none}
+.lvl-step .g{font:10px/1 ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.06em}
+.lvl-step .st{font-size:13px;font-weight:500;margin:6px 0 5px}
+.lvl-step .en{font-size:10px;color:var(--dim);letter-spacing:.03em;margin-bottom:7px}
+.lvl-step p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+.lvl-step.d1{background:#f7faf6}.lvl-step.d2{background:#f5f8f3}.lvl-step.d3{background:#f0f6ef}.lvl-step.d4{background:var(--amberbg)}
+.lvl-step .badge{position:absolute;top:0;left:0;right:0;height:3px;background:var(--line)}
+.lvl-step.d2 .badge{background:#a8cbb4}.lvl-step.d3 .badge{background:#d8b877}.lvl-step.d4 .badge{background:var(--amber)}
+.pyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.mcard .tag{font-size:10.5px;letter-spacing:.08em;color:var(--amber)}
+.mcard h4{font-size:14px;font-weight:500;margin:7px 0 6px;color:var(--ink)}
+.mcard p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#chain">三层链路</a><a href="#safety">安全三件套</a><a href="#data">数据闭环</a><a href="#lab">联动实验台</a><a href="#iface">跨域接口</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">VEHICLE TECHNOLOGY / 04</div>
+<h1>自动驾驶 · 从感知决策到<em>责任边界</em></h1>
+<p class="sub">这页不写算法教程。守着整车视角问三个问题：<b>感知和决策怎样跟整车耦合</b>、<b>安全标准各管哪一层</b>、<b>出了事谁负责</b>。端到端和大模型只讲它在链路里的位置，不讲数学。</p>
+<p class="sub">先把一句话钉在最前面：截至 2026 年，<b>量产车上所有宣称"全场景"的智驾，法律定性都还是 L2 组合驾驶辅助，驾驶主体是人</b>。L3 的分水岭不是多了几颗雷达，而是系统激活时责任转移给了车企。</p>
+<div class="tags"><span>GB/T 40429—2021</span><span>GB 44721—2026</span><span>ISO 26262 · ASIL-D</span><span>SOTIF 21448</span><span>ISO/SAE 21434</span><span>感知 → 决策 → 执行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 别把"智驾"当成一个级别</h2><span class="hint">七个营销词 vs 一条国标分级</span></div>
+<p class="lead">行业里同时跑着两套语言：一套是国标 L0–L5 的技术分级，一套是市场创造的功能名词。它们不对齐，而混乱往往就发生在不对齐的地方。</p>
+<div class="lvl">
+<div class="lvl-step d1"><div class="g">L0</div><div class="st">应急辅助</div><div class="en">AEB / LDW</div><p>只做瞬时介入，不持续控制车辆。</p><span class="badge"></span></div>
+<div class="lvl-step d1"><div class="g">L1</div><div class="st">部分辅助</div><div class="en">ACC / LKA</div><p>横向或纵向，单维度持续控制。</p><span class="badge"></span></div>
+<div class="lvl-step d2"><div class="g">L2</div><div class="st">组合辅助</div><div class="en">NOA / 自动泊车</div><p>横纵同时控制，<b>人全程监控并担责</b>。</p><span class="badge"></span></div>
+<div class="lvl-step d3"><div class="g">L3</div><div class="st">有条件自动</div><div class="en">限定 ODD</div><p>激活后可脱手脱眼，系统请求接管。</p><span class="badge"></span></div>
+<div class="lvl-step d3"><div class="g">L4</div><div class="st">高度自动</div><div class="en">限定区域</div><p>区域内无需接管，超出即最小风险停车。</p><span class="badge"></span></div>
+<div class="lvl-step d4"><div class="g">L5</div><div class="st">完全自动</div><div class="en">全道路环境</div><p>当前无量产。任何路况、无需人类干预。</p><span class="badge"></span></div>
+</div>
+<div class="note"><b>市场背景：</b>工信部在 2026 世界智能网联汽车大会披露，2026 年以来新车 L2 级组合驾驶辅助渗透率已达 <b>70.5%</b>，城市领航辅助渗透率 <b>34.2%</b>；累计开放测试道路 5.7 万公里、测试里程突破 2.2 亿公里，首批 L3 车型已在特定区域上路试点。<b>渗透率越高，分级与责任的边界越不能模糊</b>。</div>
+<div class="note"><b>国标锚点：</b>GB/T 40429—2021《汽车驾驶自动化分级》把驾驶自动化分 L0–L5 六级。L0–L2 驾驶操作以人为主，L3–L4 是限定条件下的自动驾驶（L3 遇到系统不能处置的情况会请求接管），L5 是全道路环境完全自主。<b>这是推荐性国标，是行业讨论的共同语言，不等于市场宣传的"自动驾驶"</b>。</div>
+<div class="cards" style="margin-top:14px">
+<div class="card"><h3>ADAS <span class="en">术语 umbrella</span></h3><p>高级驾驶辅助系统的统称，包含 AEB、ACC、LKA 等单项功能。它是功能集合的名字，不是级别。</p><div class="k">落在 <b>L0–L2</b></div></div>
+<div class="card"><h3>L2+ / L2.9 <span class="en">营销档位</span></h3><p>用于描述能力接近 L3 但仍按 L2 管理的方案。行业里叫"L2.9 现象"——<b>技术趋近 L3，法律仍锚定 L2</b>。</p><div class="k">本质是 <b>责任没转移</b></div></div>
+<div class="card"><h3>NOA / NCA <span class="en">领航辅助</span></h3><p>按导航路线完成匝道、变道、跟车的组合辅助。高速 NOA 与城市 NOA 的 ODD 差别很大，但都还是 L2。</p><div class="k">2026 新车渗透率 <b>34.2%</b></div></div>
+<div class="card"><h3>FSD / 高阶智驾 <span class="en">产品名</span></h3><p>企业对自己方案的称呼，不是技术分级。同一名字在不同市场、不同硬件版本上的能力边界也可能不同。</p><div class="k">看 <b>ODD 与责任条款</b> 而非名字</div></div>
+</div>
+<div class="panel"><h3>2026 年法律的三次往前走</h3>
+<p><b>① L3 准入开了门：</b>2025 年 12 月，长安、北汽两款 L3 级产品获附条件准入许可，分别面向城市拥堵与高速路段，在北京、重庆指定区域试点。2026 年第二批准入试点正在进行。</p>
+<p><b>② 强制国标定了门槛：</b>GB 44721—2026《智能网联汽车 自动驾驶系统安全要求》于 2026 年 7 月发布，<b>2027 年 7 月 1 日实施</b>——国内首部面向 L3/L4 的强制性国标，给出全国统一的安全准入门槛。</p>
+<p><b>③ 责任写进了法律草案：</b>2026 年 8 月《道路交通安全法（修订草案）》一审，拟设"自动驾驶汽车的特别规定"专章，明确自动驾驶功能激活状态下的违法行为由车企接受处理。此前最高法指导性案例已明确：<b>辅助驾驶不能替代驾驶人成为驾驶主体</b>。</p>
+</div>
+<div class="note warn"><b>最容易踩的坑：</b>把"能开"当成"能负责"。驾驶辅助激活时驾驶人仍是驾驶主体——脱手、睡觉、酒驾后开启辅助驾驶，责任不会因为系统在工作而消失。这是本页所有技术讨论的前提。</div>
+</section>
+
+<section class="sec" id="chain">
+<div class="sec-h"><span class="no">01</span><h2>三层链路 · 感知、决策、执行各管什么</h2><span class="hint">每一层都有一张链路图 · 守整车视角</span></div>
+<p class="lead">把自动驾驶看成一条从物理世界到车轮力的链路。我们关心的是每层向下一层交付什么、与整车怎么耦合，而不是模型内部怎么算。</p>
+
+<div class="flow"><svg viewBox="0 0 1080 156" role="img" aria-label="感知链路：传感器经时间同步标定融合输出目标列表与定位"><rect width="1080" height="156" fill="#ffffff"/>
+<text x="16" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">01 · PERCEPTION / 感知层</text>
+<g font-size="11" text-anchor="middle"><rect x="16" y="40" width="132" height="56" rx="8" fill="#f1efe8" stroke="#d5dfd5"/><text x="82" y="62" fill="#183e3b" font-weight="500">物理世界</text><text x="82" y="80" fill="#88938a" font-size="10">目标 / 车道 / 天气</text></g>
+<g font-size="10.5" text-anchor="middle">
+<rect x="180" y="34" width="126" height="30" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="243" y="53" fill="#185fa5">摄像头 8–12 路</text>
+<rect x="180" y="70" width="126" height="30" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="243" y="89" fill="#185fa5">毫米波 3–5 颗</text>
+<rect x="180" y="106" width="126" height="30" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="243" y="125" fill="#185fa5">激光雷达 0–4 颗</text></g>
+<g font-size="11"><rect x="338" y="52" width="150" height="56" rx="8" fill="#faeeda" stroke="#dfc491"/><text x="413" y="74" text-anchor="middle" fill="#854f0b" font-weight="500">时间同步 + 标定</text><text x="413" y="92" text-anchor="middle" fill="#854f0b" font-size="10">多源融合 / 占据栅格</text></g>
+<g font-size="11"><rect x="520" y="52" width="150" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="595" y="74" text-anchor="middle" fill="#007d7b" font-weight="500">目标列表 + 自车定位</text><text x="595" y="92" text-anchor="middle" fill="#007d7b" font-size="10">谁在哪 / 我在哪</text></g>
+<g font-size="10.5" text-anchor="middle"><rect x="702" y="40" width="126" height="30" rx="6" fill="#f7faf6" stroke="#d5dfd5"/><text x="765" y="59" fill="#647770">高精地图 / 众包</text><rect x="702" y="78" width="126" height="30" rx="6" fill="#f7faf6" stroke="#d5dfd5"/><text x="765" y="97" fill="#647770">GNSS + IMU 惯导</text></g>
+<g stroke="#88938a" stroke-width="1.2" fill="none"><path d="M148 68 L178 49"/><path d="M148 72 L178 85"/><path d="M148 76 L178 121"/><path d="M306 49 L336 68"/><path d="M306 85 L336 76"/><path d="M306 121 L336 88"/><path d="M488 80 L518 80"/><path d="M670 80 L700 55"/><path d="M670 80 L700 93"/><path d="M828 93 L930 93"/></g>
+<g font-size="11"><rect x="930" y="64" width="134" height="58" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="997" y="87" text-anchor="middle" fill="#854f0b" font-weight="500">交付决策层</text><text x="997" y="105" text-anchor="middle" fill="#854f0b" font-size="10">结构化环境模型</text></g>
+<text x="16" y="142" font-size="10" fill="#88938a">整车视角：这一层的输出是"环境模型"，不是画面。传感器数量只是入口条件，时间同步与标定质量决定融合结果能不能用。</text></svg><div class="cap">感知层 · 把物理世界翻译成结构化环境模型</div></div>
+
+<div class="cards c3" style="margin-top:12px">
+<div class="card"><h3>纯视觉 <span class="en">Vision-only</span></h3><p>8–12 路摄像头，不用激光雷达。成本低、便于全球复用，硬件可压到 5000 元内；代价是暴雨、逆光、无标线道路等场景的性能退化。</p><div class="k">代表：<b>特斯拉 FSD、小鹏部分方案</b></div></div>
+<div class="card"><h3>融合感知 <span class="en">Fusion</span></h3><p>摄像头 + 4D 毫米波 + 激光雷达。激光雷达补深度与几何，毫米波补速度与雨雾穿透。30 万以上车型激光雷达搭载率约 <b>76%</b>。</p><div class="k">单颗激光雷达已降至 <b>2000–3000 元</b></div></div>
+<div class="card"><h3>车路云 <span class="en">增强层，非替代层</span></h3><p>全国 20 个试点城市、17 个国家级测试示范区。路侧感知覆盖之外仍依赖单车智能——它是增强项，不是把车端责任转移出去。</p><div class="k">累计开放测试道路 <b>5.7 万公里</b></div></div>
+</div>
+
+<div class="flow"><svg viewBox="0 0 1080 150" role="img" aria-label="决策链路：环境模型经预测行为规划运动规划输出规划轨迹"><rect width="1080" height="150" fill="#ffffff"/>
+<text x="16" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">02 · DECISION / 决策层</text>
+<g font-size="11" text-anchor="middle">
+<rect x="16" y="46" width="128" height="52" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="80" y="68" fill="#007d7b" font-weight="500">环境模型</text><text x="80" y="86" fill="#007d7b" font-size="10">来自感知层</text>
+<rect x="184" y="46" width="128" height="52" rx="8" fill="#fafbf6" stroke="#d5dfd5"/><text x="248" y="68" fill="#183e3b" font-weight="500">预测</text><text x="248" y="86" fill="#88938a" font-size="10">他车会怎么走</text>
+<rect x="352" y="46" width="128" height="52" rx="8" fill="#fafbf6" stroke="#d5dfd5"/><text x="416" y="68" fill="#183e3b" font-weight="500">行为规划</text><text x="416" y="86" fill="#88938a" font-size="10">让 / 超 / 跟 / 停</text>
+<rect x="520" y="46" width="128" height="52" rx="8" fill="#fafbf6" stroke="#d5dfd5"/><text x="584" y="68" fill="#183e3b" font-weight="500">运动规划</text><text x="584" y="86" fill="#88938a" font-size="10">带约束的轨迹</text>
+<rect x="688" y="46" width="150" height="52" rx="8" fill="#faeeda" stroke="#dfc491"/><text x="763" y="68" fill="#854f0b" font-weight="500">域控 SoC 上跑</text><text x="763" y="86" fill="#854f0b" font-size="10">254 – 2000 TOPS</text></g>
+<g stroke="#88938a" stroke-width="1.2" fill="none"><path d="M144 72 L182 72"/><path d="M312 72 L350 72"/><path d="M480 72 L518 72"/><path d="M648 72 L686 72"/><path d="M838 72 L906 72"/></g>
+<g font-size="11"><rect x="906" y="46" width="158" height="52" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="985" y="68" text-anchor="middle" fill="#854f0b" font-weight="500">规划轨迹</text><text x="985" y="86" text-anchor="middle" fill="#854f0b" font-size="10">下发给底盘</text></g>
+<text x="16" y="128" font-size="10" fill="#88938a">路线之辨：模块化把四步分开做，可逐段验证；一段式端到端从感知直接出控制指令，链路更短、信息损耗少，但可解释性与验证方式仍是行业难题。本页只关心两路最后都交付"轨迹"。</text></svg><div class="cap">决策层 · 从环境模型到一条可执行的规划轨迹</div></div>
+
+<div class="flow"><svg viewBox="0 0 1080 148" role="img" aria-label="执行链路：规划轨迹经智驾域VMC到制动转向驱动悬架再到车辆运动并反馈"><rect width="1080" height="148" fill="#ffffff"/>
+<text x="16" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">03 · EXECUTION / 执行层 — 底盘是唯一物理出口</text>
+<g font-size="11" text-anchor="middle">
+<rect x="16" y="44" width="130" height="52" rx="8" fill="#faeeda" stroke="#dfc491"/><text x="81" y="66" fill="#854f0b" font-weight="500">规划轨迹</text><text x="81" y="84" fill="#854f0b" font-size="10">加速度 / 横摆角</text>
+<rect x="186" y="44" width="130" height="52" rx="8" fill="#faeeda" stroke="#dfc491"/><text x="251" y="66" fill="#854f0b" font-weight="500">智驾域输出</text><text x="251" y="84" fill="#854f0b" font-size="10">运动请求</text>
+<rect x="356" y="38" width="140" height="64" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="426" y="63" fill="#007d7b" font-weight="500">底盘域控 VMC</text><text x="426" y="82" fill="#007d7b" font-size="10">仲裁 + 能力校核</text>
+<rect x="536" y="30" width="118" height="26" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="595" y="48" fill="#5f5e5a" font-size="10">制动 X</text>
+<rect x="536" y="61" width="118" height="26" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="595" y="79" fill="#5f5e5a" font-size="10">转向 Y</text>
+<rect x="536" y="92" width="118" height="26" rx="6" fill="#f1efe8" stroke="#d5dfd5"/><text x="595" y="110" fill="#5f5e5a" font-size="10">驱动 / 悬架 Z</text>
+<rect x="694" y="44" width="130" height="52" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="759" y="66" fill="#185fa5" font-weight="500">车辆运动</text><text x="759" y="84" fill="#185fa5" font-size="10">真实位移与姿态</text>
+<rect x="864" y="44" width="200" height="52" rx="8" fill="#faece7" stroke="#e6c9be"/><text x="964" y="66" fill="#993c1d" font-weight="500">物理边界：轮胎力圆</text><text x="964" y="84" fill="#993c1d" font-size="10">软件不能凭空造出附着力</text></g>
+<g stroke="#88938a" stroke-width="1.2" fill="none"><path d="M146 70 L184 70"/><path d="M316 70 L354 70"/><path d="M496 70 L534 43"/><path d="M496 70 L534 74"/><path d="M496 70 L534 105"/><path d="M654 43 L692 68"/><path d="M654 74 L692 74"/><path d="M654 105 L692 80"/><path d="M824 70 L862 70"/></g>
+<path d="M759 100 C759 128 426 132 426 106" stroke="#88938a" stroke-width="1.1" fill="none" stroke-dasharray="4 3"/>
+<text x="600" y="130" font-size="10" fill="#88938a">状态反馈闭环 · 底层稳定控制 1–5 ms、ASIL-D</text></svg><div class="cap">执行层 · 一条轨迹如何被翻译成 X-Y-Z 三轴动作</div></div>
+<div class="note"><b>这一节的落点：</b>智驾不直接碰执行器，它提出运动请求；底盘回传能力边界（ESP 附着极限、EPS 助力上限、当前附着估计），轨迹必须落在底盘能做到的包络里。完整的双接口与四条边界判据在<a href="/chassis-architecture/#iface">底盘页跨域接口</a>已讲透，这里不重复。</div>
+</section>
+
+<section class="sec" id="safety">
+<div class="sec-h"><span class="no">02</span><h2>安全三件套 · 三道防线各堵什么漏洞</h2><span class="hint">功能安全 / 预期功能安全 / 网络安全</span></div>
+<p class="lead">三个标准常被混着说，其实管的是三种完全不同的失效。<b>不是三选一，是缺一不可</b>：先保证系统不坏，再保证系统能力边界内的表现可靠，最后保证没人能恶意突破它。</p>
+<div class="pyr">
+<div class="mcard"><div class="tag">01 · 底层底座</div><h4>ISO 26262 · 功能安全</h4><p>管<b>电子电气系统失效</b>：芯片烧了、软件跑飞、信号被电磁干扰。用 ASIL A–D 分级（转向/制动/高压断电为 ASIL-D），靠冗余、诊断、故障注入、V 模型流程把硬件随机失效概率压到可接受。关键词：HARA、FTA/FMEA、PMHF、Fail-safe / Fail-operational。</p></div>
+<div class="mcard"><div class="tag">02 · 场景防线</div><h4>ISO 21448 · SOTIF</h4><p>管<b>系统没坏但能力不够</b>：逆光下漏识别行人、雪地里车道线看不见、把广告牌当障碍物。这是规格书盲区——零件都正常，场景超出了设计边界。靠场景库、误触发率/漏响应率指标、边界降级与接管策略来收敛。L3 及以上法规的强制要求。</p></div>
+<div class="mcard"><div class="tag">03 · 边界防线</div><h4>ISO/SAE 21434 · 网络安全</h4><p>管<b>外部恶意攻击</b>：远程入侵篡改制动指令、OTA 包被替换、车机漏洞泄露数据。做 TARA 威胁分析与风险评估，部署 SecOC、HSM、加密认证、权限隔离、入侵检测与漏洞闭环。对应 UN R155，所有联网车型的强制法规。</p></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>对照维度</th><th>ISO 26262 功能安全</th><th>ISO 21448 SOTIF</th><th>ISO/SAE 21434 网络安全</th></tr></thead>
+<tbody>
+<tr><td>管什么</td><td>硬件随机失效 + 软件系统性失效</td><td>无失效的功能不足、性能局限、合理误用</td><td>外部恶意攻击与数据泄露</td></tr>
+<tr><td>典型问题</td><td>EPS 助力硬件失效导致转向失控</td><td>逆光下 NOA 车道线识别失效跑偏</td><td>OTA 升级包被篡改导致车辆失控</td></tr>
+<tr><td>核心方法</td><td>HARA、FMEA、FTA、故障注入、V 模型</td><td>场景库建模、边界分析、仿真 + 道路实测</td><td>TARA、攻击面分析、纵深防御、渗透测试</td></tr>
+<tr><td>分级方式</td><td>ASIL A → D（D 最高）</td><td>按场景风险与暴露概率评估</td><td>威胁等级 × 攻击可能性 × 影响</td></tr>
+<tr><td>量化指标</td><td>PMHF、SPFM、LPFM、故障覆盖率</td><td>场景覆盖率、误触发率、漏响应率</td><td>漏洞等级、修复时效、入侵检测率</td></tr>
+<tr><td>应对策略</td><td>冗余备份、安全状态、Fail-operational</td><td>性能限制、场景降级、接管预警</td><td>最小权限、加密认证、IDPS、安全 OTA</td></tr>
+<tr class="trend"><td>一句话</td><td colspan="3"><b>26262 保证"系统不坏"，SOTIF 保证"系统够用"，21434 保证"系统不被攻破"。</b>另有关注车载 AI 系统安全的 ISO/PAS 8800，正在补齐数据驱动模型的验证方法——这本身说明标准体系还在追着技术跑。</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>别被"通过认证"糊弄：</b>功能安全是开发流程和证据链，不是某块芯片贴个标签；SOTIF 无法靠一次性测试完全闭环，必须持续用真实数据更新场景库；网络安全是全生命周期运维，不是出厂时的一道手续。三者的共同点是——<b>都要持续投入，不是一次性买断</b>。</div>
+</section>
+
+<section class="sec" id="data">
+<div class="sec-h"><span class="no">03</span><h2>数据闭环与终局 · Robotaxi 的商业边界</h2><span class="hint">影子模式 / 仿真 / 场景库 / 单车盈利</span></div>
+<p class="lead">量产车的智驾能力不再只靠出厂那一刻，而靠持续迭代。数据闭环就是"车在路上跑、问题回云端、模型再上车"的回路；Robotaxi 则把这条回路放到了商业化的聚光灯下。</p>
+<div class="cards c2">
+<div class="card"><h3>数据闭环的四段 <span class="en">Data loop</span></h3><p><b>影子模式：</b>系统在实际路上"空跑"自己的决策，与驾驶人真实操作比对，差异样本就是高价值场景。<b>回传与筛选：</b>只上传脱敏的困难样本，不是全量视频。<b>仿真测试：</b>把一次真实危险扩成成千上万种变体。<b>场景库：</b>按"已知安全 / 已知危险 / 未知危险 / 未知安全"四象限持续扩充，其中"未知的未知"是 SOTIF 的主战场。</p><div class="k">累计测试里程 <b>2.2 亿公里</b>（全国测试示范口径，2026-10）</div></div>
+<div class="card"><h3>路线收敛 <span class="en">模块化 → 端到端 → VLA</span></h3><p>模块化把感知/预测/规划/控制分段实现，好处是可逐段验证；一段式端到端从传感器输入直出控制指令，好处是链路短、信息损耗少；2026 年的主流演进是 <b>VLA（视觉-语言-动作）与世界模型</b>——把语言常识和场景推演引入决策。<b>但无论路线怎么变，输出仍是轨迹、责任仍按级别划</b>。</p><div class="k">算力参考：Orin <b>254</b> / HW4 <b>~720</b> / Thor <b>2000</b> TOPS</div></div>
+</div>
+<div class="panel"><h3>Robotaxi：从"能不能做"到"能不能赚钱"</h3>
+<p><b>规模起来了：</b>萝卜快跑 2026 年一季度全无人订单 320 万单，覆盖约 30 座城市，累计自动驾驶里程超 3.9 亿公里（2026 年 10 月）；小马智行全球车队超 1700 辆，文远知行约 1300 辆；千辆级车队被行业视为单车盈利的分水岭，三家都已跨过。</p>
+<p><b>单车账算得过：</b>小马智行第七代套件物料成本较上一代降约 70%，深圳披露日均净收入 338 元、日用订单 23 单；萝卜快跑第六代 RT6 整车成本降到 20.46 万元，武汉 2025 年披露实现单车盈亏平衡。</p>
+<p><b>但公司账还没算过来：</b>2026 年二季度小马智行净亏损 3.08 亿元、文远知行 4.01 亿元。行业单公里综合运营成本仍是传统网约车的 <b>1.5–2 倍</b>；成本结构里车辆折旧与运营各占约一半，后者含远程接管、场站运维、保险与算力调度，都是扩张时不会自动摊薄的刚性支出。</p>
+<p><b>还有监管波动：</b>2026 年 3 月底萝卜快跑在武汉出现近百辆集体停运，随后行业整改，二季度当地全无人订单从一季度 320 万单回落到约 100 万单。<b>一次技术故障引发的监管调整，就能抹掉几个月的规模扩张</b>。</p>
+</div>
+<div class="note"><b>这一节的判断：</b>2026 年 Robotaxi 交出的是"从 0 到 1"的阶段性成绩单。<b>单车盈利转正 ≠ 公司盈利，技术可行 ≠ 商业闭环</b>。武汉跑通了"一座城市可以成立"，还没证明"第二座、第三座能用更短时间、更少投入重复成立"。真正的成熟要同时满足四件事：技术可行、成本可控、监管可容、公众可信。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>互动实验台 · 传感器 × 算力 × 目标等级</h2><span class="hint">勾选硬件与功能 → 看硬件门槛、冗余与责任主体</span></div>
+<p class="lead">选感知方案、拖算力、定目标功能，看硬件层面够不够得到那条线。<b>先说清楚：硬件达标只是必要条件，不是可以上市的充分条件</b>——ODD 界定、接管策略、验证里程与责任认定，都不在这张台子的计算里。</p>
+<div class="lab">
+<div class="lab-h"><h3>从传感器配置到功能档位：硬件门槛联动</h3><span class="bd">模型：功能算力下限 × 感知异构度要求 × L3 降级通道</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>感知方案</label><div class="seg" id="ssSeg"><button data-s="cam">纯视觉</button><button data-s="cam4d">视觉 + 4D 毫米波</button><button data-s="fusion" class="on">融合感知（1 激光）</button><button data-s="full">全冗余 L3 硬件</button></div></div>
+<div class="grp"><label>目标功能</label><div class="seg" id="fnSeg"><button data-f="l2">L2 基础辅助</button><button data-f="noa">高速 NOA</button><button data-f="city" class="on">城市 NOA</button><button data-f="l3">L3 有条件自动</button></div></div>
+<div class="grp"><label>域控算力 <span class="rv" id="topsVal">508 TOPS</span></label><input type="range" id="rngTops" min="50" max="2000" step="25" value="508"></div>
+<div class="grp"><label>快捷对比</label><div class="qbtns" id="adQuick"><button data-s="cam" data-f="city" data-t="300">纯视觉跑城市 NOA</button><button data-s="fusion" data-f="city" data-t="508">融合方案跑城市 NOA</button><button data-s="full" data-f="l3" data-t="1000">全冗余上 L3</button></div></div>
+</div>
+<div class="lab-vis"><div id="adSvg"></div><div class="cap">俯视传感器布置 + 算力供需对比 · 深色为当前配置</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">感知通道</span><span class="mv" id="oCh" style="font-size:13px">—</span></div>
+<div class="metric"><span class="mn">异构传感类别</span><span class="mv" id="oType">—<small>类</small></span></div>
+<div class="metric"><span class="mn">功能算力门槛</span><span class="mv" id="oNeed">—<small>TOPS</small></span></div>
+<div class="metric"><span class="mn">算力裕度</span><span class="mv" id="oRatio">—<small>×</small></span></div>
+<div class="metric hi"><span class="mn">失效降级能力</span><span class="mv" id="oDegr" style="font-size:13px">—</span></div>
+<div class="metric big"><span class="mn">责任主体</span><span class="mv" id="oResp" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="adFind">—</div>
+<div class="src">模型说明：算力门槛取工程公开口径的量级参考（L2 基础 80、高速 NOA 150、城市 NOA 300、L3 500 TOPS），不是某款芯片的官方要求；异构类别按摄像头 / 毫米波 / 激光雷达三类计数；L3 额外要求至少两类非单一视觉通道且算力 ≥ 500 TOPS，对应失效降级所需的冗余感知。<b>这套判定只回答"硬件够不够得到门槛"</b>：真实功能能否落地还取决于 ODD 设计、算法能力、验证里程、功能安全与 SOTIF 证据链、法规准入和责任条款。2026 年大量"L2.9"方案硬件已超 L3 门槛，但仍按 L2 管理——这正是硬件达标不等于责任升级的现实注脚。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">05</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么 / 数据出处</span></div>
+<div class="duo">
+<div class="panel"><h3>智驾与整车的四条边界</h3>
+<p><b>对底盘：</b>下发运动请求、回传能力边界，轨迹必须落在底盘包络内；底层 ESC/VMC 安全闭环 1–5 ms、ASIL-D，AI 增强而非替代底层稳定控制。详见<a href="/chassis-architecture/#iface">底盘页</a>。</p>
+<p><b>对 E/E 骨架：</b>智驾域是功能域，域控制器按功能切、区域控制器按位置切，两者正交并存。通信主干走车载以太网 TSN，CAN 保留在区域内部。详见<a href="/vehicle-tech-overview/">整车技术总览页</a>。</p>
+<p><b>对电控与热管理：</b>驱动请求最终落到电机转矩（<a href="/power-electronics/">电控页</a>），高算力域控与激光雷达的散热是热管理的新增负载（<a href="/thermal-management/">热管理页</a>）——智驾不是悬浮在整车之上的功能。</p>
+<p><b>对车企架构：</b>具体某家车企的传感器配置、芯片选型和量产节奏属于架构页范畴，见<a href="/auto-architecture-overview/">车企架构总览</a>与本页实验台的硬件对照。</p>
+</div>
+<div class="panel"><h3>口径来源与分歧</h3>
+<ul class="srclist">
+<li>分级与法规：<a href="https://www.legaldaily.com.cn/index/content/2026-11/20/content_9495281.html" target="_blank" rel="noopener noreferrer">法治日报 · 当汽车越来越智能，谁为方向盘上的风险买单</a>（GB/T 40429—2021 分级与 L2/L3 责任）；<a href="https://news.qq.com/rain/a/20260827A03M0F00" target="_blank" rel="noopener noreferrer">腾讯新闻 · 自动驾驶首次被写入法律</a>（GB 44721—2026、道交法修订草案）；<a href="http://jjckb.xinhuanet.com/20261023/3ec16d0d323140fba8ad68678a9e7692/c.html" target="_blank" rel="noopener noreferrer">经济参考报 · L3 准入试点扩容</a>（2025-12 首批准入、测试里程口径）</li>
+<li>渗透率与硬件：<a href="https://news.qq.com/rain/a/20261113A0B4DC00" target="_blank" rel="noopener noreferrer">腾讯新闻 · L2 到 L3 不是一步之遥</a>（2026 年 L2 70%+、NOA 30%+）；行业研究报告汇总的价位段传感器配置、激光雷达成本与芯片算力口径（不同机构统计边界存在差异）</li>
+<li>安全标准：<a href="https://www.pinzhi.org/archiver/tid-109817.html" target="_blank" rel="noopener noreferrer">智能汽车三大安全标准应用和区别</a>；<a href="https://www.eet-china.com/mp/a513032.html" target="_blank" rel="noopener noreferrer">电子工程专辑 · 功能安全 / SOTIF / 网络安全实战</a></li>
+<li>Robotaxi 商业化：<a href="https://www.36kr.com/p/4077969037415560" target="_blank" rel="noopener noreferrer">36氪 · Robotaxi 混战一年，谁都没吃到商业化红利</a>（成本结构与运营口径）；<a href="https://www.huxiu.com/article/4908922.html" target="_blank" rel="noopener noreferrer">虎嗅 · 武汉 Robotaxi 模式能否走向全国</a>（单车打平与可复制性的区别）</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>渗透率、接管率、成本与算力数据来自公开报道与行业研究，统计边界（前装标配/全车型、单车成本/全口径成本、峰值算力/有效算力）差异较大。本页为教学梳理，不构成选购或投资建议。</div>
+<div class="note warn"><b>口径分歧说明：</b>纯视觉与融合感知两条路线各有拥趸，本页并列呈现、不站队；"L2.9"不是国标术语；Robotaxi 的"单车盈亏平衡"各家企业核算口径并不一致，且通常只覆盖直接运营成本。以上都在正文保留了分歧，不装作只有一个答案。</div></div>
+</div>
+<div class="note"><b>本页不写：</b>Transformer 结构、端到端模型的数学细节、具体企业的算法实现与宣传口径。想看某家车企的落地方案，去车企架构页；想看 E/E 骨架怎么组织这些功能域，去整车技术总览页。</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+/* 功能算力门槛与责任主体：工程公开口径的量级参考，非标准强制值 */
+var FN={
+ l2:{name:'L2 基础辅助',tops:80,sen:1,resp:'驾驶人',degr:'Fail-safe · 人接管'},
+ noa:{name:'高速 NOA',tops:150,sen:1,resp:'驾驶人',degr:'Fail-safe · 人接管'},
+ city:{name:'城市 NOA',tops:300,sen:2,resp:'驾驶人',degr:'Fail-safe · 降级靠边'},
+ l3:{name:'L3 有条件自动',tops:500,sen:2,resp:'系统（激活时）',degr:'Fail-operational'}
+};
+/* 传感器方案：通道数取各价位段典型配置的中值，异构类别按摄像头/毫米波/激光三类计 */
+var SS={
+ cam:{name:'纯视觉',cam:8,rad:0,lid:0,types:1,cost:'约 5000 元内',weak:'暴雨、逆光、无标线道路性能退化'},
+ cam4d:{name:'视觉 + 4D 毫米波',cam:8,rad:3,lid:0,types:2,cost:'中等',weak:'缺少激光雷达的几何深度冗余'},
+ fusion:{name:'融合感知（1 激光）',cam:11,rad:5,lid:1,types:3,cost:'1.5–3 万元级',weak:'单激光雷达，失效后需降级'},
+ full:{name:'全冗余 L3 硬件',cam:11,rad:5,lid:4,types:3,cost:'5 万元以上',weak:'成本高、整车布置与散热压力大'}
+};
+var ss='fusion',fn='city',tops=508;
+function calc(){
+ var S=SS[ss],F=FN[fn],ratio=Math.round(tops/F.tops*100)/100;
+ var need=F.sen,senOk=S.types>=need,cpuOk=tops>=F.tops;
+ /* L3 额外要求：非纯视觉 + 至少 2 个冗余通道（毫米波≥3 或 激光≥2），且算力达标 */
+ var l3Ok=(fn!=='l3')||(ss!=='cam'&&(S.rad>=3||S.lid>=2));
+ var pass=cpuOk&&senOk&&l3Ok;
+ $('topsVal').textContent=tops+' TOPS';
+ $('oCh').textContent=S.cam+'V / '+S.rad+'R / '+S.lid+'L';
+ $('oType').innerHTML=S.types+'<small>类</small>';
+ $('oNeed').innerHTML=F.tops+'<small>TOPS</small>';
+ $('oRatio').innerHTML=ratio+'<small>×</small>';
+ $('oDegr').textContent=F.degr;
+ $('oResp').textContent=F.resp;
+ var why=[];
+ if(!cpuOk)why.push('算力低于 '+F.tops+' TOPS 门槛');
+ if(!senOk)why.push('异构感知少于 '+need+' 类');
+ if(!l3Ok)why.push('缺 L3 所需的非视觉冗余通道');
+ var verdict=pass?'硬件层面达到 '+F.name+' 的门槛':'硬件未达标：'+why.join('、');
+ $('adFind').innerHTML='<b>读这组数：</b>'+S.name+'（'+S.cam+' 摄 / '+S.rad+' 毫米波 / '+S.lid+' 激光，'+S.types+' 类异构）配 '+tops+' TOPS，目标 '+F.name+'：'+verdict+'。'
+  +'算力裕度 <b>'+ratio+'×</b>，责任主体是<b>'+F.resp+'</b>。'
+  +(fn==='l3'?'L3 要求单点失效后仍能安全停车，因此感知必须有非视觉冗余、系统必须 Fail-operational——这就是硬件门槛比城市 NOA 高一档的原因。':'即使形态接近 L3，只要法律仍按 L2 管理，驾驶主体就是人——这就是"L2.9 现象"的实质。')
+  +'<b>别忘了：</b>这张台子只算硬件门槛，算法能力、ODD 界定、验证里程与准入责任都不在计算内。';
+ drawAd();
+}
+function drawAd(){
+ var S=SS[ss],F=FN[fn];
+ var s='<svg viewBox="0 0 620 300" role="img" aria-label="'+S.name+'传感器布置俯视图与算力供需对比">';
+ s+='<rect width="620" height="300" fill="#ffffff"/>';
+ s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">SENSOR LAYOUT · '+S.name+'</text>';
+ /* 车体俯视 */
+ s+='<rect x="234" y="42" width="132" height="150" rx="42" fill="#f1efe8" stroke="#88938a" stroke-width="1.4"/>';
+ s+='<rect x="252" y="56" width="96" height="34" rx="12" fill="#e1f5ee" stroke="#007d7b"/>';
+ s+='<text x="300" y="77" font-size="10" fill="#007d7b" text-anchor="middle">域控 '+tops+'T</text>';
+ s+='<rect x="253" y="118" width="94" height="52" rx="8" fill="#fafbf6" stroke="#d5dfd5"/>';
+ s+='<text x="300" y="141" font-size="9.5" fill="#88938a" text-anchor="middle">感知融合</text>';
+ s+='<text x="300" y="156" font-size="9.5" fill="#88938a" text-anchor="middle">+ 决策规划</text>';
+ /* 前向扇形 */
+ s+='<path d="M300 44 L212 12 L388 12 Z" fill="#e6f1fb" opacity="0.75"/>';
+ s+='<text x="300" y="128" font-size="9" fill="#185fa5" text-anchor="middle">前向 120°+</text>';
+ /* 传感器点位：摄像头蓝、毫米波琥珀、激光青 */
+ var i,x,y;
+ for(i=0;i<Math.min(S.cam,8);i++){
+  x=246+(i%2)*108; y=50+Math.floor(i/2)*36;
+  s+='<circle cx="'+x+'" cy="'+y+'" r="5.3" fill="#185fa5"/>';
+ }
+ if(S.cam>8)s+='<text x="392" y="188" font-size="9.5" fill="#185fa5">+'+ (S.cam-8) +' 路环视</text>';
+ for(i=0;i<Math.min(S.rad,5);i++){
+  x=248+(i%2)*104; y=52+Math.floor(i/2)*66;
+  s+='<rect x="'+(x-5)+'" y="'+(y-4)+'" width="10" height="8" rx="2" fill="#854f0b"/>';
+ }
+ for(i=0;i<Math.min(S.lid,4);i++){
+  x=286+(i%2)*28; y=46+Math.floor(i/2)*22;
+  s+='<circle cx="'+x+'" cy="'+(y-26)+'" r="4.4" fill="#007d7b" stroke="#ffffff" stroke-width="1"/>';
+ }
+ /* 算力条 */
+ s+='<text x="14" y="216" font-size="10.5" fill="#88938a" letter-spacing="1">COMPUTE · 当前 vs 门槛</text>';
+ s+='<text x="14" y="243" font-size="10.5" fill="#647770">当前 '+tops+'T</text>';
+ s+='<rect x="108" y="232" width="420" height="16" rx="4" fill="#f1efe8"/>';
+ s+='<rect x="108" y="232" width="'+Math.min(420,420*tops/2000).toFixed(1)+'" height="16" rx="4" fill="#007d7b"/>';
+ s+='<text x="14" y="269" font-size="10.5" fill="#647770">门槛 '+F.tops+'T</text>';
+ s+='<rect x="108" y="258" width="420" height="16" rx="4" fill="#f1efe8"/>';
+ s+='<rect x="108" y="258" width="'+(420*F.tops/2000).toFixed(1)+'" height="16" rx="4" fill="#854f0b" opacity="0.75"/>';
+ s+='<text x="14" y="292" font-size="9.5" fill="#88938a">蓝=摄像头　琥珀=毫米波　青=激光雷达 · 算力条满量程 2000 TOPS</text>';
+ s+='</svg>';
+ $('adSvg').innerHTML=s;
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');this.classList.add('on');fn(this.getAttribute(attr));});}}
+bind('ssSeg','data-s',function(v){ss=v;calc();});
+bind('fnSeg','data-f',function(v){fn=v;calc();});
+$('rngTops').addEventListener('input',function(){tops=+this.value;calc();});
+var qs=document.querySelectorAll('#adQuick button');for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+ ss=this.getAttribute('data-s');fn=this.getAttribute('data-f');tops=+this.getAttribute('data-t');
+ var x=document.querySelectorAll('#ssSeg button');for(var j=0;j<x.length;j++)x[j].classList.toggle('on',x[j].getAttribute('data-s')===ss);
+ var y=document.querySelectorAll('#fnSeg button');for(var k=0;k<y.length;k++)y[k].classList.toggle('on',y[k].getAttribute('data-f')===fn);
+ $('rngTops').value=tops;calc();});}
+calc();
+})();
+</script>
+</body></html>
