@@ -347,10 +347,10 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>41</i></span>
+<span class="chip on" data-f="all">全部目录 <i>42</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>07</i></span>
-<span class="chip" data-f="fuel">动力系统 <i>06</i></span>
+<span class="chip" data-f="fuel">动力系统 <i>07</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
 <span class="chip" data-f="mat">材料 <i>02</i></span>
@@ -609,7 +609,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-fuel"><span class="no">03</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">06 ENTRY</span></div>
+        <div class="cat-band" id="cat-fuel"><span class="no">03</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">07 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="fuel" href="/battery-tech/" data-w="w40">
         <div class="work-cover" style="background:#faf7ed">
@@ -670,6 +670,41 @@
           <p class="lead" data-edit="w41.lead">"三电"里的电控到底是哪块板子？沿 MCU 控制链、IGBT/SiC 功率器件、OBC/DC-DC 车载电源到 VCU 整车控制走一遍，看电怎么变成轮上的扭矩。</p>
           <p class="story" data-edit="w41.story">先把"电控"在采购、供应链、用户口语里的四种指法分开，再钻进 MCU：FOC 把交流电机当成直流来控，SVPWM 生成六路 PWM，四象限运行把制动动能还回电池。功率器件一章讲清 SiC 相对 IGBT 的真实收益——开关损耗降六成不等于整车省电六成，峰值效率 96.5% 到 98.5% 之间只差两个百分点，真正值钱的是高频小型化与 800V 适配。车载电源拆开 OBC、DC-DC、PDU，讲双向充电与多合一集成；VCU 一章守住"只做决策、不碰执行"的边界，用转矩仲裁与预充电时序说明功能安全落在哪里。实验台把器件与电压平台拨到任意组合，实时算出逆变器损耗、母线电流、线束损耗与年用电差。</p>
           <div class="work-foot"><span class="seed" data-edit="w41.seed">源于 · "说电控效率时，到底在说哪一块的效率"</span><span class="go">进入电控页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="fuel" href="/thermal-management/" data-w="w42">
+        <div class="work-cover" style="background:#f7f5ef">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="整车四条热回路示意：座舱、电池、电驱、电子四色回路汇入中央多通阀">
+            <rect width="300" height="220" fill="#f7f5ef"/>
+            <text x="16" y="26" font-size="8.5" fill="#854f0b" letter-spacing="1">FOUR LOOPS · ONE VALVE</text>
+            <rect x="112" y="86" width="76" height="50" rx="10" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1.6"/>
+            <text x="150" y="108" font-size="10" fill="#183e3b" text-anchor="middle" font-weight="600">多通阀</text>
+            <text x="150" y="123" font-size="8" fill="#647770" text-anchor="middle">热量调度</text>
+            <rect x="16" y="42" width="92" height="34" rx="7" fill="#faece7" stroke="#993c1d" stroke-width="1.3"/>
+            <text x="62" y="63" font-size="10" fill="#993c1d" text-anchor="middle">座舱</text>
+            <rect x="16" y="146" width="92" height="34" rx="7" fill="#faeeda" stroke="#854f0b" stroke-width="1.3"/>
+            <text x="62" y="167" font-size="10" fill="#854f0b" text-anchor="middle">电池</text>
+            <rect x="192" y="42" width="92" height="34" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.3"/>
+            <text x="238" y="63" font-size="10" fill="#185fa5" text-anchor="middle">电驱</text>
+            <rect x="192" y="146" width="92" height="34" rx="7" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.3"/>
+            <text x="238" y="167" font-size="10" fill="#007d7b" text-anchor="middle">电子</text>
+            <g fill="none" stroke-width="2" stroke-linecap="round">
+              <path d="M108 59 C140 59 140 90 122 96" stroke="#993c1d"/>
+              <path d="M108 163 C140 163 140 126 122 120" stroke="#854f0b"/>
+              <path d="M192 59 C160 59 160 90 178 96" stroke="#185fa5"/>
+              <path d="M192 163 C160 163 160 126 178 120" stroke="#007d7b"/>
+            </g>
+            <text x="150" y="196" font-size="8.5" fill="#708278" text-anchor="middle">热泵替代 PTC · 余热梯次回收</text>
+            <text x="16" y="208" font-size="8" fill="#708278" letter-spacing="1">THERMAL · 4 LOOPS</text>
+          </svg>
+          <span class="cat" data-edit="w42.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">动力系统 · 热管理</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w42.meta">No.42 · Thermal Management</div>
+          <h3 data-edit="w42.title">整车热管理 · 四条回路与热泵</h3>
+          <p class="lead" data-edit="w42.lead">电车没有发动机余热可用，暖风要主动造或搬运。四条回路——座舱、电池、电驱、电子，怎么从各管各的变成一张可调度的热网？</p>
+          <p class="story" data-edit="w42.story">先从"热管理归谁管"的口径分歧说起：本页采用跨动力/座舱/智驾的能量层这个定性。四回路章用色块图看第三代八通/九通阀如何做余热梯次回收——系统减重 15–22%、降本 12–18%。电池热管理占一半篇幅：温度通过低温内阻、高温副反应、温差失衡三重机制影响电芯，温差超 5℃ 寿命缩短 20–30%；冷却从风冷、液冷走到冷媒直冷（换热效率 3 倍、整车电耗 −3.1%），低温加热从膜加热走到脉冲自加热与直热；结尾落在 GB 38031—2025 把热扩散从"5 分钟报警"抬到"不起火不爆炸"。热泵章讲清 COP 2–4 随温度衰减的规律、余热回收与冷媒替代。实验台把环境温度和制热方案拨到任意组合，算出冬季电耗与实际续航，看热泵相对 PTC 到底多跑多少公里。</p>
+          <div class="work-foot"><span class="seed" data-edit="w42.seed">源于 · "同样是 500 公里，为什么冬天只跑得到 300"</span><span class="go">进入热管理页 →</span></div>
         </div>
       </a>
           <a class="work" data-cat="fuel" href="/ev-motor/" data-w="w10">
@@ -1885,7 +1920,7 @@ var AegisOrder=(function(){
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38'],
-      fuel:['w40','w41','w10','w11','w13','w14'],
+      fuel:['w40','w41','w42','w10','w11','w13','w14'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],
       mat:['w4','w22'],

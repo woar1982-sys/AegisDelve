@@ -1,0 +1,336 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>整车热管理 · 四条回路与热泵 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/thermal-management/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.subhalf{font-size:15px;font-weight:500;margin:22px 0 0;color:var(--teal);padding-left:10px;border-left:3px solid var(--teal)}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.big .mv{font-size:19px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#loops">四条回路</a><a href="#battery">电池热管理</a><a href="#heatpump">热泵</a><a href="#lab">实验台</a><a href="#source">跨域接口</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">动力系统 · 热管理专题</div>
+<h1>热管理不是"开空调"：<em>四条回路与整车能量层</em></h1>
+<p class="sub">燃油车的暖风是发动机余热"顺手给的"，电车没有这台免费的热源——所有热量都要主动产生或搬运。一辆电车要同时照顾<b>座舱里的人、底盘上的电池、驱动中的电驱、以及高算力芯片</b>，四者的目标温度彼此冲突，又共用有限的电能。这一页按四条回路拆开，重点讲电池热管理（占一半篇幅），再看热泵如何替代 PTC、多通阀如何把四路热量变成一张可调度网络，最后用实验台把环境温度和制热方案拨到任意组合，看冬季续航怎么变。</p>
+<div class="tags"><span>POWERTRAIN · 动力系统</span><span>电池热管理占一半</span><span>数据口径截至 2026-12-02</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 热管理归谁管</h2><span class="hint">先把口径分歧摆出来</span></div>
+<p class="lead">"热管理"这个词在不同资料里被塞进不同抽屉：早期分类把空调划进车身/座舱域，新一代整车架构又把热管理控制器划入动力域。两种说法都不是全错——分歧来自观察角度不同。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>座舱热<span class="en">Cabin</span></h3><p>给人用的：制冷、制热、除湿、除雾。目标是舒适，冬季是整车最大的单项耗能来源之一。</p><div class="k"><b>典型温控：</b>22–24℃</div></div>
+<div class="card"><span class="no">02</span><h3>电池热<span class="en">Battery</span></h3><p>给电芯用的：散热、预热、均温。目标是安全与寿命，直接约束快充功率与可用容量。</p><div class="k"><b>最佳区间：</b>15–35℃，温差 &lt;5℃</div></div>
+<div class="card"><span class="no">03</span><h3>电驱热<span class="en">E-Drive</span></h3><p>给电机、逆变器、OBC 用的。SiC 功率模块与油冷电机热密度高，需要独立散热回路。</p><div class="k"><b>关联：</b>见电控页功率器件章</div></div>
+<div class="card"><span class="no">04</span><h3>电子热<span class="en">Electronics</span></h3><p>给域控与智驾算力芯片用的。L2+/L3 的芯片热密度可达 5–8 W/cm²，是新增的散热负担。</p><div class="k"><b>趋势：</b>独立智驾散热模块成为增量</div></div>
+</div>
+<div class="note"><b>本页采用的口径：</b>热管理是一个<b>横跨动力、座舱、智驾的能量层</b>，不单独归入某个功能域。它服务的对象横跨三域，控制器在架构上可能挂在动力域或独立成热管理域，那是"部署位置"问题，不是"职责边界"问题。不同机构对归属仍有分歧，来源章列了口径出处。本页按热管理对象展开，不按域归属展开。</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>对比</th><th>燃油车</th><th>纯电车</th><th>工程后果</th></tr></thead>
+<tbody>
+<tr><td>暖风热源</td><td>发动机余热，几乎免费</td><td>无余热，靠 PTC 电加热或热泵搬运</td><td>冬季续航显著缩水，制热成了能耗大头</td></tr>
+<tr><td>温控对象</td><td>发动机 + 座舱为主</td><td>电池 + 电驱 + 座舱 + 芯片，四路并行</td><td>回路数、阀件数、控制逻辑全面升级</td></tr>
+<tr><td>冷热冲突</td><td>相对少</td><td>电池要热、电驱要冷、座舱要暖同时发生</td><td>需要多通阀统筹与余热回收</td></tr>
+<tr><td>单车价值量</td><td>约 2000–3000 元</td><td>纯电 PTC 约 5650 元，热泵体系约 7150 元</td><td>是燃油车的 2.5–3 倍，CO₂ 热泵可近万元</td></tr>
+<tr class="trend"><td colspan="4"><b>一句话定性：</b>燃油车的热管理是"散热 + 借用余热"，电车的热管理是"<b>主动造热 + 热量调度</b>"。多出来的不是几个零件，而是一整套能量分配的决策问题——这也是它为什么被叫作"能量层"而不是"空调"。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="loops">
+<div class="sec-h"><span class="no">01</span><h2>四条回路 · 从各管各的到一张网</h2><span class="hint">四回路色块 / 四代架构演进</span></div>
+<p class="lead">把四个温控对象画成四条回路，就能看懂集成化在做什么：第一代四条回路彼此独立，热量白白浪费；第二代用四通阀让电池与座舱简单互通；第三代用八通/九通阀把全部热源收进一个总成，做余热梯次回收；第四代把流道直接做进底盘与电池壳体，取消独立管路。</p>
+<div class="flow">
+<svg viewBox="0 0 1000 300" role="img" aria-label="四条热回路示意：座舱、电池、电驱、电子四条回路通过中央八通阀耦合，实现余热回收与冷热调配">
+<rect width="1000" height="300" fill="#fafbf6"/>
+<text x="16" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">FOUR LOOPS · CENTRAL VALVE ARCHITECTURE</text>
+<rect x="418" y="112" width="164" height="76" rx="14" fill="#f1efe8" stroke="#5f5e5a" stroke-width="2"/>
+<text x="500" y="140" font-size="13" fill="#183e3b" text-anchor="middle" font-weight="600">八通 / 九通阀</text>
+<text x="500" y="160" font-size="10" fill="#647770" text-anchor="middle">整车热量调度中枢</text>
+<g font-size="11.5" font-weight="600">
+<rect x="28" y="38" width="196" height="60" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="1.6"/><text x="126" y="63" text-anchor="middle" fill="#993c1d">① 座舱回路</text><text x="126" y="82" text-anchor="middle" font-size="10" fill="#647770">压缩机·蒸发器·暖风芯体</text>
+<rect x="28" y="202" width="196" height="60" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="1.6"/><text x="126" y="227" text-anchor="middle" fill="#854f0b">② 电池回路</text><text x="126" y="246" text-anchor="middle" font-size="10" fill="#647770">冷板·水泵·Chiller/直冷</text>
+<rect x="776" y="38" width="196" height="60" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.6"/><text x="874" y="63" text-anchor="middle" fill="#185fa5">③ 电驱回路</text><text x="874" y="82" text-anchor="middle" font-size="10" fill="#647770">电机·逆变器·油冷器</text>
+<rect x="776" y="202" width="196" height="60" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.6"/><text x="874" y="227" text-anchor="middle" fill="#007d7b">④ 电子回路</text><text x="874" y="246" text-anchor="middle" font-size="10" fill="#647770">域控·智驾芯片散热</text>
+</g>
+<g fill="none" stroke-width="2.2" stroke-linecap="round">
+<path d="M224 68 C320 68 340 120 418 132" stroke="#993c1d"/>
+<path d="M224 232 C320 232 340 178 418 166" stroke="#854f0b"/>
+<path d="M776 68 C680 68 660 120 582 132" stroke="#185fa5"/>
+<path d="M776 232 C680 232 660 178 582 166" stroke="#007d7b"/>
+</g>
+<g font-size="9.5" fill="#647770">
+<text x="300" y="94">冷量 / 热量调配</text><text x="300" y="222">余热回收到电池</text>
+<text x="660" y="94">电驱余热</text><text x="660" y="222">芯片余热</text>
+</g>
+<text x="500" y="222" font-size="10.5" fill="#854f0b" text-anchor="middle">电机余热可供约 25% 暖风需求</text>
+<text x="500" y="284" font-size="10" fill="#88938a" text-anchor="middle">四回路共用一套冷媒与水路，多通阀决定热量往哪儿走</text>
+</svg>
+<div class="cap">四回路色块示意：中央多通阀把四条原本独立的回路连成可调度网络。</div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>代际</th><th>架构形态</th><th>热量关系</th><th>代表 / 状态</th></tr></thead>
+<tbody>
+<tr><td>第一代</td><td>分散独立回路</td><td>电池、电驱、座舱三套循环，互不往来</td><td>仅低端入门车型少量留存</td></tr>
+<tr><td>第二代</td><td>四通阀简单互通</td><td>电池与座舱余热简单交换，热泵与 PTC 并行</td><td>当前主流中端车型标配</td></tr>
+<tr><td>第三代</td><td>八通 / 九通阀总成</td><td>电机、电池、环境热源跨回路梯次回收</td><td>特斯拉 Octovalve、比亚迪九通阀；2025–2026 主流</td></tr>
+<tr><td>第四代</td><td>底盘一体化热管理</td><td>流道集成于底盘与电池壳体，取消独立管路</td><td>前瞻路线，随滑板底盘逐步落地</td></tr>
+<tr class="trend"><td colspan="4"><b>集成化的硬收益：</b>八通阀架构系统减重 <b>15–22%</b>、成本降低 <b>12–18%</b>；蔚来第三代 ITM 做到 58 合 1，释放约 240 L 前备舱空间。集成的价值不在"少几个零件"，而在把热管理从各管各的变成全局优化——这是续航、快充安全与座舱舒适能同时改善的前提。代价是漏热与维保成本上升，多为整体更换。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="battery">
+<div class="sec-h"><span class="no">02</span><h2>电池热管理 · 本章的一半</h2><span class="hint">温度的三重影响 / 冷却路线 / 低温加热 / 热安全</span></div>
+<p class="lead">电池是四条回路里最"娇贵"的一条：太冷跑不动、太热有风险、冷热不均会短命。它既是本页篇幅最重的部分，也是与<a href="/battery-tech/">电池页</a>耦合最紧的地方——这里只讲"温控怎么做"，电芯化学体系、SOC/SOH 估算与成组结构回到电池页。</p>
+
+<div class="subhalf">2.1 温度通过三重机制影响电池</div>
+<div class="cards tri" style="margin-top:12px">
+<div class="card"><h3>低温 · 功率与容量双衰减</h3><p>电解液黏度随温度下降指数上升，锂离子迁移率降 30–50%；-20℃ 内阻是 25℃ 的 3–4 倍，可用容量衰减 30–50%，峰值功率降低 60%+。</p><div class="k"><b>后果：</b>加速无力、回收变弱、充电析锂风险</div></div>
+<div class="card"><h3>高温 · 副反应与热失控</h3><p>超过 40℃ 加速 SEI 膜分解（每升 10℃ 速率翻 2–3 倍），电解液氧化；产热超过散热即触发链式失控，从电芯到模组扩散可能仅 2–5 分钟。</p><div class="k"><b>后果：</b>寿命骤减、安全风险</div></div>
+<div class="card"><h3>温差 · 一致性杀手</h3><p>电池组内温差超过 <b>5℃</b> 会导致单体容量失衡，循环寿命缩短 <b>20–30%</b>。均温性往往比"绝对温度"更难做好。</p><div class="k"><b>目标：</b>温差 &lt;5℃，最好 ±2℃</div></div>
+</div>
+
+<div class="subhalf">2.2 冷却路线：从风冷到直冷</div>
+<div class="duo">
+<div class="panel"><h3>液冷是当前主流，直冷在快充场景抬头</h3>
+<p><b>风冷：</b>结构简单、成本低，但空气比热容小、受环境温度影响大，仅 A00 级少量使用。<b>液冷：</b>乙二醇水溶液在冷板内循环，经 Chiller 与冷媒换热——散热均匀、控温精准，是当前绝对主流；缺点是链路长、有漏液风险。</p>
+<p><b>冷媒直冷：</b>把空调蒸发器直接做成电池冷板，省掉"冷却液→Chiller"二次换热。换热效率约为液冷单相换热的 <b>3 倍</b>，核心部件从约 12 个减到约 7 个，重量体积减约 <b>30%</b>，整车电耗可降低 <b>3.1%</b>。已量产于比亚迪海豹/海豚、宝马 i3 等。</p>
+<div class="fml">液冷链路：电芯 → 导热硅胶 → 冷板 → 冷却液 → <b>Chiller</b> → 冷媒 → 冷凝器<br>直冷链路：电芯 → 冷板（蒸发器）→ 冷媒 → 冷凝器　<b>少一次换热</b></div></div>
+<div class="panel"><h3>直冷的两道工程坎</h3>
+<p><b>① 两相流均温性：</b>冷媒在微通道内沸腾，后段变气体形成"过热段"导致温差过大。单蛇形流道水平温差可超 5℃；"一分四"并联蛇形 + 上层小冷板可把竖直温差压到 5℃ 以内，双置冷板在 5C 放电下可把最高温从 40.37℃ 压到 27.05℃、温差从 11.4℃ 降到 4.65℃。</p>
+<p><b>② 耐压与密封：</b>直冷板蒸发表压约 3–4 bar，高于液冷的 1.5–2.5 bar，要求爆破压力 ≥4 倍工作压力；冷媒泄漏会直接污染电池模组，集成后多为整体更换，售后成本高于模块化液冷板。</p>
+<div class="note warn" style="margin-top:10px"><b>为什么比亚迪敢先用：</b>磷酸铁锂高温耐受约 80℃、三元约 60℃——材料层面的安全边际，降低了对冷却不均的敏感度。这也是直冷与电池化学体系耦合的典型例子。</div></div>
+</div>
+
+<div class="subhalf">2.3 低温加热：从加热膜到自加热与直热</div>
+<div class="duo">
+<div class="panel"><h3>三条加热路线</h3>
+<p><b>加热膜 / PTC：</b>焦耳热传导进电芯，成熟、便宜、安全，但升温慢、温差大——早期车型 -10℃ 下从 -5℃ 加热到 25℃ 需约 30 分钟，温差 5–8℃。</p>
+<p><b>脉冲自加热：</b>用高频脉冲电流让电池内阻自身发热，升温快且全组均匀。特斯拉车型在 -15℃ 下约 10 分钟升到 20℃、温差可控制在 ±1℃；对 BMS 算法要求极高。另有纹波加热方案，利用车载充电机把直流转成交流纹波，极寒（&lt;-18℃）未预热时把充电时间缩到约 1/4。</p>
+<p><b>直热：</b>热泵循环的高压气态冷媒直接进入电池冷凝板放热，比亚迪实车低温加热速率约 <b>0.49℃/min</b>、模组温差 &lt;5℃。海豹九通阀可切换 8 种模式：电池 &lt;6℃ 启动加热、&gt;10℃ 停止，&gt;38℃ 启动冷却、&lt;33℃ 停止。</p></div>
+<div class="panel"><h3>快充把热管理推到极限</h3>
+<p>4C/5C 超快充与 800V 平台把电池产热推到兆瓦级，液冷板从"水冷"向微通道、直冷/直膨演进，峰值散热功率达 <b>30 kW 以上</b>、控温精度 ±1℃。宁德时代麒麟电池用大面冷却把换热面积扩大 4 倍、控温时间缩短 50%——注意它仍是液冷路线，说明"直冷"与"大面液冷"是两条并行演进的解法，不是简单的新旧替代。</p>
+<div class="fml">热阻链路上每一层都在被压缩：<br>电芯 → <b>导热界面 → 冷板 → 工质 → Chiller → 冷媒</b><br>目标：更少环节、更大面积、更快响应</div>
+<p>热管理系统功耗需控制在整车能耗的约 5% 以内——这是这条回路自己的"能耗预算"，也是为什么余热回收比单纯加大水泵更有价值。</p></div>
+</div>
+
+<div class="subhalf">2.4 热安全：新国标把底线从"报警"抬到"不起火"</div>
+<div class="note warn"><b>GB 38031—2025《电动汽车用动力蓄电池安全要求》</b>已于 <b>2026 年 7 月 1 日</b>实施。热扩散要求从 2020 版的"起火、爆炸前 5 分钟提供报警信号"提升为"<b>不起火、不爆炸（仍需报警），且烟气不对乘员造成伤害</b>"，观察期延长到 <b>2 小时</b>。共 7 项单体测试、17 项电池包/系统测试，新增<b>底部撞击</b>（10 kg 撞击头撞击 3 次，150 焦耳）与<b>300 次快充循环后</b>外部短路测试。对整车侧的意义：电池包布置、底盘防护、整车热管理与报警策略必须同步调整；有测算认为合规成本会使电池系统成本增加约 15–20%。</div>
+<div class="note"><b>热管理与热失控是两件事：</b>热管理负责"正常工况下把温度守住"，热失控防护负责"异常工况下让热量别扩散"——气凝胶隔热、泄压通道、阻燃材料属于后者。新国标把前者的工作质量也纳入了后者的考核：日常温差控制不好，长期会削弱安全冗余。电池本体的安全测试清单见电池页结尾。</div>
+</section>
+
+<section class="sec" id="heatpump">
+<div class="sec-h"><span class="no">03</span><h2>热泵替代 PTC · 搬运热量比制造热量划算</h2><span class="hint">COP / 低温衰减 / 余热回收 / 冷媒替代</span></div>
+<p class="lead">PTC 本质是电热水壶：1 度电最多产 1 度热，能效比不超过 1。热泵是热量搬运工：用压缩机驱动冷媒循环，从车外空气、电池或电驱余热里取热，1 度电可搬运 2–4 度热。差距在低温下会缩小，但不会消失。</p>
+<div class="duo">
+<div class="panel"><h3>COP 随温度下降，但始终优于 PTC</h3>
+<div class="fml">PTC：<b>COP ≈ 1</b>（电能 1:1 转热）<br>热泵：<b>COP 2–4</b>，0℃ 约为 PTC 的 2.2–2.5 倍<br>　　-7℃ 约为 PTC 的 1.5–1.8 倍<br>　　能耗较 PTC 降低 <b>40% 以上</b></div>
+<p>温度越低，热泵从空气中取热越难，COP 持续下滑；普通热泵下限约 -10℃，优化冷媒与压缩机后可到 -15℃ 甚至 -20℃。极寒下常见"热泵 + PTC 双模式"：先用 PTC 快速升温，再由热泵接管稳定运行——此时热泵的价值已不是"大幅增加续航"，而是平衡制热速度与能耗。</p></div>
+<div class="panel"><h3>余热回收：把废热变成暖气</h3>
+<p>电机、电控工作时产生的废热过去直接散掉，集成式热管理把它们收进座舱：电机余热可满足约 <b>25% 暖风需求</b>，电池充电废热可预热座舱。特斯拉 Model 3 的热泵通过八通阀回收电池与电机废热，-31℃ 环境下 21 分钟把车内从 -25℃ 升到 1℃，纯 PTC 车型同期仅到 -17℃。</p>
+<p>2025 年新能源乘用车热泵渗透率约 <b>50%</b>，主流已从"高端选配"变成"主流标配"；PTC 被压缩到极寒备用与低端走量两个窄区间。混动/增程车型因有发动机余热可用，仍多用 PTC + 增程器供热——这是路线差异，不是技术落后。</p></div>
+</div>
+<div class="note"><b>冷媒替代是下一道硬门槛：</b>按法规 2029 年乘用车禁售高 GWP 冷媒（R134a 面临退出）。两条路线并行——<b>CO₂（R744）</b>在 -30℃ 下 COP 仍约 2.1、可覆盖极端低温，但系统压力高达约 130 bar，对阀体与密封要求极高；<b>R290（丙烷）</b>充注量低、换热效率高，难点是可燃气体的整车布置安全。行业采取"CO₂ + R290 双轨并行、R454C 过渡"的策略。热泵性能未来几年还会被冷媒迭代改写，看参数要看清是哪一代冷媒。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>核心互动实验台 · 冬季制热与续航</h2><span class="hint">环境温度 × 制热方案 × 带电量</span></div>
+<p class="lead">选环境温度、制热方案和带电量，实验台按给定的热负荷与 COP 估算制热功率、额外电耗，并算出冬季实际续航。这是简化模型，用来看懂趋势和量级，不是某款车的标定值。</p>
+<div class="lab">
+<div class="lab-h"><h3>热泵 vs PTC 冬季续航换算台</h3><span class="bd">模型：座舱热负荷随温度 2/3/4/5 kW；车速 40 km/h；制热电功率 = 热负荷 ÷ COP；忽略电池低温内阻上升与充电损耗</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>环境温度</label><div class="seg" id="tempSeg"><button data-t="5">5℃</button><button data-t="-5" class="on">-5℃</button><button data-t="-15">-15℃</button><button data-t="-25">-25℃</button></div></div>
+<div class="grp"><label>制热方案</label><div class="seg" id="modeSeg"><button data-m="ptc">PTC 电加热</button><button data-m="hp" class="on">热泵</button><button data-m="hpr">热泵+余热回收</button></div></div>
+<div class="grp"><label>电池带电量 <span class="rv" id="capVal">60 kWh</span></label><input type="range" id="rngCap" min="40" max="100" step="5" value="60"></div>
+<div class="grp"><label>常温基准电耗 <span class="rv" id="baseVal">15 kWh/100km</span></label><input type="range" id="rngBase" min="11" max="20" step="0.5" value="15"></div>
+<div class="grp"><label>快捷场景</label><div class="qbtns" id="scQuick"><button data-t="5" data-m="hp">南方初冬</button><button data-t="-5" data-m="hp">华北冬季</button><button data-t="-15" data-m="hpr">东北余热回收</button><button data-t="-25" data-m="ptc">极寒 PTC</button></div></div>
+</div>
+<div class="lab-vis"><div id="hpSvg"></div><div class="cap">三种方案在当前温度下的制热功率与续航对比</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">当前制热负荷</span><span class="mv" id="oLoad">—<small>kW</small></span></div>
+<div class="metric"><span class="mn">制热能效比 COP</span><span class="mv" id="oCop">—</span></div>
+<div class="metric"><span class="mn">制热电功率</span><span class="mv" id="oPwr">—<small>kW</small></span></div>
+<div class="metric"><span class="mn">额外电耗</span><span class="mv" id="oExtra">—<small>kWh/100km</small></span></div>
+<div class="metric hi"><span class="mn">冬季总电耗</span><span class="mv" id="oTotal">—<small>kWh/100km</small></span></div>
+<div class="metric big"><span class="mn">冬季实际续航</span><span class="mv" id="oRange">—<small>km</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind">—</div>
+<div class="src">模型说明：热负荷按整车座舱需求近似取值（5/-5/-15/-25℃ 对应 2/3/4/5 kW），COP 按各方案在该温度段的典型值阶梯取值（PTC 1.0；热泵 3.0/2.2/1.5/1.2；余热回收 3.3/2.6/2.0/1.6）；续航 = 带电量 ÷ 总电耗 × 100。真实车辆的能耗还受电池低温内阻上升、风阻、胎压、驾驶风格、除雾与人数影响，极寒工况差异可达 2 倍以上。本台只用于理解"方案 × 温度"的相对关系。</div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">05</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么 / 数据出处</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>电池页：</b>电芯化学体系、SOC/SOH 估算、均衡、CTP/CTB 成组结构与成本，归<a href="/battery-tech/">动力电池页</a>。本页只讲"电池温度怎么控"，并在热安全处互链新国标。</p>
+<p><b>电控页：</b>IGBT/SiC 器件特性、OBC/DC-DC、VCU 转矩决策，归<a href="/power-electronics/">电控页</a>。本页只引用电驱余热这一热源，不重复功率器件原理。</p>
+<p><b>整车技术总览页（待建）：</b>热管理控制器在全车 E/E 架构上的挂载位置、区域控制器与域控的拓扑，归总览页。本页只给"跨三域能量层"的职责定性。</p>
+<p><b>车企架构页：</b>具体车型的热管理落地（特斯拉八通阀、比亚迪九通阀、小鹏/小米热泵等）已在六家车企页的对应维度覆盖，本页只讲通用工程逻辑。</p></div>
+<div class="panel"><h3>数据口径与来源</h3>
+<ul class="srclist">
+<li>四回路与集成架构、价值量、渗透率：2026 年汽车热管理系统行业研究报告（三个皮匠报告聚合）；<a href="http://mp.weixin.qq.com/s?__biz=Mzk0Nzc1Njc0Nw==&mid=2247490075&idx=2&sn=9b62ed982ee3a65931665b5803e88aa5" target="_blank" rel="noopener noreferrer">国标落地，全域热泵突围</a>；盖世汽车、GEP Research 口径</li>
+<li>电池热管理与直冷直热：<a href="http://mp.weixin.qq.com/s?__biz=MzU2Njc2MTg5OA==&mid=2247511083&idx=1&sn=5d28b1e1f2e8b4d4ee6d88947428e513" target="_blank" rel="noopener noreferrer">电池冷媒直冷直热：省掉 Chiller 之后</a>（江苏大学、低温工程、比亚迪实车实验数据）；<a href="http://auto.china-nengyuan.com/elink?news_id=225734" target="_blank" rel="noopener noreferrer">中汽研马天翼团队：锂离子动力电池热管理技术</a></li>
+<li>热泵 COP 与低温表现：太平洋保险《2025 长三角新能源汽车冬季实测数据集》相关报道、太平洋汽车网实测、东吴证券/盖世汽车口径</li>
+<li>热扩散新国标：<a href="https://china.cnr.cn/gdgg/20260701/t20260701_527684951.shtml" target="_blank" rel="noopener noreferrer">央广网 · 两项电动汽车新国标解读</a>；<a href="https://www.news.cn/20260714/73f6868edb1b43c8bb17ae8e58193381/c.html" target="_blank" rel="noopener noreferrer">新华网 · 动力电池新国标落地</a></li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>价值量、渗透率、COP 与降温速率来自公开研究与企业宣称，不同机构统计边界差异较大（例如热泵渗透率有 41% 与 50%+ 两套口径，取决于是否含 A00 级与出口车型）。本页为教学梳理，不构成选购或投资建议。</div>
+<div class="note warn"><b>归属分歧说明：</b>热管理是归动力域、座舱域还是独立热管理域，业内口径不一。本页按"跨三域的能量层"组织内容，是教学口径的选择，不代表标准结论。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var TEMP={5:{load:2,cop:{ptc:1,hp:3.0,hpr:3.3}},'-5':{load:3,cop:{ptc:1,hp:2.2,hpr:2.6}},'-15':{load:4,cop:{ptc:1,hp:1.5,hpr:2.0}},'-25':{load:5,cop:{ptc:1,hp:1.2,hpr:1.6}}};
+var NAME={ptc:'PTC 电加热',hp:'热泵',hpr:'热泵+余热回收'};
+var temp=-5,mode='hp';
+function calc(t,m){
+  var T=TEMP[t],cap=+$('rngCap').value,base=+$('rngBase').value;
+  var cop=T.cop[m],load=T.load,pwr=load/cop,extra=pwr*2.5,total=base+extra,range=cap/total*100;
+  $('capVal').textContent=cap+' kWh';$('baseVal').textContent=base+' kWh/100km';
+  $('oLoad').innerHTML=load.toFixed(1)+'<small>kW</small>';
+  $('oCop').textContent=cop.toFixed(1);
+  $('oPwr').innerHTML=pwr.toFixed(2)+'<small>kW</small>';
+  $('oExtra').innerHTML=extra.toFixed(2)+'<small>kWh/100km</small>';
+  $('oTotal').innerHTML=total.toFixed(2)+'<small>kWh/100km</small>';
+  $('oRange').innerHTML=Math.round(range)+'<small>km</small>';
+  var ptcR=cap/(base+T.load/T.cop.ptc*2.5)*100;
+  $('labFind').innerHTML='<b>读这组数：</b>'+t+'℃ 下维持座舱约需 <b>'+load.toFixed(1)+' kW</b> 热量，'+NAME[m]+'的 COP 约 <b>'+cop.toFixed(1)+'</b>，对应制热电功率 <b>'+pwr.toFixed(2)+' kW</b>，折算每百公里多耗 <b>'+extra.toFixed(2)+' kWh</b>。总电耗 '+total.toFixed(2)+' kWh/100km，'+cap+' kWh 电池冬季实际续航约 <b>'+Math.round(range)+' km</b>。若换 PTC，同条件约 '+Math.round(ptcR)+' km，相差 <b>'+Math.round(range-ptcR)+' km</b>。低温下 COP 下降，制热不再"白拿"——这是冬季续航缩水的主要人为因素。';
+  draw(t,m,base,cap,range);
+}
+function draw(t,m,base,cap,range){
+  var T=TEMP[t],keys=['ptc','hp','hpr'],W=430,x0=120;
+  var maxP=T.load/1*1.05;
+  var s='<svg viewBox="0 0 620 214" role="img" aria-label="'+t+'摄氏度下三种制热方案对比，当前方案 '+NAME[m]+'">';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">HEATING POWER @ '+t+'℃</text>';
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i],p=T.load/T.cop[k],w=W*p/maxP,y=38+i*40;
+    var col=k==='ptc'?'#993c1d':k==='hp'?'#185fa5':'#007d7b';
+    var bg=k==='ptc'?'#faece7':k==='hp'?'#e6f1fb':'#e1f5ee';
+    s+='<text x="14" y="'+(y+15)+'" font-size="10.5" fill="#647770">'+NAME[k]+'</text>';
+    s+='<rect x="'+x0+'" y="'+y+'" width="'+W.toFixed(1)+'" height="24" rx="4" fill="'+bg+'"/>';
+    s+='<rect x="'+x0+'" y="'+y+'" width="'+w.toFixed(1)+'" height="24" rx="4" fill="'+col+'" opacity="'+(k===m?1:0.35)+'"/>';
+    s+='<text x="'+(x0+w+8).toFixed(1)+'" y="'+(y+16)+'" font-size="10.5" fill="'+col+'">'+p.toFixed(2)+' kW</text>';
+  }
+  var yB=166;
+  s+='<text x="14" y="'+(yB+14)+'" font-size="11" fill="#854f0b">冬季续航</text>';
+  s+='<text x="'+(x0+W+8)+'" y="'+(yB+14)+'" font-size="15" fill="#854f0b" font-weight="600">'+Math.round(range)+' km</text>';
+  s+='<text x="14" y="202" font-size="10" fill="#88938a">制热功率越低，留给行驶的电越多；深色为当前方案</text>';
+  s+='</svg>';
+  $('hpSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));
+  });}
+}
+bindSeg('tempSeg','data-t',function(v){temp=+v;calc(temp,mode)});
+bindSeg('modeSeg','data-m',function(v){mode=v;calc(temp,mode)});
+['rngCap','rngBase'].forEach(function(id){$(id).addEventListener('input',function(){calc(temp,mode)})});
+var qs=document.querySelectorAll('#scQuick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  var t=+this.getAttribute('data-t'),m=this.getAttribute('data-m');
+  temp=t;mode=m;
+  var tb=document.querySelectorAll('#tempSeg button');for(var a=0;a<tb.length;a++)tb[a].classList.toggle('on',+tb[a].getAttribute('data-t')===t);
+  var mb=document.querySelectorAll('#modeSeg button');for(var b=0;b<mb.length;b++)mb[b].classList.toggle('on',mb[b].getAttribute('data-m')===m);
+  calc(temp,mode);
+});}
+calc(temp,mode);
+})();
+</script>
+</body></html>
