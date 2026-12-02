@@ -1,0 +1,387 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>整车技术总览 · E/E 架构与功能域地图 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/vehicle-tech-overview/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #9fd2bd;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--teal)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:1000px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.subhalf{font-size:15px;font-weight:500;margin:22px 0 0;color:var(--teal);padding-left:10px;border-left:3px solid var(--teal)}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c2,.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--teal)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--teal);color:var(--teal)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--teal)}
+.metric.big .mv{font-size:19px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--teal);font-weight:500}
+.evo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.evo-step{padding:14px 13px;border-right:1px solid var(--line);position:relative}
+.evo-step:last-child{border-right:none}
+.evo-step .gen{font:10px/1 ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.06em}
+.evo-step .st{font-size:14px;font-weight:500;margin:7px 0 6px}
+.evo-step .en{font-size:10px;color:var(--dim);letter-spacing:.03em;margin-bottom:8px}
+.evo-step p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.65}
+.evo-step.d1{background:#f7faf6}.evo-step.d2{background:#eff7f4}.evo-step.d3{background:var(--tealbg)}
+.evo-step .badge{position:absolute;top:0;left:0;right:0;height:3px;background:var(--line)}
+.evo-step.d2 .badge{background:#8ec5b4}.evo-step.d3 .badge{background:var(--teal)}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.map a{text-decoration:none;display:block}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 16px;height:100%;transition:border-color .15s}
+.mcard:hover{border-color:var(--teal)}
+.mcard .tag{font-size:10.5px;letter-spacing:.08em;color:var(--teal)}
+.mcard h4{font-size:14px;font-weight:500;margin:7px 0 6px;color:var(--ink)}
+.mcard p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+.mcard .to{font-size:11px;color:var(--teal);margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#evo">演进主线</a><a href="#orth">正交辨析</a><a href="#constraint">横切约束</a><a href="#lab">实验台</a><a href="#map">功能域地图</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">整车技术 · 开篇总览</div>
+<h1>一辆车的电子骨架：<em>从 ECU 满天飞到中央计算 + 区域控制</em></h1>
+<p class="sub">底盘、智驾、座舱看起来是三门互不搭界的技术，为什么放在一起讲？因为它们都架在<b>同一副电子电气骨架</b>上——骨架决定了算力能不能共享、功能能不能跨域协同、整车能不能 OTA。这一页以 E/E 演进为主线：先分清 ECU / 域控制器 / 区域控制器 / 中央计算的层级关系，再沿博世六阶段走完从分布式到中央计算的路径，重点辨析最容易讲错的<b>「域按功能切、区域按位置切」这对正交概念</b>，最后用一张功能域地图把全站串起来。</p>
+<div class="tags"><span>VEHICLE TECH · 整车技术</span><span>E/E 架构为主线</span><span>数据口径截至 2026-12-02</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 五个词与一对关系</h2><span class="hint">先把层级关系摆平</span></div>
+<p class="lead">行业里五套词经常混着用，尤其"域控制器"和"区域控制器"只差一个字，却不是一回事。先把每个词放回它所在的层级。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>词</th><th>全称</th><th>切分维度</th><th>管什么</th><th>典型形态 / 数量级</th></tr></thead>
+<tbody>
+<tr><td>ECU</td><td>Electronic Control Unit</td><td>单个功能</td><td>一个或一组具体功能：车窗、座椅、车灯、雨刷</td><td>分布式时代单车 80–120 个，高端车可达 150+</td></tr>
+<tr><td>DCU</td><td>Domain Control Unit</td><td>功能域</td><td>聚合一个功能域内的多个 ECU，域内功能整合</td><td>智驾 / 座舱 / 动力 / 底盘 / 车身，五大域控</td></tr>
+<tr><td>域控制器</td><td>Domain Controller</td><td>按"是什么"切</td><td>按功能属性归堆，跨车身位置调集信号</td><td>五域 → 三域（智驾 / 座舱 / 车控）的跨域融合</td></tr>
+<tr><td>区域控制器</td><td>Zone Control Unit / ZCU</td><td>按"在哪里"切</td><td>就近管理本物理区域的传感器、执行器、配电与负载</td><td>前车身 / 左车身 / 右车身 / 后车身，3–4 个</td></tr>
+<tr class="trend"><td>中央计算</td><td>Central Compute</td><td>整车算力与决策</td><td>统筹智驾、座舱、整车控制，软件集中部署</td><td>1–2 个高性能计算单元，算力 100 TOPS 以上起</td></tr>
+</tbody></table></div>
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>最关键的一句：域是内容，架构是组织方式</h3>
+<p>博世五域（动力 / 底盘 / 车身 / 座舱 / 智驾）是按<b>功能</b>给电子系统归堆的切法；它与机械视角的"五大系统"不是一个层面——后者按<b>总成</b>切，前者按<b>电子功能</b>切。</p>
+<p>更准确的说法是：<b>域是 E/E 架构的"内容"，E/E 架构是域的"组织方式"</b>。同样五个域，可以分散在 100 个 ECU 里，也可以集中进 1 台中央计算单元——域没变，组织方式变了。</p></div>
+<div class="panel"><h3>为什么这一层单独成页</h3>
+<p>动力总成、车企平台架构都只是"挂在骨架上的节点"。E/E 架构是<b>横切所有域的平台层</b>：它既是技术，也是动力 / 底盘 / 智驾各域的约束条件。</p>
+<p>它回答了一个分类问题：底盘、智驾、座舱为什么能放在一起——<b>它们都是架在同一副电子骨架上的功能域</b>。骨架讲清了，后面每个域页才知道自己的位置。</p></div>
+</div>
+<div class="note"><b>术语边界：</b>本页的"整车技术"= 动力之外的功能域 + 电子骨架。动力域自身的大脑与功率硬件（MCU / BMS / VCU、逆变器、SiC）在<a href="/power-electronics/">电控页</a>，热管理在<a href="/thermal-management/">热管理页</a>，两边互链不重复。</div>
+</section>
+
+<section class="sec" id="evo">
+<div class="sec-h"><span class="no">01</span><h2>三段六步 · E/E 演进主线</h2><span class="hint">博世路线图 / 时间轴主干</span></div>
+<p class="lead">博世把 E/E 演进划成六阶段，业内普遍接受。六步又归为三个代际：<b>分布式 → 域集中 → 中央集中（中央计算 + 区域控制）</b>。这是理解所有架构新闻的时间轴。</p>
+<div class="evo">
+<div class="evo-step d1"><div class="badge"></div><div class="gen">第一代 · 分布式</div><div class="st">① 模块化</div><div class="en">MODULAR</div><p>一个 ECU 管一个功能。灯、门、无钥匙各有一个控制器，功能增加即 ECU 增加。</p></div>
+<div class="evo-step d1"><div class="badge"></div><div class="gen">第一代 · 分布式</div><div class="st">② 集成化</div><div class="en">INTEGRATED</div><p>单个 ECU 管多个功能，ECU 数量略减。中央网关出现，跨总线协议转换。</p></div>
+<div class="evo-step d2"><div class="badge"></div><div class="gen">第二代 · 域集中</div><div class="st">③ 域集中</div><div class="en">DOMAIN-CENTRALIZED</div><p>按功能划五大域，域控制器聚合 ECU。CAN-FD 与百兆 / 千兆以太网并存。</p></div>
+<div class="evo-step d2"><div class="badge"></div><div class="gen">第二代 · 域集中</div><div class="st">④ 跨域融合</div><div class="en">DOMAIN FUSION</div><p>五域合并为三域（智驾 / 座舱 / 车控），动力+底盘+车身收敛进整车控制域。</p></div>
+<div class="evo-step d3"><div class="badge"></div><div class="gen">第三代 · 中央集中</div><div class="st">⑤ 中央计算</div><div class="en">CENTRAL COMPUTE</div><p>1–2 个中央计算平台 + 3–4 个区域控制器。以太网成骨干，SOA 软件分层。</p></div>
+<div class="evo-step d3"><div class="badge"></div><div class="gen">第三代 · 中央集中</div><div class="st">⑥ 车云计算</div><div class="en">VEHICLE CLOUD</div><p>车端算力与云端协同，部分计算与训练上云。路线图终点，仍在演进中。</p></div>
+</div>
+<div class="flow">
+<svg viewBox="0 0 1200 250" role="img" aria-label="E/E 架构四代拓扑演进：分布式、域集中、跨域融合、中央计算加区域控制">
+<rect width="1200" height="250" fill="#fafbf6"/>
+<text x="20" y="24" font-size="11" fill="#88938a" letter-spacing="1.5">TOPOLOGY EVOLUTION · 箭头方向 = 算力集中度提升 / 线束收缩</text>
+<!-- 1 分布式 -->
+<text x="150" y="52" font-size="12" fill="#647770" text-anchor="middle">① 分布式</text>
+<g fill="#e1f5ee" stroke="#007d7b" stroke-width="1">
+<rect x="52" y="70" width="34" height="22" rx="5"/><rect x="94" y="70" width="34" height="22" rx="5"/><rect x="136" y="70" width="34" height="22" rx="5"/><rect x="178" y="70" width="34" height="22" rx="5"/><rect x="220" y="70" width="34" height="22" rx="5"/>
+<rect x="52" y="110" width="34" height="22" rx="5"/><rect x="94" y="110" width="34" height="22" rx="5"/><rect x="136" y="110" width="34" height="22" rx="5"/><rect x="178" y="110" width="34" height="22" rx="5"/><rect x="220" y="110" width="34" height="22" rx="5"/>
+<rect x="52" y="150" width="34" height="22" rx="5"/><rect x="94" y="150" width="34" height="22" rx="5"/><rect x="136" y="150" width="34" height="22" rx="5"/><rect x="178" y="150" width="34" height="22" rx="5"/><rect x="220" y="150" width="34" height="22" rx="5"/>
+</g>
+<g stroke="#9fbdb2" stroke-width="0.8"><path d="M69 92V110M111 92V110M153 92V110M195 92V110M237 92V110M69 132V150M111 132V150M153 132V150M195 132V150M237 132V150"/></g>
+<text x="137" y="200" font-size="10.5" fill="#88938a" text-anchor="middle">80–120 个 ECU · CAN/LIN 点对点</text>
+<!-- arrow -->
+<text x="300" y="135" font-size="22" fill="#a9c9bf" text-anchor="middle">→</text>
+<!-- 2 域集中 -->
+<text x="455" y="52" font-size="12" fill="#647770" text-anchor="middle">②–③ 域集中 / 融合</text>
+<rect x="365" y="78" width="180" height="110" rx="10" fill="#eaf4f0" stroke="#8ec5b4" stroke-width="1.5"/>
+<g fill="#8ec5b4"><rect x="380" y="94" width="150" height="18" rx="4"/><rect x="380" y="120" width="150" height="18" rx="4"/><rect x="380" y="146" width="150" height="18" rx="4"/></g>
+<g fill="#185fa5" font-size="9.5"><text x="455" y="107" text-anchor="middle" fill="#fff">智驾域控 · 高算力</text><text x="455" y="133" text-anchor="middle" fill="#fff">座舱域控 · 高算力</text><text x="455" y="159" text-anchor="middle" fill="#fff">车控域 · 动力/底盘/车身</text></g>
+<text x="455" y="200" font-size="10.5" fill="#88938a" text-anchor="middle">五域 → 三域 · CAN-FD + 以太网</text>
+<!-- arrow -->
+<text x="600" y="135" font-size="22" fill="#a9c9bf" text-anchor="middle">→</text>
+<!-- 3 中央+区域 -->
+<text x="830" y="52" font-size="12" fill="#647770" text-anchor="middle">④ 中央计算 + 区域控制</text>
+<rect x="700" y="62" width="260" height="64" rx="10" fill="#007d7b"/>
+<text x="830" y="88" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">中央计算平台（1–2 个）</text>
+<text x="830" y="108" font-size="10" fill="#d9f0e9" text-anchor="middle">智驾 + 座舱 + 整车控制 · 软件集中部署</text>
+<g stroke="#007d7b" stroke-width="1.6" fill="none"><path d="M760 126V154M830 126V154M900 126V154"/></g>
+<g fill="#e1f5ee" stroke="#007d7b" stroke-width="1.4"><rect x="716" y="154" width="88" height="38" rx="7"/><rect x="786" y="154" width="88" height="38" rx="7"/><rect x="856" y="154" width="88" height="38" rx="7"/></g>
+<g font-size="10" fill="#007d7b" text-anchor="middle"><text x="760" y="177">前区域 ZCU</text><text x="830" y="177">左区域 ZCU</text><text x="900" y="177">右区域 ZCU</text></g>
+<text x="830" y="214" font-size="10.5" fill="#88938a" text-anchor="middle">25–35 个节点 · 以太网 TSN 骨干 · SOA</text>
+<!-- metrics -->
+<line x1="1000" y1="60" x2="1000" y2="220" stroke="#d5dfd5" stroke-dasharray="4 4"/>
+<text x="1020" y="82" font-size="11" fill="#854f0b" font-weight="600">收益（公开口径）</text>
+<text x="1020" y="110" font-size="11" fill="#647770">ECU：80–120 → 25–35</text>
+<text x="1020" y="136" font-size="11" fill="#647770">线束：缩短 40%–50%</text>
+<text x="1020" y="162" font-size="11" fill="#647770">Model 3 比 Model S 少 17 kg 线束</text>
+<text x="1020" y="188" font-size="11" fill="#647770">OTA：整车一次刷写 → 分钟级</text>
+<text x="1020" y="214" font-size="10" fill="#88938a">数字为研究/企业公开口径，非标定值</text>
+</svg>
+<div class="cap">四代拓扑示意 · 数量与收益为公开研究口径的近似值，用于理解趋势</div>
+</div>
+<div class="note"><b>别把演进画成直线：</b>2026 年北京车展已无车企发布全新域集中式架构，中央计算 + 区域控制成主流路线；但老平台仍在服役，大量车型处于"分布式 ECU + 域控"的过渡态。广汽星灵 4.0（六域合一、带宽 5 倍、跨系统响应 2 ms、OTA 30 min→8 min）、零跑 D19（1280 TOPS 舱驾一体）、大众与小鹏 CEA、问界 M9 魔方平台 2.0 是不同断面的量产样本。</div>
+</section>
+
+<section class="sec" id="orth">
+<div class="sec-h"><span class="no">02</span><h2>正交辨析 · 功能域按"是什么"切，区域按"在哪里"切</h2><span class="hint">全书最容易讲错的一节</span></div>
+<p class="lead">域控制器（Domain）与区域控制器（Zone）不是新旧替代关系，而是<b>两个正交的维度</b>——一辆车可以同时是"五域架构"和"三区域架构"。搞混这一点，就会把 ZCU 误读成"域控的升级版"。</p>
+<div class="flow">
+<svg viewBox="0 0 1200 280" role="img" aria-label="域控制器按功能纵向切分整车，区域控制器按物理位置横向切分整车，两个维度正交叠加">
+<rect width="1200" height="280" fill="#fafbf6"/>
+<text x="24" y="24" font-size="11" fill="#88938a" letter-spacing="1.5">DOMAIN（按功能）⊥ ZONE（按位置）· 同一辆车的两套切法</text>
+<!-- 左：功能域纵切 -->
+<text x="300" y="52" font-size="13" fill="#185fa5" text-anchor="middle" font-weight="600">Domain · 按功能切（诸侯制）</text>
+<rect x="80" y="68" width="440" height="150" rx="12" fill="#fff" stroke="#185fa5" stroke-width="1.6"/>
+<g opacity="0.88">
+<rect x="88" y="76" width="82" height="134" rx="6" fill="#e6f1fb"/><rect x="176" y="76" width="82" height="134" rx="6" fill="#d3e7f7"/><rect x="264" y="76" width="82" height="134" rx="6" fill="#e6f1fb"/><rect x="352" y="76" width="82" height="134" rx="6" fill="#d3e7f7"/><rect x="440" y="76" width="72" height="134" rx="6" fill="#e6f1fb"/>
+</g>
+<g font-size="10.5" fill="#185fa5" text-anchor="middle"><text x="129" y="150">智驾域</text><text x="217" y="150">座舱域</text><text x="305" y="150">动力域</text><text x="393" y="150">底盘域</text><text x="476" y="150">车身域</text></g>
+<text x="300" y="244" font-size="10.5" fill="#647770" text-anchor="middle">每个域纵贯全车 · 信号要跨车身走线到域控</text>
+<!-- 中间正交符号 -->
+<text x="600" y="160" font-size="54" fill="#a9c9bf" text-anchor="middle">⊥</text>
+<text x="600" y="196" font-size="11" fill="#88938a" text-anchor="middle">正交</text>
+<!-- 右：区域横切 -->
+<text x="900" y="52" font-size="13" fill="#007d7b" text-anchor="middle" font-weight="600">Zone · 按位置切（郡县制）</text>
+<rect x="680" y="68" width="440" height="150" rx="12" fill="#fff" stroke="#007d7b" stroke-width="1.6"/>
+<g opacity="0.9">
+<rect x="688" y="76" width="424" height="44" rx="6" fill="#e1f5ee"/><rect x="688" y="126" width="424" height="42" rx="6" fill="#c9eade"/><rect x="688" y="174" width="424" height="36" rx="6" fill="#e1f5ee"/>
+</g>
+<g font-size="10.5" fill="#007d7b" text-anchor="middle"><text x="900" y="103">前车身 ZCU · 前灯/前电机/前悬传感器</text><text x="900" y="152">左车身 ZCU · 左门/左座椅/左执行器</text><text x="900" y="196">右车身 ZCU · 右门/右座椅/右执行器</text></g>
+<text x="900" y="244" font-size="10.5" fill="#647770" text-anchor="middle">就近接入 · 线束短 · 配电与负载一起管</text>
+</svg>
+<div class="cap">左：Domain 按功能纵切；右：Zone 按物理位置横切。两套切法叠加在同一辆车上，互不取代</div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>维度</th><th>域控制器 Domain</th><th>区域控制器 Zone</th></tr></thead>
+<tbody>
+<tr><td>切分依据</td><td>功能属性（智驾 / 座舱 / 动力…）</td><td>物理位置（前 / 左 / 右 / 后车身）</td></tr>
+<tr><td>类比</td><td>诸侯制：一个职能管全国</td><td>郡县制：一块地方管所有职能</td></tr>
+<tr><td>通信接口</td><td>CAN 广播式 + 域内以太网</td><td>以太网 TSN 上行 + 区域内 CAN/LIN</td></tr>
+<tr><td>配电</td><td>不负责配电，功能集中是目标</td><td>天然适配智能配电：就近管理负载</td></tr>
+<tr><td>核心收益</td><td>域内算力聚合、功能整合</td><td>线束缩短、I/O 分离、OTA 难度下降</td></tr>
+<tr><td>软件形态</td><td>面向信号，软硬尚未彻底解耦</td><td>面向服务（SOME/IP），适配 SDV</td></tr>
+<tr class="trend"><td>是否互相替代</td><td colspan="2"><b>否。</b>功能域与区域长期并存——中央计算负责"是什么功能"，区域控制器负责"信号从哪来、电给谁"。特斯拉 Model 3 的三个 ZCU 就是按位置切，但智驾功能仍由中央计算承担。</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>典型误读：</b>"中央计算 + 区域控制"里的"区域"不是第五个功能域，而是把原本属于各域的<b>物理 I/O 与配电</b>按位置重新组织。功能逻辑上移中央，物理接口下沉区域——这才是这对正交概念的正确打开方式。</div>
+</section>
+
+<section class="sec" id="constraint">
+<div class="sec-h"><span class="no">03</span><h2>横切约束 · 通信、供电、软件三层</h2><span class="hint">架构不只是画盒子</span></div>
+<p class="lead">拓扑图上的盒子好画，真正决定架构成败的是三条横切约束：<b>通信主干的带宽与确定性、供电冗余、软件分层</b>。这三层跟不上，中央计算就只是把 ECU 搬了个家。</p>
+<div class="cards c3">
+<div class="card"><span class="no">01</span><h3>通信主干<span class="en">CAN → 车载以太网 TSN</span></h3>
+<p>分布式时代 CAN / LIN / FlexRay / MOST 各管一段；域集中用 CAN-FD + 百兆/千兆以太网，跨域要经网关多跳；中央 + 区域升级到 10G 以太网、PCIe 甚至光纤，环网 / 星型扁平化，跳数减少。</p>
+<div class="k"><b>TSN 的意义：</b>给以太网加上确定性，才能承载刹车、转向这类对时延 / 抖动极敏感的控制流量。2026 年骨干网以太网渗透率约 60%，TSN 渗透率约 61%。</div></div>
+<div class="card"><span class="no">02</span><h3>供电冗余<span class="en">POWER REDUNDANCY</span></h3>
+<p>分布式架构靠机械继电器与保险丝配电盒；区域架构把配电单元按区域重布，用智能高边开关（HSD）替代继电器，更靠近负载、可诊断可预警。L3 及以上要求双路独立供电，避免单点断电让冗余系统一起失效。</p>
+<div class="k"><b>为什么重要：</b>智驾域算得再快，若供电共因失效，冗余传感器和计算单元同时掉电——L3 的安全论证就断了。</div></div>
+<div class="card"><span class="no">03</span><h3>软件分层<span class="en">SOA / SOME-IP</span></h3>
+<p>从"面向信号"转向"面向服务"：区域控制器要开空调，调用座舱域提供的服务接口即可，不必关心实现细节。SOA 整合跨域功能，实现软硬件解耦，是整车 OTA 与算力共享的前提。</p>
+<div class="k"><b>落地约束：</b>需同时满足 AUTOSAR Adaptive、ISO 21434 网络安全与 OTA 签名回滚。GB 44495 已于 2026 年 7 月实施，在售车型过渡期至 2028 年 1 月。</div></div>
+</div>
+<div class="note"><b>CAN 不会被以太网全面取代：</b>CAN 收发器成本以元计、线束简单、数十年车型验证数据无可替代；门窗、座椅、低速传感器用 CAN-FD 的 5 Mbps 绰绰有余。真实路径是<b>分层</b>——以太网 + TSN 接管骨干网与高带宽感知回传，CAN / CAN-FD 留在区域内部的低速执行层。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>核心互动实验台 · 架构拓扑切换台</h2><span class="hint">架构 × 功能数 × 算力档位</span></div>
+<p class="lead">切换三种架构、拖动整车功能数、选择智驾算力档位，实验台按公开口径的简化模型估算 ECU 节点数、线束长度、整车 OTA 时长与算力利用率。用来看懂量级和趋势，不是某款车的工程标定。</p>
+<div class="lab">
+<div class="lab-h"><h3>架构拓扑切换台</h3><span class="bd">模型：功能数→ECU 收敛系数 / 线束按功能数与架构系数折算 / 算力利用率决定等效部署算力</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>电子电气架构</label><div class="seg" id="archSeg"><button data-a="flat">分布式</button><button data-a="domain" class="on">域集中</button><button data-a="zonal">中央+区域</button></div></div>
+<div class="grp"><label>整车功能数 <span class="rv" id="funVal">40 项</span></label><input type="range" id="rngFun" min="20" max="70" step="5" value="40"></div>
+<div class="grp"><label>智驾算力档位</label><div class="seg" id="powSeg"><button data-p="30">L2 · 30 TOPS</button><button data-p="100" class="on">L3 · 100 TOPS</button><button data-p="500">L4 · 500 TOPS</button></div></div>
+<div class="grp"><label>快捷场景</label><div class="qbtns" id="scQuick"><button data-a="flat" data-p="30">老平台 · L2</button><button data-a="domain" data-p="100">主流域控 · L3</button><button data-a="zonal" data-p="500">新架构 · L4</button></div></div>
+</div>
+<div class="lab-vis"><div id="topoSvg"></div><div class="cap">三种架构在当前功能数下的节点规模对比 · 深色为当前架构</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">ECU / 节点数</span><span class="mv" id="oEcu">—</span></div>
+<div class="metric"><span class="mn">整车线束长度</span><span class="mv" id="oHar">—<small>m</small></span></div>
+<div class="metric"><span class="mn">整车 OTA 时长</span><span class="mv" id="oOta">—<small>min</small></span></div>
+<div class="metric"><span class="mn">算力利用率</span><span class="mv" id="oUtil">—<small>%</small></span></div>
+<div class="metric hi"><span class="mn">该档位需部署物理算力</span><span class="mv" id="oPhys">—<small>TOPS</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind">—</div>
+<div class="src">模型说明：功能数按 20–70 项取值；分布式 ECU ≈ 功能数×2.5（默认 40 项→100 个），域集中 ≈ 5+功能数×0.5，中央+区域 ≈ 5+功能数×0.25；线束基准 = 功能数×65 m，再乘架构系数（1.0 / 0.65 / 0.5），对应公开口径的"缩短 40%–50%"；OTA 时长按"逐 ECU 刷写"与"中央集中刷写"简化；算力利用率取 5% / 25% / 60% 三档，需部署物理算力 = 档位算力 ÷ 利用率。真实数值受芯片选型、传感器数量、冗余等级与厂商工程能力影响极大，本台只用于理解相对关系。</div>
+</div>
+</section>
+
+<section class="sec" id="map">
+<div class="sec-h"><span class="no">05</span><h2>功能域地图与资料口径</h2><span class="hint">一张图串起全站 / 本页不写什么</span></div>
+<p class="lead">E/E 骨架讲完，把挂在这副骨架上的功能域还回各自的专题页。这张地图就是"整车技术"这个分类的目录。</p>
+<div class="map">
+<a href="/auto-architecture-overview/"><div class="mcard"><div class="tag">VEHICLE · 已上线</div><h4>整车架构横向对比</h4><p>六家车企 × 五大系统的架构对比，从平台命名到技术收敛路线。看"不同车企怎么组织同一副骨架"。</p><div class="to">→ 新能源汽车分类 · 总览</div></div></a>
+<a href="/tesla-architecture/"><div class="mcard"><div class="tag">E/E · 已上线</div><h4>特斯拉 E/E 章节</h4><p>44 个 ECU → CCM 中央计算、FSD 作为第三轴。本页的演进主线在实车上的落地样本。</p><div class="to">→ 新能源汽车分类 · 特斯拉</div></div></a>
+<a href="/power-electronics/"><div class="mcard"><div class="tag">POWER DOMAIN · 已上线</div><h4>动力域的大脑与硬件</h4><p>MCU / VCU / SiC 逆变器 / OBC / DC-DC。动力域控是挂在骨架上的节点，细节在电控页。</p><div class="to">→ 动力系统分类 · 电控</div></div></a>
+<a href="/thermal-management/"><div class="mcard"><div class="tag">ENERGY LAYER · 已上线</div><h4>跨三域的能量层</h4><p>四条热回路跨动力 / 座舱 / 智驾。热管理控制器的挂载位置在本页讲骨架，回路细节在热管理页。</p><div class="to">→ 动力系统分类 · 热管理</div></div></a>
+</div>
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>本页不写什么 · 与相邻专题的边界</h3>
+<p><b>电控页：</b>MCU 的 FOC / SVPWM、SiC vs IGBT、OBC / DC-DC、VCU 转矩仲裁，归<a href="/power-electronics/">电控页</a>。本页只把动力域控视为"骨架上的节点"。</p>
+<p><b>电池页：</b>电芯化学、成组结构、BMS 与成本，归<a href="/battery-tech/">电池页</a>。本页不碰电化学。</p>
+<p><b>车企页：</b>具体车型的 E/E 落地（特斯拉 CCM、大众 E³、小鹏 CEA 等）在六家车企架构页。本页只讲通用工程逻辑与演进主线。</p>
+<p><b>底盘 / 智驾 / 座舱：</b>这三个功能域的深度专题属于整车技术分类的后续页面，本页只给它们在骨架上的位置与互链入口。</p></div>
+<div class="panel"><h3>数据口径与来源</h3>
+<ul class="srclist">
+<li>博世六阶段路线图与三阶段归纳：<a href="https://www.eelinkx.com/?p=16340" target="_blank" rel="noopener noreferrer">深度解读汽车电子电气架构演进历程</a>；<a href="https://www.eelinkx.com/?p=20731" target="_blank" rel="noopener noreferrer">什么是电子电气架构</a>（电子人的伊甸园）</li>
+<li>ECU 数量、线束收益与量产节奏：西部证券 / 三个皮匠报告聚合《当前汽车电子的主要架构和演进情况》<a href="https://www.sgpjbg.com/searchtag/27150463.html" target="_blank" rel="noopener noreferrer">汽车电子电气架构的发展趋势</a>；2025 年 ZCU 前装交付 289.9 万辆、同比 +92.79%</li>
+<li>Domain vs Zone 正交辨析、TSN 与 SOA：<a href="https://news.qq.com/rain/a/20241114A02GOR00" target="_blank" rel="noopener noreferrer">天天说的汽车 ZCU，到底是个啥</a>；<a href="https://www.eeworld.com.cn/qcdz/eic683755.html" target="_blank" rel="noopener noreferrer">电子工程世界 · ZCU 解析</a>；<a href="http://community.aijishu.com/a/1060000000506492" target="_blank" rel="noopener noreferrer">极术社区 · Zone 和 Domain 差别在哪里</a></li>
+<li>通信分层与 TSN 渗透率：<a href="https://www.sgpjbg.com.cn/searchtag/27152320.html" target="_blank" rel="noopener noreferrer">智能网联汽车通讯架构</a>；GB 44495 实施节点与过渡期</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>渗透率、ECU 数量、线束收益来自公开研究与行业报告，不同机构的市场范围（中国/全球）、车型口径（乘用车/全车型）与"渗透"计量对象（节点/车辆）不同，数字会有差异。本页为教学梳理，不构成选购或投资建议。</div>
+<div class="note warn"><b>口径分歧说明：</b>"整车技术"作为分类名、"E/E 架构 = 总览页主线"是本站的编辑口径；行业内功能域 / 总成清单 / 分层体系三套口径并存，本页的选择不代表标准结论。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var ARCH={
+  flat:{name:'分布式',per:2.5,base:0,harness:1.0,otaPer:1.5,otaFix:0,util:5,color:'#5f5e5a',bg:'#f1efe8'},
+  domain:{name:'域集中',per:0.5,base:5,harness:0.65,otaPer:1.2,otaFix:0,util:25,color:'#185fa5',bg:'#e6f1fb'},
+  zonal:{name:'中央+区域',per:0.25,base:5,harness:0.5,otaPer:0,otaFix:10,util:60,color:'#007d7b',bg:'#e1f5ee'}
+};
+var NAME={30:'L2 30 TOPS',100:'L3 100 TOPS',500:'L4 500 TOPS'};
+var arch='domain',power=100;
+function ecu(a,f){var A=ARCH[a];return Math.round(A.base+f*A.per);}
+function calc(){
+  var f=+$('rngFun').value,A=ARCH[arch],n=ecu(arch,f);
+  var harness=Math.round(f*65*A.harness);
+  var ota=Math.round(A.otaFix+n*A.otaPer);
+  var phys=Math.round(power/(A.util/100));
+  $('funVal').textContent=f+' 项';
+  $('oEcu').textContent=n+' 个';
+  $('oHar').innerHTML=harness+'<small>m</small>';
+  $('oOta').innerHTML=ota+'<small>min</small>';
+  $('oUtil').innerHTML=A.util+'<small>%</small>';
+  $('oPhys').innerHTML=phys.toFixed(0)+'<small>TOPS</small>';
+  var flatN=ecu('flat',f),zonN=ecu('zonal',f);
+  $('labFind').innerHTML='<b>读这组数：</b>'+f+' 项整车功能在'+A.name+'架构下约需 <b>'+n+' 个</b> ECU / 节点，整车线束约 <b>'+harness+' m</b>，一次整车 OTA 约 <b>'+ota+' min</b>。该架构算力利用率约 <b>'+A.util+'%</b>，要支撑 '+NAME[power]+' 的智驾档位，理论上需部署物理算力约 <b>'+phys.toFixed(0)+' TOPS</b>。同为 '+f+' 项功能，分布式需 '+flatN+' 个 ECU、中央+区域仅 '+zonN+' 个——集中化省掉的不只是盒子，更是线束、刷写与跨域协同的复杂度。';
+  draw(f,n);
+}
+function draw(f,n){
+  var keys=['flat','domain','zonal'],W=300,x0=118;
+  var mx=ecu('flat',f)*1.06;
+  var s='<svg viewBox="0 0 620 214" role="img" aria-label="三种架构在当前功能数下的 ECU 节点数对比，当前为'+ARCH[arch].name+'">';
+  s+='<rect width="620" height="214" fill="#ffffff"/>';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">NODE COUNT @ '+f+' FUNCTIONS</text>';
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i],A=ARCH[k],v=ecu(k,f),w=W*v/mx,y=38+i*40;
+    s+='<text x="14" y="'+(y+15)+'" font-size="10.5" fill="#647770">'+A.name+'</text>';
+    s+='<rect x="'+x0+'" y="'+y+'" width="'+W+'" height="24" rx="4" fill="'+A.bg+'"/>';
+    s+='<rect x="'+x0+'" y="'+y+'" width="'+w.toFixed(1)+'" height="24" rx="4" fill="'+A.color+'" opacity="'+(k===arch?1:0.32)+'"/>';
+    s+='<text x="'+(x0+w+8).toFixed(1)+'" y="'+(y+16)+'" font-size="10.5" fill="'+A.color+'">'+v+' 个</text>';
+  }
+  var yB=166;
+  s+='<text x="14" y="'+(yB+14)+'" font-size="11" fill="#854f0b">当前架构</text>';
+  s+='<text x="'+(x0+W+8)+'" y="'+(yB+14)+'" font-size="13" fill="#007d7b" font-weight="600">'+ARCH[arch].name+'</text>';
+  s+='<text x="14" y="202" font-size="10" fill="#88938a">深色为当前架构 · 节点数按简化收敛系数估算</text>';
+  s+='</svg>';
+  $('topoSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));
+  });}
+}
+bindSeg('archSeg','data-a',function(v){arch=v;calc();});
+bindSeg('powSeg','data-p',function(v){power=+v;calc();});
+$('rngFun').addEventListener('input',calc);
+var qs=document.querySelectorAll('#scQuick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  arch=this.getAttribute('data-a');power=+this.getAttribute('data-p');
+  var ab=document.querySelectorAll('#archSeg button');for(var a=0;a<ab.length;a++)ab[a].classList.toggle('on',ab[a].getAttribute('data-a')===arch);
+  var pb=document.querySelectorAll('#powSeg button');for(var b=0;b<pb.length;b++)pb[b].classList.toggle('on',+pb[b].getAttribute('data-p')===power);
+  calc();
+});}
+calc();
+})();
+</script>
+</body></html>

@@ -347,9 +347,10 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>42</i></span>
+<span class="chip on" data-f="all">全部目录 <i>43</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>07</i></span>
+<span class="chip" data-f="veh">整车技术 <i>01</i></span>
 <span class="chip" data-f="fuel">动力系统 <i>07</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
@@ -609,7 +610,43 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-fuel"><span class="no">03</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">07 ENTRY</span></div>
+        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">01 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="veh" href="/vehicle-tech-overview/" data-w="w43">
+        <div class="work-cover" style="background:#f0f7f4">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="E/E 架构演进示意：从大量分散 ECU 收敛到中央计算加区域控制器">
+            <rect width="300" height="220" fill="#f0f7f4"/>
+            <text x="18" y="30" font-size="9.5" fill="#007d7b" letter-spacing="1">E/E ARCHITECTURE</text>
+            <g fill="#c9e3d8" stroke="#007d7b" stroke-width="0.7">
+              <rect x="18" y="48" width="22" height="15" rx="3"/><rect x="46" y="48" width="22" height="15" rx="3"/><rect x="74" y="48" width="22" height="15" rx="3"/><rect x="18" y="70" width="22" height="15" rx="3"/><rect x="46" y="70" width="22" height="15" rx="3"/><rect x="74" y="70" width="22" height="15" rx="3"/>
+              <rect x="18" y="92" width="22" height="15" rx="3"/><rect x="46" y="92" width="22" height="15" rx="3"/><rect x="74" y="92" width="22" height="15" rx="3"/>
+            </g>
+            <text x="57" y="124" font-size="9" fill="#647770" text-anchor="middle">分布式 ECU</text>
+            <path d="M112 82h44" stroke="#007d7b" stroke-width="1.6" marker-end="url(#ar)"
+              /><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#007d7b"/></marker></defs>
+            <text x="134" y="72" font-size="8.5" fill="#88938a" text-anchor="middle">收敛</text>
+            <rect x="170" y="46" width="112" height="40" rx="8" fill="#007d7b"/>
+            <text x="226" y="71" font-size="11" fill="#fff" text-anchor="middle" font-weight="600">中央计算平台</text>
+            <g stroke="#007d7b" stroke-width="1.3" fill="none"><path d="M190 86v18M226 86v18M262 86v18"/></g>
+            <g fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"><rect x="174" y="104" width="32" height="24" rx="5"/><rect x="210" y="104" width="32" height="24" rx="5"/><rect x="246" y="104" width="32" height="24" rx="5"/></g>
+            <g font-size="7.5" fill="#007d7b" text-anchor="middle"><text x="190" y="119">前区</text><text x="226" y="119">左区</text><text x="262" y="119">右区</text></g>
+            <text x="226" y="150" font-size="9" fill="#647770" text-anchor="middle">区域控制器 ZCU</text>
+            <line x1="18" y1="168" x2="282" y2="168" stroke="#d5dfd5" stroke-dasharray="4 4"/>
+            <text x="150" y="191" font-size="11" fill="#854f0b" text-anchor="middle">域按功能切 ⊥ 区域按位置切</text>
+            <text x="150" y="209" font-size="9" fill="#88938a" text-anchor="middle">博世三段六步 · 骨架决定能力上限</text>
+          </svg>
+          <span class="cat" data-edit="w43.cat" style="color:#007d7b;border:1px solid #9fd2bd;background:#e1f5ee">整车技术 · E/E 架构</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w43.meta">No.43 · Vehicle Tech Overview</div>
+          <h3 data-edit="w43.title">整车技术总览 · 电子骨架与功能域地图</h3>
+          <p class="lead" data-edit="w43.lead">底盘、智驾、座舱为什么放在一起？因为它们都架在同一副电子骨架上。以 E/E 演进为主线，讲清从 ECU 满天飞到中央计算 + 区域控制的路径。</p>
+          <p class="story" data-edit="w43.story">先做名实之辨：分清 ECU / DCU / 域控制器 / 区域控制器 / 中央计算的层级，点明"域是 E/E 架构的内容、架构是域的组织方式"——博世五域是电子功能视角，与机械视角的五大系统不是一个层面。沿博世三段六步走完演进主线，看 ECU 从 80–120 个收敛到 25–35 个、线束缩短 40%–50%。核心一节辨析最容易讲错的正交关系：域按功能切（诸侯制）、区域按位置切（郡县制），二者长期并存而非互相替代。再补通信主干 CAN→以太网 TSN、L3 双路供电冗余、SOA 软件分层三条横切约束，并说明 CAN 为何不会被全面取代。实验台切换三种架构与算力档位，实时估算节点数、线束长度、OTA 时长和算力利用率。收尾用一张功能域地图把全站串起来，划清与电控页、电池页、车企页的边界。</p>
+          <div class="work-foot"><span class="seed" data-edit="w43.seed">源于 · "博世五域和五大系统不是一回事"的那次纠偏</span><span class="go">进入总览页 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-fuel"><span class="no">04</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">07 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="fuel" href="/battery-tech/" data-w="w40">
         <div class="work-cover" style="background:#faf7ed">
@@ -849,7 +886,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-mech"><span class="no">04</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">05 ENTRY</span></div>
+        <div class="cat-band" id="cat-mech"><span class="no">05</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">05 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mech" href="/precision/" data-w="w15">
         <div class="work-cover" style="background:#eef3ee">
@@ -984,7 +1021,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-theory"><span class="no">05</span><span class="zh">工程力学</span><span class="en">ENGINEERING MECHANICS</span><span class="num">03 ENTRY</span></div>
+        <div class="cat-band" id="cat-theory"><span class="no">06</span><span class="zh">工程力学</span><span class="en">ENGINEERING MECHANICS</span><span class="num">03 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="theory" href="/bolt-lab/" data-w="w2">
         <div class="work-cover" style="background:#eef3ee">
@@ -1074,7 +1111,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-mat"><span class="no">06</span><span class="zh">材料</span><span class="en">MATERIALS</span><span class="num">02 ENTRY</span></div>
+        <div class="cat-band" id="cat-mat"><span class="no">07</span><span class="zh">材料</span><span class="en">MATERIALS</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mat" href="/steel-lab/" data-w="w4">
         <div class="work-cover" style="background:#edf0e8">
@@ -1150,7 +1187,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-chip"><span class="no">07</span><span class="zh">半导体</span><span class="en">SEMICONDUCTOR</span><span class="num">01 ENTRY</span></div>
+        <div class="cat-band" id="cat-chip"><span class="no">08</span><span class="zh">半导体</span><span class="en">SEMICONDUCTOR</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="chip" href="/chip-lab/" data-w="w7">
         <div class="work-cover" style="background:#edf0e8">
@@ -1199,7 +1236,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-supply"><span class="no">08</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">12 ENTRY</span></div>
+        <div class="cat-band" id="cat-supply"><span class="no">09</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">12 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="supply" href="/scm-framework/" data-w="w24">
         <div class="work-cover" style="background:#eef4f2">
@@ -1670,7 +1707,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-water"><span class="no">09</span><span class="zh">中国地理</span><span class="en">CHINA GEOGRAPHY</span><span class="num">04 ENTRY</span></div>
+        <div class="cat-band" id="cat-water"><span class="no">10</span><span class="zh">中国地理</span><span class="en">CHINA GEOGRAPHY</span><span class="num">04 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="water" href="/dujiangyan/" data-w="w3">
         <div class="work-cover" style="background:#edf0e8">
@@ -1916,10 +1953,11 @@
 var AegisOrder=(function(){
   var KEY='__order';
   var DEF={
-    cats:['aero','ev','fuel','mech','theory','mat','chip','supply','water'],
+    cats:['aero','ev','veh','fuel','mech','theory','mat','chip','supply','water'],
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38'],
+      veh:['w43'],
       fuel:['w40','w41','w42','w10','w11','w13','w14'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],

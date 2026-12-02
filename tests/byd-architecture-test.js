@@ -135,9 +135,9 @@ ok(src.includes('规划口径'),'规划口径声明');
 console.log('== 首页接入 ==');
 const home=load('web/index.html');
 const hd=home.document;
-ok(hd.querySelector('[data-f="all"] i').textContent==='42','全部目录计数 42');
+ok(hd.querySelector('[data-f="all"] i').textContent==='43','全部目录计数 43');
 ok(hd.querySelector('[data-f="ev"] i').textContent==='07','新能源汽车计数 07');
-ok(hd.querySelectorAll('.catalog .work').length===42,'首页实际卡片 42 张');
+ok(hd.querySelectorAll('.catalog .work').length===43,'首页实际卡片 43 张');
 const w37=hd.querySelector('[data-w="w37"]');
 ok(!!w37&&w37.getAttribute('href')==='/byd-architecture/','w37 卡片指向 /byd-architecture/');
 ok(w37&&w37.querySelector('h3').textContent.includes('比亚迪'),'w37 标题含比亚迪');
@@ -145,8 +145,8 @@ ok(w37&&w37.querySelector('.go').textContent.includes('比亚迪页'),'w37 入�
 const evBand=hd.querySelector('#cat-ev');
 ok(evBand&&evBand.querySelector('.num').textContent.trim()==='07 ENTRY','新能源带 07 ENTRY');
 ok(evBand&&evBand.querySelector('.no').textContent==='02','新能源带分类序号 02（驱动带 03）');
-ok(hd.querySelector('#cat-fuel .no').textContent==='03','驱动带序号 03');
-ok(hd.querySelector('#cat-supply .no').textContent==='08','供应链带序号 08（修正重复）');
+ok(hd.querySelector('#cat-fuel .no').textContent==='04','驱动带序号 04');
+ok(hd.querySelector('#cat-supply .no').textContent==='09','供应链带序号 09（修正重复）');
 
 console.log('== 总览页接入 ==');
 const ov=load('web/auto-architecture-overview/index.html');
