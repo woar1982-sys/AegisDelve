@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>动力电池 · 从电芯到整车 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/battery-tech/"><style>
+<!doctype html><html lang="zh-CN" data-content-ver="1.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>动力电池 · 从电芯到整车 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/battery-tech/"><style>
 :root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -108,17 +108,29 @@ table.rt tr.trend td b{color:var(--teal)}
 .srclist{font-size:12px;color:var(--muted);line-height:1.9}
 .srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
 .srclist li{margin:4px 0}
+
+table.rt.liwide{min-width:1240px}
+table.rt.liwide td:first-child{white-space:normal}
+.cost-grid{grid-template-columns:minmax(0,1fr) 300px}
+@media(max-width:900px){.cost-grid{grid-template-columns:1fr}}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.chart{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.chart svg{display:block;width:100%;height:auto}
+.mini{font-size:11.5px;color:var(--dim);margin-top:4px;text-align:center}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
-<a href="#layers">层级</a><a href="#chem">化学体系</a><a href="#pack">成组</a><a href="#bms">BMS</a><a href="#lab">实验台</a><a href="#safety">安全</a><a href="#source">口径</a>
+<a href="#layers">层级</a><a href="#chem">化学体系</a><a href="#pack">成组</a><a href="#bms">BMS</a><a href="#lab">实验台</a><a href="#cost">成本</a><a href="#safety">安全</a><a href="#source">口径</a>
 </nav></div></header>
 <main>
 <section class="hero">
 <div class="kick">动力系统 · 电池专题</div>
 <h1>一块电池的四层身份：<em>从电芯化学到整车安全</em></h1>
-<p class="sub">电池经常被一句话讲完——"磷酸铁锂安全、三元能量高"。但真正决定一辆车能跑多远、多重、多贵、能不能修的，是<b>电芯化学、成组结构、管理系统</b>三件事的叠加。本页按工程口径拆开：先理清电芯/模组/电池包/系统四个层级，再沿化学体系 → 成组演进 → BMS → 安全标准走完，最后用一台实验台把参数拨到你想要的位置，看代价落在哪里。</p>
-<div class="tags"><span>POWERTRAIN · 动力系统</span><span>数据截至 2026-12</span><span>单文件离线可运行</span></div>
+<p class="sub">电池经常被一句话讲完——"磷酸铁锂安全、三元能量高"。但真正决定一辆车能跑多远、多重、多贵、能不能修的，是<b>电芯化学、成组结构、管理系统</b>三件事的叠加。本页按工程口径拆开：先理清电芯/模组/电池包/系统四个层级，再沿化学体系 → 成组演进 → BMS → 安全标准走完，再用实验台把参数拨到你想要的位置看物理代价，最后单列成本账本——拆到矿端，看锂、镍、钴、石墨的价格从哪来、往哪去。</p>
+<div class="tags"><span>POWERTRAIN · 动力系统</span><span>价格数据截至 2026-12-01</span><span>单文件离线可运行</span></div>
 </section>
 
 <section class="sec" id="layers">
@@ -236,8 +248,84 @@ table.rt tr.trend td b{color:var(--teal)}
 </div>
 </section>
 
+
+<section class="sec" id="cost">
+<div class="sec-h"><span class="no">05</span><h2>成本账本 · 钱花在哪里，价格怎么波动</h2><span class="hint">BOM → 矿端 → 定价机制 → 2026 水位</span></div>
+<p class="lead">电池是整车里最贵的一块：占整车成本约 <b>30–50%</b>。但"电池多少钱"至少有四个答案——电芯成本、电池包成本、出厂价、售后价，差一层就差一大截。这一章把账拆到矿端：先看一张电池包里钱按什么比例分，再追到锂、镍、钴、石墨四种资源的来源与成本曲线，最后用走势图回答"为什么锂价能从 5 万涨到 60 万再跌回 8 万"。</p>
+
+<div class="duo">
+<div class="panel"><h3>第一层 · 电芯 BOM 花在哪（LFP 口径）</h3>
+<p>券商与产业链常引的一组分项：<b>正极 37.5%、负极 11.4%、铜箔 10.9%、电解液 8.8%、隔膜 2.3%</b>，其余约 29% 为壳体、辅材、制造折旧与人工。换三元后正极占比升到约 46%，因为多了镍和钴。</p>
+<div class="fml">正极成本 ≈ <b>碳酸锂 × 单耗 × 折扣系数 + 磷酸铁加工费</b><br>碳酸锂每涨跌 <b>1 万元/吨</b> → 磷酸铁锂正极 ±2300–2500 元/吨 → 电芯 <b>±0.006–0.007 元/Wh</b></div>
+<p>电解液的核心变量是六氟磷酸锂（LiPF6），占电解液成本 <b>40–50%</b>；隔膜最薄、占比最小，却是安全关键件，不能按"便宜"理解。</p></div>
+<div class="panel"><h3>第二层 · 电池包（Pack）再加什么</h3>
+<p>电芯只占包价的 <b>65–80%</b>（CTP 方案约 65%；BNEF 口径 BEV 电芯 79 / 包 99 美元/kWh，约八成）。剩下是 BMS、热管理、结构件、线束与制造：</p>
+<div class="fml">BMS <b>5–10%</b> · 热管理 <b>5–8%</b> · 结构件 <b>8–15%</b> · 线束 <b>3–5%</b> · 制造/折旧/人工 <b>约 12%</b></div>
+<p>结构件这一项随集成度上升：CTP 里托盘、上盖、液冷板合计约 4200 元/包（60 kWh 参考），CTC 接近包成本的 <b>20%</b>——电池包不是"买电芯装盒子"，集成本身就在花钱。</p></div>
+</div>
+
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>价格口径（务必先分层）</th><th>2025 数值</th><th>同比</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>全球电池包均价（全细分加权）</td><td><b>108 美元/kWh</b></td><td>−8%</td><td>BNEF 2025 年调查，2025-12-09 发布；2010 年以来实际降幅 93%</td></tr>
+<tr><td>中国电池包均价</td><td><b>84 美元/kWh</b></td><td>−13%</td><td>全球最低；北美/欧洲分别高 44% / 56%</td></tr>
+<tr><td>BEV 电池包 / BEV 电芯</td><td><b>99 / 79 美元/kWh</b></td><td>−1%</td><td>包与电芯差 20 美元，即 BMS+热管理+结构+组装</td></tr>
+<tr><td>LFP 包 / NMC 包</td><td><b>81 / 128 美元/kWh</b></td><td>—</td><td>LFP 便宜约 37%——路线替代本身就是降本</td></tr>
+<tr><td>固定式储能包</td><td><b>70 美元/kWh</b></td><td>−45%</td><td>首次成为最低价细分；最低观测包价 50、电芯 36 美元/kWh</td></tr>
+<tr><td>国内动力电芯（2026-11）</td><td><b>0.35–0.41 元/Wh</b></td><td>震荡</td><td>方形 LFP 0.41、储能型 0.38、方形三元 0.63（TrendForce / 鑫椤口径）</td></tr>
+<tr class="trend"><td colspan="4"><b>不要混用：</b>108 是全细分加权、99 是 BEV 细分、79 是 BEV 电芯、84 是中国包价；国内 0.35–0.41 元/Wh 是含税出厂电芯报价。层级、市场、币种、时点不同，数字不能直接比大小。</td></tr>
+</tbody></table></div>
+
+<h3 style="font-size:15px;font-weight:500;margin:22px 0 0">上游矿脉 · 四种资源，四套价格逻辑</h3>
+<p class="lead" style="margin-bottom:10px">电池成本的源头不是工厂，是矿。锂决定 LFP 的地板，镍钴决定三元的上限，石墨是中国的优势项但被出口管制改写，铜铝箔则跟着有色大盘走。下面按"成本从低到高"把锂的全球成本曲线排开——这张曲线解释了锂价为什么跌到 8 万附近就跌不动。</p>
+<div class="scroll-x"><table class="rt liwide">
+<thead><tr><th>资源路线</th><th>主要来源地</th><th>现金成本（万元/吨 LCE）</th><th>供给特性</th></tr></thead>
+<tbody>
+<tr><td>南美盐湖</td><td>智利 Atacama（SQM / Albemarle）、阿根廷 Olaroz / Cauchari</td><td><b>3–4</b>（约 3000–5000 美元/吨）</td><td>刚性供给，约 59 万吨 LCE，跌价也不退出</td></tr>
+<tr><td>中国盐湖</td><td>青海察尔汗（盐湖股份、藏格）、西藏扎布耶</td><td><b>3–5</b>（盐湖股份 2025 年单吨成本 3.1 万）</td><td>吸附+膜法让 0.013% 品位卤水可开发，供给刚性</td></tr>
+<tr><td>澳洲锂辉石</td><td>Greenbushes（全球最大在产矿）、Pilgangoora、Mt Marion</td><td><b>5–7</b>（Greenbushes 现金成本 415 澳元/吨精矿，约 3–4 万折 LCE）</td><td>约 84 万吨 LCE；顶级矿逆势满产，普通矿亏损减产</td></tr>
+<tr><td>非洲锂辉石</td><td>津巴布韦 Bikita / Arcadia、马里、刚果（金）</td><td><b>6–7</b>（原矿运回加工综合 7–9.9 万）</td><td>增量主力，受出口禁令扰动（津巴布韦禁令提前至 2026-02）</td></tr>
+<tr><td>中国江西锂云母</td><td>宜春（永兴、江特、九岭）</td><td><b>7–10</b></td><td>弹性最大：2024 年约 15 万吨 → 2025 年约 7.9 万吨，最先停产也最先复产</td></tr>
+<tr><td>外购精矿 / 低品位回收</td><td>依赖进口精矿的独立冶炼厂</td><td><b>10–12</b>（2026-01 外购锂辉石 15.34 万）</td><td>边际产能，成本曲线最右端；价格跌破此线即亏损</td></tr>
+<tr class="trend"><td colspan="4"><b>成本曲线怎么用：</b>价格由成本最高的那部分产能决定，利润流向成本最低的一端。华源证券测算 <b>8 万元/吨含税完全成本对应全球供给约 134 万吨 LCE</b>，而 2025 年需求约 143 万吨——8 万就是供需平衡的边际线。但口径差异很大：伯恩斯坦 90 分位现金成本约 8.2 万，摩根士丹利 C1 口径仅约 6 万（不含维持性资本开支与全部税费）。</td></tr>
+</tbody></table></div>
+<div class="note"><b>镍 / 钴 / 石墨，一句话各一张脸：</b><b>镍</b>——看印尼政策，2026 年 RKAB 配额由 3.79 亿吨削至 2.6–2.7 亿吨，湿法 MHP 耗硫磺 9–10 吨/吨镍，硫磺涨价把一体化湿法成本推到 2 万美元/吨以上；<b>钴</b>——看刚果（金），占全球产量 75.9%，2025 年"出口禁令→配额→再禁运"三连，电解钴一年翻倍后又腰斩；<b>石墨</b>——中国占全球负极产能 95% 以上，人造石墨占 92.7%，石墨化（2300–3000℃）占负极成本 40–50%，2025-10 起人造石墨负极被纳入出口管制。</div>
+
+<div class="panel"><h3>锂价走势 · 四年一出"四幕剧"</h3>
+<p>2021–2022 是需求冲击（5.3 万 → 59.7 万，+1020%）；2023–2024 供给跟上、跌约 90%；2025 减产洗牌，6 月探至 5.9 万；2026 是<b>供给驱动</b>的反弹——靠津巴布韦出口禁令和江西矿证扰动退出边际供给，而非新一轮需求狂热。5 月冲到 20.05 万后回撤，12 月初落在 <b>8.5 万</b>附近。下图拖滑块可对照任意价位。</p>
+<div class="lab-grid cost-grid">
+<div class="chart" id="liChart"></div>
+<div class="ctl">
+<div class="grp"><label>碳酸锂价格 <span class="rv" id="liPriceVal">8.5 万元/吨</span></label><input type="range" id="rngLi" min="5" max="60" step="0.1" value="8.5"></div>
+<div class="grp"><label>快捷时点</label><div class="qbtns" id="liQuick"><button data-li="5.9">2025-06 低点 5.9万</button><button data-li="20.05">2026-05 高点 20万</button><button data-li="59.7">2022-11 峰值 59.7万</button><button data-li="8.5" class="on">2026-12 当前 8.5万</button></div></div>
+<div class="grp"><label>电池包带电量 <span class="rv" id="capVal2">60 kWh</span></label><input type="range" id="rngCap2" min="40" max="100" step="10" value="60"></div>
+<div class="grp"><label>成本曲线位置</label><div class="rv" id="liCurve" style="font-size:12px;line-height:1.6">—</div></div>
+</div>
+</div>
+<div class="mini">折线为电池级碳酸锂现货关键时点（SMM / Mysteel / 广期所），非连续日线；虚线为当前滑块价位</div>
+<div class="lab-out" style="margin-top:12px">
+<div class="metric hi"><span class="mn">LFP 正极成本（参考）</span><span class="mv" id="oCathode">—<small>万元/吨</small></span></div>
+<div class="metric"><span class="mn">LFP 电芯成本（参考）</span><span class="mv" id="oCell">—<small>元/Wh</small></span></div>
+<div class="metric"><span class="mn">较 8.5 万基准 · 电芯变动</span><span class="mv" id="oDelta">—<small>元/Wh</small></span></div>
+<div class="metric lo"><span class="mn">同电量电池成本变动</span><span class="mv" id="oPackDelta">—<small>元</small></span></div>
+</div>
+<div class="lab-find" id="costFind">—</div>
+<div class="src">换算口径：以碳酸锂 8.5 万/吨、LFP 正极 5.4 万/吨、LFP 电芯 0.38 元/Wh 为基准；传导系数取碳酸锂每 1 万元/吨 → 正极 2400 元/吨 → 电芯 0.0065 元/Wh。这是<b>趋势模型</b>，不是报价：实际传导会被长协、库存、加工费和下游年降截断——2026 上半年锂价从 20.14 万跌到 8.7 万，电芯 BOM 只降 3–5 分/Wh，中游毛利率反而压到 8–12%。</div>
+</div>
+
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>价格是怎么定出来的 · 公式联动</h3>
+<p>大宗物资很少"一口价卖到底"。锂盐现货看 SMM 均价或期货升贴水，长协用月均价加系数；碳酸锂期货 2023 年在广期所上市后，国内约 <b>95% 的流通贸易</b>以期货为定价基准。</p>
+<div class="fml">正极售价 = <b>SMM 碳酸锂月均价 × 单耗 × 折扣系数</b> + 磷酸铁 + 加工费<br>三元 = 前驱体（镍/钴/锰硫酸盐联动）+ 碳酸锂联动 + 加工费</div>
+<p>结算月的选择是产业链博弈：<b>上行周期买方倾向用 M-1（上月价），下行周期改用 M（当月价）</b>。电芯端另有锂价联动条款——储能能传导 <b>70–80%</b>，动力只能传导 <b>30–40%</b>，差额由电池厂毛利吸收。</p>
+<p class="small" style="font-size:11.5px;color:var(--dim)">同日不同机构报价可以差 2 万元/吨：2025-12-24 广期所 LC2601 结算 12.1 万、上海钢联 11.6 万、SMM 10.15 万——本质是期货定价与现货采样的定价权之争。</p></div>
+<div class="panel"><h3>周期的四个驱动 · 以及 2027 的分歧</h3>
+<p><b>① 供需错配：</b>锂矿从开工到投产 5–7 年，需求爆发时供给跟不上；<b>② 库存周期：</b>2026-12 电池排产 266 GWh（环比 −17.6%），碳酸锂周度库存 11.7 万吨、仓单仅 4923 手，排产下修在前、锂价下跌在后；<b>③ 政策与出口管制：</b>刚果（金）钴禁运、印尼 RKAB、中国石墨管制、锂电消费税（2026-09 起 2%，2027-09 起 4%）；<b>④ 成本曲线出清：</b>价格跌破完全成本，先停冶炼而非矿山。</p>
+<div class="note warn" style="margin-top:10px"><b>最大的不确定性：</b>12 家机构对 2027 年全球锂供需缺口的测算最高与最低相差 <b>28 万吨</b>——有机构认为短缺 8.4 万吨，有机构认为过剩近 20 万吨，方向都相反。再生锂（占国内供给 5–18%，分母口径不同）增速约 +79%，且不受资源国出口管制约束，正在从边缘补充变成第二供给来源，也是压制锂价顶部的新变量。</div></div>
+</div>
+</section>
 <section class="sec" id="safety">
-<div class="sec-h"><span class="no">05</span><h2>安全底线 · 2026 年新国标改了什么</h2><span class="hint">GB 38031—2025</span></div>
+<div class="sec-h"><span class="no">06</span><h2>安全底线 · 2026 年新国标改了什么</h2><span class="hint">GB 38031—2025</span></div>
 <p class="lead">强制性国标《电动汽车用动力蓄电池安全要求》GB 38031—2025 于 2025 年 3 月 28 日发布、<b>2026 年 7 月 1 日实施</b>（已获型式批准车型 2027 年 7 月 1 日实施）。共 7 项单体测试 + 17 项包/系统测试，被业内称为"史上最严电池安全令"。</p>
 <div class="cards">
 <div class="card"><span class="no">01</span><h3>热扩散：从"给时间"到"不起火"</h3><p>由"起火爆炸前 5 分钟报警"改为<b>不起火、不爆炸（仍需报警）、烟气不伤害乘员</b>，观察期 2 小时。</p></div>
@@ -259,7 +347,7 @@ table.rt tr.trend td b{color:var(--teal)}
 </section>
 
 <section class="sec" id="source">
-<div class="sec-h"><span class="no">06</span><h2>跨域接口与资料来源</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料来源</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
 <div class="duo">
 <div class="panel"><h3>与相邻专题的边界</h3>
 <p><b>电控页（待建）：</b>MCU 电机控制、VCU 整车控制、逆变器/SiC/OBC 等功率电子归电控页；本页只讲 BMS 在电池侧的状态管理与保护。</p>
@@ -342,6 +430,81 @@ function draw(){
 }
 ['selChem','selPack','rngCap','rngMass'].forEach(function(id){$(id).addEventListener('input',draw)});
 draw();
+})();
+</script>
+
+<script>
+/* 成本章：碳酸锂价格走势 + 锂价→电芯成本传导换算 */
+(function(){
+function $(id){return document.getElementById(id)}
+var PTS=[[2021.0,5.3],[2021.99,12.4],[2022.86,59.7],[2023.99,10.3],[2024.99,9.09],[2025.46,5.9],[2025.99,12.5],[2026.36,20.05],[2026.85,8.71],[2026.92,8.5]];
+var X0=50,X1=592,Y0=182,Y1=16;
+function px(t){return X0+(t-2021)/6*(X1-X0)}
+function py(v){return Y0-(v/60)*(Y0-Y1)}
+function chart(price){
+  var s='<svg viewBox="0 0 620 212" role="img" aria-label="碳酸锂价格走势图，单位万元每吨">';
+  for(var v=0;v<=60;v+=10){
+    var y=py(v);
+    s+='<line x1="'+X0+'" y1="'+y.toFixed(1)+'" x2="'+X1+'" y2="'+y.toFixed(1)+'" stroke="#e5ebe3" stroke-width="1"/>';
+    s+='<text x="'+(X0-6)+'" y="'+(y+3.5).toFixed(1)+'" font-size="9" fill="#88938a" text-anchor="end">'+v+'</text>';
+  }
+  for(var y0=2021;y0<=2026;y0++){
+    var x=px(y0);
+    s+='<text x="'+x.toFixed(1)+'" y="198" font-size="9.5" fill="#88938a" text-anchor="middle">'+y0+'</text>';
+  }
+  var line=PTS.map(function(p){return px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)}).join(' ');
+  s+='<polyline points="'+line+'" fill="none" stroke="#007d7b" stroke-width="2.2" stroke-linejoin="round"/>';
+  var marks=[[2,'2022-11 峰值 59.7万',-8,-10],[4,'2025-06 低点 5.9万',10,20],[6,'2026-05 20.05万',-4,-12]];
+  marks.forEach(function(m){
+    var p=PTS[m[0]], x=px(p[0]), y=py(p[1]);
+    s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="#fff" stroke="#854f0b" stroke-width="1.8"/>';
+    s+='<text x="'+(x+m[2]).toFixed(1)+'" y="'+(y+m[3]).toFixed(1)+'" font-size="9" fill="#854f0b" text-anchor="'+(m[2]<0?'end':'start')+'">'+m[1]+'</text>';
+  });
+  var lp=PTS[9];
+  s+='<circle cx="'+px(lp[0]).toFixed(1)+'" cy="'+py(lp[1]).toFixed(1)+'" r="3.4" fill="#fff" stroke="#993c1d" stroke-width="1.8"/>';
+  var yy=py(price);
+  s+='<line x1="'+X0+'" y1="'+yy.toFixed(1)+'" x2="'+X1+'" y2="'+yy.toFixed(1)+'" stroke="#993c1d" stroke-width="1.3" stroke-dasharray="6 4"/>';
+  s+='<rect x="'+(X1-88)+'" y="'+(yy-15).toFixed(1)+'" width="88" height="15" rx="3" fill="#faece7"/>';
+  s+='<text x="'+(X1-3)+'" y="'+(yy-4).toFixed(1)+'" font-size="9.5" fill="#993c1d" text-anchor="end">当前 '+price.toFixed(1)+' 万/吨</text>';
+  s+='<text x="14" y="11" font-size="9" fill="#88938a">万元/吨</text>';
+  s+='</svg>';
+  return s;
+}
+function curveNote(v){
+  if(v<5) return '低于盐湖成本：全行业现金亏损，不可持续';
+  if(v<7) return '仅盐湖与顶级矿盈利，澳矿减产、云母停';
+  if(v<9) return '边际产能出清区：外购精矿冶炼亏损，价格有成本支撑';
+  if(v<12) return '云母复产、供给弹性打开；接近 2026 年末水位';
+  if(v<20) return '高利润区：边际产能全开，2026 年上半年区间';
+  return '极端高位：2022 超级周期水平，供给滞后放大涨幅';
+}
+function upd(){
+  var price=+$('rngLi').value, cap=+$('rngCap2').value;
+  var cathode=5.4+(price-8.5)*0.24;
+  var cell=0.38+(price-8.5)*0.0065;
+  var dCell=(price-8.5)*0.0065;
+  var dPack=dCell*cap*1000;
+  $('liPriceVal').textContent=price.toFixed(1)+' 万元/吨';
+  $('capVal2').textContent=cap+' kWh';
+  $('oCathode').innerHTML=cathode.toFixed(2)+'<small>万元/吨</small>';
+  $('oCell').innerHTML=cell.toFixed(3)+'<small>元/Wh</small>';
+  $('oDelta').innerHTML=(dCell>=0?'+':'')+dCell.toFixed(3)+'<small>元/Wh</small>';
+  $('oPackDelta').innerHTML=(dPack>=0?'+':'−')+Math.abs(Math.round(dPack)).toLocaleString('zh-CN')+'<small>元</small>';
+  $('liCurve').textContent=curveNote(price);
+  $('liChart').innerHTML=chart(price);
+  var bs=document.querySelectorAll('#liQuick button');
+  for(var i=0;i<bs.length;i++){
+    bs[i].className=(Math.abs(+bs[i].getAttribute('data-li')-price)<0.05)?'on':'';
+  }
+  $('costFind').innerHTML='<b>读这组数：</b>碳酸锂 '+price.toFixed(1)+' 万/吨时，LFP 正极参考约 <b>'+cathode.toFixed(2)+' 万元/吨</b>、电芯约 <b>'+cell.toFixed(3)+' 元/Wh</b>；相对 8.5 万基准，'+cap+' kWh 电池的成本约'+(dPack>=0?'增加 <b>':'减少 <b>')+Math.abs(Math.round(dPack)).toLocaleString('zh-CN')+' 元</b>。注意这只是材料端的理论传导——动力端实际只能传导 30–40%，剩下的由电池厂与整车厂分摊。';
+}
+$('rngLi').addEventListener('input',upd);
+$('rngCap2').addEventListener('input',upd);
+var bs=document.querySelectorAll('#liQuick button');
+for(var i=0;i<bs.length;i++){
+  bs[i].addEventListener('click',function(){ $('rngLi').value=this.getAttribute('data-li'); upd(); });
+}
+upd();
 })();
 </script>
 </body></html>
