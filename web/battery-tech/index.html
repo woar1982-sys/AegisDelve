@@ -1,0 +1,347 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>动力电池 · 从电芯到整车 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/battery-tech/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.chem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.ch{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ch.lfp{border-color:#e0c98f;background:#fdfaf1}
+.ch.ncm{border-color:#b7d6ee;background:#f8fbfe}
+.ch.ss{border-color:#e2c1b3;background:#fdf8f5}
+.ch h3{font-size:16px;font-weight:500;margin:0 0 4px}
+.ch .en{font-size:11px;color:var(--dim);letter-spacing:.04em}
+.ch .big{font-size:25px;font-weight:500;margin:10px 0 2px;color:var(--amber)}
+.ch.ncm .big{color:var(--blue)}.ch.ss .big{color:var(--coral)}
+.ch .unit{font-size:11px;color:var(--dim)}
+.ch ul{list-style:none;padding:0;margin:11px 0 0;font-size:12.5px;color:var(--muted)}
+.ch li{margin:5px 0;padding-left:13px;position:relative}
+.ch li:before{content:'·';position:absolute;left:2px;color:var(--teal);font-weight:700}
+.ch li b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.evolution{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.evo{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:14px 16px;position:relative}
+.evo:not(:last-child):after{content:'→';position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:17px;z-index:2}
+.evo .en{font:11px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.evo h4{font-size:14px;font-weight:500;margin:7px 0 4px}
+.evo p{font-size:11.5px;color:var(--muted);margin:0}
+.evo .num{font-size:21px;color:var(--teal);margin-top:8px}
+.evo .num small{font-size:11px;color:var(--dim);margin-left:4px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.evolution{grid-template-columns:repeat(2,minmax(0,1fr))}.chem,.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:17px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.src a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#layers">层级</a><a href="#chem">化学体系</a><a href="#pack">成组</a><a href="#bms">BMS</a><a href="#lab">实验台</a><a href="#safety">安全</a><a href="#source">口径</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">动力系统 · 电池专题</div>
+<h1>一块电池的四层身份：<em>从电芯化学到整车安全</em></h1>
+<p class="sub">电池经常被一句话讲完——"磷酸铁锂安全、三元能量高"。但真正决定一辆车能跑多远、多重、多贵、能不能修的，是<b>电芯化学、成组结构、管理系统</b>三件事的叠加。本页按工程口径拆开：先理清电芯/模组/电池包/系统四个层级，再沿化学体系 → 成组演进 → BMS → 安全标准走完，最后用一台实验台把参数拨到你想要的位置，看代价落在哪里。</p>
+<div class="tags"><span>POWERTRAIN · 动力系统</span><span>数据截至 2026-12</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="layers">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 电池有四个层级</h2><span class="hint">先把"电池"这个词说清楚</span></div>
+<p class="lead">行业里"电池"常指不同东西：材料工程师说电芯，整车厂说电池包，用户说续航。四层结构不同、责任主体不同，连能量密度的口径都不一样——混用是科普里最常见的错误。</p>
+<div class="cards">
+<div class="card"><span class="no">L1</span><h3>电芯<span class="en">Cell</span></h3><p>最小储能单元，化学体系在这里决定。方形/软包/圆柱只是封装形式，不代表化学路线。</p><div class="k"><b>能量密度口径：</b>140–300 Wh/kg</div></div>
+<div class="card"><span class="no">L2</span><h3>模组<span class="en">Module</span></h3><p>电芯串并联成组，加装壳体、汇流排、采样线束。CTP 之后这一层正在被取消。</p><div class="k"><b>作用：</b>机械保护 + 热隔离 + 可维修单元</div></div>
+<div class="card"><span class="no">L3</span><h3>电池包<span class="en">Pack</span></h3><p>若干模组或电芯 + 包壳体 + 冷却回路 + 高压配电，整车安装接口就在这一层。</p><div class="k"><b>体积利用率：</b>CTM 约 40% → CTP3.0 约 72%</div></div>
+<div class="card"><span class="no">L4</span><h3>电池系统<span class="en">System</span></h3><p>电池包 + BMS + 热管理 + 高压安全。整车厂采购和标定的其实是这一层。</p><div class="k"><b>能量密度口径：</b>比电芯低 20–35%</div></div>
+</div>
+<div class="note warn"><b>最容易错的一处：</b>厂家宣传的"255 Wh/kg"通常是<b>电芯级或特定系统的最好值</b>，而能在整车上兑现的系统能量密度往往低一截。看参数先问一句：<b>这是电芯级还是系统级？</b>本页以下所有数值都标明层级。</div>
+</section>
+
+<section class="sec" id="chem">
+<div class="sec-h"><span class="no">01</span><h2>化学体系 · 三条路线，不是谁淘汰谁</h2><span class="hint">LFP / 三元 / 固态</span></div>
+<p class="lead">2025 年国内动力电池装车 769.7 GWh，其中磷酸铁锂 625.3 GWh（<b>81.2%</b>）、三元 144.1 GWh（18.7%）。这不是"三元不行了"，而是在 20 万元以下的主流价格带，成本/安全/寿命三项的权重盖过了能量密度；三元退守 25–30 万元以上长续航与低温场景。</p>
+<div class="chem">
+<div class="ch lfp"><h3>磷酸铁锂<span class="en">LFP</span></h3><div class="big">140–180<small class="unit"> Wh/kg · 电芯级</small></div><ul>
+<li>热失控起始温度 <b>约 500℃ 以上</b>，本征安全好</li>
+<li>循环寿命 <b>3000–10000 次</b>（特定条件）</li>
+<li>电芯成本约 <b>0.32–0.40 元/Wh</b>（2025 区间）</li>
+<li>−20℃ 容量保持约 50–70%，低温是短板</li>
+<li>无钴无镍，铁磷资源丰富</li>
+</ul></div>
+<div class="ch ncm"><h3>三元<span class="en">NCM / NCA</span></h3><div class="big">200–250<small class="unit"> Wh/kg · 电芯级</small></div><ul>
+<li>高端型号 <b>280–300 Wh/kg</b>，同重量续航更长</li>
+<li>热失控起始 <b>约 150–250℃</b>，需更强的热防护</li>
+<li>循环寿命 <b>1000–3000 次</b>，高镍衰减更快</li>
+<li>电芯成本约 <b>0.45–0.62 元/Wh</b></li>
+<li>−20℃ 容量保持约 70–83%，低温占优</li>
+</ul></div>
+<div class="ch ss"><h3>固态<span class="en">Semi / All-solid</span></h3><div class="big">350–500<small class="unit"> Wh/kg · 电芯级</small></div><ul>
+<li><b>半固态</b>含液 5–20%，<b>全固态</b>含液 &lt;5%（GB/T 43568—2026）</li>
+<li>硫化物路线室温电导率最接近液态，是主流押注</li>
+<li>全固态成本 <b>1.6–2.2 元/Wh</b>，为 LFP 的 3–5 倍</li>
+<li>2026 年半固态规模化装车，<b>多为"半固态"而非全固态</b></li>
+<li>2027 年小批量示范、2030 年初步规模化（公开规划）</li>
+</ul></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>维度（口径见注）</th><th>磷酸铁锂 LFP</th><th>三元 NCM/NCA</th><th>半固态（混合固液）</th><th>全固态（硫化物为主）</th></tr></thead>
+<tbody>
+<tr><td>电芯能量密度</td><td>140–180，刀片类约 200 Wh/kg</td><td>200–250，高端 280–300 Wh/kg</td><td>350–420 Wh/kg</td><td>400–500 Wh/kg（实验室样品 500 量级）</td></tr>
+<tr><td>系统能量密度</td><td>140–160，CTP 后 160–205 Wh/kg</td><td>180–250 Wh/kg（麒麟三元版 255）</td><td>—</td><td>未量产</td></tr>
+<tr><td>热失控起始</td><td>约 500℃ 以上</td><td>约 150–250℃</td><td>改善，仍有可燃组分</td><td>本征安全显著提升，界面仍是瓶颈</td></tr>
+<tr><td>循环寿命</td><td>3000–10000 次</td><td>1000–3000 次</td><td>约 1000 次（中试）</td><td>目标 ≥1000 次（企业宣称值差异大）</td></tr>
+<tr><td>低温 −20℃</td><td>容量保持 50–70%</td><td>70–83%</td><td>约 82%（部分数据）</td><td>待验证</td></tr>
+<tr><td>电芯成本（2025）</td><td>0.32–0.40 元/Wh</td><td>0.45–0.62 元/Wh</td><td>较液态高约 25% 起</td><td>1.6–2.2 元/Wh</td></tr>
+<tr class="trend"><td colspan="5"><b>读表口径：</b>能量密度务必区分<b>电芯级</b>与<b>系统级</b>（两者差 20–35%）；循环寿命多为厂家在特定温度/倍率/放电深度下的宣称值；装车量 ≠ 出货量 ≠ 产能，国内 81.2%（电池联盟，2025 全年）与全球 57.7%（SNE，2026 年 1–9 月）是两个不同口径。</td></tr>
+</tbody></table></div>
+<div class="note"><b>固态电池的热度怎么读：</b>2026 年 7 月实施的 GB/T 43568—2026 按<b>含液量</b>划界——含液 5–20% 是半固态，&lt;5% 才算全固态。市面上宣传"固态上车"的量产车绝大多数是半固态。企业时间表（2027 小批量、2030 规模化）是公开规划而非承诺，曾毓群 2024 年判断全固态技术成熟度仅约 Level 4（1–9 级）。</div>
+</section>
+
+<section class="sec" id="pack">
+<div class="sec-h"><span class="no">02</span><h2>成组演进 · 把不装电芯的空间砍掉</h2><span class="hint">CTM → CTP → CTB / CTC</span></div>
+<p class="lead">同样一堆电芯，装进不同结构，整车能跑的里程能差出一截。成组技术的主线只有一句：<b>砍掉不装电芯的空间</b>——模组侧板、端板、线束、包上盖，一层层去掉。但这件事有物理下限，也有代价。</p>
+<div class="evolution">
+<div class="evo"><div class="en">CTM</div><h4>电芯 → 模组 → 包 → 车身</h4><p>四层结构，模组可单独更换</p><div class="num">~40%<small>体积利用率</small></div></div>
+<div class="evo"><div class="en">CTP 1.0</div><h4>电芯 → 电池包</h4><p>省去模组，绑带替代侧板</p><div class="num">55%<small>体积利用率</small></div></div>
+<div class="evo"><div class="en">CTP 3.0</div><h4>麒麟 · 大面冷却</h4><p>弹性夹层替代横纵梁与水冷板</p><div class="num">72%<small>体积利用率</small></div></div>
+<div class="evo"><div class="en">CTB / CTC</div><h4>电池成为结构件</h4><p>上盖与地板合一 / 直接入底盘</p><div class="num">66–75%<small>体积利用率</small></div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>量产方案</th><th>结构做法</th><th>体积利用率</th><th>系统能量密度</th><th>标志性收益</th><th>主要代价</th></tr></thead>
+<tbody>
+<tr><td>宁德 CTP 3.0（麒麟）</td><td>多功能弹性夹层集成支撑/水冷/隔热/缓冲，水冷移至电芯大面</td><td><b>72%</b>（CTP1.0 55%、CTP2.0 60%）</td><td>三元 255 / LFP 160 Wh/kg</td><td>换热面积扩大 4 倍，支持 4C+（10 分钟 10→80%），续航超 1000 km</td><td>电芯一致性要求极高，单芯难更换</td></tr>
+<tr><td>比亚迪 CTB（刀片）</td><td>电池包上盖与车身地板合一，电池参与承载</td><td>约 66%</td><td>190–210 Wh/kg（二代刀片体系）</td><td>海豹车身扭转刚度 <b>40500 N·m/°</b>，底部撞击测试不起火不爆炸</td><td>电芯间无冷却，冷却效果弱于麒麟</td></tr>
+<tr><td>特斯拉 CTC（4680）</td><td>电芯直接集成到底盘，电池包边界基本消失</td><td>约 75%（部分数据）</td><td>整包低于麒麟（圆柱排布占位劣势）</td><td>零件减少约 <b>370 个</b>，制造成本降约 40%</td><td>碰撞后维修成本高，可修复性差</td></tr>
+<tr class="trend"><td colspan="6"><b>72% 之后还剩什么：</b>剩下约 28% 是结构强度、热管理和电气连接必须保留的余量。继续往上只有两条路——换化学体系（固态取消部分电解液与隔膜），或彻底融入车身（CTB/CTC）。业内测算 CTB/CTC 的维修成本可达 CTP 的 <b>2–3 倍</b>，这是集成化的减速带。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="bms">
+<div class="sec-h"><span class="no">03</span><h2>BMS · 电池的账单是谁算的</h2><span class="hint">状态估算 / 均衡 / 热管理 / 安全保护</span></div>
+<p class="lead">BMS（电池管理系统）负责实时监控电压、电流、温度，完成状态估算、均衡、热管理、充放电控制、安全保护与通信。它是连接电池与整车控制器的关键纽带——也是三电里"电控"函数在电池侧的落点。</p>
+<div class="duo">
+<div class="panel"><h3>SOC：剩余电量怎么算出来的</h3><p>没有传感器能直接读出"还剩多少电"，只能靠算法估计。GB/T 38661—2020 要求 SOC 估算误差<b>不超过 5%</b>；电压采集误差 ≤±0.5%FS、电流 ≤±1%FS。</p>
+<div class="fml">安时积分：<b>SOC = SOC₀ − ∫I·dt / Q</b><br>短时可靠，但传感器误差与容量衰退会让积分<b>累积漂移</b>，必须校准</div>
+<div class="fml">开路电压 OCV：静置时用电压查表<br><b>静置时准</b>，动态工况不可用</div>
+<div class="fml">卡尔曼滤波 EKF/UKF：电池模型 + 测量融合<br><b>动态精度好</b>，依赖模型与算力</div>
+<p>工程上是组合用：以 OCV / 满充末端修正安时积分的漂移，动态段用 EKF 兜底。</p></div>
+<div class="panel"><h3>SOH、均衡与热管理</h3>
+<p><b>SOH（健康状态）：</b>容量衰减到初始值的 80% 一般不再适合车用。新国标 GB/T 46991.1—2025 改用 <b>SOCE（可用能量状态）</b>作统一标尺，在 5 年/10 万公里、8 年/16 万公里、10 年/20 万公里设最低性能要求。</p>
+<p><b>均衡：</b>被动均衡用电阻把高电量单体的多余能量烧掉（简单、发热）；主动均衡用电容/电感/DC-DC 把能量转移给低电量单体（效率高、成本高）。</p>
+<p><b>热管理：</b>工程目标约 15–35℃ 最佳、整包温差 ≤3℃。国内乘用车以<b>液冷为主流</b>；直冷（制冷剂相变）效率可达液冷 3–4 倍；低温加热用 PTC / 液热 / 热泵（COP 2–4）。电芯间气凝胶、云母板的作用是<b>延缓</b>热蔓延，不是阻断。</p></div>
+</div>
+<div class="note"><b>安全保护是分级动作：</b>过压/欠压/过流/过温/低温保护 → 限功率 → 强制冷却 → 断主继电器 → 云端告警。新趋势是云端 BMS + AI 预警，把防线从"故障后报警"前移到"风险萌芽识别"。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>核心互动实验台 · 从电芯到整包</h2><span class="hint">把参数拨到想要的位置，看代价落在哪里</span></div>
+<p class="lead">选化学体系、选成组方式、定带电量，实验台按公开典型值搭一个简化模型，实时算出系统能量密度、整包质量、同重量下的续航代理值，并画出对应的包内结构。数字用于看懂趋势，不是工程标定值。</p>
+<div class="lab">
+<div class="lab-h"><h3>成组与化学体系选型台</h3><span class="bd">模型口径：电芯级密度 × 成组质量效率 = 系统密度；"同重续航"以 600 kg 电池预算计算</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>化学体系 · 电芯级密度</label><select id="selChem"><option value="lfp">磷酸铁锂 LFP · 165 Wh/kg</option><option value="ncm">三元 NCM · 250 Wh/kg</option><option value="ss">半固态 · 380 Wh/kg</option></select></div>
+<div class="grp"><label>成组方式 · 质量效率 / 体积利用率</label><select id="selPack"><option value="ctm">CTM 模组 · 62% / 40%</option><option value="ctp1">CTP 1.0 · 70% / 55%</option><option value="ctp3" selected>CTP 3.0 麒麟 · 75% / 72%</option><option value="ctb">CTB 车身一体化 · 78% / 66%</option><option value="ctc">CTC 底盘一体化 · 80% / 75%</option></select></div>
+<div class="grp"><label>带电量 <span class="rv" id="capVal">80 kWh</span></label><input type="range" id="rngCap" min="40" max="120" step="10" value="80"></div>
+<div class="grp"><label>电池重量预算（同重续航用）<span class="rv" id="massVal">600 kg</span></label><input type="range" id="rngMass" min="400" max="900" step="50" value="600"></div>
+</div>
+<div class="lab-vis"><div id="packSvg"></div><div class="cap" id="packCap">包内结构示意 · 电芯格数仅表示相对数量，不对应真实串并联</div></div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">系统能量密度</span><span class="mv" id="oDensity">—<small>Wh/kg</small></span></div>
+<div class="metric"><span class="mn">整包质量</span><span class="mv" id="oMass">—<small>kg</small></span></div>
+<div class="metric"><span class="mn">体积利用率</span><span class="mv" id="oVol">—<small>%</small></span><div class="bar"><i id="barVol"></i></div></div>
+<div class="metric"><span class="mn">同重可装电量</span><span class="mv" id="oRange">—<small>kWh</small></span></div>
+<div class="metric lo"><span class="mn">维修相对成本</span><span class="mv" id="oRepair">—<small>×CTM</small></span></div>
+<div class="metric"><span class="mn">单芯可换性</span><span class="mv" id="oRepairable" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind">—</div>
+<div class="src">模型说明：电芯密度取公开典型区间中值；成组质量效率为电芯质量/包质量的简化估算；同重可装电量 = 重量预算 × 系统密度 ÷ 1000；维修成本为定性指数（CTM=1）。真实产品受冷却形式、壳体材料、电芯尺寸、BMS 与高压件配置影响，差异可达 ±20%。</div>
+</div>
+</section>
+
+<section class="sec" id="safety">
+<div class="sec-h"><span class="no">05</span><h2>安全底线 · 2026 年新国标改了什么</h2><span class="hint">GB 38031—2025</span></div>
+<p class="lead">强制性国标《电动汽车用动力蓄电池安全要求》GB 38031—2025 于 2025 年 3 月 28 日发布、<b>2026 年 7 月 1 日实施</b>（已获型式批准车型 2027 年 7 月 1 日实施）。共 7 项单体测试 + 17 项包/系统测试，被业内称为"史上最严电池安全令"。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>热扩散：从"给时间"到"不起火"</h3><p>由"起火爆炸前 5 分钟报警"改为<b>不起火、不爆炸（仍需报警）、烟气不伤害乘员</b>，观察期 2 小时。</p></div>
+<div class="card"><span class="no">02</span><h3>底部撞击：新增</h3><p>Φ30 mm 撞击头、<b>150 J</b>、撞击 3 次，要求无泄漏、无外壳破裂、不起火不爆炸且绝缘电阻合格。</p></div>
+<div class="card"><span class="no">03</span><h3>快充循环后安全：新增</h3><p>针对 20%→80% 充电 ≤15 分钟的电池，<b>300 次快充循环</b>后做外部短路测试，须不起火不爆炸。</p></div>
+<div class="card"><span class="no">04</span><h3>合规基础</h3><p>标准发布时受访 36 家整车与电池企业中，<b>78% 已具备</b>"不起火不爆炸"技术储备。标准是及格线，不是免事故保证。</p></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>标准</th><th>性质</th><th>实施</th><th>管什么</th></tr></thead>
+<tbody>
+<tr><td>GB 38031—2025</td><td>强制</td><td>2026-07-01</td><td>电池单体/包/系统安全底线，热扩散"不起火不爆炸"</td></tr>
+<tr><td>GB 18384—2025</td><td>强制</td><td>2026-07-01</td><td>整车高压安全，强制物理"一键断电"、刮底实车测试</td></tr>
+<tr><td>GB/T 31486—2024</td><td>推荐</td><td>2025-04-01</td><td>电性能：容量、倍率、−20℃/55℃ 放电、内阻、效率</td></tr>
+<tr><td>GB/T 38661—2020</td><td>推荐</td><td>—</td><td>BMS 技术条件：采集精度、SOC ≤5% 误差、各级保护</td></tr>
+<tr><td>GB/T 46991.1—2025</td><td>推荐</td><td>2026-07-01</td><td>耐久性：以 SOCE 为标尺披露 MPR 节点</td></tr>
+<tr><td>GB/T 43568—2026</td><td>推荐</td><td>2026-07-01</td><td>固态电池：按含液量划分半固态（5–20%）/全固态（&lt;5%）</td></tr>
+<tr class="trend"><td colspan="4"><b>一个常见误读：</b>网传"2026 年提高电池能量密度门槛"并不准确——减免购置税技术要求中系统质量能量密度<b>仍为不低于 125 Wh/kg</b>，未变。真正收紧的是整车电耗（GB 36980.1—2025，难度提高约 13–25%）与插混/增程纯电续航（由 43 km 提高到 <b>≥100 km</b>）。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">06</span><h2>跨域接口与资料来源</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>电控页（待建）：</b>MCU 电机控制、VCU 整车控制、逆变器/SiC/OBC 等功率电子归电控页；本页只讲 BMS 在电池侧的状态管理与保护。</p>
+<p><b>热管理页（待建）：</b>整车四条热回路、热泵替代 PTC 归热管理页；本页只讲电池自身的热窗口、冷却方式与隔热。两页强耦合，互相引用。</p>
+<p><b>车企架构页：</b>CTB / CTC 在具体车型上的车身刚度与制造工艺，已在六家车企页的「车身」维度覆盖，本页只讲成组结构本身，不重复车型细节。</p>
+<p><b>整车技术分类：</b>域控制器按功能归堆、区域控制器按位置接入的骨架视角，归整车技术总览页；动力域控制器作为节点在骨架上的位置，两页互链。</p>
+</div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>装车量/份额：<a href="https://www.sgpjbg.com/searchtag/26710020.html" target="_blank" rel="noopener noreferrer">中国汽车动力电池产业创新联盟</a> 2025 年度统计；<a href="https://www.sneresearch.com/en/insight/release_view/763/page/0" target="_blank" rel="noopener noreferrer">SNE Research</a> 2026 年 1–9 月全球数据</li>
+<li>安全新国标解读：<a href="https://www.xinhuanet.com.cn/20260629/a39fb6f837fa4510ae1cc8ae21658f3e/c.html" target="_blank" rel="noopener noreferrer">新华社</a>、<a href="https://paper.people.com.cn/zgnyb/pc/content/202607/13/content_30169126.html" target="_blank" rel="noopener noreferrer">人民日报</a>（GB 38031—2025）</li>
+<li>CTP/CTB/CTC 参数：<a href="https://www.sgpjbg.com/labels/ctpctcjishuqushi.html" target="_blank" rel="noopener noreferrer">华泰证券 CTP/CTC 研究</a>；企业公开宣称值（麒麟 72%、CTB 40500 N·m/°、CTC 零件 −370）</li>
+<li>BMS 与标准：GB/T 38661—2020、GB/T 46991.1—2025、GB/T 43568—2026，全国标准信息公共服务平台</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>所有性能参数为公开报道的典型值或企业宣称值，未独立复核；循环寿命、低温性能与成本受测试条件和市场波动影响很大。本页为教学梳理，不构成选购或投资建议。</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var CHEM={
+ lfp:{name:'磷酸铁锂 LFP',e:165,fill:'#c9a94e',stroke:'#8a6d1f'},
+ ncm:{name:'三元 NCM',e:250,fill:'#8ab8dd',stroke:'#185fa5'},
+ ss:{name:'半固态',e:380,fill:'#e3a48c',stroke:'#993c1d'}
+};
+var PACK={
+ ctm:{name:'CTM 模组',eta:.62,vol:40,repair:1.0,rep:'可单独换模组'},
+ ctp1:{name:'CTP 1.0',eta:.70,vol:55,repair:1.8,rep:'需开包，单芯难换'},
+ ctp3:{name:'CTP 3.0',eta:.75,vol:72,repair:2.2,rep:'单芯不可换'},
+ ctb:{name:'CTB',eta:.78,vol:66,repair:2.5,rep:'不可单独更换'},
+ ctc:{name:'CTC',eta:.80,vol:75,repair:3.0,rep:'不可单独更换'}
+};
+function $(id){return document.getElementById(id)}
+function draw(){
+ var ch=CHEM[$('selChem').value], pk=PACK[$('selPack').value];
+ var cap=+$('rngCap').value, budget=+$('rngMass').value;
+ $('capVal').textContent=cap+' kWh';$('massVal').textContent=budget+' kg';
+ var es=ch.e*pk.eta, mass=Math.round(cap*1000/es), eq=(budget*es/1000).toFixed(1);
+ $('oDensity').innerHTML=Math.round(es)+'<small>Wh/kg</small>';
+ $('oMass').innerHTML=mass+'<small>kg</small>';
+ $('oVol').innerHTML=pk.vol+'<small>%</small>';
+ $('barVol').style.width=pk.vol+'%';
+ $('oRange').innerHTML=eq+'<small>kWh</small>';
+ $('oRepair').innerHTML=pk.repair.toFixed(1)+'<small>×CTM</small>';
+ $('oRepairable').textContent=pk.rep;
+ var rows=cap<=60?2:(cap<=80?3:4), cols=16;
+ var x0=118,y0=42,x1=566,y1=168,mx=9,my=9;
+ var cw=(x1-x0-2*mx)/cols-3, chh=(y1-y0-2*my)/rows-3;
+ var s='<svg viewBox="0 0 620 210" role="img" aria-label="电池包结构示意，'+pk.name+'，'+ch.name+'">';
+ s+='<text x="14" y="60" font-size="11" fill="#88938a">包体 / Pack</text>';
+ s+='<line x1="86" y1="56" x2="'+(x0-4)+'" y2="56" stroke="#88938a" stroke-width="1"/>';
+ if(pk.name==='CTM 模组'){
+   s+='<text x="14" y="110" font-size="11" fill="#854f0b">模组 ×3</text>';
+   s+='<line x1="86" y1="106" x2="'+(x0-4)+'" y2="106" stroke="#854f0b" stroke-width="1"/>';
+ }
+ s+='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" rx="9" fill="#fffdf8" stroke="#854f0b" stroke-width="2"/>';
+ for(var r=0;r<rows;r++){for(var c=0;c<cols;c++){
+   var cx=x0+mx+c*(cw+3), cy=y0+my+r*(chh+3);
+   s+='<rect x="'+cx.toFixed(1)+'" y="'+cy.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+chh.toFixed(1)+'" rx="2.5" fill="'+ch.fill+'" stroke="'+ch.stroke+'" stroke-width="0.6"/>';
+ }}
+ if(pk.name==='CTM 模组'){
+   for(var m=0;m<3;m++){
+     var mw=(x1-x0-2*mx)/3-6, mxp=x0+mx+m*((x1-x0-2*mx)/3)+3;
+     s+='<rect x="'+mxp.toFixed(1)+'" y="'+(y0+7)+'" width="'+mw.toFixed(1)+'" height="'+(y1-y0-14)+'" rx="5" fill="none" stroke="#993c1d" stroke-width="1.5" stroke-dasharray="5 3"/>';
+   }
+ }
+ if(pk.name==='CTB'||pk.name==='CTC'){
+   s+='<line x1="'+(x0-8)+'" y1="'+(y1+9)+'" x2="'+(x1+8)+'" y2="'+(y1+9)+'" stroke="#993c1d" stroke-width="3"/>';
+   s+='<text x="'+(x1+6)+'" y="'+(y1+24)+'" font-size="11" fill="#993c1d" text-anchor="end">'+(pk.name==='CTB'?'车身地板合一':'底盘集成')+'</text>';
+ }
+ if(pk.name==='CTP 3.0'){
+   s+='<line x1="'+x0+'" y1="'+((y0+y1)/2)+'" x2="'+x1+'" y2="'+((y0+y1)/2)+'" stroke="#007d7b" stroke-width="2" stroke-dasharray="6 3"/>';
+   s+='<text x="'+x1+'" y="'+(y1+24)+'" font-size="10.5" fill="#007d7b" text-anchor="end">电芯大面冷却 · 换热面积×4</text>';
+ }
+ s+='<text x="14" y="'+(y1+8)+'" font-size="10.5" fill="#88938a">'+ch.name+' · '+cap+' kWh</text>';
+ s+='</svg>';
+ $('packSvg').innerHTML=s;
+ $('labFind').innerHTML='<b>读这组数：</b>'+ch.name+'电芯密度 '+ch.e+' Wh/kg，经'+pk.name+'成组（质量效率 '+Math.round(pk.eta*100)+'%）后系统密度约 <b>'+Math.round(es)+' Wh/kg</b>；装 '+cap+' kWh 需要约 <b>'+mass+' kg</b> 电池。在 '+budget+' kg 重量预算下可装约 <b>'+eq+' kWh</b>。集成度越高，体积利用率越接近极限，但维修相对成本升到 <b>'+pk.repair.toFixed(1)+' 倍</b>（'+pk.rep+'）——这就是集成的账。';
+}
+['selChem','selPack','rngCap','rngMass'].forEach(function(id){$(id).addEventListener('input',draw)});
+draw();
+})();
+</script>
+</body></html>
