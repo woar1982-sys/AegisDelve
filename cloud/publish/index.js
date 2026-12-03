@@ -6,6 +6,13 @@
  *   { action: 'save', pass, ver, data }      -> 写入 content.json
  *   { action: 'read' }                       -> 读取当前已发布内容
  *
+ * 访客留言墙（免注册、先审后发）：
+ *   { action: 'gbook.submit', nick, text, page, website } -> 匿名提交（进待审）
+ *   { action: 'gbook.list' }                 -> 公开读取已通过的留言
+ *   { action: 'gbook.count' }                -> 公开：待审条数（仅数字）
+ *   { action: 'gbook.pending', pass }        -> 管理员读取待审列表
+ *   { action: 'gbook.review', pass, id, decision } -> 审核通过/拒绝/删除
+ *
  * 说明：写入目标是静态托管同一个 COS 桶的 content.json，
  * 页面同源读取该文件即可拿到最新内容，无需重新部署整站。
  */
@@ -16,8 +23,11 @@ const REGION = process.env.COS_REGION || 'ap-shanghai'
 const SECRET = process.env.EDIT_PASS || ''
 const KEY = process.env.CONTENT_KEY || 'content.json'
 const KEY_DRAFT = process.env.DRAFT_KEY || '_draft/kP4mWq7zX2-draft.json'
+const GB_KEY = process.env.GBOOK_KEY || 'guestbook.json'
 const MAX_BYTES = 256 * 1024
 const RETENTION = 12 // 历史版本保留份数
+const GB_MAX = 200 // 留言总条数上限（超出后淘汰最旧的已通过留言）
+const GB_LIMIT_MS = 8 * 1000 // 同一 IP 两次提交的最小间隔
 
 const cos = new COS({
   SecretId: process.env.TENCENTCLOUD_SECRETID,
@@ -105,7 +115,15 @@ async function handle(event) {
     if (!safeEqual(payload.pass, SECRET)) return reply(403, { ok: false, error: '密码不正确' })
   }
 
+  // 留言墙：管理类 action 需要密码
+  if (action === 'gbook.pending' || action === 'gbook.review') {
+    if (!safeEqual(payload.pass, SECRET)) return reply(403, { ok: false, error: '密码不正确' })
+  }
+
   if (action === 'auth') return reply(200, { ok: true })
+
+  // ---- 访客留言墙 ----
+  if (action.indexOf('gbook.') === 0) return await handleGuestbook(action, payload, event)
 
   if (action === 'read') {
     const body = await download(KEY)
@@ -169,6 +187,146 @@ function download(key) {
       (err, data) => (err ? resolve('') : resolve(data.Body ? data.Body.toString('utf8') : ''))
     )
   })
+}
+
+/* ==================== 访客留言墙 ==================== */
+const crypto = require('crypto')
+
+function gbDoc() {
+  return { comments: [] }
+}
+
+async function gbLoad() {
+  const body = await download(GB_KEY)
+  if (!body) return gbDoc()
+  try {
+    const doc = JSON.parse(body)
+    return doc && Array.isArray(doc.comments) ? doc : gbDoc()
+  } catch (e) {
+    return gbDoc()
+  }
+}
+
+async function gbSave(doc) {
+  const body = JSON.stringify(doc)
+  if (Buffer.byteLength(body, 'utf8') > MAX_BYTES) throw new Error('留言簿已满')
+  await put(GB_KEY, body)
+}
+
+function ipOf(event) {
+  const raw =
+    pick(event, 'x-forwarded-for').split(',')[0].trim() ||
+    pick(event, 'x-real-ip') ||
+    (event.requestContext && event.requestContext.sourceIp) ||
+    ''
+  return crypto.createHash('sha256').update(raw + '|' + SECRET).digest('hex').slice(0, 16)
+}
+
+function cleanText(s, max) {
+  return String(s == null ? '' : s)
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max)
+}
+
+function gbPublic(c) {
+  return { id: c.id, nick: c.nick, text: c.text, page: c.page, time: c.time }
+}
+
+async function handleGuestbook(action, payload, event) {
+  if (action === 'gbook.list') {
+    const doc = await gbLoad()
+    const list = doc.comments
+      .filter(c => c.status === 'approved')
+      .sort((a, b) => String(b.time).localeCompare(String(a.time)))
+      .slice(0, 100)
+      .map(gbPublic)
+    return reply(200, { ok: true, comments: list })
+  }
+
+  // 公开：只返回待审条数，供首页红点显示（不含任何留言内容/IP）
+  if (action === 'gbook.count') {
+    const doc = await gbLoad()
+    return reply(200, { ok: true, pending: doc.comments.filter(c => c.status === 'pending').length })
+  }
+
+  if (action === 'gbook.pending') {
+    const doc = await gbLoad()
+    const pending = doc.comments.filter(c => c.status === 'pending')
+    const rejected = doc.comments.filter(c => c.status === 'rejected')
+    return reply(200, {
+      ok: true,
+      pending: pending.map(gbPublic),
+      rejected: rejected.map(gbPublic).slice(0, 20)
+    })
+  }
+
+  if (action === 'gbook.submit') {
+    // honeypot：机器人会填这个隐藏字段，真人看不到
+    if (payload.website && String(payload.website).trim()) {
+      return reply(200, { ok: true }) // 静默丢弃，不给机器人反馈
+    }
+    const nick = cleanText(payload.nick || '访客', 24) || '访客'
+    const text = cleanText(payload.text, 500)
+    if (text.length < 2) return reply(400, { ok: false, error: '留言太短' })
+    const page = cleanText(payload.page, 80)
+    const ip = ipOf(event)
+    const now = Date.now()
+    const doc = await gbLoad()
+
+    // 限频：同一 IP 8 秒内只收一条
+    const recent = doc.comments.find(c => c.ip === ip && now - c.ts < GB_LIMIT_MS)
+    if (recent) return reply(429, { ok: false, error: '提交太频繁，请稍后再试' })
+
+    const id = crypto.createHash('sha256').update(ip + '|' + now + '|' + Math.random()).digest('hex').slice(0, 12)
+    doc.comments.push({
+      id: id,
+      nick: nick,
+      text: text,
+      page: page,
+      ip: ip,
+      status: 'pending', // 先审后发
+      ts: now,
+      time: ts()
+    })
+
+    // 超出上限时淘汰最旧的已通过留言
+    if (doc.comments.length > GB_MAX) {
+      const approved = doc.comments.filter(c => c.status === 'approved')
+      if (approved.length > GB_MAX / 2) {
+        const dropId = approved.sort((a, b) => a.ts - b.ts)[0].id
+        doc.comments = doc.comments.filter(c => c.id !== dropId)
+      }
+    }
+
+    try {
+      await gbSave(doc)
+    } catch (e) {
+      return reply(500, { ok: false, error: '提交失败，请稍后再试' })
+    }
+    return reply(200, { ok: true, pending: true })
+  }
+
+  if (action === 'gbook.review') {
+    const id = cleanText(payload.id, 40)
+    const decision = payload.decision // approved | rejected | delete
+    if (!id || ['approved', 'rejected', 'delete'].indexOf(decision) < 0) {
+      return reply(400, { ok: false, error: '参数错误' })
+    }
+    const doc = await gbLoad()
+    const found = doc.comments.find(c => c.id === id)
+    if (!found) return reply(404, { ok: false, error: '留言不存在' })
+    if (decision === 'delete') {
+      doc.comments = doc.comments.filter(c => c.id !== id)
+    } else {
+      found.status = decision
+    }
+    await gbSave(doc)
+    return reply(200, { ok: true, id: id, status: decision })
+  }
+
+  return reply(400, { ok: false, error: '未知操作' })
 }
 
 async function pruneHistory() {
