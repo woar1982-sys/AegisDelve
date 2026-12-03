@@ -96,7 +96,7 @@ table.rt tr.trend td b{color:var(--teal)}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
-<a href="#def">名实</a><a href="#bod">白车身</a><a href="#path">承载路径</a><a href="#mat">材料工艺</a><a href="#cast">一体压铸</a><a href="#crash">碰撞安全</a><a href="#lab">实验台</a><a href="#source">边界</a>
+<a href="#def">名实</a><a href="#bod">白车身</a><a href="#path">承载路径</a><a href="#mat">材料工艺</a><a href="#cast">一体压铸</a><a href="#crash">碰撞安全</a><a href="#aero">风阻与 NVH</a><a href="#lab">实验台</a><a href="#source">边界</a>
 </nav></div></header>
 <main>
 <section class="hero">
@@ -192,8 +192,25 @@ table.rt tr.trend td b{color:var(--teal)}
 <div class="note"><b>口径提醒：</b>碰撞星级与"车皮厚度"没有直接关系。评价看的是乘员舱侵入量、假人伤害指标与约束系统配合，这些由结构设计与传力路径决定。公开的五星评价来自不同机构与规程，横向比较要对齐测试标准。</div>
 </section>
 
+<section class="sec" id="aero">
+<div class="sec-h"><span class="no">06</span><h2>风阻与 NVH · 车身外形的另一半账</h2><span class="hint">被动安全管"撞了怎么办"，这两项管"天天怎么用"</span></div>
+<p class="lead">车每天大部分时间并不在碰撞，而是在空气里穿行、在路面上持续受激。车身外形决定风阻与风噪，白车身的模态与刚度决定 NVH 的底子。这两项和被动安全共用同一个结构，但优化方向常常互相拉扯——这也是把它们放在同一页讲的原因。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>风阻<span class="en">Aerodynamic Drag</span></h3><p>空气阻力与车速的平方成正比，高速时克服风阻消耗的功率急剧上升。<b>阻力系数 Cd × 迎风面积 A</b> 是车身外形阶段就定下的两个变量。</p><div class="k"><b>看：</b>续航与高速能耗</div></div>
+<div class="card"><span class="no">02</span><h3>NVH<span class="en">Noise · Vibration · Harshness</span></h3><p>噪声、振动与声振粗糙度三件事。链条是<b>激励源（路面/轮胎/电机/气流）→ 传递路径（悬架/车身接头）→ 响应（车内噪声与触觉）</b>。</p><div class="k"><b>看：</b>静谧性与高级感</div></div>
+<div class="card"><span class="no">03</span><h3>模态与刚度<span class="en">Mode &amp; Stiffness</span></h3><p>白车身的固有频率要避开路面与电机常用激励频段，否则共振会被放大。抗扭刚度影响的不只是操控，也影响异响与密封长期保持。</p><div class="k"><b>看：</b>固有频率与接头连续</div></div>
+<div class="card"><span class="no">04</span><h3>风噪<span class="en">Wind Noise</span></h3><p>高速时气流在 A 柱、后视镜、门缝处分离产生涡流与噪声。它与风阻同源，但优化目标不完全一致：低阻造型未必最安静。</p><div class="k"><b>看：</b>密封与外形局部细节</div></div>
+</div>
+<div class="fml">空气阻力 <b>F = ½ ρ · Cd · A · v²</b>　→　克服风阻功率 <b>P = F · v</b><br>车速翻倍，阻力约变 4 倍、功率约变 8 倍 —— 所以高速续航掉得快</div>
+<div class="duo">
+<div class="panel"><h3>风阻怎么降</h3><p>车头收窄、溜背造型、平整底盘、主动进气格栅、隐藏式门把手，都是减小 Cd 或 A 的手段。<b>代价是造型自由度、后排头部空间与机构成本</b>。电动车没有进气需求，前脸可以更封闭，先天有低阻优势。</p></div>
+<div class="panel"><h3>NVH 怎么治</h3><p>先断路径：悬架衬套、副车架与车身接头的隔振；再控响应：车身模态、阻尼材料与空腔隔断。<b>电动车少了发动机噪声的掩盖，电机高频啸叫与胎噪反而更突出</b>，NVH 的难度并没有因为"安静"而降低。</p></div>
+</div>
+<div class="note"><b>与整车设计的取舍：</b>低风阻偏好收尾、低趴、窄车身；碰撞安全与乘坐空间偏好足够的结构厚度与宽度。<a href="/tesla-architecture/">特斯拉页</a>讲的是具体车企怎么取舍，本页只讲车身工程里的通用关系。<b>本页不做 CFD、风洞与模态计算的展开</b>，只给定性口径与量级公式。</div>
+</section>
+
 <section class="sec" id="lab">
-<div class="sec-h"><span class="no">06</span><h2>核心互动 · 工艺方案 × 碰撞工况实验台</h2><span class="hint">在零件数、重量、刚度与成本之间拨动</span></div>
+<div class="sec-h"><span class="no">07</span><h2>核心互动 · 工艺方案 × 碰撞工况实验台</h2><span class="hint">在零件数、重量、刚度与成本之间拨动</span></div>
 <p class="lead">选白车身工艺方案、设碰撞工况，实验台按教学模型估算零件数量级、白车身重量、抗扭刚度与成本指数，并给出传力路径评价。<b>这是趋势比较用的简化模型，不是工程计算或实车数据</b>：数字为量级示意，不能用于选型或安全判断。</p>
 <div class="lab">
 <div class="lab-h"><h3>车身方案取舍台</h3><span class="bd">工艺 / 碰撞偏置 / 车速 三维联动</span></div>
@@ -224,13 +241,13 @@ table.rt tr.trend td b{color:var(--teal)}
 </section>
 
 <section class="sec" id="source">
-<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="sec-h"><span class="no">08</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
 <div class="duo">
 <div class="panel"><h3>与相邻专题的边界</h3>
 <p><b>底盘页：</b>悬架、转向、制动与整车运动控制，归<a href="/chassis-architecture/">智能底盘页</a>。本页只讲悬架载荷如何进入车身，不展开底盘机构。</p>
 <p><b>材料页：</b>钢的热处理、组织与性能，归<a href="/steel-lab/">钢的热处理实验室</a>； plastic 包装不在本页范围。</p>
 <p><b>车企架构页：</b>特斯拉一体压铸与 unboxed、吉利下一代车身方向等具体落地，归各自车企页。本页只讲通用工程逻辑。</p>
-<p><b>风阻与 NVH：</b>车身外形对风阻、模态对 NVH 的影响尚未独立成页，本页只做定性提及，不展开计算。</p></div>
+<p><b>风阻与 NVH：</b>已并入本页 <a href="#aero">风阻与 NVH</a> 一节，讲车身外形与模态的关系；CFD、风洞与模态计算的具体方法仍不展开。</p></div>
 <div class="panel"><h3>口径与来源</h3>
 <ul class="srclist">
 <li>白车身总成划分与承载路径：汽车车身构造通用教材口径</li>

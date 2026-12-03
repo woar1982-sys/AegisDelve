@@ -123,7 +123,7 @@ table.rt.liwide td:first-child{white-space:normal}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
-<a href="#layers">层级</a><a href="#chem">化学体系</a><a href="#pack">成组</a><a href="#bms">BMS</a><a href="#lab">实验台</a><a href="#cost">成本</a><a href="#safety">安全</a><a href="#source">口径</a>
+<a href="#layers">层级</a><a href="#chem">化学体系</a><a href="#pack">成组</a><a href="#bms">BMS</a><a href="#lab">实验台</a><a href="#cost">成本</a><a href="#safety">安全</a><a href="#line">产线</a><a href="#source">口径</a>
 </nav></div></header>
 <main>
 <section class="hero">
@@ -346,8 +346,24 @@ table.rt.liwide td:first-child{white-space:normal}
 </tbody></table></div>
 </section>
 
+<section class="sec" id="line">
+<div class="sec-h"><span class="no">07</span><h2>电池产线 · 从浆料到整包，钱和时间花在哪</h2><span class="hint">设计讲的是"做成什么"，产线讲的是"怎么稳定地做一万次"</span></div>
+<p class="lead">电池的成本与质量不只由化学体系和 BOM 决定，还由制造过程决定。同一套配方，良率、节拍与环境控制不同，最后拿到手的电芯一致性可能差很多。本节把电芯→模组→包的工序走一遍，只讲通用制造逻辑与成本口径，不进入设备选型与工艺参数。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>极片制造<span class="en">Electrode</span></h3><p>活性材料、导电剂与粘结剂做成浆料，涂布到集流体上，经辊压、分切得到极片。<b>涂布厚度与面密度的均匀性</b>直接影响后续一致性。</p><div class="k"><b>关键：</b>涂布与辊压</div></div>
+<div class="card"><span class="no">02</span><h3>电芯装配<span class="en">Cell Assembly</span></h3><p>卷绕或叠片形成裸电芯，入壳、注液、化成、分容。<b>化成与分容是耗时最长的环节之一</b>，也是筛选一致性、分档配组的关键。</p><div class="k"><b>关键：</b>化成时间与分容分档</div></div>
+<div class="card"><span class="no">03</span><h3>模组 / 包装配<span class="en">Module / Pack</span></h3><p>电芯经串并联成组，装入结构件，接上母排、采样线束与热管理部件。CTP / CTB 把"模组"这一层拿掉，对电芯一致性与装配精度要求反而更高。</p><div class="k"><b>关键：</b>连接可靠性与尺寸链</div></div>
+<div class="card"><span class="no">04</span><h3>测试与追溯<span class="en">Test &amp; Traceability</span></h3><p>老化、气密、绝缘、容量与内阻复测；每只电芯与每包都有可追溯数据。<b>过程数据本身就是质量资产</b>，也是质保与召回分析的基础。</p><div class="k"><b>关键：</b>全链路数据闭环</div></div>
+</div>
+<div class="duo">
+<div class="panel"><h3>良率与节拍决定成本</h3><p>产线投资是重资产，<b>折旧要摊到每一只合格电芯上</b>。良率每提升一点，单位成本都会明显下降；节拍决定产能利用率。这也是为什么头部厂商的工艺 know-how 比设备清单更值钱。</p></div>
+<div class="panel"><h3>干法电极与固态的产线差异</h3><p>传统湿法要用到溶剂与烘干，能耗高、产线长；<b>干法电极</b>省掉溶剂回收与长烘道，被视为降本方向，但对粉体分散和成膜均匀性要求高。固态电池的电解质成膜、界面加压与封装又是一套新工序，不能把液态线直接改过来用。</p></div>
+</div>
+<div class="note"><b>与相邻专题的边界：</b>电池自身的化学体系、成组结构与 BMS 已在本页前面讲过；本页只补"怎么造出来"。<a href="/motor-production/">电机产线页</a>是另一类制造专题，讲的是电驱的定子/转子工序；<a href="/engine-plant/">发动机产线页</a>讲内燃机。三者共用制造逻辑，但工艺与设备完全不同。<b>本节不进入具体设备型号、工艺参数与厂商产线数据</b>。</div>
+</section>
+
 <section class="sec" id="source">
-<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料来源</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="sec-h"><span class="no">08</span><h2>跨域接口与资料来源</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
 <div class="duo">
 <div class="panel"><h3>与相邻专题的边界</h3>
 <p><b>电控页：</b>MCU 电机控制、VCU 整车控制、逆变器/SiC/OBC 等功率电子归<a href="/power-electronics/">电控页</a>；本页只讲 BMS 在电池侧的状态管理与保护。</p>

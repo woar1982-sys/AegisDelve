@@ -12,11 +12,11 @@ const w=load('web/body-structure/index.html'),d=w.document;
 ok(d.title.includes('车身结构')&&d.title.includes('Aegis Delve'),'页标题正确');
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/body-structure/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
-['def','bod','path','mat','cast','crash','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+['def','bod','path','mat','cast','crash','aero','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
+ok(d.querySelectorAll('main section.sec').length===9,'共 9 个章节，实际 '+d.querySelectorAll('main section.sec').length);
 ok(d.querySelectorAll('table.rt').length===1,'共 1 张对照表，实际 '+d.querySelectorAll('table.rt').length);
 const txt=d.body.textContent;
-['白车身','覆盖件','承载式','下车体','上车体','承载路径','抗扭刚度','热成型钢','铝合金','点焊','自冲铆接','一体压铸','吸能区','乘员舱','小偏置','约束系统','传力路径'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
+['白车身','覆盖件','承载式','下车体','上车体','承载路径','抗扭刚度','热成型钢','铝合金','点焊','自冲铆接','一体压铸','吸能区','乘员舱','小偏置','约束系统','传力路径','风阻','NVH','Cd','模态','风噪'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
 ok(txt.includes('不构成选购或投资建议'),'使用声明存在');
 ok(!txt.includes('待建')&&!txt.includes('TODO'),'无开发残留文案');
 

@@ -115,7 +115,7 @@ table.rt tr.trend td b{color:var(--teal)}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
-<a href="#def">名实</a><a href="#evo">演进主线</a><a href="#orth">正交辨析</a><a href="#constraint">横切约束</a><a href="#lab">实验台</a><a href="#map">功能域地图</a>
+<a href="#def">名实</a><a href="#evo">演进主线</a><a href="#orth">正交辨析</a><a href="#constraint">横切约束</a><a href="#lab">实验台</a><a href="#software">软件与 OTA</a><a href="#map">功能域地图</a>
 </nav></div></header>
 <main>
 <section class="hero">
@@ -291,8 +291,44 @@ table.rt tr.trend td b{color:var(--teal)}
 </div>
 </section>
 
+<section class="sec" id="software">
+<div class="sec-h"><span class="no">05</span><h2>软件与 OTA · 骨架之上真正跑的东西</h2><span class="hint">架构定的是"谁能调用谁"，软件定的是"怎么调用"</span></div>
+<p class="lead">前面四节讲的是盒子、线与域，但车的功能最终由软件实现。SOA 只是方法，要真正跑起来还需要操作系统、中间件和一套能安全升级的机制。本节把软件栈与 OTA 链路放在 E/E 骨架上看一遍——<b>为什么架构越集中，OTA 越快，也越危险</b>。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>AUTOSAR Classic<span class="en">CP · 信号驱动</span></h3><p>面向 MCU 的经典平台，基于信号与静态配置，确定性强、资源占用小。发动机、制动等实时控制节点仍大量使用它。</p><div class="k"><b>特点：</b>确定性、静态、ASIL 友好</div></div>
+<div class="card"><span class="no">02</span><h3>AUTOSAR Adaptive<span class="en">AP · 服务导向</span></h3><p>面向高性能 MPU 的自适应平台，支持动态服务发现与 POSIX 操作系统，适合智驾、座舱等需要算力弹性的域。</p><div class="k"><b>特点：</b>动态、面向服务、算力弹性</div></div>
+<div class="card"><span class="no">03</span><h3>操作系统<span class="en">QNX / Linux / Android</span></h3><p>仪表与关键控制常用 QNX（实时、安全认证），信息娱乐常用 Android，域控与中央计算上 Linux / POSIX 类系统很常见。<b>一套车上往往并存多种 OS</b>。</p><div class="k"><b>特点：</b>按安全等级分工</div></div>
+<div class="card"><span class="no">04</span><h3>虚拟化与隔离<span class="en">Hypervisor</span></h3><p>一颗芯片上跑多个虚拟机，把安全关键域与娱乐域隔开。舱驾一体的争议点正在这里：<b>物理共享带来的资源竞争与失效传播</b>。</p><div class="k"><b>特点：</b>隔离是前提，不是附加项</div></div>
+</div>
+<div class="flow">
+<svg viewBox="0 0 1000 220" role="img" aria-label="整车 OTA 链路：云端签名发布、T-Box 接收、网关分发、域控与 ECU 刷写，A/B 分区与回滚">
+<rect width="1000" height="220" fill="#fafbf6"/>
+<text x="16" y="26" font-size="11" fill="#88938a" letter-spacing="1">OTA CHAIN · 云端到 ECU 的一次升级</text>
+<g font-size="11" text-anchor="middle">
+<rect x="24" y="76" width="130" height="62" rx="9" fill="#e6f1fb" stroke="#185fa5"/><text x="89" y="100" fill="#185fa5">云端</text><text x="89" y="119" fill="#647770" font-size="9.5">签名 · 差分 · 发布</text>
+<rect x="198" y="76" width="130" height="62" rx="9" fill="#e6f1fb" stroke="#185fa5"/><text x="263" y="100" fill="#185fa5">T-Box</text><text x="263" y="119" fill="#647770" font-size="9.5">接收 · 校验</text>
+<rect x="372" y="76" width="130" height="62" rx="9" fill="#faeeda" stroke="#854f0b"/><text x="437" y="100" fill="#854f0b">中央 / 网关</text><text x="437" y="119" fill="#647770" font-size="9.5">分发 · 权限</text>
+<rect x="546" y="60" width="130" height="50" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="611" y="90" fill="#007d7b">域控制器</text>
+<rect x="546" y="132" width="130" height="50" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="611" y="162" fill="#007d7b">ECU 节点</text>
+<rect x="730" y="76" width="140" height="62" rx="9" fill="#f1efe8" stroke="#5f5e5a"/><text x="800" y="100" fill="#5f5e5a">A/B 分区</text><text x="800" y="119" fill="#647770" font-size="9.5">失败可回滚</text>
+</g>
+<g fill="none" stroke="#185fa5" stroke-width="2.4" marker-end="url(#swArr)">
+<path d="M154 107 L194 107"/><path d="M328 107 L368 107"/><path d="M502 107 L542 85"/><path d="M502 107 L542 157"/><path d="M676 107 L726 107"/>
+</g>
+<defs><marker id="swArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#185fa5"/></marker></defs>
+<text x="500" y="208" font-size="10.5" fill="#647770" text-anchor="middle">中央集中刷写比逐 ECU 刷写快得多；但一次升级能触达的节点也更多，权限与回滚必须跟着加强</text>
+</svg>
+<div class="cap">签名校验、A/B 分区与回滚是 OTA 的安全底线，不是可选项</div>
+</div>
+<div class="duo">
+<div class="panel"><h3>OTA 到底改了什么</h3><p>从"去 4S 店刷 ECU"到"整车一次刷写"，改变的不只是便利。<b>分布式架构要逐个 ECU 刷，中央 + 区域架构可由中央统一分发</b>——这正是实验台里 OTA 时长随架构骤降的原因。代价是升级覆盖面变大，一次错误的波及范围也变大。</p></div>
+<div class="panel"><h3>法规与安全约束</h3><p>OTA 涉及网络安全与功能安全的交叉：包签名与版本完整性防篡改，A/B 分区与回滚保证失败可恢复，升级过程中涉安全功能不能被中途打断。<b>GB 44495 已于 2026 年 7 月实施，在售车型有过渡期</b>；ISO 21434 与 ISO 26262 在此同时生效。</p></div>
+</div>
+<div class="note"><b>与相邻专题的边界：</b>座舱 SoC + MCU 双芯桥与语音控车链路归<a href="/cockpit-architecture/">座舱页</a>；三套安全标准与 ASIL 判定归<a href="/vehicle-safety/">整车安全体系页</a>；本页只讲软件栈在 E/E 骨架上的位置与 OTA 的架构依赖，<b>不展开操作系统内核、加密算法与具体升级包格式</b>。</div>
+</section>
+
 <section class="sec" id="map">
-<div class="sec-h"><span class="no">05</span><h2>功能域地图与资料口径</h2><span class="hint">一张图串起全站 / 本页不写什么</span></div>
+<div class="sec-h"><span class="no">06</span><h2>功能域地图与资料口径</h2><span class="hint">一张图串起全站 / 本页不写什么</span></div>
 <p class="lead">E/E 骨架讲完，把挂在这副骨架上的功能域还回各自的专题页。这张地图就是"整车技术"这个分类的目录。</p>
 <div class="map">
 <a href="/auto-architecture-overview/"><div class="mcard"><div class="tag">VEHICLE · 已上线</div><h4>整车架构横向对比</h4><p>六家车企 × 五大系统的架构对比，从平台命名到技术收敛路线。看"不同车企怎么组织同一副骨架"。</p><div class="to">→ 新能源汽车分类 · 总览</div></div></a>
