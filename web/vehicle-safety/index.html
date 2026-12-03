@@ -1,0 +1,337 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>整车安全体系 · 功能安全、预期功能安全与网络安全 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/vehicle-safety/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#trio">三件套</a><a href="#asil">ASIL</a><a href="#fusa">功能安全</a><a href="#sotif">SOTIF</a><a href="#cyber">网络安全</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">整车技术 · 安全体系专题</div>
+<h1>"这车安全吗"问了三件不同的事：<em>别把功能安全、预期功能安全和网络安全混成一锅</em></h1>
+<p class="sub">座舱页讲 ASIL-D，底盘页讲 ASIL-D，智驾页也讲 ASIL-D，但没人说清这个 D 是怎么判出来的、三套标准各管哪种风险。本页把 ISO 26262（部件失效）、ISO 21448 / SOTIF（没失效但不够用）、ISO/SAE 21434（被人攻击）放进一张图，讲清严重度×暴露度×可控性如何推出 ASIL，以及为什么"冗余做得好"不等于"ASIL 等级低"。实验台把危害场景与 S/E/C 拨动，实时看等级判定与安全机制成本。</p>
+<div class="tags"><span>VEHICLE · 整车技术</span><span>数据口径截至 2026-12-03</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 三种"不安全"，三种原因</h2><span class="hint">先分清风险从哪来</span></div>
+<p class="lead">同一辆"不安全"的车，可能是零件坏了、可能是零件没坏但能力不够、也可能是有人故意让它坏。三者的工程方法完全不同。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>功能安全<span class="en">Functional Safety · ISO 26262</span></h3><p>管"故障"：E/E 系统硬件随机失效或软件系统性错误导致的风险。典型：制动 ECU 失效、传感器信号卡滞。</p><div class="k"><b>问的是：</b>坏了以后会不会出事</div></div>
+<div class="card"><span class="no">02</span><h3>预期功能安全<span class="en">SOTIF · ISO 21448</span></h3><p>管"没坏但不行"：功能本身没有故障，但性能局限、场景超出设计边界或人机误用导致风险。典型：雨夜白墙被识别成天空。</p><div class="k"><b>问的是：</b>没坏，够不够用</div></div>
+<div class="card"><span class="no">03</span><h3>网络安全<span class="en">Cybersecurity · ISO/SAE 21434</span></h3><p>管"被人利用"：攻击者通过接口、通信、软件或供应链恶意制造风险。典型：远程注入报文、篡改 OTA 包。</p><div class="k"><b>问的是：</b>会不会被人故意搞坏</div></div>
+<div class="card"><span class="no">04</span><h3>质量管理<span class="en">QM · Quality Management</span></h3><p>不是安全标准，而是常规质量流程。危害极低时定为 QM，按普通质量体系管控即可，不必上安全机制。</p><div class="k"><b>关键词：</b>低风险，常规流程管</div></div>
+</div>
+<div class="note warn"><b>常见误解：</b>"网络安全 = 功能安全"是错的。功能安全假设故障是随机的，网络安全假设对手是<b>主动、有意图、会适应</b>的；一套诊断覆盖率指标挡不住蓄意攻击。反过来，加密做得好也不代表刹车系统失效时还能安全停车。</div>
+</section>
+
+<section class="sec" id="trio">
+<div class="sec-h"><span class="no">01</span><h2>三件套怎么分工 · 一张图看清边界</h2><span class="hint">同一个功能，三套问题同时成立</span></div>
+<p class="lead">以自动驾驶紧急制动为例：雷达坏了是功能安全问题；雷达没坏但把白色卡车识别成天空是 SOTIF 问题；有人远程伪造雷达报文是网络安全问题。三者叠加在同一功能上，不能互相替代。</p>
+<div class="flow">
+<svg viewBox="0 0 900 300" role="img" aria-label="整车安全三件套关系图：功能安全管故障，SOTIF管功能不足，网络安全管恶意攻击，共同作用于车辆功能">
+<rect width="900" height="300" fill="#fafbf6"/>
+<text x="16" y="24" font-size="11" fill="#88938a" letter-spacing="1">SAFETY TRIO · 三种风险源，同一个功能</text>
+<rect x="330" y="112" width="240" height="76" rx="12" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.6"/>
+<text x="450" y="143" font-size="15" fill="#007d7b" text-anchor="middle">车辆功能</text>
+<text x="450" y="166" font-size="10.5" fill="#647770" text-anchor="middle">制动 / 转向 / 驱动 / 座舱</text>
+<g font-size="11" text-anchor="middle">
+<rect x="30" y="42" width="230" height="76" rx="10" fill="#e6f1fb" stroke="#185fa5"/><text x="145" y="70" fill="#185fa5">功能安全 · ISO 26262</text><text x="145" y="92" fill="#647770" font-size="10">硬件随机失效 / 软件系统性错误</text>
+<rect x="30" y="182" width="230" height="76" rx="10" fill="#faeeda" stroke="#854f0b"/><text x="145" y="210" fill="#854f0b">预期功能安全 · ISO 21448</text><text x="145" y="232" fill="#647770" font-size="10">性能局限 / 场景边界 / 误用</text>
+<rect x="640" y="112" width="230" height="76" rx="10" fill="#faece7" stroke="#993c1d"/><text x="755" y="140" fill="#993c1d">网络安全 · ISO/SAE 21434</text><text x="755" y="162" fill="#647770" font-size="10">主动攻击 / 篡改 / 供应链</text>
+</g>
+<g fill="none" stroke-width="2.2" marker-end="url(#trioArr)">
+<path d="M260 80 L330 124" stroke="#185fa5"/><path d="M260 220 L330 176" stroke="#854f0b"/><path d="M640 150 L570 150" stroke="#993c1d"/>
+</g>
+<defs><marker id="trioArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#5f5e5a"/></marker></defs>
+<text x="450" y="232" font-size="10.5" fill="#647770" text-anchor="middle">功能安全给"故障"兜底 · SOTIF 给"能力边界"兜底 · 网络安全给"恶意行为"兜底</text>
+<text x="450" y="258" font-size="10" fill="#88938a" text-anchor="middle">三者输出的安全目标要在概念阶段一起考虑，不能等到量产后再补</text>
+</svg>
+<div class="cap">同一功能可以同时背负三条安全要求，彼此不是上下游关系</div>
+</div>
+</section>
+
+<section class="sec" id="asil">
+<div class="sec-h"><span class="no">02</span><h2>ASIL 怎么来的 · 严重度 × 暴露度 × 可控性</h2><span class="hint">A→D，D 最严；QM 表示不需要安全机制</span></div>
+<p class="lead">ASIL（Automotive Safety Integrity Level）不是厂商自己贴的等级标签，而是对具体危害场景做 HARA（危害分析与风险评估）后<b>算出来的要求</b>。三个维度各自分级，查表得到 A/B/C/D 或 QM。</p>
+<div class="cards tri">
+<div class="card"><span class="no">S</span><h3>严重度<span class="en">Severity · S0–S3</span></h3><p>这个危害可能造成多大伤害：从无伤害（S0）到可能危及生命（S3）。<b>只看后果，不看技术能不能做到</b>。</p><div class="k"><b>问：</b>出事有多惨</div></div>
+<div class="card"><span class="no">E</span><h3>暴露度<span class="en">Exposure · E0–E4</span></h3><p>车辆处于该危险工况的概率：从几乎不可能（E0）到日常高频（E4）。<b>看场景频率，不是零件故障率</b>。</p><div class="k"><b>问：</b>多久碰上一次</div></div>
+<div class="card"><span class="no">C</span><h3>可控性<span class="en">Controllability · C0–C3</span></h3><p>驾驶员或其他道路使用者能否避免伤害：从容易控制（C0）到基本不可控（C3）。</p><div class="k"><b>问：</b>能不能躲开</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>S / E / C 组合（示意）</th><th>典型场景描述</th><th>ASIL</th><th>意味着什么</th></tr></thead>
+<tbody>
+<tr><td>S1 · E2 · C2</td><td>低伤害、偶尔遇到、尚可控制</td><td>A</td><td>基础安全机制与验证</td></tr>
+<tr><td>S2 · E3 · C2</td><td>中等伤害、较常见、控制困难</td><td>C</td><td>较强诊断与冗余要求</td></tr>
+<tr><td>S3 · E4 · C3</td><td>可能致命、高频、无法避免</td><td>D</td><td>最高等级：独立冗余、严格度量</td></tr>
+<tr><td>S0 或 E0 或 C0</td><td>无伤害 / 几乎不暴露 / 可完全控制</td><td>QM</td><td>按质量管理流程处理</td></tr>
+<tr class="trend"><td>关键点</td><td>ASIL 是<b>危害场景的属性</b>，不是零件的属性</td><td colspan="2"><b>同一 ECU 的不同功能可以背不同 ASIL；冗余做得再好，也不会让危害本身降级</b></td></tr>
+</tbody></table></div>
+<div class="note"><b>查表口径：</b>上表为教学示意，真实 HARA 按 ISO 26262 的 S×E×C 对照表逐格判定，并结合具体危害场景逐条分析。实验台用的是简化映射，不能用于实际功能安全开发或认证。</div>
+</section>
+
+<section class="sec" id="fusa">
+<div class="sec-h"><span class="no">03</span><h2>功能安全怎么落地 · 从安全目标到 V 模型</h2><span class="hint">要求怎么一层层变成硬件和代码</span></div>
+<p class="lead">ASIL 定下来之后，要走一条完整链条：危害分析 → 安全目标 → 功能安全概念 → 技术安全概念 → 硬件/软件实现 → 验证确认。等级越高，每一步的独立性、可追溯性与度量要求越严。</p>
+<div class="duo">
+<div class="panel"><h3>链条的每一层</h3><p><b>安全目标：</b>例如"制动指令丢失时不得导致非预期加速"。</p><p><b>功能安全概念：</b>把目标分给功能，定义安全状态与降级策略。</p><p><b>技术安全概念：</b>落到 ECU、传感器、通信架构，决定冗余与监控方式。</p><p><b>硬件/软件层：</b>诊断覆盖率、故障容忍时间、安全机制实现。</p></div>
+<div class="panel"><h3>常用安全机制</h3><p><b>监控：</b>看门狗、程序流监控、信号合理性检查。</p><p><b>诊断：</b>上电自检、运行期自检、通信 CRC 与超时检测。</p><p><b>冗余：</b>双核锁步、双传感器、独立电源与通信通道。</p><p><b>安全状态：</b>故障时进入定义好的安全状态（如扭矩归零、点亮报警）。</p></div>
+</div>
+<div class="fml">ASIL 分解：一个 <b>ASIL D</b> 目标可拆成两个独立子目标（如 D = C + A），前提是二者之间<b>无共因失效</b>且满足独立性要求。<br>分解降低的是"实现难度"，不是危害本身。</div>
+<div class="note warn"><b>最容易犯的错：</b>把 ASIL 当成"产品等级"来宣传（"我们是 ASIL-D 车"）。准确说法是<b>某个功能、针对某个危害场景、被分配了某个 ASIL</b>。ASIL 高不等于车更安全——只说明该功能面对的危害更严、要求更重。</div>
+</section>
+
+<section class="sec" id="sotif">
+<div class="sec-h"><span class="no">04</span><h2>SOTIF · 没坏，也可能不够用</h2><span class="hint">ISO 21448 管的是功能边界</span></div>
+<p class="lead">功能安全的前提是"系统按设计工作"。但自动驾驶大量风险来自：系统确实按设计工作了，可设计本身没覆盖这个场景，或者人对功能的理解超出了它的能力。</p>
+<div class="duo">
+<div class="panel"><h3>四类场景</h3><p><b>已知且安全：</b>设计覆盖，能正确处理。</p><p><b>已知且危险：</b>知道会出问题，需通过改进功能或限制使用来消除。</p><p><b>未知但安全：</b>没覆盖，但结果无害。</p><p><b>未知且危险：</b>最麻烦的一类——<b>只能靠场景挖掘、测试与影子模式不断发现</b>。</p></div>
+<div class="panel"><h3>触发条件与对策</h3><p><b>感知局限：</b>逆光、雨雾、异形障碍物；对策是多传感器融合与置信度管理。</p><p><b>算法局限：</b>训练数据没见过的长尾场景；对策是数据闭环与场景库。</p><p><b>人机误用：</b>用户把辅助驾驶当自动驾驶；对策是驾驶员监控、权限设计与提示。</p></div>
+</div>
+<div class="note"><b>与智驾页的接缝：</b>具体传感器方案、端到端模型与 ODD 设计见<a href="/autonomous-driving/">自动驾驶页</a>。本页只讲"为什么没故障也要做安全"的方法论。</div>
+</section>
+
+<section class="sec" id="cyber">
+<div class="sec-h"><span class="no">05</span><h2>网络安全 · 攻击面比想象的大</h2><span class="hint">ISO/SAE 21434 的 TARA 从哪里下手</span></div>
+<p class="lead">TARA（威胁分析与风险评估）先找资产与攻击面，再评攻击可行性与影响，最后定安全目标。现代车攻击面从蓝牙钥匙一直延伸到云端。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>车端接口<span class="en">Vehicle Interfaces</span></h3><p>OBD 口、USB、蓝牙/Wi-Fi、无钥匙进入、充电枪通信。物理接触或近距离即可触达。</p><div class="k"><b>关注：</b>访问控制与认证</div></div>
+<div class="card"><span class="no">02</span><h3>车内通信<span class="en">In-vehicle Network</span></h3><p>CAN、CAN FD、车载以太网。传统 CAN 缺少认证，伪造报文是经典攻击路径。</p><div class="k"><b>关注：</b>消息认证、域隔离</div></div>
+<div class="card"><span class="no">03</span><h3>软件与 OTA<span class="en">Software / OTA</span></h3><p>升级包签名校验、安全启动、回滚保护、漏洞响应流程。OTA 越便利，越要防篡改。</p><div class="k"><b>关注：</b>签名链与版本完整性</div></div>
+<div class="card"><span class="no">04</span><h3>云端与供应链<span class="en">Backend / Supply Chain</span></h3><p>后台服务、密钥管理、第三方组件与供应商交付物，都是攻击链的一环。</p><div class="k"><b>关注：</b>全链路可追溯</div></div>
+</div>
+<div class="note"><b>与 E/E 页的接缝：</b>区域控制器、SOA 分层与中央计算拓扑见<a href="/vehicle-tech-overview/">整车技术总览页</a>；网络安全在这里只做体系层定性，不展开加密算法与实现。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 危害场景 × S/E/C 判定台</h2><span class="hint">把 ASIL 从标签还原成一次判定</span></div>
+<p class="lead">选危害场景，拨动严重度、暴露度与可控性，实验台按简化映射给出 ASIL 要求、典型安全机制、成本指数与验证工作量。<b>这是教学化简模型，不是 HARA 工具</b>：真实判定要按 ISO 26262 对照表逐场景分析，不能用它替代功能安全开发或认证。</p>
+<div class="lab">
+<div class="lab-h"><h3>ASIL 判定与安全机制台</h3><span class="bd">场景 / S / E / C / 冗余 五维联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>危害场景</label><div class="seg" id="cfgSeg">
+<button class="on" data-cfg="brake">制动指令丢失</button><button data-cfg="steer">转向卡滞</button><button data-cfg="bms">电池热失控误报</button><button data-cfg="hmi">座舱黑屏</button>
+</div></div>
+<div class="grp"><label>严重度 S <span class="rv" id="sVal">S3</span></label><input type="range" id="rngS" min="0" max="3" step="1" value="3"></div>
+<div class="grp"><label>暴露度 E <span class="rv" id="eVal">E4</span></label><input type="range" id="rngE" min="0" max="4" step="1" value="4"></div>
+<div class="grp"><label>可控性 C <span class="rv" id="cVal">C3</span></label><input type="range" id="rngCtl" min="0" max="3" step="1" value="3"></div>
+<div class="grp"><label>安全机制</label><div class="seg" id="mechSeg">
+<button class="on" data-mech="basic">基础监控</button><button data-mech="diag">增强诊断</button><button data-mech="redun">独立冗余</button>
+</div></div>
+<div class="grp"><label>快捷场景</label><div class="qbtns" id="quick">
+<button data-cfg="brake" data-s="3" data-e="4" data-c="3" data-mech="redun">制动失效 · 最高等级</button><button data-cfg="hmi" data-s="0" data-e="3" data-c="2" data-mech="basic">座舱黑屏 · QM</button><button data-cfg="steer" data-s="3" data-e="2" data-c="3" data-mech="diag">转向卡滞 · 中等暴露</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="flowSvg"></div><div class="cap">车辆功能 → 安全目标 → 安全机制；ASIL 由危害场景决定，不由机制决定</div></div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">ASIL 要求</span><span class="mv" id="oAsil" style="font-size:20px">—</span></div>
+<div class="metric"><span class="mn">风险分值（教学）</span><span class="mv" id="oScore">—</span></div>
+<div class="metric"><span class="mn">典型安全机制</span><span class="mv" id="oMech" style="font-size:13px">—</span></div>
+<div class="metric"><span class="mn">机制覆盖度</span><span class="mv" id="oCov">—<small>%</small></span></div>
+<div class="metric"><span class="mn">成本指数</span><span class="mv" id="oCost">—<small>QM=100</small></span></div>
+<div class="metric lo"><span class="mn">验证工作量</span><span class="mv" id="oEffort" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学化简）：S=0 或 E=0 或 C=0 直接判 QM；其余按 S×E×C 分值分档：≥30 为 D、≥18 为 C、≥8 为 B、其余为 A。基础监控覆盖度约 45%、增强诊断约 70%、独立冗余约 92%；成本指数随 ASIL 与机制递增，QM=100 为基准。<b>此映射非 ISO 26262 原表，未独立复核，仅用于理解"等级由危害决定、机制由等级驱动"，不构成功能安全开发或认证依据。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>座舱页：</b>双芯桥、ASIL-D 仪表与权限设计，归<a href="/cockpit-architecture/">智能座舱页</a>。本页讲为什么那是 ASIL-D，不重复架构细节。</p>
+<p><b>底盘页：</b>线控制动、转向冗余的实现，归<a href="/chassis-architecture/">智能底盘页</a>。本页只讲安全要求如何分配。</p>
+<p><b>智驾页：</b>ODD、场景库与感知算法，归<a href="/autonomous-driving/">自动驾驶页</a>。SOTIF 在这里只做方法论定性。</p>
+<p><b>未展开：</b>ASPICE 过程模型、认证流程、具体诊断覆盖率数值与 FMEDA，本页不做深入。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>ISO 26262 道路车辆功能安全：危害分析与 ASIL 判定的公开标准框架</li>
+<li>ISO 21448（SOTIF）：预期功能安全与场景边界的公开标准框架</li>
+<li>ISO/SAE 21434：道路车辆网络安全工程与 TARA 的公开标准框架</li>
+<li>各页散落的 ASIL 表述：座舱、底盘、智驾三页的原文口径</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台的 S×E×C 映射为教学化简，非标准原表。本页为教学梳理，不构成功能安全开发、认证或合规建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var SCENES={
+  brake:{name:'制动指令丢失',goal:'制动指令异常时不得丧失减速能力'},
+  steer:{name:'转向卡滞',goal:'转向异常时须进入可控安全状态'},
+  bms:{name:'电池热失控误报',goal:'热事件报告须可信且不得误触发高压断开'},
+  hmi:{name:'座舱黑屏',goal:'显示失效不得影响驾驶员对车辆的控制'}
+};
+var MECH={basic:{name:'基础监控',cov:45,base:100},diag:{name:'增强诊断',cov:70,base:135},redun:{name:'独立冗余',cov:92,base:180}};
+var cfg='brake',mech='basic',S=3,E=4,C=3;
+function asil(s,e,c){
+  if(s===0||e===0||c===0)return {name:'QM',score:0};
+  var v=s*e*c;
+  return {name:(v>=30?'D':(v>=18?'C':(v>=8?'B':'A'))),score:v};
+}
+function reqMech(a){return a==='D'?'独立冗余＋锁步监控':(a==='C'?'增强诊断＋部分冗余':(a==='B'?'基础监控＋诊断':(a==='A'?'基础监控':'常规质量管理')));}
+function calc(){
+  var a=asil(S,E,C),m=MECH[mech],scene=SCENES[cfg];
+  var lv={QM:0,A:1,B:2,C:3,D:4}[a.name];
+  var need={QM:0,A:1,B:2,C:3,D:4}[reqMech(a.name).indexOf('冗余')>=0?4:(reqMech(a.name).indexOf('增强')>=0?3:(reqMech(a.name).indexOf('诊断')>=0?2:(reqMech(a.name).indexOf('监控')>=0?1:0)))];
+  var gap=need-lv;
+  var cost=Math.round(m.base*(1+lv*0.32));
+  var effort=lv>=4?'极高':(lv===3?'高':(lv===2?'中':(lv===1?'低':'常规')));
+  $('sVal').textContent='S'+S;$('eVal').textContent='E'+E;$('cVal').textContent='C'+C;
+  $('oAsil').textContent=a.name;
+  $('oScore').textContent=a.score||'—';
+  $('oMech').textContent=reqMech(a.name);
+  $('oCov').innerHTML=m.cov+'<small>%</small>';
+  $('oCost').innerHTML=cost+'<small>QM=100</small>';
+  $('oEffort').textContent=effort;
+  draw(a,m,scene);
+  var verdict=gap>0?'当前机制弱于典型要求：需补'+(need>=4?'独立冗余与锁步监控':(need>=3?'增强诊断':'诊断机制')):(gap<0?'机制强于典型最低要求：成本可能过高':'机制与典型要求匹配');
+  $('labFind').innerHTML='<b>读这组数：</b>场景「'+scene.name+'」在 S'+S+'·E'+E+'·C'+C+' 下被判为 <b>ASIL '+a.name+'</b>（教学分值 '+a.score+'）。安全目标是"'+scene.goal+'"。典型机制为 '+reqMech(a.name)+'，当前选择「'+m.name+'」覆盖度约 '+m.cov+'%，成本指数 '+cost+'（QM 基准 100）。<b>'+verdict+'。</b>记住：<b>ASIL 由危害决定，不因为你做了冗余就降低</b>。';
+}
+function draw(a,m,scene){
+  var W=620,H=250;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="安全目标分解：'+scene.name+'，ASIL '+a.name+'，安全机制 '+m.name+'">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fafbf6"/>';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">SAFETY CHAIN · '+scene.name+'</text>';
+  var col=a.name==='D'?'#993c1d':(a.name==='QM'?'#5f5e5a':'#854f0b');
+  var bg=a.name==='D'?'#faece7':(a.name==='QM'?'#f1efe8':'#faeeda');
+  s+='<rect x="26" y="66" width="150" height="62" rx="9" fill="#e6f1fb" stroke="#185fa5"/>';
+  s+='<text x="101" y="91" font-size="11" fill="#185fa5" text-anchor="middle">危害场景</text><text x="101" y="111" font-size="10" fill="#647770" text-anchor="middle">'+scene.name+'</text>';
+  s+='<rect x="236" y="66" width="150" height="62" rx="9" fill="'+bg+'" stroke="'+col+'"/>';
+  s+='<text x="311" y="91" font-size="11" fill="'+col+'" text-anchor="middle">ASIL '+a.name+'</text><text x="311" y="111" font-size="10" fill="#647770" text-anchor="middle">S×E×C 判定</text>';
+  s+='<rect x="446" y="66" width="150" height="62" rx="9" fill="#e1f5ee" stroke="#007d7b"/>';
+  s+='<text x="521" y="91" font-size="11" fill="#007d7b" text-anchor="middle">安全机制</text><text x="521" y="111" font-size="10" fill="#647770" text-anchor="middle">'+m.name+' '+m.cov+'%</text>';
+  s+='<defs><marker id="sArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#5f5e5a"/></marker></defs>';
+  s+='<path d="M176 97 L232 97" fill="none" stroke="#5f5e5a" stroke-width="2.4" marker-end="url(#sArr)"/>';
+  s+='<path d="M386 97 L442 97" fill="none" stroke="#5f5e5a" stroke-width="2.4" marker-end="url(#sArr)"/>';
+  s+='<text x="310" y="166" font-size="10.5" fill="#647770" text-anchor="middle">安全目标：'+scene.goal+'</text>';
+  s+='<text x="310" y="194" font-size="10" fill="#88938a" text-anchor="middle">ASIL 是危害场景的属性；安全机制是满足等级的手段</text>';
+  s+='<text x="310" y="216" font-size="10" fill="#88938a" text-anchor="middle">教学化简映射，非 ISO 26262 原表</text>';
+  s+='</svg>';
+  $('flowSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));calc();
+  });}
+}
+bindSeg('cfgSeg','data-cfg',function(v){cfg=v;});
+bindSeg('mechSeg','data-mech',function(v){mech=v;});
+['rngS','rngE','rngCtl'].forEach(function(id){$(id).addEventListener('input',function(){
+  S=+$('rngS').value;E=+$('rngE').value;C=+$('rngCtl').value;calc();
+});});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  cfg=this.getAttribute('data-cfg');mech=this.getAttribute('data-mech');
+  S=+this.getAttribute('data-s');E=+this.getAttribute('data-e');C=+this.getAttribute('data-c');
+  $('rngS').value=S;$('rngE').value=E;$('rngCtl').value=C;
+  var a=document.querySelectorAll('#cfgSeg button'),b=document.querySelectorAll('#mechSeg button');
+  for(var j=0;j<a.length;j++)a[j].classList.toggle('on',a[j].getAttribute('data-cfg')===cfg);
+  for(var k=0;k<b.length;k++)b[k].classList.toggle('on',b[k].getAttribute('data-mech')===mech);
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>

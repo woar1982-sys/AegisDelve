@@ -44,13 +44,13 @@ const card=hd.querySelector('.work[data-w=w47]');
 ok(!!card&&card.getAttribute('href')==='/body-structure/','首页 w47 卡片指向 /body-structure/');
 ok(!!card&&card.getAttribute('data-cat')==='veh','车身卡归入整车技术分类 veh');
 ok(card&&card.textContent.includes('车身结构与被动安全'),'卡片标题正确');
-ok(hd.querySelector('[data-f=veh] i').textContent==='05','整车技术 chip 计数 05');
-ok(hd.querySelector('#cat-veh .num').textContent.trim()==='05 ENTRY','整车技术分类带 05 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent==='49','全部目录计数 49');
-ok(hd.querySelectorAll('.catalog .work').length===49,'首页实际卡片 49 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelector('[data-f=veh] i').textContent==='07','整车技术 chip 计数 07');
+ok(hd.querySelector('#cat-veh .num').textContent.trim()==='07 ENTRY','整车技术分类带 07 ENTRY');
+ok(hd.querySelector('[data-f=all] i').textContent==='52','全部目录计数 52');
+ok(hd.querySelectorAll('.catalog .work').length===52,'首页实际卡片 52 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 const band=hd.getElementById('cat-veh');
 const cards=Array.from(band.nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
-ok(cards.join(',')==='w43,w44,w45,w46,w47','整车技术顺序正确（实际 '+cards.join(',')+'）');
+ok(cards.join(',')==='w43,w44,w45,w46,w47,w51,w52','整车技术顺序正确（实际 '+cards.join(',')+'）');
 
 console.log('\n通过 '+pass+' / 失败 '+fail);
 process.exit(fail?1:0);

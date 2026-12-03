@@ -1,0 +1,336 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>整车验证与试验 · 从台架到实路，怎么证明车真的行 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/vehicle-validation/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#pyr">金字塔</a><a href="#crash">碰撞</a><a href="#dura">耐久</a><a href="#env">环境</a><a href="#sim">仿真</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">整车技术 · 验证与试验专题</div>
+<h1>设计图画完，车还没算成：<em>验证是把"我们以为没问题"变成"有证据说没问题"</em></h1>
+<p class="sub">车身页讲结构怎么设计，安全页讲要求怎么定，这一页讲怎么证明它们真的成立。先分清验证、确认、试验、标定、仿真五个词；再看从零件台架到整车的验证金字塔；沿碰撞、耐久、环境、仿真四条线走一遍；最后落到"虚拟验证能替换多少实车试验"这个现实问题。实验台把验证层级、试验类型、样本数与仿真占比拨动，看周期、成本、置信度与发现概率怎么联动。</p>
+<div class="tags"><span>VEHICLE · 整车技术</span><span>数据口径截至 2026-12-03</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 验证、确认、试验、标定不是同义词</h2><span class="hint">先把"证明什么"说清楚</span></div>
+<p class="lead">工程里这几个词经常混用，但它们回答的问题不同：有的问"有没有按设计做"，有的问"设计本身对不对"，有的只是在调参数。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>验证<span class="en">Verification</span></h3><p>问"做对了吗"：检查产品是否满足规定的设计要求与技术规范。对象是规格书，证据可以是计算、仿真或试验。</p><div class="k"><b>关键词：</b>符合规格</div></div>
+<div class="card"><span class="no">02</span><h3>确认<span class="en">Validation</span></h3><p>问"做对了吗（用户视角）"：确认产品是否满足真实使用场景与用户需求。样车、真实路况与用户参与更关键。</p><div class="k"><b>关键词：</b>符合需求</div></div>
+<div class="card"><span class="no">03</span><h3>试验<span class="en">Test</span></h3><p>获取证据的手段：在受控条件下施加激励、测量响应。试验既服务验证也服务确认，本身不是目的。</p><div class="k"><b>关键词：</b>证据来源</div></div>
+<div class="card"><span class="no">04</span><h3>标定与仿真<span class="en">Calibration / Simulation</span></h3><p>标定是调参数让系统达到目标；仿真是用模型替代或部分替代物理试验。二者都不是"免试"的通行证。</p><div class="k"><b>关键词：</b>调参与建模</div></div>
+</div>
+<div class="note warn"><b>常见误解：</b>"仿真跑通了就不用做试验"是错的。仿真的可信度受模型保真度与假设边界限制——<b>它只能证明模型里的世界没问题</b>。真实世界的材料批次、装配偏差、湿热老化与极端工况，仍要靠物理试验兜底。</div>
+</section>
+
+<section class="sec" id="pyr">
+<div class="sec-h"><span class="no">01</span><h2>验证金字塔 · 越往上越贵，越往下越早</h2><span class="hint">问题在哪一层被发现，代价差几个量级</span></div>
+<p class="lead">同样的缺陷，在零件台架上发现可能只要改一张图纸；到整车碰撞试验才发现，可能要重开模具；到市场才发现，就是召回。验证体系的核心逻辑是<b>把发现问题的时机尽量前移</b>。</p>
+<div class="flow">
+<svg viewBox="0 0 900 310" role="img" aria-label="验证金字塔：底层零件与材料台架，向上依次为子系统、系统、整车试验、道路与用户验证，越往上成本越高">
+<rect width="900" height="310" fill="#fafbf6"/>
+<text x="16" y="24" font-size="11" fill="#88938a" letter-spacing="1">VALIDATION PYRAMID · 越往上越接近真实，也越贵</text>
+<polygon points="450,46 528,92 372,92" fill="#faece7" stroke="#993c1d"/>
+<text x="450" y="79" font-size="10.5" fill="#993c1d" text-anchor="middle">道路 / 用户</text>
+<polygon points="362,98 538,98 588,146 312,146" fill="#faeeda" stroke="#854f0b"/>
+<text x="450" y="128" font-size="10.5" fill="#854f0b" text-anchor="middle">整车试验</text>
+<polygon points="302,152 598,152 648,200 252,200" fill="#e1f5ee" stroke="#007d7b"/>
+<text x="450" y="182" font-size="10.5" fill="#007d7b" text-anchor="middle">系统 / 子系统台架</text>
+<polygon points="242,206 658,206 708,254 192,254" fill="#e6f1fb" stroke="#185fa5"/>
+<text x="450" y="236" font-size="10.5" fill="#185fa5" text-anchor="middle">零件 / 材料试验</text>
+<text x="450" y="282" font-size="10.5" fill="#647770" text-anchor="middle">缺陷发现越靠下，改动成本越低、周期越短</text>
+<text x="450" y="302" font-size="10" fill="#88938a" text-anchor="middle">仿真贯穿各层，但替代不了所有物理验证</text>
+</svg>
+<div class="cap">金字塔不是"上面不重要"，而是"下面先做，才轮得到上面"</div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>层级</th><th>典型对象</th><th>典型手段</th><th>能抓到什么</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td>零件 / 材料</td><td>试片、紧固件、电机定子</td><td>材料试验机、环境箱、寿命台架</td><td>材料缺陷、工艺波动、早期疲劳</td><td>低</td></tr>
+<tr><td>系统 / 子系统</td><td>制动、电驱、电池包</td><td>HIL、台架、功能测试</td><td>接口错误、控制逻辑、性能边界</td><td>中</td></tr>
+<tr><td>整车</td><td>样车、白车身</td><td>碰撞、耐久路、环境舱、NVH</td><td>系统集成、传力、整机匹配</td><td>高</td></tr>
+<tr><td>道路 / 用户</td><td>小批量车、车队</td><td>实路试验、用户试用、影子模式</td><td>长尾场景、真实使用偏差</td><td>最高</td></tr>
+<tr class="trend"><td>贯穿层</td><td>CAE / HIL / SIL</td><td>仿真与数据闭环</td><td><b>提前筛掉大量不可能通过的方案</b></td><td>单次低、建设高</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="crash">
+<div class="sec-h"><span class="no">02</span><h2>碰撞试验 · 把车身页的结论打在墙上</h2><span class="hint">结构传力与乘员保护怎么被验证</span></div>
+<p class="lead">车身页讲吸能区、乘员舱与传力路径，碰撞试验就是检验这些设计是否真的按预期工作：测量假人伤害指标、乘员舱侵入量、约束系统时序与结构变形模式。</p>
+<div class="duo">
+<div class="panel"><h3>试验怎么组织</h3><p><b>工况：</b>正面全宽、偏置、小偏置、侧面、后碰、翻滚等，不同规程定义的壁障、角度与速度不同。</p><p><b>测量：</b>假人各部位加速度与载荷、安全带力、气囊点火时刻、车身关键点的位移与侵入量。</p><p><b>判读：</b>不但看是否"达标"，还看变形模式是不是设计预期——乱折的传力路径即使这次过关，也有风险。</p></div>
+<div class="panel"><h3>与仿真的关系</h3><p>碰撞 CAE 能在设计阶段快速筛选结构方案，看力流与侵入趋势；但材料本构、焊点失效与连接行为难以完全准确。</p><p><b>现实做法是"仿真筛方案、试验定结论"</b>：先用仿真把明显不行的方案淘汰，再把有限实车试验用在关键工况与最终确认上。</p></div>
+</div>
+<div class="note"><b>口径提醒：</b>不同机构、不同版本的碰撞规程不能横向直接比星级。比较前要对齐测试工况、假人型号、速度、评分权重与发布年份。<a href="/body-structure/">车身结构页</a>讲结构设计逻辑，本页只讲验证方法。</div>
+</section>
+
+<section class="sec" id="dura">
+<div class="sec-h"><span class="no">03</span><h2>耐久与可靠性 · 让时间加速流过</h2><span class="hint">路谱、台架与加速寿命</span></div>
+<p class="lead">整车要保证十几年、几十万公里的寿命，但开发周期不可能等那么久。耐久验证的办法是把真实使用载荷"压缩"进有限时间：一是把车开到强化路面上跑，二是在台架上按载荷谱反复加载。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>用户工况采集<span class="en">Customer Usage</span></h3><p>先在真实道路与用户手里采集载荷、转速、温度与操作分布，形成"典型用户"和"极端用户"的输入基准。</p><div class="k"><b>关键：</b>路谱要真实</div></div>
+<div class="card"><span class="no">02</span><h3>强化道路试验<span class="en">Proving Ground</span></h3><p>试验场把石块路、搓板路、扭曲路等恶劣路况集中排布，用较短里程模拟用户多年的严苛使用。</p><div class="k"><b>关键：</b>倍率与损伤等效</div></div>
+<div class="card"><span class="no">03</span><h3>台架加速<span class="en">Rig Test</span></h3><p>把悬架、传动、车身等部件单独装到液压台架上，按载荷谱重复加载，可 24 小时运行且便于定位失效。</p><div class="k"><b>关键：</b>只加速、不改变失效模式</div></div>
+<div class="card"><span class="no">04</span><h3>失效分析<span class="en">Failure Analysis</span></h3><p>出现裂纹或断裂后要做断口与机理分析，判断是设计、材料、工艺还是载荷假设出了问题。</p><div class="k"><b>关键：</b>找根因而非换件了事</div></div>
+</div>
+<div class="note warn"><b>加速试验的坑：</b>加大载荷可以缩短时间，但如果把失效模式也改变了（比如本来是疲劳裂纹，被压成一次性过载断裂），试验就失去意义。<b>加速的是时间，不是物理机理。</b></div>
+</section>
+
+<section class="sec" id="env">
+<div class="sec-h"><span class="no">04</span><h2>环境舱与极端工况</h2><span class="hint">热、冷、湿、盐、尘、电磁</span></div>
+<p class="lead">同一辆车在漠河和海南表现可能完全不同。环境验证把车放进可控的极端条件，看材料、密封、电子与热管理是否还按设计工作。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>环境维度</th><th>验证什么</th><th>典型失效</th></tr></thead>
+<tbody>
+<tr><td>高温 / 暴晒</td><td>热管理、空调、电池冷却、内饰挥发</td><td>过热降功率、密封老化、气味超标</td></tr>
+<tr><td>低温 / 冷启动</td><td>电池加热、润滑、启动与采暖</td><td>续航骤降、充电受限、机构卡滞</td></tr>
+<tr><td>湿热 / 盐雾</td><td>腐蚀防护、密封、接插件</td><td>触点氧化、线束漏电、车身锈蚀</td></tr>
+<tr><td>高原 / 低气压</td><td>冷却与散热、进气、制动助力</td><td>沸点下降、功率衰减、助力不足</td></tr>
+<tr><td>电磁兼容</td><td>抗干扰与辐射发射</td><td>传感器误信号、通信中断</td></tr>
+<tr class="trend"><td>与热管理页的接缝</td><td>四条热回路与热泵原理见<a href="/thermal-management/">热管理页</a></td><td><b>本页只讲"怎么验证"，不重复系统设计</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="sim">
+<div class="sec-h"><span class="no">05</span><h2>仿真闭环 · 虚拟验证能替代多少实车</h2><span class="hint">CAE / SIL / HIL / 数字孪生</span></div>
+<p class="lead">仿真不是"少做试验"的借口，而是"把试验用在刀刃上"的工具。它便宜、快、可重复，代价是只能反映模型写进去的东西。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>CAE<span class="en">Computer Aided Engineering</span></h3><p>结构强度、碰撞、流体与热的数值仿真。用于方案筛选与趋势判断，模型精度决定结论可信度。</p><div class="k"><b>用在：</b>设计早期</div></div>
+<div class="card"><span class="no">02</span><h3>SIL / MIL<span class="en">Software / Model in Loop</span></h3><p>把控制算法跑在仿真模型上，验证逻辑与状态机，不依赖真实硬件。</p><div class="k"><b>用在：</b>控制逻辑早验</div></div>
+<div class="card"><span class="no">03</span><h3>HIL<span class="en">Hardware in Loop</span></h3><p>真实 ECU 接上实时仿真器，用它模拟传感器与被控对象，验证控制器在真实硬件上的行为与故障响应。</p><div class="k"><b>用在：</b>ECU 集成前</div></div>
+<div class="card"><span class="no">04</span><h3>场景库与数据闭环<span class="en">Scenario / Data Loop</span></h3><p>把实路采集的长尾场景回灌到仿真与台架，形成"发现—复现—验证—再发现"的闭环，智驾领域尤其依赖。</p><div class="k"><b>用在：</b>持续验证</div></div>
+</div>
+<div class="note"><b>边界：</b>仿真结果的可信度要靠物理试验标定与确认。<b>模型没覆盖的现象，仿真永远不会报警</b>——这正是实车验证仍不可省的原因。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 验证方案取舍台</h2><span class="hint">层级 × 类型 × 样本数 × 仿真占比</span></div>
+<p class="lead">选验证层级与试验类型，调样本数与仿真占比，实验台按教学模型估算相对成本、周期、置信度与缺陷发现概率，并画出验证金字塔的投入分布。<b>这是趋势比较用的简化模型，不是项目预算或质量预测工具</b>：数字为量级示意，不能用于立项、报价或认证。</p>
+<div class="lab">
+<div class="lab-h"><h3>验证方案取舍台</h3><span class="bd">四维联动 / 看"多做仿真"到底省了什么</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>验证层级</label><div class="seg" id="cfgSeg">
+<button class="on" data-cfg="part">零件 / 材料</button><button data-cfg="sys">系统 / 台架</button><button data-cfg="veh">整车试验</button><button data-cfg="road">道路 / 用户</button>
+</div></div>
+<div class="grp"><label>试验类型</label><div class="seg" id="typeSeg">
+<button class="on" data-type="crash">碰撞 / 结构</button><button data-type="dura">耐久 / 寿命</button><button data-type="env">环境 / 电磁</button><button data-type="func">功能 / 性能</button>
+</div></div>
+<div class="grp"><label>样本数量 <span class="rv" id="sampVal">4 组</span></label><input type="range" id="rngSamp" min="1" max="20" step="1" value="4"></div>
+<div class="grp"><label>仿真占比 <span class="rv" id="simVal">30%</span></label><input type="range" id="rngSim" min="0" max="90" step="10" value="30"></div>
+<div class="grp"><label>快捷方案</label><div class="qbtns" id="quick">
+<button data-cfg="part" data-type="dura" data-samp="12" data-sim="60">零件耐久＋高仿真</button><button data-cfg="veh" data-type="crash" data-samp="6" data-sim="20">整车碰撞＋部分仿真</button><button data-cfg="road" data-type="func" data-samp="8" data-sim="10">实路功能确认</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="flowSvg"></div><div class="cap">金字塔高亮当前层级；蓝色为仿真分担的部分</div></div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">相对成本</span><span class="mv" id="oCost">—<small>指数</small></span></div>
+<div class="metric"><span class="mn">相对周期</span><span class="mv" id="oTime">—<small>周</small></span></div>
+<div class="metric"><span class="mn">置信度</span><span class="mv" id="oConf">—<small>%</small></span></div>
+<div class="metric"><span class="mn">缺陷发现概率</span><span class="mv" id="oFind">—<small>%</small></span></div>
+<div class="metric"><span class="mn">仿真分担</span><span class="mv" id="oShare">—<small>%</small></span></div>
+<div class="metric lo"><span class="mn">方案评价</span><span class="mv" id="oVerdict" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学量级）：层级成本基准 零件 8 / 系统 30 / 整车 200 / 道路 500，周期基准 4 / 10 / 24 / 52 周；类型系数 碰撞 1.5 / 耐久 1.2 / 环境 1.0 / 功能 0.8。仿真占比每 10% 约降 8% 成本与 6% 周期，但置信度按占比递减；样本数增加提升置信度但有上限。缺陷发现概率为置信度×场景覆盖度的教学组合。<b>数字为示意量级，未独立复核，与具体项目、规程、设备无关，不构成立项、报价或认证依据。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>车身结构页：</b>白车身、传力路径与一体压铸的设计逻辑，归<a href="/body-structure/">车身结构页</a>。本页只讲它怎么用碰撞试验验证。</p>
+<p><b>整车安全体系页：</b>ASIL 与安全目标怎么定，归<a href="/vehicle-safety/">整车安全体系页</a>。本页讲的是验证证据，不是要求分解。</p>
+<p><b>热管理页：</b>四条热回路与热泵系统设计，归<a href="/thermal-management/">热管理页</a>；本页只讲环境舱怎么验证它。</p>
+<p><b>未展开：</b>具体试验规程条款、假人型号参数、认证流程与设备选型，本页不深入。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>验证金字塔与 V 模型：汽车开发流程通用工程口径</li>
+<li>碰撞试验工况与测量量：公开碰撞安全规程与工程资料（不同机构口径不同）</li>
+<li>耐久路谱、台架加速与失效分析：公开汽车可靠性工程资料</li>
+<li>CAE / SIL / HIL 与场景库：公开仿真与测试工程资料</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台参数与结果为教学化简量级，未独立复核，与具体项目、规程、设备无关。本页为教学梳理，不构成立项、报价或认证建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var LAYER={
+ part:{name:'零件 / 材料',cost:8,weeks:4,baseConf:72},
+ sys:{name:'系统 / 台架',cost:30,weeks:10,baseConf:76},
+ veh:{name:'整车试验',cost:200,weeks:24,baseConf:84},
+ road:{name:'道路 / 用户',cost:500,weeks:52,baseConf:90}
+};
+var TYPE={crash:{name:'碰撞 / 结构',f:1.5,cover:76},dura:{name:'耐久 / 寿命',f:1.2,cover:70},env:{name:'环境 / 电磁',f:1.0,cover:66},func:{name:'功能 / 性能',f:0.8,cover:62}};
+var cfg='part',type='crash',samp=4,sim=30;
+function calc(){
+  var l=LAYER[cfg],t=TYPE[type];
+  var simF=1-sim/100;
+  var cost=Math.round(l.cost*t.f*samp*(0.35+0.65*simF));
+  var weeks=Math.round(l.weeks*t.f*(0.4+0.6*simF));
+  var conf=Math.min(96,Math.round(l.baseConf-sim*0.35+(samp-1)*1.6));
+  var find=Math.round(conf*t.cover/100);
+  var verdict=sim>=60?'仿真占比高：省钱省时，但置信度要靠物理试验标定':(sim<=10?'几乎全物理验证：结论扎实，成本与周期高':(conf<70?'置信度偏低：建议补样本或降低仿真占比':'成本与置信度大体平衡'));
+  $('sampVal').textContent=samp+' 组';
+  $('simVal').textContent=sim+'%';
+  $('oCost').innerHTML=cost+'<small>指数</small>';
+  $('oTime').innerHTML=weeks+'<small>周</small>';
+  $('oConf').innerHTML=conf+'<small>%</small>';
+  $('oFind').innerHTML=find+'<small>%</small>';
+  $('oShare').innerHTML=sim+'<small>%</small>';
+  $('oVerdict').textContent=verdict;
+  draw(l,t);
+  $('labFind').innerHTML='<b>读这组数：</b><b>'+l.name+'</b> 做 <b>'+t.name+'</b> 验证，'+samp+' 组样本、仿真占 '+sim+'%，相对成本约 '+cost+'（指数）、周期约 '+weeks+' 周；置信度约 '+conf+'%，缺陷发现概率约 '+find+'%。'+verdict+'。<b>仿真省的是 upfront 成本与时间，不能省掉对模型的物理确认。</b>';
+}
+function draw(l,t){
+  var W=620,H=250;
+  var layers=[['道路 / 用户','road'],['整车试验','veh'],['系统 / 台架','sys'],['零件 / 材料','part']];
+  var names={road:'道路 / 用户',veh:'整车试验',sys:'系统 / 台架',part:'零件 / 材料'};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="验证金字塔：当前层级 '+l.name+'，试验类型 '+t.name+'">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fafbf6"/>';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">VALIDATION PYRAMID · '+t.name+'</text>';
+  var tops=[46,94,142,190],cols=['#faece7','#faeeda','#e1f5ee','#e6f1fb'],stk=['#993c1d','#854f0b','#007d7b','#185fa5'];
+  var keys=['road','veh','sys','part'];
+  for(var i=0;i<4;i++){
+    var y=tops[i],hw=44+i*44;
+    var x1=310-hw,x2=310+hw,x3=310+hw+44,x4=310-hw-44,y2=y+42;
+    var on=keys[i]===cfg;
+    s+='<polygon points="'+x1+','+y+' '+x2+','+y+' '+x3+','+y2+' '+x4+','+y2+'" fill="'+(on?'#e1f5ee':cols[i])+'" stroke="'+(on?'#007d7b':stk[i])+'" stroke-width="'+(on?2.4:1)+'"/>';
+    s+='<text x="310" y="'+(y+26)+'" font-size="10.5" fill="'+(on?'#007d7b':stk[i])+'" text-anchor="middle">'+names[keys[i]]+(on?' ◀':'')+'</text>';
+  }
+  s+='<rect x="24" y="46" width="118" height="56" rx="8" fill="#fff" stroke="#d5dfd5"/>';
+  s+='<text x="83" y="67" font-size="10" fill="#647770" text-anchor="middle">仿真分担</text>';
+  s+='<text x="83" y="88" font-size="15" fill="#007d7b" text-anchor="middle">'+sim+'%</text>';
+  s+='<rect x="478" y="46" width="118" height="56" rx="8" fill="#fff" stroke="#d5dfd5"/>';
+  s+='<text x="537" y="67" font-size="10" fill="#647770" text-anchor="middle">样本数量</text>';
+  s+='<text x="537" y="88" font-size="15" fill="#854f0b" text-anchor="middle">'+samp+' 组</text>';
+  s+='<text x="310" y="244" font-size="10" fill="#88938a" text-anchor="middle">教学量级示意；仿真贯穿各层，但替代不了物理确认</text>';
+  s+='</svg>';
+  $('flowSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));calc();
+  });}
+}
+bindSeg('cfgSeg','data-cfg',function(v){cfg=v;});
+bindSeg('typeSeg','data-type',function(v){type=v;});
+['rngSamp','rngSim'].forEach(function(id){$(id).addEventListener('input',function(){
+  samp=+$('rngSamp').value;sim=+$('rngSim').value;calc();
+});});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  cfg=this.getAttribute('data-cfg');type=this.getAttribute('data-type');
+  samp=+this.getAttribute('data-samp');sim=+this.getAttribute('data-sim');
+  $('rngSamp').value=samp;$('rngSim').value=sim;
+  var a=document.querySelectorAll('#cfgSeg button'),b=document.querySelectorAll('#typeSeg button');
+  for(var j=0;j<a.length;j++)a[j].classList.toggle('on',a[j].getAttribute('data-cfg')===cfg);
+  for(var k=0;k<b.length;k++)b[k].classList.toggle('on',b[k].getAttribute('data-type')===type);
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>

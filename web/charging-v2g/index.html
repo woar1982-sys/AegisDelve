@@ -1,0 +1,363 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>补能与车网互动 · 从车—桩—网看电能怎么进出 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/charging-v2g/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#map">路线地图</a><a href="#chain">功率链</a><a href="#hpc">超充</a><a href="#swap">换电</a><a href="#v2g">V2G</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">新能源汽车 · 补能与车网互动专题</div>
+<h1>补能不是"找个充电桩"：<em>它是车、桩、网三者之间的一笔功率账</em></h1>
+<p class="sub">六家车企页讲的是车怎么造，这一页讲的是电怎么进出。先分清慢充、快充、超充、换电、V2G 各自补的是什么；再沿"电网→配电→桩→枪→车载 OBC→BMS→电池"把功率链走一遍；讲清超充为什么必须高压化、换电为什么是车电分离、V2G 为什么卡在经济性。实验台把补能方式、电价时段、同时车辆数与 SOC 拨到任意组合，看站端功率、补能时间与电网负荷怎么联动。</p>
+<div class="tags"><span>NEW ENERGY VEHICLE · 车—桩—网</span><span>数据口径截至 2026-12-03</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 充电、换电、V2G 不是一回事</h2><span class="hint">先把"补的到底是什么"说清楚</span></div>
+<p class="lead">日常说"充电"覆盖了太多东西：交流慢充、直流快充、超充、换电、甚至车给别的车供电。它们在电气路径、硬件归属和车队运营上完全不同。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>交流慢充<span class="en">AC Charging</span></h3><p>桩只提供交流电能与通信，<b>整流在车上做</b>——由车载充电机 OBC 完成 AC→DC。功率受 OBC 额定值限制，常见 7 kW 量级。</p><div class="k"><b>关键词：</b>车载 OBC、桩便宜、功率低</div></div>
+<div class="card"><span class="no">02</span><h3>直流快充<span class="en">DC Fast Charging</span></h3><p>桩内自带整流模块，直接输出高压直流，<b>绕过车载 OBC</b>。BMS 仍在车上，通过通信协议给出电压电流上限，桩跟随执行。</p><div class="k"><b>关键词：</b>桩内 ACDC、BMS 握手、功率大</div></div>
+<div class="card"><span class="no">03</span><h3>换电<span class="en">Battery Swap</span></h3><p>补的不是电，是<b>一块已经充好的电池包</b>。车电分离，换几分钟；电池在站内集中慢充，便于统一管理与梯次利用。</p><div class="k"><b>关键词：</b>车电分离、分钟级、标准接口</div></div>
+<div class="card"><span class="no">04</span><h3>V2G<span class="en">Vehicle-to-Grid</span></h3><p>车从"负载"变成"可调资源"：通过双向充放电设备把电反送回网。V2L 对外放电、V2H 给家用电、V2G 进电网，是三个层级。</p><div class="k"><b>关键词：</b>双向功率流、聚合调度、峰谷价差</div></div>
+</div>
+<div class="note warn"><b>常见误解：</b>"超充"不是与快充并列的第四种电气体制，它是<b>直流快充的高功率端点</b>；"换电"也不等于"充电很快"，而是把充电环节移到了站端后台。快慢是功率问题，换电是资产与接口问题。</div>
+</section>
+
+<section class="sec" id="map">
+<div class="sec-h"><span class="no">01</span><h2>路线地图 · 四种方式各管一段</h2><span class="hint">功率量级决定它适合什么场景</span></div>
+<p class="lead">把功率量级、补能时长、硬件归属和典型场景摆在一张表里，就能看清为什么它们长期共存，而不是谁取代谁。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>方式</th><th>功率量级</th><th>补能时长</th><th>整流/功率硬件在哪</th><th>典型场景</th></tr></thead>
+<tbody>
+<tr><td>交流慢充</td><td>约 7 kW（也有 11/22 kW）</td><td>数小时，夜间为主</td><td>车载 OBC</td><td>家用、公司地库、目的地停车</td></tr>
+<tr><td>直流快充</td><td>约 60–150 kW</td><td>数十分钟</td><td>充电桩内功率模块</td><td>高速服务区、城市公共站</td></tr>
+<tr><td>高功率超充</td><td>约 250 kW 及以上</td><td>峰值段十余分钟量级</td><td>分体式功率柜＋液冷枪线</td><td>干线出行、品牌超充网络</td></tr>
+<tr><td>换电</td><td>站端充电功率可达数百 kW</td><td>换电本身数分钟</td><td>站内集中充电＋机械换电装置</td><td>运营车队、特定品牌网络</td></tr>
+<tr class="trend"><td>趋势</td><td>整车高压化、桩端功率池化</td><td>向"补能不等待"收敛</td><td>车—桩—网协同，储能缓冲削峰</td><td><b>从单点充电桩走向能源节点</b></td></tr>
+</tbody></table></div>
+<div class="note"><b>口径提醒：</b>表内功率为常见公开量级，不同车型、桩型、站点配置差异很大；"补能时长"受电池容量、SOC 区间、温度与充电曲线影响，峰值功率不等于全程平均功率。</div>
+</section>
+
+<section class="sec" id="chain">
+<div class="sec-h"><span class="no">02</span><h2>功率链 · 从电网到电池，每一段都有边界</h2><span class="hint">谁整流、谁通信、谁限流</span></div>
+<p class="lead">电流从电网走到电池，要经过配电、桩、枪、车载 OBC（交流时）与 BMS 握手。搞清楚每一段归谁管，才知道"桩不行"还是"车不行"。</p>
+<div class="flow">
+<svg viewBox="0 0 900 290" role="img" aria-label="充电功率链示意：电网经配电变压器、充电桩、充电枪、车载 OBC 到电池，BMS 通过通信回路给出限值">
+<rect width="900" height="290" fill="#fafbf6"/>
+<text x="16" y="24" font-size="11" fill="#88938a" letter-spacing="1">POWER CHAIN · 交流 / 直流两条路径</text>
+<g font-size="11" text-anchor="middle">
+<rect x="24" y="76" width="104" height="58" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="76" y="100" fill="#185fa5">电网</text><text x="76" y="117" fill="#647770" font-size="9.5">10 kV / 380 V</text>
+<rect x="164" y="76" width="104" height="58" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="216" y="100" fill="#185fa5">配电变压器</text><text x="216" y="117" fill="#647770" font-size="9.5">站端容量</text>
+<rect x="304" y="52" width="128" height="58" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="368" y="76" fill="#854f0b">充电桩</text><text x="368" y="93" fill="#647770" font-size="9.5">直流桩含整流模块</text>
+<rect x="304" y="160" width="128" height="58" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="368" y="184" fill="#854f0b">交流桩</text><text x="368" y="201" fill="#647770" font-size="9.5">不整流，只供电</text>
+<rect x="468" y="52" width="104" height="58" rx="8" fill="#fafbf6" stroke="#854f0b" stroke-dasharray="4 3"/><text x="520" y="83" fill="#854f0b" font-size="10.5">充电枪</text>
+<rect x="468" y="160" width="128" height="58" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="532" y="184" fill="#007d7b">车载 OBC</text><text x="532" y="201" fill="#647770" font-size="9.5">AC→DC 在车上</text>
+<rect x="640" y="106" width="104" height="58" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="692" y="137" fill="#007d7b">电池包</text>
+<rect x="770" y="106" width="106" height="58" rx="8" fill="#f1efe8" stroke="#5f5e5a"/><text x="823" y="131" fill="#5f5e5a">BMS</text><text x="823" y="149" fill="#647770" font-size="9.5">电压/电流上限</text>
+</g>
+<g fill="none" stroke="#185fa5" stroke-width="3" marker-end="url(#chainArr)">
+<path d="M128 105 L160 105"/><path d="M268 105 L300 81"/><path d="M268 105 L300 189"/>
+<path d="M432 81 L464 81"/><path d="M432 189 L464 189"/><path d="M572 81 L620 118"/><path d="M596 189 L636 146"/>
+</g>
+<g fill="none" stroke="#007d7b" stroke-width="2" stroke-dasharray="5 4"><path d="M744 135 L772 135"/><path d="M770 170 L600 220 L400 220 L368 118"/></g>
+<defs><marker id="chainArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#185fa5"/></marker></defs>
+<text x="450" y="252" font-size="10.5" fill="#647770" text-anchor="middle">绿色虚线＝BMS 通信回路：车给出限值，桩/车载 OBC 跟随；直流路径绕过车载 OBC</text>
+<text x="450" y="272" font-size="10" fill="#88938a" text-anchor="middle">国标 GB/T 18487 规定充电系统，GB/T 27930 规定直流通信协议（口径见文末）</text>
+</svg>
+<div class="cap">交流看车载 OBC，直流看桩内功率模块；无论哪条路，安全限值都由车上的 BMS 把关</div>
+</div>
+<div class="duo">
+<div class="panel"><h3>交流：桩便宜，瓶颈在车上</h3><p>交流桩本质是"带通信的插座"，成本主要在配电与安装。整流能力由车载 OBC 决定，所以同一根桩给不同车，实际功率可能差很多。OBC 的器件层（含双向 OBC）在<a href="/power-electronics/">电控页</a>讲。</p></div>
+<div class="panel"><h3>直流：桩重，车轻</h3><p>直流桩把整流模块搬到了地面，功率模块、散热、枪线都更重更贵，但车上不必背大功率 OBC。BMS 通过通信把当前允许的充电电压、电流报给桩，桩按曲线执行——<b>桩不能越过车的限值硬充</b>。</p></div>
+</div>
+</section>
+
+<section class="sec" id="hpc">
+<div class="sec-h"><span class="no">03</span><h2>超充 · 高功率不是把电流简单加倍</h2><span class="hint">电压、器件、散热、功率分配一起上</span></div>
+<p class="lead">功率 P = U × I。想从 150 kW 提到 250 kW 以上，若维持 400 V 平台，电流要大幅上升——线束截面、连接器温升和损耗都会跟着恶化。所以超充的主线是<b>整车高压化</b>。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>800 V 架构<span class="en">High Voltage</span></h3><p>把系统电压抬到 800 V 量级，同样功率下电流约减半，线束与连接器发热随之下降。代价是器件耐压、绝缘与电弧防护要求提高。</p><div class="k"><b>主线：</b>升压降流</div></div>
+<div class="card"><span class="no">02</span><h3>SiC 功率器件<span class="en">Silicon Carbide</span></h3><p>碳化硅器件在高压、高频下损耗更低、耐温更高，适合车载升压与桩端功率模块。成本与供应链是它的约束。</p><div class="k"><b>用在：</b>高效高压变换</div></div>
+<div class="card"><span class="no">03</span><h3>液冷枪线<span class="en">Liquid-cooled Cable</span></h3><p>大电流下枪线是热点。液冷把冷却液送进枪线，减小截面与重量，让高功率持续输出成为可能。</p><div class="k"><b>解决：</b>温升与线缆笨重</div></div>
+<div class="card"><span class="no">04</span><h3>功率池与储能缓冲<span class="en">Power Sharing</span></h3><p>多枪共享一个功率柜，按车的需求动态分配；配储能可削峰，避免多车同时满功率把站内变压器拉爆。</p><div class="k"><b>关键：</b>站端总功率管理</div></div>
+</div>
+<div class="fml">同样 <b>250 kW</b>：<br>400 V 平台 → 约 <b>625 A</b><br>800 V 平台 → 约 <b>313 A</b><br>电流减半，导体损耗（I²R）约降到 1/4 —— 这是高压化的物理动机</div>
+<div class="note"><b>峰值 ≠ 平均：</b>电池低 SOC 时可吃下峰值功率，接近满电要转恒压小电流，冷车还要先加热。"几分钟补几百公里"用的是峰值段口径，整段平均功率通常低得多。比亚迪的兆瓦闪充等具体方案见<a href="/byd-architecture/">比亚迪页</a>。</div>
+</section>
+
+<section class="sec" id="swap">
+<div class="sec-h"><span class="no">04</span><h2>换电 · 补的是电池包，不是电</h2><span class="hint">车电分离带来的好处与代价</span></div>
+<p class="lead">换电站把"充电时间"从用户身上移走：车开进站，机械装置卸下旧包、装上已充好的包，几分钟走人。但这不只是快——它改变了电池的所有权、标准化与运营方式。</p>
+<div class="duo">
+<div class="panel"><h3>收益：时间、电池管理与梯次利用</h3><p>用户侧等待时间压到分钟级，接近加油体验。站端可对电池集中慢充、统一温控与健康管理，延长寿命；退役电池更容易进入梯次利用。对运营车队（出租、重卡）意义尤其大。</p></div>
+<div class="panel"><h3>代价：标准、接口与资产责任</h3><p>换电要求电池包尺寸、接口、锁止机构与通信高度标准化——不同车企之间难以通用。电池归属、质保责任、事故责任划分也比"车电一体"复杂。站点投资与场地要求不低。</p></div>
+</div>
+<div class="note"><b>边界：</b>本页只讲换电作为补能路线的通用逻辑。各家的换电网络、电池租用方案与运营数据以官方口径为准；商用车换电与电驱桥属于另一个题目，本页不展开。</div>
+</section>
+
+<section class="sec" id="v2g">
+<div class="sec-h"><span class="no">05</span><h2>V2G · 车从负载变成可调资源</h2><span class="hint">V2L → V2H → V2G 三级跳</span></div>
+<p class="lead">电动车是一块带轮子的大电池。让它只当负载太浪费——双向功率硬件可以让电反向流出，先给外部设备（V2L），再给家庭（V2H），最后进电网（V2G）。</p>
+<div class="cards tri">
+<div class="card"><span class="no">L</span><h3>V2L<span class="en">Vehicle-to-Load</span></h3><p>车对外放电，给露营设备、工具或其他车供电。功率通常几 kW，技术门槛最低，已较常见。</p><div class="k"><b>本质：</b>一个大号移动电源</div></div>
+<div class="card"><span class="no">H</span><h3>V2H<span class="en">Vehicle-to-Home</span></h3><p>车给自家负载供电，配合家充桩与家庭配电，可做应急备电与峰谷价差管理。</p><div class="k"><b>本质：</b>家庭储能的一部分</div></div>
+<div class="card"><span class="no">G</span><h3>V2G<span class="en">Vehicle-to-Grid</span></h3><p>通过聚合商把大量车的电池聚成一个可调资源，参与调频、削峰或需求响应。单车功率小，聚合后可观。</p><div class="k"><b>本质：</b>电网的分布式灵活性</div></div>
+</div>
+<div class="duo">
+<div class="panel"><h3>为什么值得做</h3><p>电网需要随叫随到的调节能力，电动车大部分时间停着且有电池。<b>峰谷价差＋辅助服务补偿</b>理论上能给用户和运营商带来收益；对电网而言，比新建调峰机组更快。</p></div>
+<div class="panel"><h3>为什么还没铺开</h3><p>卡点有三处：① <b>经济性</b>——价差与电池衰减成本谁大；② <b>标准与结算</b>——双向计量、并网许可、聚合商结算规则；③ <b>用户意愿</b>——明天要开车，今晚能把电放掉多少。三者缺一不可。</p></div>
+</div>
+<div class="note"><b>与相邻专题的接缝：</b>双向 OBC / DC-DC 的器件与拓扑归<a href="/power-electronics/">电控页</a>；电池寿命与 SOC 管理归<a href="/battery-tech/">电池页</a>。本页只讲车—桩—网的系统层协同。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 车—桩—网功率流实验台</h2><span class="hint">补能方式 × 电价时段 × 车辆数 × SOC</span></div>
+<p class="lead">选补能方式、电价时段，调同时车辆数与电池 SOC，实验台按教学模型估算单车功率、站端总功率、站内变压器负载率、补能/放电时间与电价成本，并画出功率流方向。<b>这是趋势比较用的简化模型，不是工程计算或运营数据</b>：数字为量级示意，不能用于选型、结算或投资判断。</p>
+<div class="lab">
+<div class="lab-h"><h3>车—桩—网功率账台</h3><span class="bd">四维联动 / 正向补能与反向放电共用一套账</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>补能 / 放电方式</label><div class="seg" id="cfgSeg">
+<button class="on" data-cfg="slow">交流慢充</button><button data-cfg="fast">直流快充</button><button data-cfg="ultra">高功率超充</button><button data-cfg="swap">换电</button><button data-cfg="v2g">V2G 反送</button>
+</div></div>
+<div class="grp"><label>电价时段 <span class="rv" id="gridVal">谷段</span></label><div class="seg" id="gridSeg">
+<button class="on" data-grid="valley">谷</button><button data-grid="flat">平</button><button data-grid="peak">峰</button>
+</div></div>
+<div class="grp"><label>同时车辆数 <span class="rv" id="carsVal">4 辆</span></label><input type="range" id="rngCars" min="1" max="30" step="1" value="4"></div>
+<div class="grp"><label>电池 SOC <span class="rv" id="socVal">30%</span></label><input type="range" id="rngSoc" min="10" max="90" step="5" value="30"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-cfg="slow" data-grid="valley" data-cars="8" data-soc="30">夜间谷电慢充</button><button data-cfg="ultra" data-grid="peak" data-cars="12" data-soc="20">峰段多车超充</button><button data-cfg="swap" data-grid="flat" data-cars="6" data-soc="15">换电车队</button><button data-cfg="v2g" data-grid="peak" data-cars="20" data-soc="80">峰段车队反送</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="flowSvg"></div><div class="cap">功率流：蓝线为电网→车辆，绿线为车辆→电网；线宽随功率变化</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">单车功率</span><span class="mv" id="oUnit">—<small>kW</small></span></div>
+<div class="metric hi"><span class="mn">站端总功率</span><span class="mv" id="oStation">—<small>kW</small></span></div>
+<div class="metric"><span class="mn">变压器负载率</span><span class="mv" id="oLoad">—<small>%</small></span></div>
+<div class="metric"><span class="mn">单车补能/放电时间</span><span class="mv" id="oTime">—<small>min</small></span></div>
+<div class="metric"><span class="mn">电能单价</span><span class="mv" id="oPrice">—<small>元/kWh</small></span></div>
+<div class="metric lo"><span class="mn">电网角色</span><span class="mv" id="oRole" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学量级）：电池可用容量取 60 kWh、充放电效率约 0.9–0.95；交流慢充 7 kW / 直流快充 60 kW / 超充 250 kW / 换电站端 180 kW / V2G 单车反送 20 kW。谷、平、峰电价取 0.35 / 0.70 / 1.10 元每度做示意；站端变压器容量取 1000 kVA。换电时间取固定数分钟，V2G 放电量按 SOC 下限 10% 计。<b>数字为示意量级，未独立复核，与具体站点、车型、电价政策无关，不构成选购或投资建议。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>电池页：</b>电池自身的状态管理、热窗口与 BMS 保护，归<a href="/battery-tech/">电池页</a>。本页只把 BMS 当作功率链上的限值来源。</p>
+<p><b>电控页：</b>OBC、DC-DC、双向功率器件的拓扑与器件层，归<a href="/power-electronics/">电控页</a>。本页只讲它们所在的位置。</p>
+<p><b>车企页：</b>比亚迪兆瓦闪充、各品牌超充网络与换电运营的具体数据，归各自车企页。本页只讲通用系统逻辑。</p>
+<p><b>暂未展开：</b>无线充电、重卡换电与电驱桥、充电标准条款细节、V2G 结算规则，本页不做深入。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>充电系统一般要求：GB/T 18487 系列（公开标准编号）</li>
+<li>直流充电通信协议：GB/T 27930（公开标准编号）</li>
+<li>充电功率、800 V 架构与超充曲线：公开行业技术资料与车企公开说明</li>
+<li>V2G 三层划分与聚合调度：公开电力电子与车网互动资料</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台参数与结果为教学化简量级，未独立复核，与具体站点、车型、电价政策无关。本页为教学梳理，不构成选购或投资建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var MODE={
+  slow:{name:'交流慢充',p:7,eff:0.90,fee:0.50,dir:1},
+  fast:{name:'直流快充',p:60,eff:0.94,fee:0.80,dir:1},
+  ultra:{name:'高功率超充',p:250,eff:0.95,fee:1.20,dir:1},
+  swap:{name:'换电',p:180,eff:0.92,fee:1.00,dir:1},
+  v2g:{name:'V2G 反送',p:20,eff:0.90,fee:0,dir:-1}
+};
+var GRID={valley:{name:'谷段',price:0.35},flat:{name:'平段',price:0.70},peak:{name:'峰段',price:1.10}};
+var CAP=1000, BATT=60, SOCMIN=10;
+var cfg='slow',gr='valley',cars=4,soc=30;
+function calc(){
+  var m=MODE[cfg],g=GRID[gr],station=cars*m.p,load=station/CAP*100;
+  var t,p,price,role;
+  if(m.dir<0){
+    var usable=Math.max(0,(soc-SOCMIN)/100*BATT);
+    t=usable/(m.p*m.eff)*60;
+    price=g.price*m.eff;
+    role='反向供电';
+  }else if(cfg==='swap'){
+    t=4;
+    price=g.price+m.fee;
+    role='站内集中充电';
+  }else{
+    var need=Math.max(0,(100-soc)/100*BATT);
+    t=need/(m.p*m.eff)*60;
+    price=g.price+m.fee;
+    role=gr==='peak'?'峰段取电':(gr==='valley'?'谷段吸纳':'平段取电');
+  }
+  $('gridVal').textContent=g.name;
+  $('carsVal').textContent=cars+' 辆';
+  $('socVal').textContent=soc+'%';
+  $('oUnit').innerHTML=m.p+'<small>kW</small>';
+  $('oStation').innerHTML=(m.dir<0?'−':'')+station+'<small>kW</small>';
+  $('oLoad').innerHTML=load.toFixed(0)+'<small>%</small>';
+  $('oTime').innerHTML=(t>600?'>600':Math.round(t))+'<small>min</small>';
+  $('oPrice').innerHTML=price.toFixed(2)+'<small>元/kWh</small>';
+  $('oRole').textContent=role;
+  draw(m,g,station,load);
+  var verdict=load>100?'站端变压器已超载——这正是功率池与储能缓冲要解决的问题':(load>70?'接近站端容量上限，需要功率分配':(load<25?'站端容量宽松，但单车补能时间受功率限制':'站端容量利用合理'));
+  var dirTxt=m.dir<0?'当前为<b>反向放电</b>：峰段电价 '+g.price.toFixed(2)+' 元/度，反送一度约回收 '+price.toFixed(2)+' 元，同时要扣除电池衰减成本':(cfg==='swap'?'当前为<b>换电</b>：用户等待约 '+Math.round(t)+' 分钟，充电环节移到站端后台，站端总功率按 '+station+' kW 计':'当前为<b>正向补能</b>：单车 '+m.p+' kW，'+cars+' 辆合计 '+station+' kW，单车完成约 '+Math.round(t)+' 分钟');
+  $('labFind').innerHTML='<b>读这组数：</b>'+dirTxt+'。变压器负载率约 '+load.toFixed(0)+'%——'+verdict+'。<b>数字为教学量级，与具体站点无关。</b>';
+}
+function draw(m,g,station,load){
+  var W=620,H=250;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="车桩网功率流：'+m.name+'，'+cars+' 辆车，站端功率 '+station+' 千瓦">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fafbf6"/>';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">VEHICLE · STATION · GRID · '+m.name+'</text>';
+  s+='<rect x="30" y="86" width="106" height="62" rx="9" fill="#e6f1fb" stroke="#185fa5"/>';
+  s+='<text x="83" y="112" font-size="11" fill="#185fa5" text-anchor="middle">电网</text><text x="83" y="131" font-size="9.5" fill="#647770" text-anchor="middle">'+g.name+' '+g.price.toFixed(2)+' 元</text>';
+  s+='<rect x="246" y="70" width="128" height="94" rx="9" fill="'+(load>100?'#faece7':'#faeeda')+'" stroke="'+(load>100?'#993c1d':'#854f0b')+'"/>';
+  s+='<text x="310" y="99" font-size="11" fill="#854f0b" text-anchor="middle">站 / 桩</text>';
+  s+='<text x="310" y="119" font-size="10" fill="#647770" text-anchor="middle">负载率 '+load.toFixed(0)+'%</text>';
+  s+='<text x="310" y="139" font-size="10" fill="#647770" text-anchor="middle">'+station+' kW</text>';
+  s+='<rect x="472" y="86" width="114" height="62" rx="9" fill="#e1f5ee" stroke="#007d7b"/>';
+  s+='<text x="529" y="112" font-size="11" fill="#007d7b" text-anchor="middle">'+cars+' 辆车</text><text x="529" y="131" font-size="9.5" fill="#647770" text-anchor="middle">SOC '+soc+'%</text>';
+  var w=Math.max(2,Math.min(12,station/45));
+  var back=m.dir<0;
+  var col=back?'#007d7b':'#185fa5';
+  var arr=back?'gArrBack':'gArrFwd';
+  s+='<defs><marker id="gArrFwd" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#185fa5"/></marker><marker id="gArrBack" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#007d7b"/></marker></defs>';
+  if(back){
+    s+='<path d="M472 117 L378 117" fill="none" stroke="'+col+'" stroke-width="'+w+'" marker-end="url(#gArrBack)"/>';
+    s+='<path d="M246 117 L140 117" fill="none" stroke="'+col+'" stroke-width="'+w+'" marker-end="url(#gArrBack)"/>';
+  }else{
+    s+='<path d="M136 117 L242 117" fill="none" stroke="'+col+'" stroke-width="'+w+'" marker-end="url(#gArrFwd)"/>';
+    s+='<path d="M374 117 L468 117" fill="none" stroke="'+col+'" stroke-width="'+w+'" marker-end="url(#gArrFwd)"/>';
+  }
+  s+='<text x="310" y="188" font-size="10.5" fill="'+(load>100?'#993c1d':'#647770')+'" text-anchor="middle">'+(load>100?'站端容量不足：需功率池或储能缓冲':'站端容量在合理范围内')+'</text>';
+  s+='<text x="310" y="210" font-size="10" fill="#88938a" text-anchor="middle">'+(back?'绿色为车辆→电网反送':'蓝色为电网→车辆正向补能')+' · 线宽随功率变化</text>';
+  s+='<text x="310" y="234" font-size="10" fill="#88938a" text-anchor="middle">教学量级示意，与具体站点无关</text>';
+  s+='</svg>';
+  $('flowSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));calc();
+  });}
+}
+bindSeg('cfgSeg','data-cfg',function(v){cfg=v;});
+bindSeg('gridSeg','data-grid',function(v){gr=v;});
+['rngCars','rngSoc'].forEach(function(id){$(id).addEventListener('input',function(){
+  cars=+$('rngCars').value;soc=+$('rngSoc').value;calc();
+});});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  cfg=this.getAttribute('data-cfg');gr=this.getAttribute('data-grid');
+  cars=+this.getAttribute('data-cars');soc=+this.getAttribute('data-soc');
+  $('rngCars').value=cars;$('rngSoc').value=soc;
+  var a=document.querySelectorAll('#cfgSeg button'),b=document.querySelectorAll('#gridSeg button');
+  for(var j=0;j<a.length;j++)a[j].classList.toggle('on',a[j].getAttribute('data-cfg')===cfg);
+  for(var k=0;k<b.length;k++)b[k].classList.toggle('on',b[k].getAttribute('data-grid')===gr);
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>
