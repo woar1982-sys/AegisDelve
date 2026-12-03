@@ -64,13 +64,13 @@ const card=hd.querySelector('.work[data-w=w42]');
 ok(!!card&&card.getAttribute('href')==='/thermal-management/','首页 w42 卡片指向 /thermal-management/');
 ok(!!card&&card.getAttribute('data-cat')==='fuel','热管理卡归入动力系统分类 fuel');
 ok(card&&card.textContent.includes('整车热管理 · 四条回路与热泵'),'卡片标题正确');
-ok(hd.querySelector('[data-f=fuel] i').textContent==='07','动力系统 chip 计数 07');
-ok(hd.querySelector('#cat-fuel .num').textContent.trim()==='07 ENTRY','动力系统分类带 07 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent==='46','全部目录计数 46');
-ok(hd.querySelectorAll('.catalog .work').length===46,'首页实际卡片 46 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelector('[data-f=fuel] i').textContent==='09','动力系统 chip 计数 09');
+ok(hd.querySelector('#cat-fuel .num').textContent.trim()==='09 ENTRY','动力系统分类带 09 ENTRY');
+ok(hd.querySelector('[data-f=all] i').textContent==='49','全部目录计数 49');
+ok(hd.querySelectorAll('.catalog .work').length===49,'首页实际卡片 49 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 const fuelBand=hd.getElementById('cat-fuel');
 const fuelCards=Array.from(fuelBand.nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
-ok(fuelCards.join(',')==='w40,w41,w42,w10,w11,w13,w14','三电+热管理聚拢顺序（实际 '+fuelCards.join(',')+'）');
+ok(fuelCards.join(',')==='w40,w41,w42,w10,w11,w13,w14,w48,w49','三电+热管理聚拢顺序（实际 '+fuelCards.join(',')+'）');
 
 console.log('\n通过 '+pass+' / 失败 '+fail);
 process.exit(fail?1:0);

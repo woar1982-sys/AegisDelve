@@ -1,0 +1,318 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>传动系统 · 从动力源到车轮的那一环 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/transmission/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#chain">动力链</a><a href="#gear">变速箱</a><a href="#ev">电驱减速</a><a href="#axle">差速与四驱</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">动力系统 · 传动专题</div>
+<h1>传动不是"一个箱子"：<em>它是把转速和扭矩翻译给车轮的那套机构</em></h1>
+<p class="sub">动力系统这条链上，电池、电机、电控、热管理都讲过了，唯独少了从动力源到车轮之间的那一段。本页把这段补上：先分清减速器、变速箱、传动系各指什么，再沿动力四级链看清速比在哪些位置改变；对比 MT/AT/DCT/CVT 四条燃油路线，回答"为什么电车单挡就够、什么时候又需要多挡"；用实验台把传动方案与工况拨到任意组合，看转速、轮上扭矩与加速能力怎么联动。</p>
+<div class="tags"><span>POWERTRAIN · 动力系统</span><span>数据口径截至 2026-12-03</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 减速器、变速箱、传动系不是一回事</h2><span class="hint">先把词拆开，再看机构</span></div>
+<p class="lead">"变速箱"是老百姓的统称，"减速器"是电驱里的常用词，"传动系"是教科书的总称。它们层级不同，混着说会把"有没有挡位"和"有没有减速"这两件事搅在一起。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>传动系<span class="en">Drivetrain</span></h3><p>从动力源到车轮之间所有传递动力的部件总称：离合器/变矩器、变速箱、传动轴、主减速器、差速器、半轴。是"整条链"。</p><div class="k"><b>范围：</b>最大的那个词</div></div>
+<div class="card"><span class="no">02</span><h3>变速箱<span class="en">Gearbox / Transmission</span></h3><p>能提供多个传动比的机构。燃油车必需——发动机高效转速窗口窄，必须靠换挡把转速拉回高效区。</p><div class="k"><b>关键词：</b>多挡位、可切换</div></div>
+<div class="card"><span class="no">03</span><h3>减速器<span class="en">Reducer / Final Drive</span></h3><p>固定传动比、不换挡的减速机构。电车常用单挡减速器：电机高效区宽，一个固定速比就能覆盖全车速。</p><div class="k"><b>关键词：</b>固定速比、结构简单</div></div>
+<div class="card"><span class="no">04</span><h3>电驱总成<span class="en">E-Axle</span></h3><p>电机、减速器、电控、差速器集成在一起的总成。"三合一/多合一"说的是集成度，不是传动原理变了。</p><div class="k"><b>关键词：</b>集成、体积与成本</div></div>
+</div>
+<div class="note warn"><b>最容易混的一点：</b>"电车没有变速箱"不等于"电车没有速比"。电驱单挡减速器通常有 7–10 的固定速比，只是它不换挡。把减速器说成"没有传动"，是把"可换挡"和"有减速"当成了一件事。</div>
+</section>
+
+<section class="sec" id="chain">
+<div class="sec-h"><span class="no">01</span><h2>动力四级链 · 速比在哪些位置改变</h2><span class="hint">从动力源到车轮的传递路径</span></div>
+<p class="lead">不管油车电车，动力到车轮都要经过四次"翻译"。理解速比在哪一级改变，比背传动比数字更有用。</p>
+<div class="flow">
+<svg viewBox="0 0 900 180" role="img" aria-label="动力四级链：动力源、变速机构、主减速器与差速器、车轮">
+<rect width="900" height="180" fill="#fafbf6"/>
+<text x="16" y="24" font-size="11" fill="#88938a" letter-spacing="1">POWER PATH · 四级传动链</text>
+<rect x="20" y="56" width="150" height="54" rx="9" fill="#faeeda" stroke="#854f0b"/><text x="95" y="78" font-size="13" fill="#854f0b" text-anchor="middle">动力源</text><text x="95" y="96" font-size="10.5" fill="#854f0b" text-anchor="middle">发动机 / 电机</text>
+<rect x="215" y="56" width="160" height="54" rx="9" fill="#e6f1fb" stroke="#185fa5"/><text x="295" y="78" font-size="13" fill="#185fa5" text-anchor="middle">变速机构</text><text x="295" y="96" font-size="10.5" fill="#185fa5" text-anchor="middle">变速箱 / 单挡减速</text>
+<rect x="420" y="56" width="170" height="54" rx="9" fill="#e1f5ee" stroke="#007d7b"/><text x="505" y="78" font-size="13" fill="#007d7b" text-anchor="middle">主减速＋差速</text><text x="505" y="96" font-size="10.5" fill="#007d7b" text-anchor="middle">再降速 / 左右分配</text>
+<rect x="635" y="56" width="150" height="54" rx="9" fill="#f1efe8" stroke="#5f5e5a"/><text x="710" y="78" font-size="13" fill="#5f5e5a" text-anchor="middle">半轴与车轮</text><text x="710" y="96" font-size="10.5" fill="#5f5e5a" text-anchor="middle">最终输出</text>
+<g stroke="#647770" stroke-width="2"><line x1="170" y1="83" x2="215" y2="83"/><line x1="375" y1="83" x2="420" y2="83"/><line x1="590" y1="83" x2="635" y2="83"/></g>
+<g fill="#647770"><path d="M210 79 L216 83 L210 87 Z"/><path d="M415 79 L421 83 L415 87 Z"/><path d="M630 79 L636 83 L630 87 Z"/></g>
+<text x="450" y="145" font-size="11" fill="#647770" text-anchor="middle">总速比 = 变速机构速比 × 主减速比；轮上扭矩 = 动力源扭矩 × 总速比 × 效率</text>
+</svg>
+<div class="cap">油车在前两级换挡，电车通常只在第一级固定减速</div>
+</div>
+<div class="fml"><b>两个基本关系：</b> n_wheel = n_source / i_total ； T_wheel = T_source × i_total × η<br>速比越大，轮上扭矩越大、车速越低——这就是"低速挡有劲、高速挡省转速"的全部物理。</div>
+</section>
+
+<section class="sec" id="gear">
+<div class="sec-h"><span class="no">02</span><h2>燃油车四条变速箱路线</h2><span class="hint">MT / AT / DCT / CVT 各自解决了什么</span></div>
+<p class="lead">四条路线都在回答同一个问题——怎么在换挡时不断动力、又尽量少损失效率。答案不同，机械结构、平顺性和成本就完全不同。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>MT<span class="en">手动挡</span></h3><p>齿轮啮合＋离合器手动切换。效率最高、结构最简单，但换挡中断动力，依赖驾驶技术。</p><div class="k"><b>优点：</b>效率与成本 <b>代价：</b>操作负担</div></div>
+<div class="card"><span class="no">02</span><h3>AT<span class="en">自动挡 · 液力变矩器</span></h3><p>变矩器＋行星齿轮组。平顺、可靠、承载大，但变矩器有滑差损失，锁止后才直连。</p><div class="k"><b>优点：</b>平顺耐用 <b>代价：</b>滑差效率损失</div></div>
+<div class="card"><span class="no">03</span><h3>DCT<span class="en">双离合</span></h3><p>两套离合器交替预选挡位，换挡极快、效率高。低速蠕行与热管理是标定难点。</p><div class="k"><b>优点：</b>换挡快、效率高 <b>代价：</b>低速顿挫</div></div>
+<div class="card"><span class="no">04</span><h3>CVT<span class="en">无级变速</span></h3><p>钢带/钢链＋可变锥轮，速比连续变化，发动机可恒定在高效点。承载扭矩有限，驾驶感偏"橡皮筋"。</p><div class="k"><b>优点：</b>平顺、恒高效点 <b>代价：</b>扭矩容量与质感</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>维度</th><th>MT</th><th>AT</th><th>DCT</th><th>CVT</th></tr></thead>
+<tbody>
+<tr><td>换挡动力中断</td><td>有</td><td>小（锁止后无）</td><td>极小</td><td>无</td></tr>
+<tr><td>传动效率</td><td>最高</td><td>较低（有滑差）</td><td>高</td><td>中等</td></tr>
+<tr><td>承载扭矩</td><td>高</td><td>最高</td><td>中高</td><td>较低</td></tr>
+<tr><td>平顺性</td><td>看技术</td><td>最好</td><td>中（低速是关键）</td><td>好</td></tr>
+<tr class="trend"><td>典型场景</td><td>操控／成本敏感</td><td>大扭矩／豪华</td><td>性能／经济兼顾</td><td>家用省油</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="ev">
+<div class="sec-h"><span class="no">03</span><h2>电驱减速 · 为什么单挡够用，什么时候又不够</h2><span class="hint">电机特性改变了传动的需求</span></div>
+<p class="lead">发动机只有在窄转速带里才高效，电机从零转速就能输出最大扭矩、高效区覆盖极宽。这一条差别，让变速箱在电车上从"必需品"变成"可选项"。</p>
+<div class="duo">
+<div class="panel"><h3>单挡为什么够用</h3><p>电机的高效区能覆盖几千到上万转，且低速大扭矩不需要"起步挡"。一个固定减速比（常见 7–10）就能兼顾加速与最高车速：<b>起步靠扭矩，高速靠转速</b>，不需要换挡来救。</p><p>再叠上减速器、电机、电控、差速器的"多合一"集成，体积、重量与成本都降下来——这是电驱的主流量产方案。</p></div>
+<div class="panel"><h3>什么时候需要多挡</h3><p>两处场景会把单挡逼到墙角：<b>一是极速与爬坡兼顾</b>——大速比起步猛但极速低，小速比极速高但爬坡肉；<b>二是持续高速</b>——单挡下电机转速被拉得很高，效率与噪声都变差。</p><p>于是有了 2 挡/3 挡电驱与多挡 DHT：高速切小速比让电机降转，兼顾极速与效率。代价是多出的换挡机构与标定。</p></div>
+</div>
+<div class="note"><b>和混动页的接缝：</b>混动里的 DHT（如 3 挡）与这里的多挡电驱是同一类机构，只是前者要兼顾发动机直驱、后者只服务电机。混动构型与功率分配见<a href="/hybrid-coupling/">混动耦合页</a>，本页只讲传动机构本身。</div>
+</section>
+
+<section class="sec" id="axle">
+<div class="sec-h"><span class="no">04</span><h2>差速器与四驱耦合</h2><span class="hint">动力分到左右、再分到前后</span></div>
+<p class="lead">主减速器之后还有两件事：让左右车轮能以不同转速转动（差速），以及在前后轴之间分配动力（四驱耦合）。电车用电机布置重新定义了这两件事。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>差速器<span class="en">Differential</span></h3><p>允许左右车轮转速不同，否则转弯时内外轮会打架。开放式差速器会把扭矩送给附着力低的一侧，因此有限滑与锁止机构。</p><div class="k"><b>作用：</b>差速 <b>副作用：</b>单轮打滑</div></div>
+<div class="card"><span class="no">02</span><h3>分动器<span class="en">Transfer Case</span></h3><p>传统四驱里把动力分到前后轴的机构，常带高低速挡。机械四驱的核心部件，越野车上的"低速四驱"就来自这里。</p><div class="k"><b>作用：</b>前后分配＋低速放大</div></div>
+<div class="card"><span class="no">03</span><h3>电四驱<span class="en">e-AWD</span></h3><p>前后轴各装一台电机，不需要传动轴与分动器，靠电控分配前后扭矩。响应快、布置自由，是当前电车主流。</p><div class="k"><b>优点：</b>无机械连接、响应快</div></div>
+<div class="card"><span class="no">04</span><h3>扭矩矢量<span class="en">Torque Vectoring</span></h3><p>不只是前后分配，还能左右独立调扭矩，用动力差直接帮车辆转向。双电机或四电机方案可实现。</p><div class="k"><b>作用：</b>主动操控，不只是脱困</div></div>
+</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">05</span><h2>核心互动 · 速比 × 转速实验台</h2><span class="hint">拨动速比，看转速、轮上扭矩与加速怎么变</span></div>
+<p class="lead">选传动方案、设车速与动力源扭矩，实验台算出当前速比下的动力源转速、轮上扭矩、0–100 km/h 估算与传动效率。<b>这是教学简化模型</b>：轮胎半径按 0.32 m、整备质量按 1600 kg、效率按方案取值，目的是看清趋势，不是给出可引用的性能数据。</p>
+<div class="lab">
+<div class="lab-h"><h3>传动比联动台</h3><span class="bd">方案 / 车速 / 扭矩 三维联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>传动方案</label><div class="seg" id="cfgSeg">
+<button class="on" data-cfg="ev1">电车单挡减速</button><button data-cfg="ev2">电车 2 挡</button><button data-cfg="dct">燃油 7 挡 DCT</button><button data-cfg="cvt">CVT 无级</button>
+</div></div>
+<div class="grp"><label>车速 <span class="rv" id="spdVal">60 km/h</span></label><input type="range" id="rngSpd" min="0" max="200" step="5" value="60"></div>
+<div class="grp"><label>动力源扭矩 <span class="rv" id="tqVal">300 N·m</span></label><input type="range" id="rngTq" min="50" max="700" step="10" value="300"></div>
+<div class="grp"><label>挡位（多挡方案）<span class="rv" id="gearVal">自动</span></label><input type="range" id="rngGear" min="1" max="7" step="1" value="3"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-spd="20">起步 20</button><button data-spd="60">市郊 60</button><button data-spd="120">高速 120</button><button data-spd="180">极速 180</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="flowSvg"></div><div class="cap">速比与转速的反向关系：速比越大，动力源转速越高、轮上扭矩越大</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">当前总速比</span><span class="mv" id="oRatio">—<small>:1</small></span></div>
+<div class="metric"><span class="mn">动力源转速</span><span class="mv" id="oRpm">—<small>rpm</small></span></div>
+<div class="metric hi"><span class="mn">轮上扭矩</span><span class="mv" id="oTq">—<small>N·m</small></span></div>
+<div class="metric"><span class="mn">轮上驱动力</span><span class="mv" id="oForce">—<small>N</small></span></div>
+<div class="metric"><span class="mn">0–100 估算</span><span class="mv" id="oAccel">—<small>s</small></span></div>
+<div class="metric lo"><span class="mn">传动效率</span><span class="mv" id="oEff">—<small>%</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径：轮胎半径 0.32 m、质量 1600 kg；电车单挡速比 9.0、2 挡 12.0/7.5、7 挡 DCT 速比序列 [4.0,2.6,1.9,1.5,1.2,1.0,0.8] 配主减速 3.7、CVT 按车速在 2.5–5.0 间连续变化。效率按方案取 0.90–0.96。0–100 为按轮上驱动力与质量的粗略估算，忽略换挡、轮胎附着与风阻。<b>结果为教学量级估算，不构成选购或投资建议。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>齿轮与材料细节的边界</h3><p><b>齿轮设计页：</b>齿轮几何、啮合、强度校核、精度与失效形式，归<a href="/gear-design/">齿轮设计页</a>。本页只讲速比、机构与整车性能，不下到齿形与材料。</p>
+<p><b>轴与轴承页：</b>轴系支撑、轴承选型与失效，归<a href="/shaft-bearing/">轴与轴承页</a>。传动轴与半轴的支承细节不在本页。</p>
+<p><b>机械基础页：</b>功率、扭矩、转速的基本关系，归<a href="/mechanics-basics/">机械基础页</a>。本页直接用这些关系，不重复推导。</p></div>
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>混动页：</b>功率分流、串并联、DHT 构型与能量管理，归<a href="/hybrid-coupling/">混动耦合页</a>。本页只讲传动机构本身，不展开功率分配策略。</p>
+<p><b>电机页：</b>电机原理、效率特性与动力组合，归<a href="/ev-motor/">电机页</a>；制造工艺归<a href="/motor-production/">电机制造页</a>。</p>
+<p><b>内燃机页：</b>发动机工作循环、示功图与多缸特性，归<a href="/ice-engine/">内燃机页</a>；产线归<a href="/engine-plant/">发动机产线页</a>。</p>
+<p><b>底盘页：</b>传动之后的悬架、转向、制动与整车运动控制，归<a href="/chassis-architecture/">智能底盘页</a>。</p></div>
+</div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>传动系层级与部件定义：汽车构造通用教材口径</li>
+<li>MT/AT/DCT/CVT 的效率、平顺性与承载特性：公开工程资料与行业通识</li>
+<li>电驱单挡减速比与多挡电驱场景：车企公开产品参数与行业报道，不同车型速比差异较大</li>
+<li>差速器、分动器与电四驱：汽车底盘与电驱总成公开资料</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>速比序列、效率与性能估算为教学化简参数，未独立复核，不同车型差异显著。本页为教学梳理，不构成选购或投资建议。</div></div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NAMES={ev1:'电车单挡减速',ev2:'电车 2 挡',dct:'燃油 7 挡 DCT',cvt:'CVT 无级'};
+var R=0.32,M=1600;
+var RATIOS={ev1:[9.0],ev2:[12.0,7.5],dct:[4.0,2.6,1.9,1.5,1.2,1.0,0.8],cvt:null};
+var FINAL={ev1:1,ev2:1,dct:3.7,cvt:3.7};
+var EFFS={ev1:0.94,ev2:0.92,dct:0.90,cvt:0.86};
+var cfg='ev1',spd=60,tq=300,gear=3;
+function wheelRpm(v){return v*1000/60/(2*Math.PI*R);}
+function ratio(){
+  if(cfg==='cvt'){return 2.5+(5.0-2.5)*(1-Math.min(1,spd/160));}
+  var arr=RATIOS[cfg];var g=cfg==='ev1'?0:Math.min(gear-1,arr.length-1);
+  return arr[g]*FINAL[cfg];
+}
+function calc(){
+  var rr=wheelRpm(spd),i=ratio(),rpm=rr*i;
+  var tqWheel=tq*i*EFFS[cfg];
+  var force=tqWheel/R;
+  var a=force/M;
+  var t100=a>0?100/3.6/a:0;
+  $('spdVal').textContent=spd+' km/h';$('tqVal').textContent=tq+' N·m';
+  $('gearVal').textContent=(cfg==='ev1'||cfg==='cvt')?'—':(cfg==='ev2'?Math.min(gear,2)+' 挡':Math.min(gear,7)+' 挡');
+  $('oRatio').innerHTML=i.toFixed(2)+'<small>:1</small>';
+  $('oRpm').innerHTML=Math.round(rpm)+'<small>rpm</small>';
+  $('oTq').innerHTML=Math.round(tqWheel)+'<small>N·m</small>';
+  $('oForce').innerHTML=Math.round(force)+'<small>N</small>';
+  $('oAccel').innerHTML=(a>0?t100.toFixed(1):'—')+'<small>s</small>';
+  $('oEff').innerHTML=Math.round(EFFS[cfg]*100)+'<small>%</small>';
+  draw(rr,rpm,i,tqWheel,force);
+  var gearTxt=(cfg==='ev1'||cfg==='cvt')?'固定/连续速比，无换挡动作':'当前 '+(cfg==='ev2'?Math.min(gear,2):Math.min(gear,7))+' 挡，总速比 '+i.toFixed(2);
+  var rpmTxt=rpm>9000?'转速偏高，效率与噪声会恶化':(rpm<1500?'转速偏低，未进入高效区':'转速处于常见高效区间');
+  $('labFind').innerHTML='<b>读这组数：</b><b>'+NAMES[cfg]+'</b> 在 '+spd+' km/h、动力源 '+tq+' N·m 下，'+gearTxt+'。动力源转速约 <b>'+Math.round(rpm)+' rpm</b>（'+rpmTxt+'），轮上扭矩约 <b>'+Math.round(tqWheel)+' N·m</b>，驱动力 '+Math.round(force)+' N，0–100 km/h 粗略估算 '+t100.toFixed(1)+' s。把车速拉高看转速怎么随速比走，或切到 2 挡看高速降转的效果——这正是多挡存在的意义。注意估算忽略换挡、附着与风阻，仅看趋势。';
+}
+function draw(rr,rpm,i,tqWheel,force){
+  var W=620,H=250;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="速比联动示意：'+NAMES[cfg]+'，总速比 '+i.toFixed(2)+'，动力源转速 '+Math.round(rpm)+' 转">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fafbf6"/>';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">GEAR RATIO · '+NAMES[cfg]+'</text>';
+  s+='<text x="14" y="52" font-size="11" fill="#647770">动力源转速</text>';
+  var bar=Math.min(480,rpm/12000*480);
+  s+='<rect x="110" y="38" width="480" height="22" rx="4" fill="#eef2f0" stroke="#d5dfd5"/>';
+  s+='<rect x="110" y="38" width="'+bar.toFixed(1)+'" height="22" rx="4" fill="'+(rpm>9000?'#993c1d':(rpm<1500?'#854f0b':'#007d7b'))+'"/>';
+  s+='<text x="'+(110+Math.min(bar,455))+'" y="53" font-size="11" fill="#fff" text-anchor="end">'+Math.round(rpm)+' rpm</text>';
+  s+='<text x="14" y="94" font-size="11" fill="#647770">车轮转速</text>';
+  var bar2=Math.min(480,rr/2500*480);
+  s+='<rect x="110" y="80" width="480" height="22" rx="4" fill="#eef2f0" stroke="#d5dfd5"/>';
+  s+='<rect x="110" y="80" width="'+bar2.toFixed(1)+'" height="22" rx="4" fill="#185fa5"/>';
+  s+='<text x="'+(110+Math.min(bar2,455))+'" y="95" font-size="11" fill="#fff" text-anchor="end">'+Math.round(rr)+' rpm</text>';
+  s+='<text x="14" y="136" font-size="11" fill="#647770">总速比 i</text>';
+  var bar3=Math.min(480,i/15*480);
+  s+='<rect x="110" y="122" width="480" height="22" rx="4" fill="#eef2f0" stroke="#d5dfd5"/>';
+  s+='<rect x="110" y="122" width="'+bar3.toFixed(1)+'" height="22" rx="4" fill="#854f0b"/>';
+  s+='<text x="'+(110+Math.min(bar3,455))+'" y="137" font-size="11" fill="#fff" text-anchor="end">'+i.toFixed(2)+' : 1</text>';
+  s+='<line x1="300" y1="162" x2="300" y2="188" stroke="#88938a" stroke-width="1.5"/>';
+  s+='<rect x="150" y="188" width="300" height="42" rx="8" fill="#e1f5ee" stroke="#007d7b"/>';
+  s+='<text x="300" y="205" font-size="11" fill="#007d7b" text-anchor="middle">轮上扭矩</text>';
+  s+='<text x="300" y="222" font-size="14" fill="#007d7b" text-anchor="middle">'+Math.round(tqWheel)+' N·m</text>';
+  s+='<text x="14" y="245" font-size="10.5" fill="#88938a">动力源 '+$('tqVal').textContent+' × 速比 '+i.toFixed(2)+' × 效率 → 轮上 '+(tqWheel).toFixed(0)+' N·m</text>';
+  s+='</svg>';
+  $('flowSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));calc();
+  });}
+}
+bindSeg('cfgSeg','data-cfg',function(v){cfg=v;});
+['rngSpd','rngTq','rngGear'].forEach(function(id){$(id).addEventListener('input',function(){
+  spd=+$('rngSpd').value;tq=+$('rngTq').value;gear=+$('rngGear').value;calc();
+});});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  $('rngSpd').value=this.getAttribute('data-spd');
+  for(var j=0;j<qs.length;j++)qs[j].classList.remove('on');
+  this.classList.add('on');spd=+$('rngSpd').value;calc();
+});}
+calc();
+})();
+</script>
+</body></html>

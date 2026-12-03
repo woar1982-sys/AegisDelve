@@ -1,0 +1,394 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>混动耦合与能量管理 · 从功率分流到串并联 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/hybrid-coupling/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#pos">电机位置</a><a href="#arch">三大构型</a><a href="#cases">三套标杆</a><a href="#split">耦合机构</a><a href="#energy">能量管理</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">动力系统 · 混动耦合专题</div>
+<h1>混动不是"省油的燃油车"：<em>它是一门功率怎么分、电往哪里走的工程</em></h1>
+<p class="sub">丰田 THS、比亚迪 DM-i、增程、P2 并联——宣传都叫"混动"，但发动机能不能直接驱动车轮、电机挂在哪一段、电是发出来就用还是先存起来，差别比油耗数字大得多。本页先拆开 HEV / PHEV / 增程这几个词，再用 <b>P0–P4 电机位置</b> 和 <b>功率分流 / 串并联 / 串联</b> 两条坐标轴给混动定位；拿 THS、DM-i、吉利 3DHT 三套标杆同台比较，讲透行星排怎么把功率劈成机械与电力两路，以及 SOC 规划与等效油耗背后那套能量管理逻辑。实验台把构型、车速、需求功率和 SOC 拨到任意组合，实时看能量流与油耗估算。</p>
+<div class="tags"><span>POWERTRAIN · 动力系统</span><span>数据口径截至 2026-12-03</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · "混动"至少是四个词</h2><span class="hint">先把电池从哪来、电机干什么的说清楚</span></div>
+<p class="lead">混动最大的误解，是把"油电混动"当成一种东西。能不能外接充电、电池多大、电机能不能单独驱动车轮——这三个问题分开问，才不会出现"增程算不算混动""48V 是不是新能源"这类争吵。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>HEV<span class="en">Full Hybrid</span></h3><p>油电混动，不外接充电。电池小（约 1–2 kWh），靠回收与发动机充电，电机可短距离单独驱动。丰田 THS、本田 i-MMD 属这一类。</p><div class="k"><b>关键词：</b>不插电、强混、能量全靠自给</div></div>
+<div class="card"><span class="no">02</span><h3>PHEV<span class="en">Plug-in HEV</span></h3><p>插电混动。电池大到可纯电跑几十到上百公里，外接充电，日常可当电车用，长途靠油。比亚迪 DM-i、多数中国品牌混动属此类。</p><div class="k"><b>关键词：</b>外接充电、CD→CS 两段式</div></div>
+<div class="card"><span class="no">03</span><h3>EREV<span class="en">增程 / Range Extender</span></h3><p>串联式：发动机只发电，不驱动车轮，全部动力经电机输出。理想 L 系列、问界等采用。结构最简单，高速能量链最长。</p><div class="k"><b>关键词：</b>发动机＝发电机、无机械直驱</div></div>
+<div class="card"><span class="no">04</span><h3>MHEV<span class="en">Mild Hybrid · 48V</span></h3><p>轻混。小电机主要做启停、助力与回收，通常不能单独驱动车轮。省油有限，本质仍是燃油车电气化。</p><div class="k"><b>关键词：</b>皮带 BSG、不可纯电行驶</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>问题</th><th>HEV</th><th>PHEV</th><th>EREV 增程</th><th>MHEV 48V</th></tr></thead>
+<tbody>
+<tr><td>外接充电</td><td>否</td><td>是</td><td>是</td><td>否</td></tr>
+<tr><td>电池量级</td><td>约 1–2 kWh</td><td>约 10–40 kWh</td><td>约 30–60 kWh</td><td>约 0.5 kWh</td></tr>
+<tr><td>电机能否单独驱动</td><td>可以，短距离低速</td><td>可以，主力工况</td><td>可以，始终由电机驱动</td><td>通常不能</td></tr>
+<tr><td>发动机是否直驱车轮</td><td>是（THS/i-MMD 高速离合）</td><td>多在高速直驱</td><td>否</td><td>是</td></tr>
+<tr class="trend"><td>一句话差异</td><td>油为主，电做优化</td><td>电为主，油做备份</td><td>电驱动＋油发电</td><td>油的电气化补丁</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>口径提醒：</b>"新能源"在中国是政策分类（含 BEV/PHEV/EREV/FCV），"混动"是工程构型分类，两者不能互换。HEV 在中国不算新能源汽车，但它是混动技术里最考验耦合机构的一支。</div>
+</section>
+
+<section class="sec" id="pos">
+<div class="sec-h"><span class="no">01</span><h2>电机位置 · P0–P4 挂在哪，决定它能干什么</h2><span class="hint">第一根坐标轴：电机在动力链上的位置</span></div>
+<p class="lead">说"我这款车有电机"几乎没有信息量。电机挂在发动机前端皮带、曲轴旁、离合器后、变速箱输出还是后轴，决定了它能做启停、助力、纯电驱动还是电四驱。这是混动构型的第一根坐标轴。</p>
+<div class="cards">
+<div class="card"><span class="no">P0</span><h3>皮带驱动<span class="en">BSG</span></h3><p>挂在发动机前端附件皮带，功率约 10–20 kW。做启停与轻度助力，皮带传动有滑移与效率损失。</p><div class="k"><b>能做到：</b>启停、回收 <b>做不到：</b>纯电行驶</div></div>
+<div class="card"><span class="no">P1</span><h3>曲轴直连<span class="en">ISG</span></h3><p>电机固定在曲轴后端、离合器之前，与发动机同速。取消皮带，功率与可靠性提升，但发动机停机时电机也跟着停。</p><div class="k"><b>能做到：</b>助力、回收 <b>做不到：</b>发动机停机后纯电</div></div>
+<div class="card"><span class="no">P2</span><h3>离合之后<span class="en">P2</span></h3><p>电机位于离合器与变速箱输入轴之间，可用离合器与发动机解耦。单电机混动最主流的位置，纯电、助力、回收都能做。</p><div class="k"><b>能做到：</b>纯电＋并联助力 <b>代价：</b>多一组离合器</div></div>
+<div class="card"><span class="no">P3 / P4</span><h3>输出与后轴<span class="en">P3 / P4</span></h3><p>P3 在变速箱输出端、主减速器前；P4 在后轴独立驱动后轮。P4 不依赖前轴动力链，是实现电四驱最省事的位置。</p><div class="k"><b>能做到：</b>电四驱、扭矩矢量 <b>代价：</b>后轴再电机化</div></div>
+</div>
+<div class="flow">
+<svg viewBox="0 0 900 170" role="img" aria-label="P0 到 P4 电机在动力链上的位置示意：发动机、P0皮带、P1曲轴、P2离合器后、P3变速箱输出、P4后轴">
+<rect width="900" height="170" fill="#fafbf6"/>
+<text x="16" y="24" font-size="11" fill="#88938a" letter-spacing="1">POWERTRAIN LAYOUT · 电机位置</text>
+<rect x="20" y="62" width="118" height="46" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="79" y="82" font-size="12" fill="#854f0b" text-anchor="middle">发动机</text><text x="79" y="98" font-size="10" fill="#854f0b" text-anchor="middle">ENGINE</text>
+<line x1="138" y1="85" x2="840" y2="85" stroke="#88938a" stroke-width="2"/>
+<rect x="152" y="62" width="72" height="46" rx="8" fill="#faece7" stroke="#993c1d"/><text x="188" y="90" font-size="12" fill="#993c1d" text-anchor="middle">P0</text>
+<rect x="242" y="62" width="72" height="46" rx="8" fill="#faece7" stroke="#993c1d"/><text x="278" y="90" font-size="12" fill="#993c1d" text-anchor="middle">P1</text>
+<rect x="332" y="62" width="72" height="46" rx="8" fill="#faece7" stroke="#993c1d"/><text x="368" y="90" font-size="12" fill="#993c1d" text-anchor="middle">P2</text>
+<rect x="422" y="62" width="86" height="46" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="465" y="90" font-size="12" fill="#185fa5" text-anchor="middle">变速箱</text>
+<rect x="526" y="62" width="72" height="46" rx="8" fill="#faece7" stroke="#993c1d"/><text x="562" y="90" font-size="12" fill="#993c1d" text-anchor="middle">P3</text>
+<rect x="616" y="62" width="86" height="46" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="659" y="90" font-size="12" fill="#007d7b" text-anchor="middle">前轮</text>
+<rect x="746" y="62" width="72" height="46" rx="8" fill="#faece7" stroke="#993c1d"/><text x="782" y="90" font-size="12" fill="#993c1d" text-anchor="middle">P4</text>
+<rect x="836" y="62" width="50" height="46" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="861" y="90" font-size="11" fill="#007d7b" text-anchor="middle">后轮</text>
+<text x="188" y="130" font-size="10.5" fill="#647770" text-anchor="middle">皮带</text><text x="278" y="130" font-size="10.5" fill="#647770" text-anchor="middle">曲轴</text><text x="368" y="130" font-size="10.5" fill="#647770" text-anchor="middle">离合后</text><text x="562" y="130" font-size="10.5" fill="#647770" text-anchor="middle">输出端</text><text x="782" y="130" font-size="10.5" fill="#647770" text-anchor="middle">后轴</text>
+<text x="450" y="157" font-size="10.5" fill="#88938a" text-anchor="middle">位置越靠后，电机与发动机解耦越彻底，能独立驱动的工况越多</text>
+</svg>
+<div class="cap">P0/P1 偏助力，P2 是纯电与并联的分水岭，P4 天然给电四驱</div>
+</div>
+</section>
+
+<section class="sec" id="arch">
+<div class="sec-h"><span class="no">02</span><h2>三大构型 · 功率到底怎么分</h2><span class="hint">第二根坐标轴：机械路径与电力路径的比例</span></div>
+<p class="lead">电机位置解决"挂在哪"，构型解决"发动机和电机怎么配合"。工程上按发动机动力到车轮的路径，分成功率分流、串并联、纯串联三类——它们的差别不在省不省油，而在<b>高速时发动机能不能绕开发电环节直接驱动车轮</b>。</p>
+<div class="cards tri">
+<div class="card"><span class="no">A</span><h3>功率分流<span class="en">Power Split</span></h3><p>行星齿轮把发动机功率劈成两路：一路机械直驱车轮，一路带动发电机供电给电机。无级变速，发动机可长期停在高效率点。代表：丰田 THS。</p><div class="k"><b>机械路径：</b>始终存在 <b>代价：</b>结构复杂、专利墙</div></div>
+<div class="card"><span class="no">B</span><h3>串并联<span class="en">Series-Parallel / DHT</span></h3><p>低速串联（发动机发电、电机驱动），高速通过离合器切并联直驱。有挡位或单挡直驱，机构比行星排简单。代表：比亚迪 DM-i、吉利 3DHT、本田 i-MMD。</p><div class="k"><b>机械路径：</b>高速才接通 <b>代价：</b>切换顿挫标定</div></div>
+<div class="card"><span class="no">C</span><h3>纯串联<span class="en">Series / EREV</span></h3><p>发动机只带发电机，车轮永远由电机驱动，没有任何机械直驱路径。结构最简、控制最简单，但高速要经历"油→电→机械"两次转换。代表：增程车型。</p><div class="k"><b>机械路径：</b>没有 <b>代价：</b>高速效率与噪声</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>维度</th><th>功率分流 THS</th><th>串并联 DHT</th><th>纯串联增程</th></tr></thead>
+<tbody>
+<tr><td>低速工况</td><td>电机为主，发动机可介入</td><td>串联：发动机发电</td><td>串联：发动机发电</td></tr>
+<tr><td>高速工况</td><td>机械直驱＋电力补足</td><td>离合器并联直驱</td><td>仍全部经电机</td></tr>
+<tr><td>变速机构</td><td>行星排＋MG1 调速（e-CVT）</td><td>单挡或 2–3 挡 DHT</td><td>无变速机构</td></tr>
+<tr><td>电机数量</td><td>2（MG1 发电 / MG2 驱动）</td><td>1–2（视方案）</td><td>1–2（前驱或前后双电机）</td></tr>
+<tr><td>能量链转换</td><td>部分直驱、部分油→电</td><td>低速油→电，高速直驱</td><td>始终油→电→机械</td></tr>
+<tr class="trend"><td>工程取舍</td><td>全速域效率高，专利与结构成本高</td><td>成本与效率折中，标定难</td><td>结构最简，高速与持续爬坡吃亏</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="cases">
+<div class="sec-h"><span class="no">03</span><h2>三套标杆同台 · THS / DM-i / 3DHT</h2><span class="hint">把抽象构型落到真实量产方案</span></div>
+<p class="lead">三套方案正好卡在坐标系的三个位置：丰田 THS 是功率分流的极致，比亚迪 DM-i 是单挡串并联的规模答案，吉利 3DHT 则用多挡把并联直驱的带宽拉开。看它们的差别，比看参数表更能理解"构型"两个字。</p>
+<div class="cards tri">
+<div class="card"><span class="no">A</span><h3>丰田 THS<span class="en">Toyota Hybrid System</span></h3><p>1997 年普锐斯量产至今。行星排＋MG1/MG2，发动机机械耦合，MG1 通过调速实现无级变速。第四代起加入行星排与减速机构改进，高速直驱比提升。</p><div class="k"><b>看家本领：</b>全速域效率 <b>软肋：</b>结构专利与成本</div></div>
+<div class="card"><span class="no">B</span><h3>比亚迪 DM-i<span class="en">Dual Mode intelligent</span></h3><p>大电池＋双电机＋单挡 EHS，低速串联、高速离合直驱。骁云发动机标称热效率进入 43%–46% 量级（不同代际口径不同）。以成本与规模换效率上限。</p><div class="k"><b>看家本领：</b>成本与纯电体验 <b>软肋：</b>高速再加速与持续高负载</div></div>
+<div class="card"><span class="no">C</span><h3>吉利 3DHT<span class="en">雷神智擎 Hi·X</span></h3><p>3 挡串并联 DHT，用行星排与离合器组合出多挡直驱，把发动机高效区覆盖到更宽车速。挡位多意味着机构与标定更复杂。</p><div class="k"><b>看家本领：</b>高速直驱带宽 <b>软肋：</b>机构复杂、换挡标定</div></div>
+</div>
+<div class="note"><b>横向读法：</b>三套方案没有"谁淘汰谁"。THS 赢在全速域效率与可靠性，DM-i 赢在成本与把 PHEV 做成主流，3DHT 赢在高速工况的发动机直驱比例。选哪套取决于车企的成本结构、专利积累与目标市场，不是单纯的技术高低。</div>
+</section>
+
+<section class="sec" id="split">
+<div class="sec-h"><span class="no">04</span><h2>耦合机构 · 行星排怎么把功率劈成两路</h2><span class="hint">功率分流的核心，是一个三自由度的齿轮组</span></div>
+<p class="lead">THS 的关键不是电机大，而是一个单排行星齿轮：发动机接行星架，MG1 接太阳轮，MG2 与车轮接齿圈。三个元件、两个自由度，转速关系一旦定下，发动机转速就可以和车轮转速解耦——这就是"无级变速"的物理来源。</p>
+<div class="flow">
+<svg viewBox="0 0 900 300" role="img" aria-label="丰田 THS 行星排功率分流示意：发动机接行星架、MG1接太阳轮、MG2与车轮接齿圈，机械路径与电力路径并行">
+<rect width="900" height="300" fill="#fafbf6"/>
+<text x="16" y="24" font-size="11" fill="#88938a" letter-spacing="1">POWER SPLIT DEVICE · 单排行星排</text>
+<circle cx="450" cy="150" r="92" fill="#f1efe8" stroke="#5f5e5a" stroke-width="2"/>
+<circle cx="450" cy="150" r="34" fill="#faeeda" stroke="#854f0b" stroke-width="2"/>
+<text x="450" y="146" font-size="11" fill="#854f0b" text-anchor="middle">太阳轮</text><text x="450" y="161" font-size="10" fill="#854f0b" text-anchor="middle">MG1</text>
+<g fill="#e6f1fb" stroke="#185fa5" stroke-width="1.5">
+<circle cx="450" cy="86" r="17"/><circle cx="506" cy="118" r="17"/><circle cx="506" cy="182" r="17"/><circle cx="450" cy="214" r="17"/><circle cx="394" cy="182" r="17"/><circle cx="394" cy="118" r="17"/>
+</g>
+<text x="450" y="268" font-size="10.5" fill="#647770" text-anchor="middle">行星架 · 发动机输入</text>
+<rect x="120" y="136" width="130" height="40" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="185" y="161" font-size="12" fill="#854f0b" text-anchor="middle">发动机</text>
+<line x1="250" y1="156" x2="366" y2="156" stroke="#854f0b" stroke-width="2"/><text x="308" y="149" font-size="10.5" fill="#854f0b" text-anchor="middle">机械输入</text>
+<rect x="650" y="60" width="130" height="40" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="715" y="85" font-size="12" fill="#185fa5" text-anchor="middle">MG1 发电</text>
+<line x1="542" y1="118" x2="650" y2="80" stroke="#185fa5" stroke-width="2"/>
+<rect x="650" y="200" width="130" height="40" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="715" y="225" font-size="12" fill="#007d7b" text-anchor="middle">MG2 驱动</text>
+<line x1="542" y1="182" x2="650" y2="220" stroke="#007d7b" stroke-width="2"/>
+<rect x="806" y="130" width="70" height="40" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="841" y="155" font-size="12" fill="#007d7b" text-anchor="middle">车轮</text>
+<line x1="780" y1="220" x2="826" y2="170" stroke="#007d7b" stroke-width="2"/>
+<text x="450" y="292" font-size="10.5" fill="#88938a" text-anchor="middle">一路机械直驱车轮，一路经 MG1 发电再供 MG2／电池</text>
+</svg>
+<div class="cap">三元件两自由度：锁定一个，另外两个的转速关系就确定了</div>
+</div>
+<div class="fml"><b>转速约束（Willis 方程）：</b> (ω_sun − ω_carrier) / (ω_ring − ω_carrier) = −Z_ring / Z_sun<br>
+太阳轮 = MG1，行星架 = 发动机，齿圈 = MG2 与输出。改变 MG1 的转速与转矩，就能在不改变车轮转速的前提下调发动机工作点。</div>
+<div class="duo">
+<div class="panel"><h3>为什么它能"无级变速"</h3><p>普通变速箱靠换挡改变传动比，发动机转速被挡位绑死。行星排里 MG1 是自由的：让 MG1 正转、停转或反转，齿圈输出转速就在同一发动机转速下连续变化。<b>代价</b>是 MG1 必须吸收/发出相应功率，这部分功率要经电力路径走一圈，于是有了"功率循环"。</p></div>
+<div class="panel"><h3>机械路径为什么不消失</h3><p>高速巡航时大部分功率走机械路径直接到车轮，只把小部分经 MG1→MG2 的电力路径做调速。<b>这正是功率分流比纯串联省油的根本原因</b>：少一次油→电→机械的转换，就少一份转换损耗。增程车没有这条路，高速效率天然吃亏。</p></div>
+</div>
+</section>
+
+<section class="sec" id="energy">
+<div class="sec-h"><span class="no">05</span><h2>能量管理 · SOC 规划与等效油耗</h2><span class="hint">构型是硬件，策略是软件</span></div>
+<p class="lead">同样的硬件，不同策略能跑出差好几个百分点的油耗。能量管理要回答两个问题：这一刻功率该由油出还是电出（瞬时分配），以及这一路电池电量该在什么速度段用掉（SOC 规划）。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>CD 段<span class="en">Charge Depleting</span></h3><p>插混满电出发，优先用电，SOC 逐步下降。这段的体验接近纯电车，也是 PHEV 日常通勤的主战场。</p><div class="k"><b>目标：</b>把电用在最值钱的地方</div></div>
+<div class="card"><span class="no">02</span><h3>CS 段<span class="en">Charge Sustaining</span></h3><p>电量到阈值后进入保电模式，发动机承担主要功率，SOC 在小范围内波动。高速与长途多在此段。</p><div class="k"><b>目标：</b>维持电量、控制油耗</div></div>
+<div class="card"><span class="no">03</span><h3>ECMS<span class="en">等效油耗最小</span></h3><p>把电耗折算成等效燃油消耗，每步选总等效成本最小的功率分配。折算系数 λ 决定"现在用电贵还是以后用电贵"。</p><div class="k"><b>特点：</b>无需预知未来，可实时算</div></div>
+<div class="card"><span class="no">04</span><h3>DP / 规则<span class="en">动态规划 / Rule-based</span></h3><p>DP 需预知全程工况，求全局最优，用作标定标杆；量产多用阈值＋状态机的规则控制，可在算力与效果间平衡。</p><div class="k"><b>特点：</b>DP 做上限，规则做落地</div></div>
+</div>
+<div class="fml"><b>ECMS 的目标函数（教学化简）：</b> min J = ṁ_fuel + λ · (ΔSOC · Q_batt / LHV)<br>
+λ 越大，越倾向现在用电；λ 随 SOC、路况与是否能充电而变。这个 λ 就是"电值多少钱"的工程表达。</div>
+<div class="note"><b>为什么高速优先保电：</b>电机在低速效率优势最大，高速时发动机直驱效率反超。把电量留给市区低速、在高速用油，是多数策略的共同结论——这也是"该在哪段把电用掉"的答案。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 构型 × 工况 × SOC 实验台</h2><span class="hint">拨动参数，看能量走哪条路</span></div>
+<p class="lead">选构型、设车速与需求功率、拖动 SOC，实验台会判定工作模式、分配机械与电力路径、估算发动机工作点与等效油耗。<b>这是教学用简化模型，不是实车标定数据</b>：目的是比较构型差异的方向，不是给出可引用的油耗值。</p>
+<div class="lab">
+<div class="lab-h"><h3>能量流切换台</h3><span class="bd">构型 / 车速 / 功率 / SOC 四维联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>混动构型</label><div class="seg" id="cfgSeg">
+<button class="on" data-cfg="ths">功率分流 THS</button><button data-cfg="dmi">串并联 DM-i</button><button data-cfg="dht">多挡 DHT</button><button data-cfg="erev">增程串联</button><button data-cfg="p2">P2 并联</button>
+</div></div>
+<div class="grp"><label>车速 <span class="rv" id="spdVal">60 km/h</span></label><input type="range" id="rngSpd" min="0" max="140" step="5" value="60"></div>
+<div class="grp"><label>轮上需求功率 <span class="rv" id="pwVal">12 kW</span></label><input type="range" id="rngPw" min="0" max="80" step="1" value="12"></div>
+<div class="grp"><label>电池 SOC <span class="rv" id="socVal">60%</span></label><input type="range" id="rngSoc" min="5" max="100" step="5" value="60"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-spd="20" data-pw="6">市区低速</button><button data-spd="60" data-pw="12">市郊巡航</button><button data-spd="110" data-pw="28">高速巡航</button><button data-spd="40" data-pw="60">全油门</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="flowSvg"></div><div class="cap" id="flowCap">能量流示意：线条粗细代表功率量级</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">工作模式</span><span class="mv" id="oMode" style="font-size:13px">功率分流</span></div>
+<div class="metric"><span class="mn">发动机轴功率</span><span class="mv" id="oEng">—<small>kW</small></span></div>
+<div class="metric"><span class="mn">发电机功率</span><span class="mv" id="oGen">—<small>kW</small></span></div>
+<div class="metric"><span class="mn">驱动电机功率</span><span class="mv" id="oMot">—<small>kW</small></span></div>
+<div class="metric hi"><span class="mn">机械路径占比</span><span class="mv" id="oMech">—<small>%</small></span></div>
+<div class="metric"><span class="mn">电池净功率</span><span class="mv" id="oBatt">—<small>kW</small></span></div>
+<div class="metric lo"><span class="mn">等效油耗（教学估算）</span><span class="mv" id="oFuel">—<small>L/100km</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径：汽油低热值按 8.9 kWh/L，发动机热效率 0.40，发电机 0.94、逆变器 0.97、电机 0.93、减速 0.97；功率分流按车速分配机械/电力路径，串并联在 70 km/h 处切直驱，增程恒为串联，P2 以并联直驱为主。SOC 高于 50% 时给出最多 25% 的电助力，低于 50% 则反向充电。<b>结果为构型比较用的量级估算，未独立复核，不构成选购或投资建议。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>成本、跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>成本与机构取舍</h3>
+<p><b>功率分流：</b>高精度行星排＋两台电机＋长年专利壁垒，结构成本最高，但全速域效率与平顺性是标杆。</p>
+<p><b>单挡串并联：</b>离合＋单挡减速＋双电机，机构相对简洁，靠发动机热效率与软件标定换油耗，规模摊薄成本最有效。</p>
+<p><b>多挡 DHT：</b>增加 2–3 挡与换挡执行机构，高速直驱带宽更大，代价是机构复杂度、重量与标定工作量。</p></div>
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>电池页：</b>SOC/SOH 估算、化学体系、成组结构与成本，归<a href="/battery-tech/">动力电池页</a>。本页把 SOC 当约束条件，不展开估算方法。</p>
+<p><b>电控页：</b>MCU 的 FOC/SVPWM、IGBT/SiC 器件、OBC/DC-DC、VCU 转矩仲裁，归<a href="/power-electronics/">电控页</a>。本页只讲功率在油电两条路之间怎么分，不进控制器内部。</p>
+<p><b>电机页：</b>永磁同步与感应异步的原理、效率特性对比与制造工艺，归<a href="/ev-motor/">电机页</a>与<a href="/motor-production/">电机制造页</a>。</p>
+<p><b>车企架构页：</b>各家混动落地的具体车型与代际，已在<a href="/toyota-architecture/">丰田页</a>、<a href="/byd-architecture/">比亚迪页</a>、<a href="/geely-architecture/">吉利页</a>覆盖，本页只讲通用工程逻辑。</p></div>
+</div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>丰田 THS 行星排结构与无级变速原理：丰田官方技术资料、SAE 论文对 Powersplit Device 的公开描述</li>
+<li>比亚迪 DM-i、吉利 3DHT 构型：车企官网与发布会公开资料；发动机热效率为不同代际的企业宣称值，口径需按代际区分</li>
+<li>P0–P4 电机位置分类：行业通用的动力链位置编号口径</li>
+<li>ECMS、CD/CS、DP 在混动能量管理中的定义：公开学术与工程资料的通行的教学化简</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>构型分类、机构描述与热效率量级来自公开资料；实验台为教学化简模型，参数与油耗为量级估算，未独立复核。本页为教学梳理，不构成选购或投资建议。</div></div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NAMES={ths:'功率分流 THS',dmi:'串并联 DM-i',dht:'多挡 DHT',erev:'增程串联',p2:'P2 并联'};
+var EFF={eng:0.40,gen:0.94,inv:0.97,mot:0.93,gear:0.97,LHV:8.9};
+EFF.electric=EFF.gen*EFF.inv*EFF.mot*EFF.gear;
+EFF.mech=EFF.gear;
+var cfg='ths',spd=60,pw=12,soc=60;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function decide(){
+  var ev=(soc>=35 && pw<=8 && spd<=40);
+  var mech=0,mode='';
+  if(ev){mode='EV 纯电';}
+  else if(cfg==='ths'){mech=clamp(0.12+spd/140*0.55,0.12,0.67);mode='功率分流 · 双路';}
+  else if(cfg==='dmi'){if(spd>=70){mech=0.85;mode='并联 · 发动机直驱';}else{mech=0;mode='串联 · 发电驱动';}}
+  else if(cfg==='dht'){if(spd>=50){mech=clamp(0.70+spd/180,0.70,0.92);mode='并联 · 高速直驱挡';}else{mech=0;mode='串联 · 发电驱动';}}
+  else if(cfg==='erev'){mech=0;mode='串联 · 增程发电';}
+  else if(cfg==='p2'){mech=0.88;mode='并联 · 电机助推';}
+  return {ev:ev,mech:mech,mode:mode};
+}
+function calc(){
+  var st=decide(),m=st.mech;
+  var assist=(soc-50)/50*0.25;
+  var batt=pw*assist/(EFF.inv*EFF.mot*EFF.gear);
+  var wheelFromFuel=pw*(1-assist);
+  var eng=0,gen=0,mot=0,fuel=0;
+  if(st.ev){
+    mot=pw/(EFF.inv*EFF.mot*EFF.gear);
+    batt=mot;
+    eng=0;gen=0;fuel=0;
+  }else{
+    eng=wheelFromFuel*m/EFF.mech+wheelFromFuel*(1-m)/EFF.electric;
+    if(m<0.99){gen=wheelFromFuel*(1-m)/(EFF.gen*EFF.inv);}
+    mot=wheelFromFuel/(EFF.inv*EFF.mot*EFF.gear);
+    fuel=(eng/EFF.eng)/EFF.LHV*100/Math.max(spd,1);
+  }
+  var l100=fuel>0?fuel:0;
+  $('spdVal').textContent=spd+' km/h';$('pwVal').textContent=pw+' kW';$('socVal').textContent=soc+'%';
+  $('oMode').textContent=st.mode;
+  $('oEng').innerHTML=eng.toFixed(1)+'<small>kW</small>';
+  $('oGen').innerHTML=gen.toFixed(1)+'<small>kW</small>';
+  $('oMot').innerHTML=mot.toFixed(1)+'<small>kW</small>';
+  $('oMech').innerHTML=Math.round(m*100)+'<small>%</small>';
+  $('oBatt').innerHTML=(batt>=0?'+':'−')+Math.abs(batt).toFixed(1)+'<small>kW</small>';
+  $('oFuel').innerHTML=l100.toFixed(1)+'<small>L/100km</small>';
+  draw(st,eng,gen,mot,batt,m,l100);
+  var path=m>0.6?'机械直驱为主':(m>0.05?'机械＋电力双路':'全电力路径');
+  var socText=assist>0?'SOC 高于 50%，策略给出电助力':(assist<0?'SOC 低于 50%，发动机回收充电':'SOC 中性，不做额外助力');
+  $('labFind').innerHTML='<b>读这组数：</b>当前为 <b>'+NAMES[cfg]+'</b>，'+spd+' km/h、轮上需求 '+pw+' kW，系统判定 <b>'+st.mode+'</b>，能量走 <b>'+path+'</b>。机械路径占比约 <b>'+Math.round(m*100)+'%</b>，发动机轴功率 '+eng.toFixed(1)+' kW，发电机 '+gen.toFixed(1)+' kW，驱动电机 '+mot.toFixed(1)+' kW。'+socText+'。等效油耗估算 <b>'+l100.toFixed(1)+' L/100km</b>——注意这是构型比较用的量级值，实车受发动机万有特性、标定与温度影响很大。';
+}
+function draw(st,eng,gen,mot,batt,m,l100){
+  var W=620,H=250;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="能量流示意：'+NAMES[cfg]+'，'+st.mode+'，机械路径 '+Math.round(m*100)+'%">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fafbf6"/>';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">ENERGY FLOW · '+NAMES[cfg]+'</text>';
+  function node(x,y,w,label,color,bg){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="40" rx="8" fill="'+bg+'" stroke="'+color+'"/>';s+='<text x="'+(x+w/2)+'" y="'+(y+25)+'" font-size="12" fill="'+color+'" text-anchor="middle">'+label+'</text>';}
+  function link(x1,y1,x2,y2,val,color,dash){
+    var w=Math.max(2,Math.min(11,val*0.4));
+    s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w.toFixed(1)+'"'+(dash?' stroke-dasharray="5 4"':'')+' opacity="0.85"/>';
+  }
+  node(30,60,110,'发动机','#854f0b','#faeeda');
+  node(30,150,110,'电池','#185fa5','#e6f1fb');
+  node(255,60,110,'发电机','#854f0b','#faeeda');
+  node(255,150,110,'驱动电机','#007d7b','#e1f5ee');
+  node(490,105,110,'车轮','#007d7b','#e1f5ee');
+  if(!st.ev){
+    link(140,80,255,80,eng*m,'#854f0b');
+    if(gen>0.5){link(140,80,255,80,0,'#854f0b');link(310,100,310,150,gen,'#854f0b',true);}
+    if(m>0.4){link(365,80,490,110,eng*m,'#854f0b');}
+  }
+  link(140,170,255,170,Math.abs(batt),'#185fa5',true);
+  link(365,170,490,120,mot,'#007d7b');
+  s+='<text x="14" y="215" font-size="10.5" fill="#854f0b">■ 机械路径 '+Math.round(m*100)+'%</text>';
+  s+='<text x="150" y="215" font-size="10.5" fill="#185fa5">■ 电力路径 '+(100-Math.round(m*100))+'%</text>';
+  s+='<text x="300" y="215" font-size="10.5" fill="#88938a">虚线为电气连接，粗细代表功率</text>';
+  s+='<text x="14" y="238" font-size="10.5" fill="#647770">'+(st.ev?'发动机停机，全部动力由电池经电机输出':'发动机 '+eng.toFixed(1)+' kW · 等效油耗 '+l100.toFixed(1)+' L/100km（教学估算）')+'</text>';
+  s+='</svg>';
+  $('flowSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));calc();
+  });}
+}
+bindSeg('cfgSeg','data-cfg',function(v){cfg=v;});
+['rngSpd','rngPw','rngSoc'].forEach(function(id){$(id).addEventListener('input',function(){
+  spd=+$('rngSpd').value;pw=+$('rngPw').value;soc=+$('rngSoc').value;calc();
+});});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  $('rngSpd').value=this.getAttribute('data-spd');$('rngPw').value=this.getAttribute('data-pw');
+  for(var j=0;j<qs.length;j++)qs[j].classList.remove('on');
+  this.classList.add('on');spd=+$('rngSpd').value;pw=+$('rngPw').value;calc();
+});}
+calc();
+})();
+</script>
+</body></html>

@@ -1,0 +1,308 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>车身结构与被动安全 · 从白车身到碰撞传力 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/body-structure/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#bod">白车身</a><a href="#path">承载路径</a><a href="#mat">材料工艺</a><a href="#cast">一体压铸</a><a href="#crash">碰撞安全</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">整车技术 · 车身与被动安全专题</div>
+<h1>车身不是"铁皮壳子"：<em>它是整车最大的那个承力构件</em></h1>
+<p class="sub">整车技术分类里，E/E、底盘、智驾、座舱四页讲的是电子与控制，缺的是机械整车的那一半——车身。本页从白车身讲起：先分清车身、白车身、覆盖件与承载式结构，再看载荷怎么从悬架传进地板和 A/B 柱；对比高强钢、铝合金与一体压铸三条材料工艺路线，讲清"减少零件数"与"保证碰撞传力"之间的张力；最后落到被动安全——碰撞能量怎么被设计好的路径吃掉、乘员舱为什么必须完整。实验台把工艺方案与碰撞工况拨到任意组合，看零件数、重量、刚度与成本的取舍。</p>
+<div class="tags"><span>VEHICLE · 整车技术</span><span>数据口径截至 2026-12-03</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 车身、白车身、覆盖件不是一回事</h2><span class="hint">先把"哪一层在受力"说清楚</span></div>
+<p class="lead">说"这车车身硬不硬"，其实混着好几层意思：外面看得见的覆盖件、里面承力的白车身、以及是否把车架和外壳做成一体。它们承担的功能完全不同。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>车身<span class="en">Body</span></h3><p>整车外部形体与内部空间的总体，含覆盖件、内饰、玻璃。是消费者看到的整体，不一定是承力主体。</p><div class="k"><b>范围：</b>最大的那个词</div></div>
+<div class="card"><span class="no">02</span><h3>白车身<span class="en">BIW · Body in White</span></h3><p>焊装完成、未涂装的金属结构本体：地板、侧围、A/B/C 柱、前后纵梁、顶盖。整车的承力骨架，车身刚度与安全都看它。</p><div class="k"><b>关键词：</b>承力主体、焊装总成</div></div>
+<div class="card"><span class="no">03</span><h3>覆盖件<span class="en">Closure / Panel</span></h3><p>车门、机盖、翼子板等外板。主要管造型、风阻与密封，多数不参与主要承载。换覆盖件不等于换白车身。</p><div class="k"><b>关键词：</b>造型与密封，不主承力</div></div>
+<div class="card"><span class="no">04</span><h3>承载式<span class="en">Unibody</span></h3><p>车架与车身合一，由白车身整体承载。对照非承载式（body-on-frame，有独立车架）。现代乘用车绝大多数是承载式。</p><div class="k"><b>关键词：</b>壳体承力、无独立车架</div></div>
+</div>
+<div class="note warn"><b>常见误解：</b>"钢板越厚越安全"是错的。被动安全靠的是<b>该硬的地方硬（乘员舱）、该软的地方按设计溃缩（前后吸能区）</b>，以及连接工艺与传力路径的连续性。厚度只是其中一个变量。</div>
+</section>
+
+<section class="sec" id="bod">
+<div class="sec-h"><span class="no">01</span><h2>白车身由什么组成</h2><span class="hint">把承力骨架拆成几大总成</span></div>
+<p class="lead">白车身通常按"下车体＋上车体＋开闭件"来组织。理解各总成的分工，才知道碰撞力会走哪条路、一体压铸究竟替换了哪一部分。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>总成</th><th>主要部件</th><th>承担什么</th><th>典型工艺</th></tr></thead>
+<tbody>
+<tr><td>下车体</td><td>前纵梁、中央通道、地板、后纵梁、门槛</td><td>主要承载与碰撞吸能，连接前后悬架</td><td>冲压焊接、热成型、一体压铸</td></tr>
+<tr><td>上车体</td><td>A/B/C 柱、顶盖横梁、侧围外板</td><td>乘员舱完整性、翻滚保护、侧向刚度</td><td>冲压、激光焊、热成型</td></tr>
+<tr><td>前后结构</td><td>前围板、塔顶、后围、减震器座</td><td>安装动力与悬架，传递碰撞载荷</td><td>冲压、压铸、铆接</td></tr>
+<tr><td>开闭件</td><td>车门、机盖、尾门</td><td>密封与造型，侧门含防撞梁</td><td>冲压、铝制、胶接</td></tr>
+<tr class="trend"><td>集成趋势</td><td>从数百个冲压件→少量大型压铸件</td><td>减零件、减焊点、减工装</td><td>大型一体化压铸</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="path">
+<div class="sec-h"><span class="no">02</span><h2>承载路径 · 力从悬架走到地板</h2><span class="hint">看懂传力，才看懂刚度与安全</span></div>
+<p class="lead">车身刚度不是"材料硬"的同义词，而是载荷有没有连续的路径可走。悬架传来的力要经减震器塔顶、纵梁、门槛、地板传到另一侧；碰撞力则要经吸能区、纵梁、A 柱与门槛分散。路径断了，材料再强也白搭。</p>
+<div class="flow">
+<svg viewBox="0 0 900 300" role="img" aria-label="白车身俯视承载路径示意：前纵梁、门槛、A柱、B柱、地板横梁、后纵梁构成闭合传力路径">
+<rect width="900" height="300" fill="#fafbf6"/>
+<text x="16" y="24" font-size="11" fill="#88938a" letter-spacing="1">LOAD PATH · 白车身俯视</text>
+<path d="M150 90 L330 90 L410 118 L610 118 L690 90 L820 90" fill="none" stroke="#854f0b" stroke-width="7" stroke-linejoin="round"/>
+<path d="M150 210 L330 210 L410 182 L610 182 L690 210 L820 210" fill="none" stroke="#854f0b" stroke-width="7" stroke-linejoin="round"/>
+<path d="M330 90 L330 210 M610 118 L610 182 M410 118 L410 182" fill="none" stroke="#185fa5" stroke-width="5"/>
+<path d="M410 118 L610 182 M610 118 L410 182" fill="none" stroke="#185fa5" stroke-width="2" stroke-dasharray="5 4" opacity="0.6"/>
+<rect x="392" y="132" width="116" height="36" rx="6" fill="#e1f5ee" stroke="#007d7b"/>
+<text x="450" y="155" font-size="11" fill="#007d7b" text-anchor="middle">乘员舱 · 需保持完整</text>
+<g font-size="10.5" fill="#647770">
+<text x="150" y="78" text-anchor="middle">前纵梁</text><text x="820" y="78" text-anchor="middle">后纵梁</text>
+<text x="330" y="238" text-anchor="middle">A 柱 / 门槛</text><text x="610" y="238" text-anchor="middle">B 柱 / 门槛</text>
+<text x="450" y="285" text-anchor="middle">蓝色为横梁与交叉传力，形成闭合回路</text>
+</g>
+</svg>
+<div class="cap">传力路径闭合，刚度才高；碰撞时这几条路要"按设计变形"而不是乱折</div>
+</div>
+<div class="duo">
+<div class="panel"><h3>静态刚度：抗扭是基础指标</h3><p>车身抗扭刚度（N·m/°）影响操控响应、异响与密封。路径越闭合、接头越连续，刚度越高。<b>一体压铸的价值之一</b>就是用一整块铸件替代几十个零件与焊点，让传力路径天然连续。</p></div>
+<div class="panel"><h3>动态传力：该硬硬、该软软</h3><p>乘员舱（A/B 柱、门槛、地板中通道）必须保形，前后纵梁与吸能盒则要按预设方式溃缩吸收动能。<b>设计目标不是"车身不变形"，而是"变形发生在正确的位置"</b>。</p></div>
+</div>
+</section>
+
+<section class="sec" id="mat">
+<div class="sec-h"><span class="no">03</span><h2>材料与连接工艺</h2><span class="hint">选材料就是选工艺与成本结构</span></div>
+<p class="lead">高强钢、热成型钢、铝合金各有强项，但材料不能单独决定安全——不同材料之间怎么连，往往比材料本身更棘手。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>高强钢 / 热成型钢<span class="en">AHSS / PHS</span></h3><p>热成型钢强度可达 1500 MPa 量级，用于 A/B 柱、门槛等必须保形的位置。成本相对可控，是乘员舱骨架主力。</p><div class="k"><b>用在：</b>该硬的地方</div></div>
+<div class="card"><span class="no">02</span><h3>铝合金<span class="en">Aluminium</span></h3><p>密度约为钢的 1/3，减重效果好，用于覆盖件、部分结构件与铸件。弹性模量仍约为钢的 1/3，要做到同等刚度需更大截面。</p><div class="k"><b>用在：</b>轻量化与集成铸件</div></div>
+<div class="card"><span class="no">03</span><h3>连接：点焊与激光焊<span class="en">Spot / Laser</span></h3><p>点焊是钢车身主力工艺，激光焊可连续连接、提升刚度与密封。焊点数量与间距直接影响传力连续性。</p><div class="k"><b>关键：</b>焊点密度与可达性</div></div>
+<div class="card"><span class="no">04</span><h3>异种材料连接<span class="en">SPR / 结构胶</span></h3><p>钢铝不能直接熔焊，需自冲铆接、无钉铆接或结构胶等工艺。工艺更复杂，也是多材料车身的成本来源。</p><div class="k"><b>难点：</b>电偶腐蚀＋工艺成本</div></div>
+</div>
+</section>
+
+<section class="sec" id="cast">
+<div class="sec-h"><span class="no">04</span><h2>一体压铸 · 从零件数看制造范式</h2><span class="hint">特斯拉把"焊装"改成了"铸造"</span></div>
+<p class="lead">传统白车身由数百个冲压件经数千个焊点拼成。一体压铸用一台大型压铸机把原本几十个零件与焊点合并成一个大型铝铸件——这是制造范式的改变，不只是减重。</p>
+<div class="duo">
+<div class="panel"><h3>收益：减零件、减工装、减尺寸链</h3><p>零件数下降意味着焊点、夹具、工序与尺寸误差链一起减少，生产节拍与工厂占地都能压缩。特斯拉后地板与前后总成的公开数据曾给出零件数与焊点数量级的大幅下降。</p><div class="fml">传统后地板：约 70 个零件 → 一体压铸：1 个铸件<br>对应焊点大幅减少，尺寸链随之缩短</div></div>
+<div class="panel"><h3>代价：设备、良率与维修性</h3><p>大型压铸机投资巨大，模具与工艺窗口要求高；一个铸件出问题可能整件报废。<b>维修性是争议焦点</b>：过去换一段纵梁，现在可能要换整个大铸件。材料与回收路径也要重新建立。</p><div class="fml">高集成度 ⇄ 可维修性<br>需要重新设计碰撞后的更换策略</div></div>
+</div>
+<div class="note"><b>与车企页的接缝：</b>特斯拉的压铸与 unboxed 制造范式在<a href="/tesla-architecture/">特斯拉架构页</a>有整车视角的讲法；本页只讲"一体压铸作为车身工艺"的通用工程逻辑。吉利下一代方向中的相关条目见<a href="/geely-architecture/">吉利页</a>。</div>
+</section>
+
+<section class="sec" id="crash">
+<div class="sec-h"><span class="no">05</span><h2>被动安全 · 碰撞能量去哪了</h2><span class="hint">吸能区、乘员舱与约束系统</span></div>
+<p class="lead">被动安全的目标不是"车不受伤"，而是"人不受伤"。碰撞动能必须被可控地消耗掉，同时乘员舱保持足够空间，让安全带与安全气囊有机会工作。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>吸能区<span class="en">Crumple Zone</span></h3><p>前后纵梁与吸能盒按设计溃缩，把动能转化为塑性变形能。溃缩要"可预测"，不能折向乘员舱。</p><div class="k"><b>目标：</b>可控变形吸能</div></div>
+<div class="card"><span class="no">02</span><h3>乘员舱完整<span class="en">Safety Cell</span></h3><p>A/B 柱、门槛、地板组成高强度笼形结构，控制侵入量与加速度峰值。小偏置碰撞尤其考验 A 柱与门槛强度。</p><div class="k"><b>目标：</b>保形、控侵入</div></div>
+<div class="card"><span class="no">03</span><h3>传力路径<span class="en">Load Path</span></h3><p>碰撞力要分散到多条路径：纵梁、门槛、地板横梁、A/B 柱。路径越对称、越连续，局部侵入越小。</p><div class="k"><b>目标：</b>分散而非集中</div></div>
+<div class="card"><span class="no">04</span><h3>约束系统<span class="en">Restraint</span></h3><p>安全带、气囊、座椅与车身结构协同。车身的减速度曲线决定约束系统能否在正确时刻介入。</p><div class="k"><b>目标：</b>与车身时序匹配</div></div>
+</div>
+<div class="note"><b>口径提醒：</b>碰撞星级与"车皮厚度"没有直接关系。评价看的是乘员舱侵入量、假人伤害指标与约束系统配合，这些由结构设计与传力路径决定。公开的五星评价来自不同机构与规程，横向比较要对齐测试标准。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 工艺方案 × 碰撞工况实验台</h2><span class="hint">在零件数、重量、刚度与成本之间拨动</span></div>
+<p class="lead">选白车身工艺方案、设碰撞工况，实验台按教学模型估算零件数量级、白车身重量、抗扭刚度与成本指数，并给出传力路径评价。<b>这是趋势比较用的简化模型，不是工程计算或实车数据</b>：数字为量级示意，不能用于选型或安全判断。</p>
+<div class="lab">
+<div class="lab-h"><h3>车身方案取舍台</h3><span class="bd">工艺 / 碰撞偏置 / 车速 三维联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>白车身方案</label><div class="seg" id="cfgSeg">
+<button class="on" data-cfg="steel">钢制冲压焊接</button><button data-cfg="mix">钢铝混合</button><button data-cfg="alu">铝合金车身</button><button data-cfg="cast">一体压铸＋铝</button>
+</div></div>
+<div class="grp"><label>碰撞偏置 <span class="rv" id="offVal">正面 40%</span></label><input type="range" id="rngOff" min="0" max="100" step="10" value="40"></div>
+<div class="grp"><label>碰撞车速 <span class="rv" id="spdVal">56 km/h</span></label><input type="range" id="rngSpd" min="20" max="90" step="2" value="56"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-off="0" data-spd="56">正面全宽</button><button data-off="40" data-spd="56">40% 偏置</button><button data-off="25" data-spd="56">25% 小偏置</button><button data-off="100" data-spd="50">侧面</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="flowSvg"></div><div class="cap">结构示意：粗线为主要传力路径，红色为高应变吸能区</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">零件数量级</span><span class="mv" id="oParts">—<small>件</small></span></div>
+<div class="metric"><span class="mn">白车身重量</span><span class="mv" id="oMass">—<small>kg</small></span></div>
+<div class="metric hi"><span class="mn">抗扭刚度</span><span class="mv" id="oStiff">—<small>N·m/°</small></span></div>
+<div class="metric"><span class="mn">成本指数</span><span class="mv" id="oCost">—<small>基准=100</small></span></div>
+<div class="metric"><span class="mn">传力路径评价</span><span class="mv" id="oPath" style="font-size:13px">—</span></div>
+<div class="metric lo"><span class="mn">乘员舱风险</span><span class="mv" id="oRisk" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学量级）：钢制车身约 300 件 / 350 kg / 刚度 20000 N·m/° / 成本 100；钢铝混合 240 件 / 300 kg / 22000 / 118；铝车身 180 件 / 250 kg / 19500 / 145；压铸方案 90 件 / 265 kg / 25500 / 132。偏置越小、车速越高，乘员舱风险越高。<b>数字为示意量级，未独立复核，与具体车型无关，不构成选购或投资建议。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>底盘页：</b>悬架、转向、制动与整车运动控制，归<a href="/chassis-architecture/">智能底盘页</a>。本页只讲悬架载荷如何进入车身，不展开底盘机构。</p>
+<p><b>材料页：</b>钢的热处理、组织与性能，归<a href="/steel-lab/">钢的热处理实验室</a>； plastic 包装不在本页范围。</p>
+<p><b>车企架构页：</b>特斯拉一体压铸与 unboxed、吉利下一代车身方向等具体落地，归各自车企页。本页只讲通用工程逻辑。</p>
+<p><b>风阻与 NVH：</b>车身外形对风阻、模态对 NVH 的影响尚未独立成页，本页只做定性提及，不展开计算。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>白车身总成划分与承载路径：汽车车身构造通用教材口径</li>
+<li>热成型钢强度量级、铝合金密度与弹性模量：公开材料资料</li>
+<li>一体压铸零件数与焊点下降：特斯拉公开技术资料与行业报道</li>
+<li>碰撞传力路径与乘员舱完整度：公开碰撞安全工程资料，评价规程因机构而异</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台参数与结果为教学化简量级，未独立复核，与具体车型无关。本页为教学梳理，不构成选购或投资建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var NAMES={steel:'钢制冲压焊接',mix:'钢铝混合',alu:'铝合金车身',cast:'一体压铸＋铝'};
+var DATA={steel:{parts:300,mass:350,stiff:20000,cost:100},mix:{parts:240,mass:300,stiff:22000,cost:118},alu:{parts:180,mass:250,stiff:19500,cost:145},cast:{parts:90,mass:265,stiff:25500,cost:132}};
+var cfg='steel',off=40,spd=56;
+function risk(){
+  var base=(spd-40)*1.1;
+  var offPenalty=off<=25?18:(off<=45?9:(off<=80?3:5));
+  var cfgFactor=cfg==='steel'?1:(cfg==='mix'?0.92:(cfg==='alu'?1.05:0.88));
+  return Math.max(0,Math.round((base+offPenalty)*cfgFactor));
+}
+function calc(){
+  var d=DATA[cfg],r=risk();
+  $('offVal').textContent=(off===0?'正面全宽':(off===100?'侧面':off+'% 偏置'));
+  $('spdVal').textContent=spd+' km/h';
+  $('oParts').innerHTML=d.parts+'<small>件</small>';
+  $('oMass').innerHTML=d.mass+'<small>kg</small>';
+  $('oStiff').innerHTML=d.stiff.toLocaleString('zh-CN')+'<small>N·m/°</small>';
+  $('oCost').innerHTML=d.cost+'<small>基准=100</small>';
+  $('oPath').textContent=cfg==='cast'?'连续性好':(cfg==='mix'?'多路径':'常规');
+  $('oRisk').textContent=r<20?'低':(r<35?'中':'高');
+  draw(r);
+  var offTxt=off<=25?'小偏置碰撞：碰撞力集中在单侧，A 柱与门槛承压最大':(off<=45?'40% 偏置：主纵梁参与的传力路径变少，考验门槛与地板横梁':(off===100?'侧面碰撞：主要靠 B 柱、门槛与地板横梁':(off===0?'正面全宽：两条纵梁都参与吸能，路径最对称':'偏置工况')));
+  $('labFind').innerHTML='<b>读这组数：</b><b>'+NAMES[cfg]+'</b> 方案在量级上约 <b>'+d.parts+' 个零件</b>、白车身 <b>'+d.mass+' kg</b>、抗扭刚度 '+d.stiff.toLocaleString('zh-CN')+' N·m/°、成本指数 '+d.cost+'（钢制=100）。当前 '+offTxt+'；车速 '+spd+' km/h 下乘员舱风险估算为 <b>'+(r<20?'低':(r<35?'中':'高'))+'</b>。压铸方案零件少、刚度高，但可维修性与设备投入是另一本账；铝车身轻但材料成本高。<b>数字为教学量级，与具体车型无关。</b>';
+}
+function draw(r){
+  var W=620,H=250;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="车身传力示意：'+NAMES[cfg]+'，碰撞车速 '+spd+' 公里每小时，乘员舱风险 '+(r<20?'低':(r<35?'中':'高'))+'">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fafbf6"/>';
+  s+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">BODY STRUCTURE · '+NAMES[cfg]+'</text>';
+  s+='<path d="M60 78 L190 78 L250 104 L430 104 L490 78 L560 78" fill="none" stroke="#854f0b" stroke-width="8" stroke-linejoin="round"/>';
+  s+='<path d="M60 178 L190 178 L250 152 L430 152 L490 178 L560 178" fill="none" stroke="#854f0b" stroke-width="8" stroke-linejoin="round"/>';
+  s+='<path d="M190 78 L190 178 M430 104 L430 152 M250 104 L250 152" fill="none" stroke="#185fa5" stroke-width="6"/>';
+  s+='<rect x="262" y="116" width="156" height="24" rx="5" fill="'+(r<20?'#e1f5ee':(r<35?'#faeeda':'#faece7'))+'" stroke="'+(r<20?'#007d7b':(r<35?'#854f0b':'#993c1d'))+'"/>';
+  s+='<text x="340" y="132" font-size="10.5" fill="'+(r<20?'#007d7b':(r<35?'#854f0b':'#993c1d'))+'" text-anchor="middle">乘员舱 · 风险 '+(r<20?'低':(r<35?'中':'高'))+'</text>';
+  s+='<rect x="30" y="78" width="26" height="100" rx="4" fill="#993c1d" opacity="0.75"/>';
+  s+='<text x="43" y="200" font-size="10" fill="#993c1d" text-anchor="middle">吸能区</text>';
+  s+='<text x="14" y="226" font-size="10.5" fill="#647770">碰撞车速 '+spd+' km/h · '+(off===0?'正面全宽':(off===100?'侧面':off+'% 偏置'))+'</text>';
+  s+='<text x="14" y="244" font-size="10.5" fill="#88938a">粗棕线为主传力路径，蓝线为横梁；红块为按设计溃缩的吸能区</text>';
+  s+='</svg>';
+  $('flowSvg').innerHTML=s;
+}
+function bindSeg(id,attr,fn){
+  var bs=document.querySelectorAll('#'+id+' button');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+    this.classList.add('on');fn(this.getAttribute(attr));calc();
+  });}
+}
+bindSeg('cfgSeg','data-cfg',function(v){cfg=v;});
+['rngOff','rngSpd'].forEach(function(id){$(id).addEventListener('input',function(){
+  off=+$('rngOff').value;spd=+$('rngSpd').value;calc();
+});});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  $('rngOff').value=this.getAttribute('data-off');$('rngSpd').value=this.getAttribute('data-spd');
+  for(var j=0;j<qs.length;j++)qs[j].classList.remove('on');
+  this.classList.add('on');off=+$('rngOff').value;spd=+$('rngSpd').value;calc();
+});}
+calc();
+})();
+</script>
+</body></html>

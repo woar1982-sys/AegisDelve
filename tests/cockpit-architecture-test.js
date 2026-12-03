@@ -80,18 +80,18 @@ ok(!!d.querySelector('#iface .note.warn'),'来源章有分歧说明');
 
 console.log('== 首页挂载 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f=all] i').textContent==='46','全部目录计数 46，实际 '+hd.querySelector('[data-f=all] i').textContent);
-ok(hd.querySelector('[data-f=veh] i').textContent==='04','整车技术 chip 计数 04');
-ok(hd.querySelector('#cat-veh .num').textContent.trim()==='04 ENTRY','整车技术分类带 04 ENTRY');
+ok(hd.querySelector('[data-f=all] i').textContent==='49','全部目录计数 49，实际 '+hd.querySelector('[data-f=all] i').textContent);
+ok(hd.querySelector('[data-f=veh] i').textContent==='05','整车技术 chip 计数 05');
+ok(hd.querySelector('#cat-veh .num').textContent.trim()==='05 ENTRY','整车技术分类带 05 ENTRY');
 const a=hd.querySelector('a.work[href="/cockpit-architecture/"]');
 ok(!!a,'首页存在座舱卡片入口');
 ok(a&&a.getAttribute('data-w')==='w46','座舱卡片编号 w46');
 ok(a&&a.getAttribute('data-cat')==='veh','座舱卡片归属整车技术分类');
 ok(a&&a.querySelectorAll('[data-edit^="w46."]').length===6,'座舱卡片 6 个可编辑字段齐备');
 const vehCards=Array.from(hd.querySelectorAll('#cat-veh + .grid3 .work')).map(x=>x.getAttribute('data-w'));
-ok(vehCards.join(',')==='w43,w44,w45,w46','整车技术顺序 w43→w44→w45→w46，实际 '+vehCards.join(','));
+ok(vehCards.join(',')==='w43,w44,w45,w46,w47','整车技术顺序 w43→w47，实际 '+vehCards.join(','));
 const fuelCards=Array.from(hd.querySelectorAll('#cat-fuel + .grid3 .work')).map(x=>x.getAttribute('data-w'));
-ok(fuelCards.join(',')==='w40,w41,w42,w10,w11,w13,w14','动力系统顺序不变（内燃机两页垫底），实际 '+fuelCards.join(','));
+ok(fuelCards.join(',')==='w40,w41,w42,w10,w11,w13,w14,w48,w49','动力系统顺序（新页末尾），实际 '+fuelCards.join(','));
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

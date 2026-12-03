@@ -90,7 +90,6 @@
   .card.soon{opacity:.62}
   .about{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 28px;font-size:14px;color:var(--muted)}
   .about strong{color:var(--ink);font-weight:500}
-  .channels{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
   .btn{
     display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--teal);
     border:1px solid #9fd4d3;border-radius:8px;padding:9px 18px;text-decoration:none;
@@ -98,6 +97,46 @@
   }
   .btn:hover{background:var(--tealbg);border-color:var(--teal)}
   .btn.disabled{color:var(--dim);border-color:var(--line);cursor:default;background:transparent}
+  button.btn{cursor:pointer;font-family:inherit}
+
+  /* ===== 访客留言墙 ===== */
+  .gbook{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+  .gbook-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .gbook-hd b{font-size:14px;font-weight:500;color:var(--ink)}
+  .gbook-hd span{font-size:12px;color:var(--dim)}
+  .gbook-hd .gb-badge{display:none;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;background:#c0392b;color:#fff;font-size:11px;font-weight:600;text-align:center;font-family:Arial,Helvetica,sans-serif}
+  .gb-form{display:flex;flex-direction:column;gap:10px}
+  .gb-row{display:flex;gap:10px;flex-wrap:wrap}
+  .gb-form input,.gb-form textarea{
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:9px 12px;width:100%;transition:border-color .15s;
+  }
+  .gb-form input:focus,.gb-form textarea:focus{outline:none;border-color:var(--teal)}
+  .gb-form input{width:180px}
+  .gb-form textarea{min-height:88px;resize:vertical}
+  .gb-form .gb-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .gb-form .gb-tip{font-size:12px;color:var(--dim)}
+  .gb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .gb-msg{font-size:12.5px;min-height:18px}
+  .gb-msg.ok{color:var(--teal)}
+  .gb-msg.err{color:#b4483b}
+  .gb-list{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+  .gb-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .gb-item .gb-meta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:5px}
+  .gb-item .gb-nick{font-size:13.5px;font-weight:500;color:var(--teal)}
+  .gb-item .gb-time{font-size:11.5px;color:var(--dim)}
+  .gb-item .gb-page{font-size:11.5px;color:var(--dim)}
+  .gb-item p{font-size:13.5px;color:var(--muted);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+  .gb-empty{font-size:13px;color:var(--dim);padding:8px 0}
+  .gb-review{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
+  .gb-review h4{font-size:13px;color:var(--ink);margin-bottom:10px}
+  .gb-review .gb-item{border-left:3px solid #c9a227}
+  .gb-review .gb-btns{display:flex;gap:8px;margin-top:8px}
+  .gb-review .gb-btns button{font-size:12px;padding:4px 12px}
+  .gb-review .gb-btns .no{border-color:#d9b3ae;color:#b4483b}
+  .gb-review .gb-btns .no:hover{background:#fdf1ef;border-color:#b4483b}
+  @media(max-width:640px){.gb-form input{width:100%}}
 
   footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 0 34px;font-size:12.5px;color:var(--dim)}
   footer .frow{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center}
@@ -313,11 +352,11 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>46</i></span>
+<span class="chip on" data-f="all">全部目录 <i>49</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">新能源汽车 <i>07</i></span>
-<span class="chip" data-f="veh">整车技术 <i>04</i></span>
-<span class="chip" data-f="fuel">动力系统 <i>07</i></span>
+<span class="chip" data-f="veh">整车技术 <i>05</i></span>
+<span class="chip" data-f="fuel">动力系统 <i>09</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
 <span class="chip" data-f="mat">材料 <i>02</i></span>
@@ -576,7 +615,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">04 ENTRY</span></div>
+        <div class="cat-band" id="cat-veh"><span class="no">03</span><span class="zh">整车技术</span><span class="en">VEHICLE TECHNOLOGY</span><span class="num">05 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="veh" href="/vehicle-tech-overview/" data-w="w43">
         <div class="work-cover" style="background:#f0f7f4">
@@ -696,8 +735,31 @@
           <div class="work-foot"><span class="seed" data-edit="w46.seed">源于 · "大模型再聪明，凭什么它能动车窗"的那次追问</span><span class="go">进入座舱页 →</span></div>
         </div>
       </a>
+          <a class="work" data-cat="veh" href="/body-structure/" data-w="w47">
+        <div class="work-cover" style="background:#faf7ed">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="白车身俯视承载路径示意：纵梁、A柱、门槛与地板横梁构成闭合传力回路">
+            <rect width="300" height="220" fill="#faf7ed"/>
+            <text x="16" y="24" font-size="9.5" fill="#854f0b" letter-spacing="1">BIW · LOAD PATH</text>
+            <path d="M42 66 L106 66 L128 88 L206 88 L228 66 L268 66" fill="none" stroke="#854f0b" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M42 154 L106 154 L128 132 L206 132 L228 154 L268 154" fill="none" stroke="#854f0b" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M106 66 L106 154 M206 88 L206 132 M128 88 L128 132" fill="none" stroke="#185fa5" stroke-width="4.5"/>
+            <rect x="140" y="98" width="56" height="24" rx="5" fill="#e1f5ee" stroke="#007d7b"/>
+            <text x="168" y="114" font-size="8" fill="#007d7b" text-anchor="middle">乘员舱</text>
+            <rect x="26" y="66" width="12" height="88" rx="3" fill="#993c1d" opacity="0.75"/>
+            <text x="150" y="196" font-size="10" fill="#854f0b" text-anchor="middle">硬在乘员舱 · 软在吸能区</text>
+          </svg>
+          <span class="cat" data-edit="w47.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">整车技术 · 车身结构</span>
         </div>
-        <div class="cat-band" id="cat-fuel"><span class="no">04</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">07 ENTRY</span></div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w47.meta">No.47 · Body Structure</div>
+          <h3 data-edit="w47.title">车身结构与被动安全 · 整车最大的承力件</h3>
+          <p class="lead" data-edit="w47.lead">白车身、承载路径、材料与连接工艺、一体压铸、碰撞传力——把整车技术缺的机械那一半补上。</p>
+          <p class="story" data-edit="w47.story">先分清车身、白车身、覆盖件与承载式结构，再看载荷怎么从悬架经塔顶、纵梁、门槛传进地板。高强钢、铝合金、点焊、自冲铆接各管一段；一体压铸用少量大铸件换掉几百个冲压件与数千焊点，收益是零件数与尺寸链，代价是设备投入与可维修性。被动安全讲清吸能区按设计溃缩、乘员舱必须保形、传力路径要分散。实验台把工艺方案与碰撞偏置拨到任意组合，看零件数、重量、刚度与成本的取舍。</p>
+          <div class="work-foot"><span class="seed" data-edit="w47.seed">源于 · 整车技术缺了机械那一半</span><span class="go">进入车身页 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-fuel"><span class="no">04</span><span class="zh">动力系统</span><span class="en">POWERTRAIN</span><span class="num">09 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="fuel" href="/battery-tech/" data-w="w40">
         <div class="work-cover" style="background:#faf7ed">
@@ -933,6 +995,54 @@
           <p class="lead" data-edit="w14.lead">从毛坯到整机下线：四条机加线、两条分装线、环形主装配线与冷热试一屏全景，73 个工位逐个可点，看设备、看工艺、看质检。</p>
           <p class="story" data-edit="w14.story">做了解剖台之后我总在想：这台发动机从哪里来？缸孔的交叉网纹、连杆的涨断面、拧紧曲线的扭矩+转角——这些微米级与牛·米级的讲究，都发生在一条条产线上。这条 2.5D 全景是把我熟悉的机加与装配逻辑铺开在一张图上：点产线看流程，点工位看门道。</p>
           <div class="work-foot"><span class="seed" data-edit="w14.seed">源于 · 毛坯到整机</span><span class="go">进入实验室 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="fuel" href="/hybrid-coupling/" data-w="w48">
+        <div class="work-cover" style="background:#faf7ed">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="混动功率分流示意：发动机、行星排、发电机、驱动电机与车轮的双路能量流">
+            <rect width="300" height="220" fill="#faf7ed"/>
+            <text x="16" y="22" font-size="9" fill="#854f0b" letter-spacing="1">HYBRID · POWER SPLIT</text>
+            <circle cx="150" cy="96" r="34" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1.5"/>
+            <circle cx="150" cy="96" r="13" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+            <text x="150" y="100" font-size="7" fill="#854f0b" text-anchor="middle">MG1</text>
+            <g fill="#e6f1fb" stroke="#185fa5" stroke-width="1"><circle cx="150" cy="62" r="6"/><circle cx="180" cy="79" r="6"/><circle cx="180" cy="113" r="6"/><circle cx="150" cy="130" r="6"/><circle cx="120" cy="113" r="6"/><circle cx="120" cy="79" r="6"/></g>
+            <rect x="22" y="82" width="62" height="28" rx="6" fill="#faeeda" stroke="#854f0b"/><text x="53" y="100" font-size="9" fill="#854f0b" text-anchor="middle">发动机</text>
+            <line x1="84" y1="96" x2="116" y2="96" stroke="#854f0b" stroke-width="2"/>
+            <rect x="216" y="48" width="64" height="28" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="248" y="66" font-size="9" fill="#185fa5" text-anchor="middle">发电</text>
+            <rect x="216" y="120" width="64" height="28" rx="6" fill="#e1f5ee" stroke="#007d7b"/><text x="248" y="138" font-size="9" fill="#007d7b" text-anchor="middle">驱动</text>
+            <text x="150" y="188" font-size="9.5" fill="#854f0b" text-anchor="middle">机械直驱 ＋ 电力路径</text>
+          </svg>
+          <span class="cat" data-edit="w48.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">动力系统 · 混动耦合</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w48.meta">No.48 · Hybrid Coupling</div>
+          <h3 data-edit="w48.title">混动耦合与能量管理 · 功率怎么分、电往哪走</h3>
+          <p class="lead" data-edit="w48.lead">P0–P4 电机位置、功率分流/串并联/纯串联三大构型，把散在三家车企页的混动碎片串成一门课。</p>
+          <p class="story" data-edit="w48.story">先拆 HEV / PHEV / 增程 / 48V 四个词，再用电机位置与构型两根坐标轴给混动定位。THS 功率分流、DM-i 单挡串并联、吉利 3DHT 多挡直驱同台比较：差别不在省不省油，而在高速能不能绕开发电环节直驱车轮。行星排那一节讲透 Willis 方程与无级变速的物理来源，能量管理讲清 CD/CS 两段、ECMS 等效油耗与 SOC 规划。实验台把构型、车速、需求功率与 SOC 拨到任意组合，实时看能量流与油耗量级。</p>
+          <div class="work-foot"><span class="seed" data-edit="w48.seed">源于 · 混动内容散在三家车企页，缺一个总入口</span><span class="go">进入混动页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="fuel" href="/transmission/" data-w="w49">
+        <div class="work-cover" style="background:#eef3ee">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="传动链示意：发动机经变速机构、主减速差速器到车轮，总速比决定轮上扭矩">
+            <rect width="300" height="220" fill="#eef3ee"/>
+            <text x="16" y="22" font-size="9" fill="#5f5e5a" letter-spacing="1">TRANSMISSION · GEAR RATIO</text>
+            <rect x="18" y="70" width="66" height="40" rx="7" fill="#faeeda" stroke="#854f0b"/><text x="51" y="95" font-size="9" fill="#854f0b" text-anchor="middle">动力源</text>
+            <rect x="108" y="70" width="80" height="40" rx="7" fill="#e6f1fb" stroke="#185fa5"/><text x="148" y="88" font-size="9" fill="#185fa5" text-anchor="middle">变速机构</text><text x="148" y="101" font-size="7.5" fill="#185fa5" text-anchor="middle">i × η</text>
+            <rect x="212" y="70" width="70" height="40" rx="7" fill="#e1f5ee" stroke="#007d7b"/><text x="247" y="95" font-size="9" fill="#007d7b" text-anchor="middle">车轮</text>
+            <g stroke="#647770" stroke-width="2"><line x1="84" y1="90" x2="108" y2="90"/><line x1="188" y1="90" x2="212" y2="90"/></g>
+            <text x="150" y="148" font-size="10" fill="#5f5e5a" text-anchor="middle">n_wheel = n / i</text>
+            <text x="150" y="168" font-size="10" fill="#5f5e5a" text-anchor="middle">T_wheel = T × i × η</text>
+            <text x="150" y="198" font-size="9.5" fill="#5f5e5a" text-anchor="middle">补上动力链里唯一缺的那一环</text>
+          </svg>
+          <span class="cat" data-edit="w49.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">动力系统 · 传动</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w49.meta">No.49 · Transmission</div>
+          <h3 data-edit="w49.title">传动系统 · 从动力源到车轮的那一环</h3>
+          <p class="lead" data-edit="w49.lead">减速器、变速箱、传动系分不清？沿动力四级链看速比改变在哪，再对比燃油四条路线与电驱单挡。</p>
+          <p class="story" data-edit="w49.story">动力系统这条链上，电池、电机、电控、热管理都讲过了，唯独少了从动力源到车轮之间的那一段。本页把这段补上：先分清减速器、变速箱、传动系各指什么，再沿动力四级链看清速比在哪些位置改变；对比 MT/AT/DCT/CVT 四条燃油路线，回答"为什么电车单挡就够、什么时候又需要多挡"；差速器、分动器、电四驱与扭矩矢量一并讲清。实验台把传动方案与工况拨到任意组合，看转速、轮上扭矩与加速能力怎么联动。</p>
+          <div class="work-foot"><span class="seed" data-edit="w49.seed">源于 · 动力源与车轮之间少了一环</span><span class="go">进入传动页 →</span></div>
         </div>
       </a>
 
@@ -1894,10 +2004,25 @@
     <h2>交流 · FEEDBACK</h2>
     <div class="about">
       <p data-edit="fb.text">这个站点还在持续搭建。如果你是来看望我的朋友——<strong>欢迎挑毛病</strong>：页面哪里别扭、内容哪里讲错了、还想看什么主题，都请直接告诉我。每一页都是草稿，你的建议是它升级的方式。</p>
-      <div class="channels">
-        <a class="btn" id="fbForm" href="#" style="display:none">📝 填写建议表单</a>
-        <a class="btn" id="fbMail" href="#" style="display:none">✉️ 邮件联系</a>
-        <span class="btn disabled">💬 微信：扫码 / 群内直接说</span>
+      <div class="gbook" id="gbook">
+        <div class="gbook-hd"><b>访客留言</b><span class="gb-badge" id="gbBadge" title="待审核留言数"></span><span>无需注册 · 留言经站长审核后显示</span></div>
+        <form class="gb-form" id="gbForm" autocomplete="off">
+          <div class="gb-row">
+            <input id="gbNick" type="text" maxlength="24" placeholder="昵称（可留空）" aria-label="昵称">
+            <input id="gbPage" type="text" maxlength="80" placeholder="关于哪一页（可选）" aria-label="页面">
+          </div>
+          <textarea id="gbText" maxlength="500" placeholder="想说的话……" aria-label="留言内容"></textarea>
+          <div class="gb-hp"><label>请勿填写<input id="gbWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <div class="gb-act">
+            <button class="btn" id="gbSend" type="submit">提交留言</button>
+            <span class="gb-msg" id="gbMsg"></span>
+          </div>
+        </form>
+        <div class="gb-list" id="gbList"><div class="gb-empty">还没有留言，欢迎留第一条。</div></div>
+        <div class="gb-review" id="gbReview" style="display:none">
+          <h4>待审留言（仅编辑模式可见）</h4>
+          <div class="gb-list" id="gbPending"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1975,8 +2100,8 @@ var AegisOrder=(function(){
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38'],
-      veh:['w43','w44','w45','w46'],
-      fuel:['w40','w41','w42','w10','w11','w13','w14'],
+      veh:['w43','w44','w45','w46','w47'],
+      fuel:['w40','w41','w42','w10','w11','w13','w14','w48','w49'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],
       mat:['w4','w22'],
@@ -2541,6 +2666,129 @@ var AegisFold=(function(){
       if(!editing){e.preventDefault();openDlg();}
     }
   });
+})();
+</script>
+
+<script>
+/* ===== 访客留言墙（免注册 · 先审后发） ===== */
+(function(){
+  var API='https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish';
+  var form=document.getElementById('gbForm');
+  if(!form)return;
+  var msg=document.getElementById('gbMsg'),
+      list=document.getElementById('gbList'),
+      review=document.getElementById('gbReview'),
+      pending=document.getElementById('gbPending'),
+      badge=document.getElementById('gbBadge');
+  var passCache=''; /* 审核密码只存内存，刷新即失效 */
+  var pageTitle=document.title;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(p){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})
+      .then(function(r){return r.json();});
+  }
+  function say(t,cls){msg.textContent=t;msg.className='gb-msg'+(cls?' '+cls:'');}
+
+  /* 待审红点：数字来自公开计数接口，不含留言内容；标签页标题同步角标 */
+  function setBadge(n){
+    n=Number(n)||0;
+    if(badge){badge.textContent=n>0?String(n):'';badge.style.display=n>0?'inline-block':'none';}
+    document.title=(n>0?'('+n+') ':'')+pageTitle;
+  }
+  function loadBadge(){
+    api({action:'gbook.count'}).then(function(r){
+      if(r&&r.ok)setBadge(r.pending);
+    }).catch(function(){});
+  }
+
+  function renderList(items){
+    if(!items.length){list.innerHTML='<div class="gb-empty">还没有留言，欢迎留第一条。</div>';return;}
+    list.innerHTML=items.map(function(c){
+      var pg=c.page?'<span class="gb-page">· '+esc(c.page)+'</span>':'';
+      return '<div class="gb-item"><div class="gb-meta">'+
+        '<span class="gb-nick">'+esc(c.nick)+'</span>'+
+        '<span class="gb-time">'+esc(c.time)+pg+'</span></div>'+
+        '<p>'+esc(c.text)+'</p></div>';
+    }).join('');
+  }
+
+  function loadList(){
+    api({action:'gbook.list'}).then(function(r){
+      if(r&&r.ok)renderList(r.comments||[]);
+    }).catch(function(){});
+  }
+
+  function loadPending(){
+    if(!passCache){review.style.display='none';return;}
+    api({action:'gbook.pending',pass:passCache}).then(function(r){
+      if(!r||!r.ok){review.style.display='none';return;}
+      review.style.display='block';
+      var all=(r.pending||[]).concat((r.rejected||[]).map(function(c){c._rej=true;return c;}));
+      if(!all.length){pending.innerHTML='<div class="gb-empty">没有待审留言。</div>';return;}
+      pending.innerHTML=all.map(function(c){
+        var pg=c.page?'<span class="gb-page">· '+esc(c.page)+'</span>':'';
+        return '<div class="gb-item"><div class="gb-meta">'+
+          '<span class="gb-nick">'+esc(c.nick)+'</span>'+
+          '<span class="gb-time">'+(c._rej?'[已拒绝] ':'')+esc(c.time)+pg+'</span></div>'+
+          '<p>'+esc(c.text)+'</p>'+
+          '<div class="gb-btns"><button class="btn" data-act="approved" data-id="'+esc(c.id)+'">通过</button>'+
+          '<button class="btn no" data-act="rejected" data-id="'+esc(c.id)+'">拒绝</button>'+
+          '<button class="btn no" data-act="delete" data-id="'+esc(c.id)+'">删除</button></div></div>';
+      }).join('');
+    }).catch(function(){});
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var text=document.getElementById('gbText').value.trim();
+    if(text.length<2){say('留言太短，至少写两个字。','err');return;}
+    var btn=document.getElementById('gbSend');
+    btn.disabled=true;say('提交中…','');
+    api({
+      action:'gbook.submit',
+      nick:document.getElementById('gbNick').value.trim(),
+      page:document.getElementById('gbPage').value.trim(),
+      text:text,
+      website:document.getElementById('gbWebsite').value
+    }).then(function(r){
+      btn.disabled=false;
+      if(!r||!r.ok){say((r&&r.error)||'提交失败，请稍后再试。','err');return;}
+      form.reset();
+      say('已收到，审核通过后就会显示在这里。','ok');
+    }).catch(function(){
+      btn.disabled=false;say('网络异常，请稍后再试。','err');
+    });
+  });
+
+  pending.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]');if(!b)return;
+    var id=b.getAttribute('data-id'),act=b.getAttribute('data-act');
+    b.disabled=true;
+    api({action:'gbook.review',pass:passCache,id:id,decision:act}).then(function(r){
+      if(!r||!r.ok){say((r&&r.error)||'操作失败','err');b.disabled=false;return;}
+      say('已'+({approved:'通过',rejected:'拒绝',delete:'删除'}[act]),'ok');
+      loadPending();loadList();loadBadge();
+    }).catch(function(){b.disabled=false;say('网络异常','err');});
+  });
+
+  /* 双击留言区标题进入审核模式（输入密码，仅存内存） */
+  var hd=document.querySelector('.gbook-hd b');
+  if(hd)hd.addEventListener('dblclick',function(){
+    var p=passCache||window.prompt('输入站长密码以审核留言：');
+    if(!p)return;
+    passCache=p;
+    api({action:'gbook.pending',pass:passCache}).then(function(r){
+      if(!r||!r.ok){passCache='';review.style.display='none';window.alert('密码不正确');return;}
+      loadPending();
+    }).catch(function(){});
+  });
+
+  loadList();
+  loadBadge();
+  /* 切回标签页时刷新一次，长时间开着也能看到新留言 */
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)loadBadge();});
 })();
 </script>
 
