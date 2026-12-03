@@ -47,10 +47,68 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 @media(max-width:900px){.rf-grid,.chain2{grid-template-columns:1fr}.chain-steps{flex-wrap:wrap}.chain-steps .cs{min-width:80px}}
 @media(max-width:900px){.cmp{grid-template-columns:1fr}.combo-picker{grid-template-columns:1fr 1fr}.combo-picker .reset{grid-column:1/-1}.app-header{align-items:flex-start;flex-direction:column}h1{font-size:24px}.kv{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 新范式骨架（重构：保留原有 3D / 剖面资产，统一章节范式） */
+.hd{position:sticky;top:0;z-index:40;background:rgba(250,251,246,.96);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1500px;margin:auto;padding:10px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hd .brand{font-size:16px;font-weight:700;color:var(--teal);text-decoration:none;letter-spacing:.02em}
+.hd nav{display:flex;gap:15px;flex-wrap:wrap;margin-left:auto}
+.hd nav a{font-size:12.5px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+.hero{max-width:1500px;margin:auto;padding:32px 26px 6px}
+.hero .kick{font-size:11.5px;letter-spacing:.2em;color:var(--orange);margin-bottom:10px}
+.hero h1{font-family:serif;font-size:32px;margin:0 0 8px}
+.hero .sub{font-size:14px;color:var(--muted);margin:6px 0}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero .tags span{font-size:11px;border:1px solid #e6d3ae;background:#fbf4e8;color:#8a6228;border-radius:999px;padding:3px 10px}
+.sec{margin-top:32px;scroll-margin-top:72px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.sec-h .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--orange);letter-spacing:.08em}
+.sec-h h2{font-size:20px;font-weight:600;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--muted)}
+.sec>.lead{font-size:12.5px;color:var(--muted);margin:2px 0 14px;line-height:1.75}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:14px;margin:0 0 6px;font-weight:600}
+.card .en{font-size:10.5px;color:var(--muted);letter-spacing:.04em;margin-left:5px;font-weight:400}
+.card p{font-size:12px;color:var(--muted);margin:5px 0}
+.card .k{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:14px;margin:0}.lab-h .bd{font-size:11.5px;color:var(--muted)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+.lab .grp{margin-bottom:13px}.lab .grp>label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.lab-vis{background:#fbfcfa;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:250px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.lab-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:13px}
+.metric{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.metric .mn{display:block;font-size:10.5px;color:var(--muted)}
+.metric .mv{display:block;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.metric.hi{background:var(--light);border-color:#a9cbb8}.metric.lo{background:#fbf4e8;border-color:#e6d3ae}
+.rv{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.lab-find{font-size:12px;line-height:1.75;background:var(--light);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note{font-size:12px;line-height:1.7;color:var(--muted);background:#fbfcfa;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note b{color:var(--ink)}
+@media(max-width:900px){.cards,.lab-grid,.duo{grid-template-columns:1fr}.hero h1{font-size:26px}}
 </style></head><body>
-<header class="app-header"><div><div class="eyebrow">ELECTRIC DRIVE / COMPARE</div><h1>永磁同步 vs 感应异步 · 电动汽车驱动电机对比</h1><div class="sub">拆开一台电动车，看两种电机怎么把电变成轮上的扭矩</div></div><div style="text-align:right"><span class="badge">教学示意 · 参数与车型以在售年款为准</span><div class="sub" style="margin-top:7px">3D 整车可拖拽旋转 · 单文件离线可运行</div></div></header>
+<header class="hd"><div class="hd-in"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#scene">整车 3D</a><a href="#compare">两种电机</a><a href="#combo">动力组合</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<div class="hero"><div class="kick">ELECTRIC DRIVE / COMPARE</div><h1>永磁同步 vs 感应异步</h1><div class="sub">拆开一台电动车，看两种电机怎么把电变成轮上的扭矩——以及为什么"永磁更好"这句话不成立。</div><div class="tags"><span>教学示意 · 参数与车型以在售年款为准</span><span>3D 整车可拖拽旋转</span><span>单文件离线可运行</span></div></div>
 <main>
-<section class="panel"><h2><span class="num">01</span>看整车 · 半透明车身里的前后驱动电机</h2><div class="scene-wrap"><canvas id="gl" aria-label="可拖拽旋转的三维电动车，半透明车身内显示前后电机"></canvas><div class="scene-overlay"><div class="scene-tag" id="scene-tag">前轴 PMSM · 后轴 PMSM</div><div class="scene-legend"><span><i style="background:#15715c"></i>永磁同步 PMSM</span><span><i style="background:#8271a1"></i>感应异步 IM</span><span><i style="background:#cb7136"></i>动力流</span></div><div class="scene-help">拖拽旋转 · 滚轮缩放 · 双指捏合</div><div class="scene-err" id="scene-err">当前浏览器或设备未能启用 WebGL，3D 视图不可用。<br>下方文字与曲线对比仍可正常阅读。</div></div></div>
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">01</span><h2>名实之辨 · "永磁更好"是个伪命题</h2><span class="hint">先把名词和边界钉死</span></div>
+<p class="lead">两种电机没有绝对优劣，只有工况适配。把四个常被混用的词先拆开，"谁更好"才有讨论基础。</p>
+<div class="cards">
+<div class="card"><h3>同步<span class="en">n = n₁</span></h3><p>转子自带磁场，稳态转速严格等于定子旋转磁场转速 n₁ = 60f/p。负载超过最大转矩会"失步"，靠位置闭环守住功角。</p><div class="k"><b>关键词：</b>永磁体 / 位置反馈 / 零转差</div></div>
+<div class="card"><h3>异步<span class="en">n = n₁(1−s)</span></h3><p>转子无独立磁源，必须落后于旋转磁场才能切割导条、感应出电流。转差 s 不是缺陷，是出力的必要条件。</p><div class="k"><b>关键词：</b>鼠笼导条 / 感应电流 / 转差</div></div>
+<div class="card"><h3>弱磁</h3><p>永磁电机高速时反电势过高，需注入反向 d 轴电流扩速；这一份电流不做功，效率随之下降。异步电机没有永磁反电势，高速天然从容。</p><div class="k"><b>关键词：</b>反电势 / d 轴电流 / 扩速</div></div>
+<div class="card"><h3>稀土</h3><p>永磁体多用钕铁硼，功率密度高但成本随稀土价格波动、高温有退磁风险；异步电机转子为铜/铝导条，无稀土、耐高温、结构皮实。</p><div class="k"><b>关键词：</b>钕铁硼 / 成本波动 / 退磁</div></div>
+</div>
+<div class="note"><b>一句话结论：</b>城市低速中载，永磁同步的高效区更贴合；高速巡航，感应异步不吃亏甚至更从容。这也是为什么主驱常用永磁、辅驱倾向异步——<b>是分工，不是替代</b>。</div>
+</section>
+<section class="sec" id="scene"><div class="sec-h"><span class="no">02</span><h2>看整车 · 半透明车身里的前后驱动电机</h2><span class="hint">拖拽旋转，看电机装在哪</span></div><div class="scene-wrap"><canvas id="gl" aria-label="可拖拽旋转的三维电动车，半透明车身内显示前后电机"></canvas><div class="scene-overlay"><div class="scene-tag" id="scene-tag">前轴 PMSM · 后轴 PMSM</div><div class="scene-legend"><span><i style="background:#15715c"></i>永磁同步 PMSM</span><span><i style="background:#8271a1"></i>感应异步 IM</span><span><i style="background:#cb7136"></i>动力流</span></div><div class="scene-help">拖拽旋转 · 滚轮缩放 · 双指捏合</div><div class="scene-err" id="scene-err">当前浏览器或设备未能启用 WebGL，3D 视图不可用。<br>下方文字与曲线对比仍可正常阅读。</div></div></div>
 <div class="controls">
 <div class="ctl"><label>车身透明度 <output id="opa-out" style="float:right;color:var(--ink);font-weight:700">0.28</output></label><input id="opa" type="range" min="0.05" max="1" step="0.01" value="0.28"><div class="rangehead"><span>越透明越能看清电机</span><span>实体</span></div></div>
 <div class="ctl"><label>前轴电机</label><div class="seg" id="front-seg"><button data-axle="front" data-type="none">无</button><button data-axle="front" data-type="pmsm" class="active">PMSM</button><button data-axle="front" data-type="im">IM</button></div><div class="hint" style="margin-top:6px">车头在 +Z 方向（前灯一侧）</div></div>
@@ -60,7 +118,9 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <p class="hint" style="margin-top:10px">车身侧影素材来自 <a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo · car side view silhouette</a>（SVG Repo License，免费商用可改无需署名），本页将侧视轮廓采样后三维挤出，仅作几何载体；前后电机、半透明与动力流为本页程序化生成，不代表任何量产车的真实布置。</p>
 </section>
 
-<section class="panel"><h2><span class="num">02</span>两种电机 · 原理、剖面与特性</h2><div class="cmp">
+<section class="sec" id="compare"><div class="sec-h"><span class="no">03</span><h2>两种电机 · 原理、剖面与特性</h2><span class="hint">剖面 / 转子特写 / 效率曲线 / 动作链条</span></div>
+<p class="lead">差别落在转子上：一边埋着永磁体，一边是短路的鼠笼导条。顺着电流加载后的五步动作看下去，同步与异步的分叉点就在第 3 步。</p>
+<div class="cmp">
 <article class="motor-card"><h3>永磁同步电机</h3><div class="en">PMSM · Permanent Magnet Synchronous Motor</div>
 <svg viewBox="0 0 460 250" role="img" aria-label="永磁同步电机剖面示意：外圈定子绕组，内圈钕铁硼永磁转子"><defs><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#15715c" stroke-width="1.6"/></marker></defs>
 <circle cx="150" cy="125" r="92" fill="#eef3ef" stroke="#8fb3a5" stroke-width="2"/><circle cx="150" cy="125" r="70" fill="#fbfcfa" stroke="#708278" stroke-width="1.5"/>
@@ -207,14 +267,41 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 </div>
 </section>
 
-<section class="panel"><h2><span class="num">03</span>动力组合 · 选前后轴，看代表车型怎么配</h2><div class="combo-picker"><div><label>前轴</label><select id="sel-front"><option value="none">无（单电机后驱）</option><option value="pmsm">永磁同步 PMSM</option><option value="im">感应异步 IM</option></select></div><div><label>后轴</label><select id="sel-rear"><option value="none">无（单电机前驱）</option><option value="pmsm">永磁同步 PMSM</option><option value="im">感应异步 IM</option></select></div><button id="combo-btn" class="primary">查看组合 →</button></div>
+<section class="sec" id="combo"><div class="sec-h"><span class="no">04</span><h2>动力组合 · 选前后轴，看代表车型怎么配</h2><span class="hint">五类典型布置，点卡片联动 3D</span></div>
+<p class="lead">单电机看成本与效率，双电机看四驱与能量回收。前轴用异步、后轴用永磁，是当下最常见的取长补短方案。</p>
+<div class="combo-picker"><div><label>前轴</label><select id="sel-front"><option value="none">无（单电机后驱）</option><option value="pmsm">永磁同步 PMSM</option><option value="im">感应异步 IM</option></select></div><div><label>后轴</label><select id="sel-rear"><option value="none">无（单电机前驱）</option><option value="pmsm">永磁同步 PMSM</option><option value="im">感应异步 IM</option></select></div><button id="combo-btn" class="primary">查看组合 →</button></div>
 <div class="combo-result" id="combo-result"></div>
 <h3 style="margin-top:16px">五类典型组合（点卡片联动上方 3D）</h3><div class="all-combos" id="all-combos"></div>
 </section>
 
-<section class="panel src"><h2><span class="num">04</span>资料来源与边界</h2>
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">05</span><h2>核心互动 · 工况 × 电机布置实验台</h2><span class="hint">拨动工况与前后轴类型，看效率与代价怎么换</span></div>
+<p class="lead">选工况、选前后轴电机类型，实验台给出相对效率、稀土用量与成本量级。<b>这是教学用简化模型，不是任何型号的实测数据</b>：目的是看清"没有最好，只有适配"。</p>
+<div class="lab">
+<div class="lab-h"><h3>电机选型切换台</h3><span class="bd">工况 / 前轴 / 后轴 三维联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>典型工况</label><div class="seg" id="caseSeg"><button data-c="city" class="active">市区低速</button><button data-c="sub">市郊巡航</button><button data-c="high">高速巡航</button><button data-c="wot">全油门 / 爬坡</button></div></div>
+<div class="grp"><label>前轴电机</label><div class="seg" id="labFront"><button data-a="f" data-t="none">无</button><button data-a="f" data-t="pmsm" class="active">PMSM</button><button data-a="f" data-t="im">IM</button></div></div>
+<div class="grp"><label>后轴电机</label><div class="seg" id="labRear"><button data-a="r" data-t="none">无</button><button data-a="r" data-t="pmsm" class="active">PMSM</button><button data-a="r" data-t="im">IM</button></div></div>
+<div class="grp"><label>快捷组合</label><div class="seg" id="labQuick"><button data-f="none" data-r="pmsm">单后驱 · 永磁</button><button data-f="pmsm" data-r="none">单前驱 · 永磁</button><button data-f="im" data-r="pmsm">前异步 + 后永磁</button></div></div>
+</div>
+<div class="lab-vis"><div id="labSvg"></div><div class="cap" id="labCap">条长为相对效率示意，非实测值</div></div>
+</div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">当前工况综合效率</span><span class="mv" id="oEff">—<small>%</small></span></div>
+<div class="metric"><span class="mn">高速工况效率</span><span class="mv" id="oHigh">—<small>%</small></span></div>
+<div class="metric"><span class="mn">稀土用量（相对）</span><span class="mv" id="oRare">—<small>份</small></span></div>
+<div class="metric lo"><span class="mn">系统成本（相对）</span><span class="mv" id="oCost">—</span></div>
+<div class="metric"><span class="mn">布置判定</span><span class="mv" id="oVerdict" style="font-size:13px">—</span></div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="note"><b>模型口径：</b>PMSM 相对效率市区 95 / 市郊 94 / 高速 91 / 全油门 90（高速含弱磁损失）；IM 为 89 / 91 / 94 / 92。稀土用量按每台永磁电机 1 份、异步 0 份计，成本以单台永磁为 1、异步为 0.85，双电机另乘 1.7 的机构与控制器系数。<b>结果为量级比较，未独立复核，不构成选购建议。</b></div>
+</div>
+</section>
+<section class="sec" id="source"><div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
 <div class="notice">车型配置为在售年款的公开参数整理，不同年款/配置可能不同；媒体与百科口径存在代际冲突时以厂商与主流汽车网站的当期参数为准，并在下方注明。本页 3D、曲线与示意均为教学重绘，不代表工程实测。</div>
-<ul>
+<ul class="src">
 <li>车型组合分类参考：<a href="https://www.yiche.com/" target="_blank" rel="noopener noreferrer">易车</a>、<a href="https://www.pcauto.com.cn/" target="_blank" rel="noopener noreferrer">太平洋汽车</a> 的在售车型参数页（2026 年在售款）。</li>
 <li>电机效率与功率密度区间参考：公开行业资料与百科条目（PMSM 峰值效率常见 97–98.5%、乘用车装机占比约 8 成；IM 无稀土、高速区间表现好）。数值为典型范围，非某型号保证值。</li>
 <li>结构原理参考：<a href="https://zh.wikipedia.org/wiki/%E6%B0%B8%E7%A3%81%E5%90%8C%E6%AD%A5%E7%94%B5%E5%8A%A8%E6%9C%BA" target="_blank" rel="noopener noreferrer">永磁同步电机</a>、<a href="https://zh.wikipedia.org/wiki/%E6%84%9F%E5%BA%94%E7%94%B5%E5%8A%A8%E6%9C%BA" target="_blank" rel="noopener noreferrer">感应异步电机</a> 的原理条目，以及同步转速 <span class="formula">n = 60f/p</span>、转差率 <span class="formula">s = (nₛ − n)/nₛ</span> 的通用定义。</li>
@@ -222,9 +309,79 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <li>转子特写照片：<a href="https://commons.wikimedia.org/wiki/File:Squirrel-motor.jpg" target="_blank" rel="noopener noreferrer">Squirrel-motor</a>（Joe pharos, CC BY-SA 3.0）与 <a href="https://commons.wikimedia.org/wiki/File:Wirnik_by_Zureks.jpg" target="_blank" rel="noopener noreferrer">Wirnik by Zureks</a>（Zureks, CC BY-SA 3.0），经缩放压缩后内嵌；两图仅作结构对照，非本文示意图对应型号。V 型磁钢与鼠笼示意均为本页按教材拓扑教学重绘。</li>
 <li>转子机理与转矩方程出处：汤蕴璆《电机学》、《变频器应用基础》（第 2 版）、MIT 6.061 感应电机讲义（转差定义与转差功率）；《车用电机原理及应用》8.3.3、西莫电子期刊第 15 期（永磁/磁阻转矩方程）；《多相永磁同步电机及其驱动》图 1.7/1.8（转子拓扑）。</li>
 </ul>
-<p class="hint">边界：① 双电机的“高效区更宽、能量回收更强”是一般规律，实际增益取决于控制策略与标定；② 蔚来早期车型曾有“前永磁+后异步”方案，2026 款 ES8 已改为“前异步+后永磁”，本页按在售款归类并在此说明；③ 宝马新世代 iX3 采用“前异步 + 后励磁同步 EESM”，属第三条技术路线，不在五类之内；④ 断电拖拽损耗与轴承、风阻仍有关，文中“无永磁拖拽”仅指无永磁体励磁带来的那部分损耗。</p>
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>传动系统页：</b>减速比怎么选、差速器与电四驱怎么分配扭矩，归<a href="/transmission/">传动系统页</a>。本页只讲电机本体怎么出扭矩，不展开扭矩放大与轮端分配。</p>
+<p><b>混动耦合页：</b>电机在 THS / DM-i 里充当发电机还是驱动电机、功率如何分流，归<a href="/hybrid-coupling/">混动耦合页</a>。本页只讲电机本体，不展开系统构型。</p>
+<p><b>电控页：</b>逆变器 IGBT/SiC、OBC 与 MCU 控制策略归<a href="/power-electronics/">电控页</a>。本页把逆变器供电当作前提，不展开器件与开关损耗。</p>
+<p><b>电机产线页：</b>定子绕线、转子压装、总装与测试工位归<a href="/motor-production/">电机产线页</a>。本页只谈结构原理，不谈制造。</p></div>
+<div class="panel"><h3>口径与可信度</h3>
+<p><b>效率与功率密度：</b>文中区间为公开资料的典型范围，不是某型号保证值；实际数值随冷却条件、转速与电池电压变化。</p>
+<p><b>车型组合：</b>按 2026 年在售年款整理。蔚来早期"前永磁 + 后异步"方案，2026 款 ES8 已改为"前异步 + 后永磁"，本页按在售款归类。</p>
+<p><b>不在五类之内：</b>宝马新世代 iX3 采用"前异步 + 后励磁同步 EESM"，属第三条技术路线。</p>
+<p><b>拖拽损耗：</b>文中"无永磁拖拽"仅指无永磁体励磁那部分损耗，轴承与风阻仍存在。</p></div>
+</div>
+<p class="hint" style="margin-top:12px">补充边界：① 双电机的“高效区更宽、能量回收更强”是一般规律，实际增益取决于控制策略与标定；② 蔚来早期车型曾有“前永磁+后异步”方案，2026 款 ES8 已改为“前异步+后永磁”，本页按在售款归类并在此说明；③ 宝马新世代 iX3 采用“前异步 + 后励磁同步 EESM”，属第三条技术路线，不在五类之内；④ 断电拖拽损耗与轴承、风阻仍有关，文中“无永磁拖拽”仅指无永磁体励磁带来的那部分损耗。</p>
 </section>
 </main>
+<script>
+(function(){
+ var g=function(id){return document.getElementById(id);};
+ if(!g('caseSeg'))return;
+ var EFF={pmsm:{city:95,sub:94,high:91,wot:90},im:{city:89,sub:91,high:94,wot:92},none:{city:0,sub:0,high:0,wot:0}};
+ var RARE={none:0,pmsm:1,im:0},COST={none:0,pmsm:1,im:0.85};
+ var NAME={none:'无',pmsm:'永磁同步',im:'感应异步'};
+ var CASE={city:'市区低速 · 40 km/h 以下',sub:'市郊巡航 · 40–80 km/h',high:'高速巡航 · 100 km/h 以上',wot:'全油门 / 爬坡'};
+ var S={c:'city',f:'none',r:'pmsm'};
+ function paint(sel,attr,val){var bs=document.querySelectorAll('#'+sel+' button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('active',bs[i].getAttribute(attr)===val);}
+ function draw(){
+  paint('caseSeg','data-c',S.c);paint('labFront','data-t',S.f);paint('labRear','data-t',S.r);
+  var ef=EFF[S.f][S.c],er=EFF[S.r][S.c];
+  var eff=(ef&&er)?Math.round((ef+er)/2*0.96):(ef||er);
+  var high=Math.max(EFF[S.f].high,EFF[S.r].high);
+  var rare=RARE[S.f]+RARE[S.r];
+  var cost=(COST[S.f]+COST[S.r])*((S.f!=='none'&&S.r!=='none')?1.7:1);
+  var dual=S.f!=='none'&&S.r!=='none';
+  g('oEff').innerHTML=(eff||'—')+'<small>%</small>';
+  g('oHigh').innerHTML=(high||'—')+'<small>%</small>';
+  g('oRare').innerHTML=rare+'<small>份</small>';
+  g('oCost').textContent=cost.toFixed(2);
+  g('oVerdict').textContent=(!ef&&!er)?'无电机':(dual?'双电机':'单电机');
+  var W=460,H=172,x0=66,bw=326;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="前后轴电机在当前工况下的相对效率对比">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fbfcfa"/>';
+  s+='<text x="14" y="25" font-size="12" font-weight="700" fill="#243b33">'+CASE[S.c]+' · 相对效率</text>';
+  var rows=[['前轴',S.f,48],['后轴',S.r,104]];
+  rows.forEach(function(row){
+   var lab=row[0],k=row[1],y=row[2],e=EFF[k][S.c];
+   s+='<text x="14" y="'+(y+16)+'" font-size="11" fill="#647770">'+lab+' '+NAME[k]+'</text>';
+   s+='<rect x="'+x0+'" y="'+y+'" width="'+bw+'" height="22" rx="4" fill="#e6ece7"/>';
+   if(e){var w=bw*e/100;
+    s+='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="22" rx="4" fill="'+(k==='pmsm'?'#15715c':'#8271a1')+'" opacity=".88"/>';
+    s+='<text x="'+(x0+w-6)+'" y="'+(y+15)+'" font-size="10.5" fill="#fff" text-anchor="end" font-weight="700">'+e+'%</text>';
+   }else{s+='<text x="'+(x0+8)+'" y="'+(y+15)+'" font-size="10.5" fill="#88938a">未装电机</text>';}
+  });
+  s+='<text x="14" y="156" font-size="10.5" fill="#88938a">教学示意：条长对应相对效率，非实测值</text></svg>';
+  g('labSvg').innerHTML=s;
+  var find='';
+  if(!ef&&!er){find='前后轴都没装电机——这不是一辆电动车。';}
+  else if(dual){
+   find='双电机方案：'+(S.f==='im'&&S.r==='pmsm'?'前异步负责高速巡航、后永磁负责城市起步，是当下最常见的取长补短布置。':'两台永磁电机低速效率都高，但高速都要弱磁，且稀土用量与成本翻倍。');
+   find+=' 代价是第二套电机、逆变器与减速机构，成本约 '+cost.toFixed(2)+' 倍，车重与布置空间也要付账。';
+  }else{
+   var k=ef?'f':'r',t=S[k];
+   find='单电机'+NAME[t]+'方案：'+(t==='pmsm'?'城市低速中载落在永磁高效区，效率占优；高速需弱磁扩速，效率降到 '+EFF.pmsm.high+'% 量级。异步电机无永磁反电势，高速更从容。':'无稀土、结构皮实，高速区间效率更稳；但低速靠励磁电流出力，城市工况效率偏低。');
+   find+=' 单套机构成本约 '+cost.toFixed(2)+'，但效率曲线只能覆盖一段工况。';
+  }
+  g('labFind').textContent=find;
+ }
+ function bind(sel,attr,key){var bs=document.querySelectorAll('#'+sel+' button');for(var i=0;i<bs.length;i++){(function(b){b.addEventListener('click',function(){S[key]=b.getAttribute(attr);draw();});})(bs[i]);}}
+ bind('caseSeg','data-c','c');bind('labFront','data-t','f');bind('labRear','data-t','r');
+ var q=document.querySelectorAll('#labQuick button');
+ for(var i=0;i<q.length;i++){(function(b){b.addEventListener('click',function(){S.f=b.getAttribute('data-f');S.r=b.getAttribute('data-r');draw();});})(q[i]);}
+ draw();
+})();
+</script>
 
 <section class="adVidGrid" id="adVidGrid_ev-motor">
 <style>

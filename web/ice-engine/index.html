@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四冲程内燃机 · 二维三维联动解剖台</title><link rel="canonical" href="https://aegisdelve.com/ice-engine/"><style>
-:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--amber:#b5761b;--copper:#b5651d;--red:#a34e3e;--blue:#3a6ea5;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0b4e3e;--light:#eaf4ed;--amber:#b5761b;--orange:#cb7136;--copper:#b5651d;--red:#a34e3e;--blue:#3a6ea5;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--font)}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 12px;min-height:34px}button:hover{background:var(--light)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}button.primary:hover{background:var(--teal-dark)}button.on{background:var(--teal);border-color:var(--teal);color:#fff}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0c98a;outline-offset:2px}a{color:var(--teal)}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 var(--font);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .app-header{max-width:1500px;margin:auto;padding:22px 26px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:700}h1{font-family:serif;font-size:27px;line-height:1.3;margin:6px 0 5px}.sub{color:var(--muted);font-size:12.5px}.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--teal);background:var(--light);margin:2px}
@@ -51,20 +51,77 @@ footer{max-width:1500px;margin:0 auto;padding:6px 26px 30px;color:var(--muted);f
 @media(max-width:900px){.app-header{flex-direction:column;align-items:flex-start}.stage,.stage.layout-3d,.stage.layout-2d{grid-template-columns:1fr}.view3d-wrap,.view2d-wrap{min-height:0}#three-host{min-height:340px}.charts{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){main{padding:14px 14px 60px}.app-header{padding:18px 14px 14px}h1{font-size:21px}.explain-grid{grid-template-columns:1fr}.readout{grid-template-columns:repeat(3,1fr)}.ro .v{font-size:13px}.charts{grid-template-columns:1fr}.chart-box.full{grid-column:auto}.angle-wrap{flex-wrap:wrap;min-width:0;width:100%}.angle-wrap .lbl{width:100%;margin-bottom:2px}.angle-wrap #angleRange{flex:1 1 100px}.controls>.sep{display:none}.sc-grid{grid-template-columns:1fr}.mc-grid{grid-template-columns:1fr}.tabbar{flex-wrap:wrap}.tabbar button{padding:8px 13px;font-size:12px}}
 #errBar{position:fixed;top:0;left:0;right:0;z-index:99;display:none;background:#b5432f;color:#fff;font:12px/1.5 var(--font);padding:7px 14px}
+/* 新范式骨架（重构：保留原有 3D / 剖面资产，统一章节范式） */
+.hd{position:sticky;top:0;z-index:40;background:rgba(250,251,246,.96);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1500px;margin:auto;padding:10px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hd .brand{font-size:16px;font-weight:700;color:var(--teal);text-decoration:none;letter-spacing:.02em}
+.hd nav{display:flex;gap:15px;flex-wrap:wrap;margin-left:auto}
+.hd nav a{font-size:12.5px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+.hero{max-width:1500px;margin:auto;padding:32px 26px 6px}
+.hero .kick{font-size:11.5px;letter-spacing:.2em;color:var(--orange);margin-bottom:10px}
+.hero h1{font-family:serif;font-size:32px;margin:0 0 8px}
+.hero .sub{font-size:14px;color:var(--muted);margin:6px 0}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero .tags span{font-size:11px;border:1px solid #e6d3ae;background:#fbf4e8;color:#8a6228;border-radius:999px;padding:3px 10px}
+.sec{margin-top:32px;scroll-margin-top:72px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.sec-h .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--orange);letter-spacing:.08em}
+.sec-h h2{font-size:20px;font-weight:600;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--muted)}
+.sec>.lead{font-size:12.5px;color:var(--muted);margin:2px 0 14px;line-height:1.75}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:14px;margin:0 0 6px;font-weight:600}
+.card .en{font-size:10.5px;color:var(--muted);letter-spacing:.04em;margin-left:5px;font-weight:400}
+.card p{font-size:12px;color:var(--muted);margin:5px 0}
+.card .k{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:14px;margin:0}.lab-h .bd{font-size:11.5px;color:var(--muted)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+.lab .grp{margin-bottom:13px}.lab .grp>label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.lab-vis{background:#fbfcfa;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:250px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.lab-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:13px}
+.metric{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.metric .mn{display:block;font-size:10.5px;color:var(--muted)}
+.metric .mv{display:block;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.metric.hi{background:var(--light);border-color:#a9cbb8}.metric.lo{background:#fbf4e8;border-color:#e6d3ae}
+.rv{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.lab-find{font-size:12px;line-height:1.75;background:var(--light);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note{font-size:12px;line-height:1.7;color:var(--muted);background:#fbfcfa;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note b{color:var(--ink)}
+@media(max-width:900px){.cards,.lab-grid,.duo{grid-template-columns:1fr}.hero h1{font-size:26px}}
 </style></head><body>
 <div id="errBar"></div>
 <script>
 /* 页内错误自诊：任何脚本异常立即在页面顶部显示，便于远程定位 */
 window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});
 </script>
+<header class="hd"><div class="hd-in"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#engine">解剖台</a><a href="#cycle">四冲程</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<div class="hero"><div class="kick">INTERNAL COMBUSTION ENGINE · 机械原理</div><h1>四冲程内燃机</h1><div class="sub">同一曲轴转角驱动三维剖视与二维相位图——拖一个角度，两张图一起动。</div><div class="tags"><span>四冲程 · 汽油机</span><span>曲柄滑块精确位移</span><span>净气体转矩</span></div></div>
 <a id="backhome" href="/" title="返回作品目录">← 目录</a>
-<header class="app-header">
-  <div><div class="eyebrow">INTERNAL COMBUSTION ENGINE · 机械原理</div><h1>四冲程内燃机 · 二维三维联动解剖台</h1><div class="sub">同一曲轴转角驱动三维剖视与二维相位图 —— 拖一个角度，两张图一起动</div></div>
-  <div><span class="badge">四冲程 · 汽油机</span><span class="badge">曲柄滑块精确位移</span><span class="badge">净气体转矩</span></div>
-</header>
 <main>
   <nav class="tabbar"><button id="tabBtnA" class="on" type="button">单缸 · 原理解剖台</button><button id="tabBtnB" type="button">多缸 · 排列与对比</button></nav>
   <div id="tabA">
+  <section class="sec" id="def">
+<div class="sec-h"><span class="no">01</span><h2>名实之辨 · 压力最大不等于转矩最大</h2><span class="hint">先把四个常被混用的词拆开</span></div>
+<p class="lead">四冲程内燃机最容易讲错的，是把缸压峰值当成对外出力峰值。把机构、相位、热力三条线分清，这张解剖台才有意义。</p>
+<div class="cards">
+<div class="card"><h3>冲程 vs 行程</h3><p>冲程是进气→压缩→做功→排气的一个阶段，曲轴转 180°；行程是活塞上下止点之间的距离，是一个长度量。四冲程走完 720°，凸轮轴只转一圈。</p><div class="k"><b>关键词：</b>720° / 凸轮轴半速 / 88 mm 行程</div></div>
+<div class="card"><h3>缸压 vs 转矩</h3><p>缸压在上止点附近达峰，但此时连杆几乎与曲轴共线、力臂接近零。转矩 T=(p−p₀)·A·r·g(θ)，峰值出现在上止点后几十度。</p><div class="k"><b>关键词：</b>g(θ)=sinθ+(r/2l)sin2θ / 力臂</div></div>
+<div class="card"><h3>压缩比 vs 增压比</h3><p>压缩比 ε 是气缸最大/最小容积之比，几何量；增压比是进气压力相对大气压之比，进气压强量。提高前者受爆震约束，提高后者受增压器与热负荷约束。</p><div class="k"><b>关键词：</b>几何 / 进气 / 爆震边界</div></div>
+<div class="card"><h3>示功图 vs 外特性</h3><p>p–V 示功图看一个循环里缸压随容积的变化，环面积是净功；外特性看转矩/功率随转速的变化。前者是循环内部，后者是整机输出。</p><div class="k"><b>关键词：</b>净功 / 平均有效压力 / 转速</div></div>
+</div>
+<div class="note"><b>一句话结论：</b>这台解剖台把空间姿态（三维）与力学状态（p–V、转矩、位移）锁在同一曲轴转角 θ 上——<b>联动的意义不是动画好看，而是让"同一瞬间"可被同时观察</b>。</div>
+</section>
+  <section class="sec" id="engine">
+<div class="sec-h"><span class="no">02</span><h2>核心互动 · 三维二维联动解剖台</h2><span class="hint">拖一个曲轴转角，两张图一起动</span></div>
   <section class="panel controls">
     <div class="ctl-group"><button id="playBtn" class="primary">▶ 播放</button></div>
     <div class="sep"></div>
@@ -104,16 +161,19 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
     </div>
   </section>
 
-  <section class="panel selfcheck">
-    <div class="panel-hd"><h2>数值自检 · 模型闭环校验</h2><button id="scToggle" class="stepBtn" type="button" aria-expanded="false">展开 ▾</button></div>
+  </section>
+
+  <section class="sec" id="selfcheck">
+<div class="sec-h"><span class="no">03</span><h2>数值自检 · 模型闭环校验</h2><span class="hint">同一套物理函数实时互校</span></div>
+    <div class="panel-hd"><button id="scToggle" class="stepBtn" type="button" aria-expanded="false">展开 ▾</button></div>
     <div id="scBody" hidden>
       <div class="sc-grid" id="scGrid"></div>
       <p class="sc-note">自检基于页面内同一套物理函数实时计算：运动学用解析式端点与微分恒等式核对；功平衡对比示功环净功与转矩积分（差异主要来自力臂一阶近似，属已知简化）；Otto 效率为理想循环上限；气门相位核对开关区间与设计重叠角。</p>
     </div>
   </section>
 
-  <section class="panel">
-    <div class="panel-hd"><h2>一个循环，四个冲程（曲轴转两圈 = 720°）</h2><span class="tag">点击任一段可跳到该冲程中点</span></div>
+  <section class="sec" id="cycle">
+<div class="sec-h"><span class="no">04</span><h2>一个循环，四个冲程 · 曲轴两圈 = 720°</h2><span class="hint">点击任一段可跳到该冲程中点</span></div>
     <div class="explain-grid">
       <div class="story" data-goto="90"><div class="num">1</div><div class="ph" style="color:var(--blue)">0–180° · INTAKE</div><h3>进气冲程</h3><p>活塞从上止点下行，进气门开启，排气门关闭。缸内形成轻微负压，可燃混合气被吸入气缸。</p><ul><li>曲轴转 0→180°</li><li>凸轮轴转 0→90°</li></ul></div>
       <div class="story" data-goto="270"><div class="num">2</div><div class="ph" style="color:var(--amber)">180–360° · COMPRESSION</div><h3>压缩冲程</h3><p>活塞由下止点上行，两气门均关闭。混合气被压缩，压力与温度骤升，为点火做准备。</p><ul><li>体积缩小至约 1/10</li><li>压缩是净负功</li></ul></div>
@@ -123,13 +183,38 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
     <div class="insight"><b>关键洞察 —— 压力最大 ≠ 转矩最大。</b>缸压在活塞接近上止点时达到峰值，但此时连杆几乎与曲轴共线，力臂系数 g(θ)=sinθ+(r/2l)·sin2θ 接近 0，转矩反而很小。转矩峰值出现在上止点后几十度、压力已回落但力臂变大的位置。三维模型、左侧 p–V 图的当前点、右侧转矩曲线的当前点会在同一个 θ 上同步移动 —— 这就是"联动"的意义：把同一瞬间的空间姿态与力学状态放在一起看。</div>
   </section>
 
-  <section class="panel notes">
-    <h2>模型与操作说明</h2>
+  <section class="sec panel" id="notes">
+<div class="sec-h"><span class="no">05</span><h2>模型与操作说明</h2><span class="hint">物理简化与交互约定</span></div>
     <p>三维部分用 three.js 程序化生成曲柄滑块机构：曲轴绕主轴旋转，曲柄销经连杆驱动活塞往复；凸轮轴以<b>一半转速</b>旋转（四冲程每两圈进排气各一次）。气缸采用半透明剖视，便于观察内部运动。视角起始固定，可用鼠标拖拽旋转、滚轮缩放，<b>不会自动旋转</b>。</p>
     <p>二维部分与三维共享同一个 <code>θ ∈ [0°,720°]</code>：环形相位盘标出四冲程、气门开闭区间与点火位置；p–V 示功图与转矩曲线上的亮点是当前 θ 的取值。控制条可播放、调速、逐度拖拽，"仅三维 / 仅二维"可切换单视图，进阶开关用于显示或隐藏转矩、位移与力臂读数。</p>
     <p>顶部 tab 可切换到「多缸 · 排列与对比」：L2 / L3 / L4 / L5 / L6 / V6 六种布局的曲拐相位、720° 点火节拍、平衡特性与典型应用对照，θ 滑块可逐度观察各缸相位；「数值自检」面板实时校验模型闭环。</p>
     <p>物理采用简化单区模型：活塞位移用曲柄滑块精确式 <code>x = r(1−cosθ)+l−√(l²−r²sin²θ)</code>；缸压按进气/压缩/做功/排气分段（多变指数压缩与膨胀）；净转矩 <code>T=(p−p₀)·A·r·g(θ)</code>。用于讲清机理与趋势，非台架实测数据。<small>（位移读数以行程 88 mm 换算，带 * 表示为示意标度。）</small></p>
   </section>
+
+  <section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 压缩比 × 转速 × 负荷实验台</h2><span class="hint">理想效率只是上限，爆震与充气效率才是约束</span></div>
+<p class="lead">压缩比提高会抬高理想循环效率，但实机拿不到这个上限。拨动三个参数，看 Otto 效率、指示效率与爆震风险怎么分家。<b>这是教学简化模型，不是台架数据。</b></p>
+<div class="lab">
+<div class="lab-h"><h3>热力参数切换台</h3><span class="bd">压缩比 / 转速 / 负荷 三维联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>压缩比 ε <span class="rv" id="epsVal">10.5</span></label><input type="range" id="rngEps" min="8" max="14" step="0.5" value="10.5"></div>
+<div class="grp"><label>转速 <span class="rv" id="rpmVal">3000 r/min</span></label><input type="range" id="rngRpm" min="1000" max="7000" step="250" value="3000"></div>
+<div class="grp"><label>负荷 <span class="rv" id="loadVal">60%</span></label><input type="range" id="rngLoad" min="20" max="100" step="5" value="60"></div>
+<div class="grp"><label>快捷工况</label><div class="seg" id="labQuick"><button data-e="10.5" data-n="2000" data-l="30">市区巡航</button><button data-e="10.5" data-n="4000" data-l="80">高速加速</button><button data-e="9" data-n="6000" data-l="100">高转全负荷</button></div></div>
+</div>
+<div class="lab-vis"><div id="labSvg"></div><div class="cap">η–ε 曲线（理想 Otto 上限）与当前工作点</div></div>
+</div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">Otto 理想效率</span><span class="mv" id="oOtto">—<small>%</small></span></div>
+<div class="metric"><span class="mn">指示效率（含简化损失）</span><span class="mv" id="oInd">—<small>%</small></span></div>
+<div class="metric"><span class="mn">相对功率</span><span class="mv" id="oPow">—</span></div>
+<div class="metric lo"><span class="mn">爆震风险</span><span class="mv" id="oKnock" style="font-size:13px">—</span></div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="note"><b>模型口径：</b>Otto 理想效率 η=1−1/ε^0.4（γ=1.4）；指示效率按 0.72 的折减系数并随转速线性微调；相对功率 ∝ 负荷 × 转速 × 充气效率折减（4500 r/min 以上开始下降）；爆震风险按压缩比与负荷的组合阈值判定。<b>结果为教学量级估算，不构成工程设计依据。</b></div>
+</div>
+</section>
   </div>
 
   <section id="tabB" class="panel" hidden>
@@ -172,7 +257,69 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
       <a href="http://trans4motor.com/r/en/index.html" target="_blank" rel="noopener">Trans4motor · 参考演示</a>
     </div>
   </section>
+
+  <section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>传动系统页：</b>曲轴之后的减速、变速、差速与四驱耦合归<a href="/transmission/">传动系统页</a>。本页的力学链条止于曲轴输出的净气体转矩。</p>
+<p><b>混动耦合页：</b>内燃机在 THS / DM-i 里的工作点选择与能量分配归<a href="/hybrid-coupling/">混动耦合页</a>。本页只讲本机循环与机构。</p>
+<p><b>电机对比页：</b>两类驱动电机的原理与效率特性归<a href="/ev-motor/">电机页</a>。本页不展开电驱对比。</p>
+<p><b>发动机产线页：</b>缸体/缸盖加工、总成装配与 EOL 测试归<a href="/engine-plant/">发动机产线页</a>。本页讲原理与机构，不讲制造。</p></div>
+<div class="panel"><h3>口径与可信度</h3>
+<p><b>物理模型：</b>简化单区模型——活塞位移用曲柄滑块精确式，缸压按四冲程分段多变过程，净转矩 T=(p−p₀)·A·r·g(θ)。用于讲机理与趋势，非台架实测。</p>
+<p><b>读数标度：</b>位移以 88 mm 行程换算，带 * 号为示意标度；自检面板的差异主要来自力臂一阶近似，属已知简化。</p>
+<p><b>多缸部分：</b>平衡特性为教科书级结论；点火顺序编号惯例各厂不一，V6 以右列 1·3·5、左列 2·4·6 为例。</p>
+<p><b>实验台：</b>压缩比实验台为理想循环上限 + 经验折减，爆震风险按组合阈值判定，不构成工程设计依据。</p></div>
+</div>
+</section>
 </main>
+<script>
+(function(){
+ var g=function(id){return document.getElementById(id);};
+ if(!g('rngEps'))return;
+ function otto(e){return (1-1/Math.pow(e,0.4))*100;}
+ function draw(){
+  var e=Number(g('rngEps').value),n=Number(g('rngRpm').value),l=Number(g('rngLoad').value);
+  g('epsVal').textContent=e.toFixed(1);g('rpmVal').textContent=n+' r/min';g('loadVal').textContent=l+'%';
+  var o=otto(e);
+  var ind=o*0.72*(1-0.000018*(n-2000));
+  var ve=1-0.12*Math.pow(Math.max(0,(n-4500)/2500),1.5);
+  var pw=l/100*(n/5000)*ve;
+  var knock=(e>=11&&l>=80)?'高':((e>=10.5||(e>=10&&l>=70))?'中':'低');
+  g('oOtto').innerHTML=o.toFixed(1)+'<small>%</small>';
+  g('oInd').innerHTML=ind.toFixed(1)+'<small>%</small>';
+  g('oPow').textContent=pw.toFixed(2);
+  g('oKnock').textContent=knock;
+  var W=460,H=180,x0=48,y0=26,bw=380,bh=116;
+  var emin=otto(8),emax=otto(14);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Otto 理想效率随压缩比变化的曲线与当前工作点">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fbfcfa"/>';
+  s+='<text x="12" y="16" font-size="11.5" font-weight="700" fill="#243b33">Otto 理想效率 η = 1 − 1/ε^0.4（γ=1.4）</text>';
+  s+='<line x1="'+x0+'" y1="'+(y0+bh)+'" x2="'+(x0+bw)+'" y2="'+(y0+bh)+'" stroke="#708278"/>';
+  s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+(y0+bh)+'" stroke="#708278"/>';
+  var pts=[];
+  for(var v=8;v<=14.001;v+=0.25){pts.push((x0+(v-8)/6*bw).toFixed(1)+','+(y0+bh-(otto(v)-emin)/(emax-emin)*bh).toFixed(1));}
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#15715c" stroke-width="2.5"/>';
+  var cx=x0+(e-8)/6*bw,cy=y0+bh-(o-emin)/(emax-emin)*bh;
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#cb7136" stroke="#fff" stroke-width="2"/>';
+  s+='<text x="'+(cx+9)+'" y="'+(cy-8)+'" font-size="11" fill="#cb7136" font-weight="700">ε='+e.toFixed(1)+' · '+o.toFixed(1)+'%</text>';
+  s+='<text x="'+x0+'" y="'+(y0+bh+15)+'" font-size="10" fill="#708278">ε 8</text>';
+  s+='<text x="'+(x0+bw)+'" y="'+(y0+bh+15)+'" font-size="10" fill="#708278" text-anchor="end">ε 14</text>';
+  s+='<text x="12" y="'+(y0+9)+'" font-size="10" fill="#708278">'+emax.toFixed(0)+'%</text>';
+  s+='<text x="12" y="'+(y0+bh)+'" font-size="10" fill="#708278">'+emin.toFixed(0)+'%</text></svg>';
+  g('labSvg').innerHTML=s;
+  var find='压缩比 '+e.toFixed(1)+' 的理想循环效率 '+o.toFixed(1)+'%，但扣掉泵气、摩擦与不完全燃烧后，指示效率约 '+ind.toFixed(1)+'%。';
+  find+=knock==='高'?' 当前为高负荷 + 高压缩比组合，爆震风险高，实机需退点火提前角或降增压压力——效率上限拿不满。':(knock==='中'?' 当前落在爆震风险中等区间，标定需在效率与点火提前角之间折中。':' 当前爆震风险低，可保持较优点火提前角。');
+  find+=' 转速 '+n+' r/min 下充气效率按简化曲线折减，相对功率 '+pw.toFixed(2)+'。';
+  g('labFind').textContent=find;
+ }
+ ['rngEps','rngRpm','rngLoad'].forEach(function(id){g(id).addEventListener('input',draw);});
+ var q=document.querySelectorAll('#labQuick button');
+ for(var i=0;i<q.length;i++){(function(b){b.addEventListener('click',function(){g('rngEps').value=b.getAttribute('data-e');g('rngRpm').value=b.getAttribute('data-n');g('rngLoad').value=b.getAttribute('data-l');draw();});})(q[i]);}
+ draw();
+})();
+</script>
 
 <section class="adVidGrid" id="adVidGrid_ice-engine">
 <style>

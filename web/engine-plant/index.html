@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四缸内燃机生产制造 · 2.5D 产线全景</title><link rel="canonical" href="https://aegisdelve.com/engine-plant/"><style>
-:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0c5041;--blue:#185fa5;--amber:#ba7517;--font:-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif}
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#243b33;--muted:#708278;--line:#dce5df;--teal:#15715c;--teal-dark:#0c5041;--blue:#185fa5;--amber:#ba7517;--orange:#cb7136;--font:-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font)}
 #errBar{position:fixed;top:0;left:0;right:0;z-index:99;display:none;background:#b5432f;color:#fff;font:12px/1.5 var(--font);padding:7px 14px}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 var(--font);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -94,15 +94,73 @@ footer a:hover{text-decoration:underline}
 .bal-note{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.55}
 .bal-note b{color:var(--teal-dark)}
 @media(max-width:760px){#balWall{padding:10px}#balScroll{margin:0 -4px}}
+/* 新范式骨架（重构：保留原有 3D / 剖面资产，统一章节范式） */
+.hd{position:sticky;top:0;z-index:40;background:rgba(250,251,246,.96);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1500px;margin:auto;padding:10px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hd .brand{font-size:16px;font-weight:700;color:var(--teal);text-decoration:none;letter-spacing:.02em}
+.hd nav{display:flex;gap:15px;flex-wrap:wrap;margin-left:auto}
+.hd nav a{font-size:12.5px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+.hero{max-width:1500px;margin:auto;padding:32px 26px 6px}
+.hero .kick{font-size:11.5px;letter-spacing:.2em;color:var(--orange);margin-bottom:10px}
+.hero h1{font-family:serif;font-size:32px;margin:0 0 8px}
+.hero .sub{font-size:14px;color:var(--muted);margin:6px 0}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero .tags span{font-size:11px;border:1px solid #e6d3ae;background:#fbf4e8;color:#8a6228;border-radius:999px;padding:3px 10px}
+.sec{margin-top:32px;scroll-margin-top:72px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.sec-h .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--orange);letter-spacing:.08em}
+.sec-h h2{font-size:20px;font-weight:600;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--muted)}
+.sec>.lead{font-size:12.5px;color:var(--muted);margin:2px 0 14px;line-height:1.75}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:14px;margin:0 0 6px;font-weight:600}
+.card .en{font-size:10.5px;color:var(--muted);letter-spacing:.04em;margin-left:5px;font-weight:400}
+.card p{font-size:12px;color:var(--muted);margin:5px 0}
+.card .k{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:14px;margin:0}.lab-h .bd{font-size:11.5px;color:var(--muted)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+.lab .grp{margin-bottom:13px}.lab .grp>label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.lab-vis{background:#fbfcfa;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:250px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.lab-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:13px}
+.metric{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.metric .mn{display:block;font-size:10.5px;color:var(--muted)}
+.metric .mv{display:block;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.metric.hi{background:var(--light);border-color:#a9cbb8}.metric.lo{background:#fbf4e8;border-color:#e6d3ae}
+.rv{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.lab-find{font-size:12px;line-height:1.75;background:var(--light);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note{font-size:12px;line-height:1.7;color:var(--muted);background:#fbfcfa;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note b{color:var(--ink)}
+@media(max-width:900px){.cards,.lab-grid,.duo{grid-template-columns:1fr}.hero h1{font-size:26px}}
 </style></head><body>
 <div id="errBar"></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});</script>
-<header class="app-header">
-  <div><h1>四缸内燃机 · 生产制造 2.5D 全景</h1><p class="sub">对标江淮 2.0CTI「一字流」：同一联合厂房自西向东——毛坯缓存 → 缸盖/缸体/曲轴/连杆凸轮四条机加平行线 → 线旁分装 SPS 汇入 → 主装配 → 热试下线 · 左侧布局图可拖拽平移、点钻取，右侧固定画布展示该工位过程（73 工位全覆盖）· 点「跟单巡游」跟一块缸体走完全程</p></div>
-  <div class="meta">No.14 · Engine Plant<br>TOP-DOWN ASSEMBLY</div>
-</header>
+<header class="hd"><div class="hd-in"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#layout-sec">产线全景</a><a href="#process">工艺链</a><a href="#lab">实验台</a><a href="#balWall">平衡墙</a><a href="#source">边界</a>
+</nav></div></header>
+<div class="hero"><div class="kick">ENGINE PLANT · 2.5D ASSEMBLY</div><h1>四缸内燃机 · 生产制造全景</h1><div class="sub">毛坯缓存 → 缸盖/缸体/曲轴/连杆凸轮四条机加平行线 → 线旁分装 SPS 汇入 → 主装配 → 热试下线。</div><div class="tags"><span>对标江淮 2.0CTI「一字流」</span><span>73 工位全覆盖</span><span>跟单巡游 · 拖拽钻取</span></div></div>
 <nav id="navbar"></nav>
 <main>
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">01</span><h2>名实之辨 · 机加线与总装线不是一回事</h2><span class="hint">先把四个生产术语拆开</span></div>
+<p class="lead">发动机厂里最容易混的，是把"机加"和"装配"、"厂房布局"和"物流方式"当成同一层的事。优化逻辑不同，工具也不同。</p>
+<div class="cards">
+<div class="card"><h3>机加 / 装配</h3><p>机加是减材，目标是尺寸与形位精度（缸孔珩磨、曲轴磨削）；装配是增材，目标是配合与节拍（拧紧、选配、合装）。前者看 CPK，后者看 ATT。</p><div class="k"><b>关键词：</b>减材 / 精度 / CPK · 增材 / 配合 / 节拍</div></div>
+<div class="card"><h3>一字流 / SPS</h3><p>一字流是厂房布局——物料自西向东单向推进，不折返；SPS 是线旁分供——零件按台套配送到工位旁。一个是空间组织，一个是物流方式。</p><div class="k"><b>关键词：</b>单向流 / 不折返 · 台套配送 / 线旁</div></div>
+<div class="card"><h3>毛坯 / 工件</h3><p>毛坯是铸造或锻造来的初始形态，工件是经过机加工、带精度的中间品。跟单巡游看的正是同一块缸体从毛坯一步步长出精度的过程。</p><div class="k"><b>关键词：</b>铸锻毛坯 / 机加中间品 / 可追溯</div></div>
+<div class="card"><h3>热试 / EOL</h3><p>热试是点火运行下的性能与密封验证，EOL 是下线前的综合检测。两者都属质量门，但热试要消耗燃油并产生排放，EOL 多为冷态测量。</p><div class="k"><b>关键词：</b>点火验证 / 冷态检测 / 质量门</div></div>
+</div>
+<div class="note"><b>一句话结论：</b>机加线决定"做得准不准"，总装线决定"出得快不快"——前者瓶颈在设备精度与换刀，后者瓶颈在工位节拍与物流齐套。</div>
+</section>
+
+<section class="sec" id="layout-sec">
+<div class="sec-h"><span class="no">02</span><h2>产线全景 · 2.5D 一字流布局</h2><span class="hint">拖拽平移 · 点工位钻取 · 跟单巡游</span></div>
 <div id="tourBar" hidden>
   <button type="button" class="tb-btn" id="tourPlay" title="播放/暂停">▶</button>
   <button type="button" class="tb-btn" id="tourPrev" title="上一站">⏮</button>
@@ -133,13 +191,118 @@ footer a:hover{text-decoration:underline}
   <div id="panel" hidden><div id="panel-hd"><h3 id="pTitle"></h3><span id="pTag"></span><button id="pClose" type="button" aria-label="关闭">×</button></div><div id="pBody"></div><div id="pChips"></div></div>
 </aside>
 </div>
+</section>
 
-<section id="balWall">
+<section class="sec" id="process">
+<div class="sec-h"><span class="no">03</span><h2>工艺链 · 四条机加平行线如何汇入总装</h2><span class="hint">机加决定精度，总装决定节拍</span></div>
+<p class="lead">同一联合厂房里，缸盖、缸体、曲轴、连杆凸轮四条机加线平行推进，各自把毛坯加工成有精度要求的工件；线旁分装 SPS 按台套配送，最终汇入主装配。</p>
+<div class="cards">
+<div class="card"><h3>缸体线</h3><p>铸造毛坯 → 铣基准面 → 粗/精镗缸孔 → 珩磨 → 主轴承孔加工 → 清洗 → 尺寸检测。缸孔圆柱度与珩磨网纹直接影响机油消耗与活塞环密封。</p><div class="k"><b>质量门：</b>缸孔精度 / 主轴承孔同轴度</div></div>
+<div class="card"><h3>缸盖线</h3><p>铸造毛坯 → 基准铣削 → 气门座圈与导管压装 → 密封带加工 → 清洗 → 气密性检测。气门密封面角度与同轴度决定燃烧室密封。</p><div class="k"><b>质量门：</b>气密 / 气门座接触带宽</div></div>
+<div class="card"><h3>曲轴线</h3><p>锻造毛坯 → 粗车 → 主轴颈/连杆颈磨削 → 动平衡 → 抛光。轴颈圆度与表面粗糙度决定轴瓦油膜能否建立。</p><div class="k"><b>质量门：</b>轴颈尺寸 / 动平衡等级</div></div>
+<div class="card"><h3>连杆凸轮线</h3><p>锻造 → 锯切/分离 → 大小头孔加工 → 磨削 → 连杆螺栓装配；凸轮轴另行磨削与相位检测。连杆大头孔圆柱度影响轴瓦贴合。</p><div class="k"><b>质量门：</b>孔距 / 重量分组 / 相位</div></div>
+</div>
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>总装主线</h3><p>缸体上线 → 曲轴装入 → 活塞连杆选配装配 → 缸盖合装 → 正时系统 → 附件与管路 → 机油/冷却液加注 → 热试 → EOL 下线。</p><p>主线工位按节拍排布，关键拧紧点做扭矩-角度双控并上传 MES，实现单台追溯。</p></div>
+<div class="panel"><h3>SPS 线旁分供</h3><p>按台套把零件配送到工位旁，减少线边库存与取件行走。齐套是前提——缺一件就会打断整线节拍。</p><p>与"一字流"配合：零件从西向东单向推进，不折返、不逆流，物流路径与装配路径同向。</p></div>
+</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>核心互动 · 产能与节拍决策实验台</h2><span class="hint">产量 × 瓶颈工时 × 班次，看需要几条线</span></div>
+<p class="lead">给定目标产量、瓶颈工位工时与班次制度，实验台算出单线所需节拍、理论产能与需要的线数。<b>这是产能规划的量级估算，不是排产系统。</b></p>
+<div class="lab">
+<div class="lab-h"><h3>产能节拍切换台</h3><span class="bd">产量 / 瓶颈 / 班次 / 工作日 四维联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>目标年产量 <span class="rv" id="qVal">30 万台</span></label><input type="range" id="rngQ" min="5" max="60" step="1" value="30"></div>
+<div class="grp"><label>瓶颈工位 CT <span class="rv" id="ctVal">180 秒</span></label><input type="range" id="rngCt" min="60" max="300" step="10" value="180"></div>
+<div class="grp"><label>班次 <span class="rv" id="shiftVal">2 班</span></label><input type="range" id="rngShift" min="1" max="3" step="1" value="2"></div>
+<div class="grp"><label>年工作天数 <span class="rv" id="daysVal">300 天</span></label><input type="range" id="rngDays" min="250" max="330" step="5" value="300"></div>
+</div>
+<div class="lab-vis"><div id="labSvg"></div><div class="cap">单线所需节拍 vs 瓶颈 CT · 柱高按同一时间标尺</div></div>
+</div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">单线所需节拍</span><span class="mv" id="oAtt">—<small>秒/台</small></span></div>
+<div class="metric"><span class="mn">单线理论年产能</span><span class="mv" id="oCap">—<small>万台</small></span></div>
+<div class="metric"><span class="mn">需要线数</span><span class="mv" id="oLines">—<small>条</small></span></div>
+<div class="metric lo"><span class="mn">瓶颈利用率</span><span class="mv" id="oUtil">—<small>%</small></span></div>
+<div class="metric"><span class="mn">规划判定</span><span class="mv" id="oVerdict" style="font-size:13px">—</span></div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="note"><b>模型口径：</b>每班有效工时按 7.5 h 计，年有效时间 = 工作天数 × 班次 × 7.5 × 3600 秒；单线理论产能 = 年有效时间 ÷ 瓶颈 CT；需要线数向上取整，实际节拍按分摊产量反算；瓶颈利用率 = CT ÷ 实际节拍。<b>不含设备开动率、换型、良率与维修停机，不构成投资测算。</b></div>
+</div>
+</section>
+
+<section class="sec" id="balWall">
+<div class="sec-h"><span class="no">05</span><h2>工位工时平衡墙 · 线平衡结构</h2><span class="hint">CT / ATT / 平衡率随工位切换</span></div>
   <div id="balHd"><b>工位工时平衡墙 · <span id="balLine">—</span></b><span class="bal-meta" id="balStat">—</span><span class="bal-rate" id="balRate">—</span></div>
   <div id="balScroll"><svg id="balSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工位工时平衡墙"></svg></div>
   <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
 </section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>内燃机页：</b>四冲程循环、曲柄连杆机构、配气与示功图归<a href="/ice-engine/">内燃机页</a>。本页只讲这些零件怎么被造出来、怎么装起来。</p>
+<p><b>电机产线页：</b>定子/转子/电控产线的共线与分线判断归<a href="/motor-production/">电机产线页</a>；两页共用同一套 2.5D 演示引擎，但工艺逻辑不同。</p>
+<p><b>车身结构页：</b>白车身与承载路径归<a href="/body-structure/">车身结构页</a>。本页不涉及整车装配。</p>
+<p><b>传动系统页：</b>减速器与变速机构的总成制造不在本页范围，归<a href="/transmission/">传动系统页</a>。</p></div>
+<div class="panel"><h3>口径与可信度</h3>
+<p><b>布局对标：</b>江淮 2.0CTI「一字流」为公开报道的布局参照；本页工位、设备外形与位置均为教学重绘。</p>
+<p><b>工时数据：</b>平衡墙的 CT / ATT 为按工艺复杂度生成的示意值，非实测，仅用于展示线平衡结构。</p>
+<p><b>产能实验台：</b>每班 7.5 h 有效工时、不含开动率与良率，属量级估算；实际排产需另建 MPS 模型。</p>
+<p><b>工序覆盖：</b>73 工位为演示集，重点展示工序间的物流与汇入关系，不对应任何工厂的专有工艺参数。</p></div>
+</div>
+</section>
 </main>
+<script>
+(function(){
+ var g=function(id){return document.getElementById(id);};
+ if(!g('rngQ'))return;
+ function draw(){
+  var Q=Number(g('rngQ').value),CT=Number(g('rngCt').value),S=Number(g('rngShift').value),D=Number(g('rngDays').value);
+  var T=D*S*7.5*3600;
+  var single=T/(Q*10000);
+  var cap=T/CT/10000;
+  var lines=Math.max(1,Math.ceil(Q/cap));
+  var att=T/(Q*10000/lines);
+  var util=CT/att*100;
+  g('qVal').textContent=Q+' 万台';g('ctVal').textContent=CT+' 秒';g('shiftVal').textContent=S+' 班';g('daysVal').textContent=D+' 天';
+  g('oAtt').innerHTML=single.toFixed(1)+'<small>秒/台</small>';
+  g('oCap').innerHTML=cap.toFixed(2)+'<small>万台</small>';
+  g('oLines').innerHTML=lines+'<small>条</small>';
+  g('oUtil').innerHTML=util.toFixed(1)+'<small>%</small>';
+  var verdict=util>95?'瓶颈吃紧':(util>75?'节拍有余量':'线数偏多');
+  g('oVerdict').textContent=verdict;
+  var W=460,H=190,x0=52,y0=30,bh=120;
+  var maxv=Math.max(single,CT,1)*1.18;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="单线所需节拍与瓶颈工位工时的对比">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fbfcfa"/>';
+  s+='<text x="12" y="17" font-size="11.5" font-weight="700" fill="#243b33">单线所需节拍 vs 瓶颈 CT（秒/台）</text>';
+  s+='<line x1="'+x0+'" y1="'+(y0+bh)+'" x2="'+(W-12)+'" y2="'+(y0+bh)+'" stroke="#708278"/>';
+  var bars=[['单线所需',single,'#cb7136',118],['瓶颈 CT',CT,'#15715c',288]];
+  bars.forEach(function(b){
+   var h=b[1]/maxv*bh;
+   s+='<rect x="'+b[3]+'" y="'+(y0+bh-h)+'" width="54" height="'+h+'" rx="4" fill="'+b[2]+'" opacity=".9"/>';
+   s+='<text x="'+(b[3]+27)+'" y="'+(y0+bh-h-7)+'" font-size="11" font-weight="700" fill="'+b[2]+'" text-anchor="middle">'+b[1].toFixed(1)+'s</text>';
+   s+='<text x="'+(b[3]+27)+'" y="'+(y0+bh+15)+'" font-size="10.5" fill="#647770" text-anchor="middle">'+b[0]+'</text>';
+  });
+  s+='<text x="12" y="'+(y0+10)+'" font-size="10" fill="#88938a">'+maxv.toFixed(0)+'s</text>';
+  s+='<text x="12" y="'+(y0+bh)+'" font-size="10" fill="#88938a">0</text>';
+  s+='<text x="'+(W-12)+'" y="'+(H-8)+'" font-size="10.5" fill="#88938a" text-anchor="end">需要 '+lines+' 条线 · 瓶颈利用率 '+util.toFixed(1)+'%</text>';
+  s+='</svg>';
+  g('labSvg').innerHTML=s;
+  var find='目标 '+Q+' 万台/年、年工作 '+D+' 天 × '+S+' 班，年有效时间约 '+(T/3600/1000).toFixed(0)+' 千小时。';
+  find+='若只建一条线，节拍要压到 '+single.toFixed(1)+' 秒/台，而瓶颈工位就要 '+CT+' 秒——'+(single<CT?'单线做不到，必须并线或改造瓶颈。':'单线可以覆盖，但有 '+lines+' 条线时实际节拍放宽到 '+att.toFixed(1)+' 秒。');
+  find+=' 当前瓶颈利用率 '+util.toFixed(1)+'%，'+(verdict==='瓶颈吃紧'?'缓冲不足，设备故障或来料波动会直接拖累产出。':(verdict==='节拍有余量'?'留有合理缓冲，适合应对换型与停机。':'产能富余较多，可考虑并线或减少班次。'));
+  g('labFind').textContent=find;
+ }
+ ['rngQ','rngCt','rngShift','rngDays'].forEach(function(id){g(id).addEventListener('input',draw);});
+ draw();
+})();
+</script>
 
 <section class="adVidGrid" id="adVidGrid_engine-plant">
 <style>

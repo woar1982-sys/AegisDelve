@@ -91,12 +91,72 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 .bal-note{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.55}
 .bal-note b{color:var(--teal-dark)}
 @media(max-width:760px){#balWall{padding:10px}#balScroll{margin:0 -4px}}
+/* 新范式骨架（重构：保留原有 3D / 剖面资产，统一章节范式） */
+.hd{position:sticky;top:0;z-index:40;background:rgba(250,251,246,.96);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1500px;margin:auto;padding:10px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hd .brand{font-size:16px;font-weight:700;color:var(--teal);text-decoration:none;letter-spacing:.02em}
+.hd nav{display:flex;gap:15px;flex-wrap:wrap;margin-left:auto}
+.hd nav a{font-size:12.5px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+.hero{max-width:1500px;margin:auto;padding:32px 26px 6px}
+.hero .kick{font-size:11.5px;letter-spacing:.2em;color:var(--orange);margin-bottom:10px}
+.hero h1{font-family:serif;font-size:32px;margin:0 0 8px}
+.hero .sub{font-size:14px;color:var(--muted);margin:6px 0}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero .tags span{font-size:11px;border:1px solid #e6d3ae;background:#fbf4e8;color:#8a6228;border-radius:999px;padding:3px 10px}
+.sec{margin-top:32px;scroll-margin-top:72px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.sec-h .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--orange);letter-spacing:.08em}
+.sec-h h2{font-size:20px;font-weight:600;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--muted)}
+.sec>.lead{font-size:12.5px;color:var(--muted);margin:2px 0 14px;line-height:1.75}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:14px;margin:0 0 6px;font-weight:600}
+.card .en{font-size:10.5px;color:var(--muted);letter-spacing:.04em;margin-left:5px;font-weight:400}
+.card p{font-size:12px;color:var(--muted);margin:5px 0}
+.card .k{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:14px;margin:0}.lab-h .bd{font-size:11.5px;color:var(--muted)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+.lab .grp{margin-bottom:13px}.lab .grp>label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.lab-vis{background:#fbfcfa;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:250px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.lab-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:13px}
+.metric{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.metric .mn{display:block;font-size:10.5px;color:var(--muted)}
+.metric .mv{display:block;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.metric.hi{background:var(--light);border-color:#a9cbb8}.metric.lo{background:#fbf4e8;border-color:#e6d3ae}
+.rv{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.lab-find{font-size:12px;line-height:1.75;background:var(--light);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note{font-size:12px;line-height:1.7;color:var(--muted);background:#fbfcfa;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;margin-top:12px}
+.note b{color:var(--ink)}
+@media(max-width:900px){.cards,.lab-grid,.duo{grid-template-columns:1fr}.hero h1{font-size:26px}}
 </style></head><body>
 <div id="errBar"></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('errBar');if(!b){b=document.createElement('div');b.id='errBar';(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.innerHTML='<b>脚本错误：</b>'+(e.message||'未知')+(e.lineno?'（第 '+e.lineno+' 行）':'')+'　· 请截图反馈';});</script>
-<header class="app-header"><div><div class="eyebrow">E-DRIVE / MANUFACTURING</div><h1>两条产线，看懂电机怎么造出来</h1><div class="sub">对标零跑湖州凌昇「四合一」：定子、转子、电控、总装四工序同一厂区集中 —— 左侧布局图拖拽平移，右侧固定画布展示 14 个工位过程 · 点「跟单巡游」跟一套定子走完全程</div></div><div style="text-align:right"><span class="badge">教学示意 · 工艺为公开资料整理</span><div class="sub" style="margin-top:7px">等距轴测 2.5D · 拖拽平移 · 点工位牌看工序与演示 · 单文件离线可运行</div></div></header>
+<header class="hd"><div class="hd-in"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#layout-sec">产线 2.5D</a><a href="#proc">工艺对照</a><a href="#decide">实验台</a><a href="#evidence">硬证据</a><a href="#source">边界</a>
+</nav></div></header>
+<div class="hero"><div class="kick">E-DRIVE / MANUFACTURING</div><h1>两条产线，看懂电机怎么造出来</h1><div class="sub">定子、转子、电控、总装四工序同厂区集中——左侧布局图拖拽平移，右侧固定画布展示 14 个工位过程，点「跟单巡游」跟一套定子走完全程。</div><div class="tags"><span>教学示意 · 工艺为公开资料整理</span><span>等距轴测 2.5D · 拖拽平移</span><span>单文件离线可运行</span></div></div>
 <nav id="navbar"></nav>
-<main><section class="panel"><h2><span class="num">01</span>看产线 · 2.5D 布局：定子共线、转子分线、电控与总装共线（四合一集中）</h2>
+<main>
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">01</span><h2>名实之辨 · "共线"不是"并线"</h2><span class="hint">先把生产组织里的四个词拆开</span></div>
+<p class="lead">电机产线里最容易混的，是把"放在一个厂区"当成"走在一条线上"。转子为什么必须分开、定子为什么可以共线，答案不在同一层。</p>
+<div class="cards">
+<div class="card"><h3>共线</h3><p>同一条产线通过切换工装与程序，交替生产不同型号。经济性判断：换型损失是否小于第二台设备的分摊成本。</p><div class="k"><b>关键词：</b>柔性混线 / 换型 / 设备投资</div></div>
+<div class="card"><h3>并线</h3><p>两类工艺链物理合并成一套设备。永磁转子的整体充磁与异步转子的 660℃ 铸铝环境互斥，<b>物理上做不到</b>。</p><div class="k"><b>关键词：</b>无磁区 ≤5mT / 高温熔炼 / 互斥</div></div>
+<div class="card"><h3>四合一</h3><p>定子、转子、电控、总装四工序在同一厂区集中，缩短物流、共用配套；<b>同厂区不等于同产线</b>，转子仍是两条独立线。</p><div class="k"><b>关键词：</b>同厂区集中 / 物流 / 独立线体</div></div>
+<div class="card"><h3>ATT / CT</h3><p>ATT 是整线节拍，CT 是单工位周期时间。瓶颈工位的 CT 决定 ATT；平衡率＝ΣCT÷（瓶颈 CT × 工位数）。</p><div class="k"><b>关键词：</b>瓶颈 / 线平衡 / 节拍余量</div></div>
+</div>
+<div class="note"><b>一句话结论：</b>转子分开是物理约束，不看产量；定子与总装共线是经济选择，看换型频次。把这两类判断混在一起，产线方案就会跑偏。</div>
+</section>
+
+<section class="sec" id="layout-sec"><div class="sec-h"><span class="no">02</span><h2>看产线 · 2.5D 布局：定子共线、转子分线、电控与总装共线</h2><span class="hint">拖拽平移 · 点工位牌看工序与过程演示</span></div>
 <div id="tourBar" hidden>
   <button type="button" class="tb-btn" id="tourPlay" title="播放/暂停">▶</button>
   <button type="button" class="tb-btn" id="tourPrev" title="上一站">⏮</button>
@@ -130,7 +190,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <p class="hint" style="margin-top:9px">布局对标零跑湖州凌昇「四合一」电驱工厂：定子线、PMSM/IM 转子线、电控线与电驱总装线同厂区集中，四工序并行后汇入总装。橙色转子线做磁钢与充磁（无磁区 ≤5mT），紫色转子线做 660℃ 铸铝，两条转子线之间为互斥隔离带；蓝色电控线做 PCBA 贴装、灌封与 EOL 标定。各线间物流虚线统一走 90° 正交折角。点工位牌，右侧固定画布展示该工序正在做的事（图示尺寸位置始终不变，切换不跳动）；「跟单巡游」跟一套定子铁芯从冲片到整机下线。仅示意工序与布局关系，不对应任何工厂的实际设备外形与位置。</p>
 </section>
 
-<section class="panel"><h2><span class="num">02</span>工艺对照 · 哪些共线、哪些必须分开</h2>
+<section class="sec" id="proc"><div class="sec-h"><span class="no">03</span><h2>工艺对照 · 哪些共线、哪些必须分开</h2><span class="hint">定子 / 转子 / 总装 三段对照</span></div>
 <div class="proc-scroll"><table class="proc"><thead><tr><th style="width:88px">工段</th><th>永磁同步 PMSM</th><th>感应异步 IM</th><th style="width:150px">能否共线</th></tr></thead><tbody>
 <tr><td>定子</td><td class="flowline">冲片叠压 → 插绝缘纸 → 发卡成型 → 插线 → 扩口 → 扭头 → 切平 → <b>激光焊接</b> → 涂敷浸漆 → 铜鼻子焊接 → EOL<br><span class="hint">扁线为当前主流，槽满率约 60–70%，6–10 层</span></td><td class="flowline">冲片叠压 → 绕组（扁线或圆线）→ 嵌线 → 整形 → <b>浸漆 VPI</b> → 接线 → EOL<br><span class="hint">若同样采用扁线，工艺链与左侧高度重合</span></td><td><span class="ok">可共线</span><br><span class="hint">同走扁线时工艺链基本一致，换型靠工装＋程序</span></td></tr>
 <tr><td>转子</td><td class="flowline">插磁钢 → 注塑/涂敷固化 → 叠装 → 动平衡 → <b>整体充磁</b> → 表磁检测 → 压装 → 打标<br><span class="hint">充磁脉冲上万安培，周边需无磁区 ≤5mT，磁钢防吸附异物</span></td><td class="flowline">轴加工 → 铁芯叠压 → <b>铸铝（离心/压铸）或铜条感应钎焊</b> → 动平衡 → 浸漆 → 压装<br><span class="hint">熔铝约 660℃／铜钎焊高温，与磁场无关</span></td><td><span class="no">必须分开</span><br><span class="hint">设备、环境、安全要求互斥，物理上无法并线</span></td></tr>
@@ -139,7 +199,10 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <p class="hint" style="margin-top:9px">判断口径来自自动化产线实践：<b>凡与磁钢位置直接相关的工位都要换</b>（插磁钢／点胶头／动平衡夹具／表磁探头）；凡与外形、电气相关的工位可以共用。</p>
 </section>
 
-<section class="panel"><h2><span class="num">03</span>共线还是分线 · 拖动参数看建议</h2>
+<section class="sec" id="decide"><div class="sec-h"><span class="no">04</span><h2>核心互动 · 共线还是分线决策实验台</h2><span class="hint">产量 × 换型频次，看设备投资的临界点</span></div>
+<p class="lead">拖动产量与换型次数，实验台给出定子线、转子线、总装线的共线建议。<b>这是定性决策器，不是设备投资测算</b>：转子分开是物理约束，与参数无关。</p>
+<div class="lab">
+<div class="lab-h"><h3>共线决策切换台</h3><span class="bd">产量 / 换型 二维联动</span></div>
 <div class="decision-grid">
 <div class="dec-slider"><label>两类电机月合计产量 <output id="vol-out">20000 台</output></label><input id="vol" type="range" min="2000" max="60000" step="1000" value="20000"><div class="rangehead"><span>小批量 2k</span><span>大规模 60k</span></div></div>
 <div class="dec-slider"><label>每月换型次数 <output id="chg-out">4 次</output></label><input id="chg" type="range" min="0" max="30" step="1" value="4"><div class="rangehead"><span>几乎不换型 0</span><span>频繁换型 30</span></div></div>
@@ -150,19 +213,27 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <div class="vrow"><div class="vk">总装线</div><div class="vt"><span class="vtag share">可共线</span><span>合装、压装、EOL 测试台与 MES 追溯共用，靠程序与工装区分车型。</span></div></div>
 <div class="vrow"><div class="vk">判断边界</div><div class="vt" id="verdict-edge">换型损失低于第二台设备的分摊成本，共线划算。</div></div>
 </div></div>
-<p class="hint" style="margin-top:9px">这是一个定性决策器：按调研得到的行业经验（换型时间、专线/混线模式）给出方向性建议，不用于设备投资的精确测算。</p>
+<div class="note"><b>模型口径：</b>按行业经验（柔性混线换型 20–30 min、专线大规模模式）给出方向性建议；定子是否共线还取决于两类是否都走扁线。<b>不用于设备投资测算。</b></div>
+</div>
 </section>
 
-<section class="panel"><h2><span class="num">04</span>三条硬证据 · 为什么转子不能凑合共线</h2>
+<section class="sec" id="evidence"><div class="sec-h"><span class="no">05</span><h2>三条硬证据 · 为什么转子不能凑合共线</h2><span class="hint">物理约束 / 经济性 / 产线实例</span></div>
 <div class="cmp2">
 <div class="reason orange"><h3>① 工艺与环境互斥</h3><div class="en">物理条件决定了无法并线</div><ol><li>整体充磁需要<b>脉冲上万安培</b>的瞬时电流，周边要求<b>无磁区 ≤5mT</b>；磁钢工位要防吸附异物。</li><li>异步转子走<b>熔铝约 660℃ 的离心/压铸</b>，或铜条感应钎焊，是高温与粉尘工况。</li><li>一个怕磁场干扰、一个是高温熔炼——把两者放进同一工位区，安全与质量都无法保证。</li></ol></div>
 <div class="reason purple"><h3>② 换型损失与产量差</h3><div class="en">经济性的边界在换型频次</div><ol><li>如果每月换型十几次，或两类产量悬殊，共线的换型损失会超过<b>第二台设备的分摊成本</b>，此时专线更省。</li><li>柔性混线换型可做到 <span class="formula">20–30 min</span>，多见于 Tier1 多品种小批量。</li><li>头部车企（弗迪西安/长沙/常州、特斯拉上海）走的是<b>专线大规模</b>路线。</li></ol></div>
 </div>
 </section>
 
-<section class="panel src"><h2><span class="num">05</span>资料来源与边界</h2>
+<section class="sec" id="balWall">
+<div class="sec-h"><span class="no">06</span><h2>工位工时平衡墙 · 线平衡结构</h2><span class="hint">CT / ATT / 平衡率随工位切换</span></div>
+  <div id="balHd"><b>工位工时平衡墙 · <span id="balLine">—</span></b><span class="bal-meta" id="balStat">—</span><span class="bal-rate" id="balRate">—</span></div>
+  <div id="balScroll"><svg id="balSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工位工时平衡墙"></svg></div>
+  <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
+</section>
+
+<section class="sec" id="source"><div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
 <div class="notice">本页为公开资料的整理与教学重绘：厂房布局对标零跑湖州凌昇「四合一」集中工厂（定子/转子/电控/总装同厂区），工艺链、设备布局与决策逻辑是行业通行做法的概括，不代表任何一家工厂的实际产线布置或专有工艺参数。</div>
-<ul>
+<ul class="src">
 <li>四合一集中布局（布局对标）：零跑湖州凌昇电驱工厂定子、转子、控制器、电驱总装四大工序同厂区完成——威电智见探访实录；电控线工序（PCBA 贴装→功率模块焊接→灌封→EOL 标定）为控制器制造的通行流程概括，非该厂逐工位实证。</li>
 <li>共线判断标准与柔性混线边界：久巨自动化关于电机多地共线生产的分析——与磁钢位置相关工位必须更换、与外形电气相关工位可共用，换型频次决定共线还是第二专线。</li>
 <li>永磁转子整体充磁工艺与无磁区要求：麦格雷博（MAGNET）等充磁设备厂商的公开技术资料。</li>
@@ -170,14 +241,22 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <li>电驱工厂自动化率与产线实例：零跑湖州电驱工厂（定子自动化约 75%、转子约 95%）、蔚来第四代电驱（铸铝转子＋W-Pin 连续波绕组）等公开报道。</li>
 <li>2.5D 产线视图与工位过程演示：自研等距轴测 SVG 引擎（零依赖、单文件），与内燃机产线页（engine-plant）共用同一套参数化演示场景库，设备为程序化图形，无外部模型依赖。</li>
 </ul>
-<p class="hint">边界：① 定子是否共线的关键在于两类是否都走扁线——若一路圆线一路扁线，定子也难以共线；② "可共线"指工艺上可行，实际是否采用还看产量结构、厂房与投资；③ 少量车企采用第三条路线（如宝马新世代的励磁同步 EESM），不在本页两类对比之内。</p>
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>电机页：</b>两类电机的原理、转子结构、效率特性归<a href="/ev-motor/">电机对比页</a>。本页只讲这些电机怎么造出来，不重复讲原理。</p>
+<p><b>电控页：</b>PCBA 贴装背后讲什么、功率模块与 OBC 的器件原理归<a href="/power-electronics/">电控页</a>。本页只把电控线当产线的一段。</p>
+<p><b>混动耦合页：</b>双电机在整车上的功率分流与能量管理归<a href="/hybrid-coupling/">混动耦合页</a>。本页只谈制造，不谈整车标定。</p>
+<p><b>发动机产线页：</b>缸体/缸盖产线与四缸机总装的对照，见<a href="/engine-plant/">发动机产线页</a>；两页共用同一套 2.5D 演示引擎。</p></div>
+<div class="panel"><h3>口径与可信度</h3>
+<p><b>布局对标：</b>零跑湖州凌昇"四合一"同厂区集中是公开报道的布局参照；本页工位、设备外形与位置均为教学重绘。</p>
+<p><b>共线判断：</b>来自自动化产线实践——与磁钢位置直接相关的工位必须换，与外形电气相关的工位可共用。</p>
+<p><b>工时数据：</b>平衡墙的 CT/ATT 为按工艺复杂度生成的示意值，非实测，仅用于展示线平衡结构。</p>
+<p><b>第三条路线：</b>宝马新世代的励磁同步 EESM 不在本页两类对比之内。</p></div>
+</div>
+<p class="hint" style="margin-top:12px">补充边界：① 定子是否共线的关键在于两类是否都走扁线——若一路圆线一路扁线，定子也难以共线；② "可共线"指工艺上可行，实际是否采用还看产量结构、厂房与投资；③ 少量车企采用第三条路线（如宝马新世代的励磁同步 EESM），不在本页两类对比之内。</p>
 </section>
 
-<section id="balWall">
-  <div id="balHd"><b>工位工时平衡墙 · <span id="balLine">—</span></b><span class="bal-meta" id="balStat">—</span><span class="bal-rate" id="balRate">—</span></div>
-  <div id="balScroll"><svg id="balSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工位工时平衡墙"></svg></div>
-  <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
-</section>
+
 </main>
 
 <section class="adVidGrid" id="adVidGrid_motor-production">
