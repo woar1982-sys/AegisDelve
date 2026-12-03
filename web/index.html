@@ -47,39 +47,6 @@
   #preface{padding-top:18px}
   h2{font-size:13px;font-weight:500;letter-spacing:.28em;color:var(--dim);margin-bottom:20px}
 
-  /* ===== 缘起 ===== */
-  .bio{
-    background:var(--paper);border:1px solid var(--line);border-radius:14px;
-    padding:34px 38px 30px;
-  }
-  .bio .serif{font-family:"Songti SC","STSong","Songti TC",Georgia,"Noto Serif SC",serif}
-  .bio p{font-size:15.5px;color:#3d5750;line-height:2.05;margin-bottom:17px;letter-spacing:.01em}
-  .bio p:last-of-type{margin-bottom:0}
-  .bio p.first::first-letter{
-    float:left;font-size:46px;line-height:.92;padding:4px 10px 0 0;color:var(--teal);font-weight:500;
-  }
-  .bio strong{color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,#d8ece5 62%);padding:0 1px}
-  .chapter{display:flex;align-items:baseline;gap:11px;margin:28px 0 13px}
-  .chapter .ch-no{
-    font-size:11.5px;color:var(--teal);border:1px solid #b7ddd6;background:var(--tealbg);
-    border-radius:4px;padding:0 7px;line-height:1.7;letter-spacing:0;font-family:-apple-system,sans-serif;
-  }
-  .chapter .ch-t{font-size:15.5px;letter-spacing:.2em;color:var(--ink);font-weight:600}
-  .chapter .ch-y{margin-left:auto;font-size:11.5px;color:#a9b6ad;letter-spacing:.1em;font-family:Arial,Helvetica,sans-serif}
-  .trail{
-    margin-top:26px;padding-top:20px;border-top:1px dashed var(--line);
-    display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--dim);
-  }
-  .trail .step{
-    border:1px solid var(--line);border-radius:10px;padding:4px 12px 5px;background:#fff;
-    display:flex;flex-direction:column;line-height:1.35;
-  }
-  .trail .step b{font-weight:600;font-size:12.5px;color:var(--muted);letter-spacing:.06em;font-family:-apple-system,sans-serif}
-  .trail .step i{font-style:normal;font-size:10.5px;color:#a9b6ad;letter-spacing:.02em;font-family:Arial,Helvetica,sans-serif}
-  .trail .step.now{border-color:#9fd4d3;background:var(--tealbg)}
-  .trail .step.now b{color:var(--teal)}
-  .trail .arw{color:#c3cfc2;font-size:11px}
-
   /* ===== 作品导语 ===== */
   .preface{
     background:var(--paper);border:1px solid var(--line);border-left:3px solid #b7ddd6;border-radius:12px;
@@ -289,7 +256,7 @@
   }
   .beian-icon{width:13px;height:auto;vertical-align:-2px;margin-right:5px}
 
-  /* ===== 折叠区块（引言 / 缘起 / 交流） ===== */
+  /* ===== 折叠区块（引言 / 交流） ===== */
   .fold-sec{position:relative}
   .fold-toggle{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;
     padding:0;margin:0 0 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:left;user-select:none}
@@ -319,7 +286,6 @@
     <nav>
       <a href="#works">作品</a>
       <a href="#notes">笔记</a>
-      <a href="#about">缘起</a>
       <a href="#feedback">交流</a>
     </nav>
   </div>
@@ -1923,39 +1889,6 @@
     </div>
   </section>
 
-  <section id="about">
-    <h2>缘起 · ABOUT</h2>
-    <div class="bio serif" data-edit="about.body">
-      <p class="first">大学我读的是机械——准确说叫「过程装备与控制工程」，前身是化工机械。压力容器、流体输送、传热，这些课真正教给我的不是公式，而是一种看世界的方式：遇见任何东西，先问一句，<strong>它受什么力，靠什么撑着，按什么顺序动。</strong>后来我离开了课堂，这句话没变，只是问的对象从一台机器，慢慢变成了一整条供应链。</p>
-
-      <div class="chapter"><span class="ch-no">一</span><span class="ch-t">海边</span><span class="ch-y">2000 — 2012</span></div>
-      <p>2000 年到大连读书，海就在学校旁边，看了四年潮涨潮落。2004 年毕业去了烟台——上海通用东岳基地，动力总成与整车制造。在装配线旁跟螺栓、扭矩、装配顺序打交道：一个垫片装反，整台机器都要重来。后来转做计划，把原材料库存从两天压到一天，学着用数字去安排一件还没有发生的事。那几年我想明白一件事：<strong>机器是装出来的，也是排出来的。</strong>从看得见的装配，到看不见的计划，这条路我走到了今天。</p>
-
-      <div class="chapter"><span class="ch-no">二</span><span class="ch-t">塞外</span><span class="ch-y">2011 — 2019</span></div>
-      <p>2011 年，我调入上海亚太总部做项目物流，也是最早加入张家口发动机项目的中方物流人员之一，第二年正式北上。张家口的风是真的大，冬天能把人吹得站不住。我们在一片空地上建一座全新的发动机工厂：从零搭起计划与物流的组织，跑通 SAP 上线，自己写 VBA 工具，一直做到 30 JPH 的量产。七年，从一片工地到一台台发动机下线。那是我第一次完整地把一件事从无做到有——后来才发现，<strong>这件事我会上瘾。</strong></p>
-
-      <div class="chapter"><span class="ch-no">三</span><span class="ch-t">川渝</span><span class="ch-y">2019 — 至今</span></div>
-      <p>2019 年，我把家安在了成都。不是为了调动，就是喜欢——气候、饮食、文化，还有那种不着急的劲头。后来项目转到重庆建厂，两地跑了几年，反倒让我把这两座看起来很相似的城市看清楚了：<strong>成都平原上的从容是被水养出来的，重庆山城里的硬气是挤出来的。</strong>同一条江，两种性格。</p>
-      <p>今天我的主业是供应链——计划与物流的那一段。</p>
-
-      <p style="margin-top:22px">工作之外，我还留着一些没长大的东西。星舰的每一次发射我都看；都江堰那套运转了两千两百年、至今还在灌溉成都平原的水利系统，我反复琢磨；也做三维机械设计与动画——纯粹是想看清楚一个东西到底是怎么动起来的。</p>
-
-      <p>这些事在很长一段时间里只是兴趣，是随手种下的种子，是长到一半就停在那儿的树苗。AI 时代改变了一件事：<strong>过去要翻十几本书、跑几个地方才可能弄明白的问题，如今可以自己查、自己算、自己做出来看。</strong>门槛降下来之后，那些搁置多年的种子，终于有机会长成大树。</p>
-
-      <p>这个站就是我的苗圃：每一个作品都始于某个瞬间冒出的疑问，动手做成一个能拨动的模型，再把背后的道理讲清楚。它们还不多，但都是从土里真正长出来的，而且会一直长下去——我做了多年的生产计划（MPS）、物料计划（MRP）、物流规划与包装、供应链管理，是这里将来分量最重的几件，因为牵涉企业数据，正在脱敏整理，整理好就上架。</p>
-
-      <p>从零搭一座工厂，从零搭一套计划体系，从零搭一个能拨动的模型——回头看，<strong>我一直在做同一件事。</strong></p>
-
-      <div class="trail">
-        <span class="step"><b>大连</b><i>2000–2004</i></span><span class="arw">→</span>
-        <span class="step"><b>烟台</b><i>2004–2011</i></span><span class="arw">→</span>
-        <span class="step"><b>上海</b><i>2011–2012</i></span><span class="arw">→</span>
-        <span class="step"><b>张家口</b><i>2012–2019</i></span><span class="arw">→</span>
-        <span class="step now"><b>成都</b><i>2019–至今 · 定居</i></span><span class="arw">→</span>
-        <span class="step now"><b>重庆</b><i>2022–至今 · 项目</i></span>
-      </div>
-    </div>
-  </section>
 
   <section id="feedback">
     <h2>交流 · FEEDBACK</h2>
@@ -2150,15 +2083,14 @@ var AegisOrder=(function(){
 </script>
 
 <script>
-/* ===== 折叠引擎：引言 / 缘起 / 交流（默认状态可配置） ===== */
+/* ===== 折叠引擎：引言 / 交流（默认状态可配置） ===== */
 var AegisFold=(function(){
   var KEY='__fold', LS='aegisdelve.fold.v1';
   var ITEMS=[
     {id:'preface', label:'引言 · PREFACE'},
-    {id:'about',   label:'缘起 · ABOUT'},
     {id:'feedback',label:'交流 · FEEDBACK'}
   ];
-  var DEF={preface:false,about:false,feedback:false}; /* false=默认展开 true=默认折叠 */
+  var DEF={preface:false,feedback:false}; /* false=默认展开 true=默认折叠 */
   function clone(o){return JSON.parse(JSON.stringify(o));}
   function normalize(o){
     var r=clone(DEF),k;

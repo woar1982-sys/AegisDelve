@@ -61,9 +61,9 @@ const hi=new JSDOM(fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8'),{url
 ok(!!hi.querySelector('a.work[href="/transport-modes/"][data-w="w31"]'),'首页有 w31 卡片入口');
 ok(hi.querySelector('[data-edit="w31.title"]')!==null,'首页 w31 卡片标题可编辑');
 const supplyChip=[].slice.call(hi.querySelectorAll('.chip')).find(c=>c.getAttribute('data-f')==='supply');
-ok(supplyChip&&supplyChip.querySelector('i').textContent.trim()==='11','供应链 chip 计数为 11');
+ok(supplyChip&&supplyChip.querySelector('i').textContent.trim()==='12','供应链 chip 计数为 12');
 const band=hi.getElementById('cat-supply');
-ok(band&&band.querySelector('.num').textContent.trim()==='11 ENTRY','供应链分类条 11 ENTRY');
+ok(band&&band.querySelector('.num').textContent.trim()==='12 ENTRY','供应链分类条 12 ENTRY');
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(x=>x.trim().replace(/'/g,'')).includes('w31'),'首页 supply 数组含 w31');
 

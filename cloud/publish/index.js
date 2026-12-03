@@ -126,7 +126,7 @@ async function handle(event) {
   }
   const keys = Object.keys(data)
   if (!keys.length) return reply(400, { ok: false, error: '内容为空' })
-  if (keys.length > 200) return reply(400, { ok: false, error: '字段过多' })
+  if (keys.length > 400) return reply(400, { ok: false, error: '字段过多' })
   for (const k of keys) {
     if (typeof data[k] !== 'string') return reply(400, { ok: false, error: '字段格式错误: ' + k })
     if (data[k].length > 20000) return reply(400, { ok: false, error: '单段文字过长: ' + k })

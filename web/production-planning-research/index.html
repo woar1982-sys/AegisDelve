@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>生产计划调研 — Aegis Delve</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--purple:#534ab7;--purplebg:#eeedfe;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);max-width:none}
+.hero .src{font-size:12.5px;color:var(--dim);margin-top:12px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.nd{cursor:pointer}
+.nd .card{transition:stroke-width .15s}
+.nd:hover .card{stroke-width:2}
+.nd:hover .t{text-decoration:underline}
+.nd:focus{outline:none}
+.nd:focus .card{stroke-width:2}
+.filters{position:sticky;top:57px;z-index:20;background:rgba(244,246,242,.96);padding:10px 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fchip{font-size:12.5px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 15px;cursor:pointer;color:var(--muted);user-select:none}
+.fchip:hover{border-color:var(--teal);color:var(--teal)}
+.fchip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.filters .fcnt{font-size:12px;color:var(--dim);margin-left:auto}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:opacity .2s}
+.vcard.dim{opacity:.22;pointer-events:none}
+.vtop{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.plat{font-size:11px;border-radius:6px;padding:1px 7px;background:var(--graybg);color:var(--gray)}
+.plat.bili{background:var(--bluebg);color:#0c447c}
+.plat.yt{background:var(--coralbg);color:#7a2f16}
+.plat.site{background:var(--greenbg);color:#2f5a0c}
+.kind{font-size:11px;border-radius:6px;padding:1px 7px;background:var(--tealbg);color:var(--teal)}
+.lvl{margin-left:auto;font-size:11px;color:#b26b0c;letter-spacing:.04em}
+.vcard h3{font-size:15.5px;font-weight:500;margin:0 0 6px;line-height:1.5}
+.vcard .why{font-size:13px;color:var(--muted);margin:0 0 6px}
+.vcard .pts{font-size:12.5px;color:var(--ink);margin:0 0 9px;padding-left:10px;border-left:2px solid var(--line)}
+.vcard .foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.vcard .foot a{color:var(--teal);text-decoration:none}
+.vcard .foot a:hover{text-decoration:underline}
+.vcard .foot .tag{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--graybg)}
+.vcard.dead{background:#f8f5ef}
+.vcard.dead .plat{background:var(--amberbg);color:var(--amber)}
+.takeaway{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.tbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tbox h3{font-size:15px;font-weight:500;margin:0 0 7px}
+.tbox p{font-size:13px;color:var(--muted);margin:0}
+.tbox a{color:var(--teal);text-decoration:none}
+.tbox a:hover{text-decoration:underline}
+.note{font-size:12.5px;color:var(--dim);margin-top:12px}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px;margin-top:12px}
+.cmp{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.cmp.toyota{border-top:3px solid var(--blue)}
+.cmp.honda{border-top:3px solid var(--amber)}
+.cmp .verd{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 9px;margin-bottom:8px}
+.cmp.toyota .verd{background:var(--bluebg);color:var(--blue)}
+.cmp.honda .verd{background:var(--amberbg);color:var(--amber)}
+.cmp h3{font-size:17px;font-weight:500;margin:0 0 4px}
+.cmp .grain{font-size:12.5px;color:var(--dim);margin:0 0 12px}
+.cmp ul{list-style:none;margin:0;padding:0}
+.cmp li{font-size:13px;color:var(--muted);padding:7px 0 7px 40px;border-top:1px solid var(--line);position:relative;line-height:1.65}
+.cmp li:first-child{border-top:0}
+.cmp li b{color:var(--ink);font-weight:500}
+.cmp li:before{position:absolute;left:0;top:7px;font-size:11px;line-height:1.65;border-radius:5px;padding:0 6px;font-weight:500}
+.cmp li.k-ok:before{content:"准确";background:var(--greenbg);color:var(--green)}
+.cmp li.k-fix:before{content:"修正";background:var(--coralbg);color:var(--coral)}
+.cmp li.k-add:before{content:"补充";background:var(--tealbg);color:var(--teal)}
+.subh{margin:24px 0 10px;font-size:15px;font-weight:500}
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.bench .tbox{padding:14px 16px}
+.bench .tbox h3{font-size:14px;margin-bottom:5px}
+.bench .tbox p{font-size:12.5px}
+.window{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wstep{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.wstep .n{font-size:11px;color:var(--teal);letter-spacing:.08em}
+.wstep .t{font-size:14px;font-weight:500;margin:2px 0 4px}
+.wstep .d{font-size:12px;color:var(--muted)}
+.wstep.lock{background:var(--tealbg);border-color:var(--teal)}
+@media(max-width:700px){.window{grid-template-columns:repeat(2,1fr)}}
+.deep-lead{font-size:13.5px;color:var(--muted)}
+.deep-lead b{color:var(--ink);font-weight:500}
+.deep-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.deep-nav a{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;color:var(--muted);background:var(--paper)}
+.deep-nav a:hover{border-color:var(--teal);color:var(--teal)}
+.wm{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.wm .tbox{border-top:3px solid var(--line)}
+.wm .tbox.t1{border-top-color:var(--blue)}
+.wm .tbox.t2{border-top-color:var(--amber)}
+.wm .tbox.t3{border-top-color:var(--coral)}
+.fam{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:14px;scroll-margin-top:70px}
+.fam.t1{border-top-color:var(--blue)}
+.fam.t2{border-top-color:var(--amber)}
+.fam.t3{border-top-color:var(--coral)}
+.fam-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.fam-h h4{font-size:18px;font-weight:500;margin:0}
+.fam-h .who{font-size:12.5px;color:var(--dim)}
+.fam-h .onesent{margin-left:auto;font-size:12.5px;color:var(--teal)}
+.fam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+.fam-col h5{font-size:13px;color:var(--teal);letter-spacing:.06em;margin:0 0 8px;font-weight:500}
+.fam-col ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.fam-col li{padding:4px 0;line-height:1.65}
+.fam-col li b{color:var(--ink);font-weight:500}
+.pchain{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 10px;font-size:12px}
+.pchain i{font-style:normal;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:#fff;color:var(--muted)}
+.pchain i.hi{background:var(--bluebg);border-color:#b9d4ef;color:#0c447c}
+.pchain i.hi2{background:var(--amberbg);border-color:#e8cda0;color:var(--amber)}
+.pchain i.hi3{background:var(--coralbg);border-color:#ecc7b8;color:#7a2f16}
+.pchain b{color:var(--dim);font-weight:400}
+.kvl{list-style:none;margin:0;padding:0}
+.kvl li{display:flex;gap:10px;font-size:12.5px;padding:5px 0;border-top:1px dashed var(--line);line-height:1.6}
+.kvl li:first-child{border-top:0}
+.kvl b{flex:0 0 76px;font-weight:500;color:var(--muted)}
+.land{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px}
+.land h5{font-size:14px;font-weight:500;margin:0 0 6px}
+.land p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.facts div{font-size:12.5px;color:var(--muted)}
+.facts strong{color:var(--ink);font-size:15px;font-weight:600}
+.qtip{font-size:12.5px;color:var(--muted);background:var(--tealbg);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0 0}
+.qtip b{color:var(--teal)}
+.tbl-wrap{overflow-x:auto}
+.tbl-wrap table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper)}
+.tbl-wrap th,.tbl-wrap td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl-wrap th{background:#eef2eb;font-weight:500}
+.tbl-wrap td:first-child{font-weight:500;white-space:nowrap;background:#f6f8f3}
+@media(max-width:700px){.fam-grid{grid-template-columns:1fr}.kvl b{flex-basis:66px}}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+footer a{color:var(--teal);text-decoration:none}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+@media(max-width:820px){.hero h1{font-size:27px}.hd nav a{display:none}.filters{top:53px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="/">作品集</a>
+      <a href="#overview">总览</a>
+      <a href="#sec-road">城市道路</a>
+      <a href="#sec-factory">厂内物流</a>
+      <a href="#sec-plan">计划排产</a>
+      <a href="#sec-benchmark">标杆模式</a>
+      <a href="#sec-deep">策略深挖</a>
+      <a href="#sec-takeaway">调研结论</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kick">供应链 · 生产计划调研</div>
+    <h1>生产计划<em>调研</em></h1>
+    <p class="sub">AI 让机械原理、水利建筑的动画一下子丰富起来。那城市道路规划、汽车厂内物流、生产计划排产与 MRP 呢？这里把逐条核实过的片源按三条线索归好：城市道路的通行仿真、厂内物流的数字孪生、MPS/MRP 与排产的算例讲解——每条都写明平台、看点和它能给本站模型带来什么。</p>
+    <p class="src">片源检索核实于 2026-12-01 · 共 26 条 · 均为外部公开链接，版权归原作者所有</p>
+  </section>
+
+  <div class="filters" id="filters" role="toolbar" aria-label="按方向筛选片源">
+    <span class="fchip on" data-f="all" tabindex="0">全部 26</span>
+    <span class="fchip" data-f="road" tabindex="0">城市道路 08</span>
+    <span class="fchip" data-f="factory" tabindex="0">厂内物流 10</span>
+    <span class="fchip" data-f="plan" tabindex="0">计划排产 08</span>
+    <span class="fcnt" id="fcnt"></span>
+  </div>
+
+  <section class="sec" id="overview">
+    <div class="sec-h"><h2>总览 · 三条线索</h2><span class="hint">点图上的线索块，直接跳到对应清单</span></div>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1000 360" role="img" aria-label="三条线索：城市道路 8 条、厂内物流 10 条、计划排产 8 条">
+        <text x="20" y="24" font-size="13" fill="#647770">同一件事——把复杂的系统动起来给人看——三个方向的可视化成熟度完全不同</text>
+        <g class="nd" data-goto="sec-road" tabindex="0" role="link">
+          <rect class="card" x="20" y="44" width="304" height="286" rx="14" fill="#e6f1fb" stroke="#185fa5"/>
+          <text class="t" x="42" y="76" font-size="17" font-weight="500" fill="#042c53">城市道路 · 08 条</text>
+          <text x="42" y="104" font-size="12.5" fill="#185fa5">成熟：路口形式与通行能力的对比动画</text>
+          <g stroke="#185fa5" stroke-width="1.4" fill="none">
+            <path d="M42 156 L286 156"/><path d="M42 190 L286 190"/><path d="M164 130 L164 214"/>
+          </g>
+          <g fill="#eaf3de" stroke="#3b6d11" stroke-width="1">
+            <rect x="104" y="148" width="22" height="16"/><rect x="202" y="148" width="22" height="16"/>
+            <rect x="104" y="182" width="22" height="16"/><rect x="202" y="182" width="22" height="16"/>
+          </g>
+          <text x="42" y="240" font-size="12.5" fill="#185fa5">看点：改一个变量，通行能力怎么变</text>
+          <text x="42" y="266" font-size="12.5" fill="#185fa5">工具：Vissim · TESS · 浏览器微仿真</text>
+          <text x="42" y="304" font-size="11.5" fill="#647770">→ 跳到城市道路清单</text>
+        </g>
+        <g class="nd" data-goto="sec-factory" tabindex="0" role="link">
+          <rect class="card" x="348" y="44" width="304" height="286" rx="14" fill="#e1f5ee" stroke="#007d7b"/>
+          <text class="t" x="370" y="76" font-size="17" font-weight="500" fill="#004d4b">厂内物流 · 10 条</text>
+          <text x="370" y="104" font-size="12.5" fill="#007d7b">壮观：数字孪生工厂与 AGV 调度演示</text>
+          <path d="M370 158 L430 158 L444 142 L536 142" stroke="#007d7b" stroke-width="1.4" fill="none" stroke-dasharray="5 3"/>
+          <g>
+            <rect x="370" y="146" width="58" height="32" rx="4" fill="#ffffff" stroke="#007d7b"/>
+            <text x="399" y="166" font-size="10.5" fill="#004d4b" text-anchor="middle">线边库</text>
+            <rect x="452" y="130" width="58" height="32" rx="4" fill="#ffffff" stroke="#007d7b"/>
+            <text x="481" y="150" font-size="10.5" fill="#004d4b" text-anchor="middle">工位</text>
+            <rect x="534" y="130" width="62" height="32" rx="4" fill="#ffffff" stroke="#007d7b"/>
+            <text x="565" y="150" font-size="10.5" fill="#004d4b" text-anchor="middle">总装线</text>
+            <circle cx="442" cy="194" r="8" fill="#faeeda" stroke="#854f0b"/>
+            <text x="442" y="198" font-size="9" fill="#854f0b" text-anchor="middle">AGV</text>
+          </g>
+          <text x="370" y="240" font-size="12.5" fill="#007d7b">看点：节拍、齐套、配送路径怎么咬合</text>
+          <text x="370" y="266" font-size="12.5" fill="#007d7b">工具：FlexSim · Plant Simulation</text>
+          <text x="370" y="304" font-size="11.5" fill="#647770">→ 跳到厂内物流清单</text>
+        </g>
+        <g class="nd" data-goto="sec-plan" tabindex="0" role="link">
+          <rect class="card" x="676" y="44" width="304" height="286" rx="14" fill="#faeeda" stroke="#854f0b"/>
+          <text class="t" x="698" y="76" font-size="17" font-weight="500" fill="#412402">计划排产 · 08 条</text>
+          <text x="698" y="104" font-size="12.5" fill="#854f0b">稀缺：以算例和软件录屏为主</text>
+          <g font-size="10" fill="#854f0b">
+            <rect x="698" y="126" width="256" height="22" rx="4" fill="#ffffff" stroke="#854f0b"/>
+            <text x="708" y="141">毛需求 → 净需求 → 计划接收 → 计划投放</text>
+            <g stroke="#e5c78d" stroke-width="1">
+              <line x1="698" y1="160" x2="954" y2="160"/><line x1="698" y1="186" x2="954" y2="186"/><line x1="698" y1="212" x2="954" y2="212"/>
+            </g>
+            <text x="708" y="155">BOM 展开</text><text x="808" y="181">扣库存与在途</text><text x="888" y="207">按提前期倒排</text>
+          </g>
+          <text x="698" y="240" font-size="12.5" fill="#854f0b">看点：需求小涨，底层投放为何翻倍</text>
+          <text x="698" y="266" font-size="12.5" fill="#854f0b">工具：Excel 算例 · ERP 演示 · 排产规则</text>
+          <text x="698" y="304" font-size="11.5" fill="#647770">→ 跳到计划排产清单</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-road">
+    <div class="sec-h"><h2>01 · 城市道路与交通仿真</h2><span class="hint">这三类里动画最成熟的一类：路口形式、通行能力、幽灵堵车，都有能直接看懂的可视化</span></div>
+    <div class="vcards">
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat bili">B站中译</span><span class="plat yt">YouTube 原片</span><span class="kind">原理动画</span><span class="lvl">★★★</span></div>
+        <h3>这些新型交叉路口正在永久改变道路设计</h3>
+        <p class="why">Streetcraft 的 8 分半短片：环岛、分叉菱形立交、连续流交叉口、左转设计，示意动画配真实事故与通行数据。</p>
+        <p class="pts">看什么：同一个交叉口，换个组织方式，冲突点和通行能力怎么变。</p>
+        <div class="foot"><a href="https://www.youtube.com/watch?v=SFtDqUVHH6o" target="_blank" rel="noopener noreferrer">YouTube 原片 →</a><a href="https://b23.tv/JbSteU6" target="_blank" rel="noopener noreferrer">B站中译 →</a><span class="tag">8:30</span></div>
+      </article>
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat yt">YouTube</span><span class="kind">原理动画</span><span class="lvl">★★★</span></div>
+        <h3>These Intersections Should Be Illegal</h3>
+        <p class="why">Streetcraft 同频道的路口设计续篇，把几种「看起来离谱但真的有效」的交叉口形式拆开讲。</p>
+        <p class="pts">看什么：设计反直觉在哪里，代价与收益分别落在谁身上。</p>
+        <div class="foot"><a href="https://www.youtube.com/watch?v=KGoV74jtE3Q" target="_blank" rel="noopener noreferrer">看原片 →</a><span class="tag">Streetcraft</span></div>
+      </article>
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat yt">YouTube</span><span class="kind">数据对比</span><span class="lvl">★★★</span></div>
+        <h3>30 种十字路口通行能力对比</h3>
+        <p class="why">euverus 把同一种路口的不同形式放在一把尺子上比：无信号约 191 辆/分钟，立体交叉约 1099 辆/分钟。</p>
+        <p class="pts">看什么：数字差异极大，天然适合做成网页里能拖参数的交互对比。</p>
+        <div class="foot"><a href="https://www.youtube.com/watch?v=6OGvj7GZSIo" target="_blank" rel="noopener noreferrer">看原片 →</a><span class="tag">euverus</span></div>
+      </article>
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">工程软件</span><span class="lvl">★★</span></div>
+        <h3>Civil 3D 道路工程设计</h3>
+        <p class="why">偏硬核的道路工程视角：平纵横设计、互通立交、土方计算，讲工程图是怎么长出来的。</p>
+        <p class="pts">看什么：路线不是一条线，而是平面、纵断、横断三张图互相约束。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV1Wfje6UEok/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">Civil 3D</span></div>
+      </article>
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">视觉参考</span><span class="lvl">★★</span></div>
+        <h3>智慧交通数字孪生 IOC</h3>
+        <p class="why">城市路网数字孪生大屏演示，看的是大屏组织与态势呈现的方式。</p>
+        <p class="pts">看什么：路网状态、事件、指标如何在一屏里分层表达。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV19h411n7qV/" target="_blank" rel="noopener noreferrer">看演示 →</a><span class="tag">数字孪生</span></div>
+      </article>
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">视觉参考</span><span class="lvl">★★</span></div>
+        <h3>UE4 数字孪生城市 DEMO</h3>
+        <p class="why">虚幻引擎做的城市级数字孪生演示，重点在实时渲染与场景组织的呈现质感。</p>
+        <p class="pts">看什么：三维城市场景怎样兼顾宏观路网与局部细节。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV1gg4y1c7Bx/" target="_blank" rel="noopener noreferrer">看演示 →</a><span class="tag">UE4</span></div>
+      </article>
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat yt">YouTube</span><span class="kind">官方演示</span><span class="lvl">★★★</span></div>
+        <h3>PTV 行人「动态势场」对比动画</h3>
+        <p class="why">交通仿真软件 PTV 官方发布的行人行为对比动画，把模型假设直接画出来。</p>
+        <p class="pts">看什么：「人怎么选路」这条假设，改变后拥挤形态会怎样变化。</p>
+        <div class="foot"><a href="https://www.youtube.com/watch?v=8SmRBTJ-jeU" target="_blank" rel="noopener noreferrer">看动画 →</a><span class="tag">PTV</span></div>
+      </article>
+      <article class="vcard" data-cat="road">
+        <div class="vtop"><span class="plat site">在线工具</span><span class="kind">可动手</span><span class="lvl">★★★</span></div>
+        <h3>traffic-simulation.de 浏览器微仿真</h3>
+        <p class="why">不用装软件，打开网页就能调车流密度、匝道、信号灯参数，看幽灵堵车自己长出来。</p>
+        <p class="pts">看什么：比看视频更有效——把「改参数 → 看结果」这一步拿到自己手里。</p>
+        <div class="foot"><a href="https://www.traffic-simulation.de/" target="_blank" rel="noopener noreferrer">打开工具 →</a><span class="tag">免安装</span></div>
+      </article>
+    </div>
+    <p class="note">延伸工具：Vissim 入门（<a href="https://m.51zxw.net/MobileWeb/CourseDetails?cid=677" target="_blank" rel="noopener noreferrer">我要自学网 cid=677</a>，含 3D 驾驶员视角动画）；济达 TESS MESO 教学（<a href="https://space.bilibili.com/1485052374/lists" target="_blank" rel="noopener noreferrer">B站合集</a>）。Streetcraft 同频道还有《拆掉高速路会发生什么》，讲的是交通蒸发，可顺着频道继续找。</p>
+  </section>
+
+  <section class="sec" id="sec-factory">
+    <div class="sec-h"><h2>02 · 厂内与汽车物流仿真</h2><span class="hint">最像「工业大片」的一类：数字孪生演示多，但把节拍与齐套逻辑拆开讲的少</span></div>
+    <div class="vcards">
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat yt">YouTube</span><span class="kind">官方大片</span><span class="lvl">★★★</span></div>
+        <h3>NVIDIA × BMW 虚拟工厂 GTC 演示</h3>
+        <p class="why">1:1 数字孪生工厂里，人、机器人、物流 AGV 同场跑。宝马生产董事亲自带逛，2025 年已扩展到 30 多个工厂。</p>
+        <p class="pts">看什么：新车型碰撞检查从 4 周压到 3 天——虚拟规划如何倒逼实体布局。</p>
+        <div class="foot"><a href="https://www.youtube.com/watch?v=CJtvlvlzVT0" target="_blank" rel="noopener noreferrer">看原片 →</a><span class="tag">Omniverse</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat site">云游戏</span><span class="kind">沉浸逛厂</span><span class="lvl">★★★</span></div>
+        <h3>宝马 iFACTORY 体验之旅</h3>
+        <p class="why">用虚幻引擎还原华晨宝马里达工厂约 300 万平米厂区，手机浏览器就能漫游冲压、涂装、总装与物流车间。</p>
+        <p class="pts">看什么：把工厂做成可逛的空间；漫游模式里还能跟着 AGV 跑一段。</p>
+        <div class="foot"><a href="https://vpt.ali.bmwcn.cloud/web/" target="_blank" rel="noopener noreferrer">体验入口 →</a><a href="https://m.bilibili.com/opus/737178497410138162" target="_blank" rel="noopener noreferrer">里达工厂解析 →</a><span class="tag">入口可能调整</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">软件教程</span><span class="lvl">★★</span></div>
+        <h3>FlexSim 中国官方课 · 基础篇</h3>
+        <p class="why">官方中文入门课，讲朴素但案例贴厂内物流，是后面 AGV 系列的前置。</p>
+        <p class="pts">看什么：实体、流程、传送带与货架怎么搭成一个会跑的模型。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV1fT4y1e7xe/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">FlexSim</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">物流案例</span><span class="lvl">★★★</span></div>
+        <h3>FlexSim AGV 篇Ⅲ · 牛奶配送</h3>
+        <p class="why">官方课里最贴厂内物流的一节：Milk Run 怎么排、线边库怎么补、AGV 按什么节拍循环。</p>
+        <p class="pts">看什么：配送频次与线边库存是一对反比关系，页面上可以做成滑块。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV1P44y1J7Cr/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">Milk Run</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">调度案例</span><span class="lvl">★★</span></div>
+        <h3>FlexSim AGV 篇Ⅴ · 多车调度</h3>
+        <p class="why">从单车循环走到多车协同：任务分配、路径冲突与等待时间怎么处理。</p>
+        <p class="pts">看什么：车多一台不总是快一倍，拥堵会让边际收益迅速衰减。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV16A41127Wm/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">AGV</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat site">中文课程</span><span class="kind">系统教程</span><span class="lvl">★★★</span></div>
+        <h3>西门子 Plant Simulation 81 节中文课</h3>
+        <p class="why">汽车厂真实项目常用的仿真工具，81 节覆盖线边库、输送线、Milk Run 与整线节拍。</p>
+        <p class="pts">看什么：从单工位节拍到整厂物流，一套软件怎么把层级串起来。</p>
+        <div class="foot"><a href="https://www.51zxw.net/list.aspx?cid=846" target="_blank" rel="noopener noreferrer">打开课程 →</a><span class="tag">81 节</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat site">图文内嵌视频</span><span class="kind">整车案例</span><span class="lvl">★★★</span></div>
+        <h3>汽车总装 + AGV 配送仿真</h3>
+        <p class="why">FactorySimulation 的案例：5 工位 U 型线、每 10 分钟上线一台车、AGV 每 30 分钟送料，博文内嵌动画演示。</p>
+        <p class="pts">看什么：最贴本站主题的一个——上线节拍、齐套与配送周期三者直接对上 MPS/MRP。</p>
+        <div class="foot"><a href="https://blog.csdn.net/m0_49729945/article/details/128752323" target="_blank" rel="noopener noreferrer">看案例 →</a><span class="tag">5 工位 U 型线</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">视觉参考</span><span class="lvl">★★</span></div>
+        <h3>图观数字孪生智慧工厂</h3>
+        <p class="why">智慧工厂三维可视化演示，看的是厂区级场景与设备状态的呈现方式。</p>
+        <p class="pts">看什么：设备层与厂区层之间，信息怎样逐级汇总。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV16k4y1i7c2/" target="_blank" rel="noopener noreferrer">看演示 →</a><span class="tag">数字孪生</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat bili">B站空间</span><span class="kind">实拍短片</span><span class="lvl">★★</span></div>
+        <h3>仙工智能 · AMR 调度实拍</h3>
+        <p class="why">B站账号持续更新 1～3 分钟的 AMR 调度实拍短片，适合当「真实世界长什么样」的对照。</p>
+        <p class="pts">看什么：仿真里的理想路径，到了现场还要让行人、叉车和物料一起让步。</p>
+        <div class="foot"><a href="https://space.bilibili.com/1873997172" target="_blank" rel="noopener noreferrer">打开空间 →</a><span class="tag">AMR</span></div>
+      </article>
+      <article class="vcard" data-cat="factory">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">极端对照</span><span class="lvl">★★★</span></div>
+        <h3>靠空运养活250万人一整年的「柏林空运」</h3>
+        <p class="why">苏联封锁西柏林全部地面通道后，美英只靠三条空中走廊维持了 250 万人近一年的物资供应——把一座城市当成一条产线来排程。</p>
+        <p class="pts">看什么：平均 90 秒起降一架、固定走廊固定时刻表，节拍化物流的极限放大版，和厂内 Milk Run 是同一个逻辑。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV1aM4m1r7gZ/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">供应链韧性</span><span class="tag">8 分 47 秒</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-plan">
+    <div class="sec-h"><h2>03 · MPS / MRP / 排产</h2><span class="hint">视频供给最少的一类：基本是算例讲解与软件录屏，几乎没有电影级原理动画</span></div>
+    <div class="vcards">
+      <article class="vcard" data-cat="plan">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">原理拆解</span><span class="lvl">★★★</span></div>
+        <h3>MRP 计算 · 缺料计算</h3>
+        <p class="why">E树ERP 出品，用 12 步逐步验证 MRP 逻辑：BOM 展开、库存扣减、在途、替代料、最低库存、最小采购量。</p>
+        <p class="pts">看什么：这一类里最像「原理拆解」的一条，逐步算比结论更有价值。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/av69264993/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">12 步</span></div>
+      </article>
+      <article class="vcard" data-cat="plan">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">系统串讲</span><span class="lvl">★★</span></div>
+        <h3>ERP～MRP（含 BOM、生产制造）</h3>
+        <p class="why">把 MRP 放回 ERP 的上下文里讲：BOM、工作中心、制造订单之间怎么传递数据。</p>
+        <p class="pts">看什么：MRP 不是孤立的公式，而是系统之间的一张接口表。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV1iJ411S7a4/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">ERP</span></div>
+      </article>
+      <article class="vcard" data-cat="plan">
+        <div class="vtop"><span class="plat bili">B站</span><span class="kind">概念辨析</span><span class="lvl">★★</span></div>
+        <h3>APS、ERP、MES 的差别和联系</h3>
+        <p class="why">用做饭打比方，几分钟讲清三套系统各管哪一段、谁给谁下指令。</p>
+        <p class="pts">看什么：计划层级与执行层级的分工，适合放在模型页开头当导语。</p>
+        <div class="foot"><a href="https://www.bilibili.com/video/BV1t64y1e7sG/" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">APS / MES</span></div>
+      </article>
+      <article class="vcard" data-cat="plan">
+        <div class="vtop"><span class="plat bili">B站合集</span><span class="kind">官方教程</span><span class="lvl">★★</span></div>
+        <h3>Odoo 17 官方制造教程合集</h3>
+        <p class="why">26 集免费课程，覆盖 MRP 基础、BOM、工作中心与制造订单，界面清爽、逻辑完整。</p>
+        <p class="pts">看什么：一个轻量系统怎么把「需求—BOM—工单」这条链跑通。</p>
+        <div class="foot"><a href="https://space.bilibili.com/701334967/channel/collectiondetail?sid=3119058" target="_blank" rel="noopener noreferrer">打开合集 →</a><span class="tag">26 集</span></div>
+      </article>
+      <article class="vcard" data-cat="plan">
+        <div class="vtop"><span class="plat yt">YouTube</span><span class="kind">Excel 算例</span><span class="lvl">★★★</span></div>
+        <h3>How to Build an MRP Process in Excel</h3>
+        <p class="why">10minforsupplychain 手把手把毛需求、净需求、预计到货、计划接收与计划投放跑成一张 Excel 表。</p>
+        <p class="pts">看什么：表格本身就是最好的原理动画——每一列改动，后面所有列跟着变。</p>
+        <div class="foot"><a href="https://www.youtube.com/watch?v=U4huo4KgWbQ" target="_blank" rel="noopener noreferrer">看视频 →</a><span class="tag">Excel</span></div>
+      </article>
+      <article class="vcard" data-cat="plan">
+        <div class="vtop"><span class="plat yt">文字稿</span><span class="kind">数值算例</span><span class="lvl">★★</span></div>
+        <h3>MRP Explained with Numerical Example</h3>
+        <p class="why">同频道的另一条数值算例讲解：产品 X 第 6 周需 100 件，A/B/C 逐层展开并倒排下单；原视频链接已不易定位，留存完整文字稿。</p>
+        <p class="pts">看什么：BOM 层级越深，提前期叠加越明显，下单时点被一层层往前推。</p>
+        <div class="foot"><a href="https://www.linkedin.com/posts/10-min-for-supply-chain_material-requirement-planning-mrp-explained-activity-7387863675136684033-y1ly" target="_blank" rel="noopener noreferrer">看文字稿 →</a><span class="tag">算例</span></div>
+      </article>
+      <article class="vcard" data-cat="plan">
+        <div class="vtop"><span class="plat bili">B站专栏</span><span class="kind">排产规则</span><span class="lvl">★★★</span></div>
+        <h3>车间生产排产的四种算法</h3>
+        <p class="why">最短工期、最早交期、临界比（CR）值，加上正排与倒排的取舍；不是视频，但内容密度最高。</p>
+        <p class="pts">看什么：同一组工单，换一种派工规则，延期与在制品就完全不同。</p>
+        <div class="foot"><a href="https://www.bilibili.com/read/mobile/19246786" target="_blank" rel="noopener noreferrer">读专栏 →</a><span class="tag">派工规则</span></div>
+      </article>
+      <article class="vcard dead" data-cat="plan">
+        <div class="vtop"><span class="plat">已下架</span><span class="kind">备查目录</span><span class="lvl">—</span></div>
+        <h3>ESAP 精益求精 · MRP 与排产教程</h3>
+        <p class="why">两条曾反复被推荐的 B 站片源（MRP 与排产）均已失效，原链接不再可用；只保留教程目录备查。</p>
+        <p class="pts">看什么：目录章节仍有参考价值，不要再花时间找那两条失效视频。</p>
+        <div class="foot"><a href="http://ylin.wang/2021/06/02/esap-tutorial-II/" target="_blank" rel="noopener noreferrer">看目录 →</a><span class="tag">原视频 404</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-benchmark">
+    <div class="sec-h"><h2>04 · 行业标杆模式对照</h2><span class="hint">两种常被拿来对比的排产范式，逐条核对后的准确口径</span></div>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1000 350" role="img" aria-label="丰田平准化混线以单台为颗粒度，本田固定批量混线以约 60 台为一个 KEY，下方列出其他标杆">
+        <text x="20" y="26" font-size="13" fill="#647770">差别不在谁对谁错，而在把复杂度消化在哪一层：丰田放在排产节奏，本田放在批量与产品设计</text>
+        <g>
+          <rect x="20" y="46" width="468" height="206" rx="14" fill="#e6f1fb" stroke="#185fa5"/>
+          <text x="44" y="78" font-size="16" font-weight="500" fill="#042c53">丰田 · 平准化混线</text>
+          <text x="44" y="102" font-size="12.5" fill="#185fa5">颗粒度 1 台 · 数量 + 品种双平准</text>
+          <g>
+            <rect x="44" y="118" width="22" height="22" rx="4" fill="#185fa5"/><rect x="74" y="118" width="22" height="22" rx="4" fill="#185fa5" opacity=".55"/>
+            <rect x="104" y="118" width="22" height="22" rx="4" fill="#185fa5"/><rect x="134" y="118" width="22" height="22" rx="4" fill="#185fa5" opacity=".55"/>
+            <rect x="164" y="118" width="22" height="22" rx="4" fill="#185fa5"/><rect x="194" y="118" width="22" height="22" rx="4" fill="#185fa5" opacity=".55"/>
+            <text x="234" y="134" font-size="12" fill="#185fa5">A B A C A B…</text>
+          </g>
+          <text x="44" y="166" font-size="12.5" fill="#042c53">车型 / 颜色 / 选装按需求比例打散</text>
+          <text x="44" y="190" font-size="12.5" fill="#042c53">复杂车与简单车交错，工时与零件消耗曲线铺平</text>
+          <text x="44" y="214" font-size="12.5" fill="#042c53">JIS / SPS 单台随行；整车厂靠 ALC 自动排平准序列</text>
+          <text x="44" y="238" font-size="12.5" fill="#185fa5">物流平准化在下游：配送频次、包装立方数、Milk-run</text>
+        </g>
+        <g>
+          <rect x="512" y="46" width="468" height="206" rx="14" fill="#faeeda" stroke="#854f0b"/>
+          <text x="536" y="78" font-size="16" font-weight="500" fill="#412402">本田 · 固定批量混线</text>
+          <text x="536" y="102" font-size="12.5" fill="#854f0b">KEY ≈ 60 台 · 单线混流，一天切换 3–4 次</text>
+          <g>
+            <rect x="536" y="118" width="190" height="22" rx="4" fill="#854f0b"/>
+            <rect x="742" y="118" width="190" height="22" rx="4" fill="#854f0b" opacity=".6"/>
+            <text x="631" y="134" font-size="11" fill="#fff" text-anchor="middle">同车型 × 60</text>
+            <text x="837" y="134" font-size="11" fill="#fff" text-anchor="middle">另一车型 × 60</text>
+          </g>
+          <text x="536" y="166" font-size="12.5" fill="#412402">批内同车型 / 配置 / 颜色 / 目的地，排序规划简化</text>
+          <text x="536" y="190" font-size="12.5" fill="#412402">不是「一周一车型」的批次集中生产</text>
+          <text x="536" y="214" font-size="12.5" fill="#412402">换型靠设计统一扭矩与工装，不是清线</text>
+          <text x="536" y="238" font-size="12.5" fill="#854f0b">线边变小靠 JIS/SPS + 同步物流 + 供应商近厂化</text>
+        </g>
+        <g>
+          <rect x="20" y="272" width="960" height="62" rx="14" fill="#f1efe8" stroke="#5f5e5a"/>
+          <text x="44" y="296" font-size="12" fill="#2c2c2a">其他标杆</text>
+          <text x="44" y="320" font-size="12" fill="#5f5e5a">日产 · 短冻结 + 同期生产</text>
+          <text x="360" y="320" font-size="12" fill="#5f5e5a">特斯拉 · Unboxed 模块并行</text>
+          <text x="668" y="320" font-size="12" fill="#5f5e5a">大众 / 比亚迪 / 零跑 · 平台化与垂直整合</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cmp-grid">
+      <article class="cmp toyota">
+        <span class="verd">整体判断：基本准确</span>
+        <h3>丰田 · 平准化混线</h3>
+        <p class="grain">平准化 = 数量平准 + 品种平准，是 JIT 的地基。</p>
+        <ul>
+          <li class="k-ok"><b>骨架对：</b>车型、颜色、高低配与选装按需求比例打散成循环序列；复杂车和简单车交错，工时与零件消耗曲线同时铺平。</li>
+          <li class="k-fix"><b>一处口径要反过来：</b>「深入到货量层级、算入场频次和立方数」是下游物流设计，不是平准化本身的基础。顺序是先定日节奏与序列 → 展开零件消耗曲线 → 再定配送频次、包装立方数、Milk-run 与线边库。</li>
+          <li class="k-add"><b>业内叫法：</b>后半段属于「物流平准化 / 订单分割」，多频次小批量、定量不定时。</li>
+          <li class="k-add"><b>系统现状：</b>整车厂主要靠 ALC（Assembly Line Control）自动排平准序列；实体 heijunka box 更多见于 Tier 1 与零件车间。</li>
+        </ul>
+      </article>
+      <article class="cmp honda">
+        <span class="verd">整体判断：方向对，表述要收窄</span>
+        <h3>本田 · 固定批量混线</h3>
+        <p class="grain">权威表述是「固定批量混线」，不是长周期的批次集中生产。</p>
+        <ul>
+          <li class="k-fix"><b>批的定义：</b>一个 KEY ≈ 60 台，同车型、同配置、同颜色、同目的地，一天切换 3–4 次。仍是单线混流，只是颗粒度从 1 台变成 60 台。</li>
+          <li class="k-fix"><b>「成台套上线」要分清：</b>批内收益是零件单一、排序规划大幅简化；SPS（单台份成套随行）是丰田先用的上线方式，本田也在用，但不能和批次生产画等号。</li>
+          <li class="k-fix"><b>「换平台清线」建议改「批次换型」：</b>本田靠设计统一螺栓扭矩与工装，换批不用调线边工具；广本甚至做到不同平台共线焊装。</li>
+          <li class="k-add"><b>线边面积的真正来源：</b>JIS/SPS + 同步物流 + 供应商近厂化。批越大，批内库存反而越高。</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="subh">其他标杆 · 四种不同的解题思路</h3>
+    <div class="bench">
+      <div class="tbox">
+        <h3>日产 · 极短冻结 + 同期生产</h3>
+        <p>D-6 → D-4 的极短冻结窗口，配 Douki-seisan 同期生产；供应商厂中厂，日本本土库存约 20 天。用时间压缩代替库存缓冲。</p>
+      </div>
+      <div class="tbox">
+        <h3>特斯拉 · 工艺驱动的重构</h3>
+        <p>Unboxed 模块并行 + 一体化压铸，目标节拍 5–10 秒、占地减半。代价是压铸良率与维修成本——这是工艺变革，不是排产算法。</p>
+      </div>
+      <div class="tbox">
+        <h3>福特 · 装配树 + 软件预刷写</h3>
+        <p>前 / 中 / 后三支汇流的装配树，把并行度做上去；软件在上线前预刷写，减少线末端等待。计划 2028 年落地。</p>
+      </div>
+      <div class="tbox">
+        <h3>大众 / 比亚迪 / 零跑 · 产品结构简化</h3>
+        <p>MQB / MEB 平台化、比亚迪 70–80% 自制、零跑平台通用率 88%。用产品结构减少计划对象，与丰田 / 本田用排产节奏消化复杂度是两种思路。</p>
+      </div>
+    </div>
+
+    <h3 class="subh">行业通用底座 · 四层计划窗</h3>
+    <div class="window">
+      <div class="wstep"><div class="n">LAYER 01</div><div class="t">年度计划</div><div class="d">产能与投资框架，指导供应商布局</div></div>
+      <div class="wstep"><div class="n">LAYER 02</div><div class="t">N+3 月计划</div><div class="d">预测不是订单，用于备料与产能预览</div></div>
+      <div class="wstep"><div class="n">LAYER 03</div><div class="t">月排产</div><div class="d">车型与数量落定，进入平准序列</div></div>
+      <div class="wstep lock"><div class="n">LAYER 04 · 锁定</div><div class="t">两日流水号</div><div class="d">真正执行锁定，JIS/SPS 按序拉动</div></div>
+    </div>
+    <p class="note">主要依据：GERPISA《Honda's Global Flexifactory Network》、《第二汽车世纪》连载、环球精益网主机厂计划模式、Art of Lean / Edgepedia 的 heijunka 条目、汉思物流的 JIT/JIS/SPS 资料。数据为公开资料口径，不同工厂会有差异。</p>
+  </section>
+
+  <section class="sec" id="sec-deep">
+    <div class="sec-h"><h2>05 · 三家排产策略深挖</h2><span class="hint">不谈 MPS/MRP 怎么算，只谈策略凭什么成立、怎么落地、2026 年表现如何</span></div>
+    <div class="panel">
+      <p class="deep-lead">三家国内工厂——广汽丰田、广汽本田、特斯拉上海——是把方法论放到中国需求环境里跑过的样本。数据为公开资料口径，已尽量区分「已发生」与「规划目标」。</p>
+      <div class="deep-nav"><a href="#deep-toyota">丰田 · 平准化拉动</a><a href="#deep-honda">本田 · 固定批量混线</a><a href="#deep-tesla">特斯拉 · 订单驱动</a><a href="#deep-compare">横向对照</a></div>
+    </div>
+
+    <h3 class="subh">总纲 · 谁在吸收波动</h3>
+    <div class="wm">
+      <div class="tbox t1"><h3>丰田：波动交给「等待」</h3><p>客户愿意等车、经销商持有约 20 天销量库存、供应商接受「每天同一个数」。用时间轴上的小缓冲，换掉产能的大起大落。</p></div>
+      <div class="tbox t2"><h3>本田：波动交给「区域工厂」</h3><p>在哪卖就在哪产，用区域产能的此消彼长吸收需求位移。中国需求塌了就削中国产能，北美涨就加北美班次。</p></div>
+      <div class="tbox t3"><h3>特斯拉：波动交给「订单簿与季度」</h3><p>没有经销商缓冲，需求信号直达工厂；订单托底、预测填谷，再把波动集中到季度配额与某个市场。</p></div>
+    </div>
+    <p class="qtip"><b>一句话抓手：</b>丰田把波动摊在整条时间轴上，本田把波动摊在全球工厂网络上，特斯拉把波动压到季度末和某个市场。三种都是「订单托底 + 预测填谷」，只是缓冲放在不同地方。</p>
+
+    <article class="fam t1" id="deep-toyota">
+      <div class="fam-h"><h4>丰田 · 平准化拉动</h4><span class="who">方法不是壁垒，「客户愿意等 + 供应商愿意日均衡」这两条社会契约才是</span><span class="onesent">时间换平稳</span></div>
+      <div class="fam-grid">
+        <div class="fam-col">
+          <h5>STEP 01 · 策略前提：凭什么能平准</h5>
+          <ul>
+            <li><b>客户愿意等。</b>指定配置与颜色后接受排产等待。日本本土预测期约 10 天、可两周交货；中国曾水土不服，一汽丰田后来允许经销商保有约 20 天销量库存。</li>
+            <li><b>高精度需求预测。</b>销售公司每年两次对约 6 万人做趋势调查，单项约 1.2 亿日元、年度 6–7 亿日元；全日本每日分车型订单次日上午 9 点前报经营层。</li>
+            <li><b>信息链贯通。</b>门店订单 → 销售公司 → 生产管理部三级打通，缺一环就无法日调整。</li>
+            <li><b>换模足够快。</b>1000 吨冲压机换模从 4 小时压到 3 分钟，小批量才不亏。</li>
+            <li><b>供应商接得住日均衡。</b>三级供应商的丰田件计划「整个月每天数量一样」，如 6 月每个工作日 673 个。</li>
+          </ul>
+        </div>
+        <div class="fam-col">
+          <h5>STEP 02 · 如何开展：四层滚动计划 + 一个工位</h5>
+          <div class="pchain"><i>3 年计划</i><b>→</b><i>3 个月月计划</i><b>→</b><i>旬订货</i><b>→</b><i>日订货</i><b>→</b><i class="hi">投产顺序</i></div>
+          <ul class="kvl">
+            <li><b>3 年</b><span>只定车型大类与数量级，每半年滚动，通报供应链做长期产能准备</span></li>
+            <li><b>月度</b><span>后 3 个月滚动；第 1 个月确定可执行，第 2、3 个月内定</span></li>
+            <li><b>旬订货</b><span>下线前 7–8 天，经销商在月度领取范围内提交含配置/颜色的 10 天份额</span></li>
+            <li><b>日订货</b><span>下线前 4 天，在旬订货基础上增减约 10%（框架上限 23%）变更品种规格</span></li>
+            <li><b>顺序计划</b><span>下线前 2 天编成混流投产顺序；只通知总装线某一个工位，上游全靠看板拉动</span></li>
+          </ul>
+          <p class="note">COMOS 接单 → G-ALC 全球生产指示 → 工厂 ALC 反馈 → E-KANBAN 拉动；SMS 管部品配置（相当于 BOM）。计划只下达到总装首工位，是丰田信息系统最大特色。</p>
+        </div>
+      </div>
+      <div class="land">
+        <h5>STEP 03 · 国内落地：广汽丰田南沙工厂 <span style="font-weight:400;color:var(--dim);font-size:12px">2004 年成立 · 丰田全球模范工厂 · 全球首次全面导入 SPS</span></h5>
+        <p>5 条生产线、年产能约 100 万辆，同线同时生产 10 种以上车型。全面 SPS 把「部品选取」和「装配」分离——取料错误率大幅下降，线边不再堆料。</p>
+        <div class="facts">
+          <div><strong>58 秒</strong> / 台（另有 85 秒口径，对应不同产线/时期）</div>
+          <div><strong>4 小时</strong> 冲压件最小安全在库，90% 以上冲压件自产</div>
+          <div><strong>682 台</strong> 焊装机器人，自动化率 56.3%</div>
+          <div><strong>SPS + 安东</strong> 单台份成套随行，异常未解决自动停线</div>
+          <div><strong>27 个</strong> 返修车位（欧美同类约 250 个），一次合格率 95%</div>
+          <div><strong>多层穿梭车</strong> 首次用于动态汽车生产线</div>
+        </div>
+        <p class="note">逻辑链：平准序列 → 零件消耗曲线平稳 → 再定配送频次、包装立方数、Milk-run 与线边库。「算立方数/入场频次」属于这一层，不是平准化本身的基础。</p>
+      </div>
+      <div class="fam-grid" style="margin-top:14px">
+        <div class="fam-col">
+          <h5>STEP 04 · 实际效果：制度化的波动上限</h5>
+          <ul>
+            <li>给供应链的硬承诺：提前一个月通知时，上月到下月变化不超过 10%。</li>
+            <li>2026 上半财年产量 489 万辆（−1.9%）、销量 505 万辆（−4.0%），销量降幅是产量两倍多——渠道在消化库存。</li>
+            <li>三个月三次修订：先因霍尔木兹海峡受阻削减中东/北非出口产量约 4 万辆，海外减产扩大到截至 2027 年 2 月约 10 万辆。</li>
+            <li>同时日本本土下半年增产 4,200 辆——区域间调度，不是一刀切减产。</li>
+          </ul>
+        </div>
+        <div class="fam-col">
+          <h5>均衡化接不住什么</h5>
+          <ul>
+            <li><b>产能改造。</b>RAV4 改混动专属，肯塔基工厂设备改造延迟，美国少供约 5.5 万辆——再好的均衡序列也无法把不存在的产能均衡出来。</li>
+            <li><b>需求方向逆转。</b>中国 2026 上半财年销量 68 万辆（−25.1%）、产量 66 万辆（−17.5%）；能调数量，调不了产品结构竞争的胜负。</li>
+            <li><b>工艺侧第二曲线。</b>上海金山雷克萨斯独资厂 2027 年秋投产，自研 Gigacasting（后部 86 件/33 道工序 → 1 个铸件）+ 自走式装配线，模具换型从近 24 小时压到约 20 分钟。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="fam t2" id="deep-honda">
+      <div class="fam-h"><h4>本田 · 固定批量混线</h4><span class="who">不是「一周一车型」的大批次集中生产，而是单线混流、颗粒度放大到约 60 台</span><span class="onesent">网络换平稳</span></div>
+      <div class="fam-grid">
+        <div class="fam-col">
+          <h5>STEP 01 · 策略前提：凭什么敢用批量</h5>
+          <ul>
+            <li><b>区域自给。</b>在哪卖就在哪产。2025 年美国销售的本田/讴歌近 99% 为北美制造，累计在美投资超 280 亿美元。</li>
+            <li><b>海外件提前期长。</b>月度计划提前约 3 个月制定，进口件 3 个月、国内件 2 个月、同步供应件提前 1 周下单。</li>
+            <li><b>高本地化率。</b>广本雅阁国产化率 78%、飞度 92%，约三分之一供应商在广东省内。仅把颜色匹配件从进口改国产，就为颜色调整多争取两个月机动时间。</li>
+            <li><b>柔性共线。</b>东风本田第二工厂同线混产轿车/SUV，平均约 50 秒一台。</li>
+            <li><b>前提崩塌处。</b>区域需求方向可预测——这一条在中国彻底失效。</li>
+          </ul>
+        </div>
+        <div class="fam-col">
+          <h5>STEP 02 · 如何开展：KEY ≈ 60 台，切换本身是排程参数</h5>
+          <div class="pchain"><i>年度</i><b>→</b><i>月度 T−3 月</i><b>→</b><i>周 T−3 周</i><b>→</b><i class="hi2">日送货</i></div>
+          <ul class="kvl">
+            <li><b>月计划</b><span>N−1 月初发布 N 月计划，同时含 N+1、N+2 月度预测</span></li>
+            <li><b>周计划</b><span>提前 3 周发布，含订单与送货指令，指导外协件按加工顺位到货</span></li>
+            <li><b>KEY</b><span>最小批量约 60 台：广本雅阁连续 60 → 飞度连续 60 循环</span></li>
+            <li><b>排程参数</b><span>车型切换次数、车型批量、颜色切换次数、颜色批量、工装夹具数量</span></li>
+            <li><b>延迟差异化</b><span>交车半个多月前白色改红色仍可行——门锁订单刚发中山供应商</span></li>
+          </ul>
+          <p class="note">口径修正：批内收益是零件单一、排序规划大幅简化；SPS 本田也在用，但不是批次生产的同义词。「换平台清线」应称「批次换型」——靠设计统一螺栓扭矩与工装，广本做到不同平台共线焊装。</p>
+        </div>
+      </div>
+      <div class="land">
+        <h5>STEP 03 · 国内落地：广汽本田增城第三工厂 <span style="font-weight:400;color:var(--dim);font-size:12px">Smart-SSC · Small / Simple / Compact</span></h5>
+        <p>占地比第二工厂缩小 45.5%、投资减少 26%，人员效率反而提升 29%，规划产能同为 24 万辆；焊装 100% 自动化、冲压全伺服自动化率 71%。总装大规模导入 SPS 台套配送 + 拉动式物流，为国内汽车行业首例。</p>
+        <div class="facts">
+          <div><strong>50.1 秒</strong> / 台下线，每台车约 2,000 个零件</div>
+          <div><strong>40–50%</strong> 台套配送比——官方明确「不是越高越好」</div>
+          <div><strong>1 小时</strong> 大件物料配送间隔，目标 30 分钟一次，线边零库存</div>
+          <div><strong>233 项</strong> 出厂细分评价项目，托盘芯片全程可追溯</div>
+          <div><strong>17 MW</strong> 分布式光伏，年发电 1,900 万千瓦时</div>
+          <div><strong>零排放</strong> 对外废水零排放，本田全球首个样板工厂</div>
+        </div>
+        <p class="note">2016 年起每周开一次产销会。真正的柔性不只在设备：把颜色相关件国产化以争取变更窗口、把关键件下单点后移，是用供应链设计换排产弹性。</p>
+      </div>
+      <div class="fam-grid" style="margin-top:14px">
+        <div class="fam-col">
+          <h5>STEP 04 · 实际效果：成也区域，败也区域</h5>
+          <ul>
+            <li>2026 年 1–10 月全球产量 275.3 万辆（−4.9%）；北美 146.7 万辆（+8.7%）、美国 91.6 万辆（+12%）。</li>
+            <li>亚洲（除日本）−34%，中国 28.5 万辆（−48%）；9 月中国单月仅 21,788 辆。</li>
+            <li>在华产能利用率约 50–56%；2026 年 4–9 月产量 13.17 万辆（−59.6%）。</li>
+            <li>产能动作：燃油产能 92 万 → 48 万，在华总产能 120 万 → 72 万。</li>
+          </ul>
+        </div>
+        <div class="fam-col">
+          <h5>把柔性写进合同：反向补丁</h5>
+          <ul>
+            <li>2025 财年营业亏损 4,143 亿日元，上市 69 年来首次年度营业亏损；EV 相关总损失 1.45 万亿日元。FY2027 上半年已修复：营业利润 648.7 亿日元（+48.1%）。</li>
+            <li>2025 年四季度与核心供应商重谈协议，写入「72 小时内响应突发需求」「最小订单量可上下浮动 30%（±30%）」；小改款投产不再固定排期。</li>
+            <li>这正是过去「月度计划提前 3 个月锁定」刚性体系的反向补丁——排产语言从「产能多满」改成「应变多快」。</li>
+          </ul>
+          <p class="qtip"><b>结论：</b>产线柔性救不了需求方向判断。丰田的均衡化有社会契约托底，本田的区域自给一旦押错方向，柔性共线只是让你更高效地关厂。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="fam t3" id="deep-tesla">
+      <div class="fam-h"><h4>特斯拉 · 订单驱动 + 工艺简化</h4><span class="who">不是「有单才造」，而是订单托底、预测填谷；波动被集中到季度和单一市场</span><span class="onesent">集中换效率</span></div>
+      <div class="fam-grid">
+        <div class="fam-col">
+          <h5>STEP 01 · 策略前提：凭什么能高频调产</h5>
+          <ul>
+            <li><b>直营 + 订单簿可见。</b>没有经销商缓冲，官网交付周期用已锁定订单为排程打底，工厂按周/月节拍滚动排产。</li>
+            <li><b>订单 + 预测混合。</b>保持产线连续运转的成本远低于频繁停开线等精准订单——2026 Q1 史上最大库存就是副作用。</li>
+            <li><b>削减零件数。</b>Model Y 后底板 70 余件 → 2 个一体铸件，焊点 700–800 → 约 50；前后车身从 171 件 → 2 件。排产组合数直接塌缩。</li>
+            <li><b>工位级自治。</b>Station Control：零件排产异常时通知 MES，自动跳过该工序、择机补做，不让全线停摆。</li>
+            <li><b>瓶颈仍在电池。</b>2026 Q3 明确电池供应是产量限制因素；柏林称 5,000 辆/周是「供应链能挤出的极限」。</li>
+          </ul>
+        </div>
+        <div class="fam-col">
+          <h5>STEP 02 · 如何开展：季度配额 → 周目标 → 班次节拍</h5>
+          <div class="pchain"><i>季度目标</i><b>→</b><i>各厂周产</i><b>→</b><i class="hi3">班次 / 节拍</i></div>
+          <ul class="kvl">
+            <li><b>上海铁律</b><span>每季度前两个月产能优先出口，第三个月集中转国内交付</span></li>
+            <li><b>数据证据</b><span>2026 年 4 月出口占比 67%、7 月 71%、10 月 87%（59,012/67,829）创投产以来最高</span></li>
+            <li><b>班次开关</b><span>柏林 9 月加排 3 个额外班次、节拍约 80 秒 → 45 秒；得州改双 12 小时班</span></li>
+            <li><b>系统</b><span>自研排产系统集成调度机理建模与寻优算法（入选工信部优秀场景），MES 与 ERP 深度集成</span></li>
+            <li><b>工位</b><span>焊装/涂装关键工位可边生产边质检并自适应补焊；产品变、产线跟着变</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="land">
+        <h5>STEP 03 · 国内落地：特斯拉上海临港超级工厂 <span style="font-weight:400;color:var(--dim);font-size:12px">2019 年当年动工、当年投产、当年交付</span></h5>
+        <p>总建筑面积约 73 万平方米，93.3% 用于车间，四大工艺同处一个屋顶下。平均 30 多秒下线一台整车，规划年产能超 95 万辆，2025 年交付 85.1 万辆、占特斯拉全球 52%。</p>
+        <div class="facts">
+          <div><strong>98%</strong> 零部件本土化率，在华一级供应商超 400 家</div>
+          <div><strong>4 小时</strong> 供应链朋友圈，苏州/宁波/南通零件到厂即上线</div>
+          <div><strong>6 周</strong> 焕新 Model Y 产线升级爬坡，刷新公司纪录</div>
+          <div><strong>95%+</strong> 全厂自动化率，焊装接近 100%，总装仍保留人工</div>
+          <div><strong>50 辆</strong> 人均年产量，约为弗里蒙特工厂 1.8 倍</div>
+          <div><strong>1 小时</strong> 整车下线后运抵港区装船，单航次 7,738 辆</div>
+        </div>
+        <p class="note">Unboxed 工艺（Cybercab）：车体拆为 5–6 大模块并行制造，总装仅约 25 个全自动工位，占地减约 50%，节拍目标 &lt;10 秒。但截至 2026 年 9 月得州登记在册仅 45 辆——产能超过了 Robotaxi 车队推广速度。</p>
+      </div>
+      <div class="land" style="margin-top:14px">
+        <h5>STEP 04 · 实际效果：「按单生产」的真实成色</h5>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>季度</th><th>产量</th><th>交付</th><th>产量 − 交付</th><th>库存方向</th></tr>
+            <tr><td>2025 Q1</td><td>362,615</td><td>336,681</td><td>+25,934</td><td>入库</td></tr>
+            <tr><td>2025 Q2</td><td>410,244</td><td>384,122</td><td>+26,122</td><td>入库</td></tr>
+            <tr><td>2025 Q3</td><td>447,450</td><td>497,099</td><td>−49,649</td><td>出库</td></tr>
+            <tr><td>2025 Q4</td><td>434,358</td><td>418,227</td><td>+16,131</td><td>入库</td></tr>
+            <tr><td><b>2026 Q1</b></td><td>408,386</td><td>358,023</td><td><b>+50,363</b></td><td><b>入库（史上最大）</b></td></tr>
+            <tr><td>2026 Q2</td><td>451,758</td><td>480,126</td><td>−28,368</td><td>出库</td></tr>
+            <tr><td>2026 Q3</td><td>464,391</td><td>486,532</td><td>−22,141</td><td>出库</td></tr>
+            <tr><td><b>2026 前三季</b></td><td><b>1,324,535</b></td><td><b>1,324,681</b></td><td><b>−146</b></td><td><b>基本持平</b></td></tr>
+          </table>
+        </div>
+        <p class="note">库存天数 2026 Q1 27 天 → Q2 15 天 → Q3 11 天。代价落在单一市场：2026 年 10 月上海批发 67,829 辆（+10.3%）、出口 59,012 辆（+66.3%），国内零售仅 8,817 辆（−66.1%）——车没少造，只是没留在中国。</p>
+      </div>
+    </article>
+
+    <h3 class="subh" id="deep-compare">横向对照 · 可以直接拿去用的框架</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>维度</th><th>丰田（广汽丰田）</th><th>本田（广汽本田）</th><th>特斯拉（上海）</th></tr>
+        <tr><td>波动由谁吸收</td><td>客户等待 + 经销商约 20 天库存 + 供应商日均衡</td><td>区域工厂网络 + 合同化弹性（72h / ±30%）</td><td>订单簿 + 季度配额优先级 + 价格/金融工具</td></tr>
+        <tr><td>排产颗粒度</td><td>月 → 旬 → 日（下线前 4 天可改 10%）→ 投产顺序（前 2 天）</td><td>年 → 月（提前 3 月）→ 周（提前 3 周）→ 日</td><td>季 → 周 → 班次；季初出口、季末内销</td></tr>
+        <tr><td>柔性来源</td><td>SMED（4h→3min）+ 混流 + 看板 + 多能工；ALC 自动排平准</td><td>共线混产 + 本地化率（78%–92%）+ 延迟差异化下单</td><td>垂直整合 + 零件数削减 + 工位级自治 + 数字孪生</td></tr>
+        <tr><td>给供应链的承诺</td><td>月变动 ≤ 10%</td><td>订单量 ±30%、72 小时响应（2025 起写入合同）</td><td>几乎无长期承诺，靠自建与合同保供</td></tr>
+        <tr><td>现场节拍</td><td>约 58 秒 / 台</td><td>约 50.1 秒 / 台</td><td>30 多秒 / 台</td></tr>
+        <tr><td>主要失效点</td><td>产能改造、地缘物流无法被均衡化吸收</td><td>区域需求方向误判（中国利用率约 50%）</td><td>电池单点约束 + 库存周期性失控 + 单一市场牺牲</td></tr>
+        <tr><td>2026 实况</td><td>上半财年产量 489 万辆（−1.9%），全年目标约 990 万辆</td><td>1–10 月 275.3 万辆（−4.9%），中国 −48%、北美 +8.7%</td><td>前三季 132.45 万辆；Q3 产量 46.44 万辆（+4%）</td></tr>
+      </table>
+    </div>
+    <div class="takeaway" style="margin-top:12px">
+      <div class="tbox"><h3>判断 01 · 「按单生产」≠ 零库存</h3><p>三家都在做订单托底 + 预测填谷。差别只在缓冲放在哪里：丰田放在经销商与供应商的时间轴，本田放在区域工厂网络，特斯拉放在季度配额与价格工具。供不应求时都接近零库存，产大于销时立刻现形。</p></div>
+      <div class="tbox"><h3>判断 02 · 平准化的壁垒是社会契约</h3><p>不是方法，是「客户愿意等 + 供应商愿意日均衡」。丰田能给出月变动 ≤10% 的承诺，靠销售端库存与经销体系托底；需求方向逆转时，再柔性的产线也只能关厂——本田中国就是反证。</p></div>
+      <div class="tbox"><h3>判断 03 · 工艺革命改的是成本曲线</h3><p>Unboxed + 大压铸把节拍压到 10 秒级、占地减半，改变的是单位产能成本，不是需求预测能力。它削弱了对供应商的协调依赖，却把风险集中到少数自研环节。</p></div>
+    </div>
+    <p class="qtip"><b>沟通时的一句话：</b>丰田是「我把需求整形」，本田是「我把产能搬家」，特斯拉是「我把工序砍掉」。三条路都在处理同一个矛盾：需求是波动的，产线是连续的。</p>
+    <p class="note">主要依据：丰田产销协调系统资料、AllAboutLean 均衡条目、一汽丰田计划与物流体系（COMOS / G-ALC / E-KANBAN）；共同社与盖世汽车产销数据、现代物流专访广汽丰田总装技术科；环球精益网主机厂计划模式、中国机械工程学会《揭秘中国式本田生产》、本田全球产销公告；腾讯网专访前特斯拉无人工厂研发负责人 Allen Pan、工信部智能制造优秀场景、乘联分会月度数据、特斯拉 8-K 与 Q3 财报。不同来源对同一指标存在产线与时期差异，已分别标注；仅供产业与运营研究，不构成投资建议。</p>
+  </section>
+
+  <section class="sec" id="sec-takeaway">
+    <div class="sec-h"><h2>06 · 调研结论</h2><span class="hint">这些视频对本站的用处，不在「播放」，在「可操作性」</span></div>
+    <div class="takeaway">
+      <div class="tbox">
+        <h3>城市道路 · 动画已经成熟</h3>
+        <p>路口形式与通行能力的对比动画做得最漂亮。可借鉴的是结构：一个变量改一下，通行能力、冲突点、排队长度立刻变化。这正好是网页比视频更强的地方。</p>
+      </div>
+      <div class="tbox">
+        <h3>厂内物流 · 壮观多于拆解</h3>
+        <p>数字孪生演示看着过瘾，但把节拍、齐套、配送周期三者关系讲透的少。把总装线的 10 分钟节拍和 AGV 的 30 分钟送料做成可拖参数的模型，比再看十遍演示更有价值。</p>
+      </div>
+      <div class="tbox">
+        <h3>计划排产 · 空白就是切口</h3>
+        <p>几乎没有电影级的 MPS/MRP 原理动画，主流仍是算例与软件录屏。本站已有的 <a href="/mps-mrp/">MPS/MRP 推演页</a>就是按这个思路做的：BOM 逐层展开、参数一改整张表跟着动。「神经质」效应——成品需求涨 20%，底层毛坯投放翻倍——用交互演示比视频更直观。</p>
+      </div>
+    </div>
+    <p class="note">本页只做公开片源的索引与学习交流，视频版权归各原作者所有；所有链接均指向外部站点。片源会随平台变动调整，遇到失效链接欢迎反馈。</p>
+  </section>
+</main>
+
+<footer>供应链管理 · 生产计划调研 · 2026　/　把「讲出来」的逻辑做成能动手的模型　·　<a href="/">← 作品目录</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.fchip'));
+  var cards=[].slice.call(document.querySelectorAll('.vcard'));
+  var cnt=document.getElementById('fcnt');
+  function show(f){
+    var n=0;
+    cards.forEach(function(c){
+      var on=(f==='all'||c.getAttribute('data-cat')===f);
+      c.classList.toggle('dim',!on);
+      if(on)n++;
+    });
+    chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-f')===f);});
+    if(cnt)cnt.textContent='当前显示 '+n+' 条';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){show(c.getAttribute('data-f'));});
+    c.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();show(c.getAttribute('data-f'));}
+    });
+  });
+  [].slice.call(document.querySelectorAll('.nd[data-goto]')).forEach(function(n){
+    function go(){
+      var t=document.getElementById(n.getAttribute('data-goto'));
+      if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    n.addEventListener('click',go);
+    n.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}
+    });
+  });
+  show('all');
+})();
+</script>
+</body>
+</html>
