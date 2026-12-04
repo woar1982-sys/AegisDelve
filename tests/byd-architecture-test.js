@@ -136,7 +136,7 @@ console.log('== 首页接入 ==');
 const home=load('web/index.html');
 const hd=home.document;
 ok(hd.querySelector('[data-f="all"] i').textContent==='52','全部目录计数 52');
-ok(hd.querySelector('[data-f="ev"] i').textContent==='08','新能源汽车计数 08');
+ok(hd.querySelector('[data-f="ev"] i').textContent==='08','汽车架构与平台计数 08');
 ok(hd.querySelectorAll('.catalog .work').length===52,'首页实际卡片 52 张');
 const w37=hd.querySelector('[data-w="w37"]');
 ok(!!w37&&w37.getAttribute('href')==='/byd-architecture/','w37 卡片指向 /byd-architecture/');

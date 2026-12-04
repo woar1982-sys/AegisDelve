@@ -46,7 +46,7 @@ ok(svg&&svg.innerHTML.includes('#3b6d11'),'SVG 有已覆盖绿');
 ok(svg&&!svg.textContent.includes('已覆盖')&&!svg.textContent.includes('待建'),'总览图无覆盖状态字样');
 ok(svg&&!svg.innerHTML.includes('stroke-dasharray'),'SVG 主干六格已无灰虚线待建框');
 ok(svg&&svg.innerHTML.includes('#534ab7'),'SVG 有统筹层紫');
-ok(svg&&svg.getAttribute('viewBox')==='0 0 1400 700','总览图 viewBox 固定');
+ok(svg&&svg.getAttribute('viewBox')==='0 0 1400 720','总览图 viewBox 固定');
 
 /* 总览点击 → 滚动 + 高亮 */
 let scrolled=0;
