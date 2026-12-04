@@ -367,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 (function(){
   var sec=document.getElementById('adVidGrid_supply-chain');
   if(!sec||!sec.querySelectorAll) return;
-  sec.querySelectorAll('.vgBox').forEach(function(box){
+  sec.querySelectorAll('.vgBox[data-src]').forEach(function(box){
     var load=function(){
       if(box.dataset.loaded) return;
       box.dataset.loaded='1';
