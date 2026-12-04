@@ -67,5 +67,14 @@ ok(band&&band.querySelector('.num').textContent.trim()==='17 ENTRY','供应链�
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(x=>x.trim().replace(/'/g,'')).includes('w31'),'首页 supply 数组含 w31');
 
+ok(d.body.textContent.includes('333 kg'),'公路门槛 333 kg/m³ 已写明');
+ok(d.body.textContent.includes('167 kg'),'航空门槛 167 kg/m³ 已写明');
+ok(d.body.textContent.includes('1000 kg'),'水路门槛 1 t/m³ 已写明');
+ok(d.body.textContent.includes('1.133 m³/t'),'国际航运惯例积载因数已写明');
+ok(d.body.textContent.includes('6000'),'航空 6000 cm³ 折 1 kg 已写明');
+ok(d.body.textContent.includes('《汽车货物运输规则》'),'公路口径标注规章来源');
+ok(d.body.textContent.includes('《中国民用航空货物国内运输规则》'),'航空口径标注规章来源');
+ok(d.body.textContent.includes('泡货／轻泡货物'),'泡与抛的用字说明已写');
+
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);
