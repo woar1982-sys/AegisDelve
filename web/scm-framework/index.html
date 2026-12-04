@@ -86,10 +86,24 @@ details.deep .term-h:first-child{margin-top:6px}
 details.deep .ev{font-size:12px;color:var(--ink);background:var(--bg);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:6px 10px;margin:6px 0}
 .note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
 .note b{color:var(--amber)}
+.ascm{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:22px;display:grid;grid-template-columns:230px 1fr;gap:6px 26px;align-items:center}
+.ascm .abbr{font:600 22px/1.15 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.04em}
+.ascm .full{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.5}
+.ascm .facts{font-size:12.5px;color:var(--muted);line-height:1.65;margin:0}
+.ascm .facts p{margin:5px 0}
+.ascm .facts b{color:#3c3b38;font-weight:500}
+.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:14px;align-items:stretch}
+.duo-fig{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px 10px;display:flex;flex-direction:column;justify-content:center}
+.duo-fig svg{width:100%;height:auto;display:block}
+.duo-fig figcaption{font-size:11px;color:var(--dim);margin-top:8px;text-align:center;line-height:1.5}
+.duo-notes{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;font-size:12.5px;color:#5f5e5a}
+.duo-notes .dn-t{font-size:13.5px;font-weight:500;color:#183e3b;margin-bottom:10px}
+.duo-notes ul{margin:0;padding-left:18px;display:grid;gap:9px;line-height:1.6}
+.duo-notes .note{margin:13px 0 0}
 .flash-sec{animation:fls 1.6s ease}@keyframes fls{0%,100%{background:transparent}20%{background:#fff3bf}}
 .back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
-@media(max-width:820px){.hero h1{font-size:27px}.hd nav a{display:none}.slices{grid-template-columns:1fr}}
+@media(max-width:820px){.hero h1{font-size:27px}.hd nav a{display:none}.slices{grid-template-columns:1fr}.ascm{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #backhome:hover{border-color:#15715c;color:#15715c}
 </style>
@@ -115,11 +129,22 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     <p class="sub">供应链管理从战略网络到计划、订单、履约、逆向与风险，是一条完整的链。这页用一棵树讲清全局：一套主干是 SCOR DS（Supply Chain Operations Reference Digital Standard）的七类要素；两个切片（决策层级、行业差异），十块领域各归其位，点任意方块就能跳到对应内容。</p>
   </section>
 
+  <div class="ascm">
+    <div>
+      <div class="abbr">ASCM</div>
+      <div class="full">Association for Supply Chain Management<br>美国供应链管理专业协会 · 总部芝加哥</div>
+    </div>
+    <div class="facts">
+      <p><b>它是什么：</b>SCOR 模型的所有者与维护者。1957 年 APICS（美国生产与库存管理协会，CPIM / CSCP 认证体系）成立；1996 年 PRTM、AMR 两家咨询公司牵头成立供应链理事会（SCC）并发布 SCOR；2014 年 SCC 并入 APICS，SCOR 随之归 APICS 维护；2018 年 APICS 正式更名为 ASCM。</p>
+      <p><b>权威性：</b>SCOR 官方定位为「唯一全面、普遍接受、开放获取的供应链标准」，全球数千家组织用于评估与改进供应链；华为、联想、京东等企业均有应用实践，2010 年纳入中国国家标准 GB/T 25103-2010。完整模型在 <a href="https://scor.ascm.org" target="_blank" rel="noopener">scor.ascm.org</a> 开放查阅。</p>
+    </div>
+  </div>
+
   <section class="sec" id="overview">
     <div class="sec-h"><span class="no">01</span><h2>框架总览 · 一套主干 + 两个切片</h2><span class="hint">点任意方块，跳到下方对应领域或已有页面</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <p class="lead">主干只有一套：SCOR DS 的七类顶层要素——统筹 Orchestrate 一类、执行流程六类。OE1–OE13 不是与六类流程并列的十三类，而是统筹层往下展开的二级流程；绩效、风险、组织同理。之上再叠两个观察切片：决策层级与行业差异。</p>
     <div class="panel">
-      <svg class="mapsvg" viewBox="0 0 1400 720" role="img" aria-label="一套主干：统筹与六类执行流程；两个切片：决策层级与行业差异；点方块查看对应领域">
+      <svg class="mapsvg" viewBox="0 0 1400 584" role="img" aria-label="一套主干：统筹与六类执行流程；两个切片：决策层级与行业差异；点方块查看对应领域">
         <text x="30" y="30" font-size="15" font-weight="500" fill="#183e3b">一条主干 · SCOR DS 七类要素（统筹 1 + 执行 6），两个切片是观察视角</text>
 
         <g class="nd" data-goto="d-1">
@@ -207,16 +232,65 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         <text x="730" y="512" font-size="13" font-weight="500" fill="#183e3b">切片二 · 行业差异</text>
         <text x="730" y="534" font-size="12" fill="#5f5e5a">汽车 / 消费电子：同一骨架、不同参数，作为标签贴在领域卡上</text>
         <text x="730" y="554" font-size="11" fill="#88938a">不另起一套「行业分类」</text>
-
-        <rect x="30" y="582" width="1339" height="130" rx="12" fill="#fafbf6" stroke="#d5dfd5" stroke-width="0.6"/>
-        <text x="50" y="608" font-size="13" font-weight="500" fill="#183e3b">读图结论</text>
-        <text x="50" y="632" font-size="12.5" fill="#5f5e5a">主干只有一套：统筹管边界，六类执行流程管流转——这就是 SCOR DS 的全部顶层要素。</text>
-        <text x="50" y="656" font-size="12.5" fill="#5f5e5a">OE1–OE13 是统筹往下展开的二级流程；绩效、风险、组织同理，都不是与六类执行流程并列的新流程。</text>
-        <text x="50" y="680" font-size="12.5" fill="#5f5e5a">两个切片只是看同一条链的两种角度：按决策层级看战略到执行，按行业看同一骨架的参数差异。</text>
-        <text x="50" y="704" font-size="12.5" fill="#5f5e5a">六类执行流程不分先后：官方画成交缠的非时序结构，图中横排只是排版；Order 是客户侧订购承诺，采购下单在 Source 内部。</text>
       </svg>
     </div>
-    <div class="note"><b>为什么六类流程不排成一条时序线？</b>ASCM 官方把六类执行流程画成「双无穷（double infinity）」交缠结构，明确不表达先后：Plan 管供需平衡基线，Order 管客户侧的订购承诺（能不能答应、何时送到），采购下单是 Source 内部的动作，不是 Order；六类流程在真实运营里并行交叠。图中六卡横排只是排版，不是流程顺序。</div>
+    <div class="duo">
+      <figure class="duo-fig">
+        <svg viewBox="0 0 640 440" role="img" aria-label="SCOR DS 双无穷交缠结构：中心统筹，顶环计划（同步），底环退货（再生），左环需求侧（订购/履约），右环供应侧（寻源/转化）">
+          <defs>
+            <style>.fi-pill{fill:#fff;stroke-width:1;}.fi-t{font-size:11.5px;font-weight:500;}</style>
+          </defs>
+          <ellipse cx="195" cy="225" rx="140" ry="92" fill="none" stroke="#79a85e" stroke-width="20" opacity="0.55"/>
+          <ellipse cx="445" cy="225" rx="140" ry="92" fill="none" stroke="#5f8fbe" stroke-width="20" opacity="0.55"/>
+          <ellipse cx="320" cy="145" rx="92" ry="80" fill="none" stroke="#ffffff" stroke-width="27" opacity="0.9"/>
+          <ellipse cx="320" cy="145" rx="92" ry="80" fill="none" stroke="#79a85e" stroke-width="20" opacity="0.55"/>
+          <ellipse cx="320" cy="305" rx="92" ry="80" fill="none" stroke="#ffffff" stroke-width="27" opacity="0.9"/>
+          <ellipse cx="320" cy="305" rx="92" ry="80" fill="none" stroke="#5f8fbe" stroke-width="20" opacity="0.55"/>
+          <text x="195" y="230" font-size="13" font-weight="500" fill="#33591d" text-anchor="middle">DEMAND · 需求侧</text>
+          <text x="445" y="230" font-size="13" font-weight="500" fill="#1d4a70" text-anchor="middle">SUPPLY · 供应侧</text>
+          <circle cx="320" cy="225" r="54" fill="#22344d"/>
+          <text x="320" y="222" font-size="12.5" font-weight="500" fill="#ffffff" text-anchor="middle">ORCHESTRATE</text>
+          <text x="320" y="242" font-size="13" fill="#c9d6e4" text-anchor="middle">统筹 · 触达所有环节</text>
+          <g class="fi-pill" stroke="#3b6d11">
+            <rect x="255" y="47" width="130" height="30" rx="15"/>
+            <text class="fi-t" x="320" y="67" fill="#2f5410" text-anchor="middle">PLAN · 计划</text>
+          </g>
+          <text x="320" y="94" font-size="10" fill="#8a8a86" text-anchor="middle">SYNCHRONIZE · 同步</text>
+          <g class="fi-pill" stroke="#3b6d11">
+            <rect x="62" y="120" width="126" height="30" rx="15"/>
+            <text class="fi-t" x="125" y="140" fill="#2f5410" text-anchor="middle">ORDER · 订购</text>
+          </g>
+          <g class="fi-pill" stroke="#3b6d11">
+            <rect x="62" y="300" width="126" height="30" rx="15"/>
+            <text class="fi-t" x="125" y="320" fill="#2f5410" text-anchor="middle">FULFILL · 履约</text>
+          </g>
+          <g class="fi-pill" stroke="#1f5f8b">
+            <rect x="452" y="120" width="126" height="30" rx="15"/>
+            <text class="fi-t" x="515" y="140" fill="#1d4a70" text-anchor="middle">SOURCE · 寻源</text>
+          </g>
+          <g class="fi-pill" stroke="#1f5f8b">
+            <rect x="452" y="300" width="126" height="30" rx="15"/>
+            <text class="fi-t" x="515" y="320" fill="#1d4a70" text-anchor="middle">TRANSFORM · 转化</text>
+          </g>
+          <text x="320" y="345" font-size="10" fill="#8a8a86" text-anchor="middle">REGENERATE · 再生</text>
+          <g class="fi-pill" stroke="#1f5f8b">
+            <rect x="255" y="362" width="130" height="30" rx="15"/>
+            <text class="fi-t" x="320" y="382" fill="#1d4a70" text-anchor="middle">RETURN · 退货</text>
+          </g>
+        </svg>
+        <figcaption>双无穷（double infinity）交缠结构 · 依据 ASCM SCOR DS 官方图形重绘，版权归 ASCM，此处仅作学习示意<br>左环需求侧：订购 → 履约；右环供应侧：寻源 → 转化；顶环计划（同步）；底环退货（再生）；中心统筹触达全部 · 原图见 scor.ascm.org</figcaption>
+      </figure>
+      <div class="duo-notes">
+        <div class="dn-t">读图结论</div>
+        <ul>
+          <li>主干只有一套：统筹管边界，六类执行流程管流转——这就是 SCOR DS 的全部顶层要素。</li>
+          <li>OE1–OE13 是统筹往下展开的二级流程；绩效、风险、组织同理，都不是与六类执行流程并列的新流程。</li>
+          <li>两个切片只是看同一条链的两种角度：按决策层级看战略到执行，按行业看同一骨架的参数差异。</li>
+          <li>六类执行流程不分先后：官方画成交缠的非时序结构，上图中六卡横排只是排版；Order 是客户侧订购承诺，采购下单在 Source 内部。</li>
+        </ul>
+        <div class="note"><b>为什么六类流程不排成一条时序线？</b>官方双无穷图（左侧）明确不表达先后：Plan 管供需平衡基线，Order 管客户侧订购承诺（能不能答应、何时送到），采购下单是 Source 内部的动作；六类流程在真实运营里并行交叠。</div>
+      </div>
+    </div>
     <div class="slices">
       <div class="slice">
         <div class="sh">切片一 · 决策层级</div>
