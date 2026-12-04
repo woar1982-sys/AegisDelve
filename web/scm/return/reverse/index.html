@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>逆向物流 · 退货回收与残值 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/scm/return/reverse/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--coral);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--coral);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
+.note b{color:var(--amber)}
+.tip{background:var(--tealbg);border-left:3px solid var(--teal);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#155e5c}
+.tip b{color:var(--teal)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.icard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.icard .tag{font:11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--coral)}
+.icard h3{font-size:16px;font-weight:500;margin:7px 0}
+.icard p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.icard b{color:var(--ink);font-weight:500}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .sn{flex:0 0 40px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--coral)}
+.step .sb{font-size:12.5px;color:var(--muted)}
+.step .sb b{color:var(--ink);font-weight:500}
+.calc-wrap{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}
+.calcpane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.calcpane h3{font-size:15px;font-weight:500;margin:0 0 12px}
+.calcpane label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.calcpane input{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.calcpane .hintline{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.btnrow button{font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px}
+.btnrow button:hover{border-color:var(--teal);color:var(--teal)}
+.btn-primary{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+.resultpane{min-width:0}
+.tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table.mt{width:100%;border-collapse:collapse;font:12.5px/1.5 ui-monospace,Menlo,monospace;min-width:460px}
+table.mt th,table.mt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.mt th:first-child,table.mt td:first-child{text-align:left}
+table.mt th{background:var(--tealbg);font-weight:500;color:var(--ink);font-size:11.5px}
+table.mt tr:last-child td{border-bottom:0}
+table.mt td.hit{color:var(--green);font-weight:600}
+table.mt td.warn{color:var(--coral);font-weight:600}
+.chart{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.chart svg{width:100%;height:auto;display:block}
+.rulebox{font-size:12px;color:var(--muted);margin-top:12px}
+.rulebox b{color:var(--ink);font-weight:500}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt tr:last-child td{border-bottom:0}
+.pri{font:11px/1.4 ui-monospace,monospace;color:#fff;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.pri.hi{background:var(--coral)}.pri.md{background:var(--amber)}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+.cardlink{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:4px 12px;margin:6px 6px 0 0}
+.cardlink:hover{background:#cdeee5}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav a{display:none}}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#position">定位</a>
+      <a href="#flow">逆向五步</a>
+      <a href="#method">测算</a>
+      <a href="#link">接站内</a>
+      <a href="#benchmark">行业做法</a>
+      <a href="#pitfalls">误区</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kick">供应链 · Return 退货</div>
+    <h1>逆向物流 · <em>退货回收与残值</em></h1>
+    <p class="sub">货退回来只是开始：怎么授权、怎么收、怎么分级、怎么处置，决定退回来的东西值多少钱。SCOR DS 的 Return 要素管的就是这条方向相反的链——正向比"准时送达"，逆向比"净回收价值"。</p>
+  </div>
+
+  <!-- 01 定位 -->
+  <section class="sec" id="position">
+    <div class="sec-h"><span class="no">01</span><h2>定位 · SCOR 六类执行流程中的 Return</h2><span class="hint">方向与正向相反：多点回收、集中处理、尽量捞回残值</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">Return 不只是"客户退货"：缺陷品回流、包装容器循环、法规回收（如电池护照、以旧换新）都走这条链。它与绿色供应链的循环条线（OE13）直接相通。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 300" role="img" aria-label="SCOR DS 六类执行流程，Return 格高亮，逆向回卷路径">
+        <rect x="0" y="0" width="1400" height="300" fill="#ffffff"/>
+        <text x="36" y="38" font-size="15" font-weight="600" fill="#183e3b">SCOR DS 六类执行流程 · 本页在 Return 格</text>
+        <g font-size="12" fill="#5f5e5a">
+          <rect x="48" y="86" width="180" height="104" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.8"/>
+          <text x="138" y="116" font-size="14" font-weight="600" fill="#3b6d11" text-anchor="middle">Plan 计划</text>
+          <text x="138" y="142" text-anchor="middle">需求 / 供给 / 库存</text>
+          <text x="138" y="166" font-size="11" fill="#88938a" text-anchor="middle">预测计划库存页</text>
+          <rect x="268" y="86" width="180" height="104" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+          <text x="358" y="116" font-size="14" font-weight="600" fill="#007d7b" text-anchor="middle">Order 订购</text>
+          <text x="358" y="142" text-anchor="middle">订单承诺 · 排程</text>
+          <text x="358" y="166" font-size="11" fill="#88938a" text-anchor="middle">订单承诺页</text>
+          <rect x="488" y="86" width="180" height="104" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+          <text x="578" y="116" font-size="14" font-weight="600" fill="#007d7b" text-anchor="middle">Source 采购</text>
+          <text x="578" y="142" text-anchor="middle">供应商 · 来料</text>
+          <text x="578" y="166" font-size="11" fill="#88938a" text-anchor="middle">采购与供应商页</text>
+          <rect x="708" y="86" width="180" height="104" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+          <text x="798" y="116" font-size="14" font-weight="600" fill="#007d7b" text-anchor="middle">Transform 生产</text>
+          <text x="798" y="142" text-anchor="middle">MPS/MRP · 产线</text>
+          <text x="798" y="166" font-size="11" fill="#88938a" text-anchor="middle">MPS/MRP 页</text>
+          <rect x="928" y="86" width="180" height="104" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.8"/>
+          <text x="1018" y="116" font-size="14" font-weight="600" fill="#007d7b" text-anchor="middle">Fulfill 履约</text>
+          <text x="1018" y="142" text-anchor="middle">仓运配 · 交付</text>
+          <text x="1018" y="166" font-size="11" fill="#88938a" text-anchor="middle">物流 / 运输 / 包装页</text>
+          <rect x="1148" y="86" width="204" height="104" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="2"/>
+          <text x="1250" y="116" font-size="14" font-weight="600" fill="#993c1d" text-anchor="middle">Return 退货</text>
+          <text x="1250" y="142" text-anchor="middle">逆向物流 · 回收</text>
+          <text x="1250" y="166" font-size="11" fill="#993c1d" text-anchor="middle">本页</text>
+        </g>
+        <g stroke="#8fa79c" stroke-width="1.4" fill="none">
+          <line x1="228" y1="138" x2="266" y2="138"/><line x1="448" y1="138" x2="486" y2="138"/>
+          <line x1="668" y1="138" x2="706" y2="138"/><line x1="888" y1="138" x2="926" y2="138"/>
+          <line x1="1108" y1="138" x2="1146" y2="138"/>
+        </g>
+        <g fill="#8fa79c"><path d="M266 138 l-7 -4 v8 z"/><path d="M486 138 l-7 -4 v8 z"/><path d="M706 138 l-7 -4 v8 z"/><path d="M926 138 l-7 -4 v8 z"/><path d="M1146 138 l-7 -4 v8 z"/></g>
+        <path d="M1250 200 C1250 250 578 252 578 204" stroke="#993c1d" stroke-width="1.4" fill="none" stroke-dasharray="6 5"/>
+        <path d="M578 204 l-4 -8 l8 0 z" fill="#993c1d"/>
+        <text x="990" y="244" font-size="11.5" fill="#993c1d">退件回流：再售 / 维修 / 拆解 / 材料回收，价值回到链条各环</text>
+        <text x="48" y="286" font-size="12" fill="#647770">红框 = 本页所在格。红虚线是逆向回卷——缺陷信息回到质量与制造端，材料回到采购与生产端。</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 02 逆向五步 -->
+  <section class="sec" id="flow">
+    <div class="sec-h"><span class="no">02</span><h2>逆向回收 · 五步把退件变成价值</h2><span class="hint">RMA 授权 → 回收运输 → 检测分级 → 处置执行 → 结算回流</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">逆向比正向难管，根源是不确定性：退货什么时候来、来多少、什么状态都不可控。所以逆向网络的骨架是"先授权、再集中、先分级、后处置"。</p>
+    <div class="panel">
+      <div class="step"><div class="sn">01</div><div class="sb"><b>退货授权（RMA）。</b>客户发起退货申请，先判定是否符合政策、给不给退、退到哪里；没有授权就收货，会变成失控的"逆流"。</div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><b>回收运输与接收。</b>安排上门取件或网点交寄，把退件集中到退货中心；尽量搭正向返程的运力，降低空驶。</div></div>
+      <div class="step"><div class="sn">03</div><div class="sb"><b>检测与分级。</b>逐件判定状态：可再售 / 需维修 / 可拆解取材料 / 报废处置。<b>分级是逆向价值的分水岭</b>——当报废处理就浪费了可再售的残值。</div></div>
+      <div class="step"><div class="sn">04</div><div class="sb"><b>处置执行。</b>再售的重新上架、维修的返修、拆解的取件或材料回收、报废的合规处置；包装容器（见 <a href="/scm/fulfill/packaging/">包装单元化</a>）同步清洗回流。</div></div>
+      <div class="step"><div class="sn">05</div><div class="sb"><b>退款结算与信息回流。</b>按判定结果退款或换新；把退货原因、缺陷模式回传给质量与制造端，形成改进闭环——这是逆向最容易被忽略的价值。</div></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <svg class="mapsvg" viewBox="0 0 1400 250" role="img" aria-label="正向物流与逆向物流对比">
+        <rect x="0" y="0" width="1400" height="250" fill="#ffffff"/>
+        <text x="36" y="38" font-size="15" font-weight="600" fill="#183e3b">正向 vs 逆向 · 为什么逆向更难管</text>
+        <rect x="48" y="62" width="1304" height="74" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.8"/>
+        <text x="72" y="90" font-size="13.5" font-weight="600" fill="#185fa5">正向履约 →</text>
+        <text x="72" y="116" font-size="12" fill="#5f5e5a">少品种 · 大批量 · 流向确定 · 需求可预测 · 单点发运、多点送达</text>
+        <text x="900" y="90" font-size="12" fill="#185fa5">成本低且可控</text>
+        <text x="900" y="116" font-size="12" fill="#185fa5">目标是"准时齐套送达"</text>
+        <rect x="48" y="150" width="1304" height="74" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="0.8"/>
+        <text x="72" y="178" font-size="13.5" font-weight="600" fill="#993c1d">逆向回收 ←</text>
+        <text x="72" y="204" font-size="12" fill="#5f5e5a">多品种 · 小批量 · 流向分散 · 时间数量质量都不确定 · 多点回收、集中处理</text>
+        <text x="900" y="178" font-size="12" fill="#993c1d">成本高且分散</text>
+        <text x="900" y="204" font-size="12" fill="#993c1d">目标是"尽量捞回残值"</text>
+        <text x="48" y="242" font-size="11.5" fill="#647770">关键差异是不确定性：退货什么时候来、来多少、什么状态都不可控，所以逆向网络必须留出检测分级的缓冲。</text>
+      </svg>
+    </div>
+    <div class="tip" style="margin-bottom:0"><b>一句话：</b>正向物流管的是"把对的货准时送出去"，逆向物流管的是"把回来的东西尽量变回钱"。前者比准，后者比净回收价值。</div>
+  </section>
+
+  <!-- 03 测算 -->
+  <section class="sec" id="method">
+    <div class="sec-h"><span class="no">03</span><h2>测算 · 退货分流与净回收价值</h2><span class="hint">可选展开；理解五步流程不需要用到它</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="note" style="margin-top:0"><b>可选展开：</b>一批退货按状态分四条路径，算各自回收/处置价值，再扣掉逆向处理成本，得到净回收价值——这是逆向最常用的财务口径。</div>
+    <div class="calc-wrap">
+      <div class="calcpane">
+        <h3>退货分流 · 净回收价值</h3>
+        <label>退货总件数</label><input id="rTotal" type="number" value="1000">
+        <label>原单价（元）</label><input id="rPrice" type="number" value="200">
+        <label>可再售比例（%）</label><input id="rResale" type="number" value="50">
+        <label>　再售折扣（%）</label><input id="rResaleD" type="number" value="80">
+        <label>需维修比例（%）</label><input id="rRepair" type="number" value="25">
+        <label>　维修后折扣（%）</label><input id="rRepairD" type="number" value="70">
+        <label>　单件维修成本（元）</label><input id="rRepairCost" type="number" value="20">
+        <label>拆解取材料比例（%）</label><input id="rScrap" type="number" value="15">
+        <label>　单件材料残值（元）</label><input id="rScrapVal" type="number" value="15">
+        <label>单件处置成本（元，报废）</label><input id="rDisposeCost" type="number" value="5">
+        <label>单件逆向处理成本（元）</label><input id="rReverseCost" type="number" value="8">
+        <div class="btnrow"><button type="button" class="btn-primary" id="calcReturn">计算回收价值</button></div>
+        <div class="hintline">剩余件数按报废处置；逆向成本含回收运输与检测，按全部退货件计。</div>
+      </div>
+      <div class="resultpane">
+        <div class="tbl-wrap">
+          <table class="mt" id="retTable">
+            <thead><tr><th>分流路径</th><th>件数</th><th>价值（元）</th></tr></thead>
+            <tbody id="retBody"></tbody>
+          </table>
+        </div>
+        <div class="chart" id="retChart"></div>
+        <div class="rulebox" id="retRule"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 接站内 -->
+  <section class="sec" id="link">
+    <div class="sec-h"><span class="no">04</span><h2>接站内 · 和相关页怎么串</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">本页是 SCOR 的 Return 格。它和正向链的每一环都有交接：</p>
+    <div class="g2">
+      <div class="icard"><div class="tag">→ 上游</div><h3>订单承诺与排程</h3><p>客户要退货，先回到订单：RMA 授权本质是对原订单的"反向承诺"，政策在接单时就该想好。</p></div>
+      <div class="icard"><div class="tag">↔ 网络</div><h3>物流网络 / 包装单元化</h3><p>退货中心放哪、回收路线怎么排是仓网问题的镜像；循环包装容器随逆向网络清洗回流。</p></div>
+      <div class="icard"><div class="tag">↔ 循环</div><h3>绿色供应链（OE13 条线）</h3><p>法规回收、以旧换新、材料再生把逆向与合规循环连成一条线，见绿色供应链页。</p></div>
+      <div class="icard"><div class="tag">← 反馈</div><h3>MPS/MRP 与质量闭环</h3><p>退货原因与缺陷模式回传制造端，影响下一步的计划与质量改进——逆向是改进信息的入口。</p></div>
+    </div>
+    <div style="margin-top:12px">
+      <a class="cardlink" href="/scm/order/management/">订单承诺与排程</a>
+      <a class="cardlink" href="/scm/fulfill/logistics/">物流网络</a>
+      <a class="cardlink" href="/scm/fulfill/packaging/">包装与单元化</a>
+      <a class="cardlink" href="/scm/orchestrate/green/">绿色供应链</a>
+      <a class="cardlink" href="/plastic-packaging/">塑料包装选型</a>
+      <a class="cardlink" href="/scm/">SCOR 主线总览 ↑</a>
+    </div>
+  </section>
+
+  <!-- 05 行业做法 -->
+  <section class="sec" id="benchmark">
+    <div class="sec-h"><span class="no">05</span><h2>行业标杆做法 · 逆向回收的公开实践</h2><span class="hint">只讲公开的通用做法，不引用企业内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="g3">
+      <div class="icard"><div class="tag">消费电子 · 以旧换新</div><h3>旧机回收检测再分级</h3><p>回收的旧机经检测分为再售、维修、拆解取件，尽量捞回残值；回收信息同时反哺产品设计与材料选择。</p></div>
+      <div class="icard"><div class="tag">汽车 · 售后件回流</div><h3>配件逆向 + 包装容器循环</h3><p>4S 体系的旧件与余件按路径回流，运输包装容器随返程空箱回收，把逆向物流做成有组织的网络。</p></div>
+      <div class="icard"><div class="tag">共识 · 逆向前置</div><h3>退货政策与回收网络一起设计</h3><p>退货政策、回收网点与处置能力在产品和服务设计时同步规划，而不是等退货堆积了再临时搭网络。</p></div>
+    </div>
+  </section>
+
+  <!-- 06 误区 -->
+  <section class="sec" id="pitfalls">
+    <div class="sec-h"><span class="no">06</span><h2>常见误区 · 为什么退得乱、亏得多</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel">
+      <table class="rt">
+        <thead><tr><th style="width:230px">误区</th><th>为什么错</th><th>正确口径</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pri hi">01</span> 只看正向不看逆向</td><td>退货成本、退款周期、残值流失没进账，履约看似漂亮、利润被退货吃掉。</td><td>履约与逆向一起设 KPI，算净回收价值与全链路成本。</td></tr>
+          <tr><td><span class="pri hi">02</span> 退货不分级</td><td>可再售的当报废处理，能维修的直接拆解，白白损失残值。</td><td>先检测分级，再按再售/维修/拆解/报废定处置路径。</td></tr>
+          <tr><td><span class="pri md">03</span> 回收成本漏算</td><td>只算退货能卖多少钱，忽略回收运输、检测、仓储与处置成本。</td><td>用净回收价值口径：回收价值 − 逆向处理与处置成本。</td></tr>
+          <tr><td><span class="pri hi">04</span> 逆向与正向抢资源</td><td>退货占用正常仓容与运力，旺季挤占发货，两头都受影响。</td><td>逆向网络与资源单独规划，尽量用返程运力与独立处理区。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 07 口径 -->
+  <section class="sec" id="source">
+    <div class="sec-h"><span class="no">07</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel" style="font-size:12.5px;color:var(--muted)">
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>Return 流程取自 ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）；标准原文与许可见 <a href="/scm/resource-map/">模型资源地图 01 节</a>。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">方法口径：</b>RMA 退货授权、逆向回收与退货分级、净回收价值口径为物流与售后领域的通用做法，见常规教材与行业公开资料；只讲通用方法，不引用企业内部数据。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">数字说明：</b>退货分流测算参数为教学示例（折扣、成本、比例均为演示值），仅用于理解权衡关系，不代表任何企业的实际回收经济性。</p>
+      <p style="margin:0"><b style="color:var(--teal)">边界声明：</b>订单承诺与 RMA 的商业口径见 <a href="/scm/order/management/">订单承诺与排程</a>；包装容器循环见 <a href="/scm/fulfill/packaging/">包装单元化</a>；合规循环见 <a href="/scm/orchestrate/green/">绿色供应链</a>。</p>
+    </div>
+  </section>
+</main>
+
+<section class="adVidGrid" id="adVidGrid_return-reverse">
+<style>
+.adVidGrid{margin:18px 0;padding:17px 18px;background:var(--paper,#fafbf6);border:1px solid var(--line,#d5dfd5);border-radius:12px}
+.adVidGrid *{box-sizing:border-box}
+.adVidGrid .vgTitle{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--ink,#183e3b);margin-bottom:14px}
+.adVidGrid .vgRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.adVidGrid .vgItem{min-width:0}
+.adVidGrid .vgBox{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line,#d5dfd5);border-radius:9px;overflow:hidden;background:#0c1116;cursor:pointer}
+.adVidGrid .vgBox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.adVidGrid .vgBox:hover img{transform:scale(1.02)}
+.adVidGrid .vgBox video{width:100%;height:100%;object-fit:contain;display:block;background:#0c1116}
+.adVidGrid .vgPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,110,105,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s;pointer-events:none}
+.adVidGrid .vgBox:hover .vgPlay{transform:translate(-50%,-50%) scale(1.08)}
+.adVidGrid .vgBox.playing .vgPlay{display:none}
+.adVidGrid .vgDesc{font-size:12px;color:#4a605b;line-height:1.75;margin:9px 2px 0}
+.adVidGrid .vgCredit{font-size:11px;color:var(--muted,#647770);line-height:1.85;margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line,#d5dfd5)}
+.adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
+.adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
+@media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+</style>
+<div class="vgTitle">视频 · 逆向物流与退货作业</div>
+<div class="vgRow">
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b3-order-reverse-2.mp4" data-poster="https://aegisdelve.com/videos/b3-order-reverse-2-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b3-order-reverse-2-poster.jpg" alt="视频封面：看不见的物流——逆物流">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">讲清逆物流：产品怎么从消费者端逆向流回企业，自动化系统如何快速分类退货，再决定重新上架、翻新还是回收。</p>
+  </div>
+  <div class="vgItem">
+    <div class="vgBox" data-src="https://aegisdelve.com/videos/b3-order-reverse-3.mp4" data-poster="https://aegisdelve.com/videos/b3-order-reverse-3-poster.jpg" role="button" tabindex="0" aria-label="点击播放视频">
+      <img src="https://aegisdelve.com/videos/b3-order-reverse-3-poster.jpg" alt="视频封面：直击物流退货小组">
+      <div class="vgPlay">▶</div>
+    </div>
+    <p class="vgDesc">实地跟拍退货小组的四大作业流程：拆包、核对、检验、处置，看退回来的货怎么逐件过手、判断去向。</p>
+  </div>
+</div>
+<p class="vgCredit"><b>引用声明：</b>以上两个视频均为<b>引用</b>，版权归原作者所有，此处仅作学习交流展示。<b>来源：</b>Mos Talks 世界是如何运作的（<a href="https://www.youtube.com/watch?v=zHFfsUZIxZI" target="_blank" rel="noopener noreferrer">逆物流</a>）、东森财经新闻（<a href="https://www.youtube.com/watch?v=lh93xv99sxw" target="_blank" rel="noopener noreferrer">退货小组</a>）。特别感谢原作者对知识的公开分享。</p>
+</section>
+<script>
+(function(){
+  var sec=document.getElementById('adVidGrid_return-reverse');
+  if(!sec) return;
+  sec.querySelectorAll('.vgBox').forEach(function(box){
+    var load=function(){
+      if(box.dataset.loaded) return;
+      box.dataset.loaded='1';
+      var v=document.createElement('video');
+      v.src=box.dataset.src;v.poster=box.dataset.poster||'';
+      v.controls=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('controlsList','nodownload noremoteplayback');
+      v.disablePictureInPicture=true;
+      v.addEventListener('contextmenu',function(e){e.preventDefault();});
+      box.innerHTML='';box.appendChild(v);box.classList.add('playing');box.style.cursor='default';
+      v.play().catch(function(){});
+    };
+    box.addEventListener('click',load);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  });
+})();
+</script>
+
+<footer>SCOR · Return 退货 · 页面一：逆向物流 · 2026　/　退件是尽量捞回价值的另一条链　·　<a href="/">← 作品目录</a>　·　<a href="/scm/">← SCOR 主线</a></footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
+
+<script>
+(function(){
+ 'use strict';
+ var $ = function(id){return document.getElementById(id);};
+ var num = function(id){var v=parseFloat($(id)&&$(id).value);return isFinite(v)?v:0;};
+ var retR=null;
+ function fmt(x){return (Math.round(x*100)/100).toLocaleString('zh-CN');}
+ function calcReturn(){
+  var total=num('rTotal'), price=num('rPrice');
+  var pResale=num('rResale'), dResale=num('rResaleD');
+  var pRepair=num('rRepair'), dRepair=num('rRepairD'), repairCost=num('rRepairCost');
+  var pScrap=num('rScrap'), scrapVal=num('rScrapVal');
+  var disposeCost=num('rDisposeCost'), reverseCost=num('rReverseCost');
+  var nResale=total*pResale/100, nRepair=total*pRepair/100, nScrap=total*pScrap/100;
+  var nDispose=total-nResale-nRepair-nScrap;
+  var vResale=nResale*price*dResale/100;
+  var vRepair=nRepair*(price*dRepair/100-repairCost);
+  var vScrap=nScrap*scrapVal;
+  var vDispose=-nDispose*disposeCost;
+  var reverseAll=-total*reverseCost;
+  var gross=vResale+vRepair+vScrap+vDispose;
+  var net=gross+reverseAll;
+  retR={total:total,nResale:nResale,resale:vResale,nRepair:nRepair,repair:vRepair,
+        nScrap:nScrap,scrap:vScrap,nDispose:nDispose,dispose:vDispose,
+        reverse:reverseAll,gross:gross,net:net,valid:nDispose>=0};
+  renderReturn();
+  return retR;
+ }
+ function renderReturn(){
+  var r=retR, body=$('retBody');
+  body.innerHTML='';
+  function row(k,a,b,cls){
+   var tr=document.createElement('tr');
+   var x=document.createElement('td');x.textContent=k;
+   var y=document.createElement('td');y.textContent=a;
+   var z=document.createElement('td');z.textContent=b;if(cls)z.className=cls;
+   tr.appendChild(x);tr.appendChild(y);tr.appendChild(z);body.appendChild(tr);
+  }
+  row('可再售',fmt(r.nResale)+' 件',fmt(r.resale),'hit');
+  row('需维修',fmt(r.nRepair)+' 件',fmt(r.repair),'hit');
+  row('拆解取材料',fmt(r.nScrap)+' 件',fmt(r.scrap),'');
+  row('报废处置',fmt(r.nDispose)+' 件',fmt(r.dispose),r.nDispose<0?'warn':'');
+  row('回收价值小计','',fmt(r.gross),'');
+  row('逆向处理成本',fmt(r.total)+' 件',fmt(r.reverse),'warn');
+  row('净回收价值','',fmt(r.net),r.net>=0?'hit':'warn');
+  var chart=$('retChart');
+  var parts=[{n:'再售',v:r.resale,c:'#3b6d11'},{n:'维修',v:r.repair,c:'#007d7b'},
+             {n:'材料',v:r.scrap,c:'#185fa5'},{n:'报废',v:r.dispose,c:'#993c1d'}];
+  var W=900,H=160,pad=44,span=W-pad-24;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="退货分流价值构成">'+
+          '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#ffffff"/>'+
+          '<text x="36" y="30" font-size="13" font-weight="600" fill="#183e3b">分流路径回收/处置价值（元）</text>';
+  var maxAbs=1;parts.forEach(function(p){maxAbs=Math.max(maxAbs,Math.abs(p.v));});
+  var zero=pad+span*0.35;
+  parts.forEach(function(p,i){
+   var y=48+i*24;
+   var w=(Math.abs(p.v)/maxAbs)*(span*0.62);
+   svg+='<text x="'+pad+'" y="'+(y+11)+'" font-size="11.5" fill="#5f5e5a">'+p.n+'</text>';
+   svg+='<rect x="'+zero+'" y="'+y+'" width="'+Math.max(1,w)+'" height="16" rx="3" fill="'+p.c+'"/>';
+   svg+='<text x="'+(zero+w+8)+'" y="'+(y+12)+'" font-size="11" fill="'+p.c+'">'+fmt(p.v)+'</text>';
+  });
+  svg+='<line x1="'+zero+'" y1="42" x2="'+zero+'" y2="148" stroke="#d5dfd5" stroke-width="1"/>'+
+       '<text x="'+pad+'" y="158" font-size="11" fill="#647770">再售与维修贡献主要残值；逆向处理成本（本例 '+fmt(Math.abs(r.reverse))+' 元）从回收价值里扣，得到净回收价值。</text></svg>';
+  chart.innerHTML=svg;
+  var rule=$('retRule');
+  if(!r.valid){
+   rule.innerHTML='<b>参数提示：</b>再售 + 维修 + 拆解比例超过 100%，报废件数出现负数。请调低前三项比例后重算。';
+  }else if(r.net>=0){
+   rule.innerHTML='<b>结论：</b>本批退货净回收价值约 '+fmt(r.net)+' 元。残值主要来自再售与维修；前提是检测分级准确、逆向处理成本可控。分级粗糙或回收成本高，净价值会被迅速吃掉。';
+  }else{
+   rule.innerHTML='<b>结论：</b>本批退货净回收价值为负（'+fmt(r.net)+' 元），处理成本高于残值。应提高再售比例、降低逆向成本，或对低值件直接合规处置。';
+  }
+ }
+ $('calcReturn').addEventListener('click',calcReturn);
+ calcReturn();
+ window.__RR__={
+  calcReturn:calcReturn,
+  getReturn:function(){return retR?{nResale:retR.nResale,nRepair:retR.nRepair,nScrap:retR.nScrap,nDispose:retR.nDispose,gross:retR.gross,reverse:retR.reverse,net:retR.net,valid:retR.valid}:null;}
+ };
+})();
+</script>
+<script src="/assets/scor-nav.js" data-page="return-p1"></script>
+</body>
+</html>
