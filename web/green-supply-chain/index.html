@@ -1,0 +1,268 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>绿色供应链与 CBAM · 碳成本进采购单 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/green-supply-chain/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #a8d3c0;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:940px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.hot td{background:#fdf8f5}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}.note.warn{border-color:#e6c9be;background:#fdf8f5}.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}.panel b{color:var(--ink);font-weight:500}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2,.cards.c3{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--teal)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:15px;font-weight:500;color:var(--ink);text-align:right}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--teal)}.metric.big .mv{font-size:16px;color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--teal);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+.footnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.footnav a{font-size:12px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:5px 12px}
+@media(max-width:820px){.hero h1{font-size:27px}}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#cbam">CBAM</a><a href="#carbon">碳核算</a><a href="#power">绿电</a><a href="#passport">电池护照</a><a href="#lab">实验台</a><a href="#iface">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">SUPPLY CHAIN / GREEN &amp; COMPLIANCE</div>
+<h1>绿色供应链与 CBAM · <em>碳成本进采购单</em></h1>
+<p class="sub">绿色供应链过去是社会责任报告里的一章；2026 年起，它变成进口报关单上的一行数字。<b>CBAM 把境外隐含排放折成证书成本，电池护照把碳足迹折成市场准入——碳从此有了价格和门槛两副面孔。</b></p>
+<p class="sub">本页是速览档：讲清规则骨架、成本算法与绿电边界，不做完整合规手册。和<a href="/battery-tech/">电池页</a>的成本章、上游矿产章直接咬合。</p>
+<div class="tags"><span>CBAM 2026-01-01 正式期</span><span>50 吨微量豁免</span><span>证书价格按 EU ETS</span><span>绿电与 Scope 2</span><span>数字电池护照 2027-02-18</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 绿色、低碳、合规不是一回事</h2><span class="hint">Green / Low-carbon / Compliance</span></div>
+<p class="lead">三个词常被混着用，但落到采购单上指向完全不同的动作：<b>绿色</b>是对材料与能源属性的描述，<b>低碳</b>是对排放量的量化，<b>合规</b>是满足境外法规的硬性门槛。只有第二项能直接算钱。</p>
+<div class="cards">
+<div class="card"><h3>绿色供应链 <span class="en">Green SC</span></h3><p>覆盖采购、制造、物流、回收全链的环保实践：可再生材料、节能工艺、循环包装。范围最宽，但很多动作不能直接折算成碳成本。</p><div class="k">回答 <b>做哪些事</b></div></div>
+<div class="card"><h3>碳足迹 <span class="en">Carbon Footprint</span></h3><p>按边界把排放量化成 tCO₂e。产品碳足迹通常按生命周期口径，企业碳排按范围一/二/三分类。<b>不先定边界，数字不可比。</b></p><div class="k">回答 <b>排了多少</b></div></div>
+<div class="card"><h3>CBAM <span class="en">边境调节</span></h3><p>欧盟对进口商品隐含排放收费的法律工具。义务主体是欧盟进口商/授权申报人，但排放数据必须由非欧盟生产商提供，压力沿链传导。</p><div class="k">回答 <b>缴多少钱</b></div></div>
+<div class="card"><h3>数字产品护照 <span class="en">DPP</span></h3><p>ESPR 立纲、新电池法规先行的数字身份证。CBAM 管"价"，缴了碳费可通关；DPP 管"格"，无照不得入市。</p><div class="k">回答 <b>有没有资格进场</b></div></div>
+</div>
+<div class="note warn"><b>别把合规当环保成绩：</b>买了证书只代表支付了碳价，不等于生产过程已经脱碳。两者在采购决策里要分开记账，否则容易出现"花钱买排放权"的错觉。</div>
+</section>
+
+<section class="sec" id="cbam">
+<div class="sec-h"><span class="no">01</span><h2>CBAM 正式期 · 时间线先钉死</h2><span class="hint">2026-01-01 → 2027-09-30</span></div>
+<p class="lead">过渡期（2023-10 至 2025-12）只报数据、不缴钱。2026-01-01 起进入正式期，财务责任自 2026 年进口起算，但<b>首次购证与清缴实际发生在 2027 年</b>——这是最容易记错的一处。</p>
+<div class="flow"><svg viewBox="0 0 1080 210" role="img" aria-label="CBAM 时间线：2026年1月1日正式实施，3月31日前申请授权申报人，2026年内按季度定价，2027年2月1日开售证书，2027年9月30日首次申报清缴"><rect width="1080" height="210" fill="#ffffff"/>
+<text x="16" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">CBAM TIMELINE · DEFINITIVE REGIME</text>
+<line x1="48" y1="92" x2="1032" y2="92" stroke="#007d7b" stroke-width="2"/>
+<g stroke="#007d7b" stroke-width="2" fill="#ffffff"><circle cx="90" cy="92" r="6"/><circle cx="310" cy="92" r="6"/><circle cx="560" cy="92" r="6"/><circle cx="790" cy="92" r="6"/><circle cx="1000" cy="92" r="6"/></g>
+<g font-size="11" fill="#183e3b" text-anchor="middle"><text x="90" y="72">2026-01-01</text><text x="310" y="72">2026-03-31</text><text x="560" y="72">2026 全年</text><text x="790" y="72">2027-02-01</text><text x="1000" y="72">2027-09-30</text></g>
+<g font-size="10.5" fill="#647770" text-anchor="middle"><text x="90" y="124">正式期启动</text><text x="310" y="124">超 50 吨须申请 ACD</text><text x="560" y="124">按季度公布证书价</text><text x="790" y="124">中央平台开售证书</text><text x="1000" y="124">首次申报 + 清缴</text></g>
+<g font-size="10" fill="#88938a" text-anchor="middle"><text x="90" y="148">财务责任起算点</text><text x="310" y="148">审查期内可继续进口</text><text x="560" y="148">Q1 €75.36 · Q2 €75.28</text><text x="790" y="148">2026 进口延后付款</text><text x="1000" y="148">覆盖 2026 全年进口</text></g>
+<rect x="820" y="172" width="240" height="26" rx="6" fill="#faece7" stroke="#993c1d" stroke-width=".8"/><text x="940" y="189" font-size="10.5" fill="#993c1d" text-anchor="middle">易错：2026 有成本、无证书支出</text>
+</svg><div class="cap">关键节点与最易混淆的"责任起算 ≠ 付款时点"</div></div>
+<div class="scroll-x"><table class="rt"><thead><tr><th>规则项</th><th>2026 正式期口径</th><th>对供应链的实际影响</th></tr></thead><tbody>
+<tr><td>覆盖商品</td><td>钢铁、铝、水泥、化肥、电力、氢六类</td><td>汽车链条主要经钢铁、铝件与电力间接传导；整车本身暂不在清单内</td></tr>
+<tr class="hot"><td>50 吨微量豁免</td><td>单一进口商每历年累计净重 ≤50 吨可豁免；按相关 CN 编码合计，跨四类合并计算。电力与氢不适用</td><td>一旦年内超阈值，<b>追溯适用全年全部进口</b>，不是从超重那批起算</td></tr>
+<tr><td>申报频率</td><td>由过渡期季度报告改为年度申报；截止日由 5-31 延至次年 9-30</td><td>数据留痕必须按批次日常积累，不能到年底补</td></tr>
+<tr><td>证书价格</td><td>锚定 EU ETS 拍卖价，无独立碳价。2026 按进口所在季度的季度均价，2027 起按周均价</td><td>进口时点选择会影响成本；2026 Q1 公布价 €75.36/tCO₂e，Q2 €75.28</td></tr>
+<tr><td>免费配额抵扣</td><td>CBAM factor 从 2026 的 97.5% 逐年退坡，2034 归零</td><td>同样排放，2034 年的证书成本约为 2026 的 40 倍——长期采购合约要留调价条款</td></tr>
+</tbody></table></div>
+<div class="note"><b>口径提示：</b>2025 年修订（Regulation (EU) 2025/2083）把原 150 欧元低值豁免改为 50 吨重量门槛，并把首次购证推迟到 2027-02-01、季度持有比例由 80% 降至 50%。政策仍可能年度复核，签约前以欧盟委员会最新公告为准。</div>
+</section>
+
+<section class="sec" id="carbon">
+<div class="sec-h"><span class="no">02</span><h2>碳怎么算 · 直接、间接与前体</h2><span class="hint">Embedded emissions</span></div>
+<p class="lead">CBAM 证书数量对应的是<b>隐含排放</b>，不是企业总排放。核算路径有两条：用经核查的实际值，或用官方缺省值。实际值能降本，但要求可核查的监测体系；缺省值省事，通常偏保守。</p>
+<div class="cards c3">
+<div class="card"><h3>直接排放</h3><p>在生产设施边界内产生的排放（燃料燃烧、工艺过程）。对钢铁、铝等商品是隐含排放的主体。</p><div class="k"><b>优先用实际值</b>，需第三方核查</div></div>
+<div class="card"><h3>间接排放</h3><p>外购电力、蒸汽对应的排放。电力本身也是 CBAM 覆盖商品；对多数工业品，正式期间接排放的计入范围有限。</p><div class="k"><b>别默认可抵扣</b>，看具体商品细则</div></div>
+<div class="card"><h3>前体隐含排放</h3><p>某些商品的上游材料（如铝锭、钢铁坯料）已含的排放，需按规则计入，避免通过简单组装规避。</p><div class="k"><b>查 CN 编码对应规则</b></div></div>
+</div>
+<div class="fml">证书数量 ≈（隐含排放 − 免费配额调整后的抵扣量）× 证书价格<br>隐含排放 = 进口量 × 排放强度（实际值或缺省值）+ 适用前体排放<br><b>本页实验台用简化式：</b>应税排放 = 进口量 × 排放强度 ×（1 − CBAM factor）</div>
+<div class="note warn"><b>绿电不能当万能抵扣券：</b>用绿电降低的是 Scope 2（外购能源）排放，对以直接排放为主的 CBAM 商品作用有限；能否计入须看该商品的实施规则与"实际值"核查口径。先把边界画对，再谈绿电收益。</div>
+</section>
+
+<section class="sec" id="power">
+<div class="sec-h"><span class="no">03</span><h2>绿电与供电脱碳 · 三种采购方式</h2><span class="hint">PPA / Green certificate / On-site</span></div>
+<p class="lead">供应链减碳里最容易出错的一环，是把"买了绿证"等同于"工厂用了绿电"。三种工具的减排效力、可追溯性与成本结构完全不同，给客户报碳数据时必须说清是哪一种。</p>
+<div class="scroll-x"><table class="rt"><thead><tr><th>方式</th><th>机制</th><th>成本形态</th><th>可用于对外声明吗</th></tr></thead><tbody>
+<tr><td>现场自建光伏</td><td>自发自用，直接减少外购电量，物理可追溯性最强</td><td>一次性 CAPEX + 运维，度电成本通常最低</td><td>最稳，但需要足够屋顶面积与负荷匹配</td></tr>
+<tr><td>长期购电协议 PPA</td><td>与电站签 10–20 年电量与价格合约，锁定供应与成本</td><td>合约电价 + 偏差结算，需承担信用与电价风险</td><td>可，但要披露合约边界与电量匹配口径</td></tr>
+<tr><td>绿证 / 可再生 attributes</td><td>购买绿色属性凭证，与实物电力分离交易</td><td>单价低、变动成本为主</td><td>视客户与法规口径；<b>通常不等于零碳用能声明</b></td></tr>
+</tbody></table></div>
+<div class="panel"><h3>给采购的三条硬话</h3>
+<p><b>一、先算负荷再买绿。</b>没有分时用电曲线，PPA 的电量匹配率无从谈起；先装表、做 energy profile，再谈合约。</p>
+<p><b>二、把绿电成本摊到零件上。</b>碳成本最终要落到采购单价或 TCO 表里，否则减排投入在定点决策时会被系统性忽略，接<a href="/sourcing-supplier/">采购与供应商页</a>的 TCO 框架。</p>
+<p><b>三、区分"我少排"和"我少报"。</b>真实减排走工艺与能源替代；只改核算边界的数字游戏在第三方核查与电池护照面前会穿帮。</p></div>
+</section>
+
+<section class="sec" id="passport">
+<div class="sec-h"><span class="no">04</span><h2>数字电池护照 · 2027-02-18 的准入线</h2><span class="hint">EU 2023/1542 · DPP</span></div>
+<p class="lead">依据欧盟《电池与废电池法规》(EU) 2023/1542，自 2027-02-18 起，投放欧盟市场的电动汽车电池、轻型交通工具电池及容量 &gt;2 kWh 的工业电池须配备数字护照。2026-07 欧盟上线 DPP 中央注册系统的测试环境，配套指南列出 71 个数据点。</p>
+<div class="cards c2">
+<div class="card"><h3>必须准备的数据</h3><p>唯一识别码、制造商与工厂位置、重量容量化学成分；有害物质与 &gt;0.1% 临界原材料披露；再生材料比例、健康状态与尽职调查信息。</p><div class="k"><b>数据分散在研发、采购、制造、回收</b>，不是法务一个部门能补齐</div></div>
+<div class="card"><h3>暂缓填报的部分</h3><p>2026 版指南中，碳足迹宣告、碳足迹标签与负责任采购信息标注为"截至 2027-02-18 暂不填报"，格式待后续实施法案明确。</p><div class="k"><b>不等于不用做</b>，碳足迹能力与<a href="/battery-tech/">电池页</a>的成本、上游矿产章共用一套底数</div></div>
+</div>
+<div class="note"><b>对供应链的传导：</b>电池厂要向材料企业要碳足迹与尽职调查数据，压力沿锂、钴、镍、石墨一路向上。比亚迪把 ESG 权重放进供应商评分并设一票否决，是这种传导的一个实例。谁先把数据采集链路跑通，谁就把合规成本变成准入优势。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">05</span><h2>实验台 · CBAM 碳成本换算</h2><span class="hint">进口量 × 排放强度 × 退坡系数</span></div>
+<p class="lead">同一批货，2026 年缴的证书钱和 2034 年不是一个量级。拖动参数看看：决定成本的往往不是碳价的小幅波动，而是免费配额退坡的时间轴。</p>
+<div class="lab">
+<div class="lab-h"><h3>碳成本与退坡曲线</h3><span class="bd">简化模型 · 仅用于理解机制，不作报价依据</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>商品类别</label><div class="seg" id="gcSeg"><button class="on" data-a="steel">钢铁</button><button data-a="alu">铝</button><button data-a="fert">化肥</button></div></div>
+<div class="grp"><label>进口年度 <span class="rv" id="gcYearV">2026</span></label><input type="range" id="gcYear" min="2026" max="2034" value="2026"></div>
+<div class="grp"><label>年进口净重 <span class="rv" id="gcMassV">12000 吨</span></label><input type="range" id="gcMass" min="100" max="50000" step="100" value="12000"></div>
+<div class="grp"><label>隐含排放强度 <span class="rv" id="gcIntV">1.80 tCO₂e/t</span></label><input type="range" id="gcInt" min="20" max="1200" value="180"></div>
+<div class="grp"><label>证书价格 <span class="rv" id="gcPriceV">75.36 €/t</span></label><input type="range" id="gcPrice" min="40" max="150" step="0.01" value="75.36"></div>
+<div class="grp"><label>排放数据口径</label><div class="seg" id="gcData"><button class="on" data-d="actual">实际值</button><button data-d="default">缺省值（+25%）</button></div></div>
+</div>
+<div class="lab-vis"><div id="gcSvg"></div><div class="cap">上图：CBAM factor 退坡（红点为当前年度）；下图：不同年份下每吨商品的证书成本</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">隐含排放</span><span class="mv" id="gcEmbed">—</span></div>
+<div class="metric"><span class="mn">CBAM factor</span><span class="mv" id="gcFactor">—</span></div>
+<div class="metric"><span class="mn">应税排放</span><span class="mv" id="gcTaxable">—</span></div>
+<div class="metric hi"><span class="mn">全年证书成本</span><span class="mv" id="gcCost">—</span></div>
+<div class="metric big"><span class="mn">折合每吨商品</span><span class="mv" id="gcPerTon">—</span></div>
+<div class="lab-find" id="gcFind">—</div>
+</div>
+</div>
+<div class="src">模型只含直接排放与免费配额调整，未计入前体排放、实际核查调整、汇率与财务成本。50 吨豁免按商品类别适用；电力与氢不适用该豁免。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">06</span><h2>边界与互链</h2><span class="hint">Scope of this page</span></div>
+<div class="panel"><h3>本页与站内其他页怎么接</h3>
+<p><b>成本线：</b><a href="/battery-tech/">电池页</a>拆成本与碳酸锂周期 → 本页补碳合规成本 → <a href="/sourcing-supplier/">采购页</a>把它放进 TCO 定点表。三段合起来才是完整的"看单价 → 看总拥有成本 → 看合规总成本"。</p>
+<p><b>度量线：</b><a href="/scm-performance/">绩效页</a>的 SCOR DS 三类八项里，环境属性在本页落地；社会属性（劳工与尽职调查）只做数据点级别的说明，不展开审计方法。</p>
+<p><b>风险线：</b>政策与合规中断接<a href="/risk-resilience/">风险与韧性页</a>；框架位置接<a href="/scm-framework/">供应链框架页</a>的横切要素。</p></div>
+<div class="panel"><h3>来源与边界</h3>
+<ul class="srclist">
+<li>CBAM 正式期时间线、50 吨豁免、证书定价与购证时点：欧盟委员会 CBAM 页面与 Regulation (EU) 2025/2083 修订；中文交叉核对见 <a href="https://www.ccpit-shaanxi.org.cn/newstyle/pub_newsshow.asp?chid=100752&id=1190541" target="_blank" rel="noopener noreferrer">贸促会陕西分会风险提示</a>、<a href="https://www.singlewindow.sx.cn/a/customer/help/2026/1111/2801.html" target="_blank" rel="noopener noreferrer">国际贸易单一窗口解读</a>。</li>
+<li>CBAM factor 退坡表（2026 97.5% → 2034 归零）与季度证书价格：<a href="https://cbampulse.com/guides/state-of-cbam-2026" target="_blank" rel="noopener noreferrer">The State of CBAM 2026</a>，法规引文见原文注释。</li>
+<li>数字电池护照 2027-02-18、71 数据点与暂缓填报项：<a href="http://gdfs.customs.gov.cn/chengdu_customs/2026-09/17/article_2026091713430993635.html" target="_blank" rel="noopener noreferrer">海关总署广东分署</a>、<a href="http://commerce.shandong.gov.cn/art/2026/8/24/art_250176_10375479.html" target="_blank" rel="noopener noreferrer">山东省商务厅</a>。</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>本页不写：</b>碳核算软件操作、第三方核查机构选择、企业碳中和路线图编制。政策细则仍在更新，实际申报以欧盟委员会最新法规与指南为准。</div>
+</div>
+</div>
+<div class="footnav"><a href="/scm-performance/">← 供应链绩效度量</a><a href="/battery-tech/">电池技术与成本 →</a><a href="/scm-framework/">供应链框架 →</a></div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var FACTOR=[97.5,95,90,77.5,51.5,39,26.5,14,0];
+var INT={steel:180,alu:860,fert:120};
+var kind='steel',year=2026,mass=12000,inten=180,price=75.36,dataMode='actual';
+function fmt(v){return v.toLocaleString('en-US',{maximumFractionDigits:0});}
+function calc(){
+ var factor=FACTOR[year-2026]/100;
+ var mult=dataMode==='default'?1.25:1;
+ var embed=mass*inten/100*mult;
+ var taxable=embed*(1-factor);
+ var cost=taxable*price;
+ var per=mass>0?cost/mass:0;
+ $('gcEmbed').textContent=fmt(embed)+' tCO₂e';
+ $('gcFactor').textContent=(factor*100).toFixed(1)+'%';
+ $('gcTaxable').textContent=fmt(taxable)+' tCO₂e';
+ $('gcCost').textContent='€'+fmt(cost);
+ $('gcPerTon').textContent='€'+per.toFixed(2)+'/t';
+ var s='<svg viewBox="0 0 620 350" role="img" aria-label="CBAM 免费配额退坡曲线与每吨证书成本柱状图"><rect width="620" height="350" fill="#ffffff"/>';
+ s+='<text x="14" y="18" font-size="10.5" fill="#88938a" letter-spacing="1">CBAM FACTOR PHASE-OUT</text>';
+ var lx=48,ly=36,lw=550,lh=110;
+ s+='<line x1="'+lx+'" y1="'+(ly+lh)+'" x2="'+(lx+lw)+'" y2="'+(ly+lh)+'" stroke="#d5dfd5"/>';
+ for(var i=0;i<FACTOR.length;i++){
+  var x=lx+lw*i/(FACTOR.length-1),y=ly+lh*(1-FACTOR[i]/100);
+  if(i>0){var px=lx+lw*(i-1)/(FACTOR.length-1),py=ly+lh*(1-FACTOR[i-1]/100);s+='<path d="M'+px.toFixed(1)+' '+py.toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="#007d7b" stroke-width="2" fill="none"/>';}
+  s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(year===2026+i?5:3)+'" fill="'+(year===2026+i?'#993c1d':'#007d7b')+'"/>';
+  s+='<text x="'+x.toFixed(1)+'" y="'+(ly+lh+14)+'" font-size="9" fill="#647770" text-anchor="middle">'+(2026+i)+'</text>';
+ }
+ s+='<text x="14" y="170" font-size="10.5" fill="#88938a" letter-spacing="1">CERTIFICATE COST PER TONNE · BY YEAR</text>';
+ var ys=[2026,2028,2030,2032,2034],mx=1;
+ for(var j=0;j<ys.length;j++){var f=FACTOR[ys[j]-2026]/100;mx=Math.max(mx,inten/100*mult*(1-f)*price);}
+ for(var k=0;k<ys.length;k++){
+  var fk=FACTOR[ys[k]-2026]/100,vk=inten/100*mult*(1-fk)*price;
+  var bx=70+k*135,bh=120*vk/mx;
+  s+='<rect x="'+bx+'" y="'+(310-bh)+'" width="62" height="'+bh.toFixed(1)+'" rx="4" fill="'+(year===ys[k]?'#993c1d':'#185fa5')+'"/>';
+  s+='<text x="'+(bx+31)+'" y="'+(304-bh)+'" font-size="9.5" fill="#183e3b" text-anchor="middle">€'+vk.toFixed(1)+'</text>';
+  s+='<text x="'+(bx+31)+'" y="326" font-size="10" fill="#647770" text-anchor="middle">'+ys[k]+'</text>';
+ }
+ s+='<text x="14" y="344" font-size="10" fill="#88938a">红点/红柱=当前选择；成本 = 排放强度 × (1 − factor) × 证书价格。</text>';
+ s+='</svg>';
+ $('gcSvg').innerHTML=s;
+ var msg=factor>=0.9?'2026–2027 年免费配额仍高，证书成本占货值比例有限，但数据体系必须现在建。':(factor>0.2?'退坡已过半，长期合约应写入碳成本联动条款。':'接近全额计费，低碳工艺与绿电替代直接决定订单成本。');
+ $('gcFind').innerHTML='<b>结论：</b>隐含排放 '+fmt(embed)+' tCO₂e，其中应税 '+fmt(taxable)+' tCO₂e，全年证书成本 €'+fmt(cost)+'。'+msg;
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){fn(this);});}}
+bind('gcSeg','data-a',function(b){kind=b.getAttribute('data-a');inten=INT[kind];$('gcInt').value=INT[kind];$('gcIntV').textContent=(inten/100).toFixed(2)+' tCO₂e/t';Array.prototype.forEach.call(document.querySelectorAll('#gcSeg button'),function(x){x.classList.toggle('on',x===b);});calc();});
+bind('gcData','data-d',function(b){dataMode=b.getAttribute('data-d');Array.prototype.forEach.call(document.querySelectorAll('#gcData button'),function(x){x.classList.toggle('on',x===b);});calc();});
+function sl(id,vid,fn){$(id).addEventListener('input',function(){var v=+this.value;fn(v);calc();});}
+sl('gcYear','gcYearV',function(v){year=v;$('gcYearV').textContent=v;});
+sl('gcMass','gcMassV',function(v){mass=v;$('gcMassV').textContent=fmt(v)+' 吨';});
+sl('gcInt','gcIntV',function(v){inten=v;$('gcIntV').textContent=(v/100).toFixed(2)+' tCO₂e/t';});
+sl('gcPrice','gcPriceV',function(v){price=v;$('gcPriceV').textContent=v.toFixed(2)+' €/t';});
+calc();
+})();
+</script>
+</body></html>

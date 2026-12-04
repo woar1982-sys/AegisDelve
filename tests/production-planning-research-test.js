@@ -106,10 +106,10 @@ ok(card&&card.getAttribute('data-cat')==='supply','卡片归入供应链分类')
 ok(card&&card.closest('.grid3').previousElementSibling.id==='cat-supply','卡片挂在供应链管理分类下');
 const supply=[].slice.call(hd.querySelectorAll('.work[data-cat=supply]'));
 ok(supply[supply.length-1]===card,'新卡片位于供应链分类最后一位');
-ok(supply.length===15,'供应链卡片数 15，实际 '+supply.length);
-ok(hd.querySelector('[data-f=supply] i').textContent.trim()==='15','供应链 chip 计数 15');
-ok(hd.querySelector('#cat-supply .num').textContent.trim()==='15 ENTRY','供应链分类条 15 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent.trim()==='55','全部目录计数 52');
+ok(supply.length===16,'供应链卡片数 16，实际 '+supply.length);
+ok(hd.querySelector('[data-f=supply] i').textContent.trim()==='16','供应链 chip 计数 16');
+ok(hd.querySelector('#cat-supply .num').textContent.trim()==='16 ENTRY','供应链分类条 16 ENTRY');
+ok(hd.querySelector('[data-f=all] i').textContent.trim()==='56','全部目录计数 52');
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(s=>s.trim()).pop()==="'w39'",'顺序引擎 supply 数组以 w39 收尾');
 ok(card&&card.querySelectorAll('[data-edit^="w39."]').length>=4,'w39 卡片含可编辑字段');
