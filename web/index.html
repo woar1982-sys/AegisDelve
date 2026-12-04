@@ -2246,7 +2246,6 @@
   </section>
 
   <section id="feedback">
-    <h2>交流 · FEEDBACK</h2>
     <div class="about">
       <p data-edit="fb.text">这个站点还在持续搭建。如果你是来看望我的朋友——<strong>欢迎挑毛病</strong>：页面哪里别扭、内容哪里讲错了、还想看什么主题，都请直接告诉我。每一页都是草稿，你的建议是它升级的方式。</p>
       <div class="gbook" id="gbook">
@@ -2263,7 +2262,7 @@
             <span class="gb-msg" id="gbMsg"></span>
           </div>
         </form>
-        <div class="gb-list" id="gbList"><div class="gb-empty">还没有留言，欢迎留第一条。</div></div>
+        <div class="gb-list" id="gbList"></div>
         <div class="gb-review" id="gbReview" style="display:none">
           <h4>待审留言（仅编辑模式可见）</h4>
           <div class="gb-list" id="gbPending"></div>
@@ -2950,7 +2949,7 @@ var AegisFold=(function(){
   }
 
   function renderList(items){
-    if(!items.length){list.innerHTML='<div class="gb-empty">还没有留言，欢迎留第一条。</div>';return;}
+    if(!items.length){list.innerHTML='';return;}
     list.innerHTML=items.map(function(c){
       var pg=c.page?'<span class="gb-page">· '+esc(c.page)+'</span>':'';
       return '<div class="gb-item"><div class="gb-meta">'+
