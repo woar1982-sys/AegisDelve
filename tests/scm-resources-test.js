@@ -28,7 +28,7 @@ ok(fired>=1,'总览节点点击触发跳转处理器');
 /* 筛选 */
 ok(w.__SCMR__.chips.join()==='all,frame,model,case,hand,data','筛选 chips 六档齐备');
 const rcards=[].slice.call(d.querySelectorAll('.rcard'));
-ok(rcards.length===13,'资源卡 13 张，实际 '+rcards.length);
+ok(rcards.length===12,'资源卡 12 张（已移除规划占位卡），实际 '+rcards.length);
 const useCount={};
 rcards.forEach(c=>{const u=c.getAttribute('data-use');useCount[u]=(useCount[u]||0)+1;});
 ok(useCount.frame===4,'框架标准卡 4 张（SCOR+中物联3），实际 '+(useCount.frame||0));
@@ -40,7 +40,7 @@ ok(d.querySelectorAll('.rcard.dim').length===rcards.length-4,'筛选 frame 后�
 ok(d.querySelector('.rcard[data-use=frame]:not(.dim)'),'frame 卡保持点亮');
 ok(d.getElementById('fcnt').textContent.includes('4'),'计数文案显示 4 项');
 w.__SCMR__.setFilter('data');
-ok(d.querySelectorAll('.rcard[data-use=data]:not(.dim)').length===2,'筛选 data 点亮 2 张卡');
+ok(d.querySelectorAll('.rcard[data-use=data]:not(.dim)').length===1,'筛选 data 点亮 1 张卡');
 w.__SCMR__.setFilter('all');
 ok(d.querySelectorAll('.rcard.dim').length===0,'恢复全部无置灰');
 /* 键盘操作筛选 */
