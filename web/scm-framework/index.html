@@ -182,8 +182,8 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         <g class="nd" data-goto="d-10">
           <rect class="card" x="30" y="328" width="435" height="106" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.6"/>
           <text class="t" x="50" y="356" font-size="15" font-weight="500" fill="#042c53">A · 绩效度量 OE3</text>
-          <text x="50" y="380" font-size="12" fill="#185fa5">五类绩效属性 · 指标口径 · 可靠 / 响应 / 敏捷 / 成本 / 资产</text>
-          <text x="50" y="404" font-size="11" fill="#647770">挂靠：资源地图 · 绩效度量</text>
+          <text x="50" y="380" font-size="12" fill="#185fa5">经典五类 → SCOR DS v14 八属性三类 · L1/L2/L3 指标树</text>
+          <text x="50" y="404" font-size="11" fill="#647770">挂靠：资源地图 · 绩效度量页</text>
         </g>
         <g class="nd" data-goto="d-8">
           <rect class="card" x="482" y="328" width="435" height="106" rx="12" fill="#faece7" stroke="#993c1d" stroke-width="0.6"/>
@@ -241,7 +241,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 
   <section class="sec" id="domains">
     <div class="sec-h"><span class="no">02</span><h2>领域地图 · 十块逐一归位</h2></div>
-    <p class="lead">十块领域逐一对应到站内页面：每块标明挂在主干哪个要素下，并附一条行业差异标签；点标签可直达，点上方总览图可跳到对应卡片。</p>
+    <p class="lead">十块领域逐一对应到站内落点：每块标明挂在主干哪个要素下，并附一条行业差异标签；点标签可直达，点上方总览图可跳到对应卡片。落点口径分两档——<b>full = 有独立专题页</b>，<b>notes = 仅读书笔记支撑</b>，避免用"有内容落点"掩盖真缺口。</p>
     <div class="dgrid" id="dgrid"></div>
   </section>
 
@@ -283,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
   <section class="sec" id="source">
     <div class="sec-h"><span class="no">04</span><h2>口径与来源</h2></div>
     <div class="panel" style="font-size:13px">
-      <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）。主干为七类顶层要素：统筹 Orchestrate 与六类执行流程 Plan / Order / Source / Transform / Fulfill / Return；OE1–OE13 是统筹层下的二级流程，五类绩效属性用于评估全流程。标准原文与许可见 <a href="/scm-resources/">模型资源地图 01 节</a>。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）。主干为七类顶层要素：统筹 Orchestrate 与六类执行流程 Plan / Order / Source / Transform / Fulfill / Return；OE1–OE13 是统筹层下的二级流程，绩效属性用于评估全流程。站内教学骨架沿用经典五类，现行 SCOR DS 14.0 已扩为三类八项，口径对照见 <a href="/scm-performance/">绩效度量页</a>。标准原文与许可见 <a href="/scm-resources/">模型资源地图 01 节</a>。</p>
       <p style="margin:0"><b style="color:var(--teal)">与材料选型的边界：</b><a href="/plastic-packaging/">常用塑料包装选型</a>归在材料分类，讲材料本身；本页建议的包装页归供应链，讲包装在物流链里的作用。两页不合并、不互相替代。</p>
     </div>
   </section>
@@ -306,15 +306,18 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         </tbody>
       </table>
 
-      <div class="term-h">五类绩效属性（SCOR DS 评估口径）</div>
+      <div class="term-h">绩效属性（经典五类 → SCOR DS 14.0 三类八项）</div>
       <table class="rt">
-        <thead><tr><th>英文</th><th>标准中文</th><th>看什么</th></tr></thead>
+        <thead><tr><th>代码 / 英文</th><th>标准中文</th><th>看什么</th></tr></thead>
         <tbody>
-          <tr><td>Reliability</td><td>可靠性</td><td>完美订单履行的准确与完整</td></tr>
-          <tr><td>Responsiveness</td><td>响应性</td><td>从下单到交付的周期与速度</td></tr>
-          <tr><td>Agility</td><td>敏捷性</td><td>应对需求波动与中断的灵活适应力</td></tr>
-          <tr><td>Cost</td><td>成本</td><td>供应链管理总成本</td></tr>
-          <tr><td>Asset Management</td><td>资产管理</td><td>现金周转、库存周转与资产利用效率</td></tr>
+          <tr><td>RL · Reliability</td><td>可靠性</td><td>完美订单履行的准确与完整</td></tr>
+          <tr><td>RS · Responsiveness</td><td>响应性</td><td>从下单到交付的周期与速度</td></tr>
+          <tr><td>AG · Agility</td><td>敏捷性</td><td>应对需求波动与中断的灵活适应力</td></tr>
+          <tr><td>CO · Cost</td><td>成本</td><td>供应链管理总成本</td></tr>
+          <tr><td>AM · Asset Management</td><td>资产管理</td><td>现金周转、库存周转与资产利用效率</td></tr>
+          <tr><td>PR · Profit</td><td>利润</td><td>EBIT 占收入比、有效税率（v14 新增）</td></tr>
+          <tr><td>EV · Environmental</td><td>环境</td><td>材料、能源、水、排放、废弃物（v14 新增）</td></tr>
+          <tr><td>SC · Social</td><td>社会</td><td>多元与包容、工资、培训（v14 新增）</td></tr>
         </tbody>
       </table>
 
@@ -330,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
           <tr><td>ATP</td><td class="en">Available-to-Promise</td><td>可承诺量</td><td>用现有库存与已排产现货，可答的量</td></tr>
           <tr><td>CTP</td><td class="en">Capable-to-Promise</td><td>可承诺产能</td><td>现货不足时，追加产能与物料后才能答的量</td></tr>
           <tr><td>TCO</td><td class="en">Total Cost of Ownership</td><td>总拥有成本</td><td>采购全周期成本，不只是买价</td></tr>
-          <tr><td>ROF</td><td class="en">Resources, Output, Flexibility</td><td>资源—产出—柔性</td><td>Beamon 1999 绩效评价法，出自教材；非国际通用缩写，区别于 SCOR DS 五类属性</td></tr>
+          <tr><td>ROF</td><td class="en">Resources, Output, Flexibility</td><td>资源—产出—柔性</td><td>Beamon 1999 绩效评价法，出自教材；非国际通用缩写，区别于 SCOR DS 绩效属性</td></tr>
         </tbody>
       </table>
       <p class="term-note">约定：「寻源、订单、交付、制造」等词在正文中作为业务通用词或动作使用（如寻源是采购流程里选供应商的动作、订单承诺、交付周期）；上表七要素统一用标准中文，不再混用。英文全称按权威来源拼写，不按中文字面回译。</p>
@@ -359,7 +362,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
         <p class="ev">S&amp;OP = Sales and Operations Planning — APICS《S&amp;OP Performance Folio》。注意 MPS 全称是 Master Production <b>Schedule</b>，不是 Plan。</p>
         <p class="ev">MRP = Material <b>Requirements</b> Planning — APICS / 行业通用，复数 Requirements + 动名词 Planning。</p>
         <p class="ev">BOM = Bill of Materials；ATP / CTP = Available-to-Promise / Capable-to-Promise；TCO = Total Cost of Ownership（CIPS 等通用）。</p>
-        <p class="ev">ROF = Resources, Output, Flexibility — Beamon（1999）提出的绩效评价体系，见于供应链教材与 MBA 智库；它是中文教材常用的分析框架，并非国际通用缩写，与 SCOR DS 的五类绩效属性属于不同体系。</p>
+        <p class="ev">ROF = Resources, Output, Flexibility — Beamon（1999）提出的绩效评价体系，见于供应链教材与 MBA 智库；它是中文教材常用的分析框架，并非国际通用缩写，与 SCOR DS 的绩效属性属于不同体系。</p>
 
         <div class="term-h">四、MRP 定义为什么改</div>
         <p>旧写法「由 MPS 与 BOM 展开的物料需求」只说了毛需求，那只是 MRP 的第一步。完整逻辑是分步推进的：</p>
@@ -480,17 +483,17 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
    links:[['/supply-network-design/','战略与网络设计'],['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
    gap:''},
   {id:'d-2',no:'02',name:'预测 · 计划 · 库存',en:'Forecast / Planning / Inventory',state:'full',
-   def:'需求预测、S&OP、安全库存与补货策略——三页里讲得最系统的一块。',
+   def:'需求预测、S&OP、安全库存与补货策略——需求钉死之前的判断与承诺。',
    scope:'Plan 计划 + Orchestrate · OE11 业务计划',sector:'汽车：按月滚动 + 节拍拉动；消费电子：按周滚动 + 高波动预测',
-   has:'五本书的绿皮书与预测库存篇（三道防线、模型择优、库存四分类）、资源地图的五张公式卡',
-   links:[['/supply-chain/','五本书'],['/scm-resources/','资源地图']],
+   has:'独立专题页（S&OP 五步、滚动预测三区、MAPE/Bias、安全库存与补货），接 MPS/MRP 页；五本书与资源地图作理论底稿',
+   links:[['/demand-planning-inventory/','预测计划库存'],['/mps-mrp/','MPS/MRP 落地'],['/scm-resources/','资源地图']],
    gap:''},
   {id:'d-3',no:'03',name:'采购 · 供应商',en:'Sourcing & Supplier',state:'full',
-   def:'品类分级、供应商开发与绩效、降本路径，是执行载体。',
+   def:'品类分级、供应商全生命周期与总成本口径，是 Source 流程的执行载体。',
    scope:'Source 采购 + Orchestrate · OE6 合同协议',sector:'汽车：层级深、定点长；消费电子：交易型、按成本快速换源',
-   has:'五本书的红皮书（五步流程、降本三台阶）、读书地图的胡波（矩阵、TCO、创造价值）',
-   links:[['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
-   gap:'两页主题交叉，视角互补；读者可能觉得重复，实际一个讲体系、一个讲华为实战。'},
+   has:'独立专题页（Kraljic 矩阵、准入到退出、8D 与三单匹配、TCO/TCC 与三年成本实验台），接风险与 MRP；五本书与读书地图作底稿',
+   links:[['/sourcing-supplier/','采购与供应商'],['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
+   gap:''},
   {id:'d-4',no:'04',name:'生产运作 MPS / MRP',en:'Manufacturing Planning',state:'full',
    def:'从主生产计划到物料需求展开，再到车间作业排程。',
    scope:'Transform 生产',sector:'汽车：混线节拍、序列供货；消费电子：高周转、快速换型',
@@ -521,17 +524,17 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
    has:'风险与业务连续性页（六类风险源、四种韧性能力、规划六步、业务连续性）；读书地图与资源地图提供理论与工具底稿',
    links:[['/risk-resilience/','风险韧性'],['/scm-resources/','资源地图'],['/supply-chain-reading-map/','读书地图']],
    gap:''},
-  {id:'d-9',no:'09',name:'组织 · 领导力',en:'Organization & Leadership',state:'full',
+  {id:'d-9',no:'09',name:'组织 · 领导力',en:'Organization & Leadership',state:'notes',
    def:'专家成长路径、精益领导、跨职能协同与人才培养。',
    scope:'Orchestrate · OE5 人力资源',sector:'汽车：精益改善、稳定团队；消费电子：快速迭代、项目制',
-   has:'五本书的黄皮书（专家三部曲、三阶段）、读书地图的莱克（现地现物、TBP 八步、四阶段）',
+   has:'仅读书笔记支撑：五本书的黄皮书（专家三部曲、三阶段）、读书地图的莱克（现地现物、TBP 八步、四阶段）；暂无独立专题页',
    links:[['/supply-chain/','五本书'],['/supply-chain-reading-map/','读书地图']],
    gap:'两页主题相近但视角不同：一个讲个体成长，一个讲领导者带人。'},
   {id:'d-10',no:'10',name:'绩效度量 · SCOR DS',en:'Performance Measurement',state:'full',
    def:'流程参考模型、绩效属性与指标口径，是全链的度量底座。',
    scope:'Orchestrate · OE3 绩效与持续改进',sector:'汽车：OEE / 准时交付；消费电子：现货率 / 库存周转',
-   has:'资源地图（SCOR DS 全图、五绩效属性、Level-1 指标）、五本书/读书地图用到 ROF',
-   links:[['/scm-resources/','资源地图'],['/supply-chain-reading-map/','读书地图']],
+   has:'独立专题页（经典五类到 SCOR DS 八属性三类、L1/L2/L3 指标树、OTIF/完美订单/CCC、指标权衡实验台），接资源地图与 ROF',
+   links:[['/scm-performance/','绩效度量'],['/scm-resources/','资源地图'],['/supply-chain-reading-map/','读书地图']],
    gap:''}
  ];
  var grid=document.getElementById('dgrid');

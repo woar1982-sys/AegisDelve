@@ -1,0 +1,308 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>采购与供应商 · Source 不是"寻找供应商" — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/sourcing-supplier/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--coral);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #e8b7a6;background:var(--coralbg);color:var(--coral);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--coral);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--coralbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}.note.warn{border-color:#e6c9be;background:#fdf8f5}.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}.panel b{color:var(--ink);font-weight:500}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--coral)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--coral);background:var(--coralbg);color:var(--coral);font-weight:500}
+.tgl{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tgl button{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.tgl button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:15px;font-weight:500;color:var(--ink);text-align:right}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--coral)}.metric.big .mv{font-size:16px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--coral);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.bcard .tag{font-size:10.5px;letter-spacing:.08em;color:var(--blue)}
+.bcard h4{font-size:14px;font-weight:500;margin:7px 0 6px;color:var(--ink)}
+.bcard p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.7}
+.footnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.footnav a{font-size:12px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:5px 12px}
+@media(max-width:820px){.hero h1{font-size:27px}.bridge{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#matrix">品类矩阵</a><a href="#life">供应商生命周期</a><a href="#tco">成本口径</a><a href="#lab">实验台</a><a href="#iface">跨域接口</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">SUPPLY CHAIN / SOURCE</div>
+<h1>采购与供应商 · <em>Source 不是"寻找供应商"</em></h1>
+<p class="sub">这是 SCOR DS 六类执行流程里最容易被叫错的一类。<b>Source 是把外部的产品与服务接进链条的全过程</b>：寻源、下单、排程交付、收货、验货、转移、付款——寻源只是第一步。把二者画等号，后面的品类策略、供应商绩效与总成本口径就全挤成一团。</p>
+<p class="sub">这页按你做项目物流与采购时的真实顺序写：先分品类，再管供应商全生命周期，最后算清"单价之外还有多少钱"。<b>绿色供应链与 CBAM 的完整合规线留到下一批</b>，这里只把碳成本作为采购决策的一个变量。</p>
+<div class="tags"><span>SCOR DS · Source</span><span>Kraljic 1983</span><span>供应商全生命周期</span><span>TCO / TCC</span><span>SRM + ERP + MES</span><span>8D 闭环</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 寻源只是采购的一部分</h2><span class="hint">Source / Sourcing / Procurement / SRM</span></div>
+<p class="lead">SCOR DS 把 Source 定义为获取支撑供应链需求所需产品与服务的流程，覆盖<b>采购、订购、交付排程、接收、转移与付款</b>。采购下单属于 Source 内部动作，不是 Order——Order 是销售侧回答"客户能不能答应、何时送到"。</p>
+<div class="cards">
+<div class="card"><h3>采购 <span class="en">Source</span></h3><p>SCOR DS 七类顶层流程之一：从供应商把料、件、服务接进来。既管战略协议，也管每一张订单的收货与付款。</p><div class="k">六类执行流程之一 · <b>Order 的镜像流程</b></div></div>
+<div class="card"><h3>寻源 <span class="en">Sourcing</span></h3><p>找到并选择供应商的动作：市场扫描、潜在供方调查、询报价、评估、谈判、定点。是 Source 中最"上游"、最容易被误当成全部的那一步。</p><div class="k">对应 <b>From "who can supply" to "who we award"</b></div></div>
+<div class="card"><h3>采购业务 <span class="en">Procurement</span></h3><p>企业口径更宽：含需求申请、供应商选择、合同、订单、收货、发票与付款，常与战略采购、战术采购、支出分析并列使用。</p><div class="k">与 Source <b>高度重叠但词源不同</b></div></div>
+<div class="card"><h3>供应商管理 <span class="en">SRM</span></h3><p>把供应商当长期资源管理：准入、绩效、分级、帮扶、改进与退出。既是流程，也是系统与协作机制。</p><div class="k">关键在 <b>全生命周期，不是一次定点</b></div></div>
+</div>
+<div class="flow"><svg viewBox="0 0 1080 150" role="img" aria-label="Source 六步动作链：采购、订购、排程交付、接收、转移、付款，寻源位于采购之前"><rect width="1080" height="150" fill="#ffffff"/>
+<text x="16" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">SCOR DS SOURCE · 六步动作链</text>
+<g font-size="11" text-anchor="middle">
+<rect x="16" y="44" width="130" height="56" rx="9" fill="#faece7" stroke="#993c1d" stroke-width="1.2"/><text x="81" y="66" fill="#993c1d" font-weight="500">寻源 Sourcing</text><text x="81" y="84" font-size="9.5" fill="#993c1d">找谁供 · 选谁</text>
+<rect x="176" y="44" width="130" height="56" rx="9" fill="#fafbf6" stroke="#d5dfd5" stroke-width="1.2"/><text x="241" y="66" fill="#183e3b" font-weight="500">采购 Procuring</text><text x="241" y="84" font-size="9.5" fill="#647770">协议与条件</text>
+<rect x="336" y="44" width="130" height="56" rx="9" fill="#fafbf6" stroke="#d5dfd5" stroke-width="1.2"/><text x="401" y="66" fill="#183e3b" font-weight="500">订购 Ordering</text><text x="401" y="84" font-size="9.5" fill="#647770">下单与确认</text>
+<rect x="496" y="44" width="130" height="56" rx="9" fill="#fafbf6" stroke="#d5dfd5" stroke-width="1.2"/><text x="561" y="66" fill="#183e3b" font-weight="500">排程交付</text><text x="561" y="84" font-size="9.5" fill="#647770">交期与发运</text>
+<rect x="656" y="44" width="130" height="56" rx="9" fill="#fafbf6" stroke="#d5dfd5" stroke-width="1.2"/><text x="721" y="66" fill="#183e3b" font-weight="500">接收 Receipt</text><text x="721" y="84" font-size="9.5" fill="#647770">收货与验货</text>
+<rect x="816" y="44" width="130" height="56" rx="9" fill="#fafbf6" stroke="#d5dfd5" stroke-width="1.2"/><text x="881" y="66" fill="#183e3b" font-weight="500">转移 / 付款</text><text x="881" y="84" font-size="9.5" fill="#647770">入库与结算</text>
+<rect x="976" y="44" width="88" height="56" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/><text x="1020" y="66" fill="#007d7b" font-weight="500">上线</text><text x="1020" y="84" font-size="9.5" fill="#007d7b">接 MRP</text>
+</g>
+<g stroke="#88938a" stroke-width="1.2" fill="none"><path d="M146 72 L174 72"/><path d="M306 72 L334 72"/><path d="M466 72 L494 72"/><path d="M626 72 L654 72"/><path d="M786 72 L814 72"/><path d="M946 72 L974 72"/></g>
+<text x="16" y="129" font-size="10" fill="#88938a">供应商的 Fulfill 就是你的 Source：它的交付可靠性，直接变成你的来料可用性。</text>
+</svg><div class="cap">Source 六步动作链 · 寻源只是第一步</div></div>
+<div class="note warn"><b>术语边界：</b>本页统一把 Source 译作"采购"、Sourcing 译作"寻源"、Order 译作"订购"。这些词在业务口语里常混用，但在本页和<a href="/scm-framework/#terms">框架页术语表</a>里按 SCOR DS 口径固定，不随语境漂移。</div>
+</section>
+
+<section class="sec" id="matrix">
+<div class="sec-h"><span class="no">01</span><h2>先分品类，再谈供应商</h2><span class="hint">Kraljic 矩阵 · 供应风险 × 收益影响</span></div>
+<p class="lead">1983 年 Peter Kraljic 在《哈佛商业评论》提出采购组合矩阵：把采购项按<b>供应风险</b>与<b>收益影响</b>分成四象限，不同象限配不同策略。它的价值不是把物料贴标签，而是逼你回答——<b>这一类的资源该花在保供、降本，还是花在省事上？</b></p>
+<div class="flow"><svg viewBox="0 0 1000 500" role="img" aria-label="Kraljic 矩阵四象限：杠杆、战略、常规、瓶颈，横轴收益影响，纵轴供应风险"><rect width="1000" height="500" fill="#ffffff"/>
+<text x="20" y="24" font-size="12" font-weight="500" fill="#183e3b">收益影响 / Profit Impact →</text>
+<text x="18" y="255" font-size="12" font-weight="500" fill="#183e3b" transform="rotate(-90 18 255)">供应风险 / Supply Risk →</text>
+<rect x="90" y="60" width="380" height="175" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+<rect x="490" y="60" width="420" height="175" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+<rect x="90" y="255" width="380" height="175" rx="10" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1"/>
+<rect x="490" y="255" width="420" height="175" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+<g font-size="13" font-weight="500"><text x="112" y="90" fill="#185fa5">杠杆 Leverage</text><text x="512" y="90" fill="#993c1d">战略 Strategic</text><text x="112" y="285" fill="#5f5e5a">常规 Non-critical</text><text x="512" y="285" fill="#854f0b">瓶颈 Bottleneck</text></g>
+<g font-size="11.5" fill="#647770">
+<text x="112" y="116">高收益影响 · 低供应风险 → 集中招标、目标价</text><text x="112" y="138">汽车例：标准紧固件、通用线束、包装耗材</text><text x="112" y="160">买方主动：可替换、标准化、招标有效</text>
+<text x="512" y="116">高收益影响 · 高供应风险 → 战略联盟、共同开发</text><text x="512" y="138">汽车例：动力电池电芯、SiC 功率器件、ESP</text><text x="512" y="160">相互依赖：早期介入、容量预留、长期协议</text>
+<text x="112" y="311">低收益影响 · 低供应风险 → 标准化、简化流程</text><text x="112" y="333">汽车例：MRO 辅料、办公耗材、通用工具</text><text x="112" y="355">目标不是"管好"，而是<b>少花管理精力</b></text>
+<text x="512" y="311">低收益影响 · 高供应风险 → 保供优先、备源与缓冲</text><text x="512" y="333">汽车例：专用传感器、单点认证的进口件</text><text x="512" y="355">卖方主动：安全库存、长协、替代件验证</text>
+</g>
+<text x="90" y="468" font-size="10.5" fill="#88938a">注意：象限是随产品生命周期、产能周期和地缘条件移动的；定点时是"杠杆"的件，缺货半年后可能变"瓶颈"。</text>
+</svg><div class="cap">Kraljic 采购组合矩阵 · 同一套矩阵，汽车与消费电子填入不同品类</div></div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>象限</th><th>管理目标</th><th>典型动作</th><th>供应关系</th><th>采购人员的时间去向</th></tr></thead>
+<tbody>
+<tr><td>杠杆</td><td>把价格与条件做实</td><td>集中量、招标、目标价、框架协议、年度再谈判</td><td>买方主导，保留 2–3 家合格供方</td><td>花在比价节奏与规格统一上</td></tr>
+<tr><td>战略</td><td>保供 + 共同创造价值</td><td>早期介入、产能预留、联合降本、成本透明、风险共担</td><td>相互依赖，高层对接，长期协议</td><td>花在关系、产能与技术路线上</td></tr>
+<tr><td>常规</td><td>降低交易成本</td><td>标准件目录、自动补货、简化审批、集中付款</td><td>低耦合，替换成本低</td><td>越少越好，能系统自动就别人工</td></tr>
+<tr><td>瓶颈</td><td>不断供、不被动</td><td>安全库存、第二供方开发、替代验证、长协锁定容量</td><td>卖方主导，议价空间小</td><td>花在风险清单与验证进度上</td></tr>
+<tr class="trend"><td>一句话</td><td colspan="4"><b>不是所有物料都值得同一套"降本打法"。先分级，再决定把时间花在哪。</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="life">
+<div class="sec-h"><span class="no">02</span><h2>供应商全生命周期 · 从准入到退出</h2><span class="hint">准入 · 定点 · 绩效 · 改进 · 退出</span></div>
+<p class="lead">供应商管理不是"选完就结束"。汽车行业把新供方导入拆成严谨的准入与 PPAP 流程，量产后再用绩效监控与 8D 闭环持续修正；退出同样要有计划，否则一条产线会跟着停。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>阶段</th><th>关键动作</th><th>输出 / 证据</th><th>系统落点</th><th>常见失误</th></tr></thead>
+<tbody>
+<tr><td>① 寻源准入</td><td>潜在供方调查、资质与体系审核、财务与合规筛查、样件与过程审核</td><td>合格供方名录、审核报告、PPAP 批准</td><td>SRM 主数据 / 质量模块</td><td>只看报价与样件，不看过程能力</td></tr>
+<tr><td>② 定点合同</td><td>技术协议、质量协议、价格与年降、产能与交付条款、知识产权与保密</td><td>定点通知、合同与质量协议、价格基线</td><td>SRM 合同 / ERP 采购信息记录</td><td>条款只写价格，"服务与约束"留在口头</td></tr>
+<tr><td>③ 量产交付</td><td>订单下达、交期确认、送货与收货、三单匹配、对账付款</td><td>采购订单、送货单、检验记录、发票</td><td>SRM ↔ ERP ↔ MES</td><td>系统各记各的，交期靠微信催</td></tr>
+<tr><td>④ 绩效考核</td><td>质量 PPM、OTD、响应时长、成本改善、合规与碳数据完整率</td><td>月度记分卡、分级结果、改进要求</td><td>SRM 绩效 / BI 看板</td><td>指标多但没有阈值和后果</td></tr>
+<tr><td>⑤ 改进 / 退出</td><td>8D 根因与永久措施、现场帮扶、份额调整、替代件验证、退出计划</td><td>8D 报告、验证记录、切换计划</td><td>SRM 纠正措施 / 项目台账</td><td>换供应商不换图纸，切换周期被低估</td></tr>
+<tr class="trend"><td>协同主线</td><td colspan="4"><b>SRM 管"关系与过程"，ERP 管"订单与账"，MES 管"实际到货与消耗"。三套系统对齐的是同一个供应商编码与同一张订单。</b></td></tr>
+</tbody></table></div>
+<div class="bridge">
+<div class="bcard"><div class="tag">质量闭环 · 8D</div><h4>问题来了，先锁根因再谈扣款</h4><p>D1 组队 → D2 描述问题 → D3 临时围堵 → D4 根因 → D5 永久措施 → D6 验证 → D7 预防再发 → D8 认可。临时围堵只止血，<b>D4 没有真因就放行，问题一定回来</b>。汽车行业常把 8D 时限与 PPAP 变更联动，措施未验证不关闭。</p></div>
+<div class="bcard"><div class="tag">财务闭环 · 三单匹配</div><h4>订单、收货、发票三张单对齐</h4><p>采购订单（约定买什么）、收货单（实际收到什么）、发票（供应商要多少钱）三者数量与价格一致才付款。差异进入例外流程，不靠"差不多"放行。这是把 Source 的动作从流程文件落进系统的关键一道闸。</p></div>
+</div>
+<div class="note"><b>和项目管理的关系：</b>定点时承诺的产能、交期、年降、质量目标，都是项目节点上的约束条件。计划排得再漂亮，供应商的实际交付节奏不兑现，MRP 算出来的建议订单就落不了地。</div>
+</section>
+
+<section class="sec" id="tco">
+<div class="sec-h"><span class="no">03</span><h2>降本三级台阶 · 单价、TCO 与合规总成本</h2><span class="hint">Cheaper ≠ Lower cost</span></div>
+<p class="lead">采购最容易犯的错，是把"降价"当成"降成本"。单价、总拥有成本（TCO）与合规总成本（TCC）是三个不同层级的口径，决策层级越高，越要用后两层。</p>
+<div class="cards c2">
+<div class="card"><h3>第一台阶 · 单价 <span class="en">Unit price</span></h3><p>报价表上那一行，最容易比、也最容易被做文章：付款条件、年降、模具分摊、包装与运费是否含在内都要拉平，否则比的是两张不同口径的报价。</p><div class="k">适用 <b>杠杆类、标准件</b>的年度谈判</div></div>
+<div class="card"><h3>第二台阶 · TCO <span class="en">Total Cost of Ownership</span></h3><p>采购全生命周期成本：单价 + 运输关税 + 质量失败 + 库存占用 + 切换与工程更改 + 管理成本。<b>单价便宜 3%，不良率高一倍，账可能反而更贵。</b></p><div class="k">适用 <b>定点比选、跨区域 sourcing</b></div></div>
+</div>
+<div class="fml">TCO = 采购价 + 运费/关税 + 质量成本（返工/停线/售后） + 库存资金占用 + 切换与认证成本 + 管理成本<br><b>TCC = TCO + 碳成本 + 合规成本 + 声誉与中断风险敞口</b>（合规总成本，绿色供应链页展开）</div>
+<div class="panel"><h3>2026 口径：碳成本开始进入采购报价单</h3>
+<p>据 2026 年公开发布的口径，欧盟 CBAM 自 <b>2026-01-01</b> 进入正式实施阶段，首批涵盖钢铁、铝、水泥、化肥、电力与氢；年度净进口不超过 50 吨（电力与氢除外）可适用微量豁免；2026 年进口的首份年度申报与证书清缴截止 <b>2027-09-30</b>。欧盟委员会 2026 年 4 月公布的首个 CBAM 证书价格为 <b>75.36 欧元/吨 CO₂e</b>。</p>
+<p>对采购的直接影响不是"多一张报表"，而是<b>同一批钢铝件，供应商的排放数据完整度会改变报价的确定性</b>：拿不出经核查的实际排放值，进口商可能被迫用默认值得出更高的成本。完整合规路径、CSDDD 与电池护照见下一批绿色供应链页。</p>
+</div>
+<div class="note warn"><b>数据口径提示：</b>CBAM 豁免门槛、申报时点与证书价格均来自 2026 年公开报道与贸易促进机构解读，政策文本可能更新；实际交易须以欧盟官方文本与当期证书价格为准。本页只把它作为 TCO 实验台的一个可调变量。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>互动实验台 · 供应商选择 TCO 决策台</h2><span class="hint">报价 × 提前期 × 不良率 × 碳成本敞口</span></div>
+<p class="lead">同一批年需求，三家供应商的报价从低到高排列，但三年总成本未必同序。切换行业参数，看看质量成本、停线成本与碳成本如何改写排名。</p>
+<div class="lab">
+<div class="lab-h"><h3>三年总拥有成本 · 排序实验</h3><span class="bd">单位：万元 · 仅用于教学比较</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>行业参数</label><div class="seg" id="ssSeg"><button data-a="auto" class="on">整车关键件</button><button data-a="consumer">消费电子件</button></div></div>
+<div class="grp"><label>年需求量 <span id="ssVolV" class="rv">20 万件</span></label><input id="ssVol" type="range" min="5" max="60" step="5" value="20"></div>
+<div class="grp"><label>单次停线/返工成本 <span id="ssScrapV" class="rv">1.5 万元</span></label><input id="ssScrap" type="range" min="2" max="40" step="2" value="15"></div>
+<div class="grp"><label>碳成本 <span id="ssCarbonV" class="rv">590 元/吨</span></label><input id="ssCarbon" type="range" min="0" max="1200" step="10" value="590"></div>
+<div class="grp"><label>碳数据完整度</label><div class="tgl" id="ssTgl"><button data-f="full" class="on">经核查实际值</button><button data-f="default">缺失 · 用默认值</button></div></div>
+</div>
+<div class="lab-vis"><svg id="ssSvg" viewBox="0 0 620 340" role="img" aria-label="三家供应商三年总拥有成本条形对比图"></svg><div class="cap">三年 TCO 堆叠对比 · 点击行业参数切换成本权重</div></div>
+<div class="lab-out">
+<div class="metric big"><span class="mn">最低 TCO 方案</span><span class="mv" id="ssWinner">—</span></div>
+<div class="metric"><span class="mn">A · 三年 TCO</span><span class="mv" id="ssA">—</span></div>
+<div class="metric"><span class="mn">B · 三年 TCO</span><span class="mv" id="ssB">—</span></div>
+<div class="metric"><span class="mn">C · 三年 TCO</span><span class="mv" id="ssC">—</span></div>
+<div class="metric hi"><span class="mn">单价最低方案</span><span class="mv" id="ssUnit">A · 96 元</span></div>
+</div>
+</div>
+<div class="lab-find" id="ssFind">—</div>
+<div class="src">模型：A 低价远距（96 元 / 35 天 / 1.8% 不良 / 2.6 tCO₂e 每万件）、B 中价本土（103 元 / 14 天 / 0.6% / 1.4 t）、C 高价近距（109 元 / 7 天 / 0.2% / 0.7 t）。质量事件数 = 年需求 × 不良率 ÷ 1000（每千件计一次事件）；碳成本按吨价折算；整车场景质量事件乘 2.5 系数。数值为教学假设，不代表任何供应商实际水平。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">05</span><h2>跨域接口与资料口径</h2><span class="hint">计划、履约、风险与下一批绿色页</span></div>
+<div class="duo">
+<div class="panel"><h3>三条必须对齐的接口</h3>
+<p><b>与计划：</b>MRP 给出的建议订单是"需要什么、何时需要"，Source 回答"谁来供、按什么条件供"。交期与最小包装量变了，MRP 的提前期参数就要同步改——见<a href="/mps-mrp/">MPS/MRP 落地页</a>。</p>
+<p><b>与履约：</b>供应商的 OTIF 与站的<i>你</i>对客户的 OTIF 是同一套口径的正反两面。<a href="/order-reverse/">履约与逆向页</a>讲承诺怎么兑现，本页讲上游的可靠性怎么变成自己的来料风险。</p>
+<p><b>与风险：</b>瓶颈与战略象限的供应商要单独做中断预案、份额冗余与替代验证，方法见<a href="/risk-resilience/">风险与韧性页</a>。</p>
+</div>
+<div class="panel"><h3>来源与边界</h3>
+<ul class="srclist">
+<li>SCOR DS 流程与指标：<a href="https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/" target="_blank" rel="noopener noreferrer">ASCM SCOR DS</a>；站内<a href="/scm-resources/">模型资源地图</a>与<a href="/scm-framework/">领域框架总览</a>。</li>
+<li>Kraljic 矩阵：<a href="https://wiki.mbalib.com/zh-tw/%E5%8D%A1%E6%8B%89%E6%9D%B0%E5%85%8B%E6%A8%A1%E5%9E%8B" target="_blank" rel="noopener noreferrer">MBA 智库百科 · 卡拉杰克模型</a>（1983 年 HBR 原文《Purchasing must become Supply Management》的中文整理）。</li>
+<li>供应商协同、8D 与三单匹配：行业公开的 SRM+ERP+MES 协同实践整理；不同企业流程细节存在差异。</li>
+<li>CBAM 2026 口径：<a href="https://www.singlewindow.sx.cn/a/customer/help/2026/1111/2801.html" target="_blank" rel="noopener noreferrer">中国国际贸易单一窗口 · 出海必修课</a>、<a href="https://www.ccpit-shaanxi.org.cn/newstyle/pub_newsshow.asp?id=1190541&chid=100752" target="_blank" rel="noopener noreferrer">陕西省贸促会 · 经贸风险防范提示</a>。</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>本页不写：</b>具体采购系统的操作教程、财务入账规则、碳核算的申报细则。绿色供应链、CBAM 合规链与数字电池护照将在下一批按 50% 速览档单独成页。</div>
+</div>
+</div>
+<div class="footnav"><a href="/scm-framework/">← 供应链框架</a><a href="/demand-planning-inventory/">下一页：预测、计划与库存 →</a><a href="/scm-performance/">绩效度量 →</a></div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var IND={
+ auto:{scrap:15,priceF:1,qualityF:2.5,label:'整车关键件'},
+ consumer:{scrap:5,priceF:0.85,qualityF:0.8,label:'消费电子件'}
+};
+var S=[
+ {id:'A',name:'A 低价远距',price:96,lead:35,defect:0.018,carbon:2.6,setup:18},
+ {id:'B',name:'B 中价本土',price:103,lead:14,defect:0.006,carbon:1.4,setup:10},
+ {id:'C',name:'C 高价近距',price:109,lead:7,defect:0.002,carbon:0.7,setup:6}
+];
+var ind='auto',vol=20,scrap=15,carbon=590,cf='full';
+function yuan(v){return (v/10000).toFixed(1);}
+function calc(){
+ var cfg=IND[ind],rows=[],yr=3;
+ for(var i=0;i<S.length;i++){
+  var s=S[i],price=s.price*cfg.priceF;
+  var buy=price*vol*10000*yr;
+  var del=(s.lead/10)*(vol*10000)*yr*0.6;
+  var events=(vol*10000*s.defect)/1000;
+  var qual=events*cfg.qualityF*scrap*10000*yr;
+  var inv=price*vol*10000*(s.lead/365)*0.18*yr;
+  var cF=cf==='default'?1.6:1;
+  var cb=s.carbon*(vol*10000/10000)*carbon*cF*yr;
+  var setup=s.setup*10000;
+  rows.push({id:s.id,name:s.name,buy:buy,del:del,qual:qual,inv:inv,cb:cb,setup:setup,total:buy+del+qual+inv+cb+setup});
+ }
+ rows.sort(function(a,b){return a.total-b.total;});
+ var mx=Math.max(1,rows[rows.length-1].total),svg='';
+ svg+='<rect width="620" height="340" fill="#ffffff"/>';
+ svg+='<text x="14" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">3-YEAR TCO · '+cfg.label+'</text>';
+ var cols={buy:'#185fa5',del:'#647770',qual:'#993c1d',inv:'#854f0b',cb:'#3b6d11',setup:'#88938a'};
+ var order=[rows[0],rows[1],rows[2]];
+ for(var j=0;j<order.length;j++){
+  var r=order[j],y=42+j*92,x=34,w=520*r.total/mx;
+  svg+='<text x="14" y="'+(y+13)+'" font-size="11" fill="#183e3b">'+(j+1)+'. '+r.name+'</text>';
+  svg+='<text x="606" y="'+(y+13)+'" font-size="11" fill="#183e3b" text-anchor="end">'+yuan(r.total)+' 万</text>';
+  svg+='<rect x="34" y="'+(y+22)+'" width="'+w.toFixed(1)+'" height="30" rx="5" fill="#f1efe8"/>';
+  var keys=['buy','del','qual','inv','cb','setup'],cx=34;
+  for(var k=0;k<keys.length;k++){
+   var kw=520*r[keys[k]]/mx;if(kw<0)kw=0;
+   svg+='<rect x="'+cx.toFixed(1)+'" y="'+(y+22)+'" width="'+kw.toFixed(1)+'" height="30" fill="'+cols[keys[k]]+'"><title>'+keys[k]+'</title></rect>';cx+=kw;
+  }
+ }
+ svg+='<g font-size="9.5" fill="#647770"><rect x="34" y="320" width="10" height="10" fill="#185fa5"/><text x="49" y="329">采购</text><rect x="94" y="320" width="10" height="10" fill="#647770"/><text x="109" y="329">交付</text><rect x="154" y="320" width="10" height="10" fill="#993c1d"/><text x="169" y="329">质量</text><rect x="214" y="320" width="10" height="10" fill="#854f0b"/><text x="229" y="329">资金</text><rect x="274" y="320" width="10" height="10" fill="#3b6d11"/><text x="289" y="329">碳</text><rect x="324" y="320" width="10" height="10" fill="#88938a"/><text x="339" y="329">切换</text></g>';
+ $('ssSvg').innerHTML=svg;
+ $('ssWinner').textContent=rows[0].name+' · '+yuan(rows[0].total)+' 万';
+ ['A','B','C'].forEach(function(id,i){
+  var r=rows.filter(function(x){return x.id===id;})[0];
+  $('ss'+id).textContent=yuan(r.total)+' 万';
+ });
+ var byId={};rows.forEach(function(r){byId[r.id]=r;});
+ var spread=((byId.A.total-byId.B.total)/10000);
+ $('ssFind').innerHTML='<b>结论：</b>报价最低的 A 单价 96 元，三年 TCO '+yuan(byId.A.total)+' 万；'+rows[0].name+'为 '+yuan(rows[0].total)+' 万。'+ (rows[0].id==='A'?'本组参数下短交期与低不良的收益没有覆盖价差，低价方案胜出。':'本组参数下质量与交付成本改写了排名，<b>单价最低 ≠ 总成本最低</b>。')+' 碳数据缺失时默认系数 ×1.6，会把碳成本较高的方案进一步推高。';
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){fn(this);});}}
+bind('ssSeg','data-a',function(b){ind=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#ssSeg button'),function(x){x.classList.toggle('on',x===b);});scrap=IND[ind].scrap;$('ssScrap').value=scrap;$('ssScrapV').textContent=(scrap/10).toFixed(1)+' 万元';calc();});
+bind('ssTgl','data-f',function(b){cf=b.getAttribute('data-f');Array.prototype.forEach.call(document.querySelectorAll('#ssTgl button'),function(x){x.classList.toggle('on',x===b);});calc();});
+$('ssVol').addEventListener('input',function(){vol=+this.value;$('ssVolV').textContent=vol+' 万件';calc();});
+$('ssScrap').addEventListener('input',function(){scrap=+this.value;$('ssScrapV').textContent=(scrap/10).toFixed(1)+' 万元';calc();});
+$('ssCarbon').addEventListener('input',function(){carbon=+this.value;$('ssCarbonV').textContent=carbon+' 元/吨';calc();});
+calc();
+})();
+</script>
+</body></html>

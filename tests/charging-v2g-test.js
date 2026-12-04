@@ -46,8 +46,8 @@ ok(!!card&&card.getAttribute('data-cat')==='ev','补能卡归入汽车架构与�
 ok(card&&card.textContent.includes('补能与车网互动'),'卡片标题正确');
 ok(hd.querySelector('[data-f=ev] i').textContent==='08','汽车架构与平台 chip 计数 08');
 ok(hd.querySelector('#cat-ev .num').textContent.trim()==='08 ENTRY','汽车架构与平台分类带 08 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent==='52','全部目录计数 52');
-ok(hd.querySelectorAll('.catalog .work').length===52,'首页实际卡片 52 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelector('[data-f=all] i').textContent==='55','全部目录计数 52');
+ok(hd.querySelectorAll('.catalog .work').length===55,'首页实际卡片 55 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 const band=hd.getElementById('cat-ev');
 const cards=Array.from(band.nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
 ok(cards.join(',')==='w32,w34,w35,w36,w33,w37,w38,w50','汽车架构与平台顺序正确（实际 '+cards.join(',')+'）');

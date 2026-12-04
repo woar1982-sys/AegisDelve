@@ -71,7 +71,7 @@ ok(d.getElementById('labFind').textContent.includes('分布式需 175 个 ECU'),
 
 console.log('== 首页新分类入口 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f="all"] i').textContent==='52','全部目录计数 52');
+ok(hd.querySelector('[data-f="all"] i').textContent==='55','全部目录计数 52');
 ok(!!hd.querySelector('[data-f="veh"]'),'整车技术 chip 存在');
 ok(hd.querySelector('[data-f="veh"] i').textContent==='07','整车技术 chip 计数 07');
 ok(!!hd.getElementById('cat-veh'),'整车技术分类带存在');
@@ -93,7 +93,7 @@ const old=JSON.stringify({cats:['aero','ev','fuel','mech','theory','mat','chip',
 const od=load('web/index.html',old).document;
 const ocats=Array.from(od.querySelectorAll('.catalog > .cat-band')).map(b=>b.id.replace('cat-',''));
 ok(ocats.join(',')==='aero,ev,veh,fuel,mech,theory,mat,chip,supply,water','旧排序下新分类自动插入正确位置');
-ok(od.querySelector('[data-f="all"] i').textContent==='52','旧排序下全部计数 52');
+ok(od.querySelector('[data-f="all"] i').textContent==='55','旧排序下全部计数 52');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

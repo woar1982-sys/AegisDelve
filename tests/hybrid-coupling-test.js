@@ -55,8 +55,8 @@ ok(!!card&&card.getAttribute('data-cat')==='fuel','混动卡归入动力系统�
 ok(card&&card.textContent.includes('混动耦合与能量管理'),'卡片标题正确');
 ok(hd.querySelector('[data-f=fuel] i').textContent==='09','动力系统 chip 计数 09');
 ok(hd.querySelector('#cat-fuel .num').textContent.trim()==='09 ENTRY','动力系统分类带 09 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent==='52','全部目录计数 52');
-ok(hd.querySelectorAll('.catalog .work').length===52,'首页实际卡片 52 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelector('[data-f=all] i').textContent==='55','全部目录计数 52');
+ok(hd.querySelectorAll('.catalog .work').length===55,'首页实际卡片 55 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 const band=hd.getElementById('cat-fuel');
 const cards=Array.from(band.nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
 ok(cards.join(',')==='w40,w41,w42,w10,w11,w13,w14,w48,w49','动力系统顺序正确（实际 '+cards.join(',')+'）');

@@ -1,0 +1,281 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>预测、计划与库存 · 需求没钉死之前做什么 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/demand-planning-inventory/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--green,#3b6d11);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#3b6d11}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #b8d29f;background:var(--greenbg,#eaf3de);color:#3b6d11;border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#3b6d11;letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:#eaf3de;font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}.note.warn{border-color:#e6c9be;background:#fdf8f5}.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}.panel b{color:var(--ink);font-weight:500}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:#3b6d11}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2,.cards.c3{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:#3b6d11}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:#3b6d11;background:#eaf3de;color:#3b6d11;font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:15px;font-weight:500;color:var(--ink);text-align:right}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:#3b6d11}.metric.big .mv{font-size:16px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:#3b6d11;font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+.footnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.footnav a{font-size:12px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:5px 12px}
+@media(max-width:820px){.hero h1{font-size:27px}}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#sop">S&OP</a><a href="#forecast">预测</a><a href="#stock">库存</a><a href="#lab">实验台</a><a href="#iface">分工边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">SUPPLY CHAIN / PLAN</div>
+<h1>预测、计划与库存 · <em>需求没钉死之前做什么</em></h1>
+<p class="sub">MPS/MRP 页讲的是"需求已经钉死之后怎么算"；这一页补的是它前面那一段：<b>需求还没确定时，企业怎么把销售、产能、采购、财务拉到同一份数字上</b>。S&amp;OP 产出的是共识，预测管理的是偏差，库存策略为不确定性买单。</p>
+<p class="sub">先把三件事分开：<b>预测是判断，计划是承诺，库存是缓冲</b>。把三者混起来，就变成了"销售报一个数、生产按另一个数干、仓库按第三个数备货"。</p>
+<div class="tags"><span>SCOR DS · Plan</span><span>S&amp;OP 五步循环</span><span>滚动预测三区</span><span>MAPE / Bias</span><span>安全库存</span><span>定量 / 定期 / VMI</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 四层计划各管一段</h2><span class="hint">Forecast / S&amp;OP / MPS / MRP</span></div>
+<p class="lead">从"未来可能卖多少"到"下周三哪台设备做哪个件"，中间有四层不同粒度、不同时间跨度、不同责任人的决策。<b>它们不是同一个计划改名四次。</b></p>
+<div class="cards">
+<div class="card"><h3>需求预测 <span class="en">Forecast</span></h3><p>对未来需求的判断，允许有偏差、要标不确定区间。输入是历史销量、订单、促销、市场情报；输出是一组带区间的数，不是承诺。</p><div class="k">周期 <b>周 / 月 · 3–18 个月</b></div></div>
+<div class="card"><h3>销售与运营计划 <span class="en">S&amp;OP</span></h3><p>月度决策节奏：把预测、产能、物料与财务放到一张桌上，由高层拍板形成"唯一版本"的供需平衡计划。</p><div class="k">周期 <b>月度 · 3–18 个月</b></div></div>
+<div class="card"><h3>主生产计划 <span class="en">MPS</span></h3><p>把 S&amp;OP 的产品族数量拆到具体型号与时段，落在时间围栏内。计划一旦冻结，改动的成本开始上升。</p><div class="k">周期 <b>周 · 数周至数月</b></div></div>
+<div class="card"><h3>物料需求计划 <span class="en">MRP</span></h3><p>按 MPS、BOM、库存与提前期展开，算出每项物料的净需求与建议订单日期——需求"已经钉死"后的计算。</p><div class="k">周期 <b>日 / 周 · 详见 MPS/MRP 页</b></div></div>
+</div>
+<div class="flow"><svg viewBox="0 0 1080 170" role="img" aria-label="四层计划阶梯：预测到S&OP到MPS到MRP，颗粒度变细、承诺变硬、可改区间变窄"><rect width="1080" height="170" fill="#ffffff"/>
+<text x="16" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">PLANNING CASCADE · 越往下越具体、越难改</text>
+<g font-size="11" text-anchor="middle">
+<rect x="16" y="40" width="235" height="70" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="1.2"/><text x="133" y="65" fill="#173404" font-weight="500">需求预测 Forecast</text><text x="133" y="85" font-size="10" fill="#3b6d11">判断 · 带区间 · 不承担承诺</text><text x="133" y="101" font-size="9.5" fill="#647770">产品族 / 月度</text>
+<rect x="281" y="40" width="235" height="70" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/><text x="398" y="65" fill="#042c53" font-weight="500">S&amp;OP 产销协同</text><text x="398" y="85" font-size="10" fill="#185fa5">共识 · 供需平衡 · 高层拍板</text><text x="398" y="101" font-size="9.5" fill="#647770">产品族 / 月度</text>
+<rect x="546" y="40" width="235" height="70" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="1.2"/><text x="663" y="65" fill="#412402" font-weight="500">MPS 主生产计划</text><text x="663" y="85" font-size="10" fill="#854f0b">承诺 · 具体型号 · 时间围栏</text><text x="663" y="101" font-size="9.5" fill="#647770">SKU / 周</text>
+<rect x="811" y="40" width="245" height="70" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="1.2"/><text x="933" y="65" fill="#5c2410" font-weight="500">MRP 物料需求</text><text x="933" y="85" font-size="10" fill="#993c1d">展开 · 净需求 · 建议订单</text><text x="933" y="101" font-size="9.5" fill="#647770">物料 / 日-周</text>
+</g>
+<g stroke="#88938a" stroke-width="1.2" fill="none"><path d="M251 75 L279 75"/><path d="M516 75 L544 75"/><path d="M781 75 L809 75"/></g>
+<text x="16" y="145" font-size="10.5" fill="#88938a">上游是"要不要做"，下游是"用什么做、何时下单"。预测错一层，后面三层都跟着放大——这就是长鞭效应。</text>
+</svg><div class="cap">四层计划阶梯 · 颗粒度、承诺强度与改动成本同步变化</div></div>
+<div class="note warn"><b>常见误用：</b>把销售目标直接当预测，于是所有下游都按乐观值备货；或者把 MRP 算出来的建议订单当已批准计划，采购照单下给供应商。<b>预测要标偏差，建议订单要经人确认。</b></div>
+</section>
+
+<section class="sec" id="sop">
+<div class="sec-h"><span class="no">01</span><h2>S&amp;OP 月度五步 · 只交出一版数字</h2><span class="hint">数据 → 需求 → 供应 → 预审 → 决策</span></div>
+<p class="lead">S&amp;OP 的本质不是预测技术，而是<b>决策流程</b>。销售、生产、采购、财务各自带着自己的数字进会议室，出来时只能有一份大家都签字的版本。典型节奏是月度循环、覆盖未来 3–18 个月。</p>
+<div class="cards c3">
+<div class="card"><h3>① 数据更新</h3><p>汇总上月实际销量、在手订单、库存、产能利用率与未交订单。第一站要先收口"上月实绩是谁的版本"，否则后面四站各带各的数据。</p><div class="k">输出 <b>一份基准数据</b></div></div>
+<div class="card"><h3>② 需求评审</h3><p>销售与市场提交<b>不受产能约束</b>的基线需求，标注促销、新项目、不确定区间。业务如果先自我打折，公司就看不到真实需求，扩产决策会失真。</p><div class="k">输出 <b>无约束需求预测</b></div></div>
+<div class="card"><h3>③ 供应评审</h3><p>生产核瓶颈工序与可用工时，采购核长周期物料与到货能力，仓储核库存。回答"哪些需求做得到、哪些做不到、卡在哪"。</p><div class="k">输出 <b>约束清单与产能边界</b></div></div>
+<div class="card"><h3>④ 产销预审 Pre-S&amp;OP</h3><p>把需求与供给的缺口摊开，准备加班、外协、调价、延期、改预测等备选方案，附上成本与影响。这是最容易被跳过、也最容易让决策会变成吵架的一站。</p><div class="k">输出 <b>带代价的备选方案</b></div></div>
+<div class="card"><h3>⑤ 高层决策会</h3><p>管理层在备选方案中拍板，形成正式滚动计划。决议留痕：责任人、行动项、复核时间——下月循环第一件事就是核对上月决议。</p><div class="k">输出 <b>唯一版本主计划</b></div></div>
+<div class="card"><h3>会议设计的三个要点</h3><p>参与角色要够格（决策会必须有能拍板的人）；议程只谈差距与选择，不逐项读数；决议闭环留痕。<b>S&amp;OP 是流程不是软件</b>，表格也能运转，系统只让数据更快。</p><div class="k">判定 <b>看决策是否可执行</b></div></div>
+</div>
+<div class="panel"><h3>滚动预测的"三区"：不是所有月份都可以随便改</h3>
+<p><b>冻结区（近端，常取 0–4 周）：</b>已下达到车间与供应商，改动造成换型、加急与呆滞，原则上不改；例外要高层审批并量化代价。</p>
+<p><b>柔性区（中段，约 5–12 周）：</b>可以调整数量与品种组合，但关键长周期物料已经锁定。这是预测偏差最有价值、也最该被认真复盘的区域。</p>
+<p><b>规划区（远端，约 13–26 周及以后）：</b>只用于产能规划与物料策略，允许大幅调整。用远期预测指责销售"不准"是典型的管理误用。</p>
+<div class="note" style="margin-top:10px"><b>区间是示意：</b>三周的边界随行业、提前期与工艺而定。造船与半导体可能冻结半年，快消可能只冻结几天——<b>用"改一次的代价"来定义区间，而不是照抄周数</b>。</div>
+</div>
+</section>
+
+<section class="sec" id="forecast">
+<div class="sec-h"><span class="no">02</span><h2>预测准不准 · 偏差、MAPE 与复盘</h2><span class="hint">Forecast accuracy ≠ Plan adherence</span></div>
+<p class="lead">"预测准确率 90%"这种说法首先要问三件事：<b>按哪个粒度（总量还是 SKU）、哪个时间跨度、用什么误差公式</b>。口径不统一，数字就没有可比性。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>指标</th><th>公式 / 口径</th><th>回答什么问题</th><th>容易踩的坑</th></tr></thead>
+<tbody>
+<tr><td>偏差 Bias</td><td>Σ(预测−实际) / Σ实际</td><td>系统性偏高还是偏低（方向性错误）</td><td>正负误差互相抵消，单看 Bias 会误判"很准"</td></tr>
+<tr><td>MAPE</td><td>平均(|预测−实际| / 实际)</td><td>相对误差的平均幅度</td><td>实际值很小或为零时失真；新品与长尾不适用</td></tr>
+<tr><td>WMAPE</td><td>Σ|预测−实际| / Σ实际</td><td>按量加权，避免小 SKU 放大百分比</td><td>被大客户单月异常主导</td></tr>
+<tr><td>追踪信号</td><td>累计预测误差 / MAD</td><td>偏差是否在持续偏离（控制图思想）</td><td>需要连续观察，不能只看一个月</td></tr>
+<tr><td>计划达成率</td><td>实际产出 / 已批准计划</td><td>执行是否兑现承诺</td><td>与预测准不准是两回事，不能互相替代</td></tr>
+<tr class="trend"><td>一句话</td><td colspan="3"><b>预测质量看"偏差是否有方向"，计划质量看"承诺是否兑现"。用错指标，改进动作就会打偏。</b></td></tr>
+</tbody></table></div>
+<div class="cards c2">
+<div class="card"><h3>定性 + 定量：两条腿走路</h3><p>时间序列模型抓趋势与季节性，因果模型看价格、促销与天气，销售判断补客户意图与新项目信息。<b>业务修正要留下理由</b>，否则下个月无法复盘"模型准还是人准"。</p><div class="k">关键 <b>修正留痕，偏差可追溯</b></div></div>
+<div class="card"><h3>长鞭效应：预测误差被逐级放大</h3><p>下游很小的需求波动，经过批处理订货、短缺博弈、价格波动与需求信号处理，在上游被放大成大幅订单波动。<b>共享真实需求、缩短提前期、减小批量</b>是三种直接对策。</p><div class="k">相关 <a href="/risk-resilience/">风险与韧性页</a></div></div>
+</div>
+<div class="fml">MAPE = (1/n) × Σ |(F<sub>t</sub> − A<sub>t</sub>) / A<sub>t</sub>| × 100%　<b>F=预测，A=实际</b><br>Bias = Σ(F<sub>t</sub> − A<sub>t</sub>) / ΣA<sub>t</sub> × 100%（正值 = 系统性高估）</div>
+</section>
+
+<section class="sec" id="stock">
+<div class="sec-h"><span class="no">03</span><h2>安全库存与补货策略 · 给不确定性定价</h2><span class="hint">SS = z × √(Lσ²<sub>d</sub> + d²σ²<sub>L</sub>)</span></div>
+<p class="lead">库存不是"多余的货"，而是为不确定性和提前期买的保险。买多少，取决于<b>需求波动多大、提前期多长多不稳、愿意承担多大缺货概率</b>。</p>
+<div class="fml">需求与提前期都波动：<b>SS = z × √( L̄ × σ²<sub>d</sub> + d̄² × σ²<sub>L</sub> )</b><br>再订货点：<b>ROP = d̄ × L̄ + SS</b>　·　z 由目标服务水平查正态分布分位数</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>服务水平（周期）</th><th>z 值</th><th>安全库存相对 95% 基准</th><th>适合什么物料</th></tr></thead>
+<tbody>
+<tr><td>90%</td><td>1.28</td><td>约 78%</td><td>低值、易替代、缺货损失小</td></tr>
+<tr><td>95%</td><td>1.65</td><td>1.00（基准）</td><td>常规工业与消费品物料</td></tr>
+<tr><td>98%</td><td>2.05</td><td>约 124%</td><td>关键部件、停线代价高</td></tr>
+<tr><td>99%</td><td>2.33</td><td>约 141%</td><td>断供代价极高的战略/瓶颈件</td></tr>
+<tr class="trend"><td>取舍</td><td colspan="3"><b>服务水平越高，边际库存投入越大；最后 1% 的服务水平往往比前 5% 更贵。</b>按 ABC-XYZ 分层设定，不要一刀切。</td></tr>
+</tbody></table></div>
+<div class="cards c2">
+<div class="card"><h3>四种补货策略</h3><p><b>定量（Q/r）：</b>库存降到 ROP 就订固定量，适合价值高、需求稳定。<b>定期（T）：</b>固定周期盘点补到目标量，适合多品同供应商合并订货。<b>双箱：</b>视觉化的定量法，低值耗材好用。<b>VMI / 寄售：</b>供应商管库存，货物消耗后结算，资金占用转移但数据共享要求高。</p><div class="k">选择依据 <b>物料价值 × 波动性 × 供应关系</b></div></div>
+<div class="card"><h3>从"加缓冲"到"减波动"</h3><p>同样把缺货风险降下来，可以堆库存，也可以<b>压缩提前期并降低它的波动</b>：近岸采购、滚动预测共享、固定班次发运。后者往往同时改善成本与响应，但需要跨企业协同。</p><div class="k">实验台里 <b>两条路直接比年化成本</b></div></div>
+</div>
+<div class="note"><b>与 MRP 的分工：</b>安全库存是 MRP 的输入参数，不是 MRP 的输出。<a href="/mps-mrp/">MPS/MRP 页</a>把它当作"期初库存之外还要留的一层垫子"参与净需求计算；本页负责解释这层垫子怎么定。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>互动实验台 · 安全库存校准台</h2><span class="hint">需求波动 × 提前期 × 服务水平 → 两条改进路径</span></div>
+<p class="lead">把波动、提前期与目标服务水平拨成任意组合，看理论安全库存与服务曲线怎么变；再对比"继续加缓冲"与"缩短提前期"两条路的年化成本。</p>
+<div class="lab">
+<div class="lab-h"><h3>安全库存 · 服务曲线与改进路径</h3><span class="bd">单位：件 / 万元 · 正态分布假设</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>场景</label><div class="seg" id="ipSeg"><button data-a="auto" class="on">整车关键件</button><button data-a="consumer">消费电子件</button></div></div>
+<div class="grp"><label>平均日需求 d̄ <span id="ipDV" class="rv">200 件</span></label><input id="ipD" type="range" min="50" max="600" step="10" value="200"></div>
+<div class="grp"><label>需求标准差 σ<sub>d</sub> <span id="ipSDV" class="rv">40 件</span></label><input id="ipSD" type="range" min="5" max="150" step="5" value="40"></div>
+<div class="grp"><label>平均提前期 L̄ <span id="ipLV" class="rv">21 天</span></label><input id="ipL" type="range" min="3" max="60" step="1" value="21"></div>
+<div class="grp"><label>提前期标准差 σ<sub>L</sub> <span id="ipSLV" class="rv">3 天</span></label><input id="ipSL" type="range" min="0" max="15" step="1" value="3"></div>
+<div class="grp"><label>目标服务水平</label><div class="seg" id="ipZ"><button data-z="1.28">90%</button><button data-z="1.65" class="on">95%</button><button data-z="2.05">98%</button><button data-z="2.33">99%</button></div></div>
+</div>
+<div class="lab-vis"><svg id="ipSvg" viewBox="0 0 620 340" role="img" aria-label="安全库存随服务水平上升的曲线与两种改进路径成本对比"></svg><div class="cap">上：服务水平—安全库存曲线 · 下：两条改进路径年化成本</div></div>
+<div class="lab-out">
+<div class="metric big"><span class="mn">理论安全库存 SS</span><span class="mv" id="ipSS">—</span></div>
+<div class="metric"><span class="mn">再订货点 ROP</span><span class="mv" id="ipROP">—</span></div>
+<div class="metric hi"><span class="mn">库存持有年成本</span><span class="mv" id="ipHold">—</span></div>
+<div class="metric"><span class="mn">加缓冲至 99% · 增量</span><span class="mv" id="ipBuf">—</span></div>
+<div class="metric"><span class="mn">提前期减半 · 节省</span><span class="mv" id="ipLead">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="ipFind">—</div>
+<div class="src">模型：SS = z√(Lσ²<sub>d</sub> + d²σ²<sub>L</sub>)；持有成本 = SS × 单价 × 年化费率。整车场景单价 320 元 / 费率 22%；消费电子 180 元 / 费率 28%。"提前期减半"按 L/2 且 σ<sub>L</sub>×0.6 计算，仅示意改善效果；未计入项目投入与缺货损失。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">05</span><h2>与 MPS/MRP 页的分工 · 资料口径</h2><span class="hint">谁讲判断，谁讲计算</span></div>
+<div class="duo">
+<div class="panel"><h3>三页不重复，各守一段</h3>
+<p><b>本页：</b>需求未钉死之前的预测判断、S&amp;OP 共识、安全库存与补货策略。输出的是"服务目标 + 缓冲参数 + 供需平衡版本"；在<a href="/scm-framework/">供应链框架</a>里归属 SCOR DS 的 Plan 计划。</p>
+<p><b><a href="/mps-mrp/">MPS/MRP 页</a>：</b>把已批准的需求按 BOM 与提前期展开，算净需求与建议订单日期。输入里包含本页定下的安全库存与时间围栏。</p>
+<p><b><a href="/sourcing-supplier/">采购与供应商页</a>：</b>接到建议订单之后，回答谁供、按什么交期与成本供。三页串起来是"判断 → 计算 → 执行"。</p>
+</div>
+<div class="panel"><h3>来源与边界</h3>
+<ul class="srclist">
+<li>SCOR DS 流程与指标：<a href="https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/" target="_blank" rel="noopener noreferrer">ASCM SCOR DS</a>；站内<a href="/scm-resources/">模型资源地图</a>的公式卡。</li>
+<li>S&amp;OP 五步循环与三区：<a href="https://www.ittx.com.cn/article/s-and-op-sales-operations-planning.html" target="_blank" rel="noopener noreferrer">通天晓 · S&amp;OP 流程与会议机制</a>、<a href="https://painpoint.tw/map/sales-and-operations-planning" target="_blank" rel="noopener noreferrer">痛点 · S&amp;OP 五站</a>。各企业阶段命名略有差异，本页按五步通行口径统一。</li>
+<li>安全库存公式与 z 值：<a href="https://www.ittx.com.cn/article/enterprise-safety-stock-setting-calculation-formula.html" target="_blank" rel="noopener noreferrer">通天晓 · 安全库存计算公式与服务水平</a>；MIT OCW 物流与供应链课程公式卡。</li>
+<li>长鞭效应：Lee 等（1997）经典四因（需求信号处理、批量订货、价格促销、短缺博弈）的通行表述。</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>本页不写：</b>MRP 展开表、车间排程算法、具体预测软件操作。预测模型的参数估计方法只做口径说明，展开留在资源地图。</div>
+</div>
+</div>
+<div class="footnav"><a href="/sourcing-supplier/">← 采购与供应商</a><a href="/mps-mrp/">MPS/MRP 落地 →</a><a href="/scm-performance/">绩效度量 →</a></div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var CFG={auto:{price:320,rate:0.22},consumer:{price:180,rate:0.28}};
+var ind='auto',d=200,sd=40,L=21,sL=3,z=1.65;
+var ZS=[1.28,1.65,2.05,2.33];
+function ss(zz,LL,sl){return zz*Math.sqrt(LL*sd*sd+d*d*sl*sl);}
+function money(v){return (v/10000).toFixed(1);}
+function calc(){
+ var cfg=CFG[ind],base=ss(z,L,sL),rop=d*L+base,hold=base*cfg.price*cfg.rate;
+ var buf=(ss(2.33,L,sL)-base)*cfg.price*cfg.rate;
+ var better=ss(z,L/2,sL*0.6),leadSave=(base-better)*cfg.price*cfg.rate;
+ $('ipSS').textContent=Math.round(base)+' 件';
+ $('ipROP').textContent=Math.round(rop)+' 件';
+ $('ipHold').textContent=money(hold)+' 万元';
+ $('ipBuf').textContent='+'+money(buf)+' 万元';
+ $('ipLead').textContent=money(Math.max(0,leadSave))+' 万元';
+ var s='<rect width="620" height="340" fill="#ffffff"/>';
+ s+='<text x="14" y="18" font-size="10.5" fill="#88938a" letter-spacing="1">SERVICE LEVEL → SAFETY STOCK</text>';
+ var pts=[],mx=ss(2.33,L,sL)||1;
+ for(var i=0;i<ZS.length;i++){var yy=ss(ZS[i],L,sL);pts.push([70+i*160,110-80*yy/mx,yy]);}
+ s+='<path d="M70 '+(110-80*pts[0][2]/mx).toFixed(1)+' ';
+ for(var i=1;i<pts.length;i++){s+='L'+pts[i][0]+' '+pts[i][1].toFixed(1)+' ';}
+ s+='" stroke="#3b6d11" stroke-width="2" fill="none"/>';
+ var labels=['90%','95%','98%','99%'];
+ for(var i=0;i<pts.length;i++){
+  s+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1].toFixed(1)+'" r="4" fill="'+(Math.abs(ZS[i]-z)<0.001?'#993c1d':'#3b6d11')+'"/>';
+  s+='<text x="'+pts[i][0]+'" y="130" font-size="10" fill="#647770" text-anchor="middle">'+labels[i]+'</text>';
+  s+='<text x="'+pts[i][0]+'" y="'+(pts[i][1]-9).toFixed(1)+'" font-size="9.5" fill="#183e3b" text-anchor="middle">'+Math.round(pts[i][2])+'</text>';
+ }
+ s+='<text x="14" y="155" font-size="10" fill="#88938a">当前点标红 · 曲线斜率越陡，最后几个百分点的库存代价越大</text>';
+ var hb=Math.max(1,Math.max(hold,hold+buf,Math.max(0,hold-leadSave)));
+ function bar(y,label,val,color){var w=480*val/hb;s+='<text x="14" y="'+y+'" font-size="10.5" fill="#647770">'+label+'</text><rect x="110" y="'+(y-11)+'" width="'+w.toFixed(1)+'" height="14" rx="3" fill="'+color+'"/><text x="'+(118+w).toFixed(1)+'" y="'+y+'" font-size="10" fill="#183e3b">'+money(val)+' 万</text>';}
+ s+='<text x="14" y="188" font-size="10.5" fill="#88938a" letter-spacing="1">ANNUAL HOLDING COST · 三条路径</text>';
+ bar(216,'当前方案',hold,'#647770');
+ bar(250,'加缓冲至99%',hold+buf,'#993c1d');
+ bar(284,'提前期减半',Math.max(0,hold-leadSave),'#007d7b');
+ s+='<text x="14" y="325" font-size="10" fill="#88938a">未计入缺货损失与改善项目投入；仅比较库存持有成本。</text>';
+ $('ipSvg').innerHTML=s;
+ var verdict=leadSave>buf?'<b>缩短提前期更划算</b>：本组参数下节省 '+money(leadSave)+' 万元，超过加缓冲的 '+money(buf)+' 万元增量。':'<b>先补数据与服务分层</b>：本组参数下加缓冲增量 '+money(buf)+' 万元，不高于缩短提前期的 '+money(leadSave)+' 万元节省空间。';
+ $('ipFind').innerHTML='<b>结论：</b>目标服务水平 '+(labels[ZS.indexOf(z)])+'，理论安全库存 '+Math.round(base)+' 件，ROP '+Math.round(rop)+' 件。'+verdict+' 对瓶颈件，还应叠加保供预案而不是只调 z 值。';
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){fn(this);});}}
+bind('ipSeg','data-a',function(b){ind=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#ipSeg button'),function(x){x.classList.toggle('on',x===b);});calc();});
+bind('ipZ','data-z',function(b){z=+b.getAttribute('data-z');Array.prototype.forEach.call(document.querySelectorAll('#ipZ button'),function(x){x.classList.toggle('on',x===b);});calc();});
+function sl(id,vid,fn){$(id).addEventListener('input',function(){var v=+this.value;fn(v);calc();});}
+sl('ipD','ipDV',function(v){d=v;$('ipDV').textContent=v+' 件';});
+sl('ipSD','ipSDV',function(v){sd=v;$('ipSDV').textContent=v+' 件';});
+sl('ipL','ipLV',function(v){L=v;$('ipLV').textContent=v+' 天';});
+sl('ipSL','ipSLV',function(v){sL=v;$('ipSLV').textContent=v+' 天';});
+calc();
+})();
+</script>
+</body></html>

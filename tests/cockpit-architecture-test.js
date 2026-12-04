@@ -80,7 +80,7 @@ ok(!!d.querySelector('#iface .note.warn'),'来源章有分歧说明');
 
 console.log('== 首页挂载 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f=all] i').textContent==='52','全部目录计数 52，实际 '+hd.querySelector('[data-f=all] i').textContent);
+ok(hd.querySelector('[data-f=all] i').textContent==='55','全部目录计数 52，实际 '+hd.querySelector('[data-f=all] i').textContent);
 ok(hd.querySelector('[data-f=veh] i').textContent==='07','整车技术 chip 计数 07');
 ok(hd.querySelector('#cat-veh .num').textContent.trim()==='07 ENTRY','整车技术分类带 07 ENTRY');
 const a=hd.querySelector('a.work[href="/cockpit-architecture/"]');

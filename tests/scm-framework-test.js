@@ -19,9 +19,10 @@ ok(w.__SCF__&&typeof w.__SCF__.render==='function','暴露 __SCF__ 测试钩子'
 const DM=w.__SCF__.DOMAINS;
 ok(DM.length===10,'领域卡 10 块，实际 '+DM.length);
 const byState=s=>DM.filter(x=>x.state===s).length;
-ok(byState('full')===10,'已覆盖 10 块（十块领域全齐），实际 '+byState('full'));
+ok(byState('full')===9,'独立专题页覆盖 9 块，实际 '+byState('full'));
+ok(byState('notes')===1,'仅读书笔记支撑 1 块（组织与领导力），实际 '+byState('notes'));
 ok(byState('part')===0,'部分覆盖 0 块，实际 '+byState('part'));
-ok(byState('gap')===0,'待建 0 块（主干六格已补齐），实际 '+byState('gap'));
+ok(byState('gap')===0,'待建 0 块，实际 '+byState('gap'));
 ok(DM.map(x=>x.id).join()==='d-1,d-2,d-3,d-4,d-5,d-6,d-7,d-8,d-9,d-10','领域编号 d-1..d-10 连续');
 ['MPS / MRP','物流','包装','逆向'].forEach(k=>{
   const f=DM.filter(x=>x.state==='full');

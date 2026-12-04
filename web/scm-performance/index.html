@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>供应链绩效度量 · 指标不是越多越好 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/scm-performance/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--blue);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #9fc4e6;background:var(--bluebg);color:var(--blue);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--bluebg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}.note.warn{border-color:#e6c9be;background:#fdf8f5}.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}.panel b{color:var(--ink);font-weight:500}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--blue)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2,.cards.c3{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--blue);background:var(--bluebg);color:var(--blue);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:15px;font-weight:500;color:var(--ink);text-align:right}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--blue)}.metric.big .mv{font-size:16px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--blue);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+.footnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.footnav a{font-size:12px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:5px 12px}
+@media(max-width:820px){.hero h1{font-size:27px}}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#attrs">八属性</a><a href="#tree">指标树</a><a href="#metrics">指标口径</a><a href="#lab">实验台</a><a href="#iface">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">SUPPLY CHAIN / MEASUREMENT</div>
+<h1>供应链绩效度量 · <em>指标不是越多越好</em></h1>
+<p class="sub">OTIF、完美订单、现金周转周期、库存周转、敏捷性……每个都对，但把它们放进同一张报表，经常得到互相打架的结论。<b>度量的目的不是让每个部门都拿到一个好看的数，而是让整条链的取舍可见。</b></p>
+<p class="sub">站内框架页沿用经典"五类绩效属性"作教学骨架；SCOR DS 14.0 已把绩效属性扩成<b>三类八项</b>。本页两套口径并列：五类用来读懂老材料，八类用来对齐现行标准。</p>
+<div class="tags"><span>SCOR DS 14.0 · 八属性三类</span><span>L1 / L2 / L3 指标树</span><span>OTIF vs 完美订单</span><span>CCC 现金周转</span><span>指标冲突</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 度量、指标与 KPI</h2><span class="hint">Measurement / Metric / KPI</span></div>
+<p class="lead">这三个词经常被混着用，但指向不同层次：<b>度量体系</b>是框架，<b>指标</b>是可计算的定义，<b>KPI</b>是被选定用来驱动决策的那几个关键指标。把所有可计算的数都叫 KPI，等于没有 KPI。</p>
+<div class="cards">
+<div class="card"><h3>绩效属性 <span class="en">Attribute</span></h3><p>对"好供应链"的高层分类：可靠性、响应性、敏捷性、成本、资产……属性本身不可直接测量，要靠指标落地。</p><div class="k">回答 <b>从哪些维度看</b></div></div>
+<div class="card"><h3>指标 <span class="en">Metric</span></h3><p>带公式、口径、数据来源与更新频率的可计算量。同一个名字，公式不同就不是同一个指标。</p><div class="k">回答 <b>怎么算、从哪取数</b></div></div>
+<div class="card"><h3>一级指标 <span class="en">Level-1</span></h3><p>面向战略层旗舰指标，如完美订单履行率、订单履行周期、现金周转周期。可跨企业对标，但诊断力弱。</p><div class="k">回答 <b>整体健康吗</b></div></div>
+<div class="card"><h3>KPI <span class="en">Key Performance Indicator</span></h3><p>从指标里挑出与当前战略最相关的少数几个，配目标值与责任人。<b>KPI 数量与管理精力成反比。</b></p><div class="k">回答 <b>现在该盯什么</b></div></div>
+</div>
+<div class="note warn"><b>先定义，再对比：</b>"我们 OTIF 95%"没有意义，除非说明按订单行还是按整单、按承诺日还是要求日、拒收算不算、跨月部分交付怎么计。指标口径分歧比指标高低更能解释两家的数字差异。</div>
+</section>
+
+<section class="sec" id="attrs">
+<div class="sec-h"><span class="no">01</span><h2>三类八项 · 从经典五属性到 SCOR DS 14.0</h2><span class="hint">韧性 / 经济 / 可持续</span></div>
+<p class="lead">经典 SCOR 的五项属性——可靠性、响应性、敏捷性、成本、资产管理——在大量教材与企业报表中仍在用。SCOR DS 14.0 把它们归入"韧性 + 经济"两类，再新增利润与环境、社会两项可持续相关属性，形成三类八项。</p>
+<div class="flow"><svg viewBox="0 0 1080 320" role="img" aria-label="SCOR DS 八项绩效属性分三类：韧性含可靠性响应性敏捷性，经济含成本利润资产，可持续含环境与社会"><rect width="1080" height="320" fill="#ffffff"/>
+<text x="16" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">SCOR DS 14.0 · 3 CATEGORIES / 8 ATTRIBUTES</text>
+<rect x="16" y="42" width="340" height="245" rx="12" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>
+<text x="36" y="70" font-size="14" font-weight="500" fill="#044c45">韧性 Resilience · 客户面</text>
+<g font-size="12" fill="#183e3b"><text x="36" y="102">RL 可靠性</text><text x="36" y="146">RS 响应性</text><text x="36" y="190">AG 敏捷性</text></g>
+<g font-size="10.5" fill="#647770"><text x="36" y="120">说到做到：完美订单、完美供应商订单</text><text x="36" y="164">多快兑现：订单履行周期</text><text x="36" y="208">变化来了怎么应对：供应链敏捷性</text></g>
+<rect x="372" y="42" width="340" height="245" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>
+<text x="392" y="70" font-size="14" font-weight="500" fill="#042c53">经济 Economic · 内部面</text>
+<g font-size="12" fill="#183e3b"><text x="392" y="102">CO 成本</text><text x="392" y="146">PR 利润</text><text x="392" y="190">AM 资产</text></g>
+<g font-size="10.5" fill="#647770"><text x="392" y="120">供应链管理总成本、COGS</text><text x="392" y="164">EBIT 占收入比、有效税率</text><text x="392" y="208">现金周转周期、资产回报</text></g>
+<rect x="728" y="42" width="336" height="245" rx="12" fill="#faeeda" stroke="#854f0b" stroke-width="1.2"/>
+<text x="748" y="70" font-size="14" font-weight="500" fill="#412402">可持续 Sustainability · 外部面</text>
+<g font-size="12" fill="#183e3b"><text x="748" y="102">EV 环境</text><text x="748" y="152">SC 社会</text></g>
+<g font-size="10.5" fill="#647770"><text x="748" y="120">材料 / 能源 / 水 / 排放 / 废弃物</text><text x="748" y="170">多元与包容 / 工资水平 / 培训</text><text x="748" y="210">新入属性；与绿色供应链页直接联动</text></g>
+<text x="16" y="310" font-size="10.5" fill="#88938a">经典五属性 = RL / RS / AG / CO / AM；v14 新增 PR / EV / SC，并把三组分别归入韧性与经济。</text>
+</svg><div class="cap">八属性三类 · 代码沿用经典体系，历史数据可比</div></div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>属性代码</th><th>属性</th><th>代表性 L1 指标</th><th>典型责任视角</th></tr></thead>
+<tbody>
+<tr><td>RL</td><td>可靠性</td><td>完美订单履行率 RL.1.1、完美供应商订单 RL.1.2、完美退货履行 RL.1.3</td><td>客户 / 运营</td></tr>
+<tr><td>RS</td><td>响应性</td><td>订单履行周期 RS.1.1</td><td>客户 / 履约</td></tr>
+<tr><td>AG</td><td>敏捷性</td><td>供应链敏捷性 AG.1.1</td><td>市场 / 风险</td></tr>
+<tr><td>CO</td><td>成本</td><td>供应链管理总成本 CO.1.1、售出货物成本 CO.1.2</td><td>财务 / 采购</td></tr>
+<tr><td>PR</td><td>利润</td><td>EBIT 占收入比 PR.1.1、有效税率 PR.1.2</td><td>财务 / 经营</td></tr>
+<tr><td>AM</td><td>资产</td><td>现金周转周期 AM.1.1、固定资产回报 AM.1.2、营运资金回报 AM.1.3</td><td>财务 / 库存</td></tr>
+<tr><td>EV</td><td>环境</td><td>材料、能源、水、温室气体排放、废弃物（EV.1.1–1.5）</td><td>EHS / 合规</td></tr>
+<tr><td>SC</td><td>社会</td><td>多元与包容、工资水平、培训（SC.1.1–1.3）</td><td>HR / 社会责任</td></tr>
+</tbody></table></div>
+<div class="note"><b>站内口径说明：</b>框架页与资源地图用"五类属性"做教学骨架，因为老材料与教材大多按经典五属性写；本页补上 v14 的扩展。两套不是冲突，是版本差异——<b>RL/RS/AG/CO/AM 的编码完全沿用，历史数据不会因为换版断掉</b>。</div>
+</section>
+
+<section class="sec" id="tree">
+<div class="sec-h"><span class="no">02</span><h2>L1 / L2 / L3 指标树 · 从症状走到根因</h2><span class="hint">旗舰指标 → 诊断指标 → 流程要素</span></div>
+<p class="lead">指标树不是把指标分成"高中低"，而是把<b>结果</b>拆成可定位的<b>原因</b>。L1 告诉你"出了问题"，L2 告诉你"哪一段出了问题"，L3 告诉你"哪个动作出了问题"。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>层级</th><th>作用</th><th>使用者</th><th>例子：完美订单履行率下滑</th></tr></thead>
+<tbody>
+<tr><td>L1 战略旗舰</td><td>跨企业对标，看整体健康</td><td>董事会 / 高层</td><td>RL.1.1 从上季 96% 掉到 91%</td></tr>
+<tr><td>L2 诊断分解</td><td>拆成组件，定位是哪一段崩了</td><td>职能负责人</td><td>按时完整率没变，<b>完好状态</b>显著下降</td></tr>
+<tr><td>L3 流程要素</td><td>落到具体流程动作</td><td>运营 / 班组</td><td>某线路到货破损率上升，指向装载与包装</td></tr>
+<tr><td>L4 企业自定义</td><td>标准不固化，企业自己补</td><td>本企业</td><td>该线路某型号周转箱的堆码层数设定</td></tr>
+<tr class="trend"><td>用法</td><td colspan="3"><b>先看 L1 是否偏离目标 → 沿 L2 找最大贡献项 → 到 L3 找可改动作 → 改完回到同一个 L1 验证。</b></td></tr>
+</tbody></table></div>
+<div class="cards c2">
+<div class="card"><h3>不要让 L2 变成"背锅清单"</h3><p>分解指标的目的是定位系统问题，不是把责任压给某一个岗位。破损率上升可能是包装设计、装载方式、运输振动与换手次数共同作用；只考核最后一公里的司机，改不了根因。</p><div class="k">原则 <b>指标可诊断，不等于指标可归罪</b></div></div>
+<div class="card"><h3>指标要配"数据源 + 复核频率"</h3><p>同一个 OTIF，ERP 订单时间戳、TMS 签收事件与客户对账口径可能不一致。每个指标写清楚数据从哪张单、哪个字段、谁复核、多久复核一次，会议才不会花半小时吵数字。</p><div class="k">配套 <b>数据字典与责任人</b></div></div>
+</div>
+</section>
+
+<section class="sec" id="metrics">
+<div class="sec-h"><span class="no">03</span><h2>四个常被混淆的指标口径</h2><span class="hint">OTIF / 完美订单 / CCC / 库存周转</span></div>
+<p class="lead">OTIF 与完美订单都在说"交付好不好"，但严格程度差一截；现金周转周期与库存周转都在说"钱压多久"，但看的对象不同。</p>
+<div class="fml">OTIF = 按时且足量交付的订单 ÷ 总订单<br><b>完美订单 = 按时 ∩ 足量 ∩ 无损 ∩ 单据正确</b> 的订单 ÷ 总订单<br>CCC（现金周转周期）= <b>库存天数 DIO + 应收天数 DSO − 应付天数 DPO</b><br>库存周转率 = 销售成本 ÷ 平均库存金额（或 365 ÷ 库存天数）</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>指标</th><th>看着像，其实不是</th><th>为什么重要</th></tr></thead>
+<tbody>
+<tr><td>OTIF</td><td>不等于完美订单：OTIF 通常只看及时与足量，不强制检查破损与单据</td><td>适合日常履约跟踪，口径简单、数据易得</td></tr>
+<tr><td>完美订单</td><td>四个条件"全或无"，任一不达标整单不计入</td><td>更接近客户真实感受，适合跨企业对标</td></tr>
+<tr><td>CCC</td><td>不是库存天数：还包括应收与应付，反映整条链占用自己资金多久</td><td>把运营决策与现金流直接连起来</td></tr>
+<tr><td>库存周转</td><td>高不一定好：过度压库存可能把缺货与加急成本藏到别的科目</td><td>必须与服务水平、缺货率一起看</td></tr>
+<tr class="trend"><td>组合看</td><td colspan="2"><b>可靠性 + 响应性决定客户是否满意；成本 + 资产决定企业是否活得下去；敏捷性 + 环境/社会决定能不能活到明天。</b></td></tr>
+</tbody></table></div>
+<div class="panel"><h3>一个车企口径的例子</h3>
+<p>某厂 DIO 45 天、DSO 38 天、DPO 60 天，则 <b>CCC = 45 + 38 − 60 = 23 天</b>。如果为压库存把 DIO 砍到 30 天，CCC 变 8 天，现金表现漂亮；但若因此停线两次、空运加急一轮，成本属性与可靠性属性同时受伤——<b>这正是实验台要呈现的拉扯。</b></p>
+</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">04</span><h2>互动实验台 · 指标权衡台</h2><span class="hint">拉高服务，库存周转与 CCC 怎么被吃掉</span></div>
+<p class="lead">把服务水平与库存天数拨动，看完美订单、库存周转、CCC 与年化总成本的联动。指标不会"全都变好"，能看清代价才算会用度量。</p>
+<div class="lab">
+<div class="lab-h"><h3>服务水平 × 库存天数 · 五属性拉扯</h3><span class="bd">单位：% / 次 / 天 · 教学模型</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>行业参数</label><div class="seg" id="pfSeg"><button data-a="auto" class="on">整车厂</button><button data-a="consumer">消费电子</button></div></div>
+<div class="grp"><label>交付服务水平 <span id="pfSLV" class="rv">95%</span></label><input id="pfSL" type="range" min="80" max="99" step="1" value="95"></div>
+<div class="grp"><label>库存天数 DIO <span id="pfDIOV" class="rv">45 天</span></label><input id="pfDIO" type="range" min="10" max="90" step="1" value="45"></div>
+<div class="grp"><label>单据准确率 <span id="pfDocV" class="rv">98%</span></label><input id="pfDoc" type="range" min="90" max="100" step="1" value="98"></div>
+<div class="grp"><label>加急 / 缺货弹性</label><div class="seg" id="pfMode"><button data-m="balanced" class="on">均衡</button><button data-m="service">服务优先</button><button data-m="cost">成本优先</button></div></div>
+</div>
+<div class="lab-vis"><svg id="pfSvg" viewBox="0 0 620 340" role="img" aria-label="服务水平、库存天数与完美订单、CCC、总成本的关系曲线"></svg><div class="cap">上：完美订单对服务与单据的敏感性 · 下：服务—库存—成本三角</div></div>
+<div class="lab-out">
+<div class="metric big"><span class="mn">完美订单（RL.1.1 口径）</span><span class="mv" id="pfPerfect">—</span></div>
+<div class="metric"><span class="mn">库存周转（次/年）</span><span class="mv" id="pfTurn">—</span></div>
+<div class="metric hi"><span class="mn">现金周转周期 CCC</span><span class="mv" id="pfCCC">—</span></div>
+<div class="metric"><span class="mn">年化总成本指数</span><span class="mv" id="pfCost">—</span></div>
+<div class="metric"><span class="mn">加急次数（年）</span><span class="mv" id="pfExp">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="pfFind">—</div>
+<div class="src">模型：完美订单 = 服务水平 × 单据准确率 × 完好率（完好率按行业固定 0.995 / 0.99）；周转 = 365 / DIO；CCC = DIO + DSO − DPO（整车 38/60，消费电子 45/52）；持有成本 ∝ DIO，加急成本随缺货概率非线性上升。成本为相对指数，不代表真实金额。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">05</span><h2>跨域接口 · 指标该接到哪些页</h2><span class="hint">从度量回到动作</span></div>
+<div class="duo">
+<div class="panel"><h3>指标落到业务流程才有意义</h3>
+<p><b>采购侧：</b>完美供应商订单 RL.1.2 与来料 PPM 接<a href="/sourcing-supplier/">采购与供应商页</a>的绩效记分卡，避免"自己的交付好看、供应商的交付没人管"。</p>
+<p><b>计划侧：</b>预测偏差与计划达成率接<a href="/demand-planning-inventory/">预测、计划与库存页</a>；库存天数与安全库存接<a href="/mps-mrp/">MPS/MRP 页</a>。</p>
+<p><b>履约与风险侧：</b>订单履行周期 RS.1.1、OTIF 接<a href="/order-reverse/">履约与逆向页</a>；敏捷性与中断恢复接<a href="/risk-resilience/">风险与韧性页</a>。环境与社会属性留给下一批绿色供应链页展开。</p>
+</div>
+<div class="panel"><h3>来源与边界</h3>
+<ul class="srclist">
+<li>SCOR DS 14.0 八属性与 L1 指标：<a href="https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/" target="_blank" rel="noopener noreferrer">ASCM SCOR DS</a>；开放获取介绍（CC BY-NC-ND 4.0）与站内<a href="/scm-resources/">模型资源地图</a>。</li>
+<li>指标公式与层级：<a href="https://www.ciopages.com/articles/supply-chain-kpis-performance-indicators" target="_blank" rel="noopener noreferrer">CIOPages · SCOR metrics, formulas and data sources</a>（v14 属性与 L1 对照）。</li>
+<li>完美订单"全或无"口径与 CCC：SCOR 经典指标定义与通行财报算法；实际对标以企业数据字典为准。</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>本页不写：</b>财务报表编制规则、BI 工具操作、企业 KPI 考核方案设计。指标目标值必须由企业结合战略自定，本页只讲口径与权衡机制。</div>
+</div>
+</div>
+<div class="footnav"><a href="/demand-planning-inventory/">← 预测、计划与库存</a><a href="/scm-framework/">供应链框架 →</a><a href="/scm-resources/">资源地图 →</a></div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var CFG={auto:{dso:38,dpo:60,perfect:0.995},consumer:{dso:45,dpo:52,perfect:0.990}};
+var ind='auto',svc=95,dio=45,doc=98,mode='balanced';
+function money(v){return v.toFixed(0);}
+function calc(){
+ var c=CFG[ind],p=svc/100*doc/100*c.perfect;
+ var turn=365/dio,ccc=dio+c.dso-c.dpo;
+ var miss=Math.max(0,(100-svc)/100);
+ var exp=mode==='service'?12*miss*0.55:mode==='cost'?12*miss*0.95:12*miss*0.75;
+ var hold=dio*(ind==='auto'?1.25:0.85);
+ var expedite=exp*(ind==='auto'?6.5:3.2)*(mode==='service'?1.15:mode==='cost'?0.85:1);
+ var penalty=miss*miss*180;
+ var cost=hold+expedite+penalty;
+ $('pfPerfect').textContent=(p*100).toFixed(1)+'%';
+ $('pfTurn').textContent=turn.toFixed(1)+' 次';
+ $('pfCCC').textContent=ccc+' 天';
+ $('pfCost').textContent=money(cost)+' 点';
+ $('pfExp').textContent=exp.toFixed(1)+' 次';
+ var s='<rect width="620" height="340" fill="#ffffff"/>';
+ s+='<text x="14" y="18" font-size="10.5" fill="#88938a" letter-spacing="1">PERFECT ORDER SENSITIVITY</text>';
+ var xs=[80,85,90,95,99],base=80,w=520;
+ for(var i=0;i<xs.length;i++){
+  var v=xs[i]/100*doc/100*c.perfect*100,x=base+w*i/(xs.length-1),y=118-80*(v-70)/30;
+  if(i>0){var pv=xs[i-1]/100*doc/100*c.perfect*100,px=base+w*(i-1)/(xs.length-1),py=118-80*(pv-70)/30;s+='<path d="M'+px.toFixed(1)+' '+py.toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="#185fa5" stroke-width="2" fill="none"/>';}
+  s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(xs[i]===svc?5:3.5)+'" fill="'+(xs[i]===svc?'#993c1d':'#185fa5')+'"/>';
+  s+='<text x="'+x.toFixed(1)+'" y="140" font-size="10" fill="#647770" text-anchor="middle">'+xs[i]+'%</text>';
+  s+='<text x="'+x.toFixed(1)+'" y="'+(y-10).toFixed(1)+'" font-size="9.5" fill="#183e3b" text-anchor="middle">'+v.toFixed(1)+'</text>';
+ }
+ s+='<text x="14" y="162" font-size="10" fill="#88938a">完美订单=服务水平×单据准确率×完好率；红点为当前服务水平。</text>';
+ s+='<text x="14" y="192" font-size="10.5" fill="#88938a" letter-spacing="1">SERVICE / INVENTORY / COST</text>';
+ var maxH=90*1.25,maxE=0.25*12*6.5*1.15+1.5+180*0.0625,mx=Math.max(maxH+maxE,cost);
+ function bar(y,label,val,color){var bw=480*val/mx;s+='<text x="14" y="'+y+'" font-size="10.5" fill="#647770">'+label+'</text><rect x="110" y="'+(y-11)+'" width="'+bw.toFixed(1)+'" height="14" rx="3" fill="'+color+'"/><text x="'+(118+bw).toFixed(1)+'" y="'+y+'" font-size="10" fill="#183e3b">'+money(val)+'</text>';}
+ bar(220,'持有成本分量',hold,'#185fa5');
+ bar(250,'加急成本分量',expedite,'#993c1d');
+ bar(280,'总指数',cost,'#007d7b');
+ s+='<text x="14" y="322" font-size="10" fill="#88938a">DIO 越小周转越快，但加急与缺货概率上升；CCC 还受应收/应付天数影响。</text>';
+ $('pfSvg').innerHTML=s;
+ var verdict=cost<60?'当前组合成本指数较低，但需回看可靠性是否达到客户要求。':(ccc>60?'CCC 已超过 60 天，资产属性吃紧：库存压住了现金。':'成本的上升主要来自缺货与加急：继续拉服务之前先算边际收益。');
+ $('pfFind').innerHTML='<b>结论：</b>完美订单 '+(p*100).toFixed(1)+'%，库存周转 '+turn.toFixed(1)+' 次/年，CCC '+ccc+' 天。'+verdict+' 五个属性不能同时最优，<b>先定战略取舍，再定 KPI 目标值</b>。';
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){fn(this);});}}
+bind('pfSeg','data-a',function(b){ind=b.getAttribute('data-a');Array.prototype.forEach.call(document.querySelectorAll('#pfSeg button'),function(x){x.classList.toggle('on',x===b);});calc();});
+bind('pfMode','data-m',function(b){mode=b.getAttribute('data-m');Array.prototype.forEach.call(document.querySelectorAll('#pfMode button'),function(x){x.classList.toggle('on',x===b);});calc();});
+function sl(id,vid,fn){$(id).addEventListener('input',function(){var v=+this.value;fn(v);calc();});}
+sl('pfSL','pfSLV',function(v){svc=v;$('pfSLV').textContent=v+'%';});
+sl('pfDIO','pfDIOV',function(v){dio=v;$('pfDIOV').textContent=v+' 天';});
+sl('pfDoc','pfDocV',function(v){doc=v;$('pfDocV').textContent=v+'%';});
+calc();
+})();
+</script>
+</body></html>
