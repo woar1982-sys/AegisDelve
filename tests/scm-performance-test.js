@@ -59,7 +59,7 @@ console.log('== 边界与首页挂载 ==');
 ['/sourcing-supplier/','/demand-planning-inventory/','/mps-mrp/','/order-reverse/','/risk-resilience/','/scm-framework/','/scm-resources/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
 ok(d.querySelectorAll('#iface .srclist li').length===3,'来源清单 3 组');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f=all] i').textContent==='56','全部目录计数 55');
+ok(hd.querySelector('[data-f=all] i').textContent==='57','全部目录计数 55');
 const a=hd.querySelector('a.work[href="/scm-performance/"]');
 ok(!!a&&a.getAttribute('data-w')==='w55','首页存在 w55 绩效卡片入口');
 ok(a&&a.getAttribute('data-cat')==='supply','绩效卡片归属供应链分类');

@@ -60,7 +60,7 @@ console.log('== 分工与首页挂载 ==');
 ['/scm-framework/','/risk-resilience/'].forEach(h=>ok(!!d.querySelector('a[href="'+h+'"]'),'正文含 '+h+' 互链'));
 ok(d.querySelectorAll('#iface .srclist li').length===4,'来源清单 4 组');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f=all] i').textContent==='56','全部目录计数 55');
+ok(hd.querySelector('[data-f=all] i').textContent==='57','全部目录计数 55');
 const a=hd.querySelector('a.work[href="/demand-planning-inventory/"]');
 ok(!!a&&a.getAttribute('data-w')==='w54','首页存在 w54 计划卡片入口');
 ok(a&&a.getAttribute('data-cat')==='supply','计划卡片归属供应链分类');

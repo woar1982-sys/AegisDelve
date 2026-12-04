@@ -75,7 +75,7 @@ ok(d.getElementById('vmFind').textContent.includes('轮胎力圆'),'结论句强
 
 console.log('== 首页新卡片入口 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f="all"] i').textContent==='56','全部目录计数 52');
+ok(hd.querySelector('[data-f="all"] i').textContent==='57','全部目录计数 52');
 ok(hd.querySelector('[data-f="veh"] i').textContent==='07','整车技术 chip 计数 07');
 ok(hd.querySelector('#cat-veh .num').textContent.trim()==='07 ENTRY','整车技术分类带 07 ENTRY');
 const cards=Array.from(hd.getElementById('cat-veh').nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));

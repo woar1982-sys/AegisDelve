@@ -45,7 +45,7 @@ ok(!!card&&card.getAttribute('data-cat')==='fuel','电池卡归入动力系统�
 ok(card&&card.textContent.includes('动力电池 · 从电芯化学到整车安全'),'卡片标题正确');
 ok(hd.querySelector('[data-f=fuel] i').textContent==='09','动力系统 chip 计数 09');
 ok(hd.querySelector('#cat-fuel .num').textContent.trim()==='09 ENTRY','动力系统分类带 09 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent==='56','全部目录计数 52');
+ok(hd.querySelector('[data-f=all] i').textContent==='57','全部目录计数 52');
 
 console.log('== 成本章 ==');
 ok(!!d.querySelector('.hd nav a[href="#cost"]'),'导航含成本章入口');

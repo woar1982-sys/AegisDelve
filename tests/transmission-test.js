@@ -45,7 +45,7 @@ const card=hd.querySelector('.work[data-w=w49]');
 ok(!!card&&card.getAttribute('href')==='/transmission/','首页 w49 卡片指向 /transmission/');
 ok(!!card&&card.getAttribute('data-cat')==='fuel','传动卡归入动力系统分类 fuel');
 ok(card&&card.textContent.includes('传动系统'),'卡片标题正确');
-ok(hd.querySelectorAll('.catalog .work').length===56,'首页实际卡片 55 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelectorAll('.catalog .work').length===57,'首页实际卡片 55 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 
 console.log('\n通过 '+pass+' / 失败 '+fail);
 process.exit(fail?1:0);

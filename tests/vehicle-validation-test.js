@@ -42,8 +42,8 @@ ok(!!card&&card.getAttribute('href')==='/vehicle-validation/','首页 w52 卡片
 ok(!!card&&card.getAttribute('data-cat')==='veh','验证卡归入整车技术分类 veh');
 ok(card&&card.textContent.includes('整车验证与试验'),'卡片标题正确');
 ok(hd.querySelector('[data-f=veh] i').textContent==='07','整车技术 chip 计数 07');
-ok(hd.querySelector('[data-f=all] i').textContent==='56','全部目录计数 52');
-ok(hd.querySelectorAll('.catalog .work').length===56,'首页实际卡片 55 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelector('[data-f=all] i').textContent==='57','全部目录计数 52');
+ok(hd.querySelectorAll('.catalog .work').length===57,'首页实际卡片 55 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 
 console.log('\n通过 '+pass+' / 失败 '+fail);
 process.exit(fail?1:0);

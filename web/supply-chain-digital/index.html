@@ -1,0 +1,269 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>数字供应链与控制塔 · 先治数，后建塔 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/supply-chain-digital/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,input{font:inherit}button{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--blue);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #9fc4e6;background:var(--bluebg);color:var(--blue);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:940px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--bluebg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.hot td{background:#fdf8f5}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}.note.warn{border-color:#e6c9be;background:#fdf8f5}.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}.panel b{color:var(--ink);font-weight:500}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--blue)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.c2,.cards.c3{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--blue);background:var(--bluebg);color:var(--blue);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:15px;font-weight:500;color:var(--ink);text-align:right}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--blue)}.metric.big .mv{font-size:16px;color:var(--teal)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--blue);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+.footnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.footnav a{font-size:12px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:5px 12px}
+@media(max-width:820px){.hero h1{font-size:27px}}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#arch">架构</a><a href="#data">数据底座</a><a href="#loop">闭环</a><a href="#path">建设路径</a><a href="#lab">实验台</a><a href="#iface">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">SUPPLY CHAIN / DIGITAL &amp; CONTROL TOWER</div>
+<h1>数字供应链与控制塔 · <em>先治数，后建塔</em></h1>
+<p class="sub">可视化大屏容易做，难的让屏上的数字能驱动动作。2026 年 4 月实施的团标把控制塔定义为"数据层—能力层—应用层"三层智能中枢，<b>核心不是把数据摆出来，而是把异常变成决策、把决策变成执行、把执行效果再喂回模型。</b></p>
+<p class="sub">本页是速览档，只讲架构骨架、数据标准与建设次序。仿真排产的算法细节留给<a href="/production-planning-research/">生产计划调研页</a>，指标口径见<a href="/scm-performance/">绩效度量页</a>。</p>
+<div class="tags"><span>T/CFLP 0092—2026</span><span>三层架构 · 八大模块</span><span>EPCIS 2.0 / ISO 19987</span><span>数字孪生 = 决策沙盘</span><span>先治数后建塔</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 控制塔不是大屏</h2><span class="hint">Control tower vs BI / Middle platform / ERP</span></div>
+<p class="lead">标准释义里有一组很好用的分工：<b>BI 是眼睛</b>（可视化与历史分析），<b>数据中台是数字底座</b>（汇聚与治理），<b>ERP 是关键数据来源之一</b>（流程记录），<b>数字孪生是决策沙盘</b>（策略推演）。控制塔是具备全域视野与指挥能力的决策系统，不是这几样的别名。</p>
+<div class="cards">
+<div class="card"><h3>BI 看板 <span class="en">Eyes</span></h3><p>把已有数据按维度呈现，回答"发生了什么"。历史分析强，但对跨企业事件链与实时干预弱。</p><div class="k"><b>看懂过去</b>，不负责决策闭环</div></div>
+<div class="card"><h3>数据中台 <span class="en">Foundation</span></h3><p>汇聚与治理多源数据，提供统一口径与可复用服务。没有它，控制塔拿到的每个数字都要重新对账。</p><div class="k"><b>先把数治干净</b></div></div>
+<div class="card"><h3>ERP / MES <span class="en">Source</span></h3><p>记录订单、库存、生产等流程事务，是关键数据来源之一，但通常只覆盖本企业边界内。</p><div class="k"><b>记录流程</b>，跨企业要补事件数据</div></div>
+<div class="card"><h3>控制塔 <span class="en">Decision system</span></h3><p>整合计划到交付的全链数据，做实时监控、异常预警、影响推演与协同决策，并跟踪执行反馈。</p><div class="k"><b>看见 → 判断 → 行动 → 回看</b></div></div>
+</div>
+<div class="note warn"><b>最常见的失败模式：</b>先买大屏再补数据。团标释义把次序写死了——"先治数，后建塔；先筑基，再智能"。数据口径没统一之前，预警越智能，误报越昂贵。</div>
+</section>
+
+<section class="sec" id="arch">
+<div class="sec-h"><span class="no">01</span><h2>三层架构与八大模块 · 团标骨架</h2><span class="hint">T/CFLP 0092—2026 · 2026-04-01 实施</span></div>
+<p class="lead">《企业供应链控制塔建设指南》由中国物流与采购联合会提出并归口，华润股份牵头、40 家单位参与起草，2026-03-24 发布、2026-04-01 实施。标准明确五大建设原则：<b>战略协同、统一管理、场景牵引、数据驱动、安全可控</b>；技术上是数据层—能力层—应用层三层。</p>
+<div class="flow"><svg viewBox="0 0 1080 350" role="img" aria-label="供应链控制塔三层架构：数据层汇聚 ERP MES IoT EPCIS 数据，能力层含智能分析预测决策等八大模块，应用层落地计划采购生产物流场景"><rect width="1080" height="350" fill="#ffffff"/>
+<text x="16" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">T/CFLP 0092—2026 · DATA / CAPABILITY / APPLICATION</text>
+<rect x="16" y="36" width="1048" height="82" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>
+<text x="32" y="60" font-size="13" fill="#042c53" font-weight="500">应用层 · 场景牵引</text>
+<g font-size="11" fill="#185fa5"><text x="32" y="88">计划协同</text><text x="176" y="88">采购保供</text><text x="320" y="88">生产排程</text><text x="464" y="88">库存优化</text><text x="608" y="88">物流跟踪</text><text x="752" y="88">履约承诺</text><text x="896" y="88">风险预警</text></g>
+<text x="32" y="108" font-size="10" fill="#647770">每个场景都要回答：谁在用、做什么决定、决定传给谁</text>
+<rect x="16" y="128" width="1048" height="112" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>
+<text x="32" y="152" font-size="13" fill="#044c45" font-weight="500">能力层 · 八大模块</text>
+<g font-size="11" fill="#007d7b"><text x="32" y="180">智能分析</text><text x="176" y="180">智能预测</text><text x="320" y="180">智能决策</text><text x="464" y="180">智能控制</text><text x="608" y="180">智能监管</text><text x="752" y="180">知识管理</text><text x="896" y="180">智能自主</text><text x="1000" y="180">人机交互</text></g>
+<text x="32" y="214" font-size="10" fill="#647770">从"看见异常"到"给出备选方案"，再到"人确认后下发执行"</text>
+<rect x="16" y="250" width="1048" height="82" rx="10" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1.2"/>
+<text x="32" y="274" font-size="13" fill="#3d3c38" font-weight="500">数据层 · 汇聚与治理</text>
+<g font-size="11" fill="#5f5e5a"><text x="32" y="302">ERP / MES</text><text x="176" y="302">IoT / RFID</text><text x="320" y="302">EPCIS 事件</text><text x="464" y="302">物流轨迹</text><text x="608" y="302">外部行情</text><text x="752" y="302">主数据 / CBV</text><text x="896" y="302">外部供应商数据</text></g>
+<text x="32" y="322" font-size="10" fill="#88938a">统一标识与时间基准是可信可视的前提</text>
+</svg><div class="cap">三层架构与模块分工（按团标公开释义整理，非标准原文逐字引用）</div></div>
+<div class="panel"><h3>三种核心能力，三层之上的主线</h3>
+<p><b>全域整合：</b>打通多源数据形成供应链全景，解决"每个部门都对、拼起来对不上"。</p>
+<p><b>智能推演：</b>用规则、算法与仿真识别原因、预判影响、形成备选方案——这是数字孪生作为"沙盘"的位置。</p>
+<p><b>闭环决策：</b>把洞察转成行动、下发执行并跟踪反馈。<b>没有回写与复盘，前两层只是昂贵的报表。</b></p></div>
+</section>
+
+<section class="sec" id="data">
+<div class="sec-h"><span class="no">02</span><h2>数据底座 · EPCIS 事件与共同词汇</h2><span class="hint">GS1 EPCIS 2.0 · ISO/IEC 19987:2024</span></div>
+<p class="lead">企业内部靠 ERP/MES 记录流程，跨企业的实际流转则需要事件级通用语言。GS1 的 EPCIS 定义"什么对象、何时、何地、为何、如何"五维事件，2.0 版（ISO/IEC 19987:2024）增加 JSON/JSON-LD、REST 接口与传感器数据；CBV（核心业务词汇，ISO/IEC 19988）统一 bizStep、disposition 等取值。</p>
+<div class="flow"><svg viewBox="0 0 1080 240" role="img" aria-label="EPCIS 五类事件：对象观测、聚合拆分、交易关联、转换、关联关系，配 CBV 共同词汇"><rect width="1080" height="240" fill="#ffffff"/>
+<text x="16" y="20" font-size="10.5" fill="#88938a" letter-spacing="1">EPCIS EVENTS · WHAT / WHEN / WHERE / WHY / HOW</text>
+<g font-size="11.5" fill="#183e3b"><text x="24" y="60">ObjectEvent</text><text x="232" y="60">AggregationEvent</text><text x="440" y="60">TransactionEvent</text><text x="648" y="60">TransformationEvent</text><text x="856" y="60">AssociationEvent</text></g>
+<g font-size="10.5" fill="#647770"><text x="24" y="84">对象观测：发运 / 收货</text><text x="232" y="84">装箱 / 拆盘</text><text x="440" y="84">事件关联订单 / 发货通知</text><text x="648" y="84">原料→成品的转换</text><text x="856" y="84">容器与传感器的固定关联</text></g>
+<g><rect x="24" y="104" width="200" height="52" rx="7" fill="#e6f1fb" stroke="#185fa5"/><rect x="232" y="104" width="200" height="52" rx="7" fill="#e6f1fb" stroke="#185fa5"/><rect x="440" y="104" width="200" height="52" rx="7" fill="#e6f1fb" stroke="#185fa5"/><rect x="648" y="104" width="200" height="52" rx="7" fill="#e6f1fb" stroke="#185fa5"/><rect x="856" y="104" width="200" height="52" rx="7" fill="#e6f1fb" stroke="#185fa5"/></g>
+<g font-size="10" fill="#185fa5" text-anchor="middle"><text x="124" y="126">shipping / receiving</text><text x="332" y="126">packing / unpacking</text><text x="540" y="126">desadv / order</text><text x="748" y="126">input → output</text><text x="956" y="126">sensor link</text></g>
+<rect x="24" y="180" width="1032" height="40" rx="8" fill="#e1f5ee" stroke="#007d7b"/>
+<text x="40" y="205" font-size="11" fill="#044c45">CBV 共同词汇 = 让"在途 / 已收 / 召回 / 过期"在每个系统里是同一个意思；扩展字段须声明版本，否则跨系统无法自动解释</text>
+</svg><div class="cap">五类事件与 CBV 的关系（示意，不对应真实企业流程）</div></div>
+<div class="note"><b>与 EDI 的分工：</b>EDI/DESADV 说"应该到什么"，EPCIS 事件证明"实际发生了什么"。两者互补：成熟架构让 EPCIS 事件引用 EDI 交易，二者的差异正好驱动异常预警。这条与<a href="/order-reverse/">履约与逆向页</a>的 ATP/CTP 承诺口径相接。</div>
+</section>
+
+<section class="sec" id="loop">
+<div class="sec-h"><span class="no">03</span><h2>从可视到可控 · 异常闭环怎么走</h2><span class="hint">See → Understand → Decide → Act → Learn</span></div>
+<p class="lead">多级供应商可视之所以难，不是技术不够，而是"谁看到、谁有权动、动了谁买单"没定清楚。一个可用的闭环至少要有五步，每一步都留下记录供复盘。</p>
+<div class="scroll-x"><table class="rt"><thead><tr><th>环节</th><th>系统要回答</th><th>产物 / 证据</th><th>接站内哪页</th></tr></thead><tbody>
+<tr><td>看见 See</td><td>哪个订单/物料/批次偏离了计划？偏离多少？</td><td>带时间戳的事件流与基线对比</td><td><a href="/order-reverse/">履约与逆向</a>的承诺口径</td></tr>
+<tr><td>理解 Understand</td><td>是需求变了、供应断了，还是数据本身错了？</td><td>根因分类与影响范围推演</td><td><a href="/risk-resilience/">风险与韧性</a>六类风险源</td></tr>
+<tr class="hot"><td>决策 Decide</td><td>加急、改期、换源，哪个代价最小？</td><td>备选方案 + 成本/交期权衡</td><td><a href="/sourcing-supplier/">采购与供应商</a> TCO</td></tr>
+<tr><td>执行 Act</td><td>决定下给谁？系统能不能回写到执行端？</td><td>工单/采购单变更记录与责任人</td><td><a href="/mps-mrp/">MPS/MRP</a> 与生产页</td></tr>
+<tr><td>回看 Learn</td><td>预警准不准？措施有没有用？</td><td>命中率与偏差复盘，喂回模型</td><td><a href="/scm-performance/">绩效度量</a>指标权衡</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>AI 排产的位置：</b>它解决的是"给定约束下找更优解"，不解决"约束是不是真的"。产能、换型时间、物料齐套这些基础数据不准，算法只会更快地产出错误排程。这也是 w39 仿真调研页强调"先把现状跑实"的原因。</div>
+</section>
+
+<section class="sec" id="path">
+<div class="sec-h"><span class="no">04</span><h2>建设路径 · 场景牵引，小步快跑</h2><span class="hint">四维评估 + 五步闭环</span></div>
+<p class="lead">团标释义给的实施顺序很务实：用<b>业务价值、实施难度、见效速度、可复制性</b>四维给场景排序，再按"首期场景选择 → 方案设计 → 迭代实施 → 试点应用 → 优化推广"五步推进。不要一上来做全链路。</p>
+<div class="cards c2">
+<div class="card"><h3>适合做首期的场景</h3><p>边界清楚、数据现成、动作能下发的小闭环：关键物料齐套预警、在途异常跟催、订单承诺偏差跟踪。见效快、可复制，能攒出下一期的信任。</p><div class="k"><b>先证明一次闭环</b>，再谈全域</div></div>
+<div class="card"><h3>基础条件清单</h3><p>稳定的团队、数字化支撑体系、数据要素体系、主数据与标识规范、安全与权限边界。缺这些就上 AI，等于在没有地基的地方盖楼。</p><div class="k"><b>先治数，后建塔</b></div></div>
+</div>
+<div class="fml">场景优先级 ≈ 业务价值 × 见效速度 ÷（实施难度 × 数据缺口）<br><b>本页实验台简化式：</b>收益指数 = 可视覆盖 × 事件及时率 × 可行动比例 × 单次异常损失 − 建设维护成本</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">05</span><h2>实验台 · 可视覆盖与预警收益</h2><span class="hint">覆盖率 / 及时率 / 行动率</span></div>
+<p class="lead">"全链可视"听起来很美，但覆盖到 60% 和 95% 的边际收益完全不同。拨动四个参数，看为什么很多项目卡在"看得到但动不了"那一步。</p>
+<div class="lab">
+<div class="lab-h"><h3>可视 coverage 与预警收益权衡</h3><span class="bd">简化模型 · 用于理解机制，非投资收益测算</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>可视覆盖率 <span class="rv" id="dcCovV">60%</span></label><input type="range" id="dcCov" min="10" max="100" value="60"></div>
+<div class="grp"><label>事件及时率 <span class="rv" id="dcTimV">70%</span></label><input type="range" id="dcTim" min="10" max="100" value="70"></div>
+<div class="grp"><label>可行动比例 <span class="rv" id="dcActV">40%</span></label><input type="range" id="dcAct" min="5" max="100" value="40"></div>
+<div class="grp"><label>单次可避免损失 <span class="rv" id="dcLossV">¥20 万</span></label><input type="range" id="dcLoss" min="2" max="100" value="20"></div>
+<div class="grp"><label>年异常次数 <span class="rv" id="dcNV">240 次</span></label><input type="range" id="dcN" min="20" max="800" step="10" value="240"></div>
+<div class="grp"><label>建设与维护成本</label><div class="seg" id="dcScale"><button class="on" data-s="small">小场景</button><button data-s="mid">中等</button><button data-s="full">全链路</button></div></div>
+</div>
+<div class="lab-vis"><div id="dcSvg"></div><div class="cap">上图：覆盖→及时→可行动的漏斗衰减；下图：三档建设成本对比</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">有效预警次数</span><span class="mv" id="dcAlerts">—</span></div>
+<div class="metric hi"><span class="mn">年避免损失</span><span class="mv" id="dcBenefit">—</span></div>
+<div class="metric"><span class="mn">建设+维护成本</span><span class="mv" id="dcCost">—</span></div>
+<div class="metric big"><span class="mn">净收益</span><span class="mv" id="dcNet">—</span></div>
+<div class="lab-find" id="dcFind">—</div>
+</div>
+</div>
+<div class="src">模型假设每次有效预警都可避免一次完整损失，忽略重复预警、误报与执行折损；成本为示意量级，仅用于呈现"覆盖不等于收益"的传导关系。</div>
+</div>
+</section>
+
+<section class="sec" id="iface">
+<div class="sec-h"><span class="no">06</span><h2>边界与互链</h2><span class="hint">Scope of this page</span></div>
+<div class="panel"><h3>本页与站内其他页怎么接</h3>
+<p><b>指标线：</b><a href="/scm-performance/">绩效度量页</a>定义"好"是什么样，本页讲怎么把度量变成可行动的预警与闭环；预警命中率本身也应作为一项指标纳入那张指标树。</p>
+<p><b>流程线：</b>计划侧接<a href="/mps-mrp/">MPS/MRP</a>，采购侧接<a href="/sourcing-supplier/">采购与供应商</a>，履约与事件数据接<a href="/order-reverse/">履约与逆向</a>，异常分类接<a href="/risk-resilience/">风险与韧性</a>。</p>
+<p><b>约束线：</b><a href="/green-supply-chain/">绿色供应链页</a>的碳数据与电池护照数据，是控制塔要接的外部合规数据；两类数据的采集口径必须在数据层统一，否则同一物料会有两套"真实"。</p>
+<p><b>仿真线：</b>排产算法与数字孪生的建模细节在<a href="/production-planning-research/">生产计划调研页</a>，本页只定位它在控制塔里的角色——决策沙盘。</p></div>
+<div class="panel"><h3>来源与边界</h3>
+<ul class="srclist">
+<li>控制塔团标 T/CFLP 0092—2026（2026-03-24 发布、2026-04-01 实施）、五大原则、三层架构、八大模块与实施顺序：中物联发布消息见 <a href="https://m.cqn.com.cn/zgzlb/content/2026-04/27/content_9154296.htm" target="_blank" rel="noopener noreferrer">中国质量新闻网</a>，释义读本要点见 <a href="https://cgw.chinawuliu.com.cn/gzdt/202608/05/667987.shtml" target="_blank" rel="noopener noreferrer">中物联采购委</a>。</li>
+<li>EPCIS 2.0 / ISO/IEC 19987:2024 与 CBV / ISO/IEC 19988：<a href="https://www.ediverse.io/en/standards/epcis" target="_blank" rel="noopener noreferrer">EPCIS 事件类型与标准说明</a>；版本与扩展约定见 <a href="https://glopedia.cn/400487" target="_blank" rel="noopener noreferrer">GS1 标准条目</a>。</li>
+<li>站内口径见 <a href="/scm-framework/">供应链框架页</a>（EPCIS 与 SCOR DS 性质区别）与 <a href="/scm-resources/">资源地图</a>。</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>本页不写：</b>具体软件选型、数据middleware 配置、算法实现细节、企业数字化项目立项材料。团标为团体标准而非国家/国际标准，引用时须写明编号与性质。</div>
+</div>
+</div>
+<div class="footnav"><a href="/green-supply-chain/">← 绿色供应链与 CBAM</a><a href="/scm-performance/">绩效度量 →</a><a href="/scm-framework/">供应链框架 →</a></div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var COST={small:80,mid:260,full:720};
+var cov=60,tim=70,act=40,loss=20,n=240,scale='small';
+function money(v){return v>=10000?(v/10000).toFixed(1)+' 万':Math.round(v).toString();}
+function calc(){
+ var c=cov/100,t=tim/100,a=act/100;
+ var alerts=n*c*t*a;
+ var benefit=alerts*loss*10000;
+ var cost=COST[scale]*10000;
+ var net=benefit-cost;
+ $('dcAlerts').textContent=alerts.toFixed(1)+' 次';
+ $('dcBenefit').textContent='¥'+money(benefit);
+ $('dcCost').textContent='¥'+money(cost);
+ $('dcNet').textContent=(net>=0?'¥':'-¥')+money(Math.abs(net));
+ var s='<svg viewBox="0 0 620 350" role="img" aria-label="可视覆盖漏斗与三档建设成本对比"><rect width="620" height="350" fill="#ffffff"/>';
+ s+='<text x="14" y="18" font-size="10.5" fill="#88938a" letter-spacing="1">VISIBILITY FUNNEL</text>';
+ var vals=[n,n*c,n*c*t,n*c*t*a],labels=[ '异常事件','覆盖到','及时捕获','可行动'];
+ var mx=Math.max(1,n);
+ for(var i=0;i<4;i++){
+  var w=420*vals[i]/mx,x=90+(420-w)/2,y=46+i*44;
+  s+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="26" rx="4" fill="'+(i===3?'#007d7b':'#185fa5')+'" opacity="'+(1-i*0.14).toFixed(2)+'"/>';
+  s+='<text x="16" y="'+(y+17)+'" font-size="10.5" fill="#647770">'+labels[i]+'</text>';
+  s+='<text x="530" y="'+(y+17)+'" font-size="10.5" fill="#183e3b">'+vals[i].toFixed(0)+'</text>';
+  if(i>0){var prev=420*vals[i-1]/mx,px=90+(420-prev)/2;
+   s+='<text x="'+(px-4).toFixed(1)+'" y="'+(y-4)+'" font-size="9" fill="#993c1d">−'+((1-vals[i]/Math.max(1,vals[i-1]))*100).toFixed(0)+'%</text>';}
+ }
+ s+='<text x="14" y="230" font-size="10.5" fill="#88938a" letter-spacing="1">COST BY SCALE (万元)</text>';
+ var scales=['small','mid','full'],names=['小场景','中等','全链路'],mxc=Math.max(COST.full,1);
+ for(var j=0;j<3;j++){
+  var bx=90+j*160,bh=70*COST[scales[j]]/mxc;
+  s+='<rect x="'+bx+'" y="'+(300-bh)+'" width="72" height="'+bh.toFixed(1)+'" rx="4" fill="'+(scale===scales[j]?'#007d7b':'#9aaba2')+'"/>';
+  s+='<text x="'+(bx+36)+'" y="'+(294-bh)+'" font-size="10" fill="#183e3b" text-anchor="middle">'+COST[scales[j]]+'</text>';
+  s+='<text x="'+(bx+36)+'" y="318" font-size="10.5" fill="#647770" text-anchor="middle">'+names[j]+'</text>';
+ }
+ s+='<text x="14" y="342" font-size="10" fill="#88938a">绿色柱=当前选型；覆盖再高，若事件不及时或无法行动，收益仍被层层吃掉。</text>';
+ s+='</svg>';
+ $('dcSvg').innerHTML=s;
+ var msg=act<30?'瓶颈在"可行动比例"：看得到却下不了动作，先补权限与执行回写。':(tim<60?'瓶颈在事件及时率：先把采集频率与接口打通，再谈全域覆盖。':(net<0?'当前投入尚未回本：优先缩小首期场景，把闭环跑通再扩。':'闭环基本成立：继续复盘预警命中率，别只扩覆盖率。'));
+ $('dcFind').innerHTML='<b>结论：</b>年 '+n+' 次异常经三层衰减后形成 '+alerts.toFixed(1)+' 次有效预警，避免损失 ¥'+money(benefit)+'，净收益 '+(net>=0?'+':'−')+'¥'+money(Math.abs(net))+'。'+msg;
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){fn(this);});}}
+bind('dcScale','data-s',function(b){scale=b.getAttribute('data-s');Array.prototype.forEach.call(document.querySelectorAll('#dcScale button'),function(x){x.classList.toggle('on',x===b);});calc();});
+function sl(id,vid,fn){$(id).addEventListener('input',function(){var v=+this.value;fn(v);calc();});}
+sl('dcCov','dcCovV',function(v){cov=v;$('dcCovV').textContent=v+'%';});
+sl('dcTim','dcTimV',function(v){tim=v;$('dcTimV').textContent=v+'%';});
+sl('dcAct','dcActV',function(v){act=v;$('dcActV').textContent=v+'%';});
+sl('dcLoss','dcLossV',function(v){loss=v;$('dcLossV').textContent='¥'+v+' 万';});
+sl('dcN','dcNV',function(v){n=v;$('dcNV').textContent=v+' 次';});
+calc();
+})();
+</script>
+</body></html>
