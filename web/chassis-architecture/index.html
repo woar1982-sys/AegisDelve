@@ -188,7 +188,7 @@ table.rt tr.trend td b{color:var(--teal)}
 <p>方向盘与车轮之间没有转向柱，转角传感器信号经 ECU 驱动轮端转向电机。冗余靠"双重供电、双重通信、双重硬件、双重软件"——ET9 采用双电源 + 千兆以太环网实现关键信息安全传输。</p>
 <div class="k"><b>代表方案：</b>蔚来 ET9（2024-11 首款获准量产、2025-05 通过 E-Mark）、采埃孚供货；2026 年理想 L9、智己 / 小鹏相继量产。成本仍比 EPS 高约 30%，外资黑盒 7000–9000 元。</div></div>
 <div class="card"><span class="no">03</span><h3>线控悬架<span class="en">SUSPENSION</span></h3>
-<p>空气弹簧调刚度与车身高度、CDC 连续可变阻尼调阻尼，主动悬架则用电机 / 电液执行器直接输出力。三者是 X-Y-Z 里 Z 向（垂向）控制的主要 executing 机构。</p>
+<p>空气弹簧调刚度与车身高度、CDC 连续可变阻尼调阻尼，主动悬架则用电机 / 电液执行器直接输出力。三者是 X-Y-Z 里 Z 向（垂向）控制的主要执行机构。</p>
 <div class="k"><b>代表方案：</b>空气悬架渗透率从 2022 年 1.4% 升至 2025 年 5.6%，三年 CAGR 66%，已下探至 20 万级；蔚来电液集成式全主动悬架每秒 1000 次调节，双腔空悬精度 ±5 mm。</div></div>
 <div class="card"><span class="no">04</span><h3>底盘域控<span class="en">CDCU / VMC</span></h3>
 <p>行业比喻为"小脑与脊髓"：上层运动决策大脑（轨迹规划、避障）→ 中层运动协调小脑（VMC/CDCU，负责 Fx/Fy/Mz 分配与执行器仲裁）→ 下层脊髓反射层（BbW/SbW 执行器 ECU 做毫秒级闭环）。</p>
@@ -258,7 +258,7 @@ table.rt tr.trend td b{color:var(--teal)}
 </section>
 
 <section class="sec" id="iface">
-<div class="sec-h"><span class="no">05</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么 / 数据出处</span></div>
+<div class="sec-h"><span class="no">05</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
 <div class="duo">
 <div class="panel"><h3>智驾与底盘之间：两条指令，一条边界</h3>
 <p><b>向下（智驾→底盘）：</b>下发规划轨迹与运动请求（目标加速度、目标横摆角速度、期望姿态），经 VMC 仲裁后分配给各执行器。链路要求低延迟与确定性——CAN 时代 10–100 ms 不够用，以太网 TSN 把延迟压到 10 ms 以内。</p>

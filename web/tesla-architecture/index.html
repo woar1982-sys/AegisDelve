@@ -228,7 +228,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <div class="term sw"><div class="abbr">NACS</div><div class="full">North American Charging Standard · 北美充电标准</div><div class="desc">2021 超充网络向非特斯拉车辆开放，2022 公开接口标准，福特/通用/Rivian 相继采用，2024-09 被 SAE 标准化为 J3400——自建补能网络反过来成了行业标准制定权。</div><div class="meta">SAE J3400 · 2024-09</div></div>
       <div class="term sw"><div class="abbr">Optimus</div><div class="full">人形机器人 · 与 FSD 共享视觉与芯片栈</div><div class="desc">S/X 停产后 Fremont 产线转产 Optimus，AI5 算力优先供给——特斯拉正在把「造车机器」复制到第二条产品线上，Master Plan 的方法论第一次离开汽车。</div><div class="meta">量产筹备中</div></div>
     </div>
-    <div class="note"><b>口径纪律：</b>特斯拉官网与投资者日材料中不存在「Tesla XX 平台」这类官方命名；本页提到的 Model 3/Y 底盘、Cybertruck 架构均为按本站标尺（ISO 42010：硬件共性与接口关系 + 软件生态=架构；仅硬件共用=平台）的第三方判定。All-in-one 词源：Giga 工厂来自「Gigafactory 1」（2014 内华达，电池产能以 GWh 计得名）。</div>
   </section>
 
   <section class="sec" id="reality">
@@ -317,7 +316,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <div class="ax-row"><b>落地</b><span>Cybercab 首个量产（2026-02 得州）；Model 3/Y/Cybertruck 尚未完整采用——新工艺只配新产品，老产品不动刀。</span></div>
       </div>
     </div>
-    <div class="note"><b>口径：</b>70→1、171→2、焊点 -1600+、-300 台机器人、占地 -30%/-40% 为特斯拉官方与媒体通行口径；「节拍 80–90 秒/件」指单件压铸周期。压铸的账并非全正面：整体更换式维修推高保费（见 02 反面教训）。</div>
   </section>
 
   <section class="sec" id="lab">
@@ -371,7 +369,6 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
     <div class="sec-h"><span class="no">08</span><h2>电子电气 · 从 44 个 ECU 到 CCM 与 Etherloop</h2><span class="hint">真架构章节：线束长度是硬证据</span></div>
     <p class="lead">判定「真架构」最诚实的硬证据是线束：Model S 约 3 km → Model 3 约 1.5 km → Cybertruck 约 1 km。<span class="hl">线束缩短不是省钱，是控制方式变了</span>——从 ECU 各管一摊，到一个中央大脑加区域控制器，再到环网冗余。</p>
     <div class="statwrap" id="eeView"></div>
-    <div class="note"><b>口径：</b>44 ECU 为 2012 年 Model S 公开拆解通行口径；线束长度为特斯拉官方与媒体通行口径（马斯克曾放话「100 米线束」目标，未在量产车兑现）。48V 让线径减半、Etherloop 让控制器互为冗余——Cybertruck 是 48V 大规模量产首例，福特随后跟进。</div>
   </section>
 
   <section class="sec" id="fsd">
@@ -439,8 +436,9 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
         <tr><td>电子电气</td><td>约 44 个 ECU 分布式；线束约 3 km</td><td>CCM 中央计算 + 左/右车身控制器；线束 1.5 km</td><td>Etherloop 环形以太网 + 区域化；线束约 1 km；无方向盘无踏板</td></tr>
         <tr><td>智能驾驶</td><td>HW1（Mobileye）→ HW2/HW2.5；Autopilot 起步</td><td>HW3 自研 FSD 芯片 → AI4 720 TOPS；纯视觉路线定型</td><td>FSD v15 + UVE 三端共用；Robotaxi 1507 辆运营、NHTSA 审查中</td></tr>
       </tbody>
-    </table></div>
-    <div class="note"><b>口径：</b>与总览页五大系统表同源，纵向补充官方口径；完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div>
+    </table>
+<div class="note" style="margin-top:8px"><div class="note"><b>口径：</b>与总览页五大系统表同源，纵向补充官方口径；完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div><b>对照：</b>完整六家横向对比见<a href="/auto-architecture-overview/#compare">总览页五大系统</a>。</div>
+</div>
   </section>
 
   <section class="sec" id="products">
@@ -576,7 +574,13 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
       <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见视频区引用声明。</p>
       <p><b>规划口径：</b>unboxed 节拍、Robotaxi 扩张、AI5 量产节奏、FSD 入华路径均为规划或报道口径，不与已量产内容混写；如与官方最新发布冲突，以官方为准。</p>
     </div>
-  </details>
+  
+<div class="note" style="margin-top:12px"><b>正文口径注记（原散落各节）：</b></div>
+<div class="note"><b>口径纪律：</b>特斯拉官网与投资者日材料中不存在「Tesla XX 平台」这类官方命名；本页提到的 Model 3/Y 底盘、Cybertruck 架构均为按本站标尺（ISO 42010：硬件共性与接口关系 + 软件生态=架构；仅硬件共用=平台）的第三方判定。All-in-one 词源：Giga 工厂来自「Gigafactory 1」（2014 内华达，电池产能以 GWh 计得名）。</div>
+<div class="note"><b>口径：</b>70→1、171→2、焊点 -1600+、-300 台机器人、占地 -30%/-40% 为特斯拉官方与媒体通行口径；「节拍 80–90 秒/件」指单件压铸周期。压铸的账并非全正面：整体更换式维修推高保费（见 02 反面教训）。</div>
+<div class="note"><b>口径：</b>44 ECU 为 2012 年 Model S 公开拆解通行口径；线束长度为特斯拉官方与媒体通行口径（马斯克曾放话「100 米线束」目标，未在量产车兑现）。48V 让线径减半、Etherloop 让控制器互为冗余——Cybertruck 是 48V 大规模量产首例，福特随后跟进。</div>
+
+</details>
 </main>
 
 <footer>特斯拉汽车架构平台 · 反平台与制造革命 · v1.1 · 2026　·　<a href="/">← 作品目录</a>　·　<a href="/auto-architecture-overview/">← 六家车企总览</a>　·　<a href="/byd-architecture/">比亚迪页 →</a>　·　<a href="/mercedes-architecture/">奔驰页 →</a></footer>

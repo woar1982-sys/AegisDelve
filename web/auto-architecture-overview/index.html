@@ -175,20 +175,19 @@ details.srcfold .panel{margin-top:12px}
 
   <section class="sec" id="concepts">
     <div class="sec-h"><span class="no">00</span><h2>核心概念 · 平台、架构与硬点</h2><span class="hint">先讲清三个词，后面所有对比才有共同语言</span></div>
-    <p class="lead">行业里"平台"和"架构"经常被混着用，但工程师口中的含义并不一样：<b>平台解决"哪些东西共用"，架构解决"共用到哪一层、按什么规则变化"</b>。而两者落地的抓手，是一组叫<b>硬点</b>的基准。下面先把这三个概念钉死，再看百年主线和六家分叉。</p>
+    <div class="note"><b>一处关键理解：</b>正因为硬点是跨车型共用的关系集合，平台/架构才要先把少量关系"锁死"——这是全页对比的起点。</div>
+<p class="lead">行业里"平台"和"架构"经常被混着用，但工程师口中的含义并不一样：<b>平台解决"哪些东西共用"，架构解决"共用到哪一层、按什么规则变化"</b>。而两者落地的抓手，是一组叫<b>硬点</b>的基准。下面先把这三个概念钉死，再看百年主线和六家分叉。</p>
 
     <div class="cdefs">
       <div class="cbox">
         <h3>平台 <span class="en">PLATFORM</span></h3>
         <blockquote>"汽车平台是由汽车制造厂商设计的、几个车型共用的产品平台……出自同一平台的不同车辆具有相同的结构要素，例如车门立柱、翼子板、车顶轮廓等。同一平台的车型轴距一般相同，部分配件通用。"</blockquote>
         <p>通俗说，平台是一套<b>可复用的基础结构 + 零部件清单 + 生产工艺</b>。它最初指共享的车身与底盘结构，后来扩展到动力总成布置和电气系统。行业常以"共享零部件比例"衡量平台化程度——大众 MQB 上不同品牌车型约共享 <b>60%</b> 整车零部件。</p>
-        <p class="src">定义出自 <a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">百度百科·汽车生产平台</a>（科普中国词条）；60% 通用率见<a href="https://baike.pcauto.com.cn/898529/1762712.html" target="_blank" rel="noopener noreferrer">太平洋汽车网·MQB</a>。视频第 1 条约 02:00 处用皮耶希（Ferdinand Piëch）的"平台化生产"讲同一件事。</p>
       </div>
       <div class="cbox arch">
         <h3>架构 <span class="en">ARCHITECTURE / BAUKASTEN</span></h3>
         <blockquote>"平台化的概念侧重于物理上的共用零件，而架构化的概念侧重于设计过程上的同方法和制造过程中的模块化；工具箱策略则是指不论车辆尺寸和性能，各种车型都可以通过已有整车开发工具箱内的模块集成拼装组成。"</blockquote>
         <p>架构比平台高一层：它不只规定<b>共用什么零件</b>，还规定<b>哪些关系固定、哪些参数可变、接口怎么定义、软件怎么组织</b>。大众把这套规则直接叫 <b>Baukasten（模块化工具箱）</b>——官方语境里平台就是"标准化的整车架构"；今天再往前一步，还要把电子电气架构和软件平台一并纳入。</p>
-        <p class="src">引文出自 <a href="https://www.eet-china.com/mp/a401826.html" target="_blank" rel="noopener noreferrer">电子工程专辑·软件定义汽车下的整车开发</a>；Baukasten 口径见 <a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>。视频第 1 条约 09:20 的"中央域控式"画面，就是架构从硬件延伸到电子电气的直观例子。</p>
       </div>
     </div>
 
@@ -244,7 +243,6 @@ details.srcfold .panel{margin-top:12px}
       <h3>硬点 <span class="en">HARD POINT</span></h3>
       <blockquote>"设计硬点是总布置设计过程中，为保证零部件之间的协调和装配，及造型风格要求所确定的控制点（或坐标）、控制线、控制面及控制结构的总称……开始粗定的硬点随着开发逐步深化，变得更加'硬'起来，越接近设计终结硬点越'硬'，不要轻易改动。设计硬点是所有设计的灵魂。"</blockquote>
       <p>权威分类把硬点分为四类：<b>安装装配硬点</b>（ASH，尺寸与型式）、<b>运动硬点</b>（MTH）、<b>轮廓硬点</b>、<b>性能硬点</b>。整车层级包括外廓尺寸（总长/轴距）、驾驶区控制（踏板点/方向盘定位）与乘员空间（H 点/头部空间）；底盘层级下沉到悬架摆臂与副车架连接点、衬套轴线中点、转向拉杆球头中心等力的作用中心。工程上，硬点是整车开发中<b>最早锁定、最难回改</b>的参数之一——后期 K&amp;C 调校和操稳标定，都只能在硬点划定的边界内进行。</p>
-      <p class="src">定义与分类出自 <a href="https://baike.baidu.com/item/%E8%AE%BE%E8%AE%A1%E7%A1%AC%E7%82%B9/126635" target="_blank" rel="noopener noreferrer">百度百科·设计硬点（科普中国科学百科词条）</a>；硬点冻结与 K&amp;C 工程流程见 <a href="http://mp.weixin.qq.com/s?__biz=MzUxMDA2MTgwOA==&mid=2247486830&idx=1&sn=d260503567d42c5833d0336f10a3c68e" target="_blank" rel="noopener noreferrer">整车硬点设计逻辑</a>。这正好解释了为什么平台/架构要先把少量关系"锁死"——它们就是跨车型共用的硬点集合。</p>
     </div>
 
     <div class="clayers">
@@ -386,7 +384,6 @@ details.srcfold .panel{margin-top:12px}
       <div class="epoch"><div class="yr">2019—2024</div><h4>电动专属平台</h4><p>MEB、SEA、e平台3.0 等为三电重新布置下车体，电池成为结构件；价值分配从发动机转向三电，中国车企借此换道。</p></div>
       <div class="epoch"><div class="yr">2021—</div><h4>软件定义汽车</h4><p>大众 SSP 计划用一个平台覆盖 A0~D 级、400V 前驱到 800V 后驱，并把电子电气收敛到中央计算 + 区域控制；竞争焦点从硬件转到软件与 OTA。</p></div>
     </div>
-    <div class="note"><b>口径说明：</b>A00/A0/A/B/C/D 分级是大众推行平台战略时的<em>企业内部参考标准</em>，不是法规或国际标准；后来行业广泛使用，中文语境里也常听到"A 级到 E 级"的说法，但大众原始体系到 D 级为止，E 级是按尺寸继续上推的延伸叫法，边界各家口径略有差异。平台演变时间与规模数据取自大众集团官方发布（见下方口径与来源）。</div>
   </section>
 
   <section class="sec" id="groups">
@@ -559,7 +556,6 @@ details.srcfold .panel{margin-top:12px}
       </table></div>
     </div>
 
-    <div class="note">表中「工况效率」「转速」「线控渗透率」等带数字口径，均来自厂家公开发布或中汽研 / 中国汽研 / 第三方机构的公开资料；未公开确认的参数一律留空或写「未公开」。对比结论含分析判断，不代表厂家官方互评。</div>
   </section>
 
   <section class="sec" id="route">
@@ -591,7 +587,14 @@ details.srcfold .panel{margin-top:12px}
       <p><b>架构与电子电气：</b>各车企官方发布材料、上市公司公告，以及盖世汽车研究院、电子工程专辑等公开行业拆解；车企技术规划与量产落地已作区分标注。</p>
       <p><b>视频：</b>均为引用，版权归原作者所有，仅作学习交流；来源与感谢见下方视频区。</p>
     </div>
-  </details>
+  
+<div class="note" style="margin-top:12px"><b>正文口径注记（原散落各节）：</b></div>
+<p class="src">定义出自 <a href="https://baike.baidu.com/item/%E6%B1%BD%E8%BD%A6%E7%94%9F%E4%BA%A7%E5%B9%B3%E5%8F%B0/995641" target="_blank" rel="noopener noreferrer">百度百科·汽车生产平台</a>（科普中国词条）；60% 通用率见<a href="https://baike.pcauto.com.cn/898529/1762712.html" target="_blank" rel="noopener noreferrer">太平洋汽车网·MQB</a>。视频第 1 条约 02:00 处用皮耶希（Ferdinand Piëch）的"平台化生产"讲同一件事。</p>
+<p class="src">引文出自 <a href="https://www.eet-china.com/mp/a401826.html" target="_blank" rel="noopener noreferrer">电子工程专辑·软件定义汽车下的整车开发</a>；Baukasten 口径见 <a href="https://www.edgepedia.org/zh/list-of-volkswagen-group-platforms" target="_blank" rel="noopener noreferrer">大众集团平台列表</a>。视频第 1 条约 09:20 的"中央域控式"画面，就是架构从硬件延伸到电子电气的直观例子。</p>
+<p class="src">定义与分类出自 <a href="https://baike.baidu.com/item/%E8%AE%BE%E8%AE%A1%E7%A1%AC%E7%82%B9/126635" target="_blank" rel="noopener noreferrer">百度百科·设计硬点（科普中国科学百科词条）</a>；硬点冻结与 K&amp;C 工程流程见 <a href="http://mp.weixin.qq.com/s?__biz=MzUxMDA2MTgwOA==&mid=2247486830&idx=1&sn=d260503567d42c5833d0336f10a3c68e" target="_blank" rel="noopener noreferrer">整车硬点设计逻辑</a>。</p>
+<div class="note"><b>口径说明：</b>A00/A0/A/B/C/D 分级是大众推行平台战略时的<em>企业内部参考标准</em>，不是法规或国际标准；后来行业广泛使用，中文语境里也常听到"A 级到 E 级"的说法，但大众原始体系到 D 级为止，E 级是按尺寸继续上推的延伸叫法，边界各家口径略有差异。平台演变时间与规模数据取自大众集团官方发布（见下方口径与来源）。</div>
+<div class="note">表中「工况效率」「转速」「线控渗透率」等带数字口径，均来自厂家公开发布或中汽研 / 中国汽研 / 第三方机构的公开资料；未公开确认的参数一律留空或写「未公开」。对比结论含分析判断，不代表厂家官方互评。</div>
+</details>
 </main>
 
 <section class="adVidGrid" id="adVidGrid_auto-architecture-overview">

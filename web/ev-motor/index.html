@@ -262,7 +262,6 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
       <p class="chain-why"><b>为什么迟滞：</b>转子本身不带电，必须先"落后"于磁场才能切割导条、感应出电流；若 n = n₁，无相对运动 → 无电动势 → 无电流 → 无转矩。<b>转差不是缺陷，是出力的必要条件</b>：负载↑ → 转差↑ → 转子电流↑ → 转矩↑，在略低的转速自动重新平衡。</p>
     </div>
   </div>
-  <p class="chain-src">机理依据：汤蕴璆《电机学》、《变频器应用基础》（第 2 版）、MIT 6.061 感应电机讲义（转差定义与转差功率）；《车用电机原理及应用》8.3.3、西莫电子期刊第 15 期（永磁/磁阻转矩方程）；《多相永磁同步电机及其驱动》图 1.7/1.8（转子拓扑）。转差率典型值各教材因统计口径不同略有出入，此处取通用工程区间。</p>
 </div>
 </div>
 </section>
@@ -299,7 +298,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <div class="note"><b>模型口径：</b>PMSM 相对效率市区 95 / 市郊 94 / 高速 91 / 全油门 90（高速含弱磁损失）；IM 为 89 / 91 / 94 / 92。稀土用量按每台永磁电机 1 份、异步 0 份计，成本以单台永磁为 1、异步为 0.85，双电机另乘 1.7 的机构与控制器系数。<b>结果为量级比较，未独立复核，不构成选购建议。</b></div>
 </div>
 </section>
-<section class="sec" id="source"><div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<section class="sec" id="source"><div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
 <div class="notice">车型配置为在售年款的公开参数整理，不同年款/配置可能不同；媒体与百科口径存在代际冲突时以厂商与主流汽车网站的当期参数为准，并在下方注明。本页 3D、曲线与示意均为教学重绘，不代表工程实测。</div>
 <ul class="src">
 <li>车型组合分类参考：<a href="https://www.yiche.com/" target="_blank" rel="noopener noreferrer">易车</a>、<a href="https://www.pcauto.com.cn/" target="_blank" rel="noopener noreferrer">太平洋汽车</a> 的在售车型参数页（2026 年在售款）。</li>
@@ -322,6 +321,9 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <p><b>拖拽损耗：</b>文中"无永磁拖拽"仅指无永磁体励磁那部分损耗，轴承与风阻仍存在。</p></div>
 </div>
 <p class="hint" style="margin-top:12px">补充边界：① 双电机的“高效区更宽、能量回收更强”是一般规律，实际增益取决于控制策略与标定；② 蔚来早期车型曾有“前永磁+后异步”方案，2026 款 ES8 已改为“前异步+后永磁”，本页按在售款归类并在此说明；③ 宝马新世代 iX3 采用“前异步 + 后励磁同步 EESM”，属第三条技术路线，不在五类之内；④ 断电拖拽损耗与轴承、风阻仍有关，文中“无永磁拖拽”仅指无永磁体励磁带来的那部分损耗。</p>
+
+<div class="note" style="margin-top:12px"><b>正文口径注记（原散落各节）：</b></div>
+<p class="chain-src">机理依据：汤蕴璆《电机学》、《变频器应用基础》（第 2 版）、MIT 6.061 感应电机讲义（转差定义与转差功率）；《车用电机原理及应用》8.3.3、西莫电子期刊第 15 期（永磁/磁阻转矩方程）；《多相永磁同步电机及其驱动》图 1.7/1.8（转子拓扑）。转差率典型值各教材因统计口径不同略有出入，此处取通用工程区间。</p>
 </section>
 </main>
 <script>

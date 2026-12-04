@@ -187,7 +187,7 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
 <div class="sec-h"><span class="no">05</span><h2>模型与操作说明</h2><span class="hint">物理简化与交互约定</span></div>
     <p>三维部分用 three.js 程序化生成曲柄滑块机构：曲轴绕主轴旋转，曲柄销经连杆驱动活塞往复；凸轮轴以<b>一半转速</b>旋转（四冲程每两圈进排气各一次）。气缸采用半透明剖视，便于观察内部运动。视角起始固定，可用鼠标拖拽旋转、滚轮缩放，<b>不会自动旋转</b>。</p>
     <p>二维部分与三维共享同一个 <code>θ ∈ [0°,720°]</code>：环形相位盘标出四冲程、气门开闭区间与点火位置；p–V 示功图与转矩曲线上的亮点是当前 θ 的取值。控制条可播放、调速、逐度拖拽，"仅三维 / 仅二维"可切换单视图，进阶开关用于显示或隐藏转矩、位移与力臂读数。</p>
-    <p>顶部 tab 可切换到「多缸 · 排列与对比」：L2 / L3 / L4 / L5 / L6 / V6 六种布局的曲拐相位、720° 点火节拍、平衡特性与典型应用对照，θ 滑块可逐度观察各缸相位；「数值自检」面板实时校验模型闭环。</p>
+    <p>顶部标签页可切换到「多缸 · 排列与对比」：L2 / L3 / L4 / L5 / L6 / V6 六种布局的曲拐相位、720° 点火节拍、平衡特性与典型应用对照，θ 滑块可逐度观察各缸相位；「数值自检」面板实时校验模型闭环。</p>
     <p>物理采用简化单区模型：活塞位移用曲柄滑块精确式 <code>x = r(1−cosθ)+l−√(l²−r²sin²θ)</code>；缸压按进气/压缩/做功/排气分段（多变指数压缩与膨胀）；净转矩 <code>T=(p−p₀)·A·r·g(θ)</code>。用于讲清机理与趋势，非台架实测数据。<small>（位移读数以行程 88 mm 换算，带 * 表示为示意标度。）</small></p>
   </section>
 
@@ -259,7 +259,7 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
   </section>
 
   <section class="sec" id="source">
-<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">本页不写什么，邻接页写什么</span></div>
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
 <div class="duo">
 <div class="panel"><h3>与相邻专题的边界</h3>
 <p><b>传动系统页：</b>曲轴之后的减速、变速、差速与四驱耦合归<a href="/transmission/">传动系统页</a>。本页的力学链条止于曲轴输出的净气体转矩。</p>

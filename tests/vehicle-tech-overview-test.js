@@ -22,7 +22,7 @@ ok(txt.includes('域是 E/E 架构的"内容"'),'点明域与架构的层级关�
 ok(txt.includes('EP 五域')===false&&txt.includes('博世五域'),'博世五域口径出现');
 ok(txt.includes('正交辨析')&&txt.includes('不是新旧替代关系'),'域/区域正交辨析明确');
 ok(txt.includes('CAN 不会被以太网全面取代'),'说明 CAN 分层存续');
-ok(txt.includes('本页不写什么'),'来源章标注边界');
+ok(txt.includes('与相邻专题的边界'),'来源章标注边界');
 
 console.log('== 演进主线与正交图 SVG ==');
 const evoSvg=d.querySelector('#evo .flow svg');
