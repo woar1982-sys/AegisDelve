@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>写作台 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/editor/">
+<link rel="stylesheet" href="/assets/editor/vditor/dist/index.css">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--coral:#993c1d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+button,input{font:inherit}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.hd{max-width:1600px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:18px;color:var(--teal);letter-spacing:.03em}
+.hd .tag{font-size:12px;color:var(--dim)}
+.hd .spacer{margin-left:auto}
+.hd a.link{font-size:12.5px;color:var(--muted)}
+.hd a.link:hover{color:var(--teal)}
+main{max-width:1600px;margin:0 auto;padding:16px}
+#gate{max-width:420px;margin:90px auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 30px}
+#gate h1{font-size:20px;font-weight:500;margin:0 0 8px}
+#gate p{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+#gate input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;outline:none}
+#gate input:focus{border-color:var(--teal)}
+#gate button{margin-top:12px;width:100%;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:8px;padding:10px 12px}
+#gateMsg{font-size:12.5px;color:var(--coral);min-height:20px;margin-top:8px}
+[hidden]{display:none!important}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+#title{border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:#fff;min-width:220px;flex:1 1 260px;color:var(--ink);outline:none}
+#title:focus{border-color:var(--teal)}
+.bbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:6px 12px;font-size:12.5px;white-space:nowrap}
+.bbtn:hover{border-color:var(--teal);color:var(--teal);background:var(--tealbg)}
+.bbtn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.bbtn.primary:hover{background:#006b69;color:#fff}
+.bbtn.danger:hover{border-color:var(--coral);color:var(--coral);background:#faece7}
+.bbtn:disabled{opacity:.45;cursor:default}
+#status{font-size:12px;color:var(--dim);margin-left:4px;min-width:120px}
+#status.dirty{color:#854f0b}
+#status.err{color:var(--coral)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;align-items:start}
+aside{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:calc(100vh - 150px);overflow:auto}
+aside h2{font-size:12px;letter-spacing:.12em;color:var(--dim);margin:2px 4px 10px;font-weight:500}
+.note{display:flex;gap:6px;align-items:flex-start;border:1px solid transparent;border-radius:8px;padding:8px 8px;margin-bottom:4px;cursor:pointer}
+.note:hover{background:var(--tealbg)}
+.note.on{border-color:#9fd4d3;background:var(--tealbg)}
+.note .nt{flex:1;min-width:0;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note .nm{font-size:11px;color:var(--dim);margin-top:2px}
+.note .del{border:0;background:none;color:var(--dim);padding:0 3px;font-size:15px;line-height:1.2}
+.note .del:hover{color:var(--coral)}
+#editorBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:520px}
+.tipbar{font-size:11.5px;color:var(--dim);margin-top:8px;padding:0 4px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{max-height:190px}main{padding:10px}#editorBox{padding:4px}.hd .tag{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <span class="tag">私人写作台 · Markdown</span>
+    <span class="spacer"></span>
+    <a class="link" href="/" target="_blank">首页 ↗</a>
+  </div>
+</header>
+
+<main>
+  <section id="gate">
+    <h1>写作台</h1>
+    <p>输入编辑密码后进入。密码只保存在当前浏览器标签页的会话里，关掉标签页需要重新输入。</p>
+    <input type="password" id="pass" placeholder="编辑密码" autocomplete="current-password">
+    <button id="unlock">解锁</button>
+    <div id="gateMsg"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="bar">
+      <input id="title" placeholder="笔记标题（留空则取正文首个标题）">
+      <button class="bbtn primary" id="save">保存 ⌘S</button>
+      <button class="bbtn" id="new">新建</button>
+      <button class="bbtn" id="copyMd">复制 Markdown</button>
+      <button class="bbtn" id="copyHtml">复制 HTML</button>
+      <button class="bbtn" id="download">导出 .md</button>
+      <button class="bbtn" id="preview">文章预览 ↗</button>
+      <button class="bbtn danger" id="remove">删除</button>
+      <span id="status">就绪</span>
+    </div>
+    <div class="layout">
+      <aside>
+        <h2>我的笔记</h2>
+        <div id="notes"></div>
+      </aside>
+      <div>
+        <div id="editorBox"><div id="vditor"></div></div>
+        <div class="tipbar">三种模式可在工具栏切换：所见即所得 / 即时渲染 / 分屏预览。⌘S 保存；切换笔记前会提示未保存的改动。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/editor/vditor/dist/index.min.js"></script>
+<script>
+(function () {
+  'use strict'
+  var API = 'https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish'
+  var KEY_PASS = 'aegisNotePass'
+  var KEY_CUR = 'aegisNoteId'
+  var pass = sessionStorage.getItem(KEY_PASS) || ''
+  var curId = sessionStorage.getItem(KEY_CUR) || ''
+  var dirty = false
+  var vditor = null
+  var notes = []
+
+  var $ = function (id) { return document.getElementById(id) }
+  function status(msg, cls) {
+    var el = $('status')
+    el.textContent = msg
+    el.className = cls || ''
+  }
+  function markDirty() {
+    dirty = true
+    status('有未保存的改动', 'dirty')
+  }
+  function clearDirty() {
+    dirty = false
+    status('已保存 · ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }))
+  }
+  function post(body) {
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { throw new Error('服务返回异常') })
+        .then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ('请求失败 ' + r.status)); return j })
+    })
+  }
+  function wrap(p) {
+    return p.then(function (j) { return j }).catch(function (e) {
+      status('错误：' + e.message, 'err')
+      throw e
+    })
+  }
+
+  function renderNotes() {
+    var box = $('notes')
+    if (!notes.length) { box.innerHTML = '<div class="nm" style="padding:6px">还没有笔记，点「新建」开始写。</div>'; return }
+    box.innerHTML = notes.map(function (n) {
+      var nm = (n.time || '') + (n.bytes ? ' · ' + Math.round(n.bytes / 1024) + 'KB' : '')
+      return '<div class="note' + (n.id === curId ? ' on' : '') + '" data-id="' + n.id + '">' +
+        '<div style="flex:1;min-width:0"><div class="nt">' + esc(n.title) + '</div><div class="nm">' + esc(nm) + '</div></div>' +
+        '<button class="del" title="删除" data-del="' + n.id + '">×</button></div>'
+    }).join('')
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  }
+  function loadList() {
+    return wrap(post({ action: 'note.list', pass: pass })).then(function (j) {
+      notes = j.notes || []
+      renderNotes()
+    })
+  }
+  function openNote(id) {
+    if (dirty && !window.confirm('当前笔记有未保存的改动，确定要切换吗？')) return
+    return wrap(post({ action: 'note.get', pass: pass, id: id })).then(function (j) {
+      curId = j.id
+      sessionStorage.setItem(KEY_CUR, curId)
+      $('title').value = j.title === '未命名' ? '' : j.title
+      vditor.setValue(j.md || '')
+      dirty = false
+      status('已载入 · ' + (j.time || ''))
+      renderNotes()
+    })
+  }
+  function firstHeading(md) {
+    var m = String(md || '').match(/^#\s+(.+)$/m)
+    return m ? m[1].trim().slice(0, 120) : ''
+  }
+  function save() {
+    var md = vditor.getValue()
+    var title = $('title').value.trim() || firstHeading(md) || '未命名'
+    return wrap(post({ action: 'note.save', pass: pass, id: curId || undefined, title: title, md: md })).then(function (j) {
+      curId = j.id
+      sessionStorage.setItem(KEY_CUR, curId)
+      if (!$('title').value.trim()) $('title').value = title
+      dirty = false
+      status('已保存 · ' + j.at)
+      return loadList()
+    })
+  }
+  function newNote() {
+    if (dirty && !window.confirm('当前笔记有未保存的改动，确定要新建吗？')) return
+    curId = ''
+    sessionStorage.removeItem(KEY_CUR)
+    $('title').value = ''
+    vditor.setValue('')
+    dirty = false
+    status('新笔记 · 尚未保存')
+    renderNotes()
+    $('title').focus()
+  }
+  function initEditor() {
+    vditor = new Vditor('vditor', {
+      cdn: '/assets/editor/vditor',
+      mode: 'ir',
+      theme: 'classic',
+      lang: 'zh_CN',
+      height: Math.max(480, window.innerHeight - 250),
+      cache: { enable: false },
+      placeholder: '写点什么……',
+      toolbar: [
+        'headings', 'bold', 'italic', 'strike', '|', 'line', 'quote',
+        'list', 'ordered-list', 'check', 'outdent', 'indent', '|',
+        'code', 'inline-code', 'link', 'table', '|',
+        'undo', 'redo', '|', 'edit-mode', 'preview', 'fullscreen', 'outline', 'export', 'help'
+      ],
+      input: markDirty,
+      after: function () {
+        loadList().then(function () {
+          if (curId) return openNote(curId)
+          status('就绪 · 可新建或选择笔记')
+        }).catch(function () {})
+      }
+    })
+  }
+
+  $('unlock').addEventListener('click', function () {
+    var p = $('pass').value
+    $('gateMsg').textContent = ''
+    if (!p) { $('gateMsg').textContent = '请输入密码'; return }
+    post({ action: 'auth', pass: p }).then(function () {
+      pass = p
+      sessionStorage.setItem(KEY_PASS, p)
+      $('gate').hidden = true
+      $('app').hidden = false
+      initEditor()
+    }).catch(function (e) { $('gateMsg').textContent = e.message })
+  })
+  $('pass').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') $('unlock').click()
+  })
+  $('save').addEventListener('click', function () { save().catch(function () {}) })
+  $('new').addEventListener('click', newNote)
+  $('remove').addEventListener('click', function () {
+    if (!curId) { status('还没有保存过这篇笔记', 'dirty'); return }
+    if (!window.confirm('确定删除这篇笔记？删除后无法恢复。')) return
+    wrap(post({ action: 'note.delete', pass: pass, id: curId })).then(function () {
+      curId = ''
+      sessionStorage.removeItem(KEY_CUR)
+      $('title').value = ''
+      vditor.setValue('')
+      dirty = false
+      status('已删除')
+      return loadList()
+    }).catch(function () {})
+  })
+  $('notes').addEventListener('click', function (e) {
+    var d = e.target.getAttribute && e.target.getAttribute('data-del')
+    if (d) {
+      e.stopPropagation()
+      if (!window.confirm('确定删除这篇笔记？删除后无法恢复。')) return
+      wrap(post({ action: 'note.delete', pass: pass, id: d })).then(function () {
+        if (curId === d) {
+          curId = ''; sessionStorage.removeItem(KEY_CUR); $('title').value = ''; vditor.setValue(''); dirty = false
+        }
+        status('已删除')
+        return loadList()
+      }).catch(function () {})
+      return
+    }
+    var n = e.target.closest ? e.target.closest('.note') : null
+    if (n && n.getAttribute('data-id') !== curId) openNote(n.getAttribute('data-id'))
+  })
+  $('copyMd').addEventListener('click', function () {
+    navigator.clipboard.writeText(vditor.getValue()).then(function () { status('Markdown 已复制') })
+      .catch(function () { status('复制失败，请手动选择', 'err') })
+  })
+  $('copyHtml').addEventListener('click', function () {
+    navigator.clipboard.writeText(vditor.getHTML()).then(function () { status('HTML 已复制') })
+      .catch(function () { status('复制失败，请手动选择', 'err') })
+  })
+  $('download').addEventListener('click', function () {
+    var name = ($('title').value.trim() || firstHeading(vditor.getValue()) || 'note').replace(/[\/\\:*?"<>|]/g, '_') + '.md'
+    var blob = new Blob([vditor.getValue()], { type: 'text/markdown;charset=utf-8' })
+    var a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = name
+    a.click()
+    setTimeout(function () { URL.revokeObjectURL(a.href) }, 2000)
+    status('已导出 ' + name)
+  })
+  $('preview').addEventListener('click', function () {
+    if (!curId) { status('先保存笔记再预览', 'dirty'); return }
+    if (dirty) { status('有未保存的改动，先保存再预览', 'dirty'); return }
+    window.open('/notes/?id=' + encodeURIComponent(curId), '_blank')
+  })
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault()
+      if (!$('app').hidden) save().catch(function () {})
+    }
+  })
+  window.addEventListener('beforeunload', function (e) {
+    if (dirty) { e.preventDefault(); e.returnValue = '' }
+  })
+
+  if (pass) {
+    post({ action: 'auth', pass: pass }).then(function () {
+      $('gate').hidden = true
+      $('app').hidden = false
+      initEditor()
+    }).catch(function () {
+      sessionStorage.removeItem(KEY_PASS)
+      $('gateMsg').textContent = '上次的会话已失效，请重新输入密码'
+    })
+  }
+})()
+</script>
+</body>
+</html>

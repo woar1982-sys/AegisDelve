@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>文章预览 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/notes/">
+<link rel="stylesheet" href="/assets/editor/vditor/dist/index.css">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.hd{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:18px;color:var(--teal)}
+.hd .tag{font-size:12px;color:var(--dim)}
+.hd .spacer{margin-left:auto}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;font-size:12.5px;color:var(--ink)}
+.btn:hover{border-color:var(--teal);color:var(--teal);background:var(--tealbg)}
+main{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+#gate{max-width:420px;margin:80px auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 30px}
+#gate h1{font-size:20px;font-weight:500;margin:0 0 8px}
+#gate p{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+#gate input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;outline:none}
+#gate button{margin-top:12px;width:100%;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:8px;padding:10px 12px}
+#gateMsg{font-size:12.5px;color:#993c1d;min-height:20px;margin-top:8px}
+#card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 30px;min-height:320px}
+#card h1{font-size:26px;font-weight:500;line-height:1.4;margin:0 0 6px}
+#meta{font-size:12px;color:var(--dim);margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#msg{font-size:13px;color:#993c1d}
+#article img{max-width:100%}
+@media(max-width:820px){#card{padding:18px}main{padding:14px 10px 60px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <span class="tag">文章预览 · 私密</span>
+    <span class="spacer"></span>
+    <a class="btn" href="/editor/">返回写作台</a>
+  </div>
+</header>
+<main>
+  <section id="gate">
+    <h1>文章预览</h1>
+    <p>这篇笔记是私密的。输入编辑密码查看渲染后的排版。</p>
+    <input type="password" id="pass" placeholder="编辑密码" autocomplete="current-password">
+    <button id="unlock">查看</button>
+    <div id="gateMsg"></div>
+  </section>
+  <section id="card" hidden>
+    <h1 id="h1"></h1>
+    <div id="meta"></div>
+    <article id="article" class="vditor-reset"></article>
+  </section>
+  <div id="msg"></div>
+</main>
+
+<script src="/assets/editor/vditor/dist/index.min.js"></script>
+<script>
+(function () {
+  'use strict'
+  var API = 'https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish'
+  var id = new URLSearchParams(location.search).get('id') || ''
+  var pass = sessionStorage.getItem('aegisNotePass') || ''
+  var $ = function (s) { return document.querySelector(s) }
+
+  function post(body) {
+    return fetch(API, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { throw new Error('服务返回异常') })
+        .then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ('请求失败 ' + r.status)); return j })
+    })
+  }
+  function load() {
+    if (!id) { $('#msg').textContent = '缺少笔记编号，请从写作台点「文章预览」进入。'; return }
+    post({ action: 'note.get', pass: pass, id: id }).then(function (j) {
+      $('#h1').textContent = j.title || '未命名'
+      $('#meta').textContent = (j.time ? '保存于 ' + j.time + ' · ' : '') + '私密笔记 · 仅自己可见'
+      $('#gate').hidden = true
+      $('#card').hidden = false
+      Vditor.preview($('#article'), j.md || '', {
+        cdn: '/assets/editor/vditor',
+        markdown: { sanitize: true },
+        theme: { path: '/assets/editor/vditor/dist/css/content-theme' }
+      })
+    }).catch(function (e) { $('#msg').textContent = '读取失败：' + e.message })
+  }
+  $('#unlock').addEventListener('click', function () {
+    var p = $('#pass').value
+    if (!p) { $('#gateMsg').textContent = '请输入密码'; return }
+    post({ action: 'auth', pass: p }).then(function () {
+      pass = p
+      sessionStorage.setItem('aegisNotePass', p)
+      load()
+    }).catch(function (e) { $('#gateMsg').textContent = e.message })
+  })
+  $('#pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#unlock').click() })
+  if (pass) {
+    post({ action: 'auth', pass: pass }).then(load).catch(function () {
+      sessionStorage.removeItem('aegisNotePass')
+      $('#gateMsg').textContent = '上次的会话已失效，请重新输入密码'
+    })
+  }
+})()
+</script>
+</body>
+</html>
