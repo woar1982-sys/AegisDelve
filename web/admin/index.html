@@ -51,11 +51,14 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 .page>summary .href{font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim)}
 .badge{font-size:10.5px;border-radius:999px;padding:1px 8px;background:var(--amberbg);color:var(--amber)}
 .badge.err{background:var(--coralbg);color:var(--coral)}
-.sec{width:100%;border-collapse:collapse;font-size:12.5px}
-.sec th,.sec td{padding:7px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
-.sec th{font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.05em}
-.sec td.nm{font-weight:500}
-.sec td.nm small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:1px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:8px;padding:0 10px 10px;align-items:start}
+.sec{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.sec th,.sec td{padding:3px 8px;text-align:left;border-top:1px solid #eef2ea;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec th{font-size:10.5px;color:var(--dim);font-weight:400;letter-spacing:.04em}
+.sec td.nm{font-weight:500;white-space:normal}
+.sec td.nm small{display:none;font-weight:400;color:var(--dim);font-size:11px}
+#tree.detail .sec td.nm small{display:block;margin-top:1px;white-space:normal}
+#tree.detail .sec th,#tree.detail .sec td{white-space:normal;padding:5px 8px}
 .sec tr.flag td{background:#fffaf5}
 .sec tr.flag.err td{background:#fdf5f2}
 .tag2{font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--muted)}
@@ -95,9 +98,10 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 <button class="btn" id="onlyBad">只看异常</button>
 <button class="btn" id="expandAll">全部展开</button>
 <button class="btn" id="collapseAll">全部折叠</button>
+<button class="btn" id="density">详细模式</button>
 <span class="meta" id="genAt"></span>
 </div>
-<div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。异常是给管理员的判断线索，缺编号也可能是有意的附录设计。</div>
+<div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。编号允许 <code>01a</code>、<code>07.4</code> 这类子号，口径节可用「口径」标签代替编号；已声明不收录首页的实验台不计异常。</div>
 <div id="tree"></div>
 <details id="issueBox"><summary>异常清单 <span id="issueCount"></span></summary><div id="issues"></div></details>
 </section>
@@ -109,7 +113,7 @@ var API='https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish
 var KEY_PASS='aegisNotePass';
 var DATA='/assets/admin/structure.json';
 var pass=sessionStorage.getItem(KEY_PASS)||'';
-var doc=null,q='',onlyBad=false;
+var doc=null,q='',onlyBad=false,detail=false;
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function post(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
@@ -173,15 +177,16 @@ function render(){
           '<td class="anchor">'+esc(s.id||'—')+'</td>'+state+'</tr>';
       }).join('');
       var secCount=p.sections.length+(p.sections.some(function(s){return s.foldable})&&p.sections.some(function(s){return !s.foldable})?'（含口径节）':'');
-      return '<details class="page" open><summary><span>'+esc(p.title)+'</span>'+
+      return '<details class="page"><summary><span>'+esc(p.title)+'</span>'+
         '<span class="href">'+esc(p.href)+'</span>'+badge+'<i>'+secCount+'</i></summary>'+
-        '<table class="sec"><thead><tr><th style="width:52px">编号</th><th>章节</th><th style="width:150px">锚点</th><th style="width:92px">状态</th></tr></thead><tbody>'+
+        '<table class="sec"><thead><tr><th style="width:40px">编号</th><th>章节</th><th style="width:96px">锚点</th><th style="width:74px">状态</th></tr></thead><tbody>'+
         (body||'<tr><td colspan="4" class="empty">无匹配章节</td></tr>')+'</tbody></table></details>';
     }).filter(Boolean).join('');
     if(!inner)return;
-    html.push('<details class="cat" open><summary><span class="no">'+String(c.no).padStart(2,'0')+'</span><span>'+esc(c.name)+'</span><i>'+pv.length+' 页 · '+pv.reduce(function(a,p){return a+p.sections.length},0)+' 节</i></summary>'+inner+'</details>');
+    html.push('<details class="cat" open><summary><span class="no">'+String(c.no).padStart(2,'0')+'</span><span>'+esc(c.name)+'</span><i>'+pv.length+' 页 · '+pv.reduce(function(a,p){return a+p.sections.length},0)+' 节</i></summary><div class="pages">'+inner+'</div></details>');
   });
   $('tree').innerHTML=html.join('')||'<div class="empty">没有匹配的页面或章节。</div>';
+  $('tree').classList.toggle('detail',detail);
   $('issueCount').textContent='（'+doc.issues.length+'）';
   $('issues').innerHTML=doc.issues.length?doc.issues.map(function(i){
     return '<div class="issue"><span class="lv '+esc(i.level)+'">'+esc(i.level)+'</span>'+
@@ -192,6 +197,7 @@ function render(){
 }
 $('q').addEventListener('input',function(e){q=e.target.value;render()});
 $('onlyBad').addEventListener('click',function(){onlyBad=!onlyBad;this.classList.toggle('on',onlyBad);render()});
+$('density').addEventListener('click',function(){detail=!detail;this.textContent=detail?'紧凑模式':'详细模式';this.classList.toggle('on',detail);$('tree').classList.toggle('detail',detail)});
 $('expandAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=true})});
 $('collapseAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=false})});
 if(pass){post({action:'auth',pass:pass}).then(enter).catch(function(){sessionStorage.removeItem(KEY_PASS);pass='';$('gate').hidden=false})}

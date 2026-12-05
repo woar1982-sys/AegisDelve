@@ -18,7 +18,12 @@ ok(doc.stats.sections===allSecs&&allSecs>350,'章节统计一致（'+allSecs+'�
 ok(doc.stats.issues===doc.issues.length,'异常统计一致');
 ok(/^\d{4}-\d{2}-\d{2} /.test(doc.generatedAt),'带生成时间');
 const toyota=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/toyota-architecture/');
-ok(toyota.issues.some(i=>i.type==='duplicate_no'&&i.section==='10'),'识别出丰田 10 号重复');
+ok(toyota.sections.filter(s=>s.no==='10').length===1&&toyota.sections.some(s=>s.no==='11'),'丰田 10/11 号已分开，无重号');
+const geely=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/geely-architecture/');
+ok(geely.sections.some(s=>s.no==='01a')&&geely.sections.some(s=>s.no==='口径'),'吉利子编号与口径标签列为合法写法');
+const mrp=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/scm/transform/mps-mrp/');
+ok(mrp.sections.some(s=>s.no==='07.4'),'SCM 调研节从标题提取出 07.4 编号');
+ok(doc.stats.issues===0&&doc.stats.errors===0&&doc.stats.warnings===0,'28 条结构异常已全部清零');
 const oee=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/oee-metrics/');
 ok(oee&&oee.sections.length===8,'OEE 页 8 节');
 ok(oee.sections[2].no==='02'&&oee.sections[2].title.includes('OEE 三率'),'OEE 页节号与标题正确');
@@ -62,8 +67,8 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   const bad=d.getElementById('onlyBad');
   bad.dispatchEvent(new w.Event('click',{bubbles:true}));
   const badPages=d.querySelectorAll('#tree details.page').length;
-  ok(badPages>0&&badPages<63,'只看异常可过滤页面（'+badPages+' 页）');
-  ok(d.getElementById('tree').textContent.includes('章节编号重复'),'异常原因可见');
+  ok(badPages===0&&d.getElementById('tree').textContent.includes('没有匹配的页面'),'异常清零后筛选无结果');
+  ok(d.getElementById('issues').textContent.includes('没有发现结构异常'),'异常面板显示清零');
   bad.dispatchEvent(new w.Event('click',{bubbles:true}));
 
   d.getElementById('collapseAll').dispatchEvent(new w.Event('click',{bubbles:true}));
