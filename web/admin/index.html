@@ -228,7 +228,7 @@ function render(){
           '<td class="no">'+esc(s.no||'—')+'</td>'+
           '<td class="nm"><a href="'+esc(p.href)+'#'+esc(s.id)+'" target="_blank">'+esc(s.title||'（无标题）')+'</a>'+
             (s.hint?'<small>'+esc(s.hint)+'</small>':'')+(marks?'<small>'+marks+'</small>':'')+'</td>'+
-          '<td class="anchor">'+esc(s.id||'—')+'</td>'+state+'</tr>';
+          '<td class="anchor">'+esc(s.id||'—')+'</td><td>'+state+'</td></tr>';
       }).join('');
       var secCount=p.sections.length+(p.sections.some(function(s){return s.foldable})&&p.sections.some(function(s){return !s.foldable})?'（含口径节）':'');
       return '<details class="page"><summary><span class="pno">'+String(x.i+1).padStart(2,'0')+'</span><span>'+esc(p.title)+'</span>'+
