@@ -59,7 +59,7 @@ console.log('== 跨域接口与首页挂载 ==');
 ok(d.querySelectorAll('#iface .srclist li').length===4,'来源清单 4 组');
 ok(d.querySelector('#iface .footnav').textContent.includes('绩效度量'),'底部导航指向下一页');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f=all] i').textContent==='60','全部目录计数 55，实际 '+hd.querySelector('[data-f=all] i').textContent);
+ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 55，实际 '+hd.querySelector('[data-f=all] i').textContent);
 ok(hd.querySelector('[data-f=supply] i').textContent==='17','供应链 chip 计数 17');
 ok(hd.querySelector('#cat-supply .num').textContent.trim()==='18 ENTRY','供应链分类带 18 ENTRY');
 const a=hd.querySelector('a.work[href="/sourcing-supplier/"]');

@@ -360,12 +360,12 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>60</i></span>
+<span class="chip on" data-f="all">全部目录 <i>62</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">汽车架构与平台 <i>08</i></span>
 <span class="chip" data-f="veh">整车技术 <i>07</i></span>
 <span class="chip" data-f="fuel">动力系统 <i>09</i></span>
-<span class="chip" data-f="mfg">生产制造 <i>03</i></span>
+<span class="chip" data-f="mfg">生产制造 <i>05</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
 <span class="chip" data-f="mat">材料 <i>02</i></span>
@@ -1132,7 +1132,7 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-mfg"><span class="no">05</span><span class="zh">生产制造</span><span class="en">MANUFACTURING</span><span class="num">03 ENTRY</span></div>
+        <div class="cat-band" id="cat-mfg"><span class="no">05</span><span class="zh">生产制造</span><span class="en">MANUFACTURING</span><span class="num">05 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mfg" href="/oee-metrics/" data-w="w60">
         <div class="work-cover" style="background:#f7f1ee">
@@ -1218,6 +1218,69 @@
           <p class="lead" data-edit="w62.lead">平衡率两种口径、山积表读法、ECRS 四问顺序、剥洋葱式改善。</p>
           <p class="story" data-edit="w62.story">同样一群人、同样的总工时，换个分工就能把日产从 800 推到 1180。平衡率可以用瓶颈 CT 或 TT 做分母，口径必须写明；多人工站要按人归一。山积表把每个工位的作业要素叠成柱、画一根 TT 横线，超线的减负、富余的接收。ECRS 按顺序问：能不能不做、能不能一起做、能不能换位置、能不能做省——先砍流程再动动作，最后才花钱买设备。高平衡率也有陷阱：多品种小批量硬追 90% 会把线绑死，柔性 Cell 更合适。实验台让你亲手把八个要素在五个工位间搬动，实时看平衡率与平滑性指数怎么变。</p>
           <div class="work-foot"><span class="seed" data-edit="w62.seed">源于 · 同一批人换个分工，日产多了三百台</span><span class="go">进入线平衡页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="mfg" href="/standard-time/" data-w="w63">
+        <div class="work-cover" style="background:#f0f6f4">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="标准工时构成：观测时间经评定与宽放叠成标准时间，旁边标有秒表与 MOD 算例">
+            <rect width="300" height="220" fill="#f0f6f4"/>
+            <text x="16" y="22" font-size="9.5" fill="#007d7b" letter-spacing="1">OT × R × (1+A)</text>
+            <circle cx="230" cy="62" r="26" fill="#fff" stroke="#854f0b" stroke-width="1.8"/>
+            <path d="M230 62 L230 46 M230 62 L242 70" stroke="#854f0b" stroke-width="1.6" fill="none"/>
+            <circle cx="230" cy="62" r="2" fill="#854f0b"/>
+            <rect x="26" y="58" width="86" height="18" rx="3" fill="#f1efe8" stroke="#5f5e5a"/>
+            <text x="69" y="71" font-size="9" fill="#5f5e5a" text-anchor="middle">观测 OT</text>
+            <rect x="26" y="84" width="112" height="26" fill="#e6f1fb" stroke="#185fa5"/>
+            <text x="82" y="101" font-size="9" fill="#185fa5" text-anchor="middle">正常时间 NT</text>
+            <rect x="138" y="84" width="34" height="26" fill="#faeeda" stroke="#854f0b"/>
+            <text x="155" y="101" font-size="8" fill="#854f0b" text-anchor="middle">宽放</text>
+            <rect x="172" y="84" width="30" height="26" fill="#f1efe8" stroke="#5f5e5a"/>
+            <text x="187" y="101" font-size="8" fill="#5f5e5a" text-anchor="middle">机器</text>
+            <line x1="26" y1="126" x2="264" y2="126" stroke="#d5dfd5"/>
+            <text x="26" y="150" font-size="10" fill="#183e3b">21 MOD × 0.129 s = 2.71 s</text>
+            <text x="26" y="170" font-size="9.5" fill="#647770">MOD 设计标准 · 秒表验证标准</text>
+            <text x="26" y="196" font-size="9.5" fill="#993c1d">员工怕的不是秒表，是被用来砍单价</text>
+          </svg>
+          <span class="cat" data-edit="w63.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">生产制造 · 作业测定</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w63.meta">Work Measurement</div>
+          <h3 data-edit="w63.title">标准工时与作业测定 · 那一秒是怎么测出来的</h3>
+          <p class="lead" data-edit="w63.lead">观测、评定、宽放三段口径；秒表、工作抽样、PTS/MODAPTS 四法选用。</p>
+          <p class="story" data-edit="w63.story">标准工时不是最快的一次，也不是随便平均一下：观测时间经评定拉回正常速度，再加宽放和不可重叠的机器等待，才是能做平衡与产能的基准。秒表适用于稳定量产，工作抽样看时间都花在哪，PTS/MODAPTS 让没有实物的设计阶段也能估工时——1 MOD 等于 0.129 秒，21 个动作代码就是一套算法。现场还有几条红线：不偷偷测、不站正对面、不拿单次结果扣钱。实验台把观测值、评定、宽放与机器等待拨到任意组合，实时看标准工时和日产能怎么变。</p>
+          <div class="work-foot"><span class="seed" data-edit="w63.seed">源于 · 21 MOD × 0.129 s 的那一秒</span><span class="go">进入标准工时页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="mfg" href="/standard-work/" data-w="w64">
+        <div class="work-cover" style="background:#f0f6f4">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="标准作业三要素：TT 红线、循环时间柱与标准手持在制品方块">
+            <rect width="300" height="220" fill="#f0f6f4"/>
+            <text x="16" y="22" font-size="9.5" fill="#007d7b" letter-spacing="1">TAKT · SEQUENCE · WIP</text>
+            <line x1="200" y1="46" x2="200" y2="136" stroke="#993c1d" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="204" y="43" font-size="9" fill="#993c1d">TT</text>
+            <rect x="24" y="72" width="50" height="34" fill="#e6f1fb" stroke="#185fa5"/>
+            <text x="49" y="93" font-size="8.5" fill="#185fa5" text-anchor="middle">上料</text>
+            <rect x="74" y="72" width="64" height="34" fill="#e6f1fb" stroke="#185fa5"/>
+            <text x="106" y="93" font-size="8.5" fill="#185fa5" text-anchor="middle">装配</text>
+            <rect x="138" y="72" width="44" height="34" fill="#e1f5ee" stroke="#007d7b"/>
+            <text x="160" y="93" font-size="8.5" fill="#007d7b" text-anchor="middle">检验</text>
+            <rect x="182" y="72" width="40" height="34" fill="#e1f5ee" stroke="#007d7b"/>
+            <text x="202" y="93" font-size="8.5" fill="#007d7b" text-anchor="middle">下料</text>
+            <text x="24" y="130" font-size="10" fill="#183e3b">循环 48 s / TT 60 s</text>
+            <text x="24" y="152" font-size="9.5" fill="#647770">标准手持 = ⌈CT ÷ TT⌉ = 1 件</text>
+            <rect x="24" y="166" width="30" height="26" fill="#faeeda" stroke="#854f0b"/>
+            <text x="39" y="183" font-size="9" fill="#854f0b" text-anchor="middle">件</text>
+            <text x="66" y="183" font-size="9.5" fill="#647770">少了断流，多了藏问题</text>
+            <text x="24" y="208" font-size="9" fill="#993c1d">班组长在现场制定，不是办公室贴上去</text>
+          </svg>
+          <span class="cat" data-edit="w64.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">生产制造 · 标准作业</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w64.meta">Standard Work</div>
+          <h3 data-edit="w64.title">标准作业与现场维持 · 三要素咬合的循环</h3>
+          <p class="lead" data-edit="w64.lead">节拍、作业顺序、标准手持；能力表、组合票、标准作业票各管什么。</p>
+          <p class="story" data-edit="w64.story">标准作业不是贴墙上的 SOP，而是节拍、作业顺序与标准手持在现场咬合出来的一套循环，由班组长在现场制定。三张表分工明确：能力表讲设备能做什么，组合票用人-机时间轴看一个人管几台，作业票把顺序和手持位置落到布局上。标准手持是循环的润滑剂——少了人等件，多了把不良和等待藏在库存里。改善之后更新票和 SOP 再培训，标准才不会退化成墙上的纸。实验台把 TT、作业顺序和手持放在一起校验，实时告诉你节拍超没超线、在制品够不够。</p>
+          <div class="work-foot"><span class="seed" data-edit="w64.seed">源于 · 班组长在现场画的那张组合票</span><span class="go">进入标准作业页 →</span></div>
         </div>
       </a>
         </div>
@@ -2383,7 +2446,7 @@ var AegisOrder=(function(){
       ev:['w32','w34','w35','w36','w33','w37','w38','w50'],
       veh:['w43','w44','w45','w46','w47','w51','w52'],
       fuel:['w40','w41','w42','w10','w11','w13','w14','w48','w49'],
-      mfg:['w60','w61','w62'],
+      mfg:['w60','w61','w62','w63','w64'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],
       mat:['w4','w22'],

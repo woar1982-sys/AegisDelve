@@ -1,0 +1,328 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>标准作业与现场维持 · 三要素、组合票与改善的基线 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/standard-work/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:12px}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#three">三要素</a><a href="#docs">三张表</a><a href="#combo">组合票</a><a href="#wip">标准手持</a><a href="#keep">现场维持</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">生产制造 · 现场维持专题</div>
+<h1>标准作业不是贴墙上的文件，是<em>节拍、顺序、手持在现场咬合出来的那套动作</em></h1>
+<p class="sub">丰田体系里，标准作业由班组长在现场制定，不是办公室的 IE 写好贴上去。这一页讲清三要素为什么缺一不可、分工序能力表/组合票/标准作业票各管什么、人-机时间轴怎么读、标准手持为什么必须有又不能多；最后讲标准作业如何成为改善的基线，而不是僵化的终点。实验台把 TT、作业顺序、标准手持放到一起校验：能不能跟上节拍，在制品是刚好还是积压。</p>
+<div class="tags"><span>PRODUCTION · STANDARD WORK</span><span>数据口径截至 2026-12-05</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 标准作业、作业标准、标准工时</h2><span class="hint">三个词都叫"标准"，指的完全不是一回事</span></div>
+<p class="lead">"标准"在生产现场至少有三层意思：一套动作组合、一份作业文件、一个时间数值。它们互相支撑，但不能互相代替。</p>
+<div class="cards tri">
+<div class="card"><span class="no">01</span><h3>标准作业<span class="en">Standard Work</span></h3><p>由<b>节拍、作业顺序、标准手持</b>三要素构成的现场运作方式。回答"这个人应该怎么循环地干"。</p><div class="k"><b>形态：</b>三要素咬合的动态组合</div></div>
+<div class="card"><span class="no">02</span><h3>作业标准 / SOP<span class="en">Work Instruction</span></h3><p>把关键动作、要点、安全事项写成文件，用来训练和保持一致。<b>它是支持文件，不替代三要素。</b></p><div class="k"><b>形态：</b>指导书、要点表</div></div>
+<div class="card"><span class="no">03</span><h3>标准工时<span class="en">Standard Time</span></h3><p>一个作业的标准秒数，来自<b>作业测定</b>。它是三要素里"节拍能不能达成"的计算输入。</p><div class="k"><b>形态：</b>一个数 + 一份口径</div></div>
+</div>
+<div class="note warn"><b>最容易做错的事：</b>办公室写好 SOP 贴到工位，就宣布"标准作业建立了"。没有 TT、没有作业顺序、没有标准手持的定义，那只是一份文件。丰田强调的是<b>班组长在现场制定标准作业</b>——因为只有现场才知道动作实际怎么走。</div>
+</section>
+
+<section class="sec" id="three">
+<div class="sec-h"><span class="no">01</span><h2>三要素 · 节拍、作业顺序、标准手持</h2><span class="hint">少一个，循环就跑不起来</span></div>
+<p class="lead">三要素不是三张并列的表，而是互相约束的一组解：节拍定节奏，顺序定动作，手持定缓冲。任何一个单独拿出来优化，都可能把另外两个搞坏。</p>
+<div class="cards tri">
+<div class="card"><span class="no">Ⅰ</span><h3>节拍 TT<span class="en">Takt</span></h3><p>客户需求除出来的节奏。它是<b>目标节奏</b>，不是这台设备最快能跑多少。TT 变了，作业顺序和手持都要重算。</p><div class="k"><b>问的是：</b>多久必须出一件</div></div>
+<div class="card"><span class="no">Ⅱ</span><h3>作业顺序<span class="en">Sequence</span></h3><p>作业者实际走的动作路径，<b>不等于工艺顺序</b>。取件、装夹、走动、检验都要排进去，顺序不同步行时间不同。</p><div class="k"><b>问的是：</b>人这一圈怎么走</div></div>
+<div class="card"><span class="no">Ⅲ</span><h3>标准手持<span class="en">Standard WIP</span></h3><p>让循环按节拍持续运转的<b>最小在制品数</b>。没有它，人等件、设备空转；多了它，问题被库存藏起来。</p><div class="k"><b>问的是：</b>线上放几件才顺</div></div>
+</div>
+<div class="fml">标准作业 = { TT，作业顺序，标准手持 }
+三者由 TT 联动：<b>TT 一变，顺序与手持都要重新验算</b></div>
+<div class="note"><b>和线平衡的关系：</b>线平衡把工时切到工位，得到每个工位的作业时间；标准作业把这套结果固化成可执行的循环，并规定手上必须有几件在制品。前者是分活，后者是落地。</div>
+</section>
+
+<section class="sec" id="docs">
+<div class="sec-h"><span class="no">02</span><h2>三张表 · 把三要素写成现场能用的东西</h2><span class="hint">能力表 / 组合票 / 标准作业票</span></div>
+<p class="lead">丰田标准作业的三张表各有明确分工，别混成一张"作业指导书"。它们一起构成从设备能力到人员动作的完整链条。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>表</th><th>管什么</th><th>关键内容</th><th>谁用</th></tr></thead>
+<tbody>
+<tr><td>分工序能力表</td><td>每台设备/工序能干什么</td><td>加工时间、换刀/调整时间、刀具寿命、设备能力</td><td>班组长、工艺</td></tr>
+<tr><td>标准作业组合票</td><td>一个人能管几台、动作怎么排</td><td>人-机时间轴、步行线、自动走刀期间人在干什么</td><td>班组长、作业者</td></tr>
+<tr><td>标准作业票</td><td>循环的最终现场态</td><td>工位布局、步行路径、作业顺序、标准手持位置与数量</td><td>现场全员</td></tr>
+<tr><td>作业指导书 / SOP</td><td>关键动作与要点的训练文件</td><td>动作要点、质量与安全注意、异常处置</td><td>培训与多能工</td></tr>
+<tr class="trend"><td>顺序</td><td colspan="3"><b>先有能力表（设备能做什么），再画组合票（人怎么配），最后落标准作业票（现场怎么摆）。山积表用于找平衡，不是这三张表之一。</b></td></tr>
+</tbody></table></div>
+<div class="note warn"><b>常见误用：</b>把 SOP 当标准作业票贴出去，上面没有 TT、没有步行路径、没有手持位置。作业者照着做，却没人能回答"为什么放两件而不是三件"。</div>
+</section>
+
+<section class="sec" id="combo">
+<div class="sec-h"><span class="no">03</span><h2>组合票 · 人-机时间轴怎么读</h2><span class="hint">一个人管几台设备，看的是"自动期间人在哪"</span></div>
+<p class="lead">组合票的核心是一张时间轴：横轴是时间，纵轴是人或设备。人作业画实线，设备自动运行画另一条线，人在设备自动期间离开去干别的，才算真正实现了多机照看。</p>
+<div class="flow">
+<svg viewBox="0 0 900 262" role="img" aria-label="标准作业组合票示意：人作业线与设备自动线在同一时间轴上对照，人的步行和机器自动时间可以错开">
+<rect width="900" height="262" fill="#fafbf6"/>
+<text x="16" y="22" font-size="11" fill="#88938a" letter-spacing="1">COMBINATION SHEET · 同一时间轴，两条线</text>
+<!-- 时间轴刻度 -->
+<line x1="90" y1="58" x2="860" y2="58" stroke="#88938a" stroke-width="1"/>
+<g font-size="9.5" fill="#88938a" text-anchor="middle">
+<text x="90" y="50">0 s</text><text x="283" y="50">10 s</text><text x="475" y="50">20 s</text><text x="668" y="50">30 s</text><text x="860" y="50">40 s</text>
+</g>
+<g font-size="9" fill="#c3ccc4">
+<line x1="283" y1="58" x2="283" y2="216" stroke="#d5dfd5" stroke-dasharray="3 4"/>
+<line x1="475" y1="58" x2="475" y2="216" stroke="#d5dfd5" stroke-dasharray="3 4"/>
+<line x1="668" y1="58" x2="668" y2="216" stroke="#d5dfd5" stroke-dasharray="3 4"/>
+</g>
+<!-- 人作业线 -->
+<text x="16" y="92" font-size="10.5" fill="#185fa5">人</text>
+<rect x="90" y="76" width="96" height="30" rx="4" fill="#e6f1fb" stroke="#185fa5"/><text x="138" y="96" font-size="9.5" fill="#185fa5" text-anchor="middle">上料 10s</text>
+<rect x="186" y="76" width="173" height="30" rx="4" fill="#e6f1fb" stroke="#185fa5"/><text x="272" y="96" font-size="9.5" fill="#185fa5" text-anchor="middle">装配 18s</text>
+<rect x="359" y="76" width="19" height="30" rx="3" fill="#f1efe8" stroke="#5f5e5a"/><text x="368" y="96" font-size="8" fill="#5f5e5a" text-anchor="middle">走</text>
+<rect x="378" y="76" width="115" height="30" rx="4" fill="#e6f1fb" stroke="#185fa5"/><text x="435" y="96" font-size="9.5" fill="#185fa5" text-anchor="middle">检验 12s</text>
+<rect x="493" y="76" width="77" height="30" rx="4" fill="#e6f1fb" stroke="#185fa5"/><text x="531" y="96" font-size="9.5" fill="#185fa5" text-anchor="middle">下料 8s</text>
+<!-- 机器自动线 -->
+<text x="16" y="152" font-size="10.5" fill="#854f0b">设备 A</text>
+<rect x="186" y="136" width="154" height="30" rx="4" fill="#faeeda" stroke="#854f0b"/><text x="263" y="156" font-size="9.5" fill="#854f0b" text-anchor="middle">自动运行 16s</text>
+<text x="16" y="212" font-size="10.5" fill="#854f0b">设备 B</text>
+<rect x="378" y="196" width="115" height="30" rx="4" fill="#faeeda" stroke="#854f0b"/><text x="435" y="216" font-size="9.5" fill="#854f0b" text-anchor="middle">自动运行 12s</text>
+<!-- 自动期间人离开的注释 -->
+<path d="M300 108 L300 128" stroke="#007d7b" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<text x="16" y="244" font-size="10" fill="#007d7b">设备 A 自动期间人未离开 → 只看这台时，自动时间就是净等待；若另一台设备在这段时间内需要人，才谈得上多机照看。</text>
+</svg>
+<div class="cap">自动时间能不能"借"给别人，取决于它的时间窗内有没有另一台设备需要人</div>
+</div>
+<div class="note"><b>读表口诀：</b>看两条线有没有<b>时间上的错位</b>——设备自动时人去干别的，错位越多，一人可管的设备越多；设备自动时人只能站着等，那这段时间就是净损失，要改顺序或改布局。</div>
+</section>
+
+<section class="sec" id="wip">
+<div class="sec-h"><span class="no">04</span><h2>标准手持 · 为什么必须有，又不能多</h2><span class="hint">在制品是循环的润滑剂，不是缓冲一切问题的海绵</span></div>
+<p class="lead">一个循环里，人的作业时间和 TT 很少正好相等。当作业时间超过 TT、或设备有自动时间、或需要检验等待时，就必须在工位间放少量在制品，才能让下一个人按节拍接着干。</p>
+<div class="duo">
+<div class="panel"><h3>没有手持会怎样</h3><p>作业者做完一件，下一件还没到位——<b>人等件</b>；设备干完自动，没人卸料——<b>设备等人</b>。节拍再准也跑不起来。</p><p>标准手持就是让循环不断流所需的<b>最小在制品数</b>。一人管多台、循环周期长于 TT 时，可按 <b>ceil(循环时间 / TT)</b> 估算。</p></div>
+<div class="panel"><h3>多了有什么坏处</h3><p>在制品一多，等待、搬运、不良都被库存盖住：坏了可以拿下一件顶上，问题永远不改。<b>库存是问题的遮羞布。</b></p><p>多品种小批量尤其敏感：手持品种配错，线就僵住。手持数量要随 TT 变化重算，不能一次定了三年不变。</p></div>
+</div>
+<div class="fml">循环作业下的教学估算：标准手持 ≈ ⌈ CT ÷ TT ⌉　（至少取 1）
+CT 48 s、TT 60 s → 1 件；TT 压到 45 s → ⌈48/45⌉ = 2 件</div>
+<div class="note warn"><b>口径提醒：</b>上式是"一人循环多工位"场景的教学估算。流水线各工位同步时，手持常按工位数与节拍差另行规定；实验台按上式算，用来看趋势，不拿去做车间定额。</div>
+</section>
+
+<section class="sec" id="keep">
+<div class="sec-h"><span class="no">05</span><h2>现场维持 · 标准是改善的基线，不是终点</h2><span class="hint">制定 → 执行 → 看偏差 → 改善 → 新标准</span></div>
+<p class="lead">标准作业建立之后，真正的工作才开始：每天看实际做法有没有偏离标准，偏离是人的问题还是标准本身不合理，然后把改善结果固化成新的标准。这条循环断了，标准就退化成墙上的纸。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>环节</th><th>现场动作</th><th>关键问题</th></tr></thead>
+<tbody>
+<tr><td>制定</td><td>班组长在现场观察、试做，把 TT/顺序/手持定下来</td><td>是不是在最懂作业的人手里定的？</td></tr>
+<tr><td>执行与巡查</td><td>对照标准作业票看动作、步行、手持位置</td><td>偏差是偶尔发生，还是天天如此？</td></tr>
+<tr><td>异常处置</td><td>按灯/呼叫等机制暴露问题，不私下绕过</td><td>异常有没有被记下来并追原因？</td></tr>
+<tr><td>改善</td><td>用 ECRS 与作业测定重排动作，验算 TT 与手持</td><td>改完是更快，还是只是把问题挪到下游？</td></tr>
+<tr><td>更新标准</td><td>改组合票、作业票和 SOP，重新培训</td><td>文件与实际是不是同一套？</td></tr>
+<tr><td>多能工</td><td>轮岗与技能矩阵，让人员可在工位间补位</td><td>换人之后 TT 还能稳住吗？</td></tr>
+<tr class="trend"><td>边界</td><td colspan="2"><b>可动率追 100%（需要开时就能开），稼动率跟需求走（不该追满）。把设备修好与把设备开满，是两件事。</b></td></tr>
+</tbody></table></div>
+<div class="note"><b>案例脉络：</b>公开资料里的电机装配线改善（平衡率 62%→87%，日产 800→1180 台）没有买新设备，靠的是拆压装动作、上下料分离、加缓存；线束厂（58%→79%）靠重排超限工位、定时补料、固定手法。这些"手法"最终都要落到标准作业里，否则人一换就打回原形。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 三要素校验实验台</h2><span class="hint">节拍 × 作业顺序 × 标准手持</span></div>
+<p class="lead">把 TT、作业顺序与手持数拨到任意组合，实验台按固定的四个作业要素算出循环时间，画出时间轴与 TT 红线，并判三件事：节拍跟不跟得上、手持够不够、有没有过量积压。<b>这是教学模型</b>：要素时间固定、步行按顺序简化，用于看联动关系，不用于车间定额。</p>
+<div class="lab">
+<div class="lab-h"><h3>三要素咬合校验台</h3><span class="bd">TT 红线 / 顺序步行 / 手持撮合</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>节拍 TT <span class="rv" id="vTt">60 s</span></label><input type="range" id="rngTt" min="30" max="90" step="1" value="60"></div>
+<div class="grp"><label>作业顺序 <span class="rv" id="vSeqName">正序（无回头步行）</span></label><select id="selSeq"><option value="normal">正序：上料→装配→检验→下料</option><option value="reverse">逆序：上料→下料→检验→装配（有回头步行）</option></select></div>
+<div class="grp"><label>标准手持 <span class="rv" id="vWip">1 件</span></label><input type="range" id="rngWip" min="0" max="5" step="1" value="1"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-tt="60" data-seq="normal" data-wip="1">标准状态</button><button data-tt="45" data-seq="normal" data-wip="1">节拍压到 45s</button><button data-tt="60" data-seq="reverse" data-wip="2">逆序+手持过量</button><button data-tt="45" data-seq="normal" data-wip="2">手持够但超线</button>
+</div></div>
+<div class="grp"><label>固定要素</label><div style="font-size:11px;color:var(--muted);line-height:1.9">上料 10 s · 装配 18 s · 检验 12 s · 下料 8 s<br>逆序多走回头路，步行 6 s 计入循环</div></div>
+</div>
+<div class="lab-vis"><div id="swSvg"></div><div class="cap">横条＝一个循环；红线＝TT；超出红线的部分意味着跟不上节拍</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">作业净时间</span><span class="mv" id="oNet">—<small>s</small></span></div>
+<div class="metric"><span class="mn">步行时间</span><span class="mv" id="oWalk">—<small>s</small></span></div>
+<div class="metric"><span class="mn">循环时间 CT</span><span class="mv" id="oCt">—<small>s</small></span></div>
+<div class="metric"><span class="mn">TT − CT 余量</span><span class="mv" id="oMargin">—<small>s</small></span></div>
+<div class="metric hi"><span class="mn">所需手持 ⌈CT÷TT⌉</span><span class="mv" id="oNeed">—<small>件</small></span></div>
+<div class="metric"><span class="mn">当前手持</span><span class="mv" id="oWip">—<small>件</small></span></div>
+<div class="metric lo"><span class="mn">三要素判定</span><span class="mv" id="oVerdict" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学化简）：作业净时间 = 上料 10 + 装配 18 + 检验 12 + 下料 8 = 48 s；正序步行 0 s，逆序步行 6 s；CT = 净时间 + 步行；TT − CT ≥ 0 才跟得上节拍；所需手持 = ⌈CT ÷ TT⌉（至少 1）。手持少于所需会断流，多于所需会积压在制品。<b>数字为教学量级，未独立复核，与具体企业、产线定额无关。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>标准工时：</b>ST 怎么测、评定与宽放怎么加，归<a href="/standard-time/">标准工时与作业测定页</a>；本页拿它当输入。</p>
+<p><b>节拍与产能：</b>TT 如何由需求推算，归<a href="/takt-capacity/">节拍与产能页</a>。</p>
+<p><b>线平衡：</b>山积表、ECRS 与平衡率，归<a href="/line-balancing/">线平衡与山积表页</a>——本页负责把平衡结果锁进现场循环。</p>
+<p><b>产线实例：</b>发动机与电机产线的平衡墙、具体工时，归<a href="/engine-plant/">发动机产线页</a>与<a href="/motor-production/">电机产线页</a>。</p>
+<p><b>计划侧：</b>做多少、什么时候做，归<a href="/scm/transform/mps-mrp/">MPS/MRP 页</a>；本页管"现场怎么按节拍循环"。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>标准作业三要素、分工序能力表、标准作业组合票、标准作业票：丰田生产方式（TPS）公开资料</li>
+<li>班组长现场制定标准作业、可动率与稼动率区分：TPS 与大野耐一相关公开论述</li>
+<li>标准手持与⌈CT÷TT⌉估算：工业工程教学口径，用于看联动趋势</li>
+<li>公开案例脉络（电机装配线、线束厂）来自公开资料，数字仅作趋势说明</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台参数与结果为教学化简量级，未独立复核，与具体企业、产线定额无关。本页为教学梳理，不构成劳动定额、绩效考核或薪酬结算依据。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return n.toFixed(d===undefined?0:d)}
+function calc(){
+  var tt=+$('rngTt').value, seq=$('selSeq').value, wip=+$('rngWip').value;
+  var walk=seq==='reverse'?6:0, net=48, ct=net+walk, margin=tt-ct, need=Math.max(1,Math.ceil(ct/tt));
+  $('vTt').textContent=tt+' s'; $('vSeqName').textContent=seq==='reverse'?'逆序（多 6 s 步行）':'正序（无回头步行）'; $('vWip').textContent=wip+' 件';
+  $('oNet').innerHTML=net+'<small>s</small>';
+  $('oWalk').innerHTML=walk+'<small>s</small>';
+  $('oCt').innerHTML=ct+'<small>s</small>';
+  $('oMargin').innerHTML=(margin>=0?'+':'')+margin+'<small>s</small>';
+  $('oNeed').innerHTML=need+'<small>件</small>';
+  $('oWip').innerHTML=wip+'<small>件</small>';
+  var pace=margin>=0?'节拍通过':('节拍超线 '+(-margin)+' s');
+  var wipVerdict=wip<need?'手持不足':(wip>need?'手持过量':wip===0?'未定义手持':'手持恰当');
+  var ok=margin>=0&&wip===need;
+  $('oVerdict').textContent=ok?'三要素齐备':(pace+' / '+wipVerdict);
+  draw(tt,seq,ct,walk,margin);
+  var why=seq==='reverse'?'逆序多走 6 s 回头路，CT 抬到 '+ct+' s；如果条件允许，先把顺序调回正序，比加人加手持划算。':'当前顺序按正序排，没有回头步行，CT 稳定在 '+ct+' s。';
+  var hand=wip<need?'手持只有 '+wip+' 件，少于所需的 '+need+' 件：循环会断流，人会等件。':(wip>need?'手持 '+wip+' 件，多于所需的 '+need+' 件：问题被库存盖住，先把多余在制品降下来。':'手持数量刚好，既不断流也不积压。');
+  $('labFind').innerHTML='<b>读这组数：</b>TT '+tt+' s，CT '+ct+' s，余量 '+(margin>=0?'+':'')+margin+' s——'+pace+'；所需手持 '+need+' 件，当前 '+wip+' 件——'+wipVerdict+'。'+why+hand+'<b>数字为教学量级，与具体产线无关。</b>';
+}
+function draw(tt,seq,ct,walk,margin){
+  var W=680,H=196,x0=16,barW=W-2*x0,y=68,barH=44;
+  var maxT=Math.max(tt,ct),scale=barW/maxT;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="标准作业三要素时间轴：节拍 TT '+tt+' 秒，循环时间 CT '+ct+' 秒，步行 '+walk+' 秒">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  s+='<text x="'+x0+'" y="24" font-size="10.5" fill="#88938a" letter-spacing="1">STANDARD WORK · TT RED LINE vs CYCLE</text>';
+  // TT 红线
+  var tx=x0+tt*scale;
+  s+='<line x1="'+tx.toFixed(1)+'" y1="40" x2="'+tx.toFixed(1)+'" y2="140" stroke="#993c1d" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  s+='<text x="'+(tx+4).toFixed(1)+'" y="37" font-size="10" fill="#993c1d">TT '+tt+' s</text>';
+  // 循环条
+  var segs=[{v:10,c:'#e6f1fb',s:'#185fa5',n:'上料 10'},{v:18,c:'#e6f1fb',s:'#185fa5',n:'装配 18'},{v:12,c:'#e1f5ee',s:'#007d7b',n:'检验 12'},{v:8,c:'#e1f5ee',s:'#007d7b',n:'下料 8'}];
+  if(seq==='reverse')segs=[segs[0],segs[3],segs[2],segs[1]];
+  var x=x0;
+  for(var i=0;i<segs.length;i++){
+    var w=segs[i].v*scale;
+    s+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+barH+'" fill="'+segs[i].c+'" stroke="'+segs[i].s+'" stroke-width="1"/>';
+    if(w>44)s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+26)+'" font-size="9" fill="'+segs[i].s+'" text-anchor="middle">'+segs[i].n+'</text>';
+    x+=w;
+  }
+  if(walk>0){var wx=x,ww=walk*scale;s+='<rect x="'+wx.toFixed(1)+'" y="'+y+'" width="'+ww.toFixed(1)+'" height="'+barH+'" fill="#f1efe8" stroke="#5f5e5a" stroke-dasharray="3 2"/>';
+    s+='<text x="'+(wx+ww/2).toFixed(1)+'" y="'+(y+26)+'" font-size="9" fill="#5f5e5a" text-anchor="middle">步行 6</text>';x+=ww;}
+  // 超线部分标红
+  if(margin<0){var ox=x0+tt*scale,ow=(-margin)*scale;
+    s+='<rect x="'+ox.toFixed(1)+'" y="'+(y-6)+'" width="'+ow.toFixed(1)+'" height="'+(barH+12)+'" fill="none" stroke="#993c1d" stroke-width="2"/>';}
+  s+='<text x="'+x0+'" y="'+(y+barH+22)+'" font-size="10.5" fill="#183e3b">CT = '+ct+' s　·　TT − CT = '+(margin>=0?'+':'')+margin+' s　·　'+(margin>=0?'节拍通过':'节拍超线')+'</text>';
+  s+='<text x="'+x0+'" y="'+(y+barH+42)+'" font-size="9.5" fill="#88938a">要素顺序随选择变化；逆序的 6 s 回头步行计入循环，TT 红线不随要素移动</text>';
+  s+='</svg>';
+  $('swSvg').innerHTML=s;
+}
+['rngTt','rngWip'].forEach(function(id){$(id).addEventListener('input',calc)});
+$('selSeq').addEventListener('change',calc);
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  $('rngTt').value=this.getAttribute('data-tt');$('selSeq').value=this.getAttribute('data-seq');$('rngWip').value=this.getAttribute('data-wip');
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>

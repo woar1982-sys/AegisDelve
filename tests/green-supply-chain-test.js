@@ -63,7 +63,7 @@ console.log('== 边界与首页挂载 ==');
 ['/battery-tech/','/sourcing-supplier/','/scm-performance/','/risk-resilience/','/scm-framework/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
 ok(d.querySelectorAll('#iface .srclist li').length===3,'来源清单 3 组');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f=all] i').textContent==='60','全部目录计数 56，实际 '+hd.querySelector('[data-f=all] i').textContent);
+ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 56，实际 '+hd.querySelector('[data-f=all] i').textContent);
 ok(hd.querySelector('[data-f=supply] i').textContent==='17','供应链计数 17，实际 '+hd.querySelector('[data-f=supply] i').textContent);
 ok(hd.querySelector('#cat-supply .num').textContent==='18 ENTRY','分类带 16 ENTRY');
 const a=hd.querySelector('a.work[href="/green-supply-chain/"]');

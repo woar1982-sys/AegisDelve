@@ -46,9 +46,9 @@ const card=hd.querySelector('.work[data-w=w62]');
 ok(!!card&&card.getAttribute('href')==='/line-balancing/','首页 w62 卡片指向 /line-balancing/');
 ok(!!card&&card.getAttribute('data-cat')==='mfg','线平衡卡归入生产制造分类 mfg');
 ok(card&&card.textContent.includes('线平衡与山积表'),'卡片标题正确');
-ok(hd.querySelector('[data-f=mfg] i').textContent==='03','生产制造 chip 计数 03');
-ok(hd.querySelector('[data-f=all] i').textContent==='60','全部目录计数 60');
-ok(hd.querySelectorAll('.catalog .work').length===60,'首页实际卡片 60 张');
+ok(hd.querySelector('[data-f=mfg] i').textContent==='05','生产制造 chip 计数 05');
+ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 62');
+ok(hd.querySelectorAll('.catalog .work').length===62,'首页实际卡片 62 张');
 
 console.log('\n通过 '+pass+' / 失败 '+fail);
 process.exit(fail?1:0);

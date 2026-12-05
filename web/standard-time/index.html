@@ -1,0 +1,314 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>标准工时与作业测定 · 那一秒是怎么测出来的 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/standard-time/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#compose">构成</a><a href="#stopwatch">秒表法</a><a href="#sampling">工作抽样</a><a href="#pts">PTS · MODAPTS</a><a href="#ethic">现场红线</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">生产制造 · 作业测定专题</div>
+<h1>标准工时不是"最快的一秒"，是<em>把评定与宽放写进账里的那一秒</em></h1>
+<p class="sub">标准工时是线平衡、产能核算、标准作业的共同地基，却也是最容易被测歪的一个数。这一页把它拆开：观测时间怎么量、评定系数在评什么、宽放凭什么加、秒表/工作抽样/PTS 三法各在什么时候用；再讲 MODAPTS 这个"设计阶段就能算时间"的动作代码工具，以及测时现场几条不能碰的红线。实验台把观测值、评定、宽放、机器等待拨到任意组合，实时看标准工时和日产能怎么变。</p>
+<div class="tags"><span>PRODUCTION · WORK MEASUREMENT</span><span>数据口径截至 2026-12-05</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 四个时间，别混成一个</h2><span class="hint">观测、正常、标准、节拍——量的是四件事</span></div>
+<p class="lead">"这个活几秒能干完"和"这个活标准几秒"，不是同一个问题。前者是某个人某一次的表现，后者是一套约定好的口径。混起来用，线平衡和产能核算的地基就是歪的。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>观测时间<span class="en">Observed Time</span></h3><p>秒表记下来的实际耗时。某个人、某一周期、某种状态——<b>它是样本，不是标准</b>。</p><div class="k"><b>来源：</b>现场实测</div></div>
+<div class="card"><span class="no">02</span><h3>正常时间<span class="en">Normal Time</span></h3><p>观测时间 × 评定系数，把快慢拉回到"标准作业者正常速度"。评定的是<b>速度</b>，不是成绩。</p><div class="k"><b>作用：</b>去掉个人快慢差异</div></div>
+<div class="card"><span class="no">03</span><h3>标准时间<span class="en">Standard Time</span></h3><p>正常时间 ×（1＋宽放率），必要时加上不与手动重叠的机器时间。<b>这才拿去做平衡与产能。</b></p><div class="k"><b>用途：</b>计划与核算的基准</div></div>
+<div class="card"><span class="no">04</span><h3>节拍 TT<span class="en">Takt Time</span></h3><p>客户需求除出来的节奏，<b>不是测出来的</b>，也不是最快能跑多快。标准工时用来判断能不能跟上 TT。</p><div class="k"><b>区别：</b>TT 由需求定，ST 由方法定</div></div>
+</div>
+<div class="note warn"><b>最常见的错：</b>把 fastest（最快一次）或 average（随便平均一下）当标准时间。前者逼所有人按冲刺速度干，后者把异常和等待一起平均进去。标准工时的每一段加减都要说得出来路。</div>
+</section>
+
+<section class="sec" id="compose">
+<div class="sec-h"><span class="no">01</span><h2>构成 · 正常时间 + 宽放，加在哪里要写清楚</h2><span class="hint">分母是作业时间还是制度时间，决定宽放率的大小</span></div>
+<p class="lead">标准工时的骨架就一行公式，真正容易出错的是宽放的口径：它加在哪个基数上、包含哪些项目、机器时间是否与手动时间重叠。</p>
+<div class="fml">ST = OT × R × (1 + A)　<span style="color:#854f0b">＋ M（不与手动重叠的机器等待）</span>
+OT 观测时间　R 评定系数　A 宽放率　M 机器时间</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>宽放类别</th><th>包含什么</th><th>典型处理</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>生理宽放</td><td>喝水、上厕所等基本生理需要</td><td>按制度约定比例</td><td>与疲劳宽放分开列，便于核</td></tr>
+<tr><td>疲劳宽放</td><td>体力/精神消耗带来的恢复时间</td><td>重体力、高专注作业取高值</td><td>姿势、噪声、节拍强度都会影响</td></tr>
+<tr><td>作业宽放</td><td>领料、换刀、清理、日常点检</td><td>周期性作业按实测计</td><td>不要与"异常停机"混在一起</td></tr>
+<tr><td>管理宽放</td><td>班前会、交接班、必要的等待</td><td>按工厂统一口径</td><td>各厂差异最大，必须写进字典</td></tr>
+<tr><td>机器干扰</td><td>一人多机时的行走与等待</td><td>组合票里算，别重复加宽放</td><td>多机照看时间要画人-机时间轴</td></tr>
+<tr class="trend"><td>口径</td><td colspan="3"><b>宽放率常见 10–15%，但它是"约定值"不是"自然常数"。以作业时间为基数与以制度时间为基数，换算后的百分比不一样——先把分母写死。</b></td></tr>
+</tbody></table></div>
+<div class="duo">
+<div class="panel"><h3>机器时间能不能重叠，决定加不加</h3><p>手动 5 s、设备自动运行 20 s：<b>人能在自动期间去做下一件</b>，周期取两者的较大值，机器时间不再另加。</p><p>人必须守着设备、自动期间干不了别的：<b>20 s 是净等待</b>，标准工时就是 5 + 20 = 25 s（含宽放后再算）。</p><p>实验台采用后一种"不可重叠"的简化口径，并在页底声明。</p></div>
+<div class="panel"><h3>一个有出处的算例（与实验台 MOD 工况一致）</h3><p>MODAPTS 动作串：取螺栓 <b>M3G3 = 6 MOD</b>、移到孔位 <b>M4P5 = 9 MOD</b>、扳手紧固 <b>M2G0A4 = 6 MOD</b>，合计 21 MOD。</p><p>21 × 0.129 s = <b>2.71 s</b>；加 15% 宽放 → 3.12 s；再加不可重叠的机器紧固 1.8 s → 标准时间 <b>≈ 4.92 s</b>。</p><p>这里 MOD 算的是手动部分，机器时间单独加——分清谁的、能不能并行。</p></div>
+</div>
+</section>
+
+<section class="sec" id="stopwatch">
+<div class="sec-h"><span class="no">02</span><h2>秒表法 · 稳定量产的基准工具</h2><span class="hint">把周期切成要素，一段一段记，而不是只掐总时间</span></div>
+<p class="lead">秒表法适用于已经稳定量产、能反复观察的作业。它测的是"现在怎么干"，所以改方法之后必须重测。要点是把作业切成边界清楚的要素，记录足够多的周期，再对异常单独处理。</p>
+<div class="flow">
+<svg viewBox="0 0 900 214" role="img" aria-label="秒表法六步流程：划分要素、预观测、正式观测记录、剔除异常、评定、加宽放">
+<rect width="900" height="214" fill="#fafbf6"/>
+<text x="16" y="22" font-size="11" fill="#88938a" letter-spacing="1">STOPWATCH STUDY · 六步，缺一步数字就不可信</text>
+<g font-size="10.5" text-anchor="middle">
+<rect x="18" y="48" width="132" height="58" rx="9" fill="#f1efe8" stroke="#5f5e5a"/><text x="84" y="72" fill="#5f5e5a">01 划分要素</text><text x="84" y="90" fill="#88938a" font-size="9.5">起止点写到秒</text>
+<rect x="166" y="48" width="132" height="58" rx="9" fill="#e6f1fb" stroke="#185fa5"/><text x="232" y="72" fill="#185fa5">02 预观测</text><text x="232" y="90" fill="#88938a" font-size="9.5">熟悉节拍与异常</text>
+<rect x="314" y="48" width="132" height="58" rx="9" fill="#e6f1fb" stroke="#185fa5"/><text x="380" y="72" fill="#185fa5">03 正式观测</text><text x="380" y="90" fill="#88938a" font-size="9.5">10–20 个周期起</text>
+<rect x="462" y="48" width="132" height="58" rx="9" fill="#faeeda" stroke="#854f0b"/><text x="528" y="72" fill="#854f0b">04 处理异常</text><text x="528" y="90" fill="#88938a" font-size="9.5">单独标注再剔除</text>
+<rect x="610" y="48" width="132" height="58" rx="9" fill="#faeeda" stroke="#854f0b"/><text x="676" y="72" fill="#854f0b">05 评定</text><text x="676" y="90" fill="#88938a" font-size="9.5">拉回正常速度</text>
+<rect x="758" y="48" width="132" height="58" rx="9" fill="#e1f5ee" stroke="#007d7b"/><text x="824" y="72" fill="#007d7b">06 加宽放</text><text x="824" y="90" fill="#88938a" font-size="9.5">得标准时间</text>
+</g>
+<path d="M150 77 H166 M298 77 H314 M446 77 H462 M594 77 H610 M742 77 H758" stroke="#88938a" stroke-width="1.2" fill="none"/>
+<text x="16" y="140" font-size="10.5" fill="#647770">要素边界示例：手伸向螺栓（起）→ 拧到位、手离开（止）。每次记同一个点，跨周期才可比。</text>
+<text x="16" y="162" font-size="10.5" fill="#647770">异常要留痕：等料、设备报警、外来干扰——注明原因后剔除，不能因为"数字不好看"就删。</text>
+<text x="16" y="184" font-size="10.5" fill="#647770">评定系数 R：100% = 标准作业者正常速度；90% = 偏慢，110% = 偏快。评的是速度，不是给绩效打分。</text>
+</svg>
+<div class="cap">测时记录表要留原始值：改过方法的作业必须重测，旧标准自动作废</div>
+</div>
+<div class="note"><b>观测次数怎么定：</b>稳定作业常见 10–20 个周期；精度要求高时按"允许误差 / 标准差"估算样本量，周期波动大的作业要加测。秒表的输出是样本均值，不是单次读数。</div>
+</section>
+
+<section class="sec" id="sampling">
+<div class="sec-h"><span class="no">03</span><h2>工作抽样 · 不看一段，看很多个瞬间</h2><span class="hint">周期长、内容杂、人机混合作业更适合它</span></div>
+<p class="lead">工作抽样（Work Sampling）不盯着一个完整周期掐表，而是在随机时刻扫一眼：这个人在干什么、设备处于什么状态。攒够样本数，各类活动的时间占比就出来了。</p>
+<div class="duo">
+<div class="panel"><h3>什么时候用</h3><p><b>适合：</b>周期长且不固定、辅助作业多、一人管多台设备、想看"时间都花在哪"。</p><p><b>不适合：</b>要定单个精细动作的标准时间、周期极短且高度重复。</p><p><b>和秒表互补：</b>抽样告诉你"等待占了多少"，秒表告诉你"这个动作几秒"。前者找问题，后者定标准。</p></div>
+<div class="panel"><h3>一个样本量算例</h3><p>某作业"加工中"的比例预估 p ≈ 0.6，希望 95% 置信度下绝对误差 ≤ 0.05：</p><div class="fml">n ≈ Z²·p(1−p) / E² = 1.96² × 0.6 × 0.4 / 0.05² ≈ 369 次</div><p>也就是说要随机观察约 <b>370 个瞬间</b>，不是随便看几圈就下结论。样本要覆盖不同班次、不同时段，避免只抽到"状态好的时候"。</p></div>
+</div>
+<div class="note warn"><b>红线性质量：</b>随机时刻、预先定义状态类别、观察者不干预作业。如果只挑"看起来典型"的时间去看，抽样就退化成印象打分。</div>
+</section>
+
+<section class="sec" id="pts">
+<div class="sec-h"><span class="no">04</span><h2>PTS 与 MODAPTS · 没有实物也能算时间</h2><span class="hint">动作 coded，时间查表——设计阶段就能估</span></div>
+<p class="lead">PTS（预定时间标准法）把作业拆成标准动作，每个动作有查表时间，加起来就是正常时间。好处是产品还没造出来就能估工时；代价是对动作分解的一致性要求高。</p>
+<div class="cards tri">
+<div class="card"><span class="no">01</span><h3>MTM<span class="en">Methods Time Measurement</span></h3><p>动作粒度最细，时间单位 TMU（1 TMU = 0.036 s）。适合精细作业分析，学习成本高。</p><div class="k"><b>特点：</b>细、准、难</div></div>
+<div class="card"><span class="no">02</span><h3>MODAPTS<span class="en">Modular Arrangement of PTS</span></h3><p>把动作归成 <b>21 个代码</b>，1 MOD = <b>0.129 s</b>。数格子就能算，现场与工艺都能学。</p><div class="k"><b>特点：</b>粗一点，上手快</div></div>
+<div class="card"><span class="no">03</span><h3>标准资料法<span class="en">Standard Data</span></h3><p>把反复出现的作业要素的实测/PTS 时间存成数据库，新作业按要素查表组合。</p><div class="k"><b>前提：</b>要素库口径统一</div></div>
+</div>
+<div class="fml">取螺栓 M3G3 = 6 MOD　+　移到孔位 M4P5 = 9 MOD　+　扳手 M2G0A4 = 6 MOD
+合计 21 MOD × 0.129 s = <b>2.71 s</b>　→　× 1.15 宽放 = 3.12 s　→　+ 机器 1.8 s = <b>4.92 s</b></div>
+<div class="note"><b>定位要说清：</b><b>MOD 设计标准，秒表验证标准。</b>设计阶段用 PTS 估，量产之后用秒表校。两者差异大，先查动作分解是否一致、宽放是否重复计算，而不是直接改数。</div>
+</section>
+
+<section class="sec" id="ethic">
+<div class="sec-h"><span class="no">05</span><h2>现场红线 · 员工怕的不是秒表</h2><span class="hint">测时是共同找基准，不是抓把柄</span></div>
+<p class="lead">作业测定在技术上是算术，在现场是信任问题。测法不对，数字再准也没人认；一旦被当成砍单价的工具，后续所有标准工时都会被"表演"污染。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>红线</th><th>正确做法</th><th>为什么</th></tr></thead>
+<tbody>
+<tr><td>不偷偷测</td><td>提前告知班组与本人，说明用途</td><td>被发现的偷测会直接毁掉配合度</td></tr>
+<tr><td>不站正对面</td><td>站在作业者侧后方，不干扰动作</td><td>正对面会让人紧张、改变手法</td></tr>
+<tr><td>不为测时改方法</td><td>测现状；要改方法先改再重测</td><td>为测量而优化，测出来的不是现场</td></tr>
+<tr><td>不拿单次结果扣钱</td><td>标准是集体基准，差异用来改善</td><td>员工抵触的根源是怕被用来砍单价</td></tr>
+<tr><td>异常要留痕</td><td>注明原因后剔除，保留原始记录</td><td>否则任何"不好看"的数都能被删掉</td></tr>
+<tr class="trend"><td>底线</td><td colspan="2"><b>标准工时首先是一份共同约定。方法、评定、宽放、异常处置规则都摆到台面上，数字才立得住。</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · 标准工时计算实验台</h2><span class="hint">观测 × 评定 × 宽放 + 机器等待</span></div>
+<p class="lead">拨动观测时间、评定系数、宽放率、机器等待与制度工时，实验台实时拆解正常时间、宽放、标准工时与该工位的日产能上限；MOD 工况一键载入上面那个 4.92 s 算例。<b>这是教学模型，不是工厂定额</b>：机器时间按"不可与手动重叠"的简化口径处理，与具体企业、产线无关。</p>
+<div class="lab">
+<div class="lab-h"><h3>这一秒是怎么叠出来的</h3><span class="bd">OT → NT → ST → 日产能 · 一键对照 MOD 算例</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>观测时间 OT <span class="rv" id="vOt">12.5 s</span></label><input type="range" id="rngOt" min="1" max="60" step="0.5" value="12.5"></div>
+<div class="grp"><label>评定系数 R <span class="rv" id="vRate">105%</span></label><input type="range" id="rngRate" min="80" max="120" step="1" value="105"></div>
+<div class="grp"><label>宽放率 A <span class="rv" id="vAllow">15%</span></label><input type="range" id="rngAllow" min="5" max="30" step="1" value="15"></div>
+<div class="grp"><label>机器等待（不可重叠） <span class="rv" id="vMach">0 s</span></label><input type="range" id="rngMach" min="0" max="60" step="0.5" value="0"></div>
+<div class="grp"><label>每日制度工时 <span class="rv" id="vShift">480 min</span></label><input type="range" id="rngShift" min="360" max="720" step="10" value="480"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-ot="12.5" data-rate="105" data-allow="15" data-mach="0" data-shift="480">典型手动</button><button data-ot="2.71" data-rate="100" data-allow="15" data-mach="1.8" data-shift="480">MOD 算例</button><button data-ot="12.5" data-rate="80" data-allow="15" data-mach="0" data-shift="480">评定偏慢</button><button data-ot="12.5" data-rate="105" data-allow="30" data-mach="12" data-shift="480">宽放+机器</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="stSvg"></div><div class="cap">横条＝标准时间构成；蓝为正常时间、暖色为宽放、灰为机器等待</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">观测时间 OT</span><span class="mv" id="oOt">—<small>s</small></span></div>
+<div class="metric"><span class="mn">正常时间 NT = OT×R</span><span class="mv" id="oNt">—<small>s</small></span></div>
+<div class="metric"><span class="mn">宽放时间 = NT×A</span><span class="mv" id="oAl">—<small>s</small></span></div>
+<div class="metric"><span class="mn">手动标准时间</span><span class="mv" id="oManual">—<small>s</small></span></div>
+<div class="metric hi"><span class="mn">标准时间 ST（含机器）</span><span class="mv" id="oSt">—<small>s</small></span></div>
+<div class="metric"><span class="mn">日产能上限（单工位）</span><span class="mv" id="oCap">—<small>件</small></span></div>
+<div class="metric lo"><span class="mn">ST ÷ OT</span><span class="mv" id="oRatio">—<small>×</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学化简）：NT = OT × R；手动标准时间 = NT × (1+A)；ST = NT × (1+A) + M，其中 M 为不可与手动重叠的机器等待；日产能 = 制度工时 × 60 ÷ ST（单工位、无换型与停机）。MOD 工况：21 MOD × 0.129 s/ MOD = 2.71 s，评定 100%、宽放 15%、机器 1.8 s → 4.92 s。<b>数字为教学量级，未独立复核，与具体企业、产线定额无关。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>效率指标：</b>OEE、稼动率、UPH 的口径归<a href="/oee-metrics/">生产效率指标体系页</a>。本页只管"一个作业的标准几秒"。</p>
+<p><b>节拍与产能：</b>TT 怎么由需求定、产能怎么核，归<a href="/takt-capacity/">节拍与产能页</a>；本页提供它要用的 ST 输入。</p>
+<p><b>线平衡：</b>把标准工时放到山积表上分到工位，归<a href="/line-balancing/">线平衡与山积表页</a>。</p>
+<p><b>现场落地：</b>三要素、组合票与标准作业的维持，归<a href="/standard-work/">标准作业与现场维持页</a>。</p>
+<p><b>产线实例：</b>发动机与电机产线页的平衡墙用的是那条线的具体工时，<a href="/engine-plant/">发动机产线页</a>、<a href="/motor-production/">电机产线页</a>各管各的实例。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>标准工时构成、评定与宽放分类：工业工程/工作测定公开教材口径</li>
+<li>秒表法步骤与观测次数：IE 现场作业测定通行做法</li>
+<li>工作抽样样本量公式 n = Z²p(1−p)/E²：统计抽样在作业测定中的应用</li>
+<li>MODAPTS：1 MOD = 0.129 s、21 个动作代码；算例为公开资料中的教学示例</li>
+<li>测时现场纪律：IE 实践中的通行注意事项，非某一企业制度</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台参数与结果为教学化简量级，未独立复核，与具体企业、产线定额无关。基准区间为行业经验值。本页为教学梳理，不构成劳动定额、绩效考核或薪酬结算依据。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return n.toFixed(d===undefined?2:d)}
+function calc(){
+  var ot=+$('rngOt').value, rate=+$('rngRate').value, allow=+$('rngAllow').value,
+      mach=+$('rngMach').value, shift=+$('rngShift').value;
+  $('vOt').textContent=fmt(ot,2).replace(/\.?0+$/,'')+' s';
+  $('vRate').textContent=rate+'%'; $('vAllow').textContent=allow+'%';
+  $('vMach').textContent=fmt(mach,1).replace(/\.0$/,'')+' s'; $('vShift').textContent=shift+' min';
+  var nt=ot*rate/100, al=nt*allow/100, manual=nt+al, st=manual+mach;
+  var cap=st>0?shift*60/st:0;
+  $('oOt').innerHTML=fmt(ot,2).replace(/\.?0+$/,'')+'<small>s</small>';
+  $('oNt').innerHTML=fmt(nt,2)+'<small>s</small>';
+  $('oAl').innerHTML=fmt(al,2)+'<small>s</small>';
+  $('oManual').innerHTML=fmt(manual,2)+'<small>s</small>';
+  $('oSt').innerHTML=fmt(st,2)+'<small>s</small>';
+  $('oCap').innerHTML=fmt(cap,0)+'<small>件</small>';
+  $('oRatio').innerHTML=fmt(st/ot,2)+'<small>×</small>';
+  draw(ot,nt,al,mach,st);
+  var note=rate<95?'评定系数低于 95%：这位作业者明显慢于标准速度，不能直接拿他的观测值当标准。':(rate>110?'评定系数高于 110%：在按偏快速度折算，直接用于产量计划会偏高。':'评定系数在正常区间，标准工时的快慢基准没有明显偏斜。');
+  var w=allow>20?'宽放率超过 20%：先核对是否把异常停机、待料也算了进去——那些不该由作业者承担。':(allow<8?'宽放率低于 8%：疲劳与生理需要是否漏算？偏紧的标准会在现场被"表演"出来。':'宽放率在常见 10–15% 区间附近。');
+  $('labFind').innerHTML='<b>读这组数：</b>观测 '+fmt(ot,2).replace(/\.?0+$/,'')+' s，经 '+rate+'% 评定得正常时间 '+fmt(nt,2)+' s，加 '+allow+'% 宽放与 '+fmt(mach,1).replace(/\.0$/,'')+' s 机器等待，标准时间 '+fmt(st,2)+' s；单工位日产能上限约 '+fmt(cap,0)+' 件。'+note+w+'<b>数字为教学量级，与具体产线无关。</b>';
+}
+function draw(ot,nt,al,mach,st){
+  var W=680,H=188,x0=16,barW=W-2*x0,y=62,barH=46,scale=barW/Math.max(st,ot,1);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="标准时间构成：观测时间 '+fmt(ot,2)+' 秒，正常时间 '+fmt(nt,2)+' 秒，宽放 '+fmt(al,2)+' 秒，机器等待 '+fmt(mach,1)+' 秒，标准时间 '+fmt(st,2)+' 秒">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  s+='<text x="'+x0+'" y="24" font-size="10.5" fill="#88938a" letter-spacing="1">STANDARD TIME · OT → NT → +A → +M</text>';
+  // 观测时间参考条
+  s+='<text x="'+x0+'" y="49" font-size="10" fill="#647770">观测 OT</text>';
+  s+='<rect x="'+x0+'" y="53" width="'+Math.max(1,ot*scale).toFixed(1)+'" height="14" rx="3" fill="#f1efe8" stroke="#5f5e5a"/>';
+  s+='<text x="'+(x0+Math.max(1,ot*scale)+6).toFixed(1)+'" y="64" font-size="9.5" fill="#5f5e5a">'+fmt(ot,2).replace(/\.?0+$/,'')+' s</text>';
+  // 标准时间堆叠
+  var segs=[{v:nt,c:'#e6f1fb',s:'#185fa5',n:'正常时间 NT'},{v:al,c:'#faeeda',s:'#854f0b',n:'宽放'},{v:mach,c:'#f1efe8',s:'#5f5e5a',n:'机器'}];
+  var x=x0;
+  for(var i=0;i<segs.length;i++){
+    var w=Math.max(0,segs[i].v*scale);
+    if(w>0){s+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+barH+'" fill="'+segs[i].c+'" stroke="'+segs[i].s+'" stroke-width="1"/>';
+      if(w>56){s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+20)+'" font-size="9.5" fill="'+segs[i].s+'" text-anchor="middle">'+segs[i].n+'</text>';
+        s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+36)+'" font-size="9" fill="'+segs[i].s+'" text-anchor="middle">'+fmt(segs[i].v,2)+' s</text>';}}
+    x+=w;
+  }
+  s+='<text x="'+x0+'" y="'+(y+barH+20)+'" font-size="10.5" fill="#183e3b">ST = '+fmt(nt,2)+' × (1+宽放) + 机器 = <tspan fill="#854f0b">'+fmt(st,2)+' s</tspan>　·　ST÷OT = '+fmt(st/ot,2)+'×</text>';
+  s+='<text x="'+x0+'" y="'+(y+barH+40)+'" font-size="9.5" fill="#88938a">机器时间按"不可与手动重叠"计入；若人能在自动期间做下一件，周期应取两者较大值而非相加</text>';
+  s+='</svg>';
+  $('stSvg').innerHTML=s;
+}
+['rngOt','rngRate','rngAllow','rngMach','rngShift'].forEach(function(id){$(id).addEventListener('input',calc)});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  var m=['Ot','Rate','Allow','Mach','Shift'],keys=['ot','rate','allow','mach','shift'];
+  for(var j=0;j<m.length;j++)$('rng'+m[j]).value=this.getAttribute('data-'+keys[j]);
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>
