@@ -241,8 +241,8 @@ footer a:hover{text-decoration:underline}
   <p class="bal-note"><b>读图：</b>横轴为该线全部工位（工位号＋工序名），柱高为示意周期时间 CT；<b style="color:#A32D2D">红色虚线</b>＝整线节拍 ATT（取瓶颈×1.05 取整，留约 5% 余量），<b style="color:#BA7517">橙色虚线</b>＝最高工时（瓶颈工位，红线柱标红），<b style="color:#5F5E5A">灰色虚线</b>＝最低工时。平衡率＝ΣCT÷（瓶颈 CT×工位数）。工时按工艺复杂度生成的示意值（秒），非实测，仅用于展示线平衡结构；顶部巡游或点选工位时，本节自动切换到所属线体并高亮当前工位。</p>
 </section>
 
-<section class="sec" id="source">
-<div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<details class="srcfold sec" id="source">
+<summary class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">点击展开 · 与相邻专题的边界 · 资料出处</span></summary>
 <div class="duo">
 <div class="panel"><h3>与相邻专题的边界</h3>
 <p><b>内燃机页：</b>四冲程循环、曲柄连杆机构、配气与示功图归<a href="/ice-engine/">内燃机页</a>。本页只讲这些零件怎么被造出来、怎么装起来。</p>
@@ -324,6 +324,12 @@ footer a:hover{text-decoration:underline}
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style>
 <div class="vgTitle">视频 · 四缸内燃机生产制造</div>
 <div class="vgRow">

@@ -378,8 +378,8 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     </div>
   </section>
 
-  <section class="sec" id="source">
-    <div class="sec-h"><span class="no">04</span><h2>口径与来源</h2></div>
+  <details class="srcfold sec" id="source">
+    <summary class="sec-h"><span class="no">04</span><h2>口径与来源</h2><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
     <div class="panel" style="font-size:13px">
       <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）。主干为七类顶层要素：统筹 Orchestrate 与六类执行流程 Plan / Order / Source / Transform / Fulfill / Return；OE1–OE13 是统筹层下的二级流程，绩效属性用于评估全流程。站内教学骨架沿用经典五类，现行 SCOR DS 14.0 已扩为三类八项，口径对照见 <a href="/scm/orchestrate/performance/">绩效度量页</a>；其中环境与社会属性的合规落点见 <a href="/scm/orchestrate/green/">绿色供应链与 CBAM</a>。标准原文与许可见 <a href="/scm/resource-map/">模型资源地图 01 节</a>。</p>
       <p style="margin:0"><b style="color:var(--teal)">与材料选型的边界：</b><a href="/plastic-packaging/">常用塑料包装选型</a>归在材料分类，讲材料本身；本页建议的包装页归供应链，讲包装在物流链里的作用。两页不合并、不互相替代。</p>
@@ -514,6 +514,12 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style>
 <div class="vgTitle">视频 · 供应链管理 · 领域框架总览</div>
 <div class="vgRow">

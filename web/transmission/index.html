@@ -93,6 +93,12 @@ table.rt tr.trend td b{color:var(--teal)}
 .srclist{font-size:12px;color:var(--muted);line-height:1.9}
 .srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
 .srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
@@ -211,8 +217,8 @@ table.rt tr.trend td b{color:var(--teal)}
 </div>
 </section>
 
-<section class="sec" id="source">
-<div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<details class="srcfold sec" id="source">
+<summary class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">点击展开 · 与相邻专题的边界 · 资料出处</span></summary>
 <div class="duo">
 <div class="panel"><h3>齿轮与材料细节的边界</h3><p><b>齿轮设计页：</b>齿轮几何、啮合、强度校核、精度与失效形式，归<a href="/gear-design/">齿轮设计页</a>。本页只讲速比、机构与整车性能，不下到齿形与材料。</p>
 <p><b>轴与轴承页：</b>轴系支撑、轴承选型与失效，归<a href="/shaft-bearing/">轴与轴承页</a>。传动轴与半轴的支承细节不在本页。</p>

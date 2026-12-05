@@ -298,7 +298,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <div class="note"><b>模型口径：</b>PMSM 相对效率市区 95 / 市郊 94 / 高速 91 / 全油门 90（高速含弱磁损失）；IM 为 89 / 91 / 94 / 92。稀土用量按每台永磁电机 1 份、异步 0 份计，成本以单台永磁为 1、异步为 0.85，双电机另乘 1.7 的机构与控制器系数。<b>结果为量级比较，未独立复核，不构成选购建议。</b></div>
 </div>
 </section>
-<section class="sec" id="source"><div class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<details class="srcfold sec" id="source"><summary class="sec-h"><span class="no">06</span><h2>跨域接口与资料口径</h2><span class="hint">点击展开 · 与相邻专题的边界 · 资料出处</span></summary>
 <div class="notice">车型配置为在售年款的公开参数整理，不同年款/配置可能不同；媒体与百科口径存在代际冲突时以厂商与主流汽车网站的当期参数为准，并在下方注明。本页 3D、曲线与示意均为教学重绘，不代表工程实测。</div>
 <ul class="src">
 <li>车型组合分类参考：<a href="https://www.yiche.com/" target="_blank" rel="noopener noreferrer">易车</a>、<a href="https://www.pcauto.com.cn/" target="_blank" rel="noopener noreferrer">太平洋汽车</a> 的在售车型参数页（2026 年在售款）。</li>
@@ -404,6 +404,12 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style>
 <div class="vgTitle">视频 · 永磁同步 vs 感应异步驱动电机</div>
 <div class="vgRow">

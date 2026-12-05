@@ -268,8 +268,8 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
   </section>
 
   <!-- 07 口径 -->
-  <section class="sec" id="source">
-    <div class="sec-h"><span class="no">07</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+  <details class="srcfold sec" id="source">
+    <summary class="sec-h"><span class="no">07</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
     <div class="panel" style="font-size:12.5px;color:var(--muted)">
       <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>Return 流程取自 ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）；标准原文与许可见 <a href="/scm/resource-map/">模型资源地图 01 节</a>。</p>
       <p style="margin:0 0 10px"><b style="color:var(--teal)">方法口径：</b>RMA 退货授权、逆向回收与退货分级、净回收价值口径为物流与售后领域的通用做法，见常规教材与行业公开资料；只讲通用方法，不引用企业内部数据。</p>
@@ -298,6 +298,12 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style>
 <div class="vgTitle">视频 · 逆向物流与退货作业</div>
 <div class="vgRow">

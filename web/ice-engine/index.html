@@ -258,8 +258,8 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
     </div>
   </section>
 
-  <section class="sec" id="source">
-<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+  <details class="srcfold sec" id="source">
+<summary class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">点击展开 · 与相邻专题的边界 · 资料出处</span></summary>
 <div class="duo">
 <div class="panel"><h3>与相邻专题的边界</h3>
 <p><b>传动系统页：</b>曲轴之后的减速、变速、差速与四驱耦合归<a href="/transmission/">传动系统页</a>。本页的力学链条止于曲轴输出的净气体转矩。</p>
@@ -340,6 +340,12 @@ window.addEventListener('error',function(e){var b=document.getElementById('errBa
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style>
 <div class="vgTitle">视频 · 四冲程内燃机</div>
 <div class="vgRow">

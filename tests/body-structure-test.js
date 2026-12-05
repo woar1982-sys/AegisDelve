@@ -13,7 +13,8 @@ ok(d.title.includes('车身结构')&&d.title.includes('Aegis Delve'),'页标题�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/body-structure/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','bod','path','mat','cast','crash','aero','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===9,'共 9 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===8,'共 9 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 ok(d.querySelectorAll('table.rt').length===1,'共 1 张对照表，实际 '+d.querySelectorAll('table.rt').length);
 const txt=d.body.textContent;
 ['白车身','覆盖件','承载式','下车体','上车体','承载路径','抗扭刚度','热成型钢','铝合金','点焊','自冲铆接','一体压铸','吸能区','乘员舱','小偏置','约束系统','传力路径','风阻','NVH','Cd','模态','风噪'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));

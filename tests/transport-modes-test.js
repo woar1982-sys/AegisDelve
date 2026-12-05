@@ -14,7 +14,8 @@ ok(d.title.includes('运输与装载'),'标题含运输与装载（已并入装�
 ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/scm/fulfill/transport/"]'),'canonical 指向新页');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['position','road','inland','sea','railair','multi','chooser','link','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
-ok(d.querySelectorAll('section.sec').length===14,'共 14 节，实际 '+d.querySelectorAll('section.sec').length);
+ok(d.querySelectorAll('section.sec').length===13,'共 14 节，实际 '+d.querySelectorAll('section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 const txt=d.body.textContent.replace(/\s+/g,'');
 ['厢式货车','平板车','高栏','冷藏','罐式','集装箱拖车','甩挂','驳船','江海直达','TEU','CY','CFS','班轮','租船','中欧班列','腹舱','全货机','海铁联运','江海联运','公铁联运','一次委托','一份单证','一次保险','全程责任'].forEach(k=>{
   ok(txt.indexOf(k.replace(/\s/g,''))>=0,'正文含关键概念 '+k);

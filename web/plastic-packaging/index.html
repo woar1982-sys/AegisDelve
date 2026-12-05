@@ -95,7 +95,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:0 8px 34px;color:var(--dim);f
   <span class="brand">AEGIS DELVE / MATERIALS</span>
   <nav>
     <a href="#sec-share">01 市场占比</a><a href="#sec-perf">02 性能矩阵</a><a href="#sec-cost">03 成本</a>
-    <a href="#sec-form">04 形态映射</a><a href="#sec-scene">05 场景选型</a><a href="#sec-loop">06 一次性与循环</a><a href="#sec-source">07 来源</a>
+    <a href="#sec-form">04 形态映射</a><a href="#sec-process">05 成型工艺</a><a href="#sec-scene">06 场景选型</a><a href="#sec-loop">07 一次性与循环</a><a href="#sec-source">08 来源</a>
   </nav>
 </div>
 <main>
@@ -174,15 +174,44 @@ footer{max-width:var(--wide);margin:0 auto;padding:0 8px 34px;color:var(--dim);f
   <div class="grid3" id="formCards"></div>
 </section>
 
+<section class="card" id="sec-process">
+  <div class="sec-h"><span class="no">05</span><h2>塑料成型主要工艺：模具与设备</h2><span class="tag">六类工艺 · 从原料到包装件</span></div>
+  <p class="lead">选完材料，还要选工艺——同一个 PP，注塑成周转箱、吸塑成内托、挤出成中空板、发泡成缓冲衬，靠的是四套完全不同的模具和设备。这一节按包装件形状反查工艺，把成型方法、模具结构与设备一次讲清。以下均为热塑性塑料的包装成型；热固性的压塑/传递成型不在汽车零件包装常规范围内。</p>
+  <div class="tbl-wrap"><table id="processTable">
+    <thead><tr><th>工艺</th><th>一句话原理</th><th>典型包装件</th><th>模具</th><th>设备</th><th>常用材料</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <h3 style="font-size:15px;margin:0 0 8px">模具长什么样：三种典型结构</h3>
+      <div class="zoom-wrap">
+        <svg class="mapsvg" viewBox="0 0 720 470" role="img" aria-label="注塑模、吹塑模、吸塑模三种模具结构对比示意图">
+          <rect width="720" height="470" fill="#ffffff"/>
+          <text x="20" y="28" font-size="16" font-weight="600" fill="#183e3b">三种模具的核心差别：闭合高压 / 对开吹气 / 单面吸附</text>
+          <g id="moldDiagram"></g>
+        </svg>
+      </div>
+      <p class="mini" style="margin-top:7px">示意图只表达结构差异，非工程图；实际模具有浇注、冷却、排气、顶出等完整系统。</p>
+    </div>
+    <div>
+      <h3 style="font-size:15px;margin:0 0 8px">怎么选：先看形状，再看批量与精度</h3>
+      <div id="processRec" class="rec-card" style="min-height:auto"></div>
+      <div class="opt" id="processOpts" style="margin-top:12px"></div>
+      <div class="note"><b>一句经验法则：</b>大批量精密结构件走注塑；中空容器走吹塑；薄壁内托与打样阶段走吸塑；连续板材/片材走挤出；缓冲内衬首选 EPP（循环）或 EPE（一次性）。模具费要能被产量摊薄——小批量改型只换吸塑内衬，比重开注塑模划算得多。</div>
+    </div>
+  </div>
+  <div class="note"><b>成本核算口径：</b>单件成本 = 材料 + 成型工时 + <b>模具摊销</b> + 物流 + 损耗。模具费（注塑模常见 8–15 万元、挤出吹塑模 3–6 万元、吸塑铝模几千至 2 万元）与寿命（约 50 万 / 20–30 万 / 5–10 万次）随钢材、腔数、精度差异很大，此处仅为选型初判量级，正式决策要按具体零件询价并做模流分析。</div>
+</section>
+
 <section class="card" id="sec-scene">
-  <div class="sec-h"><span class="no">05</span><h2>按零件类型反查推荐组合</h2><span class="tag">互动</span></div>
+  <div class="sec-h"><span class="no">06</span><h2>按零件类型反查推荐组合</h2><span class="tag">互动</span></div>
   <p class="lead">选一类你实际负责的零件，给出材料组合、关键指标与容易踩的坑。这是把前面几节落到日常选型上的入口。</p>
   <div class="opt" id="sceneOpts"></div>
   <div id="sceneRec"></div>
 </section>
 
 <section class="card" id="sec-loop">
-  <div class="sec-h"><span class="no">06</span><h2>一次性 vs 循环：回路条件比材料更关键</h2><span class="tag">决策 + 盈亏平衡</span></div>
+  <div class="sec-h"><span class="no">07</span><h2>一次性 vs 循环：回路条件比材料更关键</h2><span class="tag">决策 + 盈亏平衡</span></div>
   <p class="lead">循环包装不是“贵一点的托盘”，而是一套需要有人管回收的物流系统。同样的 EPP 托盘，在闭环回路里每次成本可以低于一次性 EPE；在开放回路里反而更贵。</p>
   <div class="grid2">
     <div class="tbl-wrap"><table>
@@ -211,12 +240,12 @@ footer{max-width:var(--wide);margin:0 auto;padding:0 8px 34px;color:var(--dim);f
   </div>
 </section>
 
-<section class="card" id="sec-source">
-  <div class="sec-h"><span class="no">07</span><h2>数据来源与口径说明</h2><span class="tag">逐条可查</span></div>
+<details class="srcfold card" id="sec-source">
+  <summary class="sec-h"><span class="no">08</span><h2>数据来源与口径说明</h2><span class="tag">逐条可查 · 点击展开</span></summary>
   <p class="lead">本页数据全部来自公开可查的市场报告、行业技术资料与供应商技术说明。市场报告多为核心结论摘要，具体数值以原报告为准；供应商资料用于工程做法参考，不代表行业标准。</p>
   <div class="grid2 src" id="sourceList"></div>
   <div class="note"><b>免责说明：</b>价格区间与占比随年份、地区、采购量波动。本页用于选型入门与内部沟通，不构成采购报价、质量承诺或 OEM 包装规范替代。涉及三电、高压与 ESD 场景，最终以整车厂包装规范与 ISTA / IATF 16949 相关验证为准。</div>
-</section>
+</details>
 </main>
 
 <section class="adVidGrid" id="adVidGrid_plastic-packaging">
@@ -238,6 +267,12 @@ footer{max-width:var(--wide);margin:0 auto;padding:0 8px 34px;color:var(--dim);f
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style>
 <div class="vgTitle">视频 · 常用塑料包装选型</div>
 <div class="vgRow">
@@ -366,6 +401,14 @@ var SOURCES=[
   {n:'亿方新材料 · PET 和 PP 韧性对比与选型',u:'https://www.zjyifa.com/news/pet/843.html',d:'2026 年 PP 拉丝料约 9100–9200 元/吨、PET 瓶片约 8258 元/吨，以及再生料价格。'},
   {n:'百度爱采购 · 包装容器塑胶原料',u:'https://b2bwiki.baidu.com/encyclopedic/plastic-raw-materials-for-packaging-containers',d:'PE/PP/PET/PS 密度、熔点、价格区间与加工温度。'},
   {n:'UTW · 全球及中国 EPE 珍珠棉行业产业链分析报告',u:'https://www.utw.net.cn/2191/view-387623-1.html',d:'LDPE 2025 均价约 9450 元/吨、汽车零部件 EPE 用量与再生料渗透率。'}
+ ]},
+ {g:'成型工艺与模具设备',items:[
+  {n:'模王网 · 注塑、吹塑、吸塑三大工艺的模具视角解析',u:'https://www.mujubaojia.com/article/2651',d:'注塑模结构、吹塑夹坯口与排气、吸塑真空孔布局；模具成本与寿命量级。'},
+  {n:'模王网 · 三大工艺对比与选型指南',u:'https://www.mujubaojia.com/article/2161',d:'精度 ±0.02 mm、吹气 0.2–1.0 MPa、吸塑负压 0.04–0.08 MPa 等工艺参数与选型顺序。'},
+  {n:'宁波市模具行业协会 · 注塑模具结构组成',u:'http://nbmjxh.net/h-nd-13384.html',d:'动模/定模、浇注、成型零件、调温、排气、导向、顶出六大系统。'},
+  {n:'搜狗百科 · 塑料模具',u:'https://baike.sogou.com/v64554334.htm',d:'注塑/挤出/吹塑/压塑模具的分类、原理与对应设备。'},
+  {n:'华创 EPP · EPP 发泡工艺全流程',u:'https://zh.eppfoamservice.com/news/the-epp-foaming-process-from-polypropylene-pellets-to-high-performance-foam',d:'HMSPP 珠粒、高压釜浸渍、预发泡 15–45 倍、熟化与蒸汽熔结成型。'},
+  {n:'科力机械 · 珍珠棉物理发泡原理',u:'http://keli-foammachine.com/sys-nd/172.html',d:'LDPE 挤出物理发泡：丁烷/CO₂ 注入、均化保压、模头膨胀与冷却定型。'}
  ]}
 ];
 
@@ -475,7 +518,91 @@ var selMat='pp';
   });
 })();
 
-/* ---------- 05 场景反查 ---------- */
+/* ---------- 05 成型工艺 ---------- */
+var PROCESSES=[
+ {k:'注塑',p:'熔体高压注入闭合钢模，保压冷却后顶出',u:'周转箱/筐、托盘、箱盖、卡扣箱、精密内衬、瓶盖',m:'动模+定模；浇注/成型零件/冷却/排气/导向/顶出六大系统，复杂件加侧向抽芯',e:'注塑机（合模单元+注射单元）+ 模温机/冷水机/机械手',t:'PP、HDPE、ABS、PC',
+  d:'尺寸精度可达 ±0.02 mm，适合大批量、带筋位卡扣的刚性承载件；模具开发约 25–40 天，寿命 50 万次以上。'},
+ {k:'挤出',p:'螺杆熔融塑化，熔体连续通过口模，冷却定径牵引',u:'PP/PET 片材（供吸塑）、中空板/蜂窝板围板、薄膜、异型材',m:'机头+口模（非闭合型腔），靠流道分配与口模间隙控制截面；后接定径套/压辊',e:'单/双螺杆挤出机 + 换网器 + 熔体泵 + 模头 + 三辊压光 + 牵引收卷',t:'PP、PE、PET、PS',
+  d:'连续化、效率高、模具与单件成本低；只能做等截面产品，不能做封闭复杂立体件。'},
+ {k:'挤出吹塑 EBM',p:'挤出管状型坯趁热夹入对开模、封底、吹气贴模冷却',u:'化工桶/机油桶、大中空容器、吹塑底托与托盘',m:'两瓣式铝模/钢模；关键是夹坯口（15°–30°）、排气槽、贴型腔的冷却水道；壁厚靠机头口模与型坯程序控制',e:'挤出吹塑中空成型机（挤出机+储料式机头+合模+吹气+去飞边）',t:'HDPE、PP',
+  d:'中空容器性价比最高的路线；吹气压力约 0.2–1.0 MPa，模具寿命约 20–30 万次。'},
+ {k:'注拉吹 ISBM',p:'先注塑瓶坯，加热后拉伸杆纵拉+吹气横拉双向取向',u:'PET 矿泉水/饮料/食用油瓶、日化瓶、薄壁广口罐',m:'两套模：注射瓶坯模（多腔高精度）+ 吹塑模（两瓣铝模、含底模与瓶口镶块）',e:'注塑机 + 吹瓶机（两步法），或一步法注拉吹机',t:'PET、PP',
+  d:'瓶口尺寸精、无飞边、透明度与强度高，可轻量化薄壁；代价是模具投入相当于两套。'},
+ {k:'热成型/吸塑',p:'片材加热软化，真空负压或正压吸附于单面模，冷却冲切',u:'吸塑内托/泡壳、透明视窗盒、杯盒、围板箱底盖',m:'只有单面模（凸模或凹模），无动定模合模；铝模常用，小批量可树脂/石膏/木模；真空孔 0.5–1.5 mm、孔距 20–30 mm，脱模斜度≥3°',e:'热成型机（夹持—加热—成型—冷却—脱模）+ 冲切机/CNC',t:'PET、PVC、PS、PP、PETG',
+  d:'模具最便宜、开发 7–15 天，适合薄壁浅腔与打样；壁厚均匀性差、转角易偏薄，不能有底切。'},
+ {k:'发泡 EPP',p:'HMSPP 珠粒预发泡→熟化→填模→蒸汽熔结成型',u:'仿形缓冲内衬、周转箱内衬、多卡位托盘、垫块、保温箱',m:'铝合金蒸汽箱成型模：带汽室、通气塞、分型面密封与冷却水路；承受反复蒸汽热循环而非熔体高压',e:'预发泡机 + 熟化料仓 + EPP 蒸汽成型机 + 烘干房 + CNC 修边',t:'EPP（HMSPP 珠粒）',
+  d:'闭孔、可多次冲击回弹、可回收，密度 15–200 g/L；尺寸精度低于注塑，单价高于 EPS，适合循环周转。'},
+ {k:'发泡 EPE',p:'LDPE 熔体注入物理发泡剂，口模挤出瞬间膨胀冷却定型',u:'珍珠棉卷/片、护角护边、异形冲切件、复合内衬、袋',m:'发泡模头（环形/片状口模）决定泡管直径与片材宽厚；异形件靠冲切刀模、热压、CNC 二次加工',e:'珍珠棉发泡机（挤出主机+发泡剂注入+模头+冷却牵引收卷）',t:'LDPE + 丁烷/CO₂',
+  d:'密度常见 20–30 kg/m³，柔软贴身、防潮；本质是 LDPE 发泡体，可回收但并非生物降解，易掉屑不适合洁净产线高频周转。'}
+];
+(function(){
+  var tb=document.querySelector('#processTable tbody');
+  PROCESSES.forEach(function(p){
+    var tr=document.createElement('tr');
+    ['k','p','u','m','e','t'].forEach(function(key,i){
+      var td=document.createElement('td');
+      if(i===0){td.innerHTML='<b>'+p.k+'</b>';td.style.whiteSpace='nowrap';}
+      else td.textContent=p[key];
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+})();
+(function(){
+  var g=document.getElementById('moldDiagram');
+  if(!g)return;
+  function t(x,y,s,sz,col,w){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||12)+'" fill="'+(col||'#5f5e5a')+'"'+(w?' font-weight="600"':'')+'>'+s+'</text>';}
+  function box(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#e8eff0" stroke="#7d9a99" stroke-width="1.5" rx="3"/>';}
+  var s='';
+  // 注塑模
+  s+=t(20,58,'① 注塑模 · 闭合高压',14,'#183e3b',1);
+  s+=box(40,80,110,66)+box(158,80,110,66);
+  s+=t(58,112,'定模',13,'#007d7b',1)+t(180,112,'动模',13,'#007d7b',1);
+  s+='<path d="M150 82 q20 30 0 62" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/>';
+  s+=t(62,170,'浇口 → 型腔（闭合后保压）',11)+t(62,188,'顶出机构在动模侧',11);
+  // 吹塑模
+  s+=t(266,58,'② 吹塑模 · 对开吹气',14,'#183e3b',1);
+  s+=box(286,80,65,110)+box(363,80,65,110);
+  s+='<ellipse cx="357" cy="135" rx="12" ry="52" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/>';
+  s+='<path d="M357 82 v106" stroke="#007d7b" stroke-width="2" stroke-dasharray="4 3"/>';
+  s+=t(292,212,'夹坯口在分型面，型坯吹胀贴壁',11);
+  // 吸塑模
+  s+=t(452,58,'③ 吸塑模 · 单面吸附',14,'#183e3b',1);
+  s+='<path d="M470 84 h200" stroke="#854f0b" stroke-width="3"/>';
+  s+=t(474,76,'加热片材',11,'#854f0b');
+  s+='<path d="M478 88 l14 34 M500 88 l10 50 M530 88 v64 M560 88 l-10 50 M588 88 l-14 34" fill="none" stroke="#007d7b" stroke-width="1.6"/>';
+  s+='<path d="M470 152 q80 40 200 0 v34 h-200 z" fill="#e8eff0" stroke="#7d9a99" stroke-width="1.5"/>';
+  s+=t(482,206,'单面凹模 + 真空孔，无上下合模',11);
+  // 底部提示
+  s+=t(20,246,'共同点：材料都要先熔融或软化；差别在于「怎么把料变成形状」——闭合注射、对开吹胀、单面吸附。',12,'#854f0b');
+  g.innerHTML=s;
+})();
+(function(){
+  var opts=[
+   {k:'刚性周转箱 / 带卡扣',v:'注塑',d:'要筋位、堆码承重与尺寸稳定，且批量够大摊薄模具费。'},
+   {k:'机油桶 / 化工中空容器',v:'挤出吹塑 EBM',d:'封闭中空、壁不需要极精，两瓣模最划算。'},
+   {k:'PET 透明瓶',v:'注拉吹 ISBM',d:'瓶口精度与透明度要求高，双向取向提强度。'},
+   {k:'薄壁吸塑内托 / 打样',v:'热成型/吸塑',d:'浅腔开放件、改型频繁，铝模便宜、7–15 天可交。'},
+   {k:'围板箱围板 / 连续片材',v:'挤出',d:'等截面连续型材，效率最高。'},
+   {k:'仿形缓冲内衬（循环）',v:'发泡 EPP',d:'闭孔耐多次冲击、不掉屑、可回收，适配洁净产线。'},
+   {k:'一次性软防护 / 护角',v:'发泡 EPE',d:'柔软贴身、成本低，但不适合高频周转与洁净车间。'}
+  ];
+  var ob=document.getElementById('processOpts'),out=document.getElementById('processRec');
+  function show(i){
+    var o=opts[i],p=PROCESSES.filter(function(x){return x.k===o.v;})[0];
+    out.innerHTML='<h3>'+o.k+' → '+o.v+'</h3><p>'+o.d+'</p><span class="pill">模具：'+p.m.split('；')[0]+'</span><span class="pill">设备：'+p.e.split(' + ')[0]+'</span><p class="mini">'+p.d+'</p>';
+    [].forEach.call(ob.children,function(b,j){b.className=j===i?'on':'';});
+  }
+  opts.forEach(function(o,i){
+    var b=mk('button',null,o.k);b.type='button';
+    b.addEventListener('click',function(){show(i);});
+    ob.appendChild(b);
+  });
+  show(0);
+  window.__PP_PROCESS__={PROCESSES:PROCESSES,select:show};
+})();
+
+/* ---------- 06 场景反查 ---------- */
 var curScene='battery';
 (function(){
   var opts=document.getElementById('sceneOpts'),out=document.getElementById('sceneRec');
@@ -498,7 +625,7 @@ var curScene='battery';
   render();
 })();
 
-/* ---------- 06 盈亏平衡 ---------- */
+/* ---------- 07 盈亏平衡 ---------- */
 var ONEWAY=8,SETUP=120,LIFE=300,PER=0.7;
 (function(){
   var range=document.getElementById('tripRange'),val=document.getElementById('tripVal');
@@ -529,7 +656,7 @@ var ONEWAY=8,SETUP=120,LIFE=300,PER=0.7;
   window.__PP_CALC__=function(n){range.value=n;calc();return {oneway:ONEWAY*n,loop:SETUP+PER*n,be:be};};
 })();
 
-/* ---------- 07 来源 ---------- */
+/* ---------- 08 来源 ---------- */
 (function(){
   var box=document.getElementById('sourceList');
   SOURCES.forEach(function(gp){
@@ -550,7 +677,7 @@ var ONEWAY=8,SETUP=120,LIFE=300,PER=0.7;
   var pct=document.getElementById('lbPct'),titleEl=document.getElementById('lbTitle');
   if(!lb||!stage)return;
   var clip=null,tx=0,ty=0,k=1,base=1,MIN=0.5,MAX=8;
-  var titles=['市场占比图','性能雷达图','原料价格区间图','盈亏平衡曲线'];
+  var titles=['市场占比图','性能雷达图','原料价格区间图','盈亏平衡曲线','三种模具结构对比图'];
   var svgs=[].slice.call(document.querySelectorAll('.mapsvg'));
   svgs.forEach(function(svg,i){
     var wrap=mk('div','zoom-wrap');svg.parentNode.insertBefore(wrap,svg);wrap.appendChild(svg);

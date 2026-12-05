@@ -13,7 +13,8 @@ ok(d.title.includes('生产效率指标')&&d.title.includes('Aegis Delve'),'页�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/oee-metrics/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','time','oee','rate','prod','trap','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 const txt=d.body.textContent;
 ['OEE','时间开动率','性能开动率','合格品率','稼动率','可动率','开动率','TEEP','UPH','UPPH','六大损失','分母'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
 ok(txt.includes('不构成考核、结算或投资建议'),'使用声明存在');

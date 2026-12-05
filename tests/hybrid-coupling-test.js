@@ -13,7 +13,8 @@ ok(d.title.includes('混动耦合')&&d.title.includes('Aegis Delve'),'页标题�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/hybrid-coupling/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','pos','arch','cases','split','energy','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 ok(d.querySelectorAll('table.rt').length===2,'共 2 张对照表，实际 '+d.querySelectorAll('table.rt').length);
 const txt=d.body.textContent;
 ['HEV','PHEV','EREV','MHEV','P0','P1','P2','P3','P4','功率分流','串并联','增程','行星排','THS','DM-i','3DHT','SOC','ECMS','CD','CS','Willis','8.9 kWh/L'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));

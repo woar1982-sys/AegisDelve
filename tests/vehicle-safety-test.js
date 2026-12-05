@@ -13,7 +13,8 @@ ok(d.title.includes('整车安全体系')&&d.title.includes('Aegis Delve'),'页�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/vehicle-safety/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','trio','asil','fusa','sotif','cyber','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 const txt=d.body.textContent;
 ['功能安全','预期功能安全','网络安全','ISO 26262','ISO 21448','21434','ASIL','严重度','暴露度','可控性','安全目标','SOTIF','TARA','OTA','质量管理'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
 ok(txt.includes('不构成功能安全开发、认证或合规建议'),'使用声明存在');

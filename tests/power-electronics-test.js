@@ -14,7 +14,8 @@ ok(d.title.includes('电控')&&d.title.includes('Aegis Delve'),'页标题正确'
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/power-electronics/','canonical 路径为 /power-electronics/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','mcu','device','power','vcu','lab','cost','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 ok(d.querySelectorAll('table.rt').length===5,'共 5 张对照表，实际 '+d.querySelectorAll('table.rt').length);
 const txt=d.body.textContent;
 ['FOC','SVPWM','IGBT','SiC','98.5%','ASIL-D','预充','V2G','OBC','DC-DC','PDU','9600 元','800V','1221 万套','ISO 26262'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));

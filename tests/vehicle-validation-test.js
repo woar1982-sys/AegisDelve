@@ -13,7 +13,8 @@ ok(d.title.includes('整车验证与试验')&&d.title.includes('Aegis Delve'),'�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/vehicle-validation/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','pyr','crash','dura','env','sim','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 const txt=d.body.textContent;
 ['验证','确认','标定','仿真','验证金字塔','碰撞','假人','侵入量','耐久','路谱','台架','环境舱','电磁兼容','CAE','HIL','场景库'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
 ok(txt.includes('不构成立项、报价或认证建议'),'使用声明存在');

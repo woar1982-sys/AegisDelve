@@ -13,7 +13,8 @@ ok(d.title.includes('线平衡')&&d.title.includes('Aegis Delve'),'页标题正�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/line-balancing/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','rate','yama','ecrs','peel','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===7,'共 7 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===6,'共 7 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 const txt=d.body.textContent;
 ['平衡率','山积表','ECRS','取消','合并','重排','简化','平滑性指数','瓶颈','标准手持'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
 ok(txt.includes('不构成排产或投资建议'),'使用声明存在');

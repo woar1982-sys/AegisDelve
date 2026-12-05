@@ -13,7 +13,8 @@ ok(d.title.includes('传动系统')&&d.title.includes('Aegis Delve'),'页标题�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/transmission/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','chain','gear','ev','axle','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===7,'共 7 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===6,'共 7 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 ok(d.querySelectorAll('table.rt').length===1,'共 1 张对照表，实际 '+d.querySelectorAll('table.rt').length);
 const txt=d.body.textContent;
 ['传动系','减速器','变速箱','电驱总成','MT','AT','DCT','CVT','主减速比','差速器','分动器','电四驱','扭矩矢量','多挡','轮上扭矩','教学简化模型'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));

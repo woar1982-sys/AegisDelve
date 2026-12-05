@@ -13,7 +13,8 @@ ok(d.title.includes('补能')&&d.title.includes('Aegis Delve'),'页标题正确'
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/charging-v2g/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','map','chain','hpc','swap','v2g','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 const txt=d.body.textContent;
 ['交流慢充','直流快充','车载 OBC','BMS','换电','V2G','V2L','V2H','800 V','液冷枪线','功率池','峰谷价差','变压器'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
 ok(txt.includes('不构成选购或投资建议'),'使用声明存在');

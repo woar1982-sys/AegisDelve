@@ -13,7 +13,8 @@ ok(d.title.includes('标准工时')&&d.title.includes('Aegis Delve'),'页标题�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/standard-time/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','compose','stopwatch','sampling','pts','ethic','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===8,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 8 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 const txt=d.body.textContent;
 ['观测时间','正常时间','标准时间','评定系数','宽放率','秒表','工作抽样','MODAPTS','21 MOD','0.129','不偷偷测','不构成劳动定额'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
 ok(!txt.includes('待建')&&!txt.includes('TODO')&&!txt.includes('开发中'),'无开发残留文案');

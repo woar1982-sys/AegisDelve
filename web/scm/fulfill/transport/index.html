@@ -539,8 +539,8 @@ table.pt input:invalid{border-color:var(--coral)}
     <div class="tip"><b>读的顺序建议：</b>先看主线总览知道全局，再由物流网络定仓网节点，然后本页看通道与装载，最后风险页看断链怎么办。</div>
   </section>
   <!-- 14 口径与来源 -->
-  <section class="sec" id="source">
-    <div class="sec-h"><span class="no">14</span><h2>口径与来源</h2><span class="hint">讲通用做法，不引用企业数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+  <details class="srcfold sec" id="source">
+    <summary class="sec-h"><span class="no">14</span><h2>口径与来源</h2><span class="hint">点击展开 · 讲通用做法，不引用企业数据</span><a class="back-top" href="#top">回到顶部 ↑</a></summary>
     <div class="panel">
       <p class="lead" style="margin:0">运输各节按公开的物流与供应链管理通用做法整理，箱型尺寸、载重区间、成本与时效等级均为<b>典型示意区间</b>，用于建立量级感和横向比较，不构成选型依据。术语口径参考行业通行用法：TEU、CY/CFS、提单、班轮/租船、多式联运"一次委托、一份单证、一次保险、全程责任"。示意图形为原创绘制。</p>
       <p class="lead" style="margin:8px 0 0"><b>装载实验台口径：</b></p>
@@ -573,6 +573,12 @@ table.pt input:invalid{border-color:var(--coral)}
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style>
   <div class="vgTitle">视频 · 六种运输方式，从一辆货车到一条全球链路</div>
   <div class="vgRow">

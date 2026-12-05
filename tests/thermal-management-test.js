@@ -14,7 +14,8 @@ ok(d.title.includes('热管理')&&d.title.includes('Aegis Delve'),'页标题正�
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/thermal-management/','canonical 路径为 /thermal-management/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','loops','battery','heatpump','lab','source'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===6,'共 6 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===5,'共 6 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'来源节默认折叠');
 ok(d.querySelectorAll('table.rt').length===2,'共 2 张对照表，实际 '+d.querySelectorAll('table.rt').length);
 const txt=d.body.textContent;
 ['座舱','电池','电驱','电子','八通','九通','COP','PTC','余热回收','冷媒直冷','脉冲自加热','GB 38031—2025','不起火','5℃','温差','热扩散'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));

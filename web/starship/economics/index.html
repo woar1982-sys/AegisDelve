@@ -346,9 +346,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;color:#5f7890;font-
 </section>
 
 <!-- ============ 07 来源 ============ -->
-<section id="sources">
-  <div class="kicker">07 / SOURCES</div>
-  <h3>数据来源与口径说明</h3>
+<details class="srcfold" id="sources">
+  <summary><span class="no">07</span><h2>数据来源与口径说明</h2><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
   <div class="srcs">
     <p>· <a href="https://www.spacex.com/launches/starship-flight-15" target="_blank" rel="noopener">SpaceX 官方 · Flight 15 任务报告</a>（2026-11）：入轨、26 颗 V3、首次飞船捕获、助推器中止细节</p>
     <p>· Voyager Space 10-K / Starlab 商业发射合同：星舰 <b>$90M/次</b> 对外报价（约 150t LEO，折 ≈$600/kg）</p>
@@ -362,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;color:#5f7890;font-
     <p>· 页面主题参考：小红书科普文《星舰每公斤入轨成本从 2900 美元降到 200 美元以下》（2026-11-14）</p>
   </div>
   <p class="note" style="margin-top:22px">口径提醒：报告价≠成本价、内部边际成本≠对外报价、一次性载荷≠复用载荷。本页所有"估算/目标"数字均非 SpaceX 官方披露，仅用于教学推演。</p>
-</section>
+</details>
 
 
 <section class="adVidGrid" id="adVidGrid_starship-economics">
@@ -384,6 +383,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;color:#5f7890;font-
 .adVidGrid .vgCredit b{color:var(--teal,#007d7b)}
 .adVidGrid .vgCredit a{color:var(--teal,#007d7b);text-decoration:none;border-bottom:1px solid #a9c9bf}
 @media(max-width:760px){.adVidGrid .vgRow{grid-template-columns:1fr;gap:18px}}
+details.srcfold{margin-top:26px}
+details.srcfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:8px 0}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#15715c}
+details.srcfold>summary h2{font-size:19px;margin:0;font-weight:600}
+details.srcfold>summary .hint{font-size:12px;color:#7c94aa}
+details.srcfold>summary .hint:after{content:" ▾"}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
 </style>
 <div class="vgTitle">视频 · 星舰经济性实验室</div>
 <div class="vgRow">

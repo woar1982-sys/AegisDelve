@@ -90,6 +90,12 @@ table.rt tr.trend td b{color:var(--teal)}
 .srclist{font-size:12px;color:var(--muted);line-height:1.9}
 .srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
 .srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
@@ -231,8 +237,8 @@ OT 观测时间　R 评定系数　A 宽放率　M 机器时间</div>
 </div>
 </section>
 
-<section class="sec" id="source">
-<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<details class="srcfold sec" id="source">
+<summary class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">点击展开 · 与相邻专题的边界 · 资料出处</span></summary>
 <div class="duo">
 <div class="panel"><h3>与相邻专题的边界</h3>
 <p><b>效率指标：</b>OEE、稼动率、UPH 的口径归<a href="/oee-metrics/">生产效率指标体系页</a>。本页只管"一个作业的标准几秒"。</p>
