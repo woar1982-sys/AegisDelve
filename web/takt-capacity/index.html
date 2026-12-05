@@ -1,0 +1,295 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>节拍与产能 · TT、CT 与那条最低 OEE 联动式 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/takt-capacity/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#trio">三种节拍</a><a href="#link">联动式</a><a href="#steps">产能六步</a><a href="#bottle">瓶颈</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">生产制造 · 节拍与产能专题</div>
+<h1>TT 是客户给的，CT 是现场跑出来的：<em>把它们混成一句话，产能就算错了</em></h1>
+<p class="sub">"这条线一分钟出几台"听着简单，背后站着三种完全不同的节拍：客户要的 TT、实测的 CT、铭牌上的理论节拍。这一页讲清三者怎么分、那条"所需最低 OEE = 理论节拍 ÷ TT"的联动式为什么好用、产能怎么一步步核算、瓶颈怎么认出来又会怎么漂移。实验台把需求、班次、理论节拍、OEE 和工位时间拨到任意组合，实时看 TT 被谁顶住。</p>
+<div class="tags"><span>PRODUCTION · TAKT &amp; CAPACITY</span><span>数据口径截至 2026-12-04</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 节拍不是一个，是三个</h2><span class="hint">谁定的、谁测的、谁印在铭牌上的</span></div>
+<p class="lead">"节拍 60 秒"这句话一定要追问一句：是哪个节拍？三个节拍来源不同、用途不同，混用是产线计算里最普遍的错误。</p>
+<div class="cards tri">
+<div class="card"><span class="no">01</span><h3>TT · 节拍时间<span class="en">Takt Time</span></h3><p>客户要的节奏 = 可用工作时间 ÷ 客户需求量。<b>由需求倒算，不是现场测出来的。</b>它告诉产线"必须多快"。</p><div class="k"><b>来源：</b>需求计划 / 客户</div></div>
+<div class="card"><span class="no">02</span><h3>CT · 循环时间<span class="en">Cycle Time</span></h3><p>现场实测：一个工位完成一次作业、到下一次重复的实际耗时。它告诉产线"现在有多快"。</p><div class="k"><b>来源：</b>秒表 / 现场实测</div></div>
+<div class="card"><span class="no">03</span><h3>理论节拍<span class="en">Design / Ideal Cycle</span></h3><p>设备铭牌或设计值：理想条件下最短的加工周期。它是算 OEE、算理论产能的基准，<b>不是现场能长期跑出的速度</b>。</p><div class="k"><b>来源：</b>设备设计 / 铭牌</div></div>
+</div>
+<div class="note warn"><b>还有两个常被混进来的词：</b><b>Lead Time（前置时间）</b>是一件产品从投产到产出的总经历时间——它比单个 CT 长得多，因为中间要排队；<b>瓶颈 CT</b>是全线最慢工位的循环时间，它决定整条线的产出节奏。把 Lead Time 当 CT 来算产能，会得到离谱的结论。</div>
+</section>
+
+<section class="sec" id="trio">
+<div class="sec-h"><span class="no">01</span><h2>三者怎么放在一起看</h2><span class="hint">CT &lt; TT 只是必要条件，不是充分条件</span></div>
+<p class="lead">最朴素的判断是"CT 比 TT 小就行"。这话不算错，但只说了一半——它假设设备每一件都按 CT 稳定产出，而现实中停机、速度损失、不良都会吃掉时间。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>比较</th><th>结论</th><th>还要补什么条件</th></tr></thead>
+<tbody>
+<tr><td>CT &lt; TT</td><td>单件作业时间够快</td><td>还要看设备能不能按这个速度持续兑现（OEE）</td></tr>
+<tr><td>瓶颈 CT ≤ TT</td><td>最慢工位也跟得上需求节奏</td><td>再看瓶颈会不会漂移、换型后是否换位</td></tr>
+<tr><td>理论节拍 ≪ TT</td><td>设备设计能力有富余</td><td>富余被 OEE 吃掉后还剩多少，用联动式验</td></tr>
+<tr><td>理论节拍 &gt; TT</td><td>设计能力根本不够</td><td>先拆工序、并行设备或加班次，别谈改善效率</td></tr>
+<tr class="trend"><td>一句话</td><td colspan="2"><b>"CT &lt; TT"说明节拍上理论可行，"OEE 够不够"说明它现实可行——两道关都要过。</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="link">
+<div class="sec-h"><span class="no">02</span><h2>那条联动式 · 所需最低 OEE = 理论节拍 ÷ TT</h2><span class="hint">把"效率指标"和"客户需求"接上的一根线</span></div>
+<p class="lead">这是整套体系里最好用的一条式子。它把一个看似设备的指标（OEE）和一个看似市场的指标（TT）拴在一起：要在 TT 里产出一件，设备必须兑现的最低能力是多少。</p>
+<div class="fml">所需最低 OEE = 理论节拍 ÷ TT
+TT = 可用工作时间 ÷ 客户需求量　→　最低 OEE = 理论节拍 × 需求 ÷ 可用时间</div>
+<div class="duo">
+<div class="panel"><h3>一个让人清醒的例子</h3><p>某工位理论节拍 <b>71 s</b>，客户 TT 是 <b>60 s</b>。所需最低 OEE = 71÷60 = <b>118%</b>。</p><p>OEE 不可能超过 100%——这说明不是"改善效率"的问题，而是<b>设计能力根本不够</b>。必须先拆工序、加并行设备，或重新分配作业内容。再多的 5S 和班前会也救不回来。</p></div>
+<div class="panel"><h3>反过来用</h3><p>理论节拍 <b>50 s</b>、TT <b>60 s</b>，所需最低 OEE = 83.3%。也就是说设备综合效率必须稳定在 83% 以上才跟得上需求。</p><p>若当前实际 OEE 只有 68%，缺口一目了然：要么把 OEE 从 68 提到 83，要么加产能。这条式子把"要不要投资"变成了一道算术题。</p></div>
+</div>
+<div class="note"><b>口径一致才成立：</b>式子里"理论节拍"和 OEE 里的 P 必须用同一个基准（都是设备设计节拍）。分子分母的时间口径也要对齐——TT 用可用时间，OEE 用负荷时间，两者差一个"计划停机"时要先换算。</div>
+</section>
+
+<section class="sec" id="steps">
+<div class="sec-h"><span class="no">03</span><h2>产能核算六步 · 从需求反推到工位</h2><span class="hint">最常见错误：拿名义工时算产能</span></div>
+<p class="lead">产能不是"设备一小时能转多少圈"，而是"在给定需求、班次和 OEE 下，这条线能不能准时交出来"。按下面六步走，缺口会自己浮出来。</p>
+<div class="flow">
+<svg viewBox="0 0 920 200" role="img" aria-label="产能核算六步流程：需求反推TT、按工序算所需人力设备、与实际OEE比对、缺口排序定瓶颈、算最少工位数、算实际产能">
+<rect width="920" height="200" fill="#fafbf6"/>
+<text x="14" y="22" font-size="10.5" fill="#88938a" letter-spacing="1">CAPACITY · 从需求到工位的六步</text>
+<g font-size="10.5" text-anchor="middle">
+<rect x="16" y="60" width="132" height="58" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="82" y="82" fill="#185fa5">① 需求→TT</text><text x="82" y="100" fill="#647770" font-size="9">可用时间÷需求</text>
+<rect x="166" y="60" width="132" height="58" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="232" y="82" fill="#185fa5">② 工序拆人力</text><text x="232" y="100" fill="#647770" font-size="9">每工序需几人几台</text>
+<rect x="316" y="60" width="132" height="58" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="382" y="82" fill="#854f0b">③ 对实际 OEE</text><text x="382" y="100" fill="#647770" font-size="9">名义≠实际</text>
+<rect x="466" y="60" width="132" height="58" rx="8" fill="#faeeda" stroke="#854f0b"/><text x="532" y="82" fill="#854f0b">④ 缺口排序</text><text x="532" y="100" fill="#647770" font-size="9">谁最卡就先动谁</text>
+<rect x="616" y="60" width="132" height="58" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="682" y="82" fill="#007d7b">⑤ 最少工位</text><text x="682" y="100" fill="#647770" font-size="9">Nmin=Σt÷CT</text>
+<rect x="766" y="60" width="138" height="58" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="835" y="82" fill="#007d7b">⑥ 实际产能</text><text x="835" y="100" fill="#647770" font-size="9">理论×OEE×达成率</text>
+</g>
+<g fill="none" stroke="#5f5e5a" stroke-width="1.6" marker-end="url(#capArr)">
+<path d="M148 89 L164 89"/><path d="M298 89 L314 89"/><path d="M448 89 L464 89"/><path d="M598 89 L614 89"/><path d="M748 89 L764 89"/>
+</g>
+<defs><marker id="capArr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#5f5e5a"/></marker></defs>
+<text x="460" y="152" font-size="10.5" fill="#993c1d" text-anchor="middle">最常见的坑：跳过第③步，用名义工时（100% OEE）算产能——算出来永远够，现场永远交不出</text>
+<text x="460" y="176" font-size="10" fill="#88938a" text-anchor="middle">Nmin 向上取整；实际产能还要乘产出达成率，才算得上"大概率能交付"的数字</text>
+</svg>
+<div class="cap">六步里的每一步都在回答一个问题：客户要什么、现场能做什么、差多少、先补哪里</div>
+</div>
+<div class="fml">Nmin = ⌈Σ 工序时间 ÷ CT⌉　　实际产能 = 理论产能 × OEE × 产出达成率</div>
+</section>
+
+<section class="sec" id="bottle">
+<div class="sec-h"><span class="no">04</span><h2>瓶颈 · 认得出，还要盯得住</h2><span class="hint">OEE 最低的那台设备，不一定是瓶颈</span></div>
+<p class="lead">瓶颈决定整条线的产出。但"最慢"和"最卡"不是一回事——一台设备 OEE 很低，如果它有富余产能，就还不是瓶颈；反过来，一台 OEE 很高但负荷已经顶满的工位，才是真正卡住产出的地方。</p>
+<div class="cards tri">
+<div class="card"><span class="no">01</span><h3>三条判据<span class="en">How to Spot</span></h3><p>符合两条以上基本就是它：① 前面永远堆着活；② 投资大、换不起；③ 产能弹性最小，加人加班都提不动。</p><div class="k"><b>看现象：</b>不是在报表里找最低数</div></div>
+<div class="card"><span class="no">02</span><h3>它会漂移<span class="en">It Moves</span></h3><p>改善一个瓶颈，下一个工位立刻变成新瓶颈；换型、换产品、人员变动都会让它换位。<b>瓶颈要月度复盘，不能一次认定终身有效。</b></p><div class="k"><b>纪律：</b>改善完重新找瓶颈</div></div>
+<div class="card"><span class="no">03</span><h3>资源只加在瓶颈上<span class="en">Focus</span></h3><p>在非瓶颈上提效率，只会把在制品堆得更高，不会增加产出。这是约束理论最反直觉、也最值钱的一条。</p><div class="k"><b>原则：</b>瓶颈损失 1 小时＝全线损失 1 小时</div></div>
+</div>
+<div class="note"><b>与线平衡的关系：</b>本节讲"哪个工位卡住产出"，<a href="/line-balancing/">线平衡页</a>讲"怎么把工时重新分到各工位"。两者是同一个问题的两面：移动到瓶颈上的动作要有富余，否则只是把瓶颈挪个位置。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">05</span><h2>核心互动 · 节拍与产能实验台</h2><span class="hint">需求 × 班次 × 理论节拍 × OEE × 工位 CT</span></div>
+<p class="lead">设定班需求、班次时长、理论节拍、实际 OEE，再调瓶颈工位 CT，实验台实时算出 TT、所需最低 OEE、可达产能与达成判定，并把各工位 CT 画成柱、TT 画成线——谁顶在线上，一眼看得见。<b>这是教学模型，不是排产工具</b>：工位 CT 为示意值，数字不能用于排产、报价或投资判断。</p>
+<div class="lab">
+<div class="lab-h"><h3>节拍对表台</h3><span class="bd">TT 横线 / CT 立柱 / 最低 OEE 联动</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>班需求 <span class="rv" id="vDemand">350 件</span></label><input type="range" id="rngDemand" min="150" max="700" step="10" value="350"></div>
+<div class="grp"><label>班次时长 <span class="rv" id="vShift">480 min</span></label><input type="range" id="rngShift" min="360" max="720" step="10" value="480"></div>
+<div class="grp"><label>理论节拍 <span class="rv" id="vTheory">70 s</span></label><input type="range" id="rngTheory" min="20" max="120" step="5" value="70"></div>
+<div class="grp"><label>实际 OEE <span class="rv" id="vOee">85%</span></label><input type="range" id="rngOee" min="50" max="100" step="1" value="85"></div>
+<div class="grp"><label>瓶颈工位 CT <span class="rv" id="vBottle">55 s</span></label><input type="range" id="rngBottle" min="30" max="130" step="5" value="55"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-demand="350" data-shift="480" data-theory="70" data-oee="85" data-bottle="55">跟得上</button><button data-demand="480" data-shift="480" data-theory="70" data-oee="85" data-bottle="55">需求拉高</button><button data-demand="350" data-shift="480" data-theory="110" data-oee="70" data-bottle="55">能力不够</button><button data-demand="350" data-shift="480" data-theory="70" data-oee="90" data-bottle="100">瓶颈超线</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="ctSvg"></div><div class="cap">红色虚线＝TT；柱子＝各工位 CT；超过红线的工位顶住产出</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">TT（客户节拍）</span><span class="mv" id="oTakt">—<small>s/件</small></span></div>
+<div class="metric"><span class="mn">瓶颈 CT</span><span class="mv" id="oBottle">—<small>s</small></span></div>
+<div class="metric hi"><span class="mn">所需最低 OEE</span><span class="mv" id="oMinOee">—</span></div>
+<div class="metric"><span class="mn">当前实际 OEE</span><span class="mv" id="oActualOee">—</span></div>
+<div class="metric"><span class="mn">理论可达产能</span><span class="mv" id="oCap">—<small>件/班</small></span></div>
+<div class="metric lo"><span class="mn">达成判定</span><span class="mv" id="oVerdict" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学化简）：TT = 班次×60 ÷ 班需求；所需最低 OEE = 理论节拍 ÷ TT；理论可达产能 = 班次×60×实际OEE ÷ 理论节拍。其余工位 CT 取示意值 [42, 45, 48, 50] s，瓶颈工位 CT 由滑块单独设定，瓶颈取全部工位的最大值。达成判定同时检查两道关：最低 OEE ≤ 实际 OEE，且瓶颈 CT ≤ TT。<b>数字为教学量级，未独立复核，与具体产线无关。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>效率指标：</b>OEE 三率、稼动率三辨与口径陷阱，归<a href="/oee-metrics/">生产效率指标体系页</a>。本页直接引用 OEE 结果，不重复推导。</p>
+<p><b>线平衡：</b>工序怎么分到工位、山积表与 ECRS，归<a href="/line-balancing/">线平衡页</a>。本页只判定"哪个工位卡住产出"。</p>
+<p><b>计划侧：</b>需求怎么变成 MPS、物料怎么由 MRP 展开，归<a href="/scm/transform/mps-mrp/">MPS/MRP 页</a>。本页把需求当作已给定的输入。</p>
+<p><b>产线实例：</b>具体产线的节拍实验台与平衡墙，见<a href="/engine-plant/">发动机产线页</a>与<a href="/motor-production/">电机产线页</a>。</p>
+<p><b>暂未展开：</b>多人共线作业的人机分析、换型损失对有效节拍的修正、多品种混线的约当节拍，本页不做深入。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>TT / CT / Lead Time 区分与产能核算：精益生产与工业工程公开教材口径</li>
+<li>所需最低 OEE = 理论节拍 ÷ TT：由 OEE 定义与 TT 定义联立推得</li>
+<li>瓶颈判据与漂移：约束理论（TOC）公开资料</li>
+<li>Nmin 与产出达成率：生产运作管理公开教材口径</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台工位 CT 与计算结果为教学化简量级，未独立复核，与具体企业、产线口径无关。本页为教学梳理，不构成排产、报价或投资建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return n.toFixed(d===undefined?1:d)}
+var BASE=[42,45,48,50];
+function calc(){
+  var demand=+$('rngDemand').value, shift=+$('rngShift').value,
+      theory=+$('rngTheory').value, oee=+$('rngOee').value, bottle=+$('rngBottle').value;
+  $('vDemand').textContent=demand+' 件'; $('vShift').textContent=shift+' min';
+  $('vTheory').textContent=theory+' s'; $('vOee').textContent=oee+'%'; $('vBottle').textContent=bottle+' s';
+  var TT=shift*60/demand;
+  var minOee=theory/TT*100;
+  var cap=shift*60*(oee/100)/theory;
+  var cts=BASE.concat([bottle]);
+  var maxCT=Math.max.apply(null,cts);
+  var okOee=minOee<=oee, okCt=maxCT<=TT, pass=okOee&&okCt;
+  $('oTakt').innerHTML=fmt(TT,1)+'<small>s/件</small>';
+  $('oBottle').innerHTML=fmt(maxCT,0)+'<small>s</small>';
+  $('oMinOee').textContent=fmt(minOee,1)+'%';
+  $('oActualOee').textContent=oee+'%';
+  $('oCap').innerHTML=fmt(cap,0)+'<small>件/班</small>';
+  $('oVerdict').textContent=pass?'两道关都过：跟得上':(!okOee&&!okCt?'OEE 与瓶颈双重不达标':(!okOee?'OEE 不够：能力兑现不足':'瓶颈 CT 超线：工位顶住产出'));
+  draw(TT,cts,maxCT);
+  var msg=!okOee
+    ? '所需最低 OEE 达 <b>'+fmt(minOee,1)+'%</b>，当前只有 '+oee+'%——'+(minOee>100?'已经超过 100%，<b>设计能力根本不够</b>：先拆工序、加并行设备，别指望现场改善。':'差 '+fmt(minOee-oee,1)+' 个百分点，要么提 OEE 要么补产能。')
+    : '最低 OEE '+fmt(minOee,1)+'% 已满足（当前 '+oee+'%）。';
+  var ctMsg=okCt?'瓶颈 CT '+fmt(maxCT,0)+' s 也压在 TT '+fmt(TT,1)+' s 之内，节拍上跟得住。':'瓶颈 CT '+fmt(maxCT,0)+' s 已超 TT '+fmt(TT,1)+' s，<b>这个工位顶住产出</b>，先拆它的动作或加并行工位。';
+  $('labFind').innerHTML='<b>读这组数：</b>TT '+fmt(TT,1)+' s，'+msg+ctMsg+'<b>数字为教学量级，与具体产线无关。</b>';
+}
+function draw(TT,cts,maxCT){
+  var W=680,H=210,x0=42,y0=24,base=166,scale=1.35;
+  var names=['工位1','工位2','工位3','工位4','瓶颈位'];
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="工位循环时间柱状图与节拍时间线，TT '+fmt(TT,1)+' 秒，瓶颈 '+fmt(maxCT,0)+' 秒">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  s+='<text x="14" y="14" font-size="10.5" fill="#88938a" letter-spacing="1">CYCLE TIME vs TAKT TIME</text>';
+  var maxV=Math.max(120,maxCT,TT)*1.1;
+  var lineY=base-Math.min(TT/maxV,1)*(base-y0);
+  s+='<line x1="'+x0+'" y1="'+lineY.toFixed(1)+'" x2="'+(W-16)+'" y2="'+lineY.toFixed(1)+'" stroke="#993c1d" stroke-width="1.8" stroke-dasharray="6 4"/>';
+  s+='<text x="'+(W-18)+'" y="'+(lineY-5).toFixed(1)+'" font-size="10" fill="#993c1d" text-anchor="end">TT '+fmt(TT,1)+' s</text>';
+  var bw=74,gap=(W-2*x0-bw*5)/4;
+  for(var i=0;i<cts.length;i++){
+    var x=x0+i*(bw+gap), v=cts[i], h=Math.min(v/maxV,1)*(base-y0);
+    var over=v>TT, col=over?'#993c1d':'#007d7b', fill=over?'#faece7':'#e1f5ee';
+    s+='<rect x="'+x.toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="5" fill="'+fill+'" stroke="'+col+'" stroke-width="1.4"/>';
+    s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(base-h-5).toFixed(1)+'" font-size="10.5" fill="'+col+'" text-anchor="middle">'+v+' s</text>';
+    s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(base+15)+'" font-size="9.5" fill="#647770" text-anchor="middle">'+names[i]+'</text>';
+  }
+  s+='<line x1="'+x0+'" y1="'+base+'" x2="'+(W-16)+'" y2="'+base+'" stroke="#5f5e5a" stroke-width="1"/>';
+  s+='<text x="'+(W/2)+'" y="'+H-8+'" font-size="9.5" fill="#88938a" text-anchor="middle">其余工位 CT 为示意值；超过 TT 红线的工位决定全线产出</text>';
+  s+='</svg>';
+  $('ctSvg').innerHTML=s;
+}
+['rngDemand','rngShift','rngTheory','rngOee','rngBottle'].forEach(function(id){$(id).addEventListener('input',calc)});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  var m=['Demand','Shift','Theory','Oee','Bottle'],keys=['demand','shift','theory','oee','bottle'];
+  for(var j=0;j<m.length;j++)$('rng'+m[j]).value=this.getAttribute('data-'+keys[j]);
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>

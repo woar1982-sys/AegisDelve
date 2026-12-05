@@ -1,0 +1,351 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>线平衡与山积表 · 工时怎么分到工位 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/line-balancing/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.taskbank{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-height:26px}
+.taskbank button{font-size:10.5px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.taskbank button:hover{border-color:var(--teal);color:var(--teal)}
+.taskbank button.sel{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#rate">平衡率</a><a href="#yama">山积表</a><a href="#ecrs">ECRS</a><a href="#peel">剥洋葱</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">生产制造 · 线平衡专题</div>
+<h1>线平衡不是把人塞满，是让每一站都刚好够得着节拍：<em>山积表告诉你差在哪一站</em></h1>
+<p class="sub">同样一群人、同样的总工时，换个分工就能把日产从 800 台推到 1180 台——这不是鸡汤，是线平衡。这一页讲清平衡率的两种口径、山积表怎么读、ECRS 四问按什么顺序问、改善为什么要"剥洋葱"。实验台让你亲手把工序要素在工位间搬动，实时看平衡率、平滑性指数和那根 TT 横线怎么变。</p>
+<div class="tags"><span>PRODUCTION · LINE BALANCING</span><span>数据口径截至 2026-12-04</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · 平衡率高不等于产线快</h2><span class="hint">先把"均衡"和"产出"分开</span></div>
+<p class="lead">线平衡（Line Balancing）是把作业要素分配到各工位，使每站时间尽量接近、又不超节拍。它追求两件事：站间均衡、没有浪费的等待。但把这当成唯一目标，很容易掉进坑里。</p>
+<div class="cards tri">
+<div class="card"><span class="no">01</span><h3>线平衡<span class="en">Line Balancing</span></h3><p>把总作业时间按节拍分到各工位，<b>让每站负荷接近且不超过 TT</b>。结果是平衡率、等待时间、在制品量一起改善。</p><div class="k"><b>目标：</b>各站匀速，不堆活</div></div>
+<div class="card"><span class="no">02</span><h3>瓶颈<span class="en">Bottleneck</span></h3><p>全线最慢的那一站，决定整条线的产出。<b>瓶颈不变，把非瓶颈站调得再平也不会多出一件。</b></p><div class="k"><b>目标：</b>先把瓶颈降下来</div></div>
+<div class="card"><span class="no">03</span><h3>高平衡率的陷阱<span class="en">The Trap</span></h3><p>多品种小批量硬追 90% 平衡率，会把线绑死——换个产品就失衡。<b>这种场景更适合柔性 Cell，而不是刚性节拍线。</b></p><div class="k"><b>提醒：</b>平衡率服务产出，不服务报表</div></div>
+</div>
+<div class="note warn"><b>两种"时间"别混：</b>工位柱子里可能混着"等待"——标称 48 s 的作业，实测只有 12 s 在动手、36 s 在等料。这时改动作毫无用处，要改的是<b>物料配送方式</b>。画山积表之前先把等待单独标出来。</div>
+</section>
+
+<section class="sec" id="rate">
+<div class="sec-h"><span class="no">01</span><h2>平衡率 · 两种分母，说清再用</h2><span class="hint">用瓶颈 CT 还是 TT，结果差很多</span></div>
+<p class="lead">平衡率（Line Balance Efficiency）衡量工时被利用得有多均匀，但分母取"瓶颈 CT"还是"TT"，是两套口径，数值可以差很多。报告里必须注明是哪一种。</p>
+<div class="fml">LBR（瓶颈口径） = Σ Ti ÷（瓶颈 CT × 工位数）
+LBR（TT 口径） = Σ Ti ÷（TT × 工位数）
+平滑性指数 SI = √Σ(TT − Ti)²　　越接近 0 越平</div>
+<div class="duo">
+<div class="panel"><h3>多人工站要按"人"归一</h3><p>某站两人各干 45 s、瓶颈 CT 90 s、19 个工位——ΣTi = 1505 s。若按工位算 1505÷(90×19)=88%，看起来不错；但两人站实际是两个人工位，分母该按 20 人算才对。</p><p><b>口径纪律：</b>分母是"工位"还是"人"，和分子逐站统计的粒度必须一致，否则平衡率只是自娱自乐。</p></div>
+<div class="panel"><h3>经验基准（非强制标准）</h3><p>手工装配线 <b>60–75%</b> 很常见；<b>85%+</b> 算良好；<b>90%+</b> 优秀。</p><p>85% 以上再往上抠，边际收益骤降——改善成本往往超过多出来的那点产出。真正该盯的是 <b>SI</b> 和瓶颈负荷，而不是把 LBR 从 88 追到 92。</p></div>
+</div>
+</section>
+
+<section class="sec" id="yama">
+<div class="sec-h"><span class="no">02</span><h2>山积表 · 把"谁累谁闲"画出来</h2><span class="hint">一根 TT 横线 + 一叠作业柱</span></div>
+<p class="lead">山积表（Yamazumi Chart）就是把每个工位的作业要素按时间叠成柱，再画一根 TT 横线。超过线的站要减负，远低于线的站有富余——一眼就能看出动作该往哪搬。</p>
+<div class="flow">
+<svg viewBox="0 0 900 280" role="img" aria-label="山积表示意：五个工位的作业要素堆叠柱与节拍时间横线，第三工位超过节拍线">
+<rect width="900" height="280" fill="#fafbf6"/>
+<text x="16" y="22" font-size="11" fill="#88938a" letter-spacing="1">YAMAZUMI · TT 横线与工时堆叠</text>
+<line x1="60" y1="92" x2="864" y2="92" stroke="#993c1d" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="858" y="86" font-size="10" fill="#993c1d" text-anchor="end">TT = 60 s</text>
+<g font-size="10" text-anchor="middle">
+<rect x="90" y="154" width="92" height="66" fill="#e1f5ee" stroke="#007d7b"/><text x="136" y="192" fill="#007d7b">作业A</text><text x="136" y="234" fill="#647770">1 站 · 44 s</text>
+<rect x="250" y="126" width="92" height="94" fill="#e6f1fb" stroke="#185fa5"/><text x="296" y="178" fill="#185fa5">作业B</text><text x="296" y="234" fill="#647770">2 站 · 62 s</text>
+<rect x="410" y="60" width="92" height="160" fill="#faece7" stroke="#993c1d"/><text x="456" y="146" fill="#993c1d">作业C</text><text x="456" y="234" fill="#993c1d">3 站 · 74 s</text>
+<rect x="570" y="170" width="92" height="50" fill="#faeeda" stroke="#854f0b"/><text x="616" y="200" fill="#854f0b">作业D</text><text x="616" y="234" fill="#647770">4 站 · 33 s</text>
+<rect x="730" y="142" width="92" height="78" fill="#e1f5ee" stroke="#007d7b"/><text x="776" y="186" fill="#007d7b">作业E</text><text x="776" y="234" fill="#647770">5 站 · 52 s</text>
+</g>
+<text x="456" y="266" font-size="10.5" fill="#993c1d" text-anchor="middle">3 站超线 14 s——要么把动作搬去 4 站（有 27 s 富余），要么拆动作</text>
+</svg>
+<div class="cap">先看超线的站，再看远低于线的站；搬运前确认接收方有富余、工艺上允许</div>
+</div>
+<div class="note"><b>读表三步：</b>① 画 TT 横线；② 找超线的站（这些站拖住产出）；③ 找富余最多的站（这些站可以接收动作）。把超线站的动作搬去富余站，平衡率和产出一起改善——前提是工艺顺序允许。</div>
+</section>
+
+<section class="sec" id="ecrs">
+<div class="sec-h"><span class="no">03</span><h2>ECRS 四问 · 按顺序问，别跳步</h2><span class="hint">取消 → 合并 → 重排 → 简化</span></div>
+<p class="lead">找到失衡之后，动作怎么改？ECRS 给出四个动作层级，按这个顺序问最省力——先考虑"能不能不做"，最后才考虑"能不能做快一点"。</p>
+<div class="cards">
+<div class="card"><span class="no">E</span><h3>取消 Eliminate<span class="en">最彻底</span></h3><p>这个动作为什么存在？典型答案：替前工序擦屁股的重复检验、等上一站放行的等待、没有值的搬运。<b>能砍就先砍。</b></p><div class="k"><b>问：</b>不做会怎样？</div></div>
+<div class="card"><span class="no">C</span><h3>合并 Combine<span class="en">省一次装夹</span></h3><p>相邻两站的动作能否并成一站？合并往往省掉一次拿取、定位与传递，顺便减少在制品。</p><div class="k"><b>问：</b>能不能一起做？</div></div>
+<div class="card"><span class="no">R</span><h3>重排 Rearrange<span class="en">换顺序</span></h3><p>调整作业顺序，把动作挪到更合适的站。<b>前提是接收方有富余且工艺允许</b>——否则只是把瓶颈挪个位置。</p><div class="k"><b>问：</b>换个位置行不行？</div></div>
+<div class="card"><span class="no">S</span><h3>简化 Simplify<span class="en">最后一步</span></h3><p>动作本身能否更省力：工装、防错、自动送料。这是最花钱的一类，放在前三层都问过之后再做。</p><div class="k"><b>问：</b>能不能做得更省？</div></div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>案例</th><th>做法</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>华东电机装配线</td><td>拆压装动作、上下料分离、加缓存，未买新设备</td><td>平衡率 62%→87%，日产 800→1180 台</td></tr>
+<tr><td>宁波汽车线束厂</td><td>超 20% 工位重排、定时补料、固定手法</td><td>58%→79%，在制品 340→120 件，交付 11→7 天</td></tr>
+<tr><td>SP 智能穿戴</td><td>全工位秒表+山积+ECRS+定时齐套配送</td><td>57.6%→85.1%，人力 −35%，UPPH +35%</td></tr>
+<tr><td>GL 13T 发动机线</td><td>标准工时+工时平衡墙+ECRS 全家桶</td><td>64.7%→91.8%，FTT 80%→99.8%</td></tr>
+<tr class="trend"><td>共同点</td><td colspan="2"><b>多数"平衡率提升"是同一批人重新分配工作量的结果，不含设备投入。</b>看 UPPH 类数字前先核分母口径。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="peel">
+<div class="sec-h"><span class="no">04</span><h2>剥洋葱 · 改善的先后顺序</h2><span class="hint">先大后小，先免费后花钱</span></div>
+<p class="lead">面对一条乱线，最忌一上来就秒表测动作。总有一层更大的浪费横在那里——先把流程层的浪费砍掉，再一层层往里剥。</p>
+<div class="flow">
+<svg viewBox="0 0 900 250" role="img" aria-label="改善剥洋葱六层顺序：程序分析、人机分析、动作分析、标准时间、山积平衡、资源只加在瓶颈">
+<rect width="900" height="250" fill="#fafbf6"/>
+<text x="16" y="22" font-size="11" fill="#88938a" letter-spacing="1">PEEL THE ONION · 由外到内，成本递增</text>
+<g font-size="10.5">
+<rect x="60" y="42" width="780" height="30" rx="6" fill="#eaf4ed" stroke="#15715c"/><text x="74" y="62" fill="#0b4e3e">① 程序分析：砍掉不必要的流程与搬运　← 收益最大、成本最低</text>
+<rect x="100" y="78" width="700" height="30" rx="6" fill="#eaf4ed" stroke="#15715c"/><text x="114" y="98" fill="#0b4e3e">② 人机分析：人与设备的等待能不能错开</text>
+<rect x="140" y="114" width="620" height="30" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="154" y="134" fill="#185fa5">③ 动作分析：删掉无效动作（MODAPTS 派上用场）</text>
+<rect x="180" y="150" width="540" height="30" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="194" y="170" fill="#185fa5">④ 秒表 / PTS：定出可信的标准时间</text>
+<rect x="220" y="186" width="460" height="30" rx="6" fill="#faeeda" stroke="#854f0b"/><text x="234" y="206" fill="#854f0b">⑤ 山积平衡：把工时重新分到工位</text>
+<rect x="260" y="222" width="380" height="24" rx="6" fill="#faece7" stroke="#993c1d"/><text x="274" y="239" fill="#993c1d">⑥ 资源只加在瓶颈上　← 最后才花钱</text>
+</g>
+</svg>
+<div class="cap">越往外越便宜：先砍流程，再动动作，最后才谈买设备</div>
+</div>
+<div class="note"><b>标准作业三要素锁住成果：</b>TT、作业顺序、标准手持——写成组合票、山积表与标准作业指导书，班组长在现场制定并持续更新。<b>不是办公室 IE 写好贴上去就完事。</b>作业测定的具体方法见后续标准工时专题。</div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">05</span><h2>核心互动 · 山积表平衡实验台</h2><span class="hint">选要素 → 点箭头搬工位 → 看平衡率怎么变</span></div>
+<p class="lead">在左侧点选一个作业要素，再点"← / →"把它搬到相邻工位；也可以直接调 TT 或一键切到"典型失衡 / 已优化"两种布局。实验台实时重画山积柱、算平衡率与平滑性指数，并指出哪一站在超线、哪一站有富余。<b>这是教学模型，不是排产工具</b>：要素与时间为示意值，与任何真实产线无关。</p>
+<div class="lab">
+<div class="lab-h"><h3>动手搬一遍山积表</h3><span class="bd">5 个工位 / 8 个作业要素 / 实时平衡率</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>节拍 TT <span class="rv" id="vTt">30 s</span></label><input type="range" id="rngTt" min="20" max="60" step="2" value="30"></div>
+<div class="grp"><label>点选作业要素（再点箭头搬工位）</label><div class="taskbank" id="taskBank"></div></div>
+<div class="grp"><label>搬运方向</label><div class="qbtns" id="moveBtns"><button id="btnLeft">← 搬到上一站</button><button id="btnRight">搬到下一站 →</button></div></div>
+<div class="grp"><label>快捷布局</label><div class="qbtns" id="quick">
+<button data-layout="mess">典型失衡</button><button data-layout="good">已优化</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="yamaSvg"></div><div class="cap">红虚线＝TT；柱子＝各工位堆叠工时；红色柱表示超线</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">总作业时间 ΣTi</span><span class="mv" id="oSum">—<small>s</small></span></div>
+<div class="metric"><span class="mn">瓶颈工位 CT</span><span class="mv" id="oBn">—<small>s</small></span></div>
+<div class="metric hi"><span class="mn">平衡率（瓶颈口径）</span><span class="mv" id="oLbr">—</span></div>
+<div class="metric"><span class="mn">平衡率（TT 口径）</span><span class="mv" id="oLbrTt">—</span></div>
+<div class="metric"><span class="mn">平滑性指数 SI</span><span class="mv" id="oSmi">—<small>s</small></span></div>
+<div class="metric lo"><span class="mn">超线工位</span><span class="mv" id="oOver" style="font-size:13px">—</span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学化简）：8 个示意要素分别为 上料12 / 定位8 / 压装22 / 拧紧14 / 点胶10 / 装配18 / 检测12 / 打标6 s；默认按"典型失衡"分布到 5 个工位。LBR（瓶颈）= ΣTi ÷（瓶颈CT×5），LBR（TT）= ΣTi ÷（TT×5），SI = √Σ(TT−Ti)²。搬运只改归属、不改时间总量，因此 ΣTi 恒定；超线工位由 CT&gt;TT 判定。<b>数字为教学量级，未独立复核，与任何真实产线无关。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>节拍与产能：</b>TT 怎么定、产能怎么核、瓶颈怎么认，归<a href="/takt-capacity/">节拍与产能页</a>。本页接下 TT，专讲工时分配。</p>
+<p><b>效率指标：</b>OEE 三率、稼动率三辨与口径陷阱，归<a href="/oee-metrics/">生产效率指标体系页</a>。</p>
+<p><b>产线实例：</b>内燃机与电机产线上的工时平衡墙，归<a href="/engine-plant/">发动机产线页</a>与<a href="/motor-production/">电机产线页</a>——那两面的数字属于那条具体产线，本页只讲通用方法。</p>
+<p><b>标准工时：</b>秒表、PTS、MODAPTS 与宽放怎么定，属后续标准工时专题；本页只把标准工时当作山积表的输入。</p>
+<p><b>暂未展开：</b>多人工站的人机联合分析、柔性 Cell 的排班、多品种约当工时的折算规则，本页不做深入。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>线平衡率、山积表与 ECRS：工业工程与精益生产公开教材口径</li>
+<li>平滑性指数 SI、多人工站归一：生产运作管理公开资料</li>
+<li>平衡率经验基准（60–75 / 85 / 90%）：行业经验区间，非强制标准</li>
+<li>案例数据（电机线、线束厂、SP、GL）：公开行业案例资料，已按教学口径重述</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台要素、时间与计算结果为教学化简量级，未独立复核，与任何真实产线无关。案例数字来自公开资料，横向比较前请先核口径。本页为教学梳理，不构成排产或投资建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return n.toFixed(d===undefined?1:d)}
+var DEF=[
+  {id:'e1',n:'上料',t:12,s:0},{id:'e2',n:'定位',t:8,s:0},
+  {id:'e3',n:'压装',t:22,s:1},{id:'e4',n:'拧紧',t:14,s:1},
+  {id:'e5',n:'点胶',t:10,s:2},{id:'e6',n:'装配',t:18,s:2},
+  {id:'e7',n:'检测',t:12,s:3},{id:'e8',n:'打标',t:6,s:4}
+];
+var GOOD=[
+  {id:'e1',n:'上料',t:12,s:0},{id:'e2',n:'定位',t:8,s:0},
+  {id:'e3',n:'压装',t:22,s:1},
+  {id:'e4',n:'拧紧',t:14,s:2},{id:'e5',n:'点胶',t:10,s:2},
+  {id:'e6',n:'装配',t:18,s:3},{id:'e8',n:'打标',t:6,s:3},
+  {id:'e7',n:'检测',t:12,s:4}
+];
+var tasks=DEF.map(function(x){return {id:x.id,n:x.n,t:x.t,s:x.s}});
+var sel=null;
+function clone(src){return src.map(function(x){return {id:x.id,n:x.n,t:x.t,s:x.s}})}
+function renderBank(){
+  var h='';
+  for(var i=0;i<tasks.length;i++){
+    h+='<button data-id="'+tasks[i].id+'" class="'+(sel===tasks[i].id?'sel':'')+'">'+tasks[i].n+' '+tasks[i].t+'s · '+stationLabel(tasks[i].s)+'</button>';
+  }
+  $('taskBank').innerHTML=h;
+  var bs=document.querySelectorAll('#taskBank button');
+  for(var j=0;j<bs.length;j++)bs[j].addEventListener('click',function(){
+    sel=this.getAttribute('data-id');renderBank();
+  });
+}
+function stationLabel(s){return (s+1)+'站'}
+function calc(){
+  var tt=+$('rngTt').value;
+  $('vTt').textContent=tt+' s';
+  var sums=[0,0,0,0,0];
+  for(var i=0;i<tasks.length;i++)sums[tasks[i].s]+=tasks[i].t;
+  var total=sums.reduce(function(a,b){return a+b},0);
+  var bn=Math.max.apply(null,sums);
+  var lbr=total/(bn*5)*100, lbrTt=total/(tt*5)*100;
+  var smi=0,over=0,overList=[];
+  for(var k=0;k<5;k++){smi+=Math.pow(tt-sums[k],2);if(sums[k]>tt){over++;overList.push((k+1)+'站('+sums[k]+'s)')}}
+  smi=Math.sqrt(smi);
+  $('oSum').innerHTML=total+'<small>s</small>';
+  $('oBn').innerHTML=bn+'<small>s</small>';
+  $('oLbr').textContent=fmt(lbr,1)+'%';
+  $('oLbrTt').textContent=fmt(lbrTt,1)+'%';
+  $('oSmi').innerHTML=fmt(smi,1)+'<small>s</small>';
+  $('oOver').textContent=over?overList.join(' '):'无';
+  draw(tt,sums,total);
+  var advice=over>0
+    ? '超线的是 <b>'+overList.join('、')+'</b>，先把它的动作搬去富余站（柱子在 TT 线以下最多的那站）。'
+    : '没有工位超线，节拍上跟得住。';
+  $('labFind').innerHTML='<b>读这组数：</b>ΣTi '+total+' s，瓶颈 '+bn+' s，平衡率 '+fmt(lbr,1)+'%（瓶颈口径）/ '+fmt(lbrTt,1)+'%（TT 口径），SI '+fmt(smi,1)+' s。'+advice+'<b>数字为教学量级，与任何真实产线无关。</b>';
+}
+function draw(tt,sums,total){
+  var W=680,H=250,x0=48,y0=22,base=200,maxV=Math.max(100,tt,Math.max.apply(null,sums))*1.1;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="山积表：五工位工时堆叠柱与节拍时间线，平衡率 '+fmt(total/(Math.max.apply(null,sums)*5)*100,1)+'%">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  s+='<text x="14" y="14" font-size="10.5" fill="#88938a" letter-spacing="1">YAMAZUMI · '+total+' s 总工时 / 5 站</text>';
+  var lineY=base-Math.min(tt/maxV,1)*(base-y0);
+  s+='<line x1="'+x0+'" y1="'+lineY.toFixed(1)+'" x2="'+(W-14)+'" y2="'+lineY.toFixed(1)+'" stroke="#993c1d" stroke-width="1.8" stroke-dasharray="6 4"/>';
+  s+='<text x="'+(W-16)+'" y="'+(lineY-5).toFixed(1)+'" font-size="10" fill="#993c1d" text-anchor="end">TT '+tt+' s</text>';
+  var cols=['#007d7b','#185fa5','#854f0b','#993c1d','#5f5e5a','#007d7b','#185fa5','#854f0b'];
+  var fills=['#e1f5ee','#e6f1fb','#faeeda','#faece7','#f1efe8','#e1f5ee','#e6f1fb','#faeeda'];
+  var bw=76,gap=(W-2*x0-bw*5)/4;
+  for(var st=0;st<5;st++){
+    var x=x0+st*(bw+gap),y=base,over=sums[st]>tt;
+    for(var j=0;j<tasks.length;j++){
+      if(tasks[j].s!==st)continue;
+      var h=tasks[j].t/maxV*(base-y0);
+      y-=h;
+      s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" fill="'+fills[j%8]+'" stroke="'+cols[j%8]+'" stroke-width="1"/>';
+      if(h>17)s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y+h/2+3).toFixed(1)+'" font-size="9" fill="'+cols[j%8]+'" text-anchor="middle">'+tasks[j].n+'</text>';
+    }
+    s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" font-size="11" fill="'+(over?'#993c1d':'#183e3b')+'" text-anchor="middle">'+sums[st]+'s</text>';
+    s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(base+16)+'" font-size="9.5" fill="#647770" text-anchor="middle">'+(st+1)+' 站</text>';
+  }
+  s+='<line x1="'+x0+'" y1="'+base+'" x2="'+(W-14)+'" y2="'+base+'" stroke="#5f5e5a" stroke-width="1"/>';
+  s+='<text x="'+(W/2)+'" y="'+H-8+'" font-size="9.5" fill="#88938a" text-anchor="middle">点左侧要素再搬工位；总量不变，只改归属</text>';
+  s+='</svg>';
+  $('yamaSvg').innerHTML=s;
+}
+function move(dir){
+  if(!sel)return;
+  var t=null;
+  for(var i=0;i<tasks.length;i++)if(tasks[i].id===sel)t=tasks[i];
+  if(!t)return;
+  var ns=t.s+dir;
+  if(ns<0||ns>4)return;
+  t.s=ns;renderBank();calc();
+}
+$('btnLeft').addEventListener('click',function(){move(-1)});
+$('btnRight').addEventListener('click',function(){move(1)});
+$('rngTt').addEventListener('input',calc);
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++)qs[i].addEventListener('click',function(){
+  var lay=this.getAttribute('data-layout');
+  tasks=clone(lay==='good'?GOOD:DEF);sel=null;
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');renderBank();calc();
+});
+renderBank();calc();
+})();
+</script>
+</body></html>

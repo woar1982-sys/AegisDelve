@@ -1,0 +1,334 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>生产效率指标体系 · OEE、稼动率与那个被选中的分母 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/oee-metrics/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#def">名实</a><a href="#time">时间分层</a><a href="#oee">OEE</a><a href="#rate">三率之辨</a><a href="#prod">人的一侧</a><a href="#trap">口径陷阱</a><a href="#lab">实验台</a><a href="#source">边界</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">生产制造 · 效率衡量专题</div>
+<h1>效率不是一个数字，是一次分母的选择：<em>你先决定把什么算作损失，指标才开口说话</em></h1>
+<p class="sub">这条产线跑得快不快？问法不同，答案能差一倍。这一页讲清生产现场最常用的一套效率语言：先把时间一层层切开，再讲 OEE 三率与六大损失、稼动率/可动率/开动率这三个中文现场最容易混用的词、以及生产率与 UPH 在人的那一侧到底量什么。实验台把班次、停机、节拍、产量、良品率拨到任意组合，实时算出三率、OEE 和每一个被吃掉的时间块。</p>
+<div class="tags"><span>PRODUCTION · EFFICIENCY METRICS</span><span>数据口径截至 2026-12-04</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="def">
+<div class="sec-h"><span class="no">00</span><h2>名实之辨 · OEE、稼动率、生产率，说的不是一件事</h2><span class="hint">先把三组词分放到设备、时间、人三个维度</span></div>
+<p class="lead">"今天效率怎么样"是一句没法回答的话。它至少混着三件事：设备有没有把能力用出来（OEE）、时间有没有花在产出上（稼动/开动）、人有没有做出更多合格品（生产率/UPPH）。分开看，责任才落得下去。</p>
+<div class="cards tri">
+<div class="card"><span class="no">01</span><h3>OEE<span class="en">设备综合效率</span></h3><p>看<b>设备</b>：在计划给它的时间里，有多少做了有价值的加工。三率相乘，把停机、速度、不良一次打包。</p><div class="k"><b>维度：</b>设备能力兑现度</div></div>
+<div class="card"><span class="no">02</span><h3>稼动 / 开动 / 可动<span class="en">Time &amp; Availability</span></h3><p>看<b>时间</b>：分母放在哪里，决定了这句话在追谁的责。三个词口径不同，中文现场却常混着用。</p><div class="k"><b>维度：</b>时间的去向</div></div>
+<div class="card"><span class="no">03</span><h3>生产率 / UPH<span class="en">Productivity</span></h3><p>看<b>人</b>：单位工时产出多少合格品。效率掉了，要能分清是方法不对，还是时间没花在生产上。</p><div class="k"><b>维度：</b>人的产出效率</div></div>
+</div>
+<div class="note warn"><b>第一份文件应该是"指标字典"：</b>这些指标在日系、欧美和国内企业里口径并不统一，尤其"稼动率"。先把每个指标的分母、时间切分和包含哪些停机写清楚，数字才可比。<b>分母定在哪里，责任就落在谁头上。</b></div>
+</section>
+
+<section class="sec" id="time">
+<div class="sec-h"><span class="no">01</span><h2>时间分层 · 一切分母的起点</h2><span class="hint">从日历时间一路切到有效时间</span></div>
+<p class="lead">所有效率指标都建立在同一个地基上：把时间切开。切得越清楚，越能看出损失落在谁的口袋里。下面是 TPM/JIPM 的标准切分，从上到下每切一刀，就少一类损失。</p>
+<div class="flow">
+<svg viewBox="0 0 900 300" role="img" aria-label="时间分层金字塔：日历时间、工厂运营时间、负荷时间、稼动时间、净稼动时间、有效时间逐层收窄">
+<rect width="900" height="300" fill="#fafbf6"/>
+<text x="16" y="22" font-size="11" fill="#88938a" letter-spacing="1">TIME HIERARCHY · 每切一刀，扣掉一类损失</text>
+<g font-size="11" text-anchor="middle">
+<rect x="90" y="38" width="720" height="34" rx="6" fill="#f1efe8" stroke="#5f5e5a"/><text x="450" y="60" fill="#5f5e5a">日历时间　365 天 × 24 h</text>
+<rect x="126" y="80" width="648" height="34" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="450" y="102" fill="#185fa5">工厂运营时间　扣：工厂关闭、无订单停产</text>
+<rect x="162" y="122" width="576" height="34" rx="6" fill="#e6f1fb" stroke="#185fa5"/><text x="450" y="144" fill="#185fa5">负荷时间（计划生产时间）　扣：休息、班前会、计划保养</text>
+<rect x="198" y="164" width="504" height="34" rx="6" fill="#faeeda" stroke="#854f0b"/><text x="450" y="186" fill="#854f0b">稼动时间　扣：故障、换型调整、待料、质量确认</text>
+<rect x="234" y="206" width="432" height="34" rx="6" fill="#faeeda" stroke="#854f0b"/><text x="450" y="228" fill="#854f0b">净稼动时间　扣：空转、小停机、速度降低</text>
+<rect x="270" y="248" width="360" height="34" rx="6" fill="#e1f5ee" stroke="#007d7b"/><text x="450" y="270" fill="#007d7b">有效时间（价值时间）　扣：不良与返工</text>
+</g>
+</svg>
+<div class="cap">越往下越窄——OEE 的"好"，就是最底下那块绿条足够宽</div>
+</div>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>层级</th><th>扣掉什么</th><th>损失类别</th><th>责任通常落在</th></tr></thead>
+<tbody>
+<tr><td>日历 → 运营</td><td>工厂关闭、无订单停产</td><td>计划外的时间</td><td>经营决策</td></tr>
+<tr><td>运营 → 负荷</td><td>休息、班前会、计划保养、点检</td><td>计划停机</td><td>排产 / 管理</td></tr>
+<tr><td>负荷 → 稼动</td><td>故障、换型调整、待料、质量确认</td><td>停机损失</td><td>维修 / 工艺 / 物流</td></tr>
+<tr><td>稼动 → 净稼动</td><td>空转、小停机、速度降低</td><td>速度损失</td><td>设备 / 操作</td></tr>
+<tr><td>净稼动 → 有效</td><td>开机初期不良、过程不良、返工</td><td>不良损失</td><td>质量 / 工艺</td></tr>
+<tr class="trend"><td>记住</td><td colspan="3"><b>每一次扣减，都对应一个"本可以避免"的损失。</b>把损失分给谁，比算出那个百分比更重要。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="oee">
+<div class="sec-h"><span class="no">02</span><h2>OEE 三率 · 六大损失与那个化简式</h2><span class="hint">相乘，而不是相加——短板会被放大</span></div>
+<p class="lead">设备综合效率（Overall Equipment Effectiveness）用三个因子相乘：时间开动率、性能开动率、合格品率。它们各自对应 TPM 的六大损失，乘起来就是"负荷时间里有多大比重在做有价值的加工"。</p>
+<div class="cards tri">
+<div class="card"><span class="no">A</span><h3>时间开动率<span class="en">Availability</span></h3><p>实际运行（稼动）时间 ÷ 负荷时间。对应<b>故障停机</b>与<b>换型/调整</b>两类损失。</p><div class="k"><b>问的是：</b>该开的时候开起来了吗</div></div>
+<div class="card"><span class="no">P</span><h3>性能开动率<span class="en">Performance</span></h3><p>（理论节拍 × 总产量）÷ 实际运行时间。对应<b>空转/小停机</b>与<b>速度降低</b>两类损失。</p><div class="k"><b>问的是：</b>开起来之后跑够速度了吗</div></div>
+<div class="card"><span class="no">Q</span><h3>合格品率<span class="en">Quality</span></h3><p>良品数 ÷ 总产量（含返工判废）。对应<b>开机/换型初期不良</b>与<b>过程不良</b>两类损失。</p><div class="k"><b>问的是：</b>跑出来的东西能用吗</div></div>
+</div>
+<div class="fml">OEE = A × P × Q
+= (理论节拍 × 良品数) ÷ 负荷时间　<span style="color:#854f0b">← 本质化简式，用来自检</span></div>
+<div class="note"><b>化简式是个自检神器：</b>把展开式约分，若得不到"良品的理论加工总时间 ÷ 负荷时间"，一定是某一处的分母被动过手脚。相乘的结构也说明：A 再高，P 掉了照样把 OEE 拖下去——三项里最弱的那一项决定量级。</div>
+<div class="duo">
+<div class="panel"><h3>一个完整算例（与实验台默认值一致）</h3><p>480 min 班次 − 30 min 休息 − 20 min 点检 = <b>负荷 430 min</b>；再 − 40 min 故障 − 30 min 换型 = <b>运行 360 min</b>。</p><p>A = 360÷430 = <b>83.7%</b>；P =（30 s × 600 件）÷（360×60 s）= <b>83.3%</b>；Q = 585÷600 = <b>97.5%</b>。</p><p>OEE = 0.837 × 0.833 × 0.975 ≈ <b>68.0%</b>。校验：30 × 585 ÷ (430×60) = 68.0% ✓</p></div>
+<div class="panel"><h3>基准与误用</h3><p>常见参考：世界级约 <b>85%</b>（A90 × P95 × Q99.9），离散制造典型 <b>40–65%</b>。这些是行业经验区间，不是强制标准。</p><p><b>别把 OEE 当一线考核。</b>一考核，停机记录立刻失真——小停机不报、换型记到别人头上。指标一旦变成扣钱工具，数据就死了。</p></div>
+</div>
+<div class="note warn"><b>和 TEEP 的区别：</b>TEEP = OEE × 负荷率，把"根本没排班"的时间也算进分母。OEE 回答"排了班的时间用得怎么样"，TEEP 回答"全部日历时间用得怎么样"。资产利用率讨论用 TEEP，现场改善用 OEE。</div>
+</section>
+
+<section class="sec" id="rate">
+<div class="sec-h"><span class="no">03</span><h2>稼动率、可动率、开动率 · 中文现场最乱的三个词</h2><span class="hint">大野耐一的原意，和后来被用歪的版本</span></div>
+<p class="lead">这是中文生产现场争议最大的一组词。英文里 availability、utilization、operating rate 各有分工，翻成中文却常常都叫"稼动率"。分清它们，关键是看<b>分母</b>，以及<b>该不该追 100%</b>。</p>
+<div class="cards">
+<div class="card"><span class="no">01</span><h3>可动率<span class="en">Availability</span></h3><p>需要开的时候，能开起来吗？看的是设备可靠性，故障、换型、待料都算没准备好。丰田体系里<b>要往 100% 追</b>——这是设备管理的目标。</p><div class="k"><b>追求：</b>越高越好，目标 100%</div></div>
+<div class="card"><span class="no">02</span><h3>稼动率<span class="en">Utilization / Loading</span></h3><p>负荷时间里有多少在产出？它由<b>需求</b>决定。订单不足就不该满负荷生产——为提稼动率多做库存，是最大的浪费。</p><div class="k"><b>追求：</b>不该硬追，跟着需求走</div></div>
+<div class="card"><span class="no">03</span><h3>开动率<span class="en">Operating Rate</span></h3><p>制度（出勤）时间内有多少在转？分母含计划停机。排班、休息、点检都会压低它，常见于设备台账与产能报表。</p><div class="k"><b>追求：</b>看口径，别和可动率混用</div></div>
+<div class="card"><span class="no">04</span><h3>一句话记住<span class="en">The Rule</span></h3><p><b>分母定在哪里，责任就落在谁头上。</b>待料归物流、换型归工艺、故障归维修、无订单归经营。先看分母，再谈数字。</p><div class="k"><b>用法：</b>吵架前先把口径写到黑板上</div></div>
+</div>
+<div class="note warn"><b>最经典的反例：</b>为了让"稼动率"好看，订单不足也硬開满，做出一堆卖不掉的库存。在这里高稼动率不是效率，是浪费。大野耐一区分可动率与稼动率，就是要防这个坑。</div>
+</section>
+
+<section class="sec" id="prod">
+<div class="sec-h"><span class="no">04</span><h2>生产率与 UPH · 人的那一侧量什么</h2><span class="hint">把"人不够用"拆成两个可查的问题</span></div>
+<p class="lead">设备侧告诉你会做多少，人这一侧告诉你实际做出多少。"人手不够"往往不是真缺人，而是时间被非生产活动吃掉了，或者方法本身慢。</p>
+<div class="fml">生产率 = 作业绩效 × 工时利用率
+= (产出工时 ÷ 作业工时) × (作业工时 ÷ 上班工时)</div>
+<div class="duo">
+<div class="panel"><h3>拆开看，才知道往哪使劲</h3><p><b>作业绩效</b>低：人站在那里，动作慢、方法差——是<b>方法问题</b>，要做作业测定与改善。</p><p><b>工时利用率</b>低：时间花在等待、搬运、开会、找料上——是<b>组织问题</b>，要改善物流配送与现场管理。</p><p>两个数一起掉，先解决利用率：让时间真正落到作业上，再去抠动作。</p></div>
+<div class="panel"><h3>UPH / UPPH 怎么用</h3><p><b>UPH</b>（Units Per Hour）是每小时产出件数；<b>UPPH</b> 再除以人数，是人均小时产出，适合多品种、人力可变的产线横向比较。</p><p>注意：多品种混线时不同产品的工时差很多，直接用"件数"算 UPH 会失真，通常要折算成<b>约当产量</b>再比。跨厂比较前先核分母口径。</p></div>
+</div>
+<div class="note"><b>和后续页的接缝：</b>节拍与产能回答"TT 定多少、产能够不够"，线平衡回答"工时怎么分到工位"，标准工时回答"这一秒是怎么测出来的"。本页只负责把指标口径立住。</div>
+</section>
+
+<section class="sec" id="trap">
+<div class="sec-h"><span class="no">05</span><h2>口径陷阱 · 为什么数字一考核就失真</h2><span class="hint">指标是用来改善的，不是用来扣钱的</span></div>
+<p class="lead">效率指标最怕两件事：分母没写清楚，以及被当成考核杠杆。前者让数字没法比，后者让数字不再真。</p>
+<div class="scroll-x"><table class="rt">
+<thead><tr><th>陷阱</th><th>表现</th><th>怎么防</th></tr></thead>
+<tbody>
+<tr><td>分母漂移</td><td>这个月扣了换型，下个月不扣，OEE 突然"改善"</td><td>指标字典固定时间切分，变更要留版本</td></tr>
+<tr><td>自报停机</td><td>小停机不报，故障记到"计划保养"里</td><td>设备自动采集优先，抽检比对</td></tr>
+<tr><td>追错指标</td><td>订单不足还硬追稼动率，堆出库存</td><td>可动率追 100%，稼动率跟需求</td></tr>
+<tr><td>平均掩盖</td><td>总 OEE 达标，瓶颈工位天天加班</td><td>看工位/设备分布，不只看平均值</td></tr>
+<tr><td>跨厂硬比</td><td>产品结构不同、口径不同，却直接排名</td><td>先统一约当系数与分母口径</td></tr>
+<tr class="trend"><td>底线</td><td colspan="2"><b>指标一旦和扣钱直接挂钩，数据就开始服务考核而不是服务改善。</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="lab">
+<div class="sec-h"><span class="no">06</span><h2>核心互动 · OEE 计算实验台</h2><span class="hint">班次 × 停机 × 节拍 × 产量 × 良品率</span></div>
+<p class="lead">拨动班次时长、计划停机、故障、换型、理论节拍、产量与良品率，实验台按 TPM 口径实时算出三率、OEE 与本质校验值，并把班次时间拆成六块，画出每一块被谁吃掉。<b>这是教学模型，不是生产报表</b>：口径已简化，数字为量级示意，不能用于考核、结算或投资判断。</p>
+<div class="lab">
+<div class="lab-h"><h3>时间都去哪了 · OEE 账台</h3><span class="bd">六段联动 / 三率相乘 / 化简式自检</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>班次时长 <span class="rv" id="vShift">480 min</span></label><input type="range" id="rngShift" min="360" max="720" step="10" value="480"></div>
+<div class="grp"><label>计划停机（休息+点检） <span class="rv" id="vPlan">50 min</span></label><input type="range" id="rngPlan" min="0" max="120" step="5" value="50"></div>
+<div class="grp"><label>故障停机 <span class="rv" id="vFail">40 min</span></label><input type="range" id="rngFail" min="0" max="120" step="5" value="40"></div>
+<div class="grp"><label>换型调整 <span class="rv" id="vSetup">30 min</span></label><input type="range" id="rngSetup" min="0" max="120" step="5" value="30"></div>
+<div class="grp"><label>理论节拍 <span class="rv" id="vTakt">30 s/件</span></label><input type="range" id="rngTakt" min="10" max="120" step="5" value="30"></div>
+<div class="grp"><label>总产量 <span class="rv" id="vOut">600 件</span></label><input type="range" id="rngOut" min="100" max="2000" step="10" value="600"></div>
+<div class="grp"><label>良品率 <span class="rv" id="vQual">97.5%</span></label><input type="range" id="rngQual" min="80" max="100" step="0.5" value="97.5"></div>
+<div class="grp"><label>快捷工况</label><div class="qbtns" id="quick">
+<button data-shift="480" data-plan="50" data-fail="40" data-setup="30" data-takt="30" data-out="600" data-qual="97.5">典型离散</button><button data-shift="480" data-plan="40" data-fail="10" data-setup="12" data-takt="28" data-out="820" data-qual="99">趋近世界级</button><button data-shift="480" data-plan="50" data-fail="90" data-setup="60" data-takt="30" data-out="380" data-qual="94">停机严重</button><button data-shift="480" data-plan="50" data-fail="30" data-setup="25" data-takt="45" data-out="360" data-qual="98">节拍偏慢</button>
+</div></div>
+</div>
+<div class="lab-vis"><div id="timeSvg"></div><div class="cap">横条＝班次时间；灰色为计划停机，暖色为各类损失，绿色为有效加工时间</div></div>
+<div class="lab-out">
+<div class="metric"><span class="mn">负荷时间</span><span class="mv" id="oLoad">—<small>min</small></span></div>
+<div class="metric"><span class="mn">稼动（运行）时间</span><span class="mv" id="oRun">—<small>min</small></span></div>
+<div class="metric"><span class="mn">时间开动率 A</span><span class="mv" id="oA">—</span></div>
+<div class="metric"><span class="mn">性能开动率 P</span><span class="mv" id="oP">—</span></div>
+<div class="metric"><span class="mn">合格品率 Q</span><span class="mv" id="oQ">—</span></div>
+<div class="metric hi"><span class="mn">OEE = A×P×Q</span><span class="mv" id="oOee">—</span></div>
+<div class="metric"><span class="mn">化简式校验</span><span class="mv" id="oCheck" style="font-size:13px">—</span></div>
+<div class="metric lo"><span class="mn">良品数</span><span class="mv" id="oGood">—<small>件</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="labFind"></div>
+<div class="src">模型口径（教学化简）：A = 稼动时间 ÷ 负荷时间；P =（理论节拍 × 总产量）÷ 稼动时间；Q = 良品数 ÷ 总产量；OEE = A×P×Q，化简为（理论节拍 × 良品数）÷ 负荷时间。时间条按"计划停机 / 故障 / 换型 / 速度损失 / 不良损失 / 有效时间"六段拆分；速度损失＝稼动时间 − 理论节拍×总产量，不良损失＝理论节拍×(总产量−良品数)。当产量超出该节拍下的时间上限时，性能开动率会超过 100%，实验台会明确提示口径不自洽。<b>数字为教学量级，未独立复核，与具体产线、企业口径无关。</b></div>
+</div>
+</section>
+
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">07</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
+<div class="duo">
+<div class="panel"><h3>与相邻专题的边界</h3>
+<p><b>节拍与产能：</b>TT 怎么定、产能怎么核、瓶颈在哪，归<a href="/takt-capacity/">节拍与产能页</a>。本页只立指标口径。</p>
+<p><b>线平衡：</b>工时怎么分到工位、山积表怎么画、ECRS 怎么问，归<a href="/line-balancing/">线平衡页</a>。</p>
+<p><b>产线实例：</b>内燃机与电机产线上的具体平衡墙、节拍实验台，归<a href="/engine-plant/">发动机产线页</a>与<a href="/motor-production/">电机产线页</a>——那些数字属于那条具体产线。</p>
+<p><b>计划侧：</b>MPS/MRP 与排产回答"做多少、什么时候做"，归<a href="/scm/transform/mps-mrp/">MPS/MRP 页</a>；本页回答"现场做得快不快"。</p>
+<p><b>暂未展开：</b>设备综合效率之外的成本类指标（单位制造成本、工时费率）、质量成本、整体工厂仿真，本页不做深入。</p></div>
+<div class="panel"><h3>口径与来源</h3>
+<ul class="srclist">
+<li>OEE 三率、六大损失与时间分层：JIPM（日本设备维护协会）TPM 体系公开资料</li>
+<li>可动率 / 稼动率区分：丰田生产方式（TPS）公开资料与大野耐一相关论述</li>
+<li>世界级 85% 与离散制造典型区间：公开行业资料的经验值，非强制标准</li>
+<li>生产率分解、UPH/UPPH 与约当产量：工业工程与生产管理公开教材口径</li>
+</ul>
+<div class="note" style="margin-top:10px"><b>使用声明：</b>实验台参数与结果为教学化简量级，未独立复核，与具体企业、产线口径无关。基准区间为行业经验值。本页为教学梳理，不构成考核、结算或投资建议。</div></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return n.toFixed(d===undefined?1:d)}
+function calc(){
+  var shift=+$('rngShift').value, plan=+$('rngPlan').value, fail=+$('rngFail').value,
+      setup=+$('rngSetup').value, takt=+$('rngTakt').value, out=+$('rngOut').value,
+      qual=+$('rngQual').value;
+  $('vShift').textContent=shift+' min'; $('vPlan').textContent=plan+' min';
+  $('vFail').textContent=fail+' min'; $('vSetup').textContent=setup+' min';
+  $('vTakt').textContent=takt+' s/件'; $('vOut').textContent=out+' 件'; $('vQual').textContent=qual+'%';
+  var load=Math.max(0,shift-plan), run=Math.max(0,load-fail-setup);
+  var A=load>0?run/load:0;
+  var theoryTotal=takt*out/60;
+  var P=run>0?theoryTotal/run:0;
+  var good=out*qual/100, Q=out>0?good/out:0;
+  var OEE=A*P*Q;
+  var check=load>0?(takt*good)/(load*60):0;
+  var speedLoss=Math.max(0,run-theoryTotal);
+  var badLoss=Math.max(0,theoryTotal-theoryTotal*qual/100);
+  var effective=Math.min(theoryTotal*qual/100,run);
+  $('oLoad').innerHTML=fmt(load,0)+'<small>min</small>';
+  $('oRun').innerHTML=fmt(run,0)+'<small>min</small>';
+  $('oA').textContent=fmt(A*100,1)+'%';
+  $('oP').textContent=fmt(P*100,1)+'%';
+  $('oQ').textContent=fmt(Q*100,1)+'%';
+  $('oOee').textContent=fmt(OEE*100,1)+'%';
+  $('oCheck').textContent=fmt(check*100,1)+'%'+(Math.abs(check-OEE)<0.001?' ✓':' ≠');
+  $('oGood').innerHTML=fmt(good,0)+'<small>件</small>';
+  draw(shift,plan,fail,setup,speedLoss,badLoss,effective,P);
+  var verdict=OEE>=0.85?'已到世界级区间（经验值约 85%）':(OEE>=0.65?'中等水平，重点看最弱的那一项':(OEE>0?'偏低，先查停机与速度损失':'分母已归零，无法计算'));
+  var weak=A<=P&&A<=Q?'时间开动率 A（停机与换型）':(P<=Q?'性能开动率 P（速度与空转）':'合格品率 Q（不良与返工）');
+  var warn=P>1.0005?'<b>口径不自洽：</b>当前产量在该节拍下需要 '+fmt(theoryTotal,0)+' min，超过稼动时间 '+fmt(run,0)+' min，性能开动率被顶到 100% 以上——请降低产量或放慢节拍。':'最弱的一项是 <b>'+weak+'</b>——改善优先打这里，而不是去动已经很高的那两项。';
+  $('labFind').innerHTML='<b>读这组数：</b>负荷 '+fmt(load,0)+' min，其中真正做有效加工约 '+fmt(effective,0)+' min，OEE '+fmt(OEE*100,1)+'%——'+verdict+'。'+warn+'<b>数字为教学量级，与具体产线无关。</b>';
+}
+function draw(shift,plan,fail,setup,speed,bad,eff,P){
+  var W=680,H=200,x0=16,y=54,barH=52,total=Math.max(1,shift);
+  var parts=[
+    {v:plan,c:'#eef0ea',s:'#5f5e5a',n:'计划停机'},
+    {v:fail,c:'#faece7',s:'#993c1d',n:'故障'},
+    {v:setup,c:'#faeeda',s:'#854f0b',n:'换型'},
+    {v:speed,c:'#e6f1fb',s:'#185fa5',n:'速度损失'},
+    {v:bad,c:'#f5d9d2',s:'#993c1d',n:'不良'},
+    {v:eff,c:'#e1f5ee',s:'#007d7b',n:'有效时间'}
+  ];
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="班次时间分解：计划停机 '+fmt(plan,0)+' 分钟，故障 '+fmt(fail,0)+' 分钟，换型 '+fmt(setup,0)+' 分钟，速度损失 '+fmt(speed,0)+' 分钟，不良 '+fmt(bad,0)+' 分钟，有效时间 '+fmt(eff,0)+' 分钟">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  s+='<text x="'+x0+'" y="26" font-size="10.5" fill="#88938a" letter-spacing="1">SHIFT TIME · '+fmt(shift,0)+' MIN</text>';
+  var x=x0,used=0;
+  for(var i=0;i<parts.length;i++){
+    var w=Math.max(0,parts[i].v/total*(W-2*x0));
+    used+=parts[i].v;
+    s+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+barH+'" fill="'+parts[i].c+'" stroke="'+parts[i].s+'" stroke-width="1"/>';
+    if(w>34){s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+23)+'" font-size="9.5" fill="'+parts[i].s+'" text-anchor="middle">'+parts[i].n+'</text>';
+      s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+39)+'" font-size="9" fill="'+parts[i].s+'" text-anchor="middle">'+fmt(parts[i].v,0)+' min</text>';}
+    x+=w;
+  }
+  s+='<text x="'+x0+'" y="'+(y+barH+20)+'" font-size="10" fill="#647770">负荷时间 = '+(shift-plan)+' min　·　稼动时间 = '+(shift-plan-fail-setup)+' min　·　性能开动率 P = '+fmt(P*100,1)+'%</text>';
+  s+='<text x="'+x0+'" y="'+(y+barH+38)+'" font-size="9.5" fill="#88938a">六段时间已按教学口径拆分；合计被裁切到班次长度，极端组合下以提示文字为准</text>';
+  s+='</svg>';
+  $('timeSvg').innerHTML=s;
+}
+['rngShift','rngPlan','rngFail','rngSetup','rngTakt','rngOut','rngQual'].forEach(function(id){
+  $(id).addEventListener('input',calc);
+});
+var qs=document.querySelectorAll('#quick button');
+for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+  var m=['Shift','Plan','Fail','Setup','Takt','Out','Qual'],keys=['shift','plan','fail','setup','takt','out','qual'];
+  for(var j=0;j<m.length;j++){$('rng'+m[j]).value=this.getAttribute('data-'+keys[j]);}
+  for(var q=0;q<qs.length;q++)qs[q].classList.remove('on');
+  this.classList.add('on');calc();
+});}
+calc();
+})();
+</script>
+</body></html>

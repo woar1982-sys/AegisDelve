@@ -360,16 +360,17 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>58</i></span>
+<span class="chip on" data-f="all">全部目录 <i>60</i></span>
 <span class="chip" data-f="aero">航天 <i>01</i></span>
 <span class="chip" data-f="ev">汽车架构与平台 <i>08</i></span>
 <span class="chip" data-f="veh">整车技术 <i>07</i></span>
 <span class="chip" data-f="fuel">动力系统 <i>09</i></span>
+<span class="chip" data-f="mfg">生产制造 <i>03</i></span>
 <span class="chip" data-f="mech">机械设计 <i>05</i></span>
 <span class="chip" data-f="theory">工程力学 <i>03</i></span>
 <span class="chip" data-f="mat">材料 <i>02</i></span>
 <span class="chip" data-f="chip">半导体 <i>01</i></span>
-<span class="chip" data-f="supply">供应链管理 <i>18</i></span>
+<span class="chip" data-f="supply">供应链管理 <i>17</i></span>
 <span class="chip" data-f="water">中国地理 <i>04</i></span>
 </div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
@@ -1131,7 +1132,96 @@
       </a>
 
         </div>
-        <div class="cat-band" id="cat-mech"><span class="no">05</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">05 ENTRY</span></div>
+        <div class="cat-band" id="cat-mfg"><span class="no">05</span><span class="zh">生产制造</span><span class="en">MANUFACTURING</span><span class="num">03 ENTRY</span></div>
+        <div class="grid3">
+          <a class="work" data-cat="mfg" href="/oee-metrics/" data-w="w60">
+        <div class="work-cover" style="background:#f7f1ee">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="时间分层与OEE三率示意：班次时间被拆成停机、速度与不良损失，剩下有效加工时间">
+            <rect width="300" height="220" fill="#f7f1ee"/>
+            <text x="16" y="22" font-size="9.5" fill="#854f0b" letter-spacing="1">OEE = A × P × Q</text>
+            <rect x="18" y="58" width="264" height="34" rx="5" fill="#fff" stroke="#993c1d"/>
+            <rect x="18" y="58" width="52" height="34" fill="#e6f1fb" stroke="#185fa5"/>
+            <rect x="70" y="58" width="44" height="34" fill="#faeeda" stroke="#854f0b"/>
+            <rect x="114" y="58" width="70" height="34" fill="#e6f1fb" stroke="#185fa5"/>
+            <rect x="184" y="58" width="30" height="34" fill="#faece7" stroke="#993c1d"/>
+            <rect x="214" y="58" width="68" height="34" fill="#e1f5ee" stroke="#007d7b"/>
+            <text x="44" y="78" font-size="8" fill="#185fa5" text-anchor="middle">停机</text>
+            <text x="149" y="78" font-size="8" fill="#185fa5" text-anchor="middle">速度损失</text>
+            <text x="199" y="78" font-size="8" fill="#993c1d" text-anchor="middle">不良</text>
+            <text x="248" y="78" font-size="8" fill="#007d7b" text-anchor="middle">有效</text>
+            <circle cx="76" cy="140" r="27" fill="#fff" stroke="#185fa5" stroke-width="2"/>
+            <text x="76" y="145" font-size="11" fill="#185fa5" text-anchor="middle">A</text>
+            <circle cx="150" cy="140" r="27" fill="#fff" stroke="#854f0b" stroke-width="2"/>
+            <text x="150" y="145" font-size="11" fill="#854f0b" text-anchor="middle">P</text>
+            <circle cx="224" cy="140" r="27" fill="#fff" stroke="#007d7b" stroke-width="2"/>
+            <text x="224" y="145" font-size="11" fill="#007d7b" text-anchor="middle">Q</text>
+            <text x="150" y="196" font-size="10" fill="#854f0b" text-anchor="middle">分母定在哪，责任就落在谁头上</text>
+          </svg>
+          <span class="cat" data-edit="w60.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">生产制造 · 效率指标</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w60.meta">OEE &amp; Metrics</div>
+          <h3 data-edit="w60.title">生产效率指标体系 · 分母决定一切</h3>
+          <p class="lead" data-edit="w60.lead">OEE 三率与六大损失、稼动率/可动率/开动率三辨、TEEP 与 UPPH——先把效率语言立住。</p>
+          <p class="story" data-edit="w60.story">从日历时间一路切到有效时间，看清每一次扣减对应谁的损失。OEE = A×P×Q，化简式是"良品的理论加工时间 ÷ 负荷时间"——约分对不上，就是分母被动过。中文现场最乱的是稼动率、可动率、开动率：可动率追 100%，稼动率由需求决定不该硬追，为提稼动率多做库存是最大的浪费。实验台把班次、停机、节拍、产量、良品率拨到任意组合，实时算三率、OEE 与化简式校验，并把六段时间拆开画给你看。</p>
+          <div class="work-foot"><span class="seed" data-edit="w60.seed">源于 · 同一条线，换个分母效率就翻一倍</span><span class="go">进入指标体系 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="mfg" href="/takt-capacity/" data-w="w61">
+        <div class="work-cover" style="background:#eef3ee">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="节拍时间线与工位循环时间柱对比示意，红线为TT，蓝柱为各工位CT">
+            <rect width="300" height="220" fill="#eef3ee"/>
+            <text x="16" y="22" font-size="9.5" fill="#854f0b" letter-spacing="1">TAKT vs CYCLE</text>
+            <line x1="20" y1="86" x2="284" y2="86" stroke="#993c1d" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="280" y="80" font-size="8.5" fill="#993c1d" text-anchor="end">TT</text>
+            <g fill="#e1f5ee" stroke="#007d7b" stroke-width="1.4">
+              <rect x="34" y="126" width="36" height="64"/><rect x="88" y="110" width="36" height="80"/>
+              <rect x="142" y="94" width="36" height="96"/><rect x="196" y="132" width="36" height="58"/>
+              <rect x="250" y="118" width="36" height="72"/>
+            </g>
+            <rect x="142" y="94" width="36" height="96" fill="#faece7" stroke="#993c1d" stroke-width="1.6"/>
+            <text x="160" y="204" font-size="9.5" fill="#993c1d" text-anchor="middle">瓶颈顶住产出</text>
+            <text x="150" y="52" font-size="11" fill="#854f0b" text-anchor="middle">最低 OEE = 理论节拍 ÷ TT</text>
+          </svg>
+          <span class="cat" data-edit="w61.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">生产制造 · 节拍产能</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w61.meta">Takt &amp; Capacity</div>
+          <h3 data-edit="w61.title">节拍与产能 ·  TT 是客户给的，CT 是跑出来的</h3>
+          <p class="lead" data-edit="w61.lead">三种节拍怎么分、最低 OEE 联动式、产能核算六步、瓶颈识别与漂移。</p>
+          <p class="story" data-edit="w61.story">TT 由需求倒算，CT 是现场秒表测出来的，理论节拍印在铭牌上——三个混成一句，产能必错。最好用的一条联动式：达成 TT 所需最低 OEE = 理论节拍 ÷ TT。理论节拍 71 s 对 TT 60 s，需要 118% 的 OEE，这不是改善问题而是设计能力不够。产能核算六步从需求反推到工位，最常见的坑是跳过实际 OEE、拿名义工时算产能。瓶颈判断看三条现象：前面堆活、换不起、弹性最小，而且它会漂移。实验台把需求、班次、节拍、OEE、工位 CT 拨到任意组合，看 TT 红线被谁顶住。</p>
+          <div class="work-foot"><span class="seed" data-edit="w61.seed">源于 · "一分钟出几台"背后的三种节拍</span><span class="go">进入节拍页 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="mfg" href="/line-balancing/" data-w="w62">
+        <div class="work-cover" style="background:#f0f6f4">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="山积表五工位工时堆叠柱与节拍横线，动作从超线工位搬到富余工位">
+            <rect width="300" height="220" fill="#f0f6f4"/>
+            <text x="16" y="22" font-size="9.5" fill="#007d7b" letter-spacing="1">YAMAZUMI · ECRS</text>
+            <line x1="20" y1="82" x2="284" y2="82" stroke="#993c1d" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="280" y="76" font-size="8.5" fill="#993c1d" text-anchor="end">TT</text>
+            <g stroke-width="1.2">
+              <rect x="30" y="132" width="40" height="56" fill="#e1f5ee" stroke="#007d7b"/>
+              <rect x="86" y="110" width="40" height="78" fill="#e6f1fb" stroke="#185fa5"/>
+              <rect x="142" y="66" width="40" height="122" fill="#faece7" stroke="#993c1d"/>
+              <rect x="198" y="144" width="40" height="44" fill="#faeeda" stroke="#854f0b"/>
+              <rect x="254" y="120" width="40" height="68" fill="#e1f5ee" stroke="#007d7b"/>
+            </g>
+            <path d="M162 74 q16 -18 36 62" fill="none" stroke="#007d7b" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="150" y="204" font-size="10" fill="#007d7b" text-anchor="middle">取消 → 合并 → 重排 → 简化</text>
+          </svg>
+          <span class="cat" data-edit="w62.cat" style="color:#854f0b;border:1px solid #dfc491;background:#faeeda">生产制造 · 线平衡</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w62.meta">Line Balancing</div>
+          <h3 data-edit="w62.title">线平衡与山积表 · 工时怎么分到工位</h3>
+          <p class="lead" data-edit="w62.lead">平衡率两种口径、山积表读法、ECRS 四问顺序、剥洋葱式改善。</p>
+          <p class="story" data-edit="w62.story">同样一群人、同样的总工时，换个分工就能把日产从 800 推到 1180。平衡率可以用瓶颈 CT 或 TT 做分母，口径必须写明；多人工站要按人归一。山积表把每个工位的作业要素叠成柱、画一根 TT 横线，超线的减负、富余的接收。ECRS 按顺序问：能不能不做、能不能一起做、能不能换位置、能不能做省——先砍流程再动动作，最后才花钱买设备。高平衡率也有陷阱：多品种小批量硬追 90% 会把线绑死，柔性 Cell 更合适。实验台让你亲手把八个要素在五个工位间搬动，实时看平衡率与平滑性指数怎么变。</p>
+          <div class="work-foot"><span class="seed" data-edit="w62.seed">源于 · 同一批人换个分工，日产多了三百台</span><span class="go">进入线平衡页 →</span></div>
+        </div>
+      </a>
+        </div>
+        <div class="cat-band" id="cat-mech"><span class="no">06</span><span class="zh">机械设计</span><span class="en">MECHANICAL</span><span class="num">05 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mech" href="/precision/" data-w="w15">
         <div class="work-cover" style="background:#eef3ee">
@@ -1266,7 +1356,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-theory"><span class="no">06</span><span class="zh">工程力学</span><span class="en">ENGINEERING MECHANICS</span><span class="num">03 ENTRY</span></div>
+        <div class="cat-band" id="cat-theory"><span class="no">07</span><span class="zh">工程力学</span><span class="en">ENGINEERING MECHANICS</span><span class="num">03 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="theory" href="/bolt-lab/" data-w="w2">
         <div class="work-cover" style="background:#eef3ee">
@@ -1356,7 +1446,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-mat"><span class="no">07</span><span class="zh">材料</span><span class="en">MATERIALS</span><span class="num">02 ENTRY</span></div>
+        <div class="cat-band" id="cat-mat"><span class="no">08</span><span class="zh">材料</span><span class="en">MATERIALS</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="mat" href="/steel-lab/" data-w="w4">
         <div class="work-cover" style="background:#edf0e8">
@@ -1432,7 +1522,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-chip"><span class="no">08</span><span class="zh">半导体</span><span class="en">SEMICONDUCTOR</span><span class="num">01 ENTRY</span></div>
+        <div class="cat-band" id="cat-chip"><span class="no">09</span><span class="zh">半导体</span><span class="en">SEMICONDUCTOR</span><span class="num">01 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="chip" href="/chip-lab/" data-w="w7">
         <div class="work-cover" style="background:#edf0e8">
@@ -1481,7 +1571,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-supply"><span class="no">09</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">17 ENTRY</span></div>
+        <div class="cat-band" id="cat-supply"><span class="no">10</span><span class="zh">供应链管理</span><span class="en">SUPPLY CHAIN</span><span class="num">17 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="supply" href="/scm/" data-w="w24">
         <div class="work-cover" style="background:#eef4f2">
@@ -2071,7 +2161,7 @@
         </div>
       </a>
         </div>
-        <div class="cat-band" id="cat-water"><span class="no">10</span><span class="zh">中国地理</span><span class="en">CHINA GEOGRAPHY</span><span class="num">04 ENTRY</span></div>
+        <div class="cat-band" id="cat-water"><span class="no">11</span><span class="zh">中国地理</span><span class="en">CHINA GEOGRAPHY</span><span class="num">04 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="water" href="/dujiangyan/" data-w="w3">
         <div class="work-cover" style="background:#edf0e8">
@@ -2287,12 +2377,13 @@
 var AegisOrder=(function(){
   var KEY='__order';
   var DEF={
-    cats:['aero','ev','veh','fuel','mech','theory','mat','chip','supply','water'],
+    cats:['aero','ev','veh','fuel','mfg','mech','theory','mat','chip','supply','water'],
     cards:{
       aero:['w1'],
       ev:['w32','w34','w35','w36','w33','w37','w38','w50'],
       veh:['w43','w44','w45','w46','w47','w51','w52'],
       fuel:['w40','w41','w42','w10','w11','w13','w14','w48','w49'],
+      mfg:['w60','w61','w62'],
       mech:['w15','w16','w17','w18','w19'],
       theory:['w2','w8','w9'],
       mat:['w4','w22'],

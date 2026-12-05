@@ -107,9 +107,9 @@ ok(card&&card.closest('.grid3').previousElementSibling.id==='cat-supply','卡片
 const supply=[].slice.call(hd.querySelectorAll('.work[data-cat=supply]'));
 ok(supply[supply.length-1]===card,'新卡片位于供应链分类最后一位');
 ok(supply.length===18,'供应链卡片数 18，实际 '+supply.length);
-ok(hd.querySelector('[data-f=supply] i').textContent.trim()==='18','供应链 chip 计数 18');
+ok(hd.querySelector('[data-f=supply] i').textContent.trim()==='18','供应链 chip 计数 17');
 ok(hd.querySelector('#cat-supply .num').textContent.trim()==='18 ENTRY','供应链分类条 18 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent.trim()==='58','全部目录计数 52');
+ok(hd.querySelector('[data-f=all] i').textContent.trim()==='60','全部目录计数 52');
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(s=>s.trim()).pop()==="'w39'",'顺序引擎 supply 数组以 w39 收尾');
 ok(card&&card.querySelectorAll('[data-edit^="w39."]').length>=4,'w39 卡片含可编辑字段');

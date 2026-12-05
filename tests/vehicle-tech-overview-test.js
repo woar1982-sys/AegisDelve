@@ -71,14 +71,14 @@ ok(d.getElementById('labFind').textContent.includes('分布式需 175 个 ECU'),
 
 console.log('== 首页新分类入口 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f="all"] i').textContent==='58','全部目录计数 52');
+ok(hd.querySelector('[data-f="all"] i').textContent==='60','全部目录计数 52');
 ok(!!hd.querySelector('[data-f="veh"]'),'整车技术 chip 存在');
 ok(hd.querySelector('[data-f="veh"] i').textContent==='07','整车技术 chip 计数 07');
 ok(!!hd.getElementById('cat-veh'),'整车技术分类带存在');
 ok(hd.querySelector('#cat-veh .num').textContent.trim()==='07 ENTRY','整车技术分类带 07 ENTRY');
 ok(hd.querySelector('#cat-veh .no').textContent==='03','整车技术分类带序号 03');
 ok(hd.querySelector('#cat-fuel .no').textContent==='04','动力系统分类带顺延为 04');
-ok(hd.querySelector('#cat-water .no').textContent==='10','中国地理分类带顺延为 10');
+ok(hd.querySelector('#cat-water .no').textContent==='11','中国地理分类带顺延为 11');
 ok(hd.querySelector('[data-f="fuel"] i').textContent==='09','动力系统 chip 计数 09');
 const vehCards=Array.from(hd.getElementById('cat-veh').nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
 ok(vehCards.join(',')==='w43,w44,w45,w46,w47,w51,w52','整车技术卡片顺序 w43→w52，实际 '+vehCards.join(','));
@@ -86,14 +86,14 @@ const wc=hd.querySelector('[data-w="w43"]');
 ok(!!wc&&wc.getAttribute('href')==='/vehicle-tech-overview/','w43 卡片指向总览页');
 ok(!!wc.querySelector('[data-edit="w43.title"]'),'w43 卡片含内容编辑字段');
 const cats=Array.from(hd.querySelectorAll('.catalog > .cat-band')).map(b=>b.id.replace('cat-',''));
-ok(cats.join(',')==='aero,ev,veh,fuel,mech,theory,mat,chip,supply,water','分类顺序正确（整车技术插在新能源与动力系统之间）');
+ok(cats.join(',')==='aero,ev,veh,fuel,mfg,mech,theory,mat,chip,supply,water','分类顺序正确（整车技术插在新能源与动力系统之间）');
 
 console.log('== 老用户本地旧排序容错 ==');
 const old=JSON.stringify({cats:['aero','ev','fuel','mech','theory','mat','chip','supply','water'],cards:{aero:['w1'],ev:['w32','w34','w35','w36','w33','w37','w38'],fuel:['w40','w41','w42','w10','w11','w13','w14'],mech:['w15','w16','w17','w18','w19'],theory:['w2','w8','w9'],mat:['w4','w22'],chip:['w7'],supply:['w24','w30','w25','w28','w26','w31','w27','w29','w21','w12','w20','w39'],water:['w3','w5','w6']}});
 const od=load('web/index.html',old).document;
 const ocats=Array.from(od.querySelectorAll('.catalog > .cat-band')).map(b=>b.id.replace('cat-',''));
-ok(ocats.join(',')==='aero,ev,veh,fuel,mech,theory,mat,chip,supply,water','旧排序下新分类自动插入正确位置');
-ok(od.querySelector('[data-f="all"] i').textContent==='58','旧排序下全部计数 52');
+ok(ocats.join(',')==='aero,ev,veh,fuel,mfg,mech,theory,mat,chip,supply,water','旧排序下新分类自动插入正确位置');
+ok(od.querySelector('[data-f="all"] i').textContent==='60','旧排序下全部计数 52');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

@@ -75,7 +75,7 @@ ok(d.getElementById('vmFind').textContent.includes('轮胎力圆'),'结论句强
 
 console.log('== 首页新卡片入口 ==');
 const hd=load('web/index.html').document;
-ok(hd.querySelector('[data-f="all"] i').textContent==='58','全部目录计数 52');
+ok(hd.querySelector('[data-f="all"] i').textContent==='60','全部目录计数 52');
 ok(hd.querySelector('[data-f="veh"] i').textContent==='07','整车技术 chip 计数 07');
 ok(hd.querySelector('#cat-veh .num').textContent.trim()==='07 ENTRY','整车技术分类带 07 ENTRY');
 const cards=Array.from(hd.getElementById('cat-veh').nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
@@ -84,7 +84,7 @@ const wc=hd.querySelector('[data-w="w44"]');
 ok(!!wc&&wc.getAttribute('href')==='/chassis-architecture/','w44 卡片指向底盘页');
 ok(!!wc.querySelector('[data-edit="w44.title"]'),'w44 卡片含内容编辑字段');
 ok(hd.querySelector('#cat-fuel .no').textContent==='04','动力系统分类带仍为 04');
-ok(hd.querySelector('#cat-water .no').textContent==='10','中国地理分类带仍为 10');
+ok(hd.querySelector('#cat-water .no').textContent==='11','中国地理分类带顺延为 11');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);
