@@ -36,7 +36,7 @@ seg('caseSeg','data-c','high');seg('labFront','data-t','im');seg('labRear','data
 ok(d.getElementById('oHigh').textContent.includes('94'),'高速工况效率显示 94%');
 ok(d.getElementById('oVerdict').textContent.includes('双电机'),'组合判定为双电机');
 ok(d.getElementById('oCost').textContent.includes('3.15'),'双电机成本系数 3.15');
-ok(d.getElementById('labFind').textContent.includes('前异步负责高速巡航'),'结论随组合更新');
+ok(d.getElementById('labFind').textContent.includes('前异步巡航断电随动'),'结论随组合更新');
 ok(d.getElementById('labSvg').innerHTML.includes('94%'),'画布随工况更新');
 
 console.log('\n通过 '+pass+' / 失败 '+fail);

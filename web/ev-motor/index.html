@@ -106,7 +106,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <div class="card"><h3>弱磁</h3><p>永磁电机高速时反电势过高，需注入反向 d 轴电流扩速；这一份电流不做功，效率随之下降。异步电机没有永磁反电势，高速天然从容。</p><div class="k"><b>关键词：</b>反电势 / d 轴电流 / 扩速</div></div>
 <div class="card"><h3>稀土</h3><p>永磁体多用钕铁硼，功率密度高但成本随稀土价格波动、高温有退磁风险；异步电机转子为铜/铝导条，无稀土、耐高温、结构皮实。</p><div class="k"><b>关键词：</b>钕铁硼 / 成本波动 / 退磁</div></div>
 </div>
-<div class="note"><b>一句话结论：</b>城市低速中载，永磁同步的高效区更贴合；高速巡航，感应异步不吃亏甚至更从容。这也是为什么主驱常用永磁、辅驱倾向异步——<b>是分工，不是替代</b>。</div>
+<div class="note"><b>一句话结论：</b>城市低速中载，永磁同步的高效区更贴合；高速巡航，感应异步"不上电时"几乎零拖曳。这也是为什么主驱常用永磁、辅驱倾向异步——异步赢在"歇着时不吃电"，不是赢在高速全力输出；上电硬拼高速，异步转差发热反而是短板——<b>是分工，不是替代</b>。</div>
 </section>
 <section class="sec" id="scene"><div class="sec-h"><span class="no">02</span><h2>看整车 · 半透明车身里的前后驱动电机</h2><span class="hint">拖拽旋转，看电机装在哪</span></div><div class="scene-wrap"><canvas id="gl" aria-label="可拖拽旋转的三维电动车，半透明车身内显示前后电机"></canvas><div class="scene-overlay"><div class="scene-tag" id="scene-tag">前轴 PMSM · 后轴 PMSM</div><div class="scene-legend"><span><i style="background:#15715c"></i>永磁同步 PMSM</span><span><i style="background:#8271a1"></i>感应异步 IM</span><span><i style="background:#cb7136"></i>动力流</span></div><div class="scene-help">拖拽旋转 · 滚轮缩放 · 双指捏合</div><div class="scene-err" id="scene-err">当前浏览器或设备未能启用 WebGL，3D 视图不可用。<br>下方文字与曲线对比仍可正常阅读。</div></div></div>
 <div class="controls">
@@ -271,6 +271,15 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <div class="combo-picker"><div><label>前轴</label><select id="sel-front"><option value="none">无（单电机后驱）</option><option value="pmsm">永磁同步 PMSM</option><option value="im">感应异步 IM</option></select></div><div><label>后轴</label><select id="sel-rear"><option value="none">无（单电机前驱）</option><option value="pmsm">永磁同步 PMSM</option><option value="im">感应异步 IM</option></select></div><button id="combo-btn" class="primary">查看组合 →</button></div>
 <div class="combo-result" id="combo-result"></div>
 <h3 style="margin-top:16px">五类典型组合（点卡片联动上方 3D）</h3><div class="all-combos" id="all-combos"></div>
+<h3 style="margin-top:22px">从案例里能印证什么 · 四条规律（2026 年在售口径核实）</h3>
+<p class="lead">车型名单本身意义不大，真正有价值的是：这些真实案例合在一起，印证了哪些规律？下面四条每一句都有量产车实锤。</p>
+<div class="cards">
+<div class="card"><h3>规律一 · 极速看转速，不看电机类型</h3><p>"追极速就得用异步"不成立。Rimac Nevera 极速 412 km/h 用<b>四台永磁 + 碳纤护套转子</b>；Model S Plaid 322 km/h 是<b>三台全永磁</b>（碳纤护套 20,000 rpm，前后转子定子完全相同）；小米 SU7 Ultra 350 km/h 全永磁（量产 27,200 rpm）；Taycan 260 km/h 双永磁加两挡箱。真正的公式是<b>最高转速 × 减速比/挡位</b>，碳纤护套、两挡变速箱、油冷都是为它服务的。</p><div class="k"><b>实证：</b>Rimac 官方规格 / Tesla 车主手册与 Ingineerix 拆解 / 小米官网 / 保时捷技术解析</div></div>
+<div class="card"><h3>规律二 · 异步辅驱 = 天然零拖曳怠速</h3><p>"前异步 + 后永磁"成为四驱主流（Model 3/Y、蔚来、小鹏 G9、问界 M9、ID.4 GTX），不是异步"高速更强"，而是它<b>无磁体、无反电动势，断电随动空转时拖曳损耗趋近零</b>，巡航时前轴歇着几乎不吃电，连机械断开机构都省了。上电全力输出的高速区，异步转差发热反而是短板——保时捷弃用异步的理由正是"转子发热限制连续性能"。</p><div class="k"><b>实证：</b>问界 M9 前电机使用率约 7%（博主实测，未官方确认）</div></div>
+<div class="card"><h3>规律三 · 永磁辅驱必须处理"怠速磁损"</h3><p>如果辅驱轴也用永磁，空转时转子永磁体切割定子产生反电动势损耗，这笔账必须消灭：现代 E-GMP 研发了全球首个电动车 AWD 断开器 <b>DAS</b>（爪式离合器，0.4 秒切换 2WD↔AWD，四驱车效率提升 <b>6–8%</b>）；奔驰 EQE/EQS SUV 前轴配 <b>DCU 断开单元</b>，低负载时前电机连同变速箱一起停转。路线演变也有实锤：奔驰 EQC 双异步 → 新一代双永磁 + DCU。</p><div class="k"><b>实证：</b>现代坦迪斯 2021-05 量产 DAS / 奔驰 DCU 技术说明</div></div>
+<div class="card"><h3>规律四 · 主驱几乎清一色永磁</h3><p>2024 年中国驱动电机装机永磁占比约 <b>96%</b>；在售单电机车无一例外是永磁（Model 3 后驱、海鸥 95 kW、G9 后驱、Taycan 后驱）。理由是硬账：同功率下异步体积重量约为永磁的 2–3 倍（50 kW 级约 45–60 kg vs 约 22 kg），低速效率低 3–5 个百分点。路线分野跟着稀土供应链走：特斯拉早期全感应 → Model 3 起主驱转永磁；中国双永磁为主；欧洲早期双异步 → 新一代转向永磁 + 断开机构。</p><div class="k"><b>实证：</b>产业在线装机数据 / 奔驰 EQC 百公里 20.1 kWh 的电耗代价</div></div>
+</div>
+<div class="note"><b>关于机械断开装置——三种策略，一道题：</b>辅驱轴的怠速损耗怎么消灭？<b>策略 A</b>：用异步电机，断电即零拖曳，不加机构（特斯拉、大众 MEB、蔚来、问界、小鹏）；<b>策略 B</b>：双永磁 + 机械断开（现代 E-GMP DAS、奔驰 EQE/EQS SUV DCU）——6–8% 的效率差不是能浪费掉的量，值得多一套爪式离合器；<b>策略 C</b>：双永磁不加机构，靠软件策略管理、接受部分磁损（小米 SU7 Max、汉 EV 四驱、智己 L6 等多数国产双永磁）。<b>没有谁"宁可浪费也不加机构"</b>——选择取决于稀土供应链、成本结构与平台继承，三种解法在 2026 年的市场上同时活着。</div>
 </section>
 
 <section class="sec" id="lab">
@@ -302,6 +311,10 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <div class="notice">车型配置为在售年款的公开参数整理，不同年款/配置可能不同；媒体与百科口径存在代际冲突时以厂商与主流汽车网站的当期参数为准，并在下方注明。本页 3D、曲线与示意均为教学重绘，不代表工程实测。</div>
 <ul class="src">
 <li>车型组合分类参考：<a href="https://www.yiche.com/" target="_blank" rel="noopener noreferrer">易车</a>、<a href="https://www.pcauto.com.cn/" target="_blank" rel="noopener noreferrer">太平洋汽车</a> 的在售车型参数页（2026 年在售款）。</li>
+<li>极速案例与电机配置：Rimac Nevera 官方规格页（四台表贴式永磁 + 碳纤护套）、Tesla Model S 车主手册（Plaid 三电机 PMSRM 碳纤护套）与 Ingineerix/Munro 拆解、小米 SU7 Ultra 官网（V8s 27,200 rpm）、保时捷 Taycan 前后桥电驱解析（双永磁 16,000 rpm、异步转子发热限制连续性能）。</li>
+<li>机械断开装置：现代坦迪斯 EV AWD Disconnector（DAS）2021 年 5 月量产新闻稿与 E-GMP 断开执行器系统技术解析（爪式离合器、效率 +6–8%）；奔驰 EQE/EQS SUV 前轴 DCU 断开单元技术说明。</li>
+<li>四驱组合与绕组分工：问界官网参数与华为数字能源 2026 款 M9 发布口径（前 220 kW 异步 / 后 277 kW 永磁）、小鹏 G9 易车配置表（前交流异步/后永磁同步）、扁线/圆线分工的行业分析文章。</li>
+<li>装机占比：产业在线等公开行业数据（2024 年中国新能源驱动电机永磁同步占比约 96%）。数值为行业口径，非某型号保证值。</li>
 <li>电机效率与功率密度区间参考：公开行业资料与百科条目（PMSM 峰值效率常见 97–98.5%、乘用车装机占比约 8 成；IM 无稀土、高速区间表现好）。数值为典型范围，非某型号保证值。</li>
 <li>结构原理参考：<a href="https://zh.wikipedia.org/wiki/%E6%B0%B8%E7%A3%81%E5%90%8C%E6%AD%A5%E7%94%B5%E5%8A%A8%E6%9C%BA" target="_blank" rel="noopener noreferrer">永磁同步电机</a>、<a href="https://zh.wikipedia.org/wiki/%E6%84%9F%E5%BA%94%E7%94%B5%E5%8A%A8%E6%9C%BA" target="_blank" rel="noopener noreferrer">感应异步电机</a> 的原理条目，以及同步转速 <span class="formula">n = 60f/p</span>、转差率 <span class="formula">s = (nₛ − n)/nₛ</span> 的通用定义。</li>
 <li>车身几何：侧影素材来自 <a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo · car side view silhouette</a>（SVG Repo License，免费商用可改无需署名），本页采样后三维挤出；3D 引擎为 <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">three.js r160</a>（MIT）。</li>
@@ -368,7 +381,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
   var find='';
   if(!ef&&!er){find='前后轴都没装电机——这不是一辆电动车。';}
   else if(dual){
-   find='双电机方案：'+(S.f==='im'&&S.r==='pmsm'?'前异步负责高速巡航、后永磁负责城市起步，是当下最常见的取长补短布置。':'两台永磁电机低速效率都高，但高速都要弱磁，且稀土用量与成本翻倍。');
+   find='双电机方案：'+(S.f==='im'&&S.r==='pmsm'?'前异步巡航断电随动、几乎零拖曳，后永磁负责日常主力驱动——当下最主流的取长补短布置。':'两台永磁电机低速效率都高，但前轴怠速有磁损（需软件压制或机械断开），稀土用量与成本也翻倍。');
    find+=' 代价是第二套电机、逆变器与减速机构，成本约 '+cost.toFixed(2)+' 倍，车重与布置空间也要付账。';
   }else{
    var k=ef?'f':'r',t=S[k];
@@ -502,13 +515,13 @@ function safe(fn){return function(){try{return fn.apply(this,arguments)}catch(e)
 /* ===== 数据：组合 → 车型 ===== */
 var TYPE_NAME={none:'无',pmsm:'永磁同步 PMSM',im:'感应异步 IM'};
 var COMBOS={
- 'pmsm|pmsm':{name:'前后双永磁同步',code:'PMSM + PMSM',desc:'前后轴各一台永磁同步电机，四驱加速强、低速高效。常见于强调性能与能耗的纯电车型。',models:[['比亚迪','汉 EV 四驱'],['小鹏','P7 四驱'],['保时捷','Taycan'],['极氪','001'],['蔚来','ET7 / ET5（双电机版）']],note:'部分车型前后电机功率不同；保时捷 Taycan 后轴为永磁同步、前轴亦为永磁同步，属同型不同规格。'},
- 'im|pmsm':{name:'前异步 + 后永磁',code:'IM + PMSM',desc:'后轴永磁同步作主驱保证效率，前轴感应异步作辅驱，高速巡航可脱开前轴降低能耗。',models:[['特斯拉','Model 3 / Y 长续航、高性能'],['蔚来','ES8（2026 款）'],['大众','ID.4 / ID.6'],['小鹏','G9'],['奔驰','EQS 450+ 之外部分四驱款']],note:'蔚来 2026 款 ES8 为前 180 kW 异步 + 后 340 kW 永磁；早期车型方案不同，见下方边界说明。'},
- 'pmsm|im':{name:'前永磁 + 后异步',code:'PMSM + IM',desc:'较早的四驱思路：前轴永磁同步主驱，后轴感应异步辅驱。现款在售车型中已较少见。',models:[['蔚来','老款 ES8（早期）'],['别克','部分早期 eAssist / 纯电方案']],note:'该组合多见于早期年款，现款多已改为前异步 + 后永磁；此处保留以说明技术路线演变。'},
- 'im|im':{name:'前后双感应异步',code:'IM + IM',desc:'双轴均为感应异步，无稀土、耐高温、高速性能好，但低速效率与体积是代价。',models:[['奔驰','EQC / EQE（部分四驱）'],['奥迪','e-tron / Q4 e-tron 55'],['奥迪','R8 e-tron（早期）']],note:'奔驰 EQS 不同年款有四驱双异步与单电机后驱等版本，配置需按具体年款核对。'},
- 'none|pmsm':{name:'单永磁后驱',code:'— / PMSM',desc:'仅后轴一台永磁同步电机，结构紧凑、成本低、能耗优，是单电机车型的主流方案。',models:[['特斯拉','Model 3 后驱版'],['比亚迪','海豹 EV 后驱版'],['小鹏','P7 后驱版'],['大众','ID.3 / ID.4 后驱版']],note:'单电机前驱亦存在（多为永磁同步），本页组合器可用“前轴 PMSM + 后轴无”查看，但五类代表车型以单电机后驱为主。'},
- 'none|im':{name:'单感应异步后驱',code:'— / IM',desc:'单台感应异步电机后驱，量产乘用车较少，多见于早期电动车或特定商用车。',models:[['特斯拉','早期 Roadster / Model S 部分版本'],['丰田','早期纯电试验车型']],note:'此类在售乘用车已不多，仅作组合完整性展示。'},
- 'pmsm|none':{name:'单永磁前驱',code:'PMSM / —',desc:'前轴永磁同步电机驱动，常见于入门与紧凑型电动车，布置紧凑、成本可控。',models:[['日产','Leaf（部分年款）'],['宝马','i3（后驱例外，作对照）'],['比亚迪','部分 e 平台入门车型']],note:'名单仅作技术路线示意，具体驱动形式以在售车型参数为准。'},
+ 'pmsm|pmsm':{name:'前后双永磁同步',code:'PMSM + PMSM',desc:'前后轴各一台永磁同步电机。主驱效率高、低速省电；中国厂商稀土供应无忧，双永磁是国产四驱的主流路线，代价是前轴"歇着时"仍受永磁磁损。',models:[['比亚迪','汉 EV 四驱'],['小米','SU7 Max（双 V6s）'],['保时捷','Taycan 双电机'],['极氪','001'],['蔚来','ET7 / ET5（双电机版）']],note:'辅驱若也是永磁，"怠速磁损"就必须处理：或用软件策略压制，或加机械断开装置（现代 E-GMP 的 DAS、奔驰 EQE/EQS SUV 的 DCU，见下方规律区）。'},
+ 'im|pmsm':{name:'前异步 + 后永磁',code:'IM + PMSM',desc:'后轴永磁同步作主驱保证效率，前轴感应异步作辅驱。巡航时前轴断电随动空转——异步无磁体、无反电动势，拖曳损耗趋近零，<b>连机械断开机构都省了</b>。这是 2026 年四驱市场最主流的布置。',models:[['特斯拉','Model 3 / Y 双电机'],['问界','M9（前 220 / 后 277 kW）'],['小鹏','G9 四驱（前 165 / 后 258 kW）'],['蔚来','ES8 / ET9'],['大众','ID.4 / ID.6 GTX']],note:'前异步普遍沿用圆线绕组：高速高频下交流损耗小、工艺成熟便宜，按"辅驱短时介入"的工况占比做工程权衡（问界 M9 前电机争议的根源即在此）。'},
+ 'pmsm|im':{name:'前永磁 + 后异步',code:'PMSM + IM',desc:'较早的四驱思路：前轴永磁同步主驱，后轴感应异步辅驱。现款在售车型中已很少见。',models:[['蔚来','老款 ES8（早期）'],['早期','部分欧美混动/纯电方案']],note:'该组合多见于早期年款，现款多已改为前异步 + 后永磁；此处保留以说明技术路线演变。'},
+ 'im|im':{name:'前后双感应异步',code:'IM + IM',desc:'双轴均为感应异步，无稀土、无退磁顾虑，前后轴都不需要脱开机构；代价是低速效率与体积重量（同功率异步约为永磁的 2–3 倍重），电耗偏高。',models:[['奔驰','EQC 400 4MATIC（已停售）'],['奥迪','e-tron 55 quattro（进口，已停售）'],['奥迪','R8 e-tron（早期）']],note:'双异步是欧洲厂商早期规避稀土的答案，但电耗账难看（EQC 百公里约 20 kWh、NEDC 续航 408 km）——奔驰新一代 EQE/EQS SUV 已转向双永磁 + 机械断开单元（DCU），路线演变本身就是一条规律。'},
+ 'none|pmsm':{name:'单永磁后驱',code:'— / PMSM',desc:'仅后轴一台永磁同步电机，结构紧凑、成本低、能耗优。单电机在售车几乎清一色永磁——一台电机扛 100% 工况，效率和功率密度没有让步余地。',models:[['特斯拉','Model 3 / Y 后驱版'],['比亚迪','海豹 / 第二代海鸥（95 kW 后驱）'],['小鹏','G9 后驱版'],['大众','ID.3 / ID.4 后驱版'],['保时捷','Taycan 后驱版']],note:'2024 年中国新能源驱动电机装机中永磁同步占比约 96%；"单电机 = 永磁"是全行业默认解，也是本页最硬的一条规律。'},
+ 'none|im':{name:'单感应异步后驱',code:'— / IM',desc:'单台感应异步电机后驱，量产乘用车极少，多见于早期电动车。',models:[['特斯拉','早期 Roadster / Model S 部分版本'],['丰田','早期纯电试验车型']],note:'特斯拉早期全感应是时代选择；从 Model 3 起主驱转向永磁（IPM-PMSRM），效率提升值得付出磁体成本——路线转折的实锤。'},
+ 'pmsm|none':{name:'单永磁前驱',code:'PMSM / —',desc:'前轴永磁同步电机驱动，常见于入门与紧凑型电动车，布置紧凑、成本可控。',models:[['日产','Leaf（部分年款）'],['比亚迪','部分 e 平台入门车型']],note:'名单仅作技术路线示意，具体驱动形式以在售车型参数为准。'},
  'im|none':{name:'单感应异步前驱',code:'IM / —',desc:'前轴单台感应异步电机，量产乘用车较少见。',models:[['早期','部分小型电动车 / 概念车']],note:'组合完整性展示，非当前主流方案。'}
 };
 var ORDER=[['pmsm|pmsm','①'],['im|pmsm','②'],['pmsm|im','③'],['im|im','④'],['none|pmsm','⑤']];
