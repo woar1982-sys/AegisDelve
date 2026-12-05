@@ -52,6 +52,7 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 .cat>summary i,.page>summary i{font-style:normal;font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim);margin-left:auto}
 .page{margin:7px 12px 12px;background:#fff;border-radius:9px}
 .page>summary{font-size:13.5px}
+.page>summary .pno{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);flex:none}
 .page>summary .href{font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim)}
 .badge{font-size:10.5px;border-radius:999px;padding:1px 8px;background:var(--amberbg);color:var(--amber)}
 .badge.err{background:var(--coralbg);color:var(--coral)}
@@ -91,6 +92,9 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 .tpage.on{background:var(--teal);color:#fff}
 .tpage i{font-style:normal;color:var(--dim);font-size:11px;margin-left:5px}
 .tpage.on i{color:#d7f3ec}
+.tpage .tno{font:11px/1 ui-monospace,Menlo,monospace;color:var(--amber);margin-right:6px}
+.tpage.dragging{opacity:.45}
+.tpage.over{border-top:2px solid var(--teal)}
 #editPane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:360px}
 #editPane h2{font-size:16px;font-weight:500;margin:0 0 2px}
 #editPane .ph{font-size:11.5px;color:var(--muted);margin-bottom:12px}
@@ -208,10 +212,10 @@ function render(){
   $('genAt').textContent='清单生成于 '+doc.generatedAt;
   var text=q.trim().toLowerCase(),html=[],shownPages=0,shownSecs=0;
   doc.categories.forEach(function(c){
-    var pv=c.pages.filter(function(p){return matchPage(p,text)&&(!onlyBad||pageBad(p))});
+    var pv=c.pages.map(function(p,i){return {p:p,i:i}}).filter(function(x){return matchPage(x.p,text)&&(!onlyBad||pageBad(x.p))});
     if(!pv.length)return;
     shownPages+=pv.length;
-    var inner=pv.map(function(p){
+    var inner=pv.map(function(x){var p=x.p;
       var rows=p.sections.filter(function(s){return matchSec(s,text)&&(!onlyBad||secIssues(p,s).length>0)});
       shownSecs+=rows.length;
       if(!rows.length&&text)return '';
@@ -227,13 +231,13 @@ function render(){
           '<td class="anchor">'+esc(s.id||'—')+'</td>'+state+'</tr>';
       }).join('');
       var secCount=p.sections.length+(p.sections.some(function(s){return s.foldable})&&p.sections.some(function(s){return !s.foldable})?'（含口径节）':'');
-      return '<details class="page"><summary><span>'+esc(p.title)+'</span>'+
+      return '<details class="page"><summary><span class="pno">'+String(x.i+1).padStart(2,'0')+'</span><span>'+esc(p.title)+'</span>'+
         '<span class="href">'+esc(p.href)+'</span>'+badge+'<i>'+secCount+'</i></summary>'+
         '<table class="sec"><thead><tr><th style="width:40px">编号</th><th>章节</th><th style="width:96px">锚点</th><th style="width:74px">状态</th></tr></thead><tbody>'+
         (body||'<tr><td colspan="4" class="empty">无匹配章节</td></tr>')+'</tbody></table></details>';
     }).filter(Boolean).join('');
     if(!inner)return;
-    html.push('<details class="cat" open><summary><span class="no">'+String(c.no).padStart(2,'0')+'</span><span>'+esc(c.name)+'</span><i>'+pv.length+' 页 · '+pv.reduce(function(a,p){return a+p.sections.length},0)+' 节</i></summary><div class="pages">'+inner+'</div></details>');
+    html.push('<details class="cat" open><summary><span class="no">'+String(c.no).padStart(2,'0')+'</span><span>'+esc(c.name)+'</span><i>'+pv.length+' 页 · '+pv.reduce(function(a,x){return a+x.p.sections.length},0)+' 节</i></summary><div class="pages">'+inner+'</div></details>');
   });
   $('tree').innerHTML=html.join('')||'<div class="empty">没有匹配的页面或章节。</div>';
   $('tree').classList.toggle('detail',detail);
@@ -260,6 +264,13 @@ function readDraft(){
 function saveDraft(){try{localStorage.setItem(KEY_DRAFT,JSON.stringify(draft))}catch(e){}}
 function applyAll(){
   work=clone(doc);
+  Object.keys(draft.cats||{}).forEach(function(catId){
+    var g=work.categories.filter(function(c){return c.id===catId})[0];if(!g)return;
+    var map={};g.pages.forEach(function(p){map[p.href]=p});
+    var seen={},ids=draft.cats[catId].filter(function(h){if(map[h]&&!seen[h]){seen[h]=1;return true}return false});
+    g.pages.forEach(function(p){if(!seen[p.href])ids.push(p.href)});
+    g.pages=ids.map(function(h){return map[h]});
+  });
   Object.keys(draft.pages).forEach(function(href){
     var p=findPage(work,href),ov=draft.pages[href];if(!p)return;
     if(ov.order&&ov.order.length){
@@ -275,9 +286,14 @@ function applyAll(){
   });
 }
 function ovFor(href){if(!draft.pages[href])draft.pages[href]={order:[],nos:{},folds:{}};var o=draft.pages[href];o.nos=o.nos||{};o.folds=o.folds||{};o.order=o.order||[];return o}
-function touch(prev){history.push(prev||clone(draft));if(history.length>30)history.shift();saveDraft();applyAll();renderEditPane();renderEditStatus()}
+function catFor(catId){draft.cats=draft.cats||{};if(!draft.cats[catId])draft.cats[catId]=[];return draft.cats[catId]}
+function touch(prev){history.push(prev||clone(draft));if(history.length>30)history.shift();saveDraft();applyAll();renderEditTree();renderEditPane();renderEditStatus()}
 function changeCount(){
   var n=0;
+  work.categories.forEach(function(c){
+    var base=doc.categories.filter(function(x){return x.id===c.id})[0];if(!base)return;
+    if(c.pages.map(function(p){return p.href}).join(',')!==base.pages.map(function(p){return p.href}).join(','))n++;
+  });
   allPages(work).forEach(function(p){
     var base=findPage(doc,p.href);if(!base)return;
     if(p.sections.map(function(s){return s.id}).join(',')!==base.sections.map(function(s){return s.id}).join(','))n++;
@@ -295,16 +311,16 @@ function renderEditStatus(){
 function renderEditTree(){
   var text=editQ.trim().toLowerCase(),html=[],total=0;
   work.categories.forEach(function(c){
-    var pv=c.pages.filter(function(p){return !text||(p.title+' '+p.href).toLowerCase().indexOf(text)>=0});
+    var pv=c.pages.map(function(p,i){return {p:p,i:i}}).filter(function(x){return !text||(x.p.title+' '+x.p.href).toLowerCase().indexOf(text)>=0});
     if(!pv.length)return;total+=pv.length;
     html.push('<div class="tcat">'+esc(c.name)+'</div>');
-    pv.forEach(function(p){html.push('<button class="tpage'+(p.href===currentHref?' on':'')+'" data-href="'+esc(p.href)+'">'+esc(p.title)+'<i>'+p.sections.length+'</i></button>')});
+    pv.forEach(function(x){html.push('<button class="tpage'+(x.p.href===currentHref?' on':'')+'" draggable="true" data-href="'+esc(x.p.href)+'" data-cat="'+esc(c.id)+'"><span class="tno">'+String(x.i+1).padStart(2,'0')+'</span>'+esc(x.p.title)+'<i>'+x.p.sections.length+'</i></button>')});
   });
   $('editTreeList').innerHTML=html.join('')||'<div class="empty">没有匹配的页面。</div>';
 }
 function renderEditPane(){
   var p=currentHref&&findPage(work,currentHref);
-  if(!p){$('editPane').innerHTML='<h2>选一个页面开始</h2><div class="ph">左侧点页面 → 这里按大纲顺序改编号、切折叠、拖拽排序。</div>';return}
+  if(!p){$('editPane').innerHTML='<h2>选一个页面开始</h2><div class="ph">左侧拖页面调分类内顺序（编号自动重排）；点页面 → 右侧按大纲改编号、切折叠、拖拽排序。</div>';return}
   var counts={};p.sections.forEach(function(s){if(/^\d{2}$/.test(s.no))counts[s.no]=(counts[s.no]||0)+1});
   var dup=Object.keys(counts).filter(function(k){return counts[k]>1});
   var rows=p.sections.map(function(s){
@@ -331,6 +347,22 @@ $('editBack').addEventListener('click',backView);
 $('editQ').addEventListener('input',function(e){editQ=e.target.value;renderEditTree()});
 $('editTreeList').addEventListener('click',function(e){
   var b=e.target.closest('.tpage');if(!b)return;currentHref=b.getAttribute('data-href');renderEditTree();renderEditPane();
+});
+var dragPage=null;
+$('editTreeList').addEventListener('dragstart',function(e){
+  var b=e.target.closest('.tpage');if(!b)return;dragPage={href:b.getAttribute('data-href'),cat:b.getAttribute('data-cat')};b.classList.add('dragging');
+});
+$('editTreeList').addEventListener('dragend',function(){[].forEach.call($('editTreeList').querySelectorAll('.tpage'),function(b){b.classList.remove('dragging','over')});dragPage=null});
+$('editTreeList').addEventListener('dragover',function(e){var b=e.target.closest('.tpage');if(!b||!dragPage)return;e.preventDefault();b.classList.add('over')});
+$('editTreeList').addEventListener('dragleave',function(e){var b=e.target.closest('.tpage');if(b)b.classList.remove('over')});
+$('editTreeList').addEventListener('drop',function(e){
+  var b=e.target.closest('.tpage');if(!b||!dragPage)return;e.preventDefault();
+  var catId=b.getAttribute('data-cat');
+  if(dragPage.cat!==catId)return;
+  var g=work.categories.filter(function(c){return c.id===catId})[0];if(!g)return;
+  var ids=g.pages.map(function(p){return p.href}),from=ids.indexOf(dragPage.href),dest=ids.indexOf(b.getAttribute('data-href'));
+  if(from<0||dest<0||from===dest)return;
+  var prev=clone(draft);ids.splice(from,1);ids.splice(dest,0,dragPage.href);catFor(catId);draft.cats[catId]=ids;touch(prev);
 });
 $('editPane').addEventListener('change',function(e){
   if(!e.target.classList.contains('ono')||!currentHref)return;

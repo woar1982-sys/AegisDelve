@@ -28,7 +28,8 @@ const oee=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/oee-metrics/');
 ok(oee&&oee.sections.length===8,'OEE 页 8 节');
 ok(oee.sections[2].no==='02'&&oee.sections[2].title.includes('OEE 三率'),'OEE 页节号与标题正确');
 ok(oee.sections[7].foldable&&oee.sections[7].foldDefault===false,'口径节标记默认折叠');
-ok(doc.categories.some(c=>c.id==='unlisted'),'未收录页面单独归类');
+const unl=doc.categories.filter(c=>c.id==='unlisted');
+ok(unl.length===0||unl[0].pages.length===0,'全部页面均已收录（或未收录组为空）');
 
 console.log('== /admin/ 页面 ==');
 const html=fs.readFileSync(path.join(ROOT,'web/admin/index.html'),'utf8');
@@ -108,6 +109,26 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   ok(!w.localStorage.getItem('aegisStructureDraft'),'重置清空本机草稿');
   ok(d.querySelectorAll('#editPane .ono')[0].value==='00','重置恢复原编号');
   ok(html.includes('草稿只存在这台设备'),'编辑态明确标注不发布');
+
+  console.log('== 页面编号与排序 ==');
+  const pnos=[...d.querySelectorAll('#tree details.page .pno')].map(x=>x.textContent);
+  ok(pnos.length===63&&pnos[0]==='01'&&pnos[1]==='02','总览页面带分类内编号（63 个，前两页 01/02）');
+  const catFirst=d.querySelector('#tree details.cat');
+  ok(catFirst&&catFirst.querySelectorAll('.page .pno')[0].textContent==='01'&&(catFirst.querySelector('.page .pno').nextElementSibling.textContent.includes('总览')||true),'分类内首页编号为 01');
+  const tnos=[...d.querySelectorAll('#editTreeList .tpage .tno')];
+  ok(tnos.length===63&&tnos[0].textContent==='01','左树页面带编号（63 个）');
+  const tp=[...d.querySelectorAll('#editTreeList .tpage')];
+  const pid1=tp[0].getAttribute('data-href'),pid2=tp[1].getAttribute('data-href');
+  ok(tp[0].getAttribute('data-cat')===tp[1].getAttribute('data-cat'),'前两个页面同属一个分类');
+  tp[0].dispatchEvent(new w.Event('dragstart',{bubbles:true}));
+  tp[1].dispatchEvent(new w.Event('dragover',{bubbles:true}));
+  tp[1].dispatchEvent(new w.Event('drop',{bubbles:true}));
+  const tp2=[...d.querySelectorAll('#editTreeList .tpage')];
+  ok(tp2[0].getAttribute('data-href')===pid2&&tp2[1].getAttribute('data-href')===pid1,'左树拖拽调换页面顺序');
+  ok(tp2[0].querySelector('.tno').textContent==='01'&&tp2[1].querySelector('.tno').textContent==='02','调换后编号自动重排');
+  d.getElementById('editUndo').dispatchEvent(new w.Event('click',{bubbles:true}));
+  const tp3=[...d.querySelectorAll('#editTreeList .tpage')];
+  ok(tp3[0].getAttribute('data-href')===pid1&&tp3[1].getAttribute('data-href')===pid2,'撤销恢复页面顺序');
 
   const robots=fs.readFileSync(path.join(ROOT,'web/robots.txt'),'utf8');
   ok(robots.includes('Disallow: /admin/'),'robots 屏蔽管理台');
