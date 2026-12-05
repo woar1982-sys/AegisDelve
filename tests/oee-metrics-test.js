@@ -47,8 +47,8 @@ ok(!!card&&card.getAttribute('data-cat')==='mfg','指标卡归入生产制造分
 ok(card&&card.textContent.includes('生产效率指标体系'),'卡片标题正确');
 ok(hd.querySelector('[data-f=mfg] i').textContent==='05','生产制造 chip 计数 05');
 ok(hd.querySelector('#cat-mfg .num').textContent.trim()==='05 ENTRY','生产制造分类带 05 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 62');
-ok(hd.querySelectorAll('.catalog .work').length===62,'首页实际卡片 62 张，实际 '+hd.querySelectorAll('.catalog .work').length);
+ok(hd.querySelector('[data-f=all] i').textContent==='63','全部目录计数 62');
+ok(hd.querySelectorAll('.catalog .work').length===63,'首页实际卡片 62 张，实际 '+hd.querySelectorAll('.catalog .work').length);
 const band=hd.getElementById('cat-mfg');
 const cards=Array.from(band.nextElementSibling.querySelectorAll('.work')).map(x=>x.getAttribute('data-w'));
 ok(cards.join(',')==='w60,w61,w62,w63,w64','生产制造卡片顺序正确（实际 '+cards.join(',')+'）');

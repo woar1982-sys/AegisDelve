@@ -101,7 +101,7 @@ ok(supply[4]===card,'调研内容已并入 w25，卡片在供应链第五位');
 ok(supply.length===17,'供应链卡片数 17，实际 '+supply.length);
 ok(hd.querySelector('[data-f=supply] i').textContent.trim()==='17','供应链 chip 计数 17');
 ok(hd.querySelector('#cat-supply .num').textContent.trim()==='17 ENTRY','供应链分类条 17 ENTRY');
-ok(hd.querySelector('[data-f=all] i').textContent.trim()==='62','全部目录计数 62');
+ok(hd.querySelector('[data-f=all] i').textContent.trim()==='63','全部目录计数 62');
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(s=>s.trim()).includes("'w25'"),'顺序引擎 supply 数组含 w25');
 ok(card&&card.querySelectorAll('[data-edit^="w25."]').length>=4,'w25 卡片含可编辑字段');

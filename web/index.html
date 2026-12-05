@@ -360,8 +360,8 @@
       <aside class="rail">
         <div class="rail-head">INDEX — 快速导览</div>
         <div class="chips" id="chips">
-<span class="chip on" data-f="all">全部目录 <i>62</i></span>
-<span class="chip" data-f="aero">航天 <i>01</i></span>
+<span class="chip on" data-f="all">全部目录 <i>63</i></span>
+<span class="chip" data-f="aero">航天 <i>02</i></span>
 <span class="chip" data-f="ev">汽车架构与平台 <i>08</i></span>
 <span class="chip" data-f="veh">整车技术 <i>07</i></span>
 <span class="chip" data-f="fuel">动力系统 <i>09</i></span>
@@ -376,7 +376,7 @@
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
       </aside>
       <div class="catalog">
-        <div class="cat-band" id="cat-aero"><span class="no">01</span><span class="zh">航天</span><span class="en">AEROSPACE</span><span class="num">01 ENTRY</span></div>
+        <div class="cat-band" id="cat-aero"><span class="no">01</span><span class="zh">航天</span><span class="en">AEROSPACE</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="aero" href="/starship/" data-w="w1">
         <div class="work-cover" style="background:#04121f">
@@ -412,6 +412,34 @@
           <p class="lead" data-edit="w1.lead">重型运载火箭从发射、级间分离、塔架捕获到回收的三维全流程演示，可拖拽视角、逐步播放。</p>
           <p class="story" data-edit="w1.story">种子是一个凌晨——直播里那个庞然大物掉头回来，被两根机械臂稳稳接住。我不满足于"厉害"，我想知道它凭什么做得到：多少推力、什么弹道、栅格舵怎么偏。于是去查、去算，最后干脆做成一个能拖着看、能一步步放的模型。看懂一个东西最好的办法，大概是让它在你手里发生一次。</p>
           <div class="work-foot"><span class="seed" data-edit="w1.seed">源于 · 一个凌晨的发射直播</span><span class="go">进入实验室 →</span></div>
+        </div>
+      </a>
+          <a class="work" data-cat="aero" href="/starship/economics/" data-w="w65">
+        <div class="work-cover" style="background:#04121f">
+          <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="入轨成本坍缩示意">
+            <rect width="300" height="220" fill="#04121f"/>
+            <circle cx="30" cy="24" r="1" fill="#3f6180"/><circle cx="80" cy="60" r=".9" fill="#2f4c66"/>
+            <circle cx="220" cy="30" r="1.1" fill="#3f6180"/><circle cx="268" cy="90" r=".9" fill="#2f4c66"/>
+            <circle cx="150" cy="16" r=".8" fill="#2f4c66"/><circle cx="250" cy="180" r="1" fill="#3f6180"/>
+            <g>
+              <rect x="28" y="60" width="44" height="118" rx="2" fill="#31465c"/>
+              <rect x="86" y="120" width="44" height="58" rx="2" fill="#4d688a"/>
+              <rect x="144" y="150" width="44" height="28" rx="2" fill="#a97f4f"/>
+              <rect x="202" y="166" width="44" height="12" rx="2" fill="#67e9ff"/>
+            </g>
+            <line x1="20" y1="178" x2="284" y2="178" stroke="#16374f" stroke-width="1"/>
+            <path d="M50 52 L108 112 L166 142 L224 158" stroke="#ffba66" stroke-width="1.3" fill="none" stroke-dasharray="3 4" opacity=".9"/>
+            <circle cx="224" cy="158" r="3.4" fill="#ffba66"/>
+            <text x="28" y="200" font-size="10" fill="#3f6180" letter-spacing="1">$54,500 → $67 /kg</text>
+          </svg>
+          <span class="cat" data-edit="w65.cat" style="color:#67e9ff;border:1px solid rgba(103,233,255,.4);background:rgba(4,18,31,.72)">航天 · 兴趣</span>
+        </div>
+        <div class="work-body">
+          <div class="work-meta" data-edit="w65.meta">Aerospace</div>
+          <h3 data-edit="w65.title">星舰经济性实验室</h3>
+          <p class="lead" data-edit="w65.lead">从 54,500 美元/公斤到 100 美元以下：成本结构、燃料账本、复用经济学与交互计算器，把"入轨"当运费算。</p>
+          <p class="story" data-edit="w65.story">火箭行业几十年的瓶颈不是"能不能上天"，而是"上天的价格"。我想把这笔账算清楚：每一代火箭凭什么贵、钱到底花在哪、复用怎么把成本除以次数。账算明白了，Flight 15 那次捕获为什么是分水岭，也就看得懂了。</p>
+          <div class="work-foot"><span class="seed" data-edit="w65.seed">源于 · 一笔想算明白的发射账</span><span class="go">进入实验室 →</span></div>
         </div>
       </a>
         </div>
@@ -2442,7 +2470,7 @@ var AegisOrder=(function(){
   var DEF={
     cats:['aero','ev','veh','fuel','mfg','mech','theory','mat','chip','supply','water'],
     cards:{
-      aero:['w1'],
+      aero:['w1','w65'],
       ev:['w32','w34','w35','w36','w33','w37','w38','w50'],
       veh:['w43','w44','w45','w46','w47','w51','w52'],
       fuel:['w40','w41','w42','w10','w11','w13','w14','w48','w49'],
