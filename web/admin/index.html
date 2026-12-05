@@ -127,11 +127,11 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 <button class="btn" id="onlyBad">只看异常</button>
 <button class="btn" id="expandAll">全部展开</button>
 <button class="btn" id="collapseAll">全部折叠</button>
-<button class="btn" id="density">详细模式</button>
+<button class="btn" id="density">显示节说明</button>
 <button class="btn" id="mode">进入编辑原型</button>
 <span class="meta" id="genAt"></span>
 </div>
-<div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。编号允许 <code>01a</code>、<code>07.4</code> 这类子号，口径节可用「口径」标签代替编号；已声明不收录首页的实验台不计异常。</div>
+<div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。编号允许 <code>01a</code>、<code>07.4</code> 这类子号，口径节可用「口径」标签代替编号；已声明不收录首页的实验台不计异常。「显示节说明」控制展开页面后每节标题下的灰色说明行。</div>
 <div id="tree"></div>
 <details id="issueBox"><summary>异常清单 <span id="issueCount"></span></summary><div id="issues"></div></details>
 </section>
@@ -241,7 +241,7 @@ function render(){
 }
 $('q').addEventListener('input',function(e){q=e.target.value;render()});
 $('onlyBad').addEventListener('click',function(){onlyBad=!onlyBad;this.classList.toggle('on',onlyBad);render()});
-$('density').addEventListener('click',function(){detail=!detail;this.textContent=detail?'紧凑模式':'详细模式';this.classList.toggle('on',detail);$('tree').classList.toggle('detail',detail)});
+$('density').addEventListener('click',function(){detail=!detail;this.textContent=detail?'隐藏节说明':'显示节说明';this.classList.toggle('on',detail);$('tree').classList.toggle('detail',detail)});
 $('expandAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=true})});
 $('collapseAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=false})});
 function clone(o){return JSON.parse(JSON.stringify(o))}
