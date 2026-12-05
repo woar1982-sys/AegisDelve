@@ -5,6 +5,7 @@
 User-agent: *
 Allow: /
 Disallow: /videos/
+Disallow: /admin/
 
 # 明确拒绝已知的低质批量抓取工具（遵守 robots 的客户端才会生效）
 User-agent: AhrefsBot

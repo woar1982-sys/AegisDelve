@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>结构总览 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/admin/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--coral:#993c1d;--coralbg:#faece7;--amber:#854f0b;--amberbg:#faeeda}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+button,input{font:inherit}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.hd{max-width:1400px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:18px;color:var(--teal);letter-spacing:.03em}
+.tag{font-size:12px;color:var(--dim)}
+.spacer{margin-left:auto}
+.hd a{font-size:12.5px;color:var(--muted)}
+.hd a:hover{color:var(--teal)}
+main{max-width:1400px;margin:0 auto;padding:18px}
+#gate{max-width:420px;margin:90px auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 30px}
+#gate h1{font-size:20px;font-weight:500;margin:0 0 8px}
+#gate p{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+#gate input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;outline:none}
+#gate input:focus{border-color:var(--teal)}
+#gate button{margin-top:12px;width:100%;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:8px;padding:10px 12px}
+#gateMsg{font-size:12.5px;color:var(--coral);min-height:20px;margin-top:8px}
+[hidden]{display:none!important}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 15px;min-width:112px}
+.stat b{font-size:19px;font-weight:500;color:var(--teal);display:block;line-height:1.3}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat.warn b{color:var(--coral)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+#q{flex:1 1 260px;min-width:180px;border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:#fff;outline:none}
+#q:focus{border-color:var(--teal)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:6px 12px;font-size:12.5px;white-space:nowrap}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
+.meta{font-size:11.5px;color:var(--dim);margin-left:auto}
+.legend{font-size:11.5px;color:var(--muted);margin:0 0 12px;padding:0 4px}
+.cat,.page{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.cat>summary,.page>summary{cursor:pointer;padding:10px 15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cat>summary{font-size:15px;font-weight:500}
+.cat>summary .no,.sec .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber)}
+.cat>summary i,.page>summary i{font-style:normal;font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim);margin-left:auto}
+.page{margin:7px 12px 12px;background:#fff;border-radius:9px}
+.page>summary{font-size:13.5px}
+.page>summary .href{font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim)}
+.badge{font-size:10.5px;border-radius:999px;padding:1px 8px;background:var(--amberbg);color:var(--amber)}
+.badge.err{background:var(--coralbg);color:var(--coral)}
+.sec{width:100%;border-collapse:collapse;font-size:12.5px}
+.sec th,.sec td{padding:7px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+.sec th{font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.05em}
+.sec td.nm{font-weight:500}
+.sec td.nm small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:1px}
+.sec tr.flag td{background:#fffaf5}
+.sec tr.flag.err td{background:#fdf5f2}
+.tag2{font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--muted)}
+.tag2.fold{border-color:#9fd2bd;background:var(--tealbg);color:var(--teal)}
+.tag2.open{border-color:#e6c9be;background:var(--coralbg);color:var(--coral)}
+.tag2.bad{border-color:#e6c9be;background:var(--coralbg);color:var(--coral)}
+.anchor{font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim)}
+#issueBox{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:16px}
+#issueBox>summary{cursor:pointer;padding:11px 15px;font-size:14px;font-weight:500}
+.issue{padding:9px 15px;border-top:1px solid var(--line);font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.issue .lv{font-size:10.5px;border-radius:5px;padding:1px 7px;background:var(--amberbg);color:var(--amber)}
+.issue .lv.error{background:var(--coralbg);color:var(--coral)}
+.issue .lv.info{background:var(--tealbg);color:var(--teal)}
+.issue a{font-size:12px}
+.issue .where{color:var(--muted)}
+.empty{padding:18px;color:var(--muted);font-size:12.5px}
+@media(max-width:760px){main{padding:10px}.hd .tag{display:none}.meta{margin-left:0}.sec th:nth-child(4),.sec td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<a class="brand" href="/">Aegis Delve</a><span class="tag">结构总览 · 管理员</span><span class="spacer"></span>
+<a href="/editor/">写作台</a><a href="/">回首页</a>
+</div></header>
+<main>
+<section id="gate">
+<h1>结构总览</h1>
+<p>输入编辑密码进入。密码只保存在当前标签页的会话里，校验在服务端完成。</p>
+<input type="password" id="pass" placeholder="编辑密码" autocomplete="current-password">
+<button id="unlock">进入</button>
+<div id="gateMsg"></div>
+</section>
+<section id="app" hidden>
+<div class="stats" id="stats"></div>
+<div class="bar">
+<input id="q" placeholder="搜索分类 / 页面 / 章节标题 / 编号 / 锚点">
+<button class="btn" id="onlyBad">只看异常</button>
+<button class="btn" id="expandAll">全部展开</button>
+<button class="btn" id="collapseAll">全部折叠</button>
+<span class="meta" id="genAt"></span>
+</div>
+<div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。异常是给管理员的判断线索，缺编号也可能是有意的附录设计。</div>
+<div id="tree"></div>
+<details id="issueBox"><summary>异常清单 <span id="issueCount"></span></summary><div id="issues"></div></details>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var API='https://elegant-barnacle-d9esfvk591a0081.service.tcloudbase.com/publish';
+var KEY_PASS='aegisNotePass';
+var DATA='/assets/admin/structure.json';
+var pass=sessionStorage.getItem(KEY_PASS)||'';
+var doc=null,q='',onlyBad=false;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function post(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+  return r.json().catch(function(){throw new Error('服务返回异常')}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||('请求失败 '+r.status));return j})
+})}
+function enter(){
+  $('gate').hidden=true;$('app').hidden=false;
+  load().catch(function(e){$('tree').innerHTML='<div class="empty">结构清单加载失败：'+esc(e.message)+'</div>'});
+}
+function unlock(){
+  var p=$('pass').value;$('gateMsg').textContent='';
+  if(!p){$('gateMsg').textContent='请输入密码';return}
+  post({action:'auth',pass:p}).then(function(){pass=p;sessionStorage.setItem(KEY_PASS,p);enter()})
+    .catch(function(e){$('gateMsg').textContent=e.message});
+}
+$('unlock').addEventListener('click',unlock);
+$('pass').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+function load(){return fetch(DATA,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('清单文件不可读 '+r.status);return r.json()}).then(function(j){
+  doc=j;render();
+})}
+function secIssues(p,s){
+  return p.issues.filter(function(i){return i.section===s.id||i.section===s.no||i.type==='missing_no'&&i.section===s.title});
+}
+function pageBad(p){return p.issues.length>0}
+function matchPage(p,text){
+  if(!text)return true;
+  if((p.title+' '+p.href+' '+p.wid).toLowerCase().indexOf(text)>=0)return true;
+  return p.sections.some(function(s){return (s.no+' '+s.title+' '+s.id+' '+s.hint).toLowerCase().indexOf(text)>=0});
+}
+function matchSec(s,text){
+  if(!text)return true;
+  return (s.no+' '+s.title+' '+s.id+' '+s.hint).toLowerCase().indexOf(text)>=0;
+}
+function render(){
+  if(!doc)return;
+  var st=doc.stats;$('stats').innerHTML=
+    '<div class="stat"><b>'+st.categories+'</b><span>分类</span></div>'+
+    '<div class="stat"><b>'+st.pages+'</b><span>页面</span></div>'+
+    '<div class="stat"><b>'+st.sections+'</b><span>章节</span></div>'+
+    '<div class="stat '+(st.errors?'warn':'')+'"><b>'+st.errors+'</b><span>需核对项</span></div>'+
+    '<div class="stat"><b>'+st.warnings+'</b><span>提示项</span></div>';
+  $('genAt').textContent='清单生成于 '+doc.generatedAt;
+  var text=q.trim().toLowerCase(),html=[],shownPages=0,shownSecs=0;
+  doc.categories.forEach(function(c){
+    var pv=c.pages.filter(function(p){return matchPage(p,text)&&(!onlyBad||pageBad(p))});
+    if(!pv.length)return;
+    shownPages+=pv.length;
+    var inner=pv.map(function(p){
+      var rows=p.sections.filter(function(s){return matchSec(s,text)&&(!onlyBad||secIssues(p,s).length>0)});
+      shownSecs+=rows.length;
+      if(!rows.length&&text)return '';
+      var badge=p.issues.length?'<span class="badge'+(p.issues.some(function(i){return i.level==='error'})?' err':'')+'">'+p.issues.length+' 项</span>':'';
+      var body=rows.map(function(s){
+        var iss=secIssues(p,s),bad=iss.some(function(i){return i.level==='error'});
+        var state=s.foldable?(s.foldDefault?'<span class="tag2 open">默认展开</span>':'<span class="tag2 fold">默认折叠</span>'):'<span class="tag2">常驻</span>';
+        var marks=iss.map(function(i){return '<span class="tag2 bad">'+esc(i.msg)+'</span>'}).join(' ');
+        return '<tr class="'+(iss.length?(bad?'flag err':'flag'):'')+'">'+
+          '<td class="no">'+esc(s.no||'—')+'</td>'+
+          '<td class="nm"><a href="'+esc(p.href)+'#'+esc(s.id)+'" target="_blank">'+esc(s.title||'（无标题）')+'</a>'+
+            (s.hint?'<small>'+esc(s.hint)+'</small>':'')+(marks?'<small>'+marks+'</small>':'')+'</td>'+
+          '<td class="anchor">'+esc(s.id||'—')+'</td>'+state+'</tr>';
+      }).join('');
+      var secCount=p.sections.length+(p.sections.some(function(s){return s.foldable})&&p.sections.some(function(s){return !s.foldable})?'（含口径节）':'');
+      return '<details class="page" open><summary><span>'+esc(p.title)+'</span>'+
+        '<span class="href">'+esc(p.href)+'</span>'+badge+'<i>'+secCount+'</i></summary>'+
+        '<table class="sec"><thead><tr><th style="width:52px">编号</th><th>章节</th><th style="width:150px">锚点</th><th style="width:92px">状态</th></tr></thead><tbody>'+
+        (body||'<tr><td colspan="4" class="empty">无匹配章节</td></tr>')+'</tbody></table></details>';
+    }).filter(Boolean).join('');
+    if(!inner)return;
+    html.push('<details class="cat" open><summary><span class="no">'+String(c.no).padStart(2,'0')+'</span><span>'+esc(c.name)+'</span><i>'+pv.length+' 页 · '+pv.reduce(function(a,p){return a+p.sections.length},0)+' 节</i></summary>'+inner+'</details>');
+  });
+  $('tree').innerHTML=html.join('')||'<div class="empty">没有匹配的页面或章节。</div>';
+  $('issueCount').textContent='（'+doc.issues.length+'）';
+  $('issues').innerHTML=doc.issues.length?doc.issues.map(function(i){
+    return '<div class="issue"><span class="lv '+esc(i.level)+'">'+esc(i.level)+'</span>'+
+      '<span class="where">'+esc(i.cat)+' / '+esc(i.page)+'</span>'+
+      '<span>'+esc(i.msg)+(i.section?' · '+esc(i.section):'')+'</span>'+
+      '<a href="'+esc(i.href)+'" target="_blank">打开页面 ↗</a></div>'
+  }).join(''):'<div class="empty">没有发现结构异常。</div>';
+}
+$('q').addEventListener('input',function(e){q=e.target.value;render()});
+$('onlyBad').addEventListener('click',function(){onlyBad=!onlyBad;this.classList.toggle('on',onlyBad);render()});
+$('expandAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=true})});
+$('collapseAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=false})});
+if(pass){post({action:'auth',pass:pass}).then(enter).catch(function(){sessionStorage.removeItem(KEY_PASS);pass='';$('gate').hidden=false})}
+})();
+</script>
+</body>
+</html>

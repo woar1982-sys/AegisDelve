@@ -1,0 +1,81 @@
+#!/usr/bin/env node
+/* 只读结构总览：清单数据 + /admin/ 页面渲染与筛选 */
+const fs=require('fs'),path=require('path');
+const {JSDOM,VirtualConsole}=require('jsdom');
+const ROOT=path.join(__dirname,'..');
+const DATA=path.join(ROOT,'web/assets/admin/structure.json');
+const doc=JSON.parse(fs.readFileSync(DATA,'utf8'));
+let pass=0,fail=0;
+function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;console.log('  ✗ '+msg);}}
+const wait=()=>new Promise(r=>setTimeout(r,60));
+
+console.log('== 结构清单数据 ==');
+const allPages=doc.categories.reduce((a,c)=>a+c.pages.length,0);
+const allSecs=doc.categories.reduce((a,c)=>a+c.pages.reduce((b,p)=>b+p.sections.length,0),0);
+ok(doc.stats.categories===doc.categories.length,'分类统计一致');
+ok(doc.stats.pages===allPages&&allPages===63,'页面统计一致（'+allPages+'）');
+ok(doc.stats.sections===allSecs&&allSecs>350,'章节统计一致（'+allSecs+'）');
+ok(doc.stats.issues===doc.issues.length,'异常统计一致');
+ok(/^\d{4}-\d{2}-\d{2} /.test(doc.generatedAt),'带生成时间');
+const toyota=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/toyota-architecture/');
+ok(toyota.issues.some(i=>i.type==='duplicate_no'&&i.section==='10'),'识别出丰田 10 号重复');
+const oee=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/oee-metrics/');
+ok(oee&&oee.sections.length===8,'OEE 页 8 节');
+ok(oee.sections[2].no==='02'&&oee.sections[2].title.includes('OEE 三率'),'OEE 页节号与标题正确');
+ok(oee.sections[7].foldable&&oee.sections[7].foldDefault===false,'口径节标记默认折叠');
+ok(doc.categories.some(c=>c.id==='unlisted'),'未收录页面单独归类');
+
+console.log('== /admin/ 页面 ==');
+const html=fs.readFileSync(path.join(ROOT,'web/admin/index.html'),'utf8');
+const vc=new VirtualConsole();vc.on('jsdomError',()=>{});
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/admin/',virtualConsole:vc,
+  beforeParse(w){
+    w.sessionStorage.setItem('aegisNotePass','unit-test');
+    w.fetch=function(url){
+      if(String(url).indexOf('/assets/admin/structure.json')>=0)return Promise.resolve({ok:true,json:()=>Promise.resolve(doc)});
+      return Promise.resolve({ok:true,json:()=>Promise.resolve({ok:true})});
+    };
+  }});
+const w=dom.window,d=w.document;
+ok(d.querySelector('meta[name=robots]').content.includes('noindex'),'管理台页面 noindex');
+ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树容器存在');
+
+(async()=>{
+  await wait();
+  ok(d.getElementById('gate').hidden&&!d.getElementById('app').hidden,'会话内密码校验后自动进入');
+  ok(d.querySelectorAll('#tree details.cat').length===doc.categories.length,'渲染出全部分类');
+  ok(d.querySelectorAll('#tree details.page').length===63,'渲染出全部 63 页');
+  ok(d.querySelectorAll('#tree table.sec tbody tr').length>=350,'渲染出全部章节行');
+  ok(d.getElementById('stats').textContent.includes('366'),'统计卡显示章节总数');
+  const body=d.getElementById('tree').textContent;
+  ok(body.includes('OEE 三率 · 六大损失')&&body.includes('时间分层'),'章节标题可见');
+  ok(body.includes('默认折叠')&&body.includes('常驻'),'折叠状态与常驻状态都可见');
+  ok(d.getElementById('issues').querySelectorAll('.issue').length===doc.issues.length,'异常清单条数一致');
+  ok(d.getElementById('issueBox').textContent.includes('异常清单'),'异常面板存在');
+
+  const q=d.getElementById('q');
+  q.value='OEE';q.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const filtered=d.querySelectorAll('#tree details.page').length;
+  ok(filtered>0&&filtered<63,'搜索可过滤页面（'+filtered+' 页）');
+  q.value='';q.dispatchEvent(new w.Event('input',{bubbles:true}));
+
+  const bad=d.getElementById('onlyBad');
+  bad.dispatchEvent(new w.Event('click',{bubbles:true}));
+  const badPages=d.querySelectorAll('#tree details.page').length;
+  ok(badPages>0&&badPages<63,'只看异常可过滤页面（'+badPages+' 页）');
+  ok(d.getElementById('tree').textContent.includes('章节编号重复'),'异常原因可见');
+  bad.dispatchEvent(new w.Event('click',{bubbles:true}));
+
+  d.getElementById('collapseAll').dispatchEvent(new w.Event('click',{bubbles:true}));
+  ok([].every.call(d.querySelectorAll('#tree details'),x=>!x.open),'全部折叠生效');
+  d.getElementById('expandAll').dispatchEvent(new w.Event('click',{bubbles:true}));
+  ok([].every.call(d.querySelectorAll('#tree details'),x=>x.open),'全部展开生效');
+
+  const robots=fs.readFileSync(path.join(ROOT,'web/robots.txt'),'utf8');
+  ok(robots.includes('Disallow: /admin/'),'robots 屏蔽管理台');
+  const editor=fs.readFileSync(path.join(ROOT,'web/editor/index.html'),'utf8');
+  ok(editor.includes('href="/admin/"'),'写作台有管理台入口');
+
+  console.log('\n通过 '+pass+' / 失败 '+fail);
+  process.exit(fail?1:0);
+})().catch(e=>{console.error(e);process.exit(1)});
