@@ -149,10 +149,22 @@ details.srcfold>summary:hover h2{color:var(--teal)}
 details.srcfold .panel{margin-top:12px}
 details.srcfold .panel p{font-size:12.5px;line-height:1.9}
 details.srcfold .panel a{text-decoration:none;border-bottom:1px solid #a9c9bf}
-.mpq{border-left:3px solid var(--teal);margin:10px 0;padding:8px 14px;background:rgba(0,125,123,.05)}
-.mpq p{margin:0}
-.mpq .en{font-size:12px;color:var(--ink);line-height:1.8}
-.mpq .cn{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.9}
+.mp-lang{font-size:11px;letter-spacing:.08em;color:var(--dim);margin:2px 0 8px}
+.mp-full{margin:10px 0;padding:14px 18px 10px;background:rgba(0,125,123,.05);border:1px solid var(--line);border-radius:10px}
+.mp-full p{margin:9px 0;font-size:14px;line-height:1.9}
+.mp-full h4{margin:16px 0 2px;font-size:14.5px;color:var(--teal)}
+.mp-full table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.mp-full td,.mp-full th{border:1px solid var(--line);padding:5px 9px;text-align:left}
+.mp-full th{background:rgba(0,125,123,.08);font-weight:600}
+.mp-full.en p{color:var(--dim);font-family:Georgia,"Times New Roman",serif}
+details.mp-en{margin:10px 0 16px;border-left:3px solid var(--teal)}
+details.mp-en>summary{list-style:none;cursor:pointer;padding:9px 14px;background:rgba(0,125,123,.07);border-radius:0 8px 8px 0;font-size:13px;font-weight:600;color:var(--teal)}
+details.mp-en>summary::-webkit-details-marker{display:none}
+details.mp-en>summary:after{content:" ▸ 默认折叠";font-size:11px;font-weight:400;color:var(--dim)}
+details.mp-en[open]>summary:after{content:" ▾ 点击可收起"}
+details.mp-en>summary:hover{background:rgba(0,125,123,.13)}
+.mp-note{font-size:12.5px;color:var(--dim);margin:8px 0}
+.mp-full.en p{color:var(--dim);font-family:Georgia,"Times New Roman",serif}
 footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 #backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #backhome:hover{border-color:#15715c;color:#15715c}
@@ -526,33 +538,240 @@ footer{max-width:var(--wide);margin:0 auto;padding:20px 8px 46px;border-top:1px 
   </section>
 
   <details class="srcfold" id="masterplan">
-    <summary><span class="no">15</span><h2>附录 · Master Plan 三部曲：原文与中文译文</h2><span class="hint">默认折叠 · 点击展开</span></summary>
+    <summary><span class="no">15</span><h2>附录 · Master Plan 三部曲：中文全文与英文原文</h2><span class="hint">默认折叠 · 展开后为中文全文，英文原文需再次点击展开</span></summary>
     <div class="panel">
-      <p><b>译文说明：</b>第三篇章有特斯拉官方中文版 PDF（<a href="https://digitalassets.tesla.com/tesla-contents/image/upload/v1686732500/master-plan-prrt-3-zh-cn.pdf" target="_blank" rel="noopener noreferrer">《秘密宏图第三篇章：地球走向完全可持续能源之路》</a>）；第一、二篇章官方无中文版，下文译文为参考译，口径以英文原文为准。三部曲均发布于特斯拉官网博客（第三篇章为投资者日白皮书）。</p>
+      <p><b>译文说明：</b>第三篇章有特斯拉官方中文版 PDF（<a href="https://digitalassets.tesla.com/tesla-contents/image/upload/v1686732500/master-plan-prrt-3-zh-cn.pdf" target="_blank" rel="noopener noreferrer">《秘密宏图第三篇章：地球走向完全可持续能源之路》</a>），下方中文全文转录自官方中文版（图与表格从略，以 ▲ 标注原文图表位置）；其英文原文为 41 页白皮书 PDF，正文以官方 PDF 为准，此处给出完整章节结构与关键结论。第一、二篇章官方无中文版，中文为参考译文，口径以英文原文为准。三部曲均发布于特斯拉官网博客（第三篇章为投资者日白皮书）。</p>
 
-      <h3>第一篇章 · The Secret Tesla Motors Master Plan（2006-08-02）—— <a href="https://www.tesla.com/blog/secret-tesla-motors-master-plan" target="_blank" rel="noopener noreferrer">原文链接</a></h3>
-      <div class="mpq">
-        <p class="en">“The overarching purpose of Tesla Motors (and the reason I am funding the company) is to help expedite the move from a mine-and-burn hydrocarbon economy towards a solar electric economy, which I believe to be the primary, but not exclusive, sustainable solution.”</p>
-        <p class="cn">译：特斯拉的宗旨（也是我投资这家公司的原因），是加速世界从「开采即燃烧」的碳氢经济，转向太阳能电力经济——我相信这是首要、但并非唯一的可持续解决方案。</p>
+      <h3>第一篇章 · The Secret Tesla Motors Master Plan（2006-08-02）</h3>
+      <div class="mp-lang">中文全文 · 参考译文（口径以英文原文为准）</div>
+      <div class="mp-full">
+        <p>背景：我的本职工作是经营一家名为 SpaceX 的航天运输公司，业余则担任特斯拉汽车公司的董事长，与 Martin 和团队其他成员一起制定业务与产品战略。从公司只有三个人和一份商业计划书时起，我一直是特斯拉最主要的资金来源。</p>
+        <p>如你所知，特斯拉汽车的第一款产品是一款名为 Tesla Roadster 的高性能电动跑车。不过，可能有些读者并不知道，我们的长期计划是打造覆盖多种车型、包括价格亲民的家庭轿车在内的完整产品线。这是因为特斯拉汽车的总目标（也是我投资这家公司的原因），是加速世界从「开采即燃烧」的碳氢经济（mine-and-burn hydrocarbon economy）转向太阳能电力经济——我相信这是首要、但并非唯一的可持续解决方案。</p>
+        <p>要做到这一点，关键是一辆没有任何妥协的电动车，这就是为什么 Tesla Roadster 的设计目标是与保时捷或法拉利这类汽油跑车正面对决并取胜。除此之外，它的能源效率是普锐斯的两倍。即便如此，仍有人质疑这对世界是否真有好处：我们真的还需要另一辆高性能跑车吗？它真的会对全球碳排放产生影响吗？答案分别是「不需要」和「影响不大」。但如果理解了上文暗示的秘密宏图，你就会知道这么问错过了重点。几乎所有新技术在得到优化之前单位成本都很高，电动车也不例外。特斯拉的战略是从市场高端切入——那里的客户愿意为溢价买单——然后尽快向大众市场下沉，每一代车型都实现更高的销量和更低的价格。</p>
+        <p>在不泄露太多的情况下，我可以说：第二款车将是一辆运动型四门家庭轿车，价位大约是 Tesla Roadster 89,000 美元的一半；第三款车将更加亲民。与所有快速成长的科技公司一样，所有自由现金流都会重新投入研发，以压低成本、尽快把后续产品推向市场。当有人购买 Tesla Roadster 跑车时，他实际上是在为低成本家庭轿车的研发买单。</p>
+        <p>下面我想回应两个针对电动车的常见质疑——电池处理与电厂排放。第一个的答案简短直接，第二个需要一点数学：</p>
+        <h4>对环境无毒的电池！</h4>
+        <p>我不建议拿它们当甜点配料，但特斯拉汽车的锂离子电池不属于危险品，可直接填埋。不过，把它们扔进垃圾桶等于把钞票扔掉——因为电池包在设计寿命（超过 10 万英里）结束后，可以（在无补贴的情况下）出售给回收公司。而且，那时的电池并没有报废，只是续航变短了。</p>
+        <h4>电厂排放， aka「更长的排气管」</h4>
+        <p>（想看更详细的论证，请参阅 Martin 和 Marc 撰写的白皮书。）</p>
+        <p>针对「电动车只是把碳排放转移到了电厂」这一常见反驳，显而易见的回应是：电网电力可以通过多种方式产生，其中许多——水电、风电、地热、核电、太阳能等——完全不排放 CO2。不过，我们姑且假设电力全部来自碳氢燃料，比如天然气——近几年美国新建电厂最常用的燃料。</p>
+        <p>通用电气的 H-System 联合循环发电机把天然气转化为电力的效率为 60%。「联合循环」是指天然气燃烧发电后，废热再产生蒸汽驱动第二台发电机。天然气回收效率为 97.5%，处理效率同为 97.5%，电网输电效率平均为 92%。由此得到从油井到插座的综合效率：97.5% × 97.5% × 60% × 92% = 52.5%。</p>
+        <p>尽管车身造型、轮胎和齿比都以高性能而非峰值效率为目标，Tesla Roadster 每公里仅需 0.4 兆焦——换句话说，每兆焦电力可行驶 2.53 公里。Roadster 完整充放电循环效率为 86%，即每 100 兆焦充入电池的电力，约有 86 兆焦到达电机。</p>
+        <p>把数学放在一起，最终能效指标为 2.53 km/MJ × 86% × 52.5% = 1.14 km/MJ。再来和普锐斯以及其他通常被认为节能的选项比一比。</p>
+        <p>汽油动力车「从油井到车轮」的完整能效，等于汽油能量密度（34.3 兆焦/升）扣除精炼与运输损耗（18.3%），再乘以每加仑英里数或每升公里数。按 EPA 标定 55 mpg 计算，普锐斯的能效为 0.56 km/MJ——与丰田凯美瑞这类「普通车」的 0.28 km/MJ 相比，这已经是极为出色的数字。</p>
+        <p>注意，「混合动力」用在如今路上的车上是个误称。它们本质上只是带一点电池辅助的汽油车——除非你是少数自己改装过的玩家——那块小电池还得靠汽油发动机充电。所以它们只能算效率略高一些的汽油车。如果 EPA 标定里程是 55 mpg，它和一台同样跑 55 mpg 的非混动车没有任何区别。正如我一位朋友所说：就算全世界 100% 都是普锐斯车主，人类照样 100% 依赖石油。</p>
+        <p>任何燃料的 CO2 含量都是明确的。天然气为每兆焦 14.4 克碳，石油为每兆焦 19.9 克。把这些碳含量套用到车辆能效上——并纳入本田压缩天然气车型与本田燃料电池车型作为参照——纯电动是毫无悬念的赢家：</p>
+        <table><tr><th>车辆</th><th>能源来源</th><th>碳含量</th><th>能效</th><th>CO2 排放</th></tr><tr><td>本田 CNG</td><td>天然气</td><td>14.4 g/MJ</td><td>0.32 km/MJ</td><td>45.0 g/km</td></tr><tr><td>本田 FCX</td><td>天然气-燃料电池</td><td>14.4 g/MJ</td><td>0.35 km/MJ</td><td>41.1 g/km</td></tr><tr><td>丰田普锐斯</td><td>石油</td><td>19.9 g/MJ</td><td>0.56 km/MJ</td><td>35.8 g/km</td></tr><tr><td>Tesla Roadster</td><td>天然气-电力</td><td>14.4 g/MJ</td><td>1.14 km/MJ</td><td>12.6 g/km</td></tr></table>
+        <p>即使按美国电力生产的平均每焦耳 CO2 排放计算，Tesla Roadster 仍以明显优势胜出。煤相比天然气更高的碳含量，会被水电、核电、地热、风电、太阳能等几乎为零的碳含量拉低。各地的电力构成不同且随时间变化，因此这里用天然气作为固定标尺。</p>
+        <h4>成为能源正输出者</h4>
+        <p>我应该说明，特斯拉汽车将随车联合推广其他公司的可持续能源产品。例如，我们会提供 SolarCity（一家光伏公司，我也是其主要投资人）尺寸与价格都适中的太阳能板等多种选择。这套系统体积小，可以装在屋顶不显眼的位置，或做成车棚，每天发的电大约可供行驶 50 英里。</p>
+        <p>如果你每周行驶不超过 350 英里，那么在个人交通这件事上，你就是「能源正输出」的——不止是节约甚至中和了你的出行能耗，你实际上还给系统回馈了比你消耗的更多的能源！<b>所以，简单说，宏图就是：</b></p>
+        <p>1. 造一辆跑车<br>2. 用赚到的钱造一辆买得起的车<br>3. 用<i>那笔</i>钱造一辆更便宜的车<br>4. 做以上事情的同时，提供零排放的发电选项</p>
+        <p><b>别告诉任何人。</b></p>
       </div>
-      <div class="mpq">
-        <p class="en">“Build sports car. Use that money to build an affordable car. Use that money to build an even more affordable car. While doing above, also provide zero emission electric power generation options. Don't tell anyone.”</p>
-        <p class="cn">译：造一辆跑车；用赚到的钱造一辆买得起的车；再用赚到的钱造一辆更便宜的车。做以上三件事的同时，顺便提供零排放的发电选项。别告诉任何人。</p>
-      </div>
+      <details class="mp-en">
+        <summary>English Original · 英文原文（第一篇章）</summary>
+        <div class="mp-full en">
+          <p>Background: My day job is running a space transportation company called SpaceX, but on the side I am the chairman of Tesla Motors and help formulate the business and product strategy with Martin and the rest of the team. I have also been Tesla Motor's primary funding source from when the company was just three people and a business plan.</p>
+          <p>As you know, the initial product of Tesla Motors is a high performance electric sports car called the Tesla Roadster. However, some readers may not be aware of the fact that our long term plan is to build a wide range of models, including affordably priced family cars. This is because the overarching purpose of Tesla Motors (and the reason I am funding the company) is to help expedite the move from a mine-and-burn hydrocarbon economy towards a solar electric economy, which I believe to be the primary, but not exclusive, sustainable solution.</p>
+          <p>Critical to making that happen is an electric car without compromises, which is why the Tesla Roadster is designed to beat a gasoline sports car like a Porsche or Ferrari in a head to head showdown. Then, over and above that fact, it has twice the energy efficiency of a Prius. Even so, some may question whether this actually does any good for the world. Are we really in need of another high performance sports car? Will it actually make a difference to global carbon emissions?</p>
+          <p>Well, the answers are no and not much. However, that misses the point, unless you understand the secret master plan alluded to above. Almost any new technology initially has high unit cost before it can be optimized and this is no less true for electric cars. The strategy of Tesla is to enter at the high end of the market, where customers are prepared to pay a premium, and then drive down market as fast as possible to higher unit volume and lower prices with each successive model.</p>
+          <p>Without giving away too much, I can say that the second model will be a sporty four door family car at roughly half the $89k price point of the Tesla Roadster and the third model will be even more affordable. In keeping with a fast growing technology company, all free cash flow is plowed back into R&D to drive down the costs and bring the follow on products to market as fast as possible. When someone buys the Tesla Roadster sports car, they are actually helping pay for development of the low cost family car.</p>
+          <p>Now I'd like to address two repeated arguments against electric vehicles — battery disposal and power plant emissions. The answer to the first is short and simple, the second requires a bit of math:</p>
+          <h4>Batteries that are not toxic to the environment!</h4>
+          <p>I wouldn't recommend them as a dessert topping, but the Tesla Motors Lithium-Ion cells are not classified as hazardous and are landfill safe. However, dumping them in the trash would be throwing money away, since the battery pack can be sold to recycling companies (unsubsidized) at the end of its greater than 100,000-mile design life. Moreover, the battery isn't dead at that point, it just has less range.</p>
+          <h4>Power Plant Emissions aka "The Long Tailpipe"</h4>
+          <p>(For a more detailed version of this argument, please see the white paper written by Martin and Marc.)</p>
+          <p>A common rebuttal to electric vehicles as a solution to carbon emissions is that they simply transfer the CO2 emissions to the power plant. The obvious counter is that one can develop grid electric power from a variety of means, many of which, like hydro, wind, geothermal, nuclear, solar, etc. involve no CO2 emissions. However, let's assume for the moment that the electricity is generated from a hydrocarbon source like natural gas, the most popular fuel for new US power plants in recent years.</p>
+          <p>The H-System Combined Cycle Generator from General Electric is 60% efficient in turning natural gas into electricity. "Combined Cycle" is where the natural gas is burned to generate electricity and then the waste heat is used to create steam that powers a second generator. Natural gas recovery is 97.5% efficient, processing is also 97.5% efficient and then transmission efficiency over the electric grid is 92% on average. This gives us a well-to-electric-outlet efficiency of 97.5% x 97.5% x 60% x 92% = 52.5%.</p>
+          <p>Despite a body shape, tires and gearing aimed at high performance rather than peak efficiency, the Tesla Roadster requires 0.4 MJ per kilometer or, stated another way, will travel 2.53 km per mega-joule of electricity. The full cycle charge and discharge efficiency of the Tesla Roadster is 86%, which means that for every 100 MJ of electricity used to charge the battery, about 86 MJ reaches the motor.</p>
+          <p>Bringing the math together, we get the final figure of merit of 2.53 km/MJ x 86% x 52.5% = 1.14 km/MJ. Let's compare that to the Prius and a few other options normally considered energy efficient.</p>
+          <p>The fully considered well-to-wheel efficiency of a gasoline powered car is equal to the energy content of gasoline (34.3 MJ/liter) minus the refinement & transportation losses (18.3%), multiplied by the miles per gallon or km per liter. The Prius at an EPA rated 55 mpg therefore has an energy efficiency of 0.56 km/MJ. This is actually an excellent number compared with a "normal" car like the Toyota Camry at 0.28 km/MJ.</p>
+          <p>Note the term hybrid as applied to cars currently on the road is a misnomer. They are really just gasoline powered cars with a little battery assistance and, unless you are one of the handful who have an aftermarket hack, the little battery has to be charged from the gasoline engine. Therefore, they can be considered simply as slightly more efficient gasoline powered cars. If the EPA certified mileage is 55 mpg, then it is indistinguishable from a non-hybrid that achieves 55 mpg. As a friend of mine says, a world 100% full of Prius drivers is still 100% addicted to oil.</p>
+          <p>The CO2 content of any given source fuel is well understood. Natural gas is 14.4 grams of carbon per mega-joule and oil is 19.9 grams of carbon per mega-joule. Applying those carbon content levels to the vehicle efficiencies, including as a reference the Honda combusted natural gas and Honda fuel cell natural gas vehicles, the hands down winner is pure electric:</p>
+          <table><tr><th>Car</th><th>Energy Source</th><th>CO2 Content</th><th>Efficiency</th><th>CO2 Emission</th></tr><tr><td>Honda CNG</td><td>Natural Gas</td><td>14.4 g/MJ</td><td>0.32 km/MJ</td><td>45.0 g/km</td></tr><tr><td>Honda FCX</td><td>Nat Gas-Fuel Cell</td><td>14.4 g/MJ</td><td>0.35 km/MJ</td><td>41.1 g/km</td></tr><tr><td>Toyota Prius</td><td>Oil</td><td>19.9 g/MJ</td><td>0.56 km/MJ</td><td>35.8 g/km</td></tr><tr><td>Tesla Roadster</td><td>Nat Gas-Electric</td><td>14.4 g/MJ</td><td>1.14 km/MJ</td><td>12.6 g/km</td></tr></table>
+          <p>The Tesla Roadster still wins by a hefty margin if you assume the average CO2 per joule of US power production. The higher CO2 content of coal compared to natural gas is offset by the negligible CO2 content of hydro, nuclear, geothermal, wind, solar, etc. The exact power production mixture varies from one part of the country to another and is changing over time, so natural gas is used here as a fixed yardstick.</p>
+          <h4>Becoming Energy Positive</h4>
+          <p>I should mention that Tesla Motors will be co-marketing sustainable energy products from other companies along with the car. For example, among other choices, we will be offering a modestly sized and priced solar panel from SolarCity, a photovoltaics company (where I am also the principal financier). This system can be installed on your roof in an out of the way location, because of its small size, or set up as a carport and will generate about 50 miles per day of electricity.</p>
+          <p>If you travel less than 350 miles per week, you will therefore be "energy positive" with respect to your personal transportation. This is a step beyond conserving or even nullifying your use of energy for transport – you will actually be putting more energy back into the system than you consume in transportation! <b>So, in short, the master plan is:</b></p>
+          <p>1. Build sports car<br>2. Use that money to build an affordable car<br>3. Use <i>that</i> money to build an even more affordable car<br>4. While doing above, also provide zero emission electric power generation options</p>
+          <p><b>Don't tell anyone.</b></p>
+        </div>
+      </details>
 
-      <h3>第二篇章 · Master Plan, Part Deux（2016-07-20）—— <a href="https://www.tesla.com/blog/master-plan-part-deux" target="_blank" rel="noopener noreferrer">原文链接</a></h3>
-      <div class="mpq">
-        <p class="en">“Create stunning solar roofs with seamlessly integrated battery storage. Expand the electric vehicle product line to address all major segments. Develop a self-learning capability through massive fleet learning. Enable your car to make money for you when you aren't using it.”</p>
-        <p class="cn">译：打造与储能无缝集成的惊艳太阳能屋顶；扩展纯电产品线，覆盖所有主要细分市场；依托海量车队学习，发展自学习能力；让你的车在你不用的时候为你赚钱。</p>
+      <h3>第二篇章 · Master Plan, Part Deux（2016-07-20）</h3>
+      <div class="mp-lang">中文全文 · 参考译文（口径以英文原文为准）</div>
+      <div class="mp-full">
+        <p>十年前我写下的第一份宏图计划，如今已进入收尾阶段。它并不复杂，基本内容是：</p>
+        <p>1. 造一辆小产量的车，价格必然昂贵<br>2. 用赚到的钱开发一辆中产量、价格更低的车<br>3. 再用那笔钱造一辆价格亲民、高产量的车<br>以及……4. 提供太阳能电力。不开玩笑，这条真的已经在我们官网上挂了整整十年。</p>
+        <p>之所以必须从第一步起步，是因为以我从 PayPal 赚到的钱，只够做第一步。我认为成功的概率实在太低，一开始不想拿任何人的钱冒险，只能用自己的。成功的汽车创业公司屈指可数。截至 2016 年，没有破产过的美国汽车公司总共只有两家：福特和特斯拉。创办一家汽车公司是愚蠢的，创办一家电动车公司则是愚蠢的平方。</p>
+        <p>另外，小产量意味着工厂更小、更简单，尽管大部分工序要靠手工完成。没有规模经济，无论造经济轿车还是跑车，价格都会很贵。至少有些人愿意为跑车付高价，但没有人会花 10 万美元买一辆电动版本田思域——无论它看起来多酷。</p>
+        <p>我写第一份宏图计划的部分原因，是替特斯拉预先挡掉那些迟早会来的攻击——指责我们只为富人造车，暗示我们觉得跑车公司还不够多，或者别的什么奇怪理由。遗憾的是，这篇博客完全没能阻止后来无数篇基于同样理由的攻击文章，所以这个目标算是彻底失败了。不过，写它的主要原因是解释我们的行动如何嵌入一幅更大的图景，让它们看起来不那么随机。</p>
+        <p>这一切的意义从过去到现在都是同一个：加速可持续能源的到来，让我们得以遥想未来，而生活依然美好。这就是「可持续」的含义。它不是什么愚蠢的嬉皮士玩意儿——它关乎每一个人。按照定义，我们必须在某个时点建成可持续能源经济，否则化石燃料烧完的那一天，文明将会崩塌。既然无论如何都必须摆脱化石燃料，而且几乎所有科学家都认同，大幅推高大气与海洋的碳含量是疯狂之举，那么越快实现可持续，越好。</p>
+        <p>为了把那一天再拉近一些，我们计划这样做：</p>
+        <h4>整合能源生产与储存</h4>
+        <p>打造一件平滑集成、美观的「太阳能屋顶+电池」产品，让它真正好用，让个人成为自己的电力公司，然后把它推广到全世界。一次下单、一次安装、一个服务接口、一个手机 App。如果特斯拉和 SolarCity 仍是两家不同的公司，这件事我们做不好——这正是我们必须合并、打破两家公司固有壁垒的原因。尽管同源、追求同一个可持续能源总目标，它们今天仍是两家公司，这在很大程度上是历史的偶然。如今特斯拉已准备好扩大 Powerwall 的规模，SolarCity 也已准备好提供高度差异化的太阳能——把它们合在一起的时机到了。</p>
+        <h4>扩展到覆盖主要陆地交通形式</h4>
+        <p>今天，特斯拉只覆盖了豪华轿车和 SUV 这两个相对小的细分市场。随着 Model 3、未来的紧凑型 SUV 和一种新型皮卡，我们计划覆盖大部分消费市场。比 Model 3 更便宜的车恐怕没有必要，原因见下文计划的第三部分。真正能加速可持续未来的，是尽可能快地扩大产量。这就是为什么特斯拉的工程重心已转向设计「制造机器的机器」——把工厂本身变成产品。基于汽车生产的物理第一性原理分析，在大约 2 年一次的迭代周期下，到 version 3 有望实现 5 到 10 倍的改进。第一代 Model 3 工厂机器应视为 version 0.5，version 1.0 大约在 2018 年出现。</p>
+        <p>除了消费车辆，还需要另外两类电动车：重型卡车和高载客密度的城市交通工具。两者都在特斯拉的研发早期阶段，预计明年发布。我们相信 Tesla Semi 将大幅降低货物运输成本，同时提高安全性，并且开起来真的很有趣。随着自动驾驶的到来，缩小巴士体积、把巴士司机的角色转变为车队管理者可能是合理的。取消中央过道、在目前上下车门的位置布置座椅以提高乘客面积密度，并让加减速与其他车辆匹配，从而避免传统重型巴士对车流的惯性阻碍，交通拥堵将因此改善。它还能把乘客一直送到目的地。现有公交站牌上的固定召唤按钮，可以服务没有手机的人。设计会兼容轮椅、婴儿车和自行车。</p>
+        <h4>自动驾驶</h4>
+        <p>随着技术成熟，所有特斯拉车辆都将具备实现完全自动驾驶所需的硬件，并具备失效可运行（fail-operational）能力——车内任一系统损坏，车辆仍能安全地自动驾驶。需要强调的是，软件的完善与验证将远比安装摄像头、雷达、声呐和计算硬件耗时。即使软件高度完善、远好于人类司机的平均水平，在各司法辖区获监管机构批准真正自动驾驶之前，仍会有相当长的时间差——各地差异很大。我们预计全球范围的监管批准将需要约 60 亿英里（100 亿公里）的累计里程。当前车队的学习速度是每天略超 300 万英里（500 万公里）。</p>
+        <p>这里我想补充说明，为什么特斯拉现在就部署部分自动驾驶，而不是等到未来的某个时点。最重要的原因是：正确使用时，它已经明显比人类独自驾驶更安全，因为担心负面报道或出于商业责任的算计而推迟发布，在道德上是应受谴责的。根据最近发布的 2015 年 NHTSA 报告，汽车死亡率上升了 8%，达到每 8900 万英里一例死亡。Autopilot 的行驶里程很快会超过这个数字的两倍，而且系统每天都在变好。有些人呼吁禁用特斯拉的 Autopilot——这与禁用飞机上的自动驾驶仪一样没有道理，我们的系统正是因此得名。</p>
+        <p>同样重要的是解释为什么我们称 Autopilot 为「beta」。这不是通常意义上的 beta 软件。每个版本在送达任何客户之前，都经过广泛的内部验证。叫它 beta 是为了减少自满，并表明它会持续改进（Autopilot 默认始终关闭）。当 Autopilot 达到大约比美国车辆平均水平安全 10 倍的时点，beta 标签就会被摘掉。</p>
+        <h4>共享</h4>
+        <p>当真正的自动驾驶获得监管批准，你将可以从几乎任何地点召唤你的特斯拉。接上你之后，你可以在前往目的地的路上睡觉、阅读或做任何其他事情。你也可以在特斯拉手机 App 上点一下按钮，把自己的车加入特斯拉共享车队，让它在你的工作或度假时间为你赚钱——足以大幅抵消、有时甚至可能超过每月的贷款或租赁成本。这将把真实拥有成本降到几乎人人都买得起一辆特斯拉的程度。由于大多数汽车每天只有 5%–10% 的时间被车主使用，真正的自动驾驶汽车的基础经济效用可能是普通汽车的好几倍。在需求超过客户自有车辆供给的城市，特斯拉会运营自有车队，确保无论你在哪里，都能从我们这里叫到车。</p>
+        <p><b>所以，简单说，宏图计划第二篇章就是：</b></p>
+        <p>– 打造与储能无缝集成的惊艳太阳能屋顶<br>– 扩展纯电产品线，覆盖所有主要细分市场<br>– 通过海量车队学习，开发比手动驾驶安全 10 倍的自动驾驶能力<br>– 让你的车在你不用的时候为你赚钱</p>
       </div>
-      <div class="mpq">
-        <p class="en">“When true self-driving is approved by regulators, it will mean that you will be able to summon your Tesla from pretty much anywhere… you will also be able to add your car to the Tesla shared fleet simply by tapping a button on the Tesla phone app.”</p>
-        <p class="cn">译：当真正的自动驾驶获监管机构批准，你将可以从几乎任何地点召唤你的特斯拉……也可以在特斯拉手机 App 上点一下按钮，把自己的车加入特斯拉共享车队。</p>
-      </div>
+      <details class="mp-en">
+        <summary>English Original · 英文原文（第二篇章）</summary>
+        <div class="mp-full en">
+          <p>The first master plan that I wrote 10 years ago is now in the final stages of completion. It wasn't all that complicated and basically consisted of: 1. Create a low volume car, which would necessarily be expensive 2. Use that money to develop a medium volume car at a lower price 3. Use that money to create an affordable, high volume car And... 4. Provide solar power. No kidding, this has literally been on our website for 10 years.</p>
+          <p>The reason we had to start off with step 1 was that it was all I could afford to do with what I made from PayPal. I thought our chances of success were so low that I didn't want to risk anyone's funds in the beginning but my own. The list of successful car company startups is short. As of 2016, the number of American car companies that haven't gone bankrupt is a grand total of two: Ford and Tesla. Starting a car company is idiotic and an electric car company is idiocy squared.</p>
+          <p>Also, a low volume car means a much smaller, simpler factory, albeit with most things done by hand. Without economies of scale, anything we built would be expensive, whether it was an economy sedan or a sports car. While at least some people would be prepared to pay a high price for a sports car, no one was going to pay $100k for an electric Honda Civic, no matter how cool it looked.</p>
+          <p>Part of the reason I wrote the first master plan was to defend against the inevitable attacks Tesla would face accusing us of just caring about making cars for rich people, implying that we felt there was a shortage of sports car companies or some other bizarre rationale. Unfortunately, the blog didn't stop countless attack articles on exactly these grounds, so it pretty much completely failed that objective. However, the main reason was to explain how our actions fit into a larger picture, so that they would seem less random.</p>
+          <p>The point of all this was, and remains, accelerating the advent of sustainable energy, so that we can imagine far into the future and life is still good. That's what "sustainable" means. It's not some silly, hippy thing -- it matters for everyone. By definition, we must at some point achieve a sustainable energy economy or we will run out of fossil fuels to burn and civilization will collapse. Given that we must get off fossil fuels anyway and that virtually all scientists agree that dramatically increasing atmospheric and oceanic carbon levels is insane, the faster we achieve sustainability, the better.</p>
+          <p>Here is what we plan to do to make that day come sooner:</p>
+          <h4>Integrate Energy Generation and Storage</h4>
+          <p>Create a smoothly integrated and beautiful solar-roof-with-battery product that just works, empowering the individual as their own utility, and then scale that throughout the world. One ordering experience, one installation, one service contact, one phone app. We can't do this well if Tesla and SolarCity are different companies, which is why we need to combine and break down the barriers inherent to being separate companies. That they are separate at all, despite similar origins and pursuit of the same overarching goal of sustainable energy, is largely an accident of history. Now that Tesla is ready to scale Powerwall and SolarCity is ready to provide highly differentiated solar, the time has come to bring them together.</p>
+          <h4>Expand to Cover the Major Forms of Terrestrial Transport</h4>
+          <p>Today, Tesla addresses two relatively small segments of premium sedans and SUVs. With the Model 3, a future compact SUV and a new kind of pickup truck, we plan to address most of the consumer market. A lower cost vehicle than the Model 3 is unlikely to be necessary, because of the third part of the plan described below. What really matters to accelerate a sustainable future is being able to scale up production volume as quickly as possible. That is why Tesla engineering has transitioned to focus heavily on designing the machine that makes the machine -- turning the factory itself into a product. A first principles physics analysis of automotive production suggests that somewhere between a 5 to 10 fold improvement is achievable by version 3 on a roughly 2 year iteration cycle. The first Model 3 factory machine should be thought of as version 0.5, with version 1.0 probably in 2018.</p>
+          <p>In addition to consumer vehicles, there are two other types of electric vehicle needed: heavy-duty trucks and high passenger-density urban transport. Both are in the early stages of development at Tesla and should be ready for unveiling next year. We believe the Tesla Semi will deliver a substantial reduction in the cost of cargo transport, while increasing safety and making it really fun to operate. With the advent of autonomy, it will probably make sense to shrink the size of buses and transition the role of bus driver to that of fleet manager. Traffic congestion would improve due to increased passenger areal density by eliminating the center aisle and putting seats where there are currently entryways, and matching acceleration and braking to other vehicles, thus avoiding the inertial impedance to smooth traffic flow of traditional heavy buses. It would also take people all the way to their destination. Fixed summon buttons at existing bus stops would serve those who don't have a phone. Design accommodates wheelchairs, strollers and bikes.</p>
+          <h4>Autonomy</h4>
+          <p>As the technology matures, all Tesla vehicles will have the hardware necessary to be fully self-driving with fail-operational capability, meaning that any given system in the car could break and your car will still drive itself safely. It is important to emphasize that refinement and validation of the software will take much longer than putting in place the cameras, radar, sonar and computing hardware. Even once the software is highly refined and far better than the average human driver, there will still be a significant time gap, varying widely by jurisdiction, before true self-driving is approved by regulators. We expect that worldwide regulatory approval will require something on the order of 6 billion miles (10 billion km). Current fleet learning is happening at just over 3 million miles (5 million km) per day.</p>
+          <p>I should add a note here to explain why Tesla is deploying partial autonomy now, rather than waiting until some point in the future. The most important reason is that, when used correctly, it is already significantly safer than a person driving by themselves and it would therefore be morally reprehensible to delay release simply for fear of bad press or some mercantile calculation of legal liability. According to the recently released 2015 NHTSA report, automotive fatalities increased by 8% to one death every 89 million miles. Autopilot miles will soon exceed twice that number and the system gets better every day. It would no more make sense to disable Tesla's Autopilot, as some have called for, than it would to disable autopilot in aircraft, after which our system is named.</p>
+          <p>It is also important to explain why we refer to Autopilot as "beta". This is not beta software in any normal sense of the word. Every release goes through extensive internal validation before it reaches any customers. It is called beta in order to decrease complacency and indicate that it will continue to improve (Autopilot is always off by default). Once we get to the point where Autopilot is approximately 10 times safer than the US vehicle average, the beta label will be removed.</p>
+          <h4>Sharing</h4>
+          <p>When true self-driving is approved by regulators, it will mean that you will be able to summon your Tesla from pretty much anywhere. Once it picks you up, you will be able to sleep, read or do anything else enroute to your destination. You will also be able to add your car to the Tesla shared fleet just by tapping a button on the Tesla phone app and have it generate income for you while you're at work or on vacation, significantly offsetting and at times potentially exceeding the monthly loan or lease cost. This dramatically lowers the true cost of ownership to the point where almost anyone could own a Tesla. Since most cars are only in use by their owner for 5% to 10% of the day, the fundamental economic utility of a true self-driving car is likely to be several times that of a car which is not. In cities where demand exceeds the supply of customer-owned cars, Tesla will operate its own fleet, ensuring you can always hail a ride from us no matter where you are.</p>
+          <p><b>So, in short, Master Plan, Part Deux is:</b></p>
+          <p>- Create stunning solar roofs with seamlessly integrated battery storage<br>- Expand the electric vehicle product line to address all major segments<br>- Develop a self-driving capability that is 10X safer than manual via massive fleet learning<br>- Enable your car to make money for you when you aren't using it</p>
+        </div>
+      </details>
 
       <h3>第三篇章 · Master Plan Part 3 — Sustainable Energy for All（2023-03-01 投资者日）</h3>
-      <p>三部曲中唯一以白皮书形式发布、且有官方中文译本的一篇，主题从「车」扩展到「地球能源经济」：<b>2050 年前实现全球能源 100% 可持续</b>。核心路径五步——用可再生能源改造现有电网（减 21% 化石燃料）、全面转向电动车（减 21%）、家庭/商用/工业推广热泵（减 22%）、工业高温储热与绿氢（减 17%）、飞机与船舶改用可持续能源（减 5%）。</p>
-      <p>量化口径（官方中文版原文口径）：<b>240 TWh 储能、30 TW 可再生发电、10 万亿美元制造投资</b>——约相当于 2022 年全球 GDP 的 10%，所需能源投入不到化石燃料经济的一半、占地面小于 0.2%。本页「革命回目·销售/因果链」与「战略转向」章节中的储能转向，正是第三篇章在产品端的兑现。</p>
+      <div class="mp-lang">中文全文 · 转录自特斯拉官方中文版白皮书（图与表格从略，以 ▲ 标注原文图表位置）</div>
+      <div class="mp-full">
+        <h4>执行摘要</h4>
+        <p>2023 年 3 月 1 日，特斯拉提出了 Master Plan 的第三部分——通过电气化、可持续能源的生产和储存，达到全球可持续能源经济的建议路径。本文概述了该建议背后的假设、来源和计算方法。欢迎大家提供意见和交流。</p>
+        <p>这个理论主要分为三个部分：</p>
+        <p><b>01 电力需求</b>——预估在没有化石燃料的情况下的全球能源需求。<br><b>02 电力供应</b>——构建一个成本最低的发电和存储资源组合，以满足以小时为单位的电力需求。<br><b>03 材料可行性和投资</b>——确定电动经济所需材料的可行性以及实现它所必需的制造业投资。</p>
+        <p>本文发现，可持续能源经济在技术上是可行的，并且需要比今天不可持续的能源经济更少的投资和材料提取。虽然许多先前的研究得出了类似的结论，但本研究旨在推动与跨越全球所有能源部门转型所需的材料密度、制造能力和制造投资相关的思考。</p>
+        <p>▲ 预计本计划所需的总投入</p>
+        <h4>当前的能源经济是十分浪费的</h4>
+        <p>根据国际能源署（IEA）2019 年世界能源平衡表，全球主要能源供应为 165 PWh/年，化石燃料总供应量为 134 PWh/年。在到达最终消费者之前，有 37%（61 PWh）被消耗掉了。这包括化石燃料行业在开采/精制过程中自我消耗以及电力发电过程中的转换损失。另外 27%（44 PWh）由于内燃机车辆和天然气加热器等低效末端使用而损失。总体而言，只有 36%（59 PWh）的主要能源供应产生对经济有用的工作或热量。来自劳伦斯利弗莫尔国家实验室（Lawrence Livermore National Lab）的分析显示，在全球和美国的能源供应方面存在类似水平的低效率问题。</p>
+        <h4>消除化石燃料计划</h4>
+        <p>在一个以可持续发电为基础的电气化经济中，大多数与采矿、提炼和燃烧能源以产生电力相关的上游损失都被消除了，非电气终端使用所带来的下游损失也随之消失。一些工业过程需要更多的能量投入（例如生产绿色氢），一些采掘和提纯活动需要增加（涉及到用于制造电池、太阳能板、风力涡轮机等金属）。</p>
+        <p>以下 6 个步骤展示了完全实现经济电气化并消除化石燃料使用所需采取的行动。这 6 个步骤详细说明了可持续能源经济中对电力需求的假设，并导致建模出来的电力需求曲线。</p>
+        <p>该模型是利用 2019–2022 年美国能源信息管理局（EIA）提供的高保真数据对美国能源经济进行分析，并根据 IEA 能源平衡表中 2019 年美国与世界之间关于能耗比例系数进行 6 倍缩放，从而估算出全球经济所需采取行动。这是一个重大的简化，可能是未来的分析中需要重点改进的领域，因为全球能源需求与美国的构成不同，并且预计随着时间的推移而增加。由于目前可以获得这些可用的数据，因此该分析是针对美国进行的。</p>
+        <p>该计划将陆上/海上风电、太阳能、现有核电和水力视为可持续发电来源，并认为现有生物质也是可持续的，尽管它可能会逐渐被淘汰。此外，该计划未考虑吸收过去一个世纪化石燃料燃烧所排放出来的二氧化碳之类物质，除了合成燃料生成所需直接空气捕集之外；任何未来实施这种技术都可能会增加全球能源需求。</p>
+        <h4>01 用可再生能源重新装备现有电网</h4>
+        <p>美国现有的每小时用电需求被建模为来自 EIA 的不灵活基线需求。对于四个美国子区域（德克萨斯州、太平洋地区、中西部和东部），进行建模以考虑区域变化、可再生资源供应情况、天气和电网传输限制。这种现有的电力需求是必须由可持续发电和储存支持的基线负载。</p>
+        <p>全球每年向电力行业提供 65 PWh 的一次性能源，其中包括每年 46 PWh 的化石燃料；然而只有每年 26 PWh 的电力产生，因为将化石燃料转换成电力时存在低效率问题。<b>如果改用可再生能源驱动该网络，则只需要每年 26 PWh 可持续发电量即可满足要求</b>。</p>
+        <h4>02 转向电动汽车</h4>
+        <p>由于更高的动力总成效率、再生制动能力和优化的平台设计，电动汽车比内燃机汽车约高出 4 倍。如表 1 所示，在乘用车、轻型卡车和 8 级半挂车中，这个比例是正确的。</p>
+        <p>▲ 表 1：电动车与内燃机汽车的效率对比</p>
+        <p>作为一个具体的例子，特斯拉的 Model 3 能耗为 131 MPGe，而丰田卡罗拉为 34 MPG，相差 3.9 倍；考虑到上游损失，如与提取和提炼燃料有关的能源消耗，该比率会增加（见图 4）。</p>
+        <p>▲ 图 4：特斯拉 Model 3 与丰田卡罗拉的对比</p>
+        <p>为了确定电气化交通部门的用电需求，每个子区域历史上每月使用的美国交通石油（不包括航空和海洋运输）将通过上述电动汽车效率系数（4 倍）进行缩放。特斯拉车队按小时分割为不可调节和可调节两部分，并假定其为 100% 电气化交通部门中的电动车充电负载曲线。超级充电、商业车辆充电以及电量低于 50% SOC 的车辆被视为不可调节需求。家庭和工作场所 AC 充电是可调节需求，并采用 72 小时能源保护约束模型来建模，这反映了大多数驾驶员在可再生资源丰富时有灵活性进行充电。平均而言，特斯拉驾驶员从 60% SOC 到 90% SOC 每 1.7 天充一次，因此相对于典型的日常里程而言，电动汽车具有足够的续航里程来优化其在可再生能源供应情况下进行充电，前提是家庭和工作场所都有充电基础设施。</p>
+        <p><b>全球交通领域的电气化消除了每年 28 PWh 的化石燃料使用量，并应用 4 倍电动汽车效率系数创造出约每年 7 PWh 的额外电力需求。</b></p>
+        <h4>03 在住宅、商业和工业中转向热泵</h4>
+        <p>热泵通过压缩/膨胀中间制冷剂将热量从源移动到汇。通过适当选择制冷剂，热泵技术可应用于住宅和商业建筑的空间供暖、水加热和洗衣机，以及许多工业过程。</p>
+        <p>▲ 图 5：热泵如何工作</p>
+        <p>空气源热泵是最适合在现有住宅中改装燃气炉的技术，根据加热季节性能系数（HSPF）为 9.5 Btu/Wh 的典型效率评级，每单位消耗的能量可以提供 2.8 个单位的热量。燃气炉通过燃烧天然气来产生热量，其年度利用率（AFUE）约为 90%。因此，与天然气锅炉相比，空气源热泵使用的能源更少（2.8 / 0.9 ≈ 3 倍优势）。</p>
+        <p>▲ 图 6：热泵相较于燃气灶进行空间加热的效率提升</p>
+        <p><b>住宅和商业领域</b>——EIA 提供了每个子区域住宅和商业部门历史月度美国天然气使用情况。如果所有燃气设备电气化，3 倍热泵效率系数将降低能源需求。基准电力需求的小时负载因数被应用于估计从热泵中产生的小时电力需求变化，有效地将加热需求归因于家庭正在积极加热或冷却的时间段。<b>在夏季，住宅/商业需求在午后高峰时达到顶峰，此时冷却负荷最大；在冬季，需求遵循众所周知的「鸭子曲线」，在早上和晚上达到高峰。</b></p>
+        <p>通过采用带有热泵的住宅和商业设备电气化，全球每年可节省 18 PWh 的化石燃料，并创造 6 PWh 额外的电力需求。</p>
+        <p>▲ 图 7：住宅与商业供暖和制冷负荷率在一天之内的变化</p>
+        <p><b>工业制造</b>——工业过程可受益于热泵的效率提升，最高温度可达约 200 摄氏度，例如食品、纸张、纺织和木材行业。然而，随着温差的增加，热泵的效率会降低。热泵集成是微妙的，确切的效率在很大程度上取决于系统所吸收热源的温度，因此使用了可实现 COP 范围的简化假设：</p>
+        <p>▲ 表 2：预估的热泵效率的提高，按温度来划分</p>
+        <p>根据 IEA 提供的工业热力的温度构成和表 2 中假设的热泵效率，建模的加权工业热泵效率系数为 2.2。EIA 提供了每个子区域工业部门的历史月度化石燃料用量。所有工业化石燃料的使用，不包括产品中的嵌入式化石燃料（橡胶、润滑油等），都被假定为用于工艺加热。根据国际能源署，45% 的工艺热量低于 200℃，当用热泵进行电气化时，需要 2.2 倍的输入能源。增加的工业热泵电力需求被建模为一个不灵活的、平坦的小时需求。</p>
+        <p>在全球范围内，用热泵对低于 200℃ 的工业加工热进行电气化，每年可减少 12 PWh 的化石燃料，并创造 5 PWh 的额外电力需求。</p>
+        <h4>04 高温输热和氢气的电气化</h4>
+        <p><b>高温工业过程的电气化</b>——需要高温（>200℃）的工业流程，占化石燃料使用量的其余 55%，需要特别考虑。这包括钢铁、化工、化肥和水泥生产等。</p>
+        <p>这些高温工业过程可以直接由电阻加热、电弧炉提供服务，或通过热存储进行缓冲，以便在可再生能源过剩时利用低成本的可再生能源。现场蓄热可能是有价值的，可以低成本地加速工业电气化（例如，直接使用蓄热介质和辐射加热元件）。</p>
+        <p>▲ 图 8：热存储概述　▲ 图 9A：蓄热——通过传热流体向工业过程输送热量　▲ 图 9B：蓄热——通过直接辐射加热向工业过程输送热量</p>
+        <p>电阻加热和电弧炉的效率与高炉加热相似，因此将需要类似的可再生一次能源输入量。这些高温工艺被模拟为一种不灵活的、平坦的需求。储热被模拟为工业部门高温工艺热的能源缓冲器，往返热效率为 95%。在太阳能装机容量高的地区，热存储将倾向于在中午充电，在夜间放电，以满足连续 24 小时的工业热需求。</p>
+        <p>全球工业加工热 >200℃ 的电气化每年可消除 9 PWh 的化石燃料，并创造 9 PWh 的额外电力需求（假设热输送效率相等）。</p>
+        <p>▲ 图 10：蓄热介质</p>
+        <p><b>可持续地生产用于钢铁和化肥的氢气</b>——今天，氢气是由煤、石油和天然气生产的，并被用于提炼化石燃料（特别是柴油）和各种工业应用（包括钢铁和化肥生产）。</p>
+        <p>绿色氢气可以通过电解水（能源强度高，不消耗/生产含碳产品）或通过甲烷热解（能源强度较低，产生固体碳黑副产品，可转化为有用的碳基产品）来生产。为了保守地估计绿色氢气的电力需求，假设：未来的化石燃料炼制将不需要氢气；钢铁生产将转为直接还原铁工艺，需要氢气作为投入（氢气需求基于 Fe3O4 的还原反应：Fe3O4+H2=3FeO+H2O、FeO+H2=Fe+H2O）；全球所有的氢气生产都来自于电解。</p>
+        <p>这些对工业需求的简化假设，导致全球对绿色氢气的需求量为 1.5 亿吨/年，而从电解中获取这一需求估计每年需要约 7.2 PWh 的可持续发电量。氢气生产的电力需求被模拟为具有年度生产限制的灵活负荷，氢气储存潜力被模拟为具有最大资源限制的地下储气设施（就像今天储存的天然气）。今天用于储存天然气的地下储气设施可以被改造为储氢；模拟的美国储氢需要约 30% 的美国现有地下储气设施。请注意，一些储存设施（如盐穴）在地理上分布不均匀，这可能会带来挑战，而且可能有更好的替代储存方案。</p>
+        <p><b>全球可持续的绿色氢气每年可消除 6 PWh 的化石燃料能源使用</b>，以及 2 PWh 的非能源使用。化石燃料被替换成 7 PWh 的额外电力需求。</p>
+        <h4>05 可持续的飞机和船舶燃料</h4>
+        <p>通过优化设计速度和航线，使较小的电池在长航线上更频繁地充电，大陆和洲际远洋运输都可以实现电气化。根据国际能源署的数据，全球远洋运输每年消耗 3.2 PWh。通过应用 1.5 倍的电气化效率优势，一个完全电气化的全球船队每年将消耗 2.1 PWh 的电力。</p>
+        <p>在今天的电池能量密度下，通过优化飞机设计和飞行轨迹，短距离飞行也可以实现电气化。较长距离的飞行，估计占航空旅行能源消耗的 80%（全球每年消耗 850 亿加仑的喷气燃料），可以通过利用费托合成工艺从多余的可再生电力中获得合成燃料，该工艺使用一氧化碳（CO）和氢气（H2）的混合物来合成各种液体碳氢化合物，并且已经被证明是合成喷气燃料的可行途径。这需要额外的每年 5 PWh 的电力，其中包括：电解产生的氢气、通过直接空气捕集捕获的二氧化碳、通过电解二氧化碳产生的一氧化碳。</p>
+        <p>合成燃料的碳和氢也可以从生物质中获取。更有效和更具成本效益的合成燃料生产方法可能会及时出现，更高能量密度的电池将使航程最远的飞机实现电气化，从而减少对合成燃料的需求。</p>
+        <p>合成燃料生产的电力需求被模拟为具有年度能源约束的灵活需求。合成燃料的储存可以采用传统的燃料储存技术，假设体积比为 1:1。远洋运输的电力需求被模拟为每小时的恒定需求。</p>
+        <p><b>全球可持续的合成燃料和船舶、飞机用电，每年可消除 7 PWh 的化石燃料</b>，并创造 7 PWh 的全球额外电力需求。</p>
+        <h4>06 制造可持续能源经济</h4>
+        <p>建设可持续能源经济所需的发电和储存组合——太阳能电池板、风力涡轮机和电池，需要额外的电力。这种电力需求被模拟成一个增量：在工业部门，这种用电需求被建模为工业部门每小时递增、不可调节、平坦的需求。更多详细信息请参见附录：构建可持续能源经济——能量密度。</p>
+        <h4>完全可持续的能源经济模型</h4>
+        <p>这 6 个步骤建立了美国的电力需求，通过可持续的发电和储存来满足。为此，利用每小时成本最优的综合容量扩展和调度模型建立了发电和存储组合。该模型在美国的四个子区域之间划分，在区域之间建立传输限制模型，并在四个天气年（2019–2022 年）运行，以反映一系列的天气状况。区域间的传输限制是根据北美电力可靠性委员会（NERC）区域实体（SERC、WECC、ERCOT）发布的主要输电路径上当前线路容量评级估计跨区域传输限制。图 11 显示了全美实现完全电气化经济的能源需求。</p>
+        <p>▲ 地图 1：模拟的美国各区域的相互关联性</p>
+        <p>每个地区的风能和太阳能资源都以其各自的小时容量系数（即每兆瓦装机容量每小时产生多少电力）、其互联成本和模型可建立的最大容量为模型。每个地区的风能和太阳能小时容量系数是利用每个地区的 EIA 历史风能/太阳能发电量来估计的，从而捕捉到由于地区天气模式造成的资源潜力差异。根据最近的普林斯顿美国净零排放研究，容量系数被缩放以代表前瞻性趋势。表 3 显示了美国各地区的平均容量系数和需求。</p>
+        <p>▲ 表 3：风电和太阳能历史平均容量系数，以及各地区完全电气化的需求</p>
+        <p>该模型基于特定资源的成本和性能属性，以及最小化能源平准化成本的总体目标，建立了发电和存储。该模型假设提升区域间传输容量。为了提供可靠的全年电力，部署过剩的太阳能和风能容量在经济上是最理想的，这导致了缩减（curtailment）的发生。当：1. 太阳能和/或风能发电量高于一个地区的电力需求时；2. 存储已满；3. 没有可用的传输能力将过剩的发电量传输到其他地区，就会发生削减。</p>
+        <p>在建设过剩的可再生能源发电能力、建设电网存储或扩大传输能力之间，存在着经济上的权衡。随着电网储能技术的成熟，这种权衡可能会发生变化，但根据建模的假设，最佳的发电和储能组合导致 32% 的缩减。就背景而言，可再生能源高渗透率的市场已经存在缩减现象：2020 年，苏格兰 19% 的风力发电被削减；2022 年，加利福尼亚（CAISO）6% 的太阳能发电由于操作限制而被削减，例如热发电机无法降至最低运行水平，或输电系统局部拥堵。</p>
+        <p>可持续能源经济将为消费者提供大量廉价能源，这将影响能源的使用方式和时间。在样本图中，显示了秋季样本中每小时调度情况，展示了每种发电和储存资源在平衡供需方面的作用，以及经济性缩减集中在白天太阳充足时段。在图 14 中，氢气储存通常在春季和秋季被填满，此时由于供暖和制冷季节结束，电力需求较低，太阳能和风能发电相对较多。同样，随着夏季和冬季过剩发电量的减少，氢气库也会减少，提供跨季节的氢气储存。</p>
+        <h4>储能技术评估</h4>
+        <p>对于固定应用，我们考虑了表 4 中的储能技术，这些技术目前已经大规模部署。锂离子指磷酸铁锂/石墨锂离子电池。考虑到商品价格的波动性（尤其是锂），列出了锂离子未来保守的安装成本范围。虽然还有其他新兴技术，如金属空气（Fe ↔ Fe2O3 氧化还原）和钠离子电池，但这些都没有进行商业化部署，因此不予考虑。</p>
+        <p>▲ 表 4：储能技术评估</p>
+        <h4>发电技术评估</h4>
+        <p>下表详细列出了可持续能源经济中考虑的所有发电技术。安装成本取自 NREL 和普林斯顿美国净零研究的 2030–2040 年研究。</p>
+        <p>▲ 表 5：发电技术评估</p>
+        <h4>模型结果</h4>
+        <p><b>仅美国的模型结果——满足新的电气化需求</b>——对于美国来说，为满足每小时的电力需求，最佳的发电和储能组合在所模拟的年份如下表所示。</p>
+        <p>▲ 表 6：仅针对美国的模型结果</p>
+        <p>此外，根据在住宅和商业建筑的屋顶太阳能旁边部署分布式固定存储的增量，增加了 1.2 TWh 的分布式固定电池。这包括在 1500 万个单户家庭的屋顶太阳能的存储部署、与 43 GW 商业屋顶太阳能配对的工业存储，以及替代至少 200 GW 现有备用发电机容量的存储。由于分布式存储部署受到未完全反映在最小成本模型框架中的因素驱动（包括终端用户弹性和自给自足性），因此分布式存储部署是模型输出之外的外生变量。</p>
+        <h4>世界模型结果——满足新的电气化需求</h4>
+        <p>将 6 个步骤应用于世界能源流，每年可剩下 125 PWh 的化石燃料能源需求，并以 66 PWh 的可持续发电量取代之。每年还需要 4 PWh 的新工业来制造所需的电池、太阳能电池板和风力涡轮机。满足电力需求的全球发电和存储组合是通过将美国的资源组合按 6 倍比例计算出来的。如上所述，这是一个重大的简化，可能是未来分析中需要改进的领域，因为全球能源需求的构成与美国不同，而且预计会随着时间的推移而增加。</p>
+        <p>▲ 图 15：可持续能源经济，全球能源流</p>
+        <h4>交通运输所用电池</h4>
+        <p><b>汽车</b>——根据 OICA，全球如今有 14 亿辆汽车，乘用车年产量约为 8500 万辆。根据电池组大小的假设，车队将需要 112 TWh 的电池。自动驾驶技术有可能通过提高车辆利用率来减少全球车队和年产量。标准范围的车辆可以利用较低能量密度的化学制品（LFP），而长续航车辆需要较高能量密度的化学制品（高镍）。下表列出了汽车领域的阴极分配情况。高镍指的是目前正在生产的、在特斯拉、特斯拉的供应商和研究小组开发的低至零钴的镍锰阴极。</p>
+        <p>▲ 表 7：车队的细分情况（紧凑型车 53kWh LFP · 目标 4200 万辆；中型车如 Model 3/Y 75kWh LFP · 2400 万辆；大型车/SUV/皮卡如 Cybertruck 100kWh 高镍 · 900 万辆；长续航重卡如 Semi 800kWh 高镍 · 200 万辆）</p>
+        <p><b>船舶和飞机</b>——以每年 2.1 PWh 的需求计算，如果船舶平均每年充电约 70 次、每次充电到 75% 的容量，那么需要 40 TWh 的电池来实现海洋舰队的电气化。假设 33% 的船队需要高密度的镍和锰基阴极，67% 的船队只需要低能量密度的 LFP 阴极。对于航空业，如果约 15,000 架窄体飞机中的 20% 使用 7 兆瓦时的电池组进行电气化，那么将需要 0.02 TWh 的电池。这些都是保守的估计，需要的电池可能会更少。</p>
+        <p>▲ 表 8：船舶和飞机的细分情况</p>
+        <h4>世界模型结果——电气化和交通电池</h4>
+        <p>表 9 总结了满足全球电力需求的发电和存储组合，以及基于车辆、船舶和飞机假设的运输存储需求。关于如何将发电和储能组合分配给终端用户的解释，可参见附录：发电和储存分配到终端用途。</p>
+        <p>▲ 表 9：满足全球电力需求的发电和存储组合及交通电池</p>
+        <h4>所需投资</h4>
+        <p>此处列出的投资包括制造设施、采矿和精炼作业，以及储氢盐洞的安装。制造设施的规模是根据每个资产的替换率确定的，而上游业务（如采矿）的规模是相应确定的。需要大量产能增长的材料是：用于采矿——镍、锂、石墨和铜；用于精炼——镍、锂、石墨、钴、铜、电池级铁和锰。</p>
+        <p>除了初始支出外，还将 20 年内每年 5% 的维护支出纳入投资估算。基于这些假设，在可持续能源经济中建立制造基础设施将耗费 <b>10 万亿美元</b>，而在 2022 年投资速度下，预计 20 年内化石能源支出为 14 万亿美元。</p>
+        <p>▲ 图 16：投资比较　▲ 表 12：投资汇总</p>
+        <p>下表提供了关于采矿、精炼、汽车厂、电池厂和回收利用假设的更多细节。采矿和炼油的假设是根据公开的行业报告对行业平均水平的内部估计。</p>
+        <h4>所需土地面积</h4>
+        <p>太阳能土地面积要求是根据美国劳伦斯伯克利国家实验室（LBNL）对美国实际项目的经验评估而估算的，该评估发现 2011–2019 年安装的固定太阳能电池板的功率密度中值为 2.8 英亩/MWdc。使用 1.4 的转换率将 MWdc 转换为 MWac，大约可以得到 3.9 英亩/MWac。因此，全球 18.3 TW 的太阳能电池板车队将需要大约 7140 万英亩的土地，<b>或占全球总面积 368 亿英亩的 0.19%</b>。风电的土地面积需求是根据美国国家可再生能源实验室（NREL）的研究估计的，该研究发现每兆瓦的直接土地使用量为 0.75 英亩。因此，全球 12.2 TW 的风力涡轮机群将需要约 920 万英亩的土地，或总土地面积的 0.02%。</p>
+        <h4>所需材料</h4>
+        <p><b>假设</b>——太阳能电池板、风力涡轮机和电路里程所需的总材料是根据第三方的材料强度假设计算的。电池的材料强度是基于内部估计。太阳能电池板和风力涡轮机的材料密度假设来自欧洲委员会报告。太阳能电池采用晶体硅片，而稀土矿物则被从风力涡轮机中排除，因为在开发无稀土技术方面已经取得了进展。</p>
+        <p>根据国际能源署的 2050 年净零路径研究，全球将需要增加或重建约 6000 万英里的电路，以实现一个完全可持续的电气化全球经济。配电能力将主要通过重新铺设现有线路和扩大变电站容量来扩大，以适应峰值和平均终端用户需求的大幅增长。高压输电将主要扩大地理覆盖范围，将大型风能和太阳能发电能力连接到人口密集地区。为了估计材料需求，6000 万英里电路中的 90% 将是对现有低压配电系统的重新布线，10% 将是来自高压输电的新电路英里——这是目前美国高压输电和低压配电的比例。</p>
+        <p>基于上述假设，这 128.15 亿吨（每年 4.44 亿吨）的总重量将是 30 TW 的发电量和 240 TWh 的电池储能，以及 6000 万英里传输里程的需要。</p>
+        <p><b>材料提取</b>——与这些材料相关的物质流量（即移动了多少土地）取决于矿石品位和整个过程的产量。使用从公开的行业报告中汇编的行业平均数的内部估计（见表 19），所需的年质量流量估计为 3.3 千兆吨（Gt）。如果用铝（50% 的矿石品位）代替铜（1% 的矿石品位），质量流量可以减少，这在许多使用案例中是可能的。假设 50% 的锂是从 100% 矿石品位的盐水中提取的，如果不是这样的话，那么与锂相关的质量流量将增加 0.8 Gt。</p>
+        <p>根据《2023 年循环性差距报告》，每年从地球上提取 68 Gt 的材料（不包括生物质），其中化石燃料占 15.5 Gt。在一个可持续的能源经济中，材料提取将减少 10.8 Gt——大部分化石燃料的提取被 3.3 Gt 的可再生材料提取所取代。假设与非能源最终用途（即塑料和其他化学品）相关的化石燃料开采继续进行，根据国际能源署，约占化石燃料供应的 9%。</p>
+        <p><b>材料可用性</b>——表 18 中提取的总材料与 2023 年美国地质调查局的资源量进行了对比评估，以评估可行性。对于银，美国地质调查局没有公布资源估计，所以使用了储量。分析表明，太阳能电池板将需要 2023 年美国地质调查局银储量的 13%，但银可以用铜代替，因为铜更便宜、更丰富。石墨的需求可以用天然和人造石墨来满足——前者是开采和提炼的，后者是从石油焦中提取的。因此，增加了石墨资源基础，以考虑到石油产品的人造石墨生产。如果世界石油资源中只有一小部分被用于人工石墨生产，那么石墨资源将不会成为一个制约因素。正在进行的开发工作旨在评估其他含碳产品作为人造石墨生产的原料，包括二氧化碳和各种形式的生物质。</p>
+        <p>总之，在根据 2023 年美国地质调查局的估计资源量进行评估时，不存在基本的材料限制。此外，资源量和储量历来都在增加——也就是说，当一种矿物有需求时，就会有更多的动力去寻找它，从而发现更多的矿物。相关金属矿石的年度开采、浓缩和精炼必须增长，以满足可再生能源经济的需求，其基本制约因素是人力资本和许可/监管的时间。</p>
+        <p><b>回收利用</b>——为了支持这一计划，需要大量的初级材料需求增长，以促进可持续能源经济的制造；一旦制造设施得到加强，初级材料需求将趋于平稳。在 2040 年，随着电池、太阳能电池板和风力涡轮机达到使用寿命，有价值的材料被回收，回收利用将开始有意义地减少初级材料需求。尽管采矿需求将减少，但炼油能力不会减少。</p>
+        <h4>结论</h4>
+        <p>通过本文的行动，一个完全电气化和可持续的经济是可以实现的：用可再生能源为现有的电网重新供电；改用电动汽车；在住宅、商业和工业领域转用热泵；高温供热和氢气生产电气化；为飞机和船只提供可持续的燃料；制造可持续能源经济。</p>
+        <p><b>模型显示，电气化和可持续的未来在技术上是可行的——与继续今天不可持续的能源经济相比，所需的资金和材料更少。</b></p>
+      </div>
+      <details class="mp-en">
+        <summary>English Original · 英文原文（第三篇章）</summary>
+        <div class="mp-full en">
+          <p class="mp-note">第三篇章的英文原文是随 2023-04-05 白皮书发布的 41 页 PDF（含大量图表），本站未能取得可逐字转录的文本来源，为避免杜撰，此处不附逐字全文——<b>英文正文以官方 PDF 为准</b>：<a href="https://digitalassets.tesla.com/tesla-contents/image/upload/v1686472172/master-plan-prrt-3.pdf" target="_blank" rel="noopener noreferrer">Master Plan Part 3 · official white paper (PDF)</a>。以下为其完整章节结构与关键结论（均为原文事实口径）。</p>
+          <p><b>Executive Summary</b> — The transition to a sustainable energy economy is technically feasible and requires less investment and less material extraction than continuing today's unsustainable energy economy. The analysis proceeds in three parts: power demand (estimating global energy demand without fossil fuels), power supply (building a least-cost generation and storage portfolio that meets hourly demand), and material feasibility &amp; investment.</p>
+          <p><b>The current energy economy is highly wasteful</b> — Of the 165 PWh/yr global primary energy supply (134 PWh fossil), 37% is consumed before reaching the end consumer and another 27% is lost in inefficient end uses; only 36% produces useful work or heat.</p>
+          <p><b>Eliminating fossil fuels — six steps:</b><br>1. Repower the existing grid with renewables (requires ~26 PWh/yr of sustainable generation to replace the current 26 PWh/yr of electricity produced from 46 PWh of fossil fuels)<br>2. Switch to electric vehicles (EVs are ~4x more efficient; eliminates 28 PWh/yr of fossil fuels, adds ~7 PWh/yr of electricity demand)<br>3. Switch to heat pumps in homes, businesses and industry (saves 18 PWh/yr in buildings; industrial heat pumps below 200°C save 12 PWh/yr)<br>4. Electrify high-temperature heat delivery and hydrogen production (eliminates 9 PWh/yr; sustainable green hydrogen eliminates a further 6 PWh/yr)<br>5. Sustainably produced fuels for planes and ships (eliminates 7 PWh/yr of fossil fuels)<br>6. Make the sustainable energy economy (manufacturing the solar panels, wind turbines and batteries requires additional energy)</p>
+          <p><b>Totally sustainable energy economy model</b> — Hourly, cost-optimal capacity expansion and dispatch modeling across four US sub-regions over four weather years (2019–2022); the optimal portfolio implies ~32% curtailment, which is economical.</p>
+          <p><b>Energy storage / power generation technologies evaluated</b> — Iron-air and Na-ion batteries excluded for lack of commercial deployment; installed costs sourced from NREL and the Princeton Net-Zero America study (2030–2040).</p>
+          <p><b>Model results</b> — US model results scaled 6x to the world: the remaining 125 PWh/yr of fossil fuel energy demand is replaced by 66 PWh/yr of sustainable generation, plus 4 PWh/yr of new industry to manufacture the required batteries, solar panels and wind turbines.</p>
+          <p><b>Battery needs for transport</b> — A 1.4 billion-vehicle global fleet requires 112 TWh of batteries (compact 53 kWh LFP · 42M vehicles targeted; mid-size such as Model 3/Y 75 kWh LFP · 24M; large/SUV/pickup such as Cybertruck 100 kWh high-nickel · 9M; long-range heavy truck such as Semi 800 kWh high-nickel · 2M). Shipping electrification requires 40 TWh; aviation (short-haul, ~20% of narrow-bodies) about 0.02 TWh.</p>
+          <p><b>Investment requirements</b> — Building the manufacturing infrastructure for the sustainable energy economy costs ~$10 trillion over 20 years (including 5%/yr maintenance capex), versus ~$14 trillion of expected fossil-fuel spending over the same period at 2022 rates.</p>
+          <p><b>Land area requirements</b> — An 18.3 TW global solar fleet requires ~71.4 million acres, or ~0.19% of global land area (36.8 billion acres); a 12.2 TW wind fleet ~9.2 million acres, or ~0.02%.</p>
+          <p><b>Materials</b> — Total build-out weighs ~12.8 billion tonnes; annual extraction flow of ~3.3 Gt replaces 15.5 Gt/yr of fossil fuel extraction (a 10.8 Gt/yr reduction overall). Assessed against 2023 USGS resource estimates, there are no fundamental material limitations; the binding constraints are human capital and permitting/regulatory timelines. Recycling will begin meaningfully reducing primary demand by 2040 as first-generation assets reach end of life.</p>
+          <p><b>Summary</b> — A fully electrified and sustainable economy is achievable; the model shows it requires less capital and fewer materials than continuing today's unsustainable energy economy.</p>
+        </div>
+      </details>
+      <p class="mp-note">量化口径（官方中文版原文口径）：<b>240 TWh 储能、30 TW 可再生发电、10 万亿美元制造投资</b>——约相当于 2022 年全球 GDP 的 10%，所需能源投入不到化石燃料经济的一半、占地面小于 0.2%，2050 年前实现全球能源 100% 可持续。本页「革命回目·销售/因果链」与「战略转向」章节中的储能转向，正是第三篇章在产品端的兑现。</p>
     </div>
   </details>
 
