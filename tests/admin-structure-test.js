@@ -23,14 +23,13 @@ const geely=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/geely-architec
 ok(geely.sections.some(s=>s.no==='01a')&&geely.sections.some(s=>s.no==='口径'),'吉利子编号与口径标签列为合法写法');
 const mrp=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/scm/transform/mps-mrp/');
 ok(mrp.sections.some(s=>s.no==='07.4'),'SCM 调研节从标题提取出 07.4 编号');
-ok(doc.stats.errors===0,'结构错误为零（历史 28 条已清零）');
-ok(doc.issues.some(i=>i.type==='legacy_no')&&doc.issues.every(i=>i.level!=='error'),'旧版页面缺号以提示级聚合呈现');
+ok(doc.stats.errors===0&&doc.stats.issues===0,'结构异常全清零（历史 28 条 + 旧版缺号提示均已修复）');
 
 console.log('== 旧版写法章节识别 ==');
 const gear=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/gear-design/');
 ok(gear.sections.length===6&&gear.sections[0].no==='01'&&gear.sections[0].title.includes('渐开线'),'tab 页章节按标签名识别（齿轮 6 节）');
 const econ=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/starship/economics/');
-ok(econ.sections.length===7&&econ.sections[6].no==='07'&&econ.sections[0].title.includes('入轨成本'),'星舰经济性 6 个裸节 + 口径节');
+ok(econ.sections.length===7&&econ.sections.map(s=>s.no).join(',')==='01,02,03,04,05,06,07','星舰经济性 h3 已原生编号 01–07');
 const plastic=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/plastic-packaging/');
 ok(plastic.sections.length===8&&plastic.sections[4].title.includes('塑料成型主要工艺'),'塑料包装 card+sec-h 写法识别 8 节');
 const steel=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/steel-lab/');
@@ -39,8 +38,12 @@ const minj=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/minjiang/');
 ok(minj.sections.length===4&&minj.sections.map(s=>s.no).join(',')==='01,02,03,04','岷江页 h2 卡 + 面板编号合并为 01–04');
 const bolt=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/bolt-lab/');
 ok(bolt.sections.length===4&&bolt.sections[0].title.includes('实验台'),'螺栓实验台 tab 前缀差异已兼容');
+const tensile=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/tensile-lab/');
+ok(tensile.sections.map(s=>s.no).join(',')==='01,02,03'&&tensile.sections.every(s=>s.title),'拉伸实验台 tab 已原生编号 01–03');
+const mech=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/mechanics-basics/');
+ok(mech.sections.map(s=>s.no).join(',')==='01,02,03,04','力学基础 tab 已原生编号 01–04');
 const cg=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/china-geography/');
-ok(cg.issues.some(i=>i.type==='mixed_no'),'两套编号写法同号降级为提示');
+ok(cg.sections.some(s=>s.no==='01a')&&cg.issues.length===0,'中国地理读法卡改为子编号 01a，不再与面板 03 撞号');
 ok(!!doc.home&&doc.home.cats.length===11&&!!doc.home.cards.w1,'清单带首页固定排序块');
 const oee=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/oee-metrics/');
 ok(oee&&oee.sections.length===8,'OEE 页 8 节');
@@ -88,9 +91,7 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   const bad=d.getElementById('onlyBad');
   bad.dispatchEvent(new w.Event('click',{bubbles:true}));
   const badPages=d.querySelectorAll('#tree details.page').length;
-  const badExpect=doc.categories.flatMap(c=>c.pages).filter(p=>p.issues.length).length;
-  ok(badPages===badExpect&&badPages>0,'只看异常筛出 '+badExpect+' 个带提示的页面（'+badPages+'）');
-  ok(d.getElementById('tree').textContent.includes('旧版页面')||d.getElementById('tree').textContent.includes('两套编号写法'),'提示原因可见');
+  ok(badPages===0&&d.getElementById('tree').textContent.includes('没有匹配的页面'),'异常清零后筛选无结果');
   bad.dispatchEvent(new w.Event('click',{bubbles:true}));
 
   d.getElementById('collapseAll').dispatchEvent(new w.Event('click',{bubbles:true}));
