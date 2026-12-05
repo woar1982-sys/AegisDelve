@@ -105,7 +105,7 @@ section>p.intro{color:var(--muted);max-width:820px;margin:0 0 30px}
 .big small{font-size:18px;color:var(--muted)}
 .sub{font-size:12.5px;color:var(--muted);margin-top:10px}
 .gauge{width:100%;max-width:340px;margin:22px auto 0;height:44px;position:relative}
-.gauge .rail{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:linear-gradient(90deg,#0e6f88,#ffba66)}
+.gauge .rail{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ffba66,#0e6f88)}
 .gauge .tick{position:absolute;top:26px;font:9.5px ui-monospace,monospace;color:#5f7890;transform:translateX(-50%)}
 .gauge .dot{position:absolute;top:14px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--cyan);transform:translateX(-50%);transition:left .25s}
 .calc .verdict{font-size:13px;color:#b9cfdd;margin-top:16px;min-height:38px}
@@ -182,7 +182,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;color:#5f7890;font-
 <section id="history">
   <div class="kicker">01 / SIX DECADES OF DESCENT</div>
   <h3>每公斤入轨成本：火箭谱系一览</h3>
-  <p class="intro">对数刻度横条图——每一格代表十倍差距。你会看到两个断层：2010 年代猎鹰 9 用"一级复用"砍掉一个数量级；星舰若跑通"两级全复用"，将再砍一个数量级以上。</p>
+  <p class="intro">横条图按绝对值刻度（线性）绘制，不做对数压缩——所以你会看到目标区的条细到几乎看不见：这不是画错了，这正是重点。航天飞机与 SLS 的条占满赛道，而星舰远期目标 $67/kg 在这个刻度下只有头发丝那么细。</p>
   <div class="chart" id="chart"></div>
   <p class="note">美元基准不一（CSIS 为 2021 财年美元、NASA Jones 2018 为当年美元），均为 dedicated 发射折算，未含拼车折扣。土星五号与航天飞机按全计划成本摊销。数字为公开估算，各家口径存在差异。</p>
 </section>
@@ -481,7 +481,7 @@ const chart=document.getElementById('chart');
 let html='';
 for(const d of DATA){
   if(d.g){html+=`<div class="grp">${d.g}</div>`;continue}
-  const w=Math.max(1.2,Math.log10(d.v)/Math.log10(MAX)*100);
+  const w=Math.max(0.1,d.v/MAX*100);
   html+=`<div class="bar-row"><div class="name">${d.n}<small>${d.s}</small></div><div class="track"><div class="fill ${d.c}" style="width:${w}%"></div></div><div class="val">$${d.v.toLocaleString()}<small> /kg</small></div></div>`;
 }
 chart.innerHTML=html;
@@ -505,8 +505,8 @@ function calc(){
   const kg=per*1e6/(pl*1000);
   $('outKg').textContent=kg>=1000?Math.round(kg).toLocaleString():kg>=100?Math.round(kg):kg>=10?Math.round(kg):kg.toFixed(1);
   $('outPer').textContent='单次总成本 ≈ $'+(per>=100?Math.round(per):per.toFixed(1))+'M';
-  // gauge position (log scale between 30 and 60000)
-  const pos=Math.min(99.5,Math.max(0.5,(Math.log10(kg)-Math.log10(30))/(Math.log10(60000)-Math.log10(30))*100));
+  // gauge position (log scale between 30 and 60000; expensive=left, cheap=right — matches tick labels)
+  const pos=Math.min(99.5,Math.max(0.5,(Math.log10(60000)-Math.log10(kg))/(Math.log10(60000)-Math.log10(30))*100));
   $('gDot').style.left=pos+'%';
   let vs='';
   if(kg>5000)vs='这是政府时代的价格区间——一次性火箭的世界。';
