@@ -8,10 +8,10 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f,opts){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),Object.assign({runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'},opts||{})).window;}
 
 console.log('== 页面结构 ==');
-const w=load('web/logistics-distribution/index.html');
+const w=load('web/scm/fulfill/logistics/index.html');
 const d=w.document,P=w.__LOG__;
 ok(d.title.includes('物流网络')&&d.title.includes('仓储配送'),'标题含物流网络与仓储配送');
-ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/logistics-distribution/"]'),'canonical 指向新页');
+ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/scm/fulfill/logistics/"]'),'canonical 指向新页');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['position','network','method','link','benchmark','pitfalls','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
 ok(d.querySelectorAll('svg.mapsvg').length>=3,'主图 ≥3 张，实际 '+d.querySelectorAll('svg.mapsvg').length);
@@ -77,8 +77,8 @@ ok(pf.textContent.indexOf('仓越多越近越好')>=0&&pf.textContent.indexOf('�
 
 console.log('== 接站内与来源 ==');
 const link=d.getElementById('link');
-ok(link.querySelectorAll('a.cardlink').length===5,'接站内 5 个链接');
-['/mps-mrp/','/engine-plant/','/motor-production/','/plastic-packaging/','/scm-framework/'].forEach(h=>ok(link.querySelector('a[href="'+h+'"]')!==null,'含链接 '+h));
+ok(link.querySelectorAll('a.cardlink').length===7,'接站内 7 个链接');
+['/scm/transform/mps-mrp/','/engine-plant/','/motor-production/','/plastic-packaging/','/scm/'].forEach(h=>ok(link.querySelector('a[href="'+h+'"]')!==null,'含链接 '+h));
 ok(d.getElementById('source').textContent.indexOf('CC BY-NC-ND')>=0,'来源节声明 SCOR DS 许可');
 
 console.log('== 首页挂载 ==');
@@ -86,7 +86,7 @@ const hd=load('web/index.html',{runScripts:'outside-only'}).document;
 const card=hd.querySelector('.work[data-w="w26"]');
 ok(!!card,'首页存在 w26 卡片');
 if(card){
-  ok(card.getAttribute('href')==='/logistics-distribution/','w26 卡片指向新页');
+  ok(card.getAttribute('href')==='/scm/fulfill/logistics/','w26 卡片指向新页');
   ok(card.textContent.includes('物流'),'w26 卡片标题含物流');
 }
 const allChip=hd.querySelector('.chip[data-f="all"] i');

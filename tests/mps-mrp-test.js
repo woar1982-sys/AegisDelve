@@ -8,13 +8,13 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f,opts){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),Object.assign({runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'},opts||{})).window;}
 
 console.log('== mps-mrp 页面结构 ==');
-const w=load('web/mps-mrp/index.html');
+const w=load('web/scm/transform/mps-mrp/index.html');
 const d=w.document;
 ok(d.title.includes('主生产计划')&&d.title.includes('物料需求'),'标题含 MPS 与 MRP');
-ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/mps-mrp/"]'),'canonical 指向新页');
+ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/scm/transform/mps-mrp/"]'),'canonical 指向新页');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['hierarchy','mps','engine','line','benchmark','pitfalls','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
-ok(d.querySelectorAll('svg.mapsvg').length===5,'五张主图（体系/围栏/运算/链路/BOM），实际 mapsvg '+d.querySelectorAll('svg.mapsvg').length);
+ok(d.querySelectorAll('svg.mapsvg').length>=5,'主图 ≥5 张（含并入的调研页图示），实际 mapsvg '+d.querySelectorAll('svg.mapsvg').length);
 ok(d.querySelectorAll('svg').length>=5,'SVG 图示总数 ≥5，实际 '+d.querySelectorAll('svg').length);
 const txt=d.body.textContent.replace(/\s+/g,'');
 ['S&OP','时间围栏','粗能力','毛需求','净需求','提前期','低层码','MRP 紧张症','工位'].forEach(k=>{
@@ -56,7 +56,7 @@ ok(bm.textContent.includes('日滚动')&&bm.textContent.includes('执行实时�
 ok(bm.querySelectorAll('.icard').length===6,'行业做法共 6 张卡，实际 '+bm.querySelectorAll('.icard').length);
 ok(!!d.querySelector('.hd nav a[href="#benchmark"]'),'导航含行业做法入口');
 const bmSecs=[].slice.call(d.querySelectorAll('.sec-h .no')).map(x=>x.textContent.trim());
-ok(bmSecs.join(',')==='01,02,03,04,05,06,07','七节编号连续：'+bmSecs.join(','));
+ok(bmSecs.join(',')==='01,02,03,04,05,06,07,08','八节编号连续：'+bmSecs.join(','));
 
 console.log('== 默认 MRP 计算 ==');
 ok(w.__MRP__&&typeof w.__MRP__.calc==='function','暴露 __MRP__ 测试钩子');
@@ -130,7 +130,7 @@ ok(svgs.every(s=>s.querySelector('rect')&&s.querySelector('rect').getAttribute('
 ok(svgs.every(s=>s.textContent.length>0),'所有 SVG 含可读文字');
 
 console.log('== 站内互链 ==');
-['/engine-plant/','/motor-production/','/scm-resources/','/scm-framework/'].forEach(h=>{
+['/engine-plant/','/motor-production/','/scm/resource-map/','/scm/'].forEach(h=>{
   ok(!!d.querySelector('a[href="'+h+'"]'),'存在站内链接 '+h);
 });
 
@@ -140,7 +140,7 @@ const hd=hw.document;
 const card=hd.querySelector('.work[data-w="w25"]');
 ok(!!card,'首页存在 w25 卡片');
 if(card){
- ok(card.getAttribute('href')==='/mps-mrp/','w25 指向 /mps-mrp/');
+ ok(card.getAttribute('href')==='/scm/transform/mps-mrp/','w25 指向 /scm/transform/mps-mrp/');
  ok(card.textContent.includes('MPS'),'卡片标题含 MPS');
  ok(card.getAttribute('data-cat')==='supply','卡片归入供应链分类');
  const edits=card.querySelectorAll('[data-edit^="w25."]');
@@ -154,13 +154,13 @@ const om=hd.documentElement.textContent.match(/supply:\[([^\]]+)\]/);
 ok(!!om&&om[1].indexOf("'w25'")>=0,'顺序引擎 supply 数组含 w25：'+(om&&om[1]));
 const order=om&&om[1].split(',').map(s=>s.trim().replace(/'/g,''));
 if(order){
- const expect=['w24','w30','w53','w54','w25','w28','w26','w31','w58','w27','w29','w55','w56','w57','w21','w12','w20','w39'];
+ const expect=['w24','w30','w53','w54','w25','w28','w59','w26','w31','w27','w29','w55','w56','w57','w21','w12','w20'];
  ok(order.join(',')===expect.join(','),'供应链顺序为总纲→战略→采购→计划→订单→物流→包装→风险→绩效→绿色→数字→参考资料：'+order.join(','));
 }
 const works=[].slice.call(hd.querySelectorAll('.work[data-cat=supply]'));
 ok(works.length===supplyCount,'供应链卡片数与分类计数一致，实际 '+works.length);
 ok(works[4]===card||works[4].getAttribute('data-w')==='w25','w25 在 DOM 中排第五位（总纲、战略、采购、计划之后）');
-ok(works.map(w=>w.getAttribute('data-w')).join(',')==='w24,w30,w53,w54,w25,w28,w26,w31,w58,w27,w29,w55,w56,w57,w21,w12,w20,w39','DOM 顺序与逻辑顺序一致，参考资料与调研页置底');
+ok(works.map(w=>w.getAttribute('data-w')).join(',')==='w24,w30,w53,w54,w25,w28,w59,w26,w31,w27,w29,w55,w56,w57,w21,w12,w20','DOM 顺序与逻辑顺序一致，参考资料与调研页置底');
 
 console.log('\n通过 '+pass+' 项，失败 '+fail+' 项');
 process.exit(fail?1:0);

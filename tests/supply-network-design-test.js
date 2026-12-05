@@ -8,10 +8,10 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f,opts){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),Object.assign({runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'},opts||{})).window;}
 
 console.log('== 页面结构 ==');
-const w=load('web/supply-network-design/index.html');
+const w=load('web/scm/orchestrate/strategy/index.html');
 const d=w.document,P=w.__SND__;
 ok(d.title.includes('战略')&&d.title.includes('网络设计'),'标题含战略与网络设计');
-ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/supply-network-design/"]'),'canonical 指向新页');
+ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/scm/orchestrate/strategy/"]'),'canonical 指向新页');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['position','structure','method','link','benchmark','pitfalls','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
 ok(d.querySelectorAll('svg.mapsvg').length>=3,'主图 ≥3 张，实际 '+d.querySelectorAll('svg.mapsvg').length);
@@ -91,14 +91,14 @@ console.log('== 接站内 ==');
 ok(d.getElementById('link').textContent.indexOf('五本书')>=0,'关联五本书');
 ok(d.getElementById('link').textContent.indexOf('MPS/MRP')>=0,'关联 MPS/MRP');
 ok(d.getElementById('link').textContent.indexOf('风险韧性')>=0,'关联风险韧性');
-ok(d.querySelector('#link a[href="/scm-framework/"]')!==null,'链接框架页');
+ok(d.querySelector('#link a[href="/scm/"]')!==null,'链接框架页');
 
 console.log('== 首页挂载 ==');
 const hw=load('web/index.html',{runScripts:'outside-only'});
 const hd=hw.document;
 const card=hd.querySelector('.work[data-w="w30"]');
 ok(!!card,'首页存在 w30 卡片');
-ok(card&&card.getAttribute('href')==='/supply-network-design/','w30 指向 /supply-network-design/');
+ok(card&&card.getAttribute('href')==='/scm/orchestrate/strategy/','w30 指向 /scm/orchestrate/strategy/');
 const supplyWorks=[].slice.call(hd.querySelectorAll('.work[data-cat=supply]'));
 ok(supplyWorks.length>=9,'供应链卡片数 ≥9，实际 '+supplyWorks.length);
 const allChip=hd.querySelector('.chip[data-f="all"] i');

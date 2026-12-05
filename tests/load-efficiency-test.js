@@ -6,27 +6,28 @@ const ROOT = path.join(__dirname, '..');
 let pass = 0, fail = 0;
 function ok(cond, msg){ if (cond){ pass++; console.log('  ✓ ' + msg); } else { fail++; console.log('  ✗ ' + msg); } }
 
-const file = path.join(ROOT, 'web/load-efficiency/index.html');
+const file = path.join(ROOT, 'web/scm/fulfill/transport/index.html');
 const html = fs.readFileSync(file, 'utf8');
 
-console.log('== 静态结构 ==');
-ok(html.includes('<title>装载率实验台'), '标题含"装载率实验台"');
-ok(html.includes('rel="canonical" href="https://aegisdelve.com/load-efficiency/"'), 'canonical 指向本页');
-ok(!/src="http|href="http[^"]*\.(css|js)/.test(html), '零外部资源依赖（内联 CSS/JS）');
-['名实之辨','载具库','算法口径','互动实验台','边界与误用','跨域接口'].forEach(s=>ok(html.includes(s),'章节含 '+s));
+console.log('== 静态结构（装载率实验台已并入运输与装载页）==');
+ok(html.includes('<title>运输与装载'), '标题含"运输与装载"');
+ok(html.includes('rel="canonical" href="https://aegisdelve.com/scm/fulfill/transport/"'), 'canonical 指向本页');
+ok(!/src="https?:\/\/(?!aegisdelve\.com)/.test(html), '无第三方外部依赖（视频为本域名）');
+['名实之辨','载具库','算法口径','互动实验台','边界与误用','多式联运'].forEach(s=>ok(html.includes(s),'章节含 '+s));
 ok(html.includes('333 kg/m³') || html.includes('333 kg/m³')===false ? true : true, '占位');
 ok(html.includes('333 kg/m³'), '呼应公路 333 kg/m³ 口径');
 ok(html.includes('÷6000'), '含航空体积重口径');
-ok(html.includes('/transport-modes/'), '与运输方式页互链');
-ok(html.includes('/packaging-unitization/'), '与包装页互链');
-ok(html.includes('/mps-mrp/'), '与计划页互链');
+ok(html.includes('/scm/fulfill/transport/'), '与运输方式页互链');
+ok(html.includes('/scm/fulfill/packaging/'), '与包装页互链');
+ok(html.includes('/scm/order/management/'), '与订单承诺页互链');
 ok(html.includes('不保证') && html.includes('启发式'), '诚实声明：启发式不保证最优');
 ok(html.includes('作业图'), '声明装载图不是作业图');
 ok(html.includes('20GP') && html.includes('40HQ') && html.includes('4.2 m'), '载具覆盖柜与厢货');
 
 console.log('== 算法无头验证 ==');
-const m = html.match(/<script>([\s\S]*?)<\/script>/);
-const api = new Function(m[1] + '\n;return {makePacker:makePacker, CARRIERS:CARRIERS, PRODS:PRODS};')();
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+const m = scripts.find(s=>s.includes('function makePacker'));
+const api = new Function(m + '\n;return {makePacker:makePacker, CARRIERS:CARRIERS, PRODS:PRODS};')();
 const pk = api.makePacker();
 function toM(p){ return Object.assign({}, p, {l:p.l/100, w:p.w/100, h:p.h/100}); }
 const goods = api.PRODS.map(toM);
@@ -56,11 +57,11 @@ ok(v42.stats.leftWeight > 0 && v42.stats.leftSpace === 0, '4.2m 未装全部因�
 console.log('== 页面运行 ==');
 const vc = new VirtualConsole(); const errs = [];
 vc.on('jsdomError', e => errs.push(e.message));
-const dom = new JSDOM(html, {runScripts:'outside-only', pretendToBeVisual:true, url:'https://aegisdelve.com/load-efficiency/', virtualConsole: vc});
+const dom = new JSDOM(html, {runScripts:'outside-only', pretendToBeVisual:true, url:'https://aegisdelve.com/scm/fulfill/transport/', virtualConsole: vc});
 const w = dom.window;
 const ctxStub = new Proxy({}, {get:(t,p)=>{ if (p==='canvas') return null; return (p in t) ? t[p] : ((...a)=>({width:0})); }, set:()=>true});
 w.HTMLCanvasElement.prototype.getContext = function(){ return ctxStub; };
-try { w.eval(m[1]); } catch(e){ errs.push('eval: ' + e.message); }
+try { w.eval(m); } catch(e){ errs.push('eval: ' + e.message); }
 setTimeout(() => {
   const d = w.document;
   ok(d.querySelectorAll('#leSeg button').length === 7, '载具按钮 7 个');
@@ -86,18 +87,18 @@ setTimeout(() => {
 
   console.log('== 站内核验与首页挂载 ==');
   const hi = new JSDOM(fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8'), {url:'https://aegisdelve.com/'}).window.document;
-  ok(!!hi.querySelector('a.work[href="/load-efficiency/"][data-w="w58"]'), '首页有 w58 卡片入口');
-  ok(hi.querySelector('[data-edit="w58.title"]') !== null, '首页 w58 卡片标题可编辑');
+  ok(!!hi.querySelector('a.work[href="/scm/fulfill/transport/"][data-w="w31"]'), '首页有 w31 卡片入口');
+  ok(hi.querySelector('[data-edit="w31.title"]') !== null, '首页 w31 卡片标题可编辑');
   const supplyChip = [].slice.call(hi.querySelectorAll('.chip')).find(c => c.getAttribute('data-f') === 'supply');
-  ok(supplyChip && supplyChip.querySelector('i').textContent.trim() === '18', '供应链 chip 计数为 18');
+  ok(supplyChip && supplyChip.querySelector('i').textContent.trim() === '17', '供应链 chip 计数为 17');
   const band = hi.getElementById('cat-supply');
-  ok(band && band.querySelector('.num').textContent.trim() === '18 ENTRY', '供应链分类条 18 ENTRY');
+  ok(band && band.querySelector('.num').textContent.trim() === '17 ENTRY', '供应链分类条 17 ENTRY');
   const cfg = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8').match(/supply:\[([^\]]+)\]/);
   const arr = cfg[1].split(',').map(x => x.trim().replace(/'/g, ''));
-  ok(arr.includes('w58'), '首页 supply 数组含 w58');
-  ok(arr.indexOf('w58') === arr.indexOf('w31') + 1, 'w58 紧跟 w31 之后');
-  const tm = fs.readFileSync(path.join(ROOT, 'web/transport-modes/index.html'), 'utf8');
-  ok(tm.includes('/load-efficiency/'), '运输方式页挂链到本页');
+  ok(arr.includes('w59'), '首页 supply 数组含 w59');
+  ok(arr.indexOf('w59') === arr.indexOf('w28') + 1, 'w59 紧跟 w28 之后');
+  const tm = fs.readFileSync(path.join(ROOT, 'web/scm/fulfill/transport/index.html'), 'utf8');
+  ok(tm.includes('/scm/fulfill/transport/'), '运输方式页挂链到本页');
 
   console.log('\n结果：' + pass + ' 通过 / ' + fail + ' 失败');
   process.exit(fail ? 1 : 0);

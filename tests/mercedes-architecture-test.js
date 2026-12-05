@@ -5,7 +5,7 @@ const {JSDOM}=require('jsdom');
 const ROOT=path.join(__dirname,'..');
 let pass=0,fail=0;
 function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;console.log('  ✗ '+msg);}}
-function load(f){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'}).window;}
+function load(f){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/',beforeParse(w){w.fetch=function(){return Promise.reject(new Error('offline test'));};}}).window;}
 
 console.log('== 奔驰架构专属页 ==');
 const mb=load('web/mercedes-architecture/index.html');

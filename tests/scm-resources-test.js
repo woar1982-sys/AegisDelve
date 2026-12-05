@@ -8,7 +8,7 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f,opts){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),Object.assign({runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'},opts||{})).window;}
 
 console.log('== scm-resources 页面 ==');
-const w=load('web/scm-resources/index.html');
+const w=load('web/scm/resource-map/index.html');
 w.Element.prototype.scrollIntoView=function(){};
 const d=w.document;
 ok(d.title.includes('供应链模型资源地图'),'标题含页面名');
@@ -83,7 +83,7 @@ const supplyWorks=[].slice.call(d2.querySelectorAll('.work[data-cat=supply]'));
 const supplyW=supplyWorks.map(x=>x.getAttribute('data-w'));
 ok(supplyW.indexOf('w21')>=0&&supplyW.indexOf('w12')>=0&&supplyW.indexOf('w20')>=0,'供应链分类含 w21/w12/w20');
 const supNode=d2.querySelector('.work[data-w=w21]');
-ok(supNode&&supNode.getAttribute('href')==='/scm-resources/','w21 指向 /scm-resources/');
+ok(supNode&&supNode.getAttribute('href')==='/scm/resource-map/','w21 指向 /scm/resource-map/');
 ok(d2.querySelector('[data-f=supply] i').textContent===String(supplyWorks.length).padStart(2,'0'),'分类计数与实际卡片数一致（'+supplyWorks.length+'）');
 const allWorks=d2.querySelectorAll('.catalog .work').length;
 ok(d2.querySelector('[data-f=all] i').textContent===String(allWorks).padStart(2,'0'),'全部计数与实际卡片数一致（'+allWorks+'）');
@@ -92,7 +92,7 @@ ok(d2.querySelector('[data-edit="w21.title"]').textContent.includes('供应链�
 ok(d2.querySelectorAll('[data-edit^="w21."]').length>=6,'w21 卡片 6 个可编辑字段齐备');
 
 console.log('== 三页响应式满宽（1080p / MBA 13 自适应） ==');
-['web/scm-resources/index.html','web/supply-chain/index.html','web/supply-chain-reading-map/index.html'].forEach(function(f){
+['web/scm/resource-map/index.html','web/scm/books/index.html','web/scm/reading-map/index.html'].forEach(function(f){
   const css=[].slice.call(new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{url:'https://aegisdelve.com/'}).window.document.querySelectorAll('style')).map(s=>s.textContent).join('\n');
   const name=f.split('/')[1];
   ok(/--wide:\s*min\(1760px,calc\(100vw - 40px\)\)/.test(css),name+' 定义 --wide:min(1760px,calc(100vw - 40px))');

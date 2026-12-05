@@ -8,13 +8,13 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'}).window;}
 
 console.log('== 页面结构 ==');
-const w=load('web/transport-modes/index.html');
+const w=load('web/scm/fulfill/transport/index.html');
 const d=w.document,P=w.__TM__;
-ok(d.title.includes('厢式货车')&&d.title.includes('多式联运'),'标题含厢式货车到多式联运');
-ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/transport-modes/"]'),'canonical 指向新页');
+ok(d.title.includes('运输与装载'),'标题含运输与装载（已并入装载率实验台）');
+ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/scm/fulfill/transport/"]'),'canonical 指向新页');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['position','road','inland','sea','railair','multi','chooser','link','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
-ok(d.querySelectorAll('section.sec').length===9,'共 9 节，实际 '+d.querySelectorAll('section.sec').length);
+ok(d.querySelectorAll('section.sec').length===14,'共 14 节，实际 '+d.querySelectorAll('section.sec').length);
 const txt=d.body.textContent.replace(/\s+/g,'');
 ['厢式货车','平板车','高栏','冷藏','罐式','集装箱拖车','甩挂','驳船','江海直达','TEU','CY','CFS','班轮','租船','中欧班列','腹舱','全货机','海铁联运','江海联运','公铁联运','一次委托','一份单证','一次保险','全程责任'].forEach(k=>{
   ok(txt.indexOf(k.replace(/\s/g,''))>=0,'正文含关键概念 '+k);
@@ -56,14 +56,14 @@ ok(d.getElementById('result').textContent.indexOf('门到门')>=0,'普通短途�
 ok(d.getElementById('result').textContent.indexOf('风险提醒')>=0,'结果含风险提醒');
 
 console.log('== 站内核验与首页挂载 ==');
-ok(d.querySelectorAll('#link .cardlink').length===6,'站内跳转链接 6 个');
+ok(d.querySelectorAll('#link .cardlink').length===5,'站内跳转链接 5 个');
 const hi=new JSDOM(fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8'),{url:'https://aegisdelve.com/'}).window.document;
-ok(!!hi.querySelector('a.work[href="/transport-modes/"][data-w="w31"]'),'首页有 w31 卡片入口');
+ok(!!hi.querySelector('a.work[href="/scm/fulfill/transport/"][data-w="w31"]'),'首页有 w31 卡片入口');
 ok(hi.querySelector('[data-edit="w31.title"]')!==null,'首页 w31 卡片标题可编辑');
 const supplyChip=[].slice.call(hi.querySelectorAll('.chip')).find(c=>c.getAttribute('data-f')==='supply');
-ok(supplyChip&&supplyChip.querySelector('i').textContent.trim()==='18','供应链 chip 计数为 18');
+ok(supplyChip&&supplyChip.querySelector('i').textContent.trim()==='17','供应链 chip 计数为 17');
 const band=hi.getElementById('cat-supply');
-ok(band&&band.querySelector('.num').textContent.trim()==='18 ENTRY','供应链分类条 18 ENTRY');
+ok(band&&band.querySelector('.num').textContent.trim()==='17 ENTRY','供应链分类条 17 ENTRY');
 const cfg=fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8').match(/supply:\[([^\]]+)\]/);
 ok(!!cfg&&cfg[1].split(',').map(x=>x.trim().replace(/'/g,'')).includes('w31'),'首页 supply 数组含 w31');
 

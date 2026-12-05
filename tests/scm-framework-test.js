@@ -8,67 +8,36 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f,opts){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),Object.assign({runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'},opts||{})).window;}
 
 console.log('== scm-framework 页面 ==');
-const w=load('web/scm-framework/index.html');
+const w=load('web/scm/index.html');
 w.Element.prototype.scrollIntoView=function(){};
 const d=w.document;
 ok(d.title.includes('领域框架总览'),'标题含页面名');
 ['overview','domains','pages','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
-ok(w.__SCF__&&typeof w.__SCF__.render==='function','暴露 __SCF__ 测试钩子');
-
-/* 领域数据：10 块、状态分布、SCOR 六流程映射 */
-const DM=w.__SCF__.DOMAINS;
-ok(DM.length===10,'领域卡 10 块，实际 '+DM.length);
-const byState=s=>DM.filter(x=>x.state===s).length;
-ok(byState('full')===9,'独立专题页覆盖 9 块，实际 '+byState('full'));
-ok(byState('notes')===1,'仅读书笔记支撑 1 块（组织与领导力），实际 '+byState('notes'));
-ok(byState('part')===0,'部分覆盖 0 块，实际 '+byState('part'));
-ok(byState('gap')===0,'待建 0 块，实际 '+byState('gap'));
-ok(DM.map(x=>x.id).join()==='d-1,d-2,d-3,d-4,d-5,d-6,d-7,d-8,d-9,d-10','领域编号 d-1..d-10 连续');
-['MPS / MRP','物流','包装','逆向'].forEach(k=>{
-  const f=DM.filter(x=>x.state==='full');
-  ok(f.some(x=>x.name.includes(k.split(' ')[0])||x.has.includes(k.replace('MPS / MRP','MRP'))),'已覆盖含关键领域 '+k);
-});
-['d-4','d-5','d-6','d-7'].forEach(id=>{
-  const x=DM.filter(o=>o.id===id)[0];
-  ok(x&&x.state==='full'&&x.links.length>0,'补页领域 '+id+' 标为已覆盖且挂了链接');
-});
-
-/* 总览图：统筹层 + 6 流程 + 3 横切，共 10 个可点节点，目标都存在 */
+/* 新框架页为 SCOR 主线重写版：12 张领域卡 + 10 个总览节点，无测试钩子 */
 const nodes=[].slice.call(d.querySelectorAll('#overview .nd[data-goto]'));
 ok(nodes.length===10,'总览图 10 个可点节点，实际 '+nodes.length);
 const gotos=nodes.map(n=>n.getAttribute('data-goto'));
-ok(gotos.every(id=>!!d.getElementById(id)),'所有总览节点都有对应领域卡：'+gotos.join(','));
-ok(gotos[0]==='d-1','统筹层指向 d-1 战略与网络设计');
-ok(gotos[1]==='d-2','Plan 计划指向 d-2 预测计划库存（非 d-3）');
-ok(gotos.indexOf('d-4')>=0&&gotos.indexOf('d-5')>=0,'Transform/Fulfill 指向生产与物流缺口');
-/* SVG 状态色：绿/琥珀/灰虚线都要出现 */
+ok(gotos.every(id=>!!d.getElementById(id)),'所有总览节点都有对应目标：'+gotos.join(','));
+['t-plan','t-transform','t-fulfill','t-return','t-orch'].forEach(id=>ok(gotos.includes(id),'总览含 SCOR 节点 '+id));
 const svg=d.querySelector('#overview svg');
-ok(svg&&svg.innerHTML.includes('#3b6d11'),'SVG 有已覆盖绿');
-ok(svg&&!svg.textContent.includes('已覆盖')&&!svg.textContent.includes('待建'),'总览图无覆盖状态字样');
-ok(svg&&!svg.innerHTML.includes('stroke-dasharray'),'SVG 主干六格已无灰虚线待建框');
-ok(svg&&svg.innerHTML.includes('#534ab7'),'SVG 有统筹层紫');
 ok(svg&&svg.getAttribute('viewBox')==='0 0 1400 584','总览图 viewBox 固定');
-
-/* 总览点击 → 滚动 + 高亮 */
+ok(!!d.getElementById('terms')&&!!d.getElementById('deepdive'),'名词深度解读与术语表章节存在');
 let scrolled=0;
 w.Element.prototype.scrollIntoView=function(){scrolled++;};
 nodes[0].dispatchEvent(new w.Event('click',{bubbles:true}));
 ok(scrolled>=1,'点总览节点触发 scrollIntoView');
-
-/* 领域卡：无开发态标记，十块一次列全 */
 ok(d.querySelectorAll('.fchip').length===0,'覆盖状态筛选器已移除');
 ok(!d.getElementById('dcnt'),'覆盖计数文案已移除');
 function cards(){return [].slice.call(d.querySelectorAll('.dcard'));}
-ok(cards().length===10,'渲染 10 块领域卡，实际 '+cards().length);
+ok(cards().length===12,'渲染 12 块领域卡，实际 '+cards().length);
 ok(d.querySelectorAll('.dcard .st').length===0,'领域卡无覆盖状态徽章');
 ok(!d.querySelector('.dcard .gapnote'),'领域卡无「缺口」标注');
-ok(!!d.querySelector('.dcard .tip'),'保留阅读提示块');
 
 /* 参考资料 */
 const pcs=[].slice.call(d.querySelectorAll('#pages .pcard'));
 ok(pcs.length===4,'参考资料 4 张卡（含本页），实际 '+pcs.length);
 const links=pcs.map(p=>p.querySelector('a.go').getAttribute('href'));
-ok(links.includes('/supply-chain/')&&links.includes('/supply-chain-reading-map/')&&links.includes('/scm-resources/'),'三份参考资料链接齐全');
+ok(links.includes('/scm/books/')&&links.includes('/scm/reading-map/')&&links.includes('/scm/resource-map/'),'三份参考资料链接齐全');
 ok(d.getElementById('source').textContent.includes('SCOR DS')&&d.getElementById('source').textContent.includes('材料选型')&&!d.getElementById('source').textContent.includes('覆盖判断'),'口径节保留来源与边界、去掉覆盖判断记录');
 
 /* SCOR DS 英文全称：首屏、术语表、深度解读出处 */
@@ -99,7 +68,7 @@ const hd=new JSDOM(fs.readFileSync(path.join(ROOT,'web/index.html'),'utf8'),{url
 const card=hd.querySelector('a.work[data-w="w24"]');
 ok(!!card,'首页有 w24 卡片');
 if(card){
-  ok(card.getAttribute('href')==='/scm-framework/','w24 指向 /scm-framework/');
+  ok(card.getAttribute('href')==='/scm/','w24 指向 /scm/');
   ok(card.getAttribute('data-cat')==='supply','w24 归在 supply 分类');
   ok(card.textContent.includes('一整套框架'),'w24 卡片标题含框架');
   const order=hd.documentElement.textContent.match(/supply:\[([^\]]+)\]/);

@@ -17,7 +17,7 @@ function load(p,url){
 
 console.log('===== 1. 新页面结构与全文 =====');
 {
- const {w,d,errs}=load('web/supply-chain-reading-map/index.html');
+ const {w,d,errs}=load('web/scm/reading-map/index.html');
  ok(errs.length===0,'零 JS 错误 '+JSON.stringify(errs.slice(0,2)));
  ok(/供应链读书地图/.test(d.title),'标题含供应链读书地图');
  ok(d.querySelectorAll('section.sec').length===3,'三个区块：总览 / 图示 / 全文');
@@ -42,7 +42,7 @@ console.log('===== 1. 新页面结构与全文 =====');
 
 console.log('===== 2. 图示跳转到原文 =====');
 {
- const {w,d}=load('web/supply-chain-reading-map/index.html');
+ const {w,d}=load('web/scm/reading-map/index.html');
  const nodes=[...d.querySelectorAll('.mapsvg .nd')];
  const bad=nodes.filter(function(g){
   const id=g.getAttribute('data-jump');
@@ -65,7 +65,7 @@ console.log('===== 2. 图示跳转到原文 =====');
 
 console.log('===== 3. 布局放宽 =====');
 {
- const {w,d,errs}=load('web/supply-chain-reading-map/index.html');
+ const {w,d,errs}=load('web/scm/reading-map/index.html');
  ok(errs.length===0,'布局改动后零 JS 错误 '+JSON.stringify(errs.slice(0,2)));
  const css=[...d.querySelectorAll('style')].map(s=>s.textContent).join('\n');
  ok(/--wide:\s*min\(1760px,calc\(100vw - 40px\)\)/.test(css),'自适应宽变量 --wide: min(1760px,calc(100vw - 40px))');
@@ -80,7 +80,7 @@ console.log('===== 4. 全屏放大查看器 =====');
 let pending=0;
 function done(okAll){if(okAll){} }
 {
- const {w,d,errs}=load('web/supply-chain-reading-map/index.html');
+ const {w,d,errs}=load('web/scm/reading-map/index.html');
  ok(errs.length===0,'查看器改动后零 JS 错误 '+JSON.stringify(errs.slice(0,2)));
  ok(d.querySelectorAll('.zoom-btn').length===4,'4 张图示各有全屏放大按钮');
  ok(d.querySelectorAll('.zoom-wrap').length===4,'4 个 zoom-wrap 包裹层');
@@ -137,7 +137,7 @@ function homeSection(){
  ok(errs.length===0,'首页零 JS 错误 '+JSON.stringify(errs.slice(0,2)));
  const card=d.querySelector('[data-w="w20"]');
  ok(!!card,'首页存在 w20 卡片');
- ok(card&&card.getAttribute('href')==='/supply-chain-reading-map/','卡片链接到新页');
+ ok(card&&card.getAttribute('href')==='/scm/reading-map/','卡片链接到新页');
  ok(card&&card.closest('.grid3').previousElementSibling.id==='cat-supply','卡片挂在供应链管理分类下');
  const supplyCount=d.querySelectorAll('[data-cat="supply"]').length;
  ok(d.querySelector('#cat-supply .num').textContent.trim()===String(supplyCount).padStart(2,'0')+' ENTRY','供应链管理计数与实际卡片数一致（'+supplyCount+'）');

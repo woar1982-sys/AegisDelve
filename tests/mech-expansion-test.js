@@ -7,7 +7,7 @@ function ok(c,m){if(c){pass++;console.log('✓ '+m);}else{fail++;console.log('�
 function load(p){
  const errs=[];
  const w=new JSDOM(fs.readFileSync(p,'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,
-  url:'https://aegisdelve.com/',beforeParse(w){w.addEventListener('error',e=>errs.push(e.message));}}).window;
+  url:'https://aegisdelve.com/',beforeParse(w){w.fetch=function(){return Promise.reject(new Error('offline test'));};w.addEventListener('error',e=>errs.push(e.message));}}).window;
  return{w,d:w.document,errs};
 }
 function tabs(d,n){ok(d.querySelectorAll('#tabs button').length===n,'导航 '+n+' 个 tab');ok(d.querySelectorAll('.tab-panel').length===n,'面板 '+n+' 个');}

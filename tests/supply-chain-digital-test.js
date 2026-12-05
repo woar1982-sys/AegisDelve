@@ -8,9 +8,9 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f){const vc=new VirtualConsole();vc.on('jsdomError',()=>{});return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/',virtualConsole:vc}).window;}
 
 console.log('== 数字供应链专题页 ==');
-const w=load('web/supply-chain-digital/index.html'),d=w.document;
+const w=load('web/scm/orchestrate/digital/index.html'),d=w.document;
 ok(d.title.includes('数字供应链')&&d.title.includes('Aegis Delve'),'页标题正确');
-ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/supply-chain-digital/','canonical 路径为 /supply-chain-digital/');
+ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/scm/orchestrate/digital/','canonical 路径为 /scm/orchestrate/digital/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','arch','data','loop','path','lab','iface'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
 ok(d.querySelectorAll('main section.sec').length===7,'共 7 个章节，实际 '+d.querySelectorAll('main section.sec').length);
@@ -62,22 +62,22 @@ slide('dcAct',40);slide('dcTim',20);
 ok(d.getElementById('dcFind').textContent.includes('瓶颈在事件及时率'),'低及时率提示正确');
 
 console.log('== 边界与首页挂载 ==');
-['/scm-performance/','/mps-mrp/','/sourcing-supplier/','/order-reverse/','/risk-resilience/','/green-supply-chain/','/production-planning-research/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
+['/scm/orchestrate/performance/','/scm/transform/mps-mrp/','/scm/source/sourcing/','/scm/return/reverse/','/scm/orchestrate/risk/','/scm/orchestrate/green/','/scm/transform/mps-mrp/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
 ok(d.querySelectorAll('#iface .srclist li').length===3,'来源清单 3 组');
 const hd=load('web/index.html').document;
 ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 57，实际 '+hd.querySelector('[data-f=all] i').textContent);
 ok(hd.querySelector('[data-f=supply] i').textContent==='17','供应链计数 17，实际 '+hd.querySelector('[data-f=supply] i').textContent);
-ok(hd.querySelector('#cat-supply .num').textContent==='18 ENTRY','分类带 17 ENTRY');
-const a=hd.querySelector('a.work[href="/supply-chain-digital/"]');
+ok(hd.querySelector('#cat-supply .num').textContent==='17 ENTRY','分类带 17 ENTRY');
+const a=hd.querySelector('a.work[href="/scm/orchestrate/digital/"]');
 ok(!!a&&a.getAttribute('data-w')==='w57','首页存在 w57 数字供应链卡片入口');
 ok(a&&a.getAttribute('data-cat')==='supply','数字供应链卡片归属供应链分类');
 ok(a&&a.querySelectorAll('[data-edit^="w57."]').length>=5,'数字供应链卡片可编辑字段齐备');
 ok(a&&a.textContent.includes('先治数，后建塔'),'卡片标题文案已挂载');
 const supplyWorks=[...hd.querySelectorAll('a.work[data-cat=supply]')].map(w=>w.getAttribute('data-w'));
 ok(supplyWorks.indexOf('w57')>supplyWorks.indexOf('w56')&&supplyWorks.indexOf('w57')<supplyWorks.indexOf('w21'),'数字供应链卡片排在 w56 之后、资源地图之前，实际位置 '+supplyWorks.indexOf('w57'));
-const f=load('web/scm-framework/index.html').document;
-ok(f.documentElement.textContent.includes('/supply-chain-digital/'),'框架页挂了数字供应链链接');
-ok(f.documentElement.textContent.includes('T/CFLP 0092'),'框架页标注团标编号');
+const f=load('web/scm/index.html').document;
+ok(f.documentElement.outerHTML.includes('/scm/orchestrate/digital/'),'框架页挂了数字供应链链接');
+ok(f.documentElement.outerHTML.includes('T/CFLP 0092'),'框架页标注团标编号');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

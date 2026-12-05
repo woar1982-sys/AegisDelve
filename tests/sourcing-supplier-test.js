@@ -8,9 +8,9 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f){const vc=new VirtualConsole();vc.on('jsdomError',()=>{});return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/',virtualConsole:vc}).window;}
 
 console.log('== 采购与供应商专题页 ==');
-const w=load('web/sourcing-supplier/index.html'),d=w.document;
+const w=load('web/scm/source/sourcing/index.html'),d=w.document;
 ok(d.title.includes('采购与供应商')&&d.title.includes('Aegis Delve'),'页标题正确');
-ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/sourcing-supplier/','canonical 路径为 /sourcing-supplier/');
+ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/scm/source/sourcing/','canonical 路径为 /scm/source/sourcing/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','matrix','life','tco','lab','iface'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
 ok(d.querySelectorAll('main section.sec').length===6,'共 6 个章节，实际 '+d.querySelectorAll('main section.sec').length);
@@ -55,19 +55,19 @@ click('#ssSeg','data-a','consumer');
 ok(d.getElementById('ssScrapV').textContent.includes('0.5'),'切换到消费电子后停线成本预设同步变化');
 
 console.log('== 跨域接口与首页挂载 ==');
-['/mps-mrp/','/order-reverse/','/risk-resilience/','/scm-framework/','/demand-planning-inventory/','/scm-performance/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
+['/scm/transform/mps-mrp/','/scm/return/reverse/','/scm/orchestrate/risk/','/scm/','/scm/plan/forecast-inventory/','/scm/orchestrate/performance/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
 ok(d.querySelectorAll('#iface .srclist li').length===4,'来源清单 4 组');
 ok(d.querySelector('#iface .footnav').textContent.includes('绩效度量'),'底部导航指向下一页');
 const hd=load('web/index.html').document;
 ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 55，实际 '+hd.querySelector('[data-f=all] i').textContent);
 ok(hd.querySelector('[data-f=supply] i').textContent==='17','供应链 chip 计数 17');
-ok(hd.querySelector('#cat-supply .num').textContent.trim()==='18 ENTRY','供应链分类带 18 ENTRY');
-const a=hd.querySelector('a.work[href="/sourcing-supplier/"]');
+ok(hd.querySelector('#cat-supply .num').textContent.trim()==='17 ENTRY','供应链分类带 17 ENTRY');
+const a=hd.querySelector('a.work[href="/scm/source/sourcing/"]');
 ok(!!a&&a.getAttribute('data-w')==='w53','首页存在 w53 采购卡片入口');
 ok(a&&a.getAttribute('data-cat')==='supply','采购卡片归属供应链分类');
 ok(a&&a.querySelectorAll('[data-edit^="w53."]').length===6,'采购卡片 6 个可编辑字段齐备');
 const order=Array.from(hd.querySelectorAll('#cat-supply + .grid3 .work')).map(x=>x.getAttribute('data-w'));
-ok(order.join(',')==='w24,w30,w53,w54,w25,w28,w26,w31,w58,w27,w29,w55,w56,w57,w21,w12,w20,w39','供应链顺序正确，实际 '+order.join(','));
+ok(order.join(',')==='w24,w30,w53,w54,w25,w28,w59,w26,w31,w27,w29,w55,w56,w57,w21,w12,w20','供应链顺序正确，实际 '+order.join(','));
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

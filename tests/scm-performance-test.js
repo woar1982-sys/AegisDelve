@@ -8,9 +8,9 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f){const vc=new VirtualConsole();vc.on('jsdomError',()=>{});return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/',virtualConsole:vc}).window;}
 
 console.log('== 供应链绩效度量专题页 ==');
-const w=load('web/scm-performance/index.html'),d=w.document;
+const w=load('web/scm/orchestrate/performance/index.html'),d=w.document;
 ok(d.title.includes('供应链绩效度量')&&d.title.includes('Aegis Delve'),'页标题正确');
-ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/scm-performance/','canonical 路径为 /scm-performance/');
+ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/scm/orchestrate/performance/','canonical 路径为 /scm/orchestrate/performance/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','attrs','tree','metrics','lab','iface'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
 ok(d.querySelectorAll('main section.sec').length===6,'共 6 个章节，实际 '+d.querySelectorAll('main section.sec').length);
@@ -56,17 +56,17 @@ ok(d.getElementById('pfCCC').textContent.includes('13'),'消费电子 DSO/DPO �
 ok(d.getElementById('pfPerfect').textContent==='98.0%','消费电子完好率口径 0.990');
 
 console.log('== 边界与首页挂载 ==');
-['/sourcing-supplier/','/demand-planning-inventory/','/mps-mrp/','/order-reverse/','/risk-resilience/','/scm-framework/','/scm-resources/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
+['/scm/source/sourcing/','/scm/plan/forecast-inventory/','/scm/transform/mps-mrp/','/scm/return/reverse/','/scm/orchestrate/risk/','/scm/','/scm/resource-map/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
 ok(d.querySelectorAll('#iface .srclist li').length===3,'来源清单 3 组');
 const hd=load('web/index.html').document;
 ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 55');
-const a=hd.querySelector('a.work[href="/scm-performance/"]');
+const a=hd.querySelector('a.work[href="/scm/orchestrate/performance/"]');
 ok(!!a&&a.getAttribute('data-w')==='w55','首页存在 w55 绩效卡片入口');
 ok(a&&a.getAttribute('data-cat')==='supply','绩效卡片归属供应链分类');
 ok(a&&a.querySelectorAll('[data-edit^="w55."]').length===6,'绩效卡片 6 个可编辑字段齐备');
 ok(a&&a.textContent.includes('指标不是越多越好'),'卡片标题文案已挂载');
-const f=load('web/scm-framework/index.html').document;
-ok(f.documentElement.textContent.includes('/scm-performance/'),'框架页挂了绩效度量链接');
+const f=load('web/scm/index.html').document;
+ok(f.documentElement.outerHTML.includes('/scm/orchestrate/performance/'),'框架页挂了绩效度量链接');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

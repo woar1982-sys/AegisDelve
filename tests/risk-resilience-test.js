@@ -8,10 +8,10 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f,opts){return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),Object.assign({runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/'},opts||{})).window;}
 
 console.log('== 页面结构 ==');
-const w=load('web/risk-resilience/index.html');
+const w=load('web/scm/orchestrate/risk/index.html');
 const d=w.document,P=w.__RES__;
 ok(d.title.includes('风险')&&d.title.includes('业务连续性'),'标题含风险与业务连续性');
-ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/risk-resilience/"]'),'canonical 指向新页');
+ok(!!d.querySelector('link[rel=canonical][href="https://aegisdelve.com/scm/orchestrate/risk/"]'),'canonical 指向新页');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['position','riskmap','method','link','benchmark','pitfalls','source'].forEach(id=>ok(!!d.getElementById(id),'章节存在 #'+id));
 ok(d.querySelectorAll('svg.mapsvg').length>=3,'主图 ≥3 张，实际 '+d.querySelectorAll('svg.mapsvg').length);
@@ -94,14 +94,14 @@ console.log('== 接站内 ==');
 ok(d.getElementById('link').textContent.indexOf('资源地图')>=0,'关联资源地图');
 ok(d.getElementById('link').textContent.indexOf('MPS/MRP')>=0,'关联 MPS/MRP');
 ok(d.getElementById('link').textContent.indexOf('履约逆向')>=0,'关联履约逆向');
-ok(d.querySelector('#link a[href="/scm-framework/"]')!==null,'链接框架页');
+ok(d.querySelector('#link a[href="/scm/"]')!==null,'链接框架页');
 
 console.log('== 首页挂载 ==');
 const hw=load('web/index.html',{runScripts:'outside-only'});
 const hd=hw.document;
 const card=hd.querySelector('.work[data-w="w29"]');
 ok(!!card,'首页存在 w29 卡片');
-ok(card&&card.getAttribute('href')==='/risk-resilience/','w29 指向 /risk-resilience/');
+ok(card&&card.getAttribute('href')==='/scm/orchestrate/risk/','w29 指向 /scm/orchestrate/risk/');
 const supplyWorks=[].slice.call(hd.querySelectorAll('.work[data-cat=supply]'));
 ok(supplyWorks.length>=8,'供应链卡片数 ≥8，实际 '+supplyWorks.length);
 const allChip=hd.querySelector('.chip[data-f="all"] i');

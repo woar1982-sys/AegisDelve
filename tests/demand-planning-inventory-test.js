@@ -8,9 +8,9 @@ function ok(cond,msg){if(cond){pass++;console.log('  ✓ '+msg);}else{fail++;con
 function load(f){const vc=new VirtualConsole();vc.on('jsdomError',()=>{});return new JSDOM(fs.readFileSync(path.join(ROOT,f),'utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/',virtualConsole:vc}).window;}
 
 console.log('== 预测、计划与库存专题页 ==');
-const w=load('web/demand-planning-inventory/index.html'),d=w.document;
+const w=load('web/scm/plan/forecast-inventory/index.html'),d=w.document;
 ok(d.title.includes('预测、计划与库存')&&d.title.includes('Aegis Delve'),'页标题正确');
-ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/demand-planning-inventory/','canonical 路径正确');
+ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/scm/plan/forecast-inventory/','canonical 路径正确');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','sop','forecast','stock','lab','iface'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
 ok(d.querySelectorAll('main section.sec').length===6,'共 6 个章节，实际 '+d.querySelectorAll('main section.sec').length);
@@ -56,12 +56,12 @@ click('#ipSeg','data-a','consumer');
 ok(d.getElementById('ipHold').textContent.includes('38.3'),'消费电子场景持有成本随单价/费率变化');
 
 console.log('== 分工与首页挂载 ==');
-['/mps-mrp/','/sourcing-supplier/','/scm-performance/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
-['/scm-framework/','/risk-resilience/'].forEach(h=>ok(!!d.querySelector('a[href="'+h+'"]'),'正文含 '+h+' 互链'));
+['/scm/transform/mps-mrp/','/scm/source/sourcing/','/scm/orchestrate/performance/'].forEach(h=>ok(!!d.querySelector('#iface a[href="'+h+'"]'),'与 '+h+' 互链'));
+['/scm/','/scm/orchestrate/risk/'].forEach(h=>ok(!!d.querySelector('a[href="'+h+'"]'),'正文含 '+h+' 互链'));
 ok(d.querySelectorAll('#iface .srclist li').length===4,'来源清单 4 组');
 const hd=load('web/index.html').document;
 ok(hd.querySelector('[data-f=all] i').textContent==='62','全部目录计数 55');
-const a=hd.querySelector('a.work[href="/demand-planning-inventory/"]');
+const a=hd.querySelector('a.work[href="/scm/plan/forecast-inventory/"]');
 ok(!!a&&a.getAttribute('data-w')==='w54','首页存在 w54 计划卡片入口');
 ok(a&&a.getAttribute('data-cat')==='supply','计划卡片归属供应链分类');
 ok(a&&a.querySelectorAll('[data-edit^="w54."]').length===6,'计划卡片 6 个可编辑字段齐备');
