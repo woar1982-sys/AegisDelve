@@ -23,7 +23,25 @@ const geely=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/geely-architec
 ok(geely.sections.some(s=>s.no==='01a')&&geely.sections.some(s=>s.no==='口径'),'吉利子编号与口径标签列为合法写法');
 const mrp=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/scm/transform/mps-mrp/');
 ok(mrp.sections.some(s=>s.no==='07.4'),'SCM 调研节从标题提取出 07.4 编号');
-ok(doc.stats.issues===0&&doc.stats.errors===0&&doc.stats.warnings===0,'28 条结构异常已全部清零');
+ok(doc.stats.errors===0,'结构错误为零（历史 28 条已清零）');
+ok(doc.issues.some(i=>i.type==='legacy_no')&&doc.issues.every(i=>i.level!=='error'),'旧版页面缺号以提示级聚合呈现');
+
+console.log('== 旧版写法章节识别 ==');
+const gear=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/gear-design/');
+ok(gear.sections.length===6&&gear.sections[0].no==='01'&&gear.sections[0].title.includes('渐开线'),'tab 页章节按标签名识别（齿轮 6 节）');
+const econ=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/starship/economics/');
+ok(econ.sections.length===7&&econ.sections[6].no==='07'&&econ.sections[0].title.includes('入轨成本'),'星舰经济性 6 个裸节 + 口径节');
+const plastic=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/plastic-packaging/');
+ok(plastic.sections.length===8&&plastic.sections[4].title.includes('塑料成型主要工艺'),'塑料包装 card+sec-h 写法识别 8 节');
+const steel=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/steel-lab/');
+ok(steel.sections.length===5&&steel.sections.map(s=>s.no).join(',')==='01,02,03,04,05','钢实验室编号卡片 01–05 齐全');
+const minj=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/minjiang/');
+ok(minj.sections.length===4&&minj.sections.map(s=>s.no).join(',')==='01,02,03,04','岷江页 h2 卡 + 面板编号合并为 01–04');
+const bolt=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/bolt-lab/');
+ok(bolt.sections.length===4&&bolt.sections[0].title.includes('实验台'),'螺栓实验台 tab 前缀差异已兼容');
+const cg=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/china-geography/');
+ok(cg.issues.some(i=>i.type==='mixed_no'),'两套编号写法同号降级为提示');
+ok(!!doc.home&&doc.home.cats.length===11&&!!doc.home.cards.w1,'清单带首页固定排序块');
 const oee=doc.categories.flatMap(c=>c.pages).find(p=>p.href==='/oee-metrics/');
 ok(oee&&oee.sections.length===8,'OEE 页 8 节');
 ok(oee.sections[2].no==='02'&&oee.sections[2].title.includes('OEE 三率'),'OEE 页节号与标题正确');
@@ -34,9 +52,11 @@ ok(unl.length===0||unl[0].pages.length===0,'全部页面均已收录（或未收
 console.log('== /admin/ 页面 ==');
 const html=fs.readFileSync(path.join(ROOT,'web/admin/index.html'),'utf8');
 const vc=new VirtualConsole();vc.on('jsdomError',()=>{});
+const savedCats=['supply'].concat(doc.home.cats.map(c=>c.id).filter(x=>x!=='supply'));
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://aegisdelve.com/admin/',virtualConsole:vc,
   beforeParse(w){
     w.sessionStorage.setItem('aegisNotePass','unit-test');
+    w.localStorage.setItem('aegisdelve.order.v2',JSON.stringify({cats:savedCats}));
     w.fetch=function(url){
       if(String(url).indexOf('/assets/admin/structure.json')>=0)return Promise.resolve({ok:true,json:()=>Promise.resolve(doc)});
       return Promise.resolve({ok:true,json:()=>Promise.resolve({ok:true})});
@@ -52,7 +72,7 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   ok(d.querySelectorAll('#tree details.cat').length===doc.categories.length,'渲染出全部分类');
   ok(d.querySelectorAll('#tree details.page').length===63,'渲染出全部 63 页');
   ok(d.querySelectorAll('#tree table.sec tbody tr').length>=350,'渲染出全部章节行');
-  ok(d.getElementById('stats').textContent.includes('366'),'统计卡显示章节总数');
+  ok(d.getElementById('stats').textContent.includes(String(doc.stats.sections)),'统计卡显示章节总数');
   const body=d.getElementById('tree').textContent;
   ok(body.includes('OEE 三率 · 六大损失')&&body.includes('时间分层'),'章节标题可见');
   ok(body.includes('默认折叠')&&body.includes('常驻'),'折叠状态与常驻状态都可见');
@@ -68,8 +88,9 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   const bad=d.getElementById('onlyBad');
   bad.dispatchEvent(new w.Event('click',{bubbles:true}));
   const badPages=d.querySelectorAll('#tree details.page').length;
-  ok(badPages===0&&d.getElementById('tree').textContent.includes('没有匹配的页面'),'异常清零后筛选无结果');
-  ok(d.getElementById('issues').textContent.includes('没有发现结构异常'),'异常面板显示清零');
+  const badExpect=doc.categories.flatMap(c=>c.pages).filter(p=>p.issues.length).length;
+  ok(badPages===badExpect&&badPages>0,'只看异常筛出 '+badExpect+' 个带提示的页面（'+badPages+'）');
+  ok(d.getElementById('tree').textContent.includes('旧版页面')||d.getElementById('tree').textContent.includes('两套编号写法'),'提示原因可见');
   bad.dispatchEvent(new w.Event('click',{bubbles:true}));
 
   d.getElementById('collapseAll').dispatchEvent(new w.Event('click',{bubbles:true}));
@@ -111,10 +132,12 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   ok(html.includes('草稿只存在这台设备'),'编辑态明确标注不发布');
 
   console.log('== 页面编号与排序 ==');
+  const firstCat=d.querySelector('#tree details.cat');
+  ok(firstCat&&firstCat.querySelector('summary').textContent.includes('供应链管理')&&firstCat.querySelector('summary .no').textContent==='01','总览按首页显示顺序排列（供应链管理显示 01）');
+  ok(firstCat.querySelector('summary').textContent.includes('固定 10'),'显示序号旁标注固定编号（固定 10）');
   const pnos=[...d.querySelectorAll('#tree details.page .pno')].map(x=>x.textContent);
-  ok(pnos.length===63&&pnos[0]==='01'&&pnos[1]==='02','总览页面带分类内编号（63 个，前两页 01/02）');
-  const catFirst=d.querySelector('#tree details.cat');
-  ok(catFirst&&catFirst.querySelectorAll('.page .pno')[0].textContent==='01'&&(catFirst.querySelector('.page .pno').nextElementSibling.textContent.includes('总览')||true),'分类内首页编号为 01');
+  ok(pnos.length===63&&pnos[0]==='01'&&pnos[1]==='02','总览页面带显示序号（63 个，前两页 01/02）');
+  ok(firstCat.querySelector('.page .pno').textContent==='01','分类内首页显示序号为 01');
   const tnos=[...d.querySelectorAll('#editTreeList .tpage .tno')];
   ok(tnos.length===63&&tnos[0].textContent==='01','左树页面带编号（63 个）');
   const tp=[...d.querySelectorAll('#editTreeList .tpage')];

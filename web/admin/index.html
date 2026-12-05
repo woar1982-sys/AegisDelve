@@ -53,6 +53,8 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 .page{margin:7px 12px 12px;background:#fff;border-radius:9px}
 .page>summary{font-size:13.5px}
 .page>summary .pno{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);flex:none}
+.pfix{font:10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);flex:none}
+.tcat .tno{font:11px/1 ui-monospace,Menlo,monospace;color:var(--amber);margin-right:5px}
 .page>summary .href{font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim)}
 .badge{font-size:10.5px;border-radius:999px;padding:1px 8px;background:var(--amberbg);color:var(--amber)}
 .badge.err{background:var(--coralbg);color:var(--coral)}
@@ -141,7 +143,7 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 <button class="btn" id="collapseAll">全部折叠</button>
 <span class="meta" id="genAt"></span>
 </div>
-<div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。编号允许 <code>01a</code>、<code>07.4</code> 这类子号，口径节可用「口径」标签代替编号；已声明不收录首页的实验台不计异常。「显示节说明」控制展开页面后每节标题下的灰色说明行。</div>
+<div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。分类与页面的编号是<b>首页快速导览的当前显示顺序</b>（读首页存的本机排序，未调整过则与固定编号一致）；与固定编号不同时会额外标注「固定 NN」。编号允许 <code>01a</code>、<code>07.4</code> 这类子号，口径节可用「口径」标签代替编号；旧版页面（标签页 / 编号卡片）的章节已一并识别，无原生编号的按顺序补齐并提示。已声明不收录首页的实验台不计异常。</div>
 <div id="tree"></div>
 <details id="issueBox"><summary>异常清单 <span id="issueCount"></span></summary><div id="issues"></div></details>
 </section>
@@ -186,7 +188,7 @@ function unlock(){
 $('unlock').addEventListener('click',unlock);
 $('pass').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
 function load(){return fetch(DATA,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('清单文件不可读 '+r.status);return r.json()}).then(function(j){
-  doc=j;render();
+  doc=j;buildDisp();render();
 })}
 function secIssues(p,s){
   return p.issues.filter(function(i){return i.section===s.id||i.section===s.no||i.type==='missing_no'&&i.section===s.title});
@@ -201,6 +203,53 @@ function matchSec(s,text){
   if(!text)return true;
   return (s.no+' '+s.title+' '+s.id+' '+s.hint).toLowerCase().indexOf(text)>=0;
 }
+/* 首页显示顺序：读首页存的本机排序（aegisdelve.order.v2），与固定编号并列展示 */
+var disp=null;
+function buildDisp(){
+  var home=doc.home||{cats:[],cards:{}};
+  var known={};home.cats.forEach(function(c){known[c.id]=1});
+  var saved=null;
+  try{saved=JSON.parse(localStorage.getItem('aegisdelve.order.v2')||'null')}catch(e){}
+  var order=[];
+  if(saved&&Array.isArray(saved.cats))saved.cats.forEach(function(k){if(known[k]&&order.indexOf(k)<0)order.push(k)});
+  home.cats.forEach(function(c){if(order.indexOf(c.id)<0)order.push(c.id)});
+  doc.categories.forEach(function(c){if(order.indexOf(c.id)<0)order.push(c.id)});
+  var fixedPages={};
+  home.cats.forEach(function(c){fixedPages[c.id]=c.pages.slice()});
+  var pageOrder={};
+  order.forEach(function(k){
+    var lst=[];
+    if(saved&&saved.cards&&Array.isArray(saved.cards[k])){
+      saved.cards[k].forEach(function(wid){var h=home.cards[wid];if(h&&fixedPages[k]&&fixedPages[k].indexOf(h)>=0&&lst.indexOf(h)<0)lst.push(h)});
+    }
+    (fixedPages[k]||[]).forEach(function(h){if(lst.indexOf(h)<0)lst.push(h)});
+    pageOrder[k]=lst;
+  });
+  var catNo={},pageNo={},fCatNo={},fPageNo={};
+  order.forEach(function(k,i){catNo[k]=i+1});
+  Object.keys(pageOrder).forEach(function(k){pageOrder[k].forEach(function(h,i){pageNo[h]=i+1})});
+  home.cats.forEach(function(c){fCatNo[c.id]=c.no;c.pages.forEach(function(h,i){fPageNo[h]=i+1})});
+  doc.categories.forEach(function(c){if(!(c.id in fCatNo))fCatNo[c.id]=c.no});
+  disp={catOrder:order,pageOrder:pageOrder,catNo:catNo,pageNo:pageNo,fCatNo:fCatNo,fPageNo:fPageNo};
+}
+function catGroup(id){return doc.categories.filter(function(c){return c.id===id})[0]}
+function orderedPages(g){
+  var po=disp&&disp.pageOrder[g.id];if(!po)return g.pages.slice();
+  var map={};g.pages.forEach(function(p){map[p.href]=p});
+  var out=[];po.forEach(function(h){if(map[h]){out.push(map[h]);delete map[h]}});
+  g.pages.forEach(function(p){if(map[p.href])out.push(map[p.href])});
+  return out;
+}
+/* 左树顺序 = 首页显示顺序，叠加本机草稿的页面重排 */
+function editOrderedPages(g){
+  var po=(disp&&disp.pageOrder[g.id])||[];
+  var dc=(draft&&draft.cats&&draft.cats[g.id])||[];
+  var seq=dc.length?dc:po;
+  var map={};g.pages.forEach(function(p){map[p.href]=p});
+  var out=[];seq.forEach(function(h){if(map[h]){out.push(map[h]);delete map[h]}});
+  g.pages.forEach(function(p){if(map[p.href])out.push(map[p.href])});
+  return out;
+}
 function render(){
   if(!doc)return;
   var st=doc.stats;$('stats').innerHTML=
@@ -211,8 +260,9 @@ function render(){
     '<div class="stat"><b>'+st.warnings+'</b><span>提示项</span></div>';
   $('genAt').textContent='清单生成于 '+doc.generatedAt;
   var text=q.trim().toLowerCase(),html=[],shownPages=0,shownSecs=0;
-  doc.categories.forEach(function(c){
-    var pv=c.pages.map(function(p,i){return {p:p,i:i}}).filter(function(x){return matchPage(x.p,text)&&(!onlyBad||pageBad(x.p))});
+  disp.catOrder.forEach(function(cid){
+    var c=catGroup(cid);if(!c)return;
+    var pv=orderedPages(c).map(function(p,i){return {p:p,i:i}}).filter(function(x){return matchPage(x.p,text)&&(!onlyBad||pageBad(x.p))});
     if(!pv.length)return;
     shownPages+=pv.length;
     var inner=pv.map(function(x){var p=x.p;
@@ -231,13 +281,19 @@ function render(){
           '<td class="anchor">'+esc(s.id||'—')+'</td><td>'+state+'</td></tr>';
       }).join('');
       var secCount=p.sections.length+(p.sections.some(function(s){return s.foldable})&&p.sections.some(function(s){return !s.foldable})?'（含口径节）':'');
-      return '<details class="page"><summary><span class="pno">'+String(x.i+1).padStart(2,'0')+'</span><span>'+esc(p.title)+'</span>'+
+      var dpno=disp.pageNo[p.href],fpno=disp.fPageNo[p.href];
+      var pnoHtml=dpno?String(dpno).padStart(2,'0'):'—';
+      var pfix=(dpno&&fpno&&dpno!==fpno)?'<span class="pfix">固定 '+String(fpno).padStart(2,'0')+'</span>':'';
+      return '<details class="page"><summary><span class="pno">'+pnoHtml+'</span>'+pfix+'<span>'+esc(p.title)+'</span>'+
         '<span class="href">'+esc(p.href)+'</span>'+badge+'<i>'+secCount+'</i></summary>'+
         '<table class="sec"><thead><tr><th style="width:40px">编号</th><th>章节</th><th style="width:96px">锚点</th><th style="width:74px">状态</th></tr></thead><tbody>'+
         (body||'<tr><td colspan="4" class="empty">无匹配章节</td></tr>')+'</tbody></table></details>';
     }).filter(Boolean).join('');
     if(!inner)return;
-    html.push('<details class="cat" open><summary><span class="no">'+String(c.no).padStart(2,'0')+'</span><span>'+esc(c.name)+'</span><i>'+pv.length+' 页 · '+pv.reduce(function(a,x){return a+x.p.sections.length},0)+' 节</i></summary><div class="pages">'+inner+'</div></details>');
+    var dno=disp.catNo[c.id],fno=disp.fCatNo[c.id];
+    var catNoHtml=String(dno).padStart(2,'0');
+    var cfix=(fno&&dno!==fno)?'<span class="pfix">固定 '+String(fno).padStart(2,'0')+'</span>':'';
+    html.push('<details class="cat" open><summary><span class="no">'+catNoHtml+'</span>'+cfix+'<span>'+esc(c.name)+'</span><i>'+pv.length+' 页 · '+pv.reduce(function(a,x){return a+x.p.sections.length},0)+' 节</i></summary><div class="pages">'+inner+'</div></details>');
   });
   $('tree').innerHTML=html.join('')||'<div class="empty">没有匹配的页面或章节。</div>';
   $('tree').classList.toggle('detail',detail);
@@ -310,10 +366,12 @@ function renderEditStatus(){
 }
 function renderEditTree(){
   var text=editQ.trim().toLowerCase(),html=[],total=0;
-  work.categories.forEach(function(c){
-    var pv=c.pages.map(function(p,i){return {p:p,i:i}}).filter(function(x){return !text||(x.p.title+' '+x.p.href).toLowerCase().indexOf(text)>=0});
+  disp.catOrder.forEach(function(cid){
+    var c=catGroup(cid);if(!c)return;
+    var all=editOrderedPages(c).map(function(p,i){return {p:p,i:i}});
+    var pv=all.filter(function(x){return !text||(x.p.title+' '+x.p.href).toLowerCase().indexOf(text)>=0});
     if(!pv.length)return;total+=pv.length;
-    html.push('<div class="tcat">'+esc(c.name)+'</div>');
+    html.push('<div class="tcat"><span class="tno">'+String(disp.catNo[c.id]||c.no).padStart(2,'0')+'</span>'+esc(c.name)+'</div>');
     pv.forEach(function(x){html.push('<button class="tpage'+(x.p.href===currentHref?' on':'')+'" draggable="true" data-href="'+esc(x.p.href)+'" data-cat="'+esc(c.id)+'"><span class="tno">'+String(x.i+1).padStart(2,'0')+'</span>'+esc(x.p.title)+'<i>'+x.p.sections.length+'</i></button>')});
   });
   $('editTreeList').innerHTML=html.join('')||'<div class="empty">没有匹配的页面。</div>';
@@ -360,7 +418,7 @@ $('editTreeList').addEventListener('drop',function(e){
   var catId=b.getAttribute('data-cat');
   if(dragPage.cat!==catId)return;
   var g=work.categories.filter(function(c){return c.id===catId})[0];if(!g)return;
-  var ids=g.pages.map(function(p){return p.href}),from=ids.indexOf(dragPage.href),dest=ids.indexOf(b.getAttribute('data-href'));
+  var ids=editOrderedPages(g).map(function(p){return p.href}),from=ids.indexOf(dragPage.href),dest=ids.indexOf(b.getAttribute('data-href'));
   if(from<0||dest<0||from===dest)return;
   var prev=clone(draft);ids.splice(from,1);ids.splice(dest,0,dragPage.href);catFor(catId);draft.cats[catId]=ids;touch(prev);
 });
