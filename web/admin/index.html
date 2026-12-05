@@ -76,6 +76,35 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 .issue .where{color:var(--muted)}
 .empty{padding:18px;color:var(--muted);font-size:12.5px}
 @media(max-width:760px){main{padding:10px}.hd .tag{display:none}.meta{margin-left:0}.sec th:nth-child(4),.sec td:nth-child(4){display:none}}
+.editbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.editbar .note{font-size:11.5px;color:var(--muted)}
+.editwrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:start}
+#editTree{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:calc(100vh - 170px);overflow:auto;position:sticky;top:10px}
+#editTree input{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:#fff;outline:none;margin-bottom:8px}
+.tcat{font-size:11px;color:var(--dim);letter-spacing:.06em;padding:8px 4px 3px;border-top:1px solid var(--line);margin-top:6px}
+.tpage{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:5px 7px;font-size:12.5px;color:var(--ink);cursor:pointer;line-height:1.45}
+.tpage:hover{background:var(--tealbg)}
+.tpage.on{background:var(--teal);color:#fff}
+.tpage i{font-style:normal;color:var(--dim);font-size:11px;margin-left:5px}
+.tpage.on i{color:#d7f3ec}
+#editPane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:360px}
+#editPane h2{font-size:16px;font-weight:500;margin:0 0 2px}
+#editPane .ph{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.orow{display:grid;grid-template-columns:18px 52px minmax(120px,1fr) 88px 80px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:5px 4px;font-size:12.5px}
+.orow.dragging{opacity:.45}
+.orow.over{border-top:2px solid var(--teal)}
+.grip{color:var(--dim);cursor:grab;user-select:none;font-size:11px;letter-spacing:-2px}
+.ono{width:52px;border:1px solid var(--line);border-radius:5px;padding:3px 5px;background:#fff;font:12px/1.3 ui-monospace,Menlo,monospace;color:var(--amber)}
+.ono.bad{border-color:var(--coral);background:var(--coralbg)}
+.otitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.otitle a{color:var(--ink)}
+.oanchor{font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+.ofold{font-size:11px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 7px;cursor:pointer;color:var(--muted)}
+.ofold.fold{border-color:#9fd2bd;background:var(--tealbg);color:var(--teal)}
+.ofold.open{border-color:#e6c9be;background:var(--coralbg);color:var(--coral)}
+.ofold:disabled{opacity:.45;cursor:default}
+#editMsg{font-size:12px;color:var(--coral);min-height:18px;margin-top:8px}
+@media(max-width:860px){.editwrap{grid-template-columns:1fr}#editTree{position:static;max-height:260px}.orow{grid-template-columns:18px 52px minmax(80px,1fr) 80px}.oanchor{display:none}}
 </style>
 </head>
 <body>
@@ -99,11 +128,25 @@ main{max-width:1400px;margin:0 auto;padding:18px}
 <button class="btn" id="expandAll">全部展开</button>
 <button class="btn" id="collapseAll">全部折叠</button>
 <button class="btn" id="density">详细模式</button>
+<button class="btn" id="mode">进入编辑原型</button>
 <span class="meta" id="genAt"></span>
 </div>
 <div class="legend">编号与名称取自页面 HTML；「默认折叠」只统计口径与来源节。编号允许 <code>01a</code>、<code>07.4</code> 这类子号，口径节可用「口径」标签代替编号；已声明不收录首页的实验台不计异常。</div>
 <div id="tree"></div>
 <details id="issueBox"><summary>异常清单 <span id="issueCount"></span></summary><div id="issues"></div></details>
+</section>
+<section id="editApp" hidden>
+<div class="editbar">
+<button class="btn" id="editBack">返回总览</button>
+<button class="btn" id="editUndo">撤销一步</button>
+<button class="btn" id="editReset">重置草稿</button>
+<button class="btn" id="editExport">导出草稿 JSON</button>
+<span class="note" id="editStatus">草稿只存在这台设备的浏览器里，不会发布到站点。</span>
+</div>
+<div class="editwrap">
+<aside id="editTree"><input id="editQ" placeholder="搜索页面"><div id="editTreeList"></div></aside>
+<div id="editPane"><h2>选一个页面开始</h2><div class="ph">左侧点页面 → 这里按大纲顺序改编号、切折叠、拖拽排序。</div></div>
+</div>
 </section>
 </main>
 <script>
@@ -114,6 +157,7 @@ var KEY_PASS='aegisNotePass';
 var DATA='/assets/admin/structure.json';
 var pass=sessionStorage.getItem(KEY_PASS)||'';
 var doc=null,q='',onlyBad=false,detail=false;
+var KEY_DRAFT='aegisStructureDraft',work=null,draft={pages:{}},history=[],currentHref=null,dragId=null,editQ='';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function post(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
@@ -200,6 +244,124 @@ $('onlyBad').addEventListener('click',function(){onlyBad=!onlyBad;this.classList
 $('density').addEventListener('click',function(){detail=!detail;this.textContent=detail?'紧凑模式':'详细模式';this.classList.toggle('on',detail);$('tree').classList.toggle('detail',detail)});
 $('expandAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=true})});
 $('collapseAll').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#tree details'),function(d){d.open=false})});
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function allPages(root){return [].concat.apply([],root.categories.map(function(c){return c.pages}))}
+function findPage(root,href){return allPages(root).filter(function(p){return p.href===href})[0]}
+function readDraft(){
+  try{var raw=localStorage.getItem(KEY_DRAFT);if(!raw)return {pages:{}};var j=JSON.parse(raw);return j&&j.pages&&typeof j.pages==='object'?j:{pages:{}}}
+  catch(e){return {pages:{}}}
+}
+function saveDraft(){try{localStorage.setItem(KEY_DRAFT,JSON.stringify(draft))}catch(e){}}
+function applyAll(){
+  work=clone(doc);
+  Object.keys(draft.pages).forEach(function(href){
+    var p=findPage(work,href),ov=draft.pages[href];if(!p)return;
+    if(ov.order&&ov.order.length){
+      var map={};p.sections.forEach(function(s){map[s.id]=s});
+      var seen={},ids=ov.order.filter(function(id){if(map[id]&&!seen[id]){seen[id]=1;return true}return false});
+      p.sections.forEach(function(s){if(!seen[s.id])ids.push(s.id)});
+      p.sections=ids.map(function(id){return map[id]});
+    }
+    p.sections.forEach(function(s){
+      if(ov.nos&&Object.prototype.hasOwnProperty.call(ov.nos,s.id))s.no=ov.nos[s.id];
+      if(ov.folds&&Object.prototype.hasOwnProperty.call(ov.folds,s.id))s.foldDefault=ov.folds[s.id];
+    });
+  });
+}
+function ovFor(href){if(!draft.pages[href])draft.pages[href]={order:[],nos:{},folds:{}};var o=draft.pages[href];o.nos=o.nos||{};o.folds=o.folds||{};o.order=o.order||[];return o}
+function touch(prev){history.push(prev||clone(draft));if(history.length>30)history.shift();saveDraft();applyAll();renderEditPane();renderEditStatus()}
+function changeCount(){
+  var n=0;
+  allPages(work).forEach(function(p){
+    var base=findPage(doc,p.href);if(!base)return;
+    if(p.sections.map(function(s){return s.id}).join(',')!==base.sections.map(function(s){return s.id}).join(','))n++;
+    p.sections.forEach(function(s,i){
+      var b=base.sections[i];if(!b)return;
+      if(s.no!==b.no)n++;if(s.foldDefault!==b.foldDefault)n++;
+    });
+  });
+  return n;
+}
+function renderEditStatus(){
+  var n=changeCount();$('editStatus').textContent=n?(n+' 处改动 · 草稿只存在这台设备的浏览器里，不会发布到站点。'):'草稿只存在这台设备的浏览器里，不会发布到站点。';
+  $('editUndo').disabled=!history.length;
+}
+function renderEditTree(){
+  var text=editQ.trim().toLowerCase(),html=[],total=0;
+  work.categories.forEach(function(c){
+    var pv=c.pages.filter(function(p){return !text||(p.title+' '+p.href).toLowerCase().indexOf(text)>=0});
+    if(!pv.length)return;total+=pv.length;
+    html.push('<div class="tcat">'+esc(c.name)+'</div>');
+    pv.forEach(function(p){html.push('<button class="tpage'+(p.href===currentHref?' on':'')+'" data-href="'+esc(p.href)+'">'+esc(p.title)+'<i>'+p.sections.length+'</i></button>')});
+  });
+  $('editTreeList').innerHTML=html.join('')||'<div class="empty">没有匹配的页面。</div>';
+}
+function renderEditPane(){
+  var p=currentHref&&findPage(work,currentHref);
+  if(!p){$('editPane').innerHTML='<h2>选一个页面开始</h2><div class="ph">左侧点页面 → 这里按大纲顺序改编号、切折叠、拖拽排序。</div>';return}
+  var counts={};p.sections.forEach(function(s){if(/^\d{2}$/.test(s.no))counts[s.no]=(counts[s.no]||0)+1});
+  var dup=Object.keys(counts).filter(function(k){return counts[k]>1});
+  var rows=p.sections.map(function(s){
+    var state=s.foldable?(s.foldDefault?'默认展开':'默认折叠'):'常驻';
+    var cls=s.foldable?(s.foldDefault?'open':'fold'):'';
+    return '<div class="orow" draggable="true" data-id="'+esc(s.id)+'">'+
+      '<span class="grip" title="拖动排序">⋮⋮</span>'+
+      '<input class="ono'+(dup.indexOf(s.no)>=0?' bad':'')+'" value="'+esc(s.no)+'" aria-label="章节编号">'+
+      '<span class="otitle"><a href="'+esc(p.href)+'#'+esc(s.id)+'" target="_blank">'+esc(s.title||'（无标题）')+'</a></span>'+
+      '<span class="oanchor">'+esc(s.id||'—')+'</span>'+
+      '<button class="ofold '+cls+'"'+(s.foldable?'':' disabled')+'>'+state+'</button></div>';
+  }).join('');
+  $('editPane').innerHTML='<h2>'+esc(p.title)+'</h2><div class="ph">'+esc(p.href)+' · '+p.sections.length+' 节 · 拖左侧手柄调整顺序，编号只改显示值，锚点不动</div>'+rows+
+    '<div id="editMsg">'+(dup.length?'⚠ 编号重复：'+dup.map(function(x){return esc(x)}).join('、'):'')+'</div>';
+}
+function enterEdit(){
+  draft=readDraft();history=[];applyAll();
+  $('app').hidden=true;$('editApp').hidden=false;$('mode').classList.add('on');$('mode').textContent='编辑原型中';
+  renderEditTree();renderEditPane();renderEditStatus();
+}
+function backView(){$('editApp').hidden=true;$('app').hidden=false;$('mode').classList.remove('on');$('mode').textContent='进入编辑原型'}
+$('mode').addEventListener('click',function(){if($('editApp').hidden)enterEdit();else backView()});
+$('editBack').addEventListener('click',backView);
+$('editQ').addEventListener('input',function(e){editQ=e.target.value;renderEditTree()});
+$('editTreeList').addEventListener('click',function(e){
+  var b=e.target.closest('.tpage');if(!b)return;currentHref=b.getAttribute('data-href');renderEditTree();renderEditPane();
+});
+$('editPane').addEventListener('change',function(e){
+  if(!e.target.classList.contains('ono')||!currentHref)return;
+  var prev=clone(draft),row=e.target.parentNode,id=row.getAttribute('data-id'),ov=ovFor(currentHref);
+  ov.nos[id]=e.target.value.trim();touch(prev);
+});
+$('editPane').addEventListener('click',function(e){
+  if(!e.target.classList.contains('ofold')||!currentHref||e.target.disabled)return;
+  var prev=clone(draft),row=e.target.parentNode,id=row.getAttribute('data-id'),ov=ovFor(currentHref);
+  var p=findPage(work,currentHref),s=p.sections.filter(function(x){return x.id===id})[0];
+  ov.folds[id]=!s.foldDefault;touch(prev);
+});
+$('editPane').addEventListener('dragstart',function(e){
+  var row=e.target.closest('.orow');if(!row)return;dragId=row.getAttribute('data-id');row.classList.add('dragging');
+});
+$('editPane').addEventListener('dragend',function(){[].forEach.call($('editPane').querySelectorAll('.orow'),function(r){r.classList.remove('dragging','over')});dragId=null});
+$('editPane').addEventListener('dragover',function(e){var row=e.target.closest('.orow');if(!row)return;e.preventDefault();row.classList.add('over')});
+$('editPane').addEventListener('dragleave',function(e){var row=e.target.closest('.orow');if(row)row.classList.remove('over')});
+$('editPane').addEventListener('drop',function(e){
+  var row=e.target.closest('.orow');if(!row||!dragId||!currentHref)return;e.preventDefault();
+  var to=row.getAttribute('data-id'),p=findPage(work,currentHref),ids=p.sections.map(function(s){return s.id});
+  var from=ids.indexOf(dragId),dest=ids.indexOf(to);if(from<0||dest<0||from===dest)return;
+  var prev=clone(draft);ids.splice(from,1);ids.splice(dest,0,dragId);ovFor(currentHref).order=ids;touch(prev);
+});
+$('editUndo').addEventListener('click',function(){
+  if(!history.length)return;draft=history.pop();saveDraft();applyAll();renderEditTree();renderEditPane();renderEditStatus();
+});
+$('editReset').addEventListener('click',function(){
+  if(!window.confirm('清空本机草稿、恢复清单原样？'))return;
+  draft={pages:{}};history=[];try{localStorage.removeItem(KEY_DRAFT)}catch(e){};applyAll();renderEditTree();renderEditPane();renderEditStatus();
+});
+$('editExport').addEventListener('click',function(){
+  var payload={generatedAt:new Date().toISOString(),basedOn:doc.generatedAt,draft:draft};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aegis-structure-draft.json';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+});
 if(pass){post({action:'auth',pass:pass}).then(enter).catch(function(){sessionStorage.removeItem(KEY_PASS);pass='';$('gate').hidden=false})}
 })();
 </script>
