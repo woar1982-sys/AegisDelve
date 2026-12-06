@@ -265,6 +265,37 @@
   .rail .chip.on i{color:var(--teal)}
   .rail-foot{margin-top:18px;padding:13px 10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.8;color:var(--dim)}
   .rail-foot b{display:block;font:600 10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
+  .rail-head{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+  .view-btn{font:12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--teal);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 8px;cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s}
+  .view-btn:hover{border-color:var(--teal);background:var(--tealbg)}
+  .view-btn.on{border-color:var(--teal);background:var(--tealbg)}
+  .view-btn .caret{float:right;color:var(--dim);font-size:11px}
+  .view-btn .badge{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:8px;background:var(--teal);color:#fff;font:10.5px/16px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
+  body.editing .view-btn{display:none}
+  .view-panel{position:absolute;top:100%;left:0;width:320px;max-height:66vh;overflow:auto;z-index:40;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;display:none;box-shadow:0 8px 24px rgba(18,37,34,.12)}
+  .view-panel.open{display:block}
+  .view-top{display:flex;gap:6px;margin-bottom:10px}
+  .view-top button{flex:1;font:11.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:5px;padding:5px 4px;cursor:pointer;white-space:nowrap}
+  .view-top button.on{color:var(--teal);border-color:var(--teal);background:var(--tealbg)}
+  .view-hint{font-size:11px;line-height:1.6;color:var(--dim);margin-bottom:10px}
+  .view-cat{border-top:1px solid var(--line);padding:8px 0 4px}
+  .view-cat:first-of-type{border-top:0}
+  .view-line{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--foreground)}
+  .view-line input{margin:0;accent-color:var(--teal);cursor:pointer;flex:none}
+  .view-line .cnt{margin-left:auto;font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+  .view-toggle{font:11px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--teal);background:none;border:0;cursor:pointer;padding:0 2px}
+  .view-pages{padding:4px 0 2px 20px;display:none}
+  .view-pages.open{display:block}
+  .view-pages label{display:flex;align-items:center;gap:7px;font-size:11.5px;line-height:1.9;color:var(--muted);cursor:pointer}
+  .view-pages label.off{opacity:.42;cursor:default}
+  .view-pages input{margin:0;accent-color:var(--teal);flex:none}
+  .view-foot{display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .view-foot button{flex:1;font:11.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:5px;padding:6px 4px;cursor:pointer}
+  .view-foot button:hover{border-color:var(--teal);color:var(--teal)}
+  .view-hidden{display:none!important}
+  .view-empty{margin:8px 0 20px;padding:14px 16px;border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--muted);background:var(--tealbg)}
+  .view-empty button{font:12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--teal);background:var(--paper);border:1px solid var(--teal);border-radius:5px;padding:4px 10px;cursor:pointer;margin-left:8px}
+  @media(max-width:760px){.view-panel{position:static;width:100%;max-height:none;margin-top:8px;box-shadow:none}}
   .cat-band{display:flex;align-items:baseline;gap:12px;margin:4px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
   .cat-band:not(:first-child){margin-top:34px}
   .cat-band .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.06em}
@@ -358,7 +389,7 @@
     <h2>作品 · INDEX　/　按类别归档的十四座实验台</h2>
     <div class="index-layout" id="cards">
       <aside class="rail">
-        <div class="rail-head">INDEX — 快速导览</div>
+        <div class="rail-head"><span>INDEX — 快速导览</span><button class="view-btn" id="viewBtn" type="button" aria-expanded="false">自定义显示 <span class="caret">▾</span></button></div>
         <div class="chips" id="chips">
 <span class="chip on" data-f="all">全部目录 <i>63</i></span>
 <span class="chip" data-f="aero">航天 <i>02</i></span>
@@ -374,8 +405,10 @@
 <span class="chip" data-f="water">中国地理 <i>04</i></span>
 </div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
+        <div class="view-panel" id="viewPanel"></div>
       </aside>
       <div class="catalog">
+        <div class="view-empty" id="viewEmpty" hidden>当前没有显示任何分类。<button type="button" id="viewRestore">恢复全部</button></div>
         <div class="cat-band" id="cat-aero"><span class="no">01</span><span class="zh">航天</span><span class="en">AEROSPACE</span><span class="num">02 ENTRY</span></div>
         <div class="grid3">
           <a class="work" data-cat="aero" href="/starship/" data-w="w1">
@@ -2577,6 +2610,128 @@ var AegisOrder=(function(){
   function load(s){try{return normalize(JSON.parse(s));}catch(e){return clone(DEF);}}
   apply(load(localStorage.getItem('aegisdelve.order.v2')));
   return {KEY:KEY,DEF:clone(DEF),read:read,apply:apply,serialize:serialize,load:load,normalize:normalize};
+})();
+</script>
+
+<script>
+/* ===== 访客自定义显示：分类 / 页面两级隐藏，只存本机，无需登录 ===== */
+var AegisView=(function(){
+  var LS='aegisdelve.view.v1';
+  var DEF={m:'hide',h:{c:[],p:[]},o:{c:[],p:[]}};
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  function load(){
+    try{
+      var v=JSON.parse(localStorage.getItem(LS));
+      if(!v||typeof v!=='object')return clone(DEF);
+      return {m:v.m==='only'?'only':'hide',
+        h:{c:(v.h&&v.h.c)||[],p:(v.h&&v.h.p)||[]},
+        o:{c:(v.o&&v.o.c)||[],p:(v.o&&v.o.p)||[]}};
+    }catch(e){return clone(DEF);}
+  }
+  var state=load(),opened=false;
+  function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function bands(){return [].slice.call(document.querySelectorAll('.catalog>.cat-band'));}
+  function gridOf(b){var n=b.nextElementSibling;return n&&n.classList.contains('grid3')?n:null;}
+  function cid(b){return (b.id||'').replace(/^cat-/,'');}
+  function wid(w){return w.getAttribute('data-w')||'';}
+  function title(w){var h=w.querySelector('h3');return h?h.textContent.trim():wid(w);}
+  function has(s){return s.c.length>0||s.p.length>0;}
+  function set(){return state.m==='only'?state.o:state.h;}
+  function syncBtn(){
+    var b=document.getElementById('viewBtn');if(!b)return;
+    var s=set(),n=s.c.length+s.p.length;
+    b.innerHTML='自定义显示'+(n?' <span class="badge">'+n+'</span>':'')+' <span class="caret">'+(opened?'▴':'▾')+'</span>';
+    b.setAttribute('aria-expanded',opened?'true':'false');
+    b.classList.toggle('on',opened||n>0);
+  }
+  function apply(){
+    var cat=document.querySelector('.catalog');if(!cat)return;
+    var editing=document.body.classList.contains('editing'),visible=0,total=0;
+    bands().forEach(function(b){
+      var k=cid(b),g=gridOf(b),ws=g?[].slice.call(g.querySelectorAll('.work')):[],cv,pv={};
+      if(editing){cv=true;ws.forEach(function(w){pv[wid(w)]=true;});}
+      else if(state.m==='hide'){
+        cv=state.h.c.indexOf(k)<0;
+        ws.forEach(function(w){pv[wid(w)]=cv&&state.h.p.indexOf(wid(w))<0;});
+      }else if(!has(state.o)){
+        cv=true;ws.forEach(function(w){pv[wid(w)]=true;});
+      }else{
+        cv=state.o.c.indexOf(k)>=0;
+        ws.forEach(function(w){pv[wid(w)]=cv||state.o.p.indexOf(wid(w))>=0;});
+      }
+      b.classList.toggle('view-hidden',!cv);
+      if(g)g.classList.toggle('view-hidden',!cv);
+      var shown=0;
+      ws.forEach(function(w){var on=cv&&pv[wid(w)];w.classList.toggle('view-hidden',!on);if(on)shown++;});
+      var chip=document.querySelector('#chips .chip[data-f="'+k+'"]');
+      if(chip){chip.classList.toggle('view-hidden',!cv);var i=chip.querySelector('i');if(i)i.textContent=('0'+shown).slice(-2);}
+      if(cv){
+        visible++;
+        var no=b.querySelector('.no');if(no)no.textContent=('0'+visible).slice(-2);
+        var num=b.querySelector('.num');if(num)num.textContent=('0'+shown).slice(-2)+' ENTRY';
+        total+=shown;
+      }
+    });
+    var all=document.querySelector('#chips .chip[data-f="all"]'),ai=all&&all.querySelector('i');
+    if(ai)ai.textContent=String(total);
+    var empty=document.getElementById('viewEmpty');
+    if(empty)empty.hidden=editing||visible>0;
+    syncBtn();
+  }
+  function render(){
+    var p=document.getElementById('viewPanel');if(!p)return;
+    var only=state.m==='only',s=set();
+    var h='<div class="view-top"><button type="button" data-mode="hide" class="'+(only?'':'on')+'">隐藏所选</button><button type="button" data-mode="only" class="'+(only?'on':'')+'">只看所选</button></div>';
+    h+='<div class="view-hint">'+(only?'只显示勾选的分类或页面；没勾任何项则显示全部。':'勾选的分类或页面将被隐藏；没勾的全都显示。')+'</div>';
+    bands().forEach(function(b){
+      var k=cid(b),g=gridOf(b),ws=g?[].slice.call(g.querySelectorAll('.work')):[];
+      var name=(b.querySelector('.zh')||{}).textContent||k;
+      var ck=s.c.indexOf(k)>=0,selP=ws.filter(function(w){return s.p.indexOf(wid(w))>=0;}).length;
+      h+='<div class="view-cat"><div class="view-line"><input type="checkbox" data-k="c" data-id="'+esc(k)+'"'+(ck?' checked':'')+'><span>'+esc(name)+'</span>'+
+        (ws.length?'<i class="cnt">'+ws.length+'</i><button type="button" class="view-toggle" data-exp="'+esc(k)+'">页面'+(selP?' · '+selP:'')+' ▾</button>':'')+'</div><div class="view-pages" data-pages="'+esc(k)+'">';
+      ws.forEach(function(w){h+='<label'+(ck?' class="off"':'')+'><input type="checkbox" data-k="p" data-id="'+esc(wid(w))+'"'+(s.p.indexOf(wid(w))>=0?' checked':'')+'>'+esc(title(w))+'</label>';});
+      h+='</div></div>';
+    });
+    h+='<div class="view-foot"><button type="button" data-act="reset">恢复全部</button><button type="button" data-act="done">完成</button></div>';
+    p.innerHTML=h;
+  }
+  function close(){opened=false;var p=document.getElementById('viewPanel');if(p)p.classList.remove('open');syncBtn();}
+  function toggle(){
+    var p=document.getElementById('viewPanel');if(!p)return;
+    opened=!opened;p.classList.toggle('open',opened);
+    if(opened){render();[].slice.call(p.querySelectorAll('.view-top button')).forEach(function(b){b.className=b.getAttribute('data-mode')===state.m?'on':'';});}
+    syncBtn();
+  }
+  var btn=document.getElementById('viewBtn'),panel=document.getElementById('viewPanel');
+  if(btn)btn.addEventListener('click',toggle);
+  if(panel){
+    panel.addEventListener('change',function(e){
+      var t=e.target,k=t.getAttribute&&t.getAttribute('data-k'),id=t.getAttribute&&t.getAttribute('data-id');
+      if(!k||!id)return;
+      var s=set(),arr=k==='c'?s.c:s.p,i=arr.indexOf(id);
+      if(t.checked&&i<0)arr.push(id);
+      if(!t.checked&&i>=0)arr.splice(i,1);
+      save();apply();render();
+    });
+    panel.addEventListener('click',function(e){
+      var t=e.target,mode=t.getAttribute&&t.getAttribute('data-mode'),exp=t.getAttribute&&t.getAttribute('data-exp'),act=t.getAttribute&&t.getAttribute('data-act');
+      if(mode){state.m=mode==='only'?'only':'hide';save();apply();render();return;}
+      if(exp){var box=panel.querySelector('.view-pages[data-pages="'+exp+'"]');if(box)box.classList.toggle('open');return;}
+      if(act==='done'){close();return;}
+      if(act==='reset'){state=clone(DEF);save();apply();render();return;}
+    });
+    document.addEventListener('click',function(e){
+      if(!opened||panel.contains(e.target)||(btn&&btn.contains(e.target)))return;
+      close();
+    });
+  }
+  var restore=document.getElementById('viewRestore');
+  if(restore)restore.addEventListener('click',function(){state=clone(DEF);save();apply();render();});
+  if(window.AegisOrder){var orig=AegisOrder.apply;AegisOrder.apply=function(o){orig(o);apply();};}
+  try{new MutationObserver(function(){apply();}).observe(document.body,{attributes:true,attributeFilter:['class']});}catch(e){}
+  apply();
+  return {KEY:LS,apply:apply,render:render,state:function(){return clone(state);},reset:function(){state=clone(DEF);save();apply();render();}};
 })();
 </script>
 
