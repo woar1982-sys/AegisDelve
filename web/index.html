@@ -265,14 +265,14 @@
   .rail .chip.on i{color:var(--teal)}
   .rail-foot{margin-top:18px;padding:13px 10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.8;color:var(--dim)}
   .rail-foot b{display:block;font:600 10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
-  .rail-head{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+  .rail-head{display:flex;flex-direction:column;gap:9px;align-items:stretch;position:relative}
   .view-btn{font:12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--teal);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 8px;cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s}
   .view-btn:hover{border-color:var(--teal);background:var(--tealbg)}
   .view-btn.on{border-color:var(--teal);background:var(--tealbg)}
   .view-btn .caret{float:right;color:var(--dim);font-size:11px}
   .view-btn .badge{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:8px;background:var(--teal);color:#fff;font:10.5px/16px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
   body.editing .view-btn{display:none}
-  .view-panel{position:absolute;top:100%;left:0;width:320px;max-height:66vh;overflow:auto;z-index:40;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;display:none;box-shadow:0 8px 24px rgba(18,37,34,.12)}
+  .view-panel{position:absolute;top:calc(100% + 6px);left:0;width:320px;max-height:66vh;overflow:auto;z-index:40;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;display:none;box-shadow:0 8px 24px rgba(18,37,34,.12)}
   .view-panel.open{display:block}
   .view-top{display:flex;gap:6px;margin-bottom:10px}
   .view-top button{flex:1;font:11.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:5px;padding:5px 4px;cursor:pointer;white-space:nowrap}
@@ -389,7 +389,8 @@
     <h2>作品 · INDEX　/　按类别归档的十四座实验台</h2>
     <div class="index-layout" id="cards">
       <aside class="rail">
-        <div class="rail-head"><span>INDEX — 快速导览</span><button class="view-btn" id="viewBtn" type="button" aria-expanded="false">自定义显示 <span class="caret">▾</span></button></div>
+        <div class="rail-head"><span>INDEX — 快速导览</span><button class="view-btn" id="viewBtn" type="button" aria-expanded="false">自定义显示 <span class="caret">▾</span></button>
+        <div class="view-panel" id="viewPanel"></div></div>
         <div class="chips" id="chips">
 <span class="chip on" data-f="all">全部目录 <i>63</i></span>
 <span class="chip" data-f="aero">航天 <i>02</i></span>
@@ -405,7 +406,6 @@
 <span class="chip" data-f="water">中国地理 <i>04</i></span>
 </div>
         <div class="rail-foot"><b>HOW TO USE</b>点类别名直接跳到那一组；每张预览图都可点开，进入完整实验台。</div>
-        <div class="view-panel" id="viewPanel"></div>
       </aside>
       <div class="catalog">
         <div class="view-empty" id="viewEmpty" hidden>当前没有显示任何分类。<button type="button" id="viewRestore">恢复全部</button></div>
