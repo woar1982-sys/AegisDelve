@@ -343,7 +343,7 @@ footer a{text-decoration:none}
 })();
 </script>
 
-<!-- AegisDelve 图库区块 · 5 张四川盆地地质科普图，一行 3 张，点击全屏 -->
+<!-- AegisDelve 图库区块 · 6 张四川盆地地质科普图，一行 3 张，点击全屏 -->
 <section class="photoWall" id="photoWall">
   <div class="pwHead"><b>图集 · 四川盆地的海湖之变</b><span>6 张 · 一行三张 · 点击全屏 · Esc 或 × 退出</span></div>
   <div class="pwGrid">
@@ -382,10 +382,13 @@ footer a{text-decoration:none}
 .pw-item:hover,.pw-item:focus-visible{box-shadow:0 4px 18px rgba(24,62,59,.18);transform:translateY(-2px)}
 .pw-item img{width:100%;height:auto;display:block}
 .pwCredit{font-size:11.5px;color:var(--muted,#647770);line-height:1.8;margin:11px 0 0;padding-top:9px;border-top:1px dashed var(--line,#d5dfd5)}
-.pwLightbox{position:fixed;inset:0;z-index:2147483100;background:rgba(6,12,16,.96);display:none;align-items:center;justify-content:center;padding:52px 18px 18px}
-.pwLightbox.show{display:flex}
-.pwLightbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
-.pwClose{position:absolute;right:18px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#fff;font-size:25px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.pwLightbox{position:fixed;inset:0;z-index:2147483100;background:rgba(6,12,16,.96);display:none;align-items:flex-start;justify-content:flex-start;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+.pwLightbox.show{display:block}
+html.pw-locked,html.pw-locked body{touch-action:none;overscroll-behavior:none}
+.pwLightbox img{position:absolute;left:0;top:0;max-width:none;max-height:none;object-fit:contain;display:block;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5);transform-origin:0 0;will-change:transform;cursor:zoom-in;touch-action:none}
+.pwLightbox img.pw-zoomed{cursor:grab}
+.pwLightbox img.pw-drag{cursor:grabbing}
+.pwClose{position:absolute;right:18px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#fff;font-size:25px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2;touch-action:manipulation}
 .pwClose:hover{background:rgba(255,255,255,.22)}
 @media(max-width:700px){.photoWall{padding:13px 12px}.pwGrid{gap:6px}.pwClose{right:10px;top:8px;width:36px;height:36px}}
 </style>
@@ -395,18 +398,94 @@ footer a{text-decoration:none}
   if(!wall) return;
   var lb=document.getElementById('pwLightbox'),big=document.getElementById('pwBig'),close=document.getElementById('pwClose');
   var items=Array.prototype.slice.call(wall.querySelectorAll('.pw-item'));
-  function open(el){
-    var img=el.querySelector('img'); if(!img) return;
-    big.src=img.src; big.alt=img.alt||''; lb.classList.add('show'); close.focus();
+  var MIN_S=1,MAX_S=8,tx=0,ty=0,scale=1,baseW=0,baseH=0;
+  var pointers={},pinch=null,drag=null,suppressClick=false;
+  function shown(){return lb.classList.contains('show');}
+  function vp(){return {w:window.innerWidth||document.documentElement.clientWidth||1024,h:window.innerHeight||document.documentElement.clientHeight||768};}
+  function pts(){var a=[];for(var k in pointers){if(Object.prototype.hasOwnProperty.call(pointers,k))a.push({id:+k,x:pointers[k].x,y:pointers[k].y});}return a;}
+  function dist(a){var dx=a[0].x-a[1].x,dy=a[0].y-a[1].y;return Math.sqrt(dx*dx+dy*dy)||1;}
+  function mid(a){return {x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};}
+  function clampPan(){
+    var v=vp();
+    if(baseW*scale<=v.w)tx=(v.w-baseW*scale)/2;else tx=Math.max(v.w-baseW*scale,Math.min(0,tx));
+    if(baseH*scale<=v.h)ty=(v.h-baseH*scale)/2;else ty=Math.max(v.h-baseH*scale,Math.min(0,ty));
   }
-  function shut(){lb.classList.remove('show'); big.removeAttribute('src');}
+  function apply(){clampPan();big.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';big.classList.toggle('pw-zoomed',scale>1.005);}
+  function fitInfo(){
+    var v=vp(),iw=big.naturalWidth||864,ih=big.naturalHeight||1152;
+    var s=Math.min(v.w/iw,v.h/ih),w=iw*s,h=ih*s;
+    return {vw:v.w,vh:v.h,iw:iw,ih:ih,scale:s,w:w,h:h,x:(v.w-w)/2,y:(v.h-h)/2};
+  }
+  function fit(){
+    var f=fitInfo();baseW=f.w;baseH=f.h;scale=1;tx=f.x;ty=f.y;
+    big.style.width=f.w+'px';big.style.height=f.h+'px';apply();return f;
+  }
+  function zoomAt(next,cx,cy){
+    next=Math.max(MIN_S,Math.min(MAX_S,next));
+    if(Math.abs(next-scale)<1e-4)return;
+    var r=next/scale;tx=cx-(cx-tx)*r;ty=cy-(cy-ty)*r;scale=next;apply();
+  }
+  function open(el){
+    var img=el.querySelector('img');if(!img)return;
+    pointers={};pinch=null;drag=null;suppressClick=false;
+    big.onload=fit;big.src=img.src;big.alt=img.alt||'';fit();
+    lb.classList.add('show');document.documentElement.classList.add('pw-locked');document.body.classList.add('pw-locked');
+    if(close.focus)close.focus({preventScroll:true});
+  }
+  function shut(){
+    lb.classList.remove('show');document.documentElement.classList.remove('pw-locked');document.body.classList.remove('pw-locked');
+    big.onload=null;big.removeAttribute('src');big.style.width='';big.style.height='';big.style.transform='';
+    big.classList.remove('pw-zoomed','pw-drag');pointers={};pinch=null;drag=null;tx=0;ty=0;scale=1;baseW=0;baseH=0;
+  }
+  // Safari 双指缩放页面：灯箱打开期间拦掉，退出后完全恢复
+  function blockGesture(e){if(shown())e.preventDefault();}
+  ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,blockGesture,{passive:false});});
+
+  big.addEventListener('pointerdown',function(e){
+    if(!shown())return;
+    e.preventDefault();e.stopPropagation();
+    try{big.setPointerCapture(e.pointerId);}catch(_){}
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};suppressClick=true;
+    var a=pts();
+    if(a.length===1){drag={id:a[0].id,x:a[0].x,y:a[0].y};if(scale>1)big.classList.add('pw-drag');}
+    else if(a.length===2){pinch={d:dist(a),m:mid(a),s:scale,x:tx,y:ty};drag=null;big.classList.remove('pw-drag');}
+  });
+  big.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    e.preventDefault();pointers[e.pointerId].x=e.clientX;pointers[e.pointerId].y=e.clientY;
+    var a=pts();
+    if(a.length>=2&&pinch){
+      var d=dist(a),m=mid(a),ns=Math.max(MIN_S,Math.min(MAX_S,pinch.s*d/pinch.d)),r=ns/pinch.s;
+      tx=m.x-(pinch.m.x-pinch.x)*r;ty=m.y-(pinch.m.y-pinch.y)*r;scale=ns;apply();suppressClick=true;
+    }else if(drag&&drag.id===e.pointerId&&scale>1){
+      tx+=e.clientX-drag.x;ty+=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;apply();suppressClick=true;
+    }
+  });
+  function endPointer(e){
+    if(!pointers[e.pointerId])return;
+    delete pointers[e.pointerId];
+    var a=pts();
+    if(a.length<2)pinch=null;
+    drag=a.length===1?{id:a[0].id,x:a[0].x,y:a[0].y}:null;
+    big.classList.remove('pw-drag');
+    if(!a.length)setTimeout(function(){suppressClick=false;},0);
+  }
+  big.addEventListener('pointerup',endPointer);
+  big.addEventListener('pointercancel',endPointer);
+  big.addEventListener('wheel',function(e){if(!shown())return;e.preventDefault();zoomAt(scale*Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY);},{passive:false});
+  big.addEventListener('dblclick',function(e){if(!shown())return;e.preventDefault();zoomAt(scale>1.2?1:2.5,e.clientX,e.clientY);});
+  lb.addEventListener('wheel',function(e){if(shown())e.preventDefault();},{passive:false});
+  lb.addEventListener('touchmove',function(e){if(shown()&&e.touches.length>1)e.preventDefault();},{passive:false});
+  window.addEventListener('resize',function(){if(shown())fit();});
+
   items.forEach(function(el){
     el.addEventListener('click',function(){open(el);});
     el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el);}});
   });
   close.addEventListener('click',shut);
-  lb.addEventListener('click',function(e){if(e.target===lb)shut();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('show'))shut();});
+  lb.addEventListener('click',function(e){if(shown()&&e.target===lb&&!suppressClick)shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&shown())shut();});
+  window.__PW__={open:open,shut:shut,fit:fit,fitInfo:fitInfo,status:function(){return {shown:shown(),scale:scale,tx:tx,ty:ty,baseW:baseW,baseH:baseH};}};
 })();
 </script>
 </div>

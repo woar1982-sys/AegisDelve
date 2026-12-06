@@ -167,5 +167,26 @@ M.state.route='south';M.tourGo(3);
 ok(M.state.sel===routes.south[3],'导览第 4 站选中正确');
 ok(d.querySelector('.tnode.on').getAttribute('data-node')===routes.south[3],'分叉图高亮跟随导览');
 
+console.log('===== 岷江页 · 图库全屏与图片缩放 =====');
+ok(!!w.__PW__,'图库灯箱暴露 __PW__ 测试钩子');
+const lb=d.getElementById('pwLightbox'),big=d.getElementById('pwBig');
+const cssText=[...d.querySelectorAll('style')].map(function(s){return s.textContent;}).join('\n');
+ok(/\.pwLightbox\s*\{[^}]*touch-action\s*:\s*none/.test(cssText),'灯箱禁用浏览器手势');
+ok(/\.pwLightbox\s*\{[^}]*padding\s*:\s*0/.test(cssText),'灯箱无内边距，图片可用满整屏');
+w.__PW__.open(d.querySelector('.pw-item'));
+ok(lb.classList.contains('show'),'点击图库进入全屏');
+ok(d.documentElement.classList.contains('pw-locked')&&d.body.classList.contains('pw-locked'),'全屏期间锁定页面双指缩放');
+const fit=w.__PW__.fitInfo(),expect=Math.min(w.innerWidth/864,w.innerHeight/1152);
+ok(Math.abs(fit.scale-expect)<1e-9,'按视口等比撑满，scale='+fit.scale.toFixed(4));
+ok(Math.abs(fit.x)<1e-6||Math.abs(fit.y)<1e-6,'图片至少一边顶到屏幕边缘（另一方向留白）');
+ok(fit.w<=fit.vw+1e-6&&fit.h<=fit.vh+1e-6,'图片完全落在屏幕内，不越界');
+w.__PW__.shut();
+ok(!lb.classList.contains('show')&&!d.documentElement.classList.contains('pw-locked')&&!d.body.classList.contains('pw-locked'),
+  '退出后灯箱关闭且页面触摸/滚动状态恢复');
+ok(big.style.transform===''&&big.style.width===''&&big.style.height===''&&!big.hasAttribute('src'),
+  '退出后大图样式与 src 清空，不残留放大');
+const st=w.__PW__.status();
+ok(!st.shown&&st.scale===1&&st.tx===0&&st.ty===0,'退出后缩放/位移状态归零');
+
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);
