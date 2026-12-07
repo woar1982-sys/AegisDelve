@@ -32,6 +32,8 @@ ok(posText.indexOf('统筹层')>=0,'定位节声明统筹层视角属性（SCOR 
 const mapText=d.getElementById('riskmap').textContent.replace(/\s+/g,'');
 ['供应中断','运营故障','需求波动','物流受阻','外部事件','合规与信息'].forEach(k=>ok(mapText.indexOf(k)>=0,'风险地图含风险源 '+k));
 ['可见性','冗余','柔性','恢复'].forEach(k=>ok(mapText.indexOf(k)>=0,'风险地图含韧性能力 '+k));
+ok(mapText.indexOf('共享率越高，单点缺陷的召回半径越大')>=0,'风险地图含共用件缺陷放大跨域金句');
+ok(mapText.indexOf('460万辆')>=0,'共用件缺陷放大含 460 万辆召回实证');
 
 console.log('== 双 Tab：方法主线 / 计算可选 ==');
 const tabs=[].slice.call(d.querySelectorAll('#methodTabs .tab'));

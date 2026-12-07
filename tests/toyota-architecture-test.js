@@ -13,9 +13,12 @@ const d=ty.document;
 ok(d.title.includes('丰田')&&d.title.includes('多动力共线'),'丰田页标题正确');
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/toyota-architecture/','canonical 路径为 /toyota-architecture/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
-const secIds=['terms','reality','family','multipower','matrix','arene','china','systems','products','fcev','videos'];
+const secIds=['terms','reality','organization','family','multipower','matrix','arene','china','systems','products','fcev','videos'];
 secIds.forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===11,'共 11 个内容章节');
+ok(d.querySelectorAll('main section.sec').length===12,'共 12 个内容章节');
+const org=d.getElementById('organization');
+ok(org&&org.querySelectorAll('.axis').length===2,'组织先行 CE 一分为二两栏');
+ok(org&&org.textContent.includes('不良率降至 1/10')&&org.textContent.includes('34 万员工'),'组织先行含不良率与 34 万员工重排');
 ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'口径与来源 details 默认折叠');
 const txt=d.body.textContent;
 

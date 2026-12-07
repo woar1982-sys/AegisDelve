@@ -14,9 +14,12 @@ ok(d.title.includes('大众')&&d.title.includes('PQ')&&d.title.includes('SSP'),'
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/volkswagen-architecture/','canonical 路径为 /volkswagen-architecture/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 
-const secIds=['terms','coordinate','converge','mqlab','oilelectric','dual','vega','systems','products','videos'];
+const secIds=['terms','coordinate','converge','pitfalls','mqlab','oilelectric','dual','vega','systems','products','videos'];
 secIds.forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===10,'共 10 个内容章节');
+ok(d.querySelectorAll('main section.sec').length===11,'共 11 个内容章节');
+const pitfalls=d.getElementById('pitfalls');
+ok(pitfalls&&pitfalls.querySelectorAll('.term').length===2,'跑偏实证两张卡');
+ok(pitfalls&&pitfalls.textContent.includes('156 家')&&pitfalls.textContent.includes('460 万辆'),'跑偏实证含 156 家供应商与 460 万辆召回');
 ok(!!d.getElementById('source')&&d.getElementById('source').tagName==='DETAILS'&&!d.getElementById('source').hasAttribute('open'),'口径与来源 details 默认折叠');
 
 console.log('== 专有名词权威全称（前置） ==');

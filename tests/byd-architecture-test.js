@@ -156,5 +156,11 @@ ok(!!bydCard,'总览页比亚迪卡存在');
 ok(bydCard&&bydCard.querySelector('a[href="/byd-architecture/"]'),'比亚迪卡含进入专属页入口');
 ok(bydCard&&bydCard.textContent.includes('璇玑架构'),'比亚迪卡电子口径');
 
+console.log('== 垂直整合反哺：另一条成本曲线 ==');
+const bydPage=load('web/byd-architecture/index.html').document;
+const hist=bydPage.getElementById('history');
+ok(hist&&hist.textContent.includes('两个独立变量'),'垂直整合史声明通用率与自研深度是两个独立变量');
+ok(hist&&hist.textContent.includes('10 个百分点')&&hist.textContent.includes('16.6%'),'反哺含零跑 10 个点与吉利 16.6% 对照');
+
 console.log('\n结果: '+pass+' 通过, '+fail+' 失败');
 process.exit(fail?1:0);
