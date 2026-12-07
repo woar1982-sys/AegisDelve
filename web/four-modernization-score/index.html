@@ -1,0 +1,345 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>四化成熟度评分卡 · 平台化自评实验台 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/four-modernization-score/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tri-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:300px minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo,.tri-grid{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:13px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.chk{display:flex!important;align-items:flex-start;gap:7px;font-size:11.5px!important;color:var(--muted)!important;line-height:1.5;margin-bottom:7px!important;cursor:pointer}
+.chk input{margin:3px 0 0;accent-color:var(--coral);flex:none}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--teal)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+.quote{font-size:13px;color:var(--ink);background:var(--tealbg);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:11px 15px;margin:12px 0}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#boundary">名实</a><a href="#dims">六维</a><a href="#modifier">两条修正</a><a href="#sdv">软件定义汽车</a><a href="#scorelab">实验台</a><a href="#presets">样本</a><a href="#source">口径</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">汽车架构与平台 · 四化专题工具页</div>
+<h1>把"我们平台化做得好"翻译成<em>六个可以打分的动作</em></h1>
+<p class="sub">"通用率 80%"听着漂亮，可它既没说零件种类砍了多少，也没说供应商数量降没降，更没说降本最后落进了毛利还是被价格战吃掉。<b>这页把四化拆成六个维度各打 1/3/5 分，再加两道修正——规模是底数，质量是一票否决</b>；软件定义汽车那部分单独成章，因为"电气通用化"这四维正在被它重写。</p>
+<div class="tags"><span>FOUR MODERNIZATIONS · SCORECARD</span><span>教学量表 · 非行业评级</span><span>数据口径截至 2026-12-07</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="boundary">
+  <div class="sec-h"><span class="no">00</span><h2>名实之辨 · 这不是行业评级，是一把自省的尺子</h2><span class="hint">先把边界画清楚，再看分数</span></div>
+  <p class="lead">评分卡出自本站四化调研，用来把"平台化做得好不好"从一句公关话拆成可核对的动作。它不是任何机构的标准，也不给企业排名。</p>
+  <div class="tri-grid">
+    <div class="card"><div class="no">WHAT IT IS</div><h3>一把诊断尺</h3><p>告诉你六维里哪一维最薄、薄在哪——比如"只报通用率、不报零件绝对数"就是 3 分而不是 5 分。</p><div class="k">用途：<b>理解结构，不用于对外评级</b></div></div>
+    <div class="card"><div class="no">WHAT IT IS NOT</div><h3>不是行业认证</h3><p>没有权威机构背书，没有审计口径。各平台披露的"降本 %"统计年份、车型组合都不同，不能横向比。</p><div class="k">禁比：<b>各平台降本百分比</b></div></div>
+    <div class="card"><div class="no">WHY 1/3/5</div><h3>三档逼你表态</h3><p>只给 1/3/5 三档，不给中间模糊分——"标杆 / 及格 / 跑偏"必须选一边，正好对应三种工程事实。</p><div class="k">来源：<b>四化调研报告 3.3 节</b></div></div>
+  </div>
+  <div class="note"><b>为什么顺序不能反：</b>四化按"改动代价由小到大"排列——零件标准化最便宜，电气通用化定型后再改结构等于推倒重来。所以前期工作决定后期自由度，评分时低维拖垮高维是常态。</div>
+</section>
+
+<section class="sec" id="dims">
+  <div class="sec-h"><span class="no">01</span><h2>六个维度 · 每维 1 / 3 / 5 分</h2><span class="hint">前四维是四化本体，后两维是组织与结果</span></div>
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>维度</th><th>5 分 · 标杆</th><th>3 分 · 及格</th><th>1 分 · 跑偏</th></tr></thead>
+    <tbody>
+      <tr><td>① 零件标准化</td><td>有零件种类收敛的绝对数（5000→800）且落到采购成本</td><td>只报"通用率 70%"，无绝对数</td><td>供应商数量不降反增</td></tr>
+      <tr><td>② 功能系列化</td><td>高低配共用功能架构，档位差异只是配置参数</td><td>部分功能成系列，仍有孤本开发</td><td>每个车型各开发一套</td></tr>
+      <tr><td>③ 结构模块化</td><td>硬点清单公开稳定，跨品牌共线有产量实证</td><td>有模块划分，但硬点常改</td><td>"模块"只是命名，改一处动全身</td></tr>
+      <tr><td>④ 电气通用化</td><td>线束长度、ECU 数、软件复用率三项都有数且逐代下降</td><td>只统一了硬件接口</td><td>线束/ECU 不降反增，软件按车型重写</td></tr>
+      <tr><td>⑤ 组织保障</td><td>有集团级标准制定权 + 复用激励</td><td>项目制松散协同</td><td>标准委员会形同虚设</td></tr>
+      <tr><td>⑥ 终验</td><td>费用率下降 + 质量指标改善 + 毛利率稳住</td><td>只有一两项改善</td><td>降本全被吃掉，或质量塌方</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>第④维在 SDV 时代要按新口径打：</b>"电气通用化"的 E（Electronics）本来就含可编程电子。今天这一维不只看线束和 ECU 数，还要看<b>算力底座、中间件、原子服务</b>的统一程度——所以第 03 节单独讲软件。大众 156 家方向盘供应商就是典型的"零件标准化没做完先喊模块化"，第①维只能给 1 分。</div>
+</section>
+
+<section class="sec" id="modifier">
+  <div class="sec-h"><span class="no">02</span><h2>两条修正 · 规模是底数，质量是一票否决</h2><span class="hint">六维基础分之外，还有两道关</span></div>
+  <div class="duo">
+    <div class="panel"><h3>修正一 · 规模乘数</h3><p>通用率是乘数，规模是底数。同一个 80% 通用率，年产 30 万和 8 万的平台，单车摊销差数千元——<b>没有产量的通用率只是发布会数字</b>。</p><p>实验台里规模分三档：<b>大规模（30 万+）系数 1.0</b>、<b>中规模（8–30 万）0.85</b>、<b>小规模（&lt;8 万）0.7</b>。</p></div>
+    <div class="panel"><h3>修正二 · 质量一票否决</h3><p>日产 CMF 通用率超 80%，科雷傲与奇骏故障同源，两年四次召回超 120 万辆；大众一颗螺丝波及 460 万辆——<b>共享率越高，单点缺陷的召回半径越大</b>。</p><p>所以质量塌方不是扣几分，是<b>封顶跑偏</b>：降本 KPI 压过质量 KPI 时，共用件从降本工具变成缺陷放大器。</p></div>
+  </div>
+  <div class="note warn"><b>降本还要看去向：</b>丰田把 TNGA 省下的开发资源回投产品力（燃油效率 +20%、刚性 +30~65%）；大众高尔夫 7 悬架缩水、起步价反涨 3000 元。勾选"降本被吃掉"会在基础分上再扣 10 分——<b>省下的钱看不见去向，降本就只是账面数字</b>。</div>
+</section>
+
+<section class="sec" id="sdv">
+  <div class="sec-h"><span class="no">03</span><h2>软件定义汽车 · 第四化的两次升维</h2><span class="hint">这一章决定第④维怎么打，也是四化未来的主线</span></div>
+  <p class="lead">很多人问：软件这么重要，要不要在四化之外加"第五化"？深挖标准、架构定义和中国产业实践之后的结论是——<b>没有第五化，只有第四化（电气通用化）的两次升维</b>。化还是四个，对象搬家了。</p>
+
+  <div class="quote">软件没有另立门户，它一直住在 E/E 里——SDV 时代改变的是第四化的对象，不是四化的数量。</div>
+
+  <div class="panel"><h3>为什么软件没有独立：标准层从一开始就把软件算在 E/E 内</h3><p>ISO 26262（国标 GB/T 34590 同框架）术语 1.31 明确：E/E 系统是"由电子和/或电气元件组成的系统，<b>包括可编程电子元件</b>"。母标准 IEC 61508 全名就是《电气/电子/<b>可编程电子</b>安全系统的功能安全》。从功能安全标准诞生起，软件就不是 E/E 的邻居，而是 E/E 的住户。</p></div>
+
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>革新点</th><th>过去（分布式 E/E）</th><th>现在（SDV）</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>① 架构形态</td><td>一功能一 ECU，上百个，CAN/LIN 点对点</td><td>中央计算 + 区域控制器（Zonal），千兆以太网 + TSN</td><td>线束减重约 30%，部分车型压到 1km 内</td></tr>
+      <tr><td>② 开发范式</td><td>面向信号，改一个功能重编所有相关 ECU</td><td>面向服务（SOA），API 预埋，跨域调度</td><td>跨域功能开发从半年压到 2 周</td></tr>
+      <tr><td>③ 交付形态</td><td>交付即定型</td><td>持续进化（OTA + 数据闭环）</td><td>车从一次性产品变成可经营的服务载体</td></tr>
+      <tr><td>④ 算力预埋</td><td>按当下需求配芯片</td><td>提前装高算力，靠 OTA 兑现</td><td>特斯拉 HW3 内存带宽仅 HW4 的 1/8，老车升不了无监督 FSD</td></tr>
+      <tr><td>⑤ 组织形态</td><td>软件是整车厂一个科室</td><td>独立法人与跨品牌平台</td><td>CARIAD、零束、亿咖通；华为乾崑覆盖 26 品牌 60+ 车型</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>革新的第一推动力就是软件需求：</b>全车 OTA、传感器原始数据流、跨域功能调度，都是 500kbps 的 CAN 总线和上百个供应商黑盒 ECU 扛不住的。<b>E/E 架构是被软件需求重塑的</b>——这也是为什么架构集中化能被算作第四化的一次升维。</div>
+
+  <div class="duo">
+    <div class="panel"><h3>第一次升维 · 统一对象从接插件到原子服务</h3><p>电气通用化过去统一的是"插接件 + 线束 + ECU 接口"，现在统一的是<b>算力 + 中间件 + 原子服务</b>。2026 年 AUTOSEMO《整车服务框架技术规范》（T/CAAMTB 386-2026）已是国内首个整车通用服务中间件团标，35 家车企参与；广汽星灵 4.0 功能原子 3600 个、长城归元原子能力标签 2000+。</p><p>这就是"5000 种砍到 800 种"的软件版：<b>砍的不是代码量，是重复解决相同问题的次数</b>。</p></div>
+    <div class="panel"><h3>第二次升维 · 软件平台先行于车型立项</h3><p>软件从"适配者"升为 E/E 架构的<b>第一输入</b>——先定 OS、中间件、算力需求，再选芯片与拓扑。蔚来 SkyOS 在 NT3 所有车型立项前就是既成底座；华为乾崑把"计算平台 + OS + 中间件 + 算法"做成套餐，车企实际是<b>基于这套硬件套餐去定义车型</b>。</p><p>活下来的模式不是"纯软件先行的车企"，而是"把软件先行包装成供应商套餐"——集度 SIMU Car 方向对，极越 2024 暴雷说明激进路线在中国难以独立存活。</p></div>
+  </div>
+
+  <div class="panel"><h3>关键边界 · 车型层与平台层，两道时序别混</h3><p><b>车型层（一辆车怎么定义）：</b>仍是"对标畅销车定义产品 → 造型先行 → 工程跟进 → 软件适配"。腾讯《速成车》调查实证：新势力提速靠"从 V 字中间开始"，压的是造型评审周期（一周一轮→两天一轮），<b>提速的是造型环节，不是软件开发环节</b>。消费者买车先看车，不看 OS——十年内不会翻转。</p><p><b>平台层（软件底座）：</b>已在车型立项之前先行存在。<b>两层时序不同，不能混成一句"谁定义谁"</b>。</p></div>
+
+  <div class="quote">软件不会以"脱离 E/E"的方式独立，但会以"定义 E/E"的方式登顶——设计权反转了，户口没迁走。能虚拟化的都进了软件，硬实时与执行器永远留在 E/E：底盘、动力域要 ASIL-D、微秒级响应，代码永远贴着执行器跑。</div>
+
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>层面</th><th>过去（2007 德尔福语境）</th><th>现在（2026）</th><th>未来</th></tr></thead>
+    <tbody>
+      <tr><td>架构中的位置</td><td>ECU 固件附属品，跟硬件走</td><td>E/E 顶层设计的第一输入</td><td>软件平台=公共底座，硬件=标准化插槽</td></tr>
+      <tr><td>对架构的话语权</td><td>适配者</td><td>重塑者</td><td>定义者</td></tr>
+      <tr><td>商业权重</td><td>计入零部件成本</td><td>单车软件价值数百美元级</td><td>订阅收入 2030 年占市场 41.5%</td></tr>
+      <tr><td>在车型开发中的时序</td><td>开发后置</td><td>仍后置（车型层），平台层已前置</td><td>车型层仍产品定义先行；平台层软件先行成为默认</td></tr>
+      <tr class="trend"><td>落到评分卡</td><td>第④维只数线束/ECU</td><td colspan="2"><b>第④维改看线束、ECU、软件复用三项是否逐代下降，并加看算力底座与原子服务的统一程度</b>——只看硬件接口的最多给 3 分</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><b>反面教材也在提醒软硬必须协同：</b>大众 ID.3 软件没 ready 强行 SOP，交付后 OTA 补课；苹果以软件能力为核心造车十年最终放弃；CARIAD 组织独立却脱离车型节奏，连年拖累奥迪/保时捷。<b>组织独立不等于能力独立，算力预埋是买期权——期权可以作废，内存带宽不等人。</b></div>
+</section>
+
+<section class="sec" id="scorelab">
+  <div class="sec-h"><span class="no">04</span><h2>核心互动 · 六维评分实验台</h2><span class="hint">拨动六维 + 规模 + 两道修正，实时看分数和诊断</span></div>
+  <p class="lead">左栏给六维打分并设规模、勾修正；中间雷达图看形状是否均衡；右栏出基础分、修正后得分与判定。软件定义汽车时代，第④维的提示已按新口径写。</p>
+  <div class="lab">
+    <div class="lab-h"><h3>四化成熟度自评</h3><span class="bd">六维各 1/3/5 · 规模系数 × 质量否决 × 降本去向</span></div>
+    <div class="lab-grid">
+      <div class="ctl">
+        <div class="grp"><label>① 零件标准化 <span class="rv" id="v0">3 分</span></label><input type="range" id="r0" min="1" max="5" step="2" value="3"></div>
+        <div class="grp"><label>② 功能系列化 <span class="rv" id="v1">3 分</span></label><input type="range" id="r1" min="1" max="5" step="2" value="3"></div>
+        <div class="grp"><label>③ 结构模块化 <span class="rv" id="v2">3 分</span></label><input type="range" id="r2" min="1" max="5" step="2" value="3"></div>
+        <div class="grp"><label>④ 电气通用化（含软件底座） <span class="rv" id="v3">3 分</span></label><input type="range" id="r3" min="1" max="5" step="2" value="3"></div>
+        <div class="grp"><label>⑤ 组织保障 <span class="rv" id="v4">3 分</span></label><input type="range" id="r4" min="1" max="5" step="2" value="3"></div>
+        <div class="grp"><label>⑥ 终验 <span class="rv" id="v5">3 分</span></label><input type="range" id="r5" min="1" max="5" step="2" value="3"></div>
+        <div class="grp"><label>规模档（年产）</label><div class="qbtns" id="scaleBtns">
+          <button data-scale="0.7" data-label="小规模">&lt;8 万</button>
+          <button data-scale="0.85" data-label="中规模" class="on">8–30 万</button>
+          <button data-scale="1" data-label="大规模">30 万+</button>
+        </div></div>
+        <div class="grp"><label>修正开关</label>
+          <label class="chk"><input type="checkbox" id="qualityVeto">质量塌方（召回/合规击穿）→ 一票否决</label>
+          <label class="chk"><input type="checkbox" id="costEaten">降本红利被价格战/电动化吃掉 → 扣 10 分</label>
+        </div>
+      </div>
+      <div class="lab-vis">
+        <svg id="radar" viewBox="0 0 320 275" role="img" aria-label="四化六维评分雷达图">
+          <rect width="320" height="275" fill="#ffffff"/>
+          <g id="radarGrid"></g>
+          <polygon id="radarPoly" points="" fill="rgba(0,125,123,.22)" stroke="#007d7b" stroke-width="2"/>
+          <g id="radarDots"></g>
+          <g id="radarLabels"></g>
+        </svg>
+        <div class="cap">雷达图 · 外圈 = 5 分（标杆），中圈 = 3 分，内圈 = 1 分；形状越接近外圈且越均衡越好</div>
+      </div>
+      <div class="lab-out">
+        <div class="metric"><span class="mn">六维基础分</span><span class="mv" id="oBase">—<small>/30</small></span></div>
+        <div class="metric"><span class="mn">规模系数</span><span class="mv" id="oScale">—</span></div>
+        <div class="metric hi"><span class="mn">修正后得分</span><span class="mv" id="oFinal">—<small>/100</small></span></div>
+        <div class="metric lo"><span class="mn">判定</span><span class="mv" id="oGrade" style="font-size:14px">—</span></div>
+        <div class="metric"><span class="mn">当前规模档</span><span class="mv" id="oScaleName" style="font-size:13px">—</span></div>
+      </div>
+    </div>
+    <div class="lab-find" id="labFind"></div>
+  </div>
+</section>
+
+<section class="sec" id="presets">
+  <div class="sec-h"><span class="no">05</span><h2>快捷工况 · 五个样本的分数怎么来的</h2><span class="hint">按报告证据给出的示意打分，点一下灌回实验台</span></div>
+  <div class="qbtns" id="quick">
+    <button data-p="tnga">丰田 TNGA</button>
+    <button data-p="mqb">大众 MQB</button>
+    <button data-p="gea">吉利 GEA</button>
+    <button data-p="cmf">日产 CMF（跑偏）</button>
+    <button data-p="leap">零跑（自研深度）</button>
+  </div>
+  <div class="panel"><h3>样本打分依据</h3>
+    <p><b>丰田 TNGA</b>：零件、功能、模块化、组织、终验都强，但软件与 E/E 底座相对保守——第④维 3 分。CE 制度一分为二、34 万员工重排，是"组织先行"的标杆。</p>
+    <p><b>大众 MQB</b>：零件种类 5000→800，但 156 家方向盘供应商、CARIAD 软件难产、降本被价格战吃掉——第①维与第④维都是 3 分，勾选"降本被吃掉"。</p>
+    <p><b>吉利 GEA</b>：模块化与组织强（"一个吉利"整合极氪领克），但零件绝对数披露不足、终验毛利韧性刚验证——第①维、第⑥维 3 分。</p>
+    <p><b>日产 CMF（戈恩时代）</b>：通用率超 80% 却把降本 KPI 压过质量线，两年四次召回超 120 万辆——第⑤⑥维 1 分，勾选质量一票否决，封顶跑偏。</p>
+    <p><b>零跑（全域自研）</b>：65% 核心件自制、88% 平台通用率、月交付破 10 万，自研深度是四化之外的另一条成本曲线；规模与绝对数披露仍不足——第①②维 3 分。</p>
+  </div>
+  <div class="note"><b>这些分数是示意，不是判定。</b>样本分值按报告披露的证据给出，用于演示"六维 + 两道修正"如何咬合；没有统一测算口径的企业不应据此互相排名。</div>
+</section>
+
+<details class="srcfold sec" id="source">
+  <summary class="sec-h"><span class="no">06</span><h2>口径与来源</h2><span class="hint">点击展开 · 量表出处 · SDV 证据 · 禁比规则</span></summary>
+  <ul class="srclist">
+    <li><b>量表出处</b>：《汽车四化调研报告》3.3 节"四化成熟度评分卡"（六维 1/3/5 分）；8.3 节原建议为"总览页子模块"，本页按独立工具页实现。</li>
+    <li><b>四化术语地基</b>：GB 国标《机械产品模块化设计规范》（A/B/C 类通用性分级）、《智能制造 大规模个性化定制 设计要求》；口诀本身无单一权威原始出处，见报告 1.1 节诚实说明。</li>
+    <li><b>跑偏实证</b>：人民网汽车（156 家方向盘供应商，2014）、中央社引德国商报对 NHTSA/KBA 文件调查（460 万辆螺丝召回，2026-10）、中国质量新闻网（日产 CMF 召回）、中证网/新浪汽车（高尔夫 7 涨价 3000 元）。</li>
+    <li><b>SDV 标准层</b>：ISO 26262 / GB/T 34590 术语 1.31（E/E 系统含可编程电子元件）、IEC 61508 标准全称；Elektrobit SDV 六级框架（全球处于 Level 3→4 过渡）。</li>
+    <li><b>SDV 产业层</b>：AUTOSEMO T/CAAMTB 386-2026《整车服务框架技术规范》；高工智能汽车研究院（2025 舱驾一体交付 156.36 万辆）；工信部 L2 搭载率与 L3 准入；腾讯新闻《解密"速成车"》（2026-10，车型层流程调查）；蔚来 2025 全栈技术年报；华为乾崑生态大会（2026-11）。</li>
+    <li><b>诚实缺口</b>：① 车型立项时软件平台话语权占比无量化统计，判断基于流程调查与组织形态推断；② Level 4 跨品牌平台在非华为体系内进展无公开数据；③ 各平台"降本 %"统计年份、车型组合、是否含一次性开支与供应商让利均不同，<b>不可横向等量比较</b>。</li>
+  </ul>
+</details>
+</main>
+<script>
+var DIMS=['零件标准化','功能系列化','结构模块化','电气通用化（含软件底座）','组织保障','终验'];
+var TIPS=[
+ '零件标准化：先要零件种类的绝对数（如 5000→800），再看采购金额有没有降。供应商数量不降反增，是"标准化没做完先喊模块化"。',
+ '功能系列化：高低配应共用同一功能架构，档位差异只是配置参数。每个车型各开发一套就是 1 分。',
+ '结构模块化：看硬点清单是否公开稳定、跨品牌共线有没有产量实证。"模块"只是命名、改一处动全身就是 1 分。',
+ '电气通用化：SDV 时代第④维要三项都有数且逐代下降——线束长度、ECU 数、软件复用率，并加看算力底座与原子服务的统一程度。只统一硬件接口最多 3 分。',
+ '组织保障：有没有集团级标准制定权和复用激励。"用标准件的人不显功"是通病，考核必须给选标准件记功。',
+ '终验：费用率下降、质量指标改善、毛利率稳住三者都要看。降本全被吃掉或质量塌方，就是 1 分。'
+];
+var PRESETS={
+  tnga:{name:'丰田 TNGA',v:[5,5,5,3,5,5],s:2,veto:false,eaten:false},
+  mqb:{name:'大众 MQB',v:[3,5,5,3,3,3],s:2,veto:false,eaten:true},
+  gea:{name:'吉利 GEA',v:[3,5,5,5,5,3],s:2,veto:false,eaten:false},
+  cmf:{name:'日产 CMF',v:[5,3,5,3,1,1],s:2,veto:true,eaten:true},
+  leap:{name:'零跑',v:[3,3,5,3,5,5],s:1,veto:false,eaten:false}
+};
+var $=function(id){return document.getElementById(id);};
+var curScale=0.85,curScaleName='中规模';
+function polar(cx,cy,r,i){var a=-Math.PI/2+i*Math.PI/3;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+function initRadar(){
+  var cx=160,cy=132,R=92,g='';
+  [1,3,5].forEach(function(lv){
+    var pts=[];for(var i=0;i<6;i++){var p=polar(cx,cy,R*lv/5,i);pts.push(p[0].toFixed(1)+','+p[1].toFixed(1));}
+    g+='<polygon points="'+pts.join(' ')+'" fill="none" stroke="#d5dfd5" stroke-width="1"/>';
+  });
+  for(var i=0;i<6;i++){var p=polar(cx,cy,R,i);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e3e9e1" stroke-width="1"/>';}
+  $('radarGrid').innerHTML=g;
+  var labs=[{x:160,y:26,a:'middle'},{x:258,y:72,a:'start'},{x:258,y:196,a:'start'},{x:160,y:250,a:'middle'},{x:62,y:196,a:'end'},{x:62,y:72,a:'end'}];
+  $('radarLabels').innerHTML=DIMS.map(function(n,i){
+    var short=n.replace('（含软件底座）','');
+    return '<text x="'+labs[i].x+'" y="'+labs[i].y+'" font-size="10.5" fill="#647770" text-anchor="'+labs[i].a+'">'+short+'</text>';
+  }).join('');
+}
+function calc(){
+  var vals=[];
+  for(var i=0;i<6;i++){vals.push(Number($('r'+i).value));$('v'+i).textContent=vals[i]+' 分';}
+  var base=vals.reduce(function(a,b){return a+b;},0);
+  var pct=Math.round(base/30*100);
+  var final=Math.round(pct*curScale);
+  var eaten=$('costEaten').checked,veto=$('qualityVeto').checked;
+  if(eaten)final=Math.max(0,final-10);
+  var grade,cls;
+  if(veto){grade='跑偏（一票否决）';cls='lo';final=Math.min(final,55);}
+  else if(final>=80){grade='标杆';cls='hi';}
+  else if(final>=60){grade='及格';cls='';}
+  else{grade='跑偏';cls='lo';}
+  $('oBase').innerHTML=base+'<small>/30</small>';
+  $('oScale').textContent='×'+curScale.toFixed(2);
+  $('oFinal').innerHTML=final+'<small>/100</small>';
+  $('oGrade').textContent=grade;
+  $('oGrade').parentNode.className='metric '+cls;
+  $('oScaleName').textContent=curScaleName;
+  var cx=160,cy=132,R=92,pts=[],dots='';
+  for(var j=0;j<6;j++){var p=polar(cx,cy,R*vals[j]/5,j);pts.push(p[0].toFixed(1)+','+p[1].toFixed(1));dots+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.8" fill="#007d7b"/>';}
+  $('radarPoly').setAttribute('points',pts.join(' '));
+  $('radarDots').innerHTML=dots;
+  var mn=Math.min.apply(null,vals),idx=vals.indexOf(mn);
+  var msg='<b>短板诊断：</b>第'+'①②③④⑤⑥'.charAt(idx)+'维「'+DIMS[idx]+'」最低（'+mn+' 分）。'+TIPS[idx];
+  if(veto)msg+=' <b>质量一票否决已触发</b>——共用件的评审与供应商管理投入必须按系统级重算，封顶跑偏。';
+  else if(eaten)msg+=' 降本被吃掉已扣 10 分——省下的钱要看得见去向。';
+  $('labFind').innerHTML=msg;
+}
+for(var i=0;i<6;i++){(function(i){$('r'+i).addEventListener('input',calc);})(i);}
+[].slice.call($('scaleBtns').querySelectorAll('button')).forEach(function(b){
+  b.addEventListener('click',function(){
+    [].slice.call($('scaleBtns').querySelectorAll('button')).forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');curScale=parseFloat(b.getAttribute('data-scale'));curScaleName=b.getAttribute('data-label');calc();
+  });
+});
+$('qualityVeto').addEventListener('change',calc);
+$('costEaten').addEventListener('change',calc);
+[].slice.call($('quick').querySelectorAll('button')).forEach(function(b){
+  b.addEventListener('click',function(){
+    var p=PRESETS[b.getAttribute('data-p')];if(!p)return;
+    [].slice.call($('quick').querySelectorAll('button')).forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+    for(var k=0;k<6;k++)$('r'+k).value=p.v[k];
+    [].slice.call($('scaleBtns').querySelectorAll('button')).forEach(function(x,i){x.classList.toggle('on',i===p.s);});
+    curScale=[0.7,0.85,1][p.s];curScaleName=['小规模','中规模','大规模'][p.s];
+    $('qualityVeto').checked=p.veto;$('costEaten').checked=p.eaten;calc();
+  });
+});
+initRadar();calc();
+</script>
+</body></html>

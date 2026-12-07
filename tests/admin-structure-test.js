@@ -13,7 +13,7 @@ console.log('== 结构清单数据 ==');
 const allPages=doc.categories.reduce((a,c)=>a+c.pages.length,0);
 const allSecs=doc.categories.reduce((a,c)=>a+c.pages.reduce((b,p)=>b+p.sections.length,0),0);
 ok(doc.stats.categories===doc.categories.length,'分类统计一致');
-ok(doc.stats.pages===allPages&&allPages===63,'页面统计一致（'+allPages+'）');
+ok(doc.stats.pages===allPages&&allPages===64,'页面统计一致（'+allPages+'）');
 ok(doc.stats.sections===allSecs&&allSecs>350,'章节统计一致（'+allSecs+'）');
 ok(doc.stats.issues===doc.issues.length,'异常统计一致');
 ok(/^\d{4}-\d{2}-\d{2} /.test(doc.generatedAt),'带生成时间');
@@ -73,7 +73,7 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   await wait();
   ok(d.getElementById('gate').hidden&&!d.getElementById('app').hidden,'会话内密码校验后自动进入');
   ok(d.querySelectorAll('#tree details.cat').length===doc.categories.length,'渲染出全部分类');
-  ok(d.querySelectorAll('#tree details.page').length===63,'渲染出全部 63 页');
+  ok(d.querySelectorAll('#tree details.page').length===64,'渲染出全部 64 页');
   ok(d.querySelectorAll('#tree table.sec tbody tr').length>=350,'渲染出全部章节行');
   ok(d.getElementById('stats').textContent.includes(String(doc.stats.sections)),'统计卡显示章节总数');
   const body=d.getElementById('tree').textContent;
@@ -85,7 +85,7 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   const q=d.getElementById('q');
   q.value='OEE';q.dispatchEvent(new w.Event('input',{bubbles:true}));
   const filtered=d.querySelectorAll('#tree details.page').length;
-  ok(filtered>0&&filtered<63,'搜索可过滤页面（'+filtered+' 页）');
+  ok(filtered>0&&filtered<64,'搜索可过滤页面（'+filtered+' 页）');
   q.value='';q.dispatchEvent(new w.Event('input',{bubbles:true}));
 
   const bad=d.getElementById('onlyBad');
@@ -103,7 +103,7 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   ok(d.getElementById('editApp').hidden,'编辑原型默认隐藏');
   d.getElementById('mode').dispatchEvent(new w.Event('click',{bubbles:true}));
   ok(!d.getElementById('editApp').hidden&&d.getElementById('app').hidden,'切入编辑原型');
-  ok(d.querySelectorAll('#editTree .tpage').length===63,'左树渲染全部 63 页');
+  ok(d.querySelectorAll('#editTree .tpage').length===64,'左树渲染全部 64 页');
   const tpage=d.querySelector('#editTree .tpage[data-href="/oee-metrics/"]');
   ok(!!tpage,'左树含 OEE 页入口');
   tpage.dispatchEvent(new w.Event('click',{bubbles:true}));
@@ -137,10 +137,10 @@ ok(!!d.getElementById('gate')&&!!d.getElementById('tree'),'密码门与结构树
   ok(firstCat&&firstCat.querySelector('summary').textContent.includes('供应链管理')&&firstCat.querySelector('summary .no').textContent==='01','总览按首页显示顺序排列（供应链管理显示 01）');
   ok(firstCat.querySelector('summary').textContent.includes('固定 10'),'显示序号旁标注固定编号（固定 10）');
   const pnos=[...d.querySelectorAll('#tree details.page .pno')].map(x=>x.textContent);
-  ok(pnos.length===63&&pnos[0]==='01'&&pnos[1]==='02','总览页面带显示序号（63 个，前两页 01/02）');
+  ok(pnos.length===64&&pnos[0]==='01'&&pnos[1]==='02','总览页面带显示序号（64 个，前两页 01/02）');
   ok(firstCat.querySelector('.page .pno').textContent==='01','分类内首页显示序号为 01');
   const tnos=[...d.querySelectorAll('#editTreeList .tpage .tno')];
-  ok(tnos.length===63&&tnos[0].textContent==='01','左树页面带编号（63 个）');
+  ok(tnos.length===64&&tnos[0].textContent==='01','左树页面带编号（64 个）');
   const tp=[...d.querySelectorAll('#editTreeList .tpage')];
   const pid1=tp[0].getAttribute('data-href'),pid2=tp[1].getAttribute('data-href');
   ok(tp[0].getAttribute('data-cat')===tp[1].getAttribute('data-cat'),'前两个页面同属一个分类');

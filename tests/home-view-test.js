@@ -49,15 +49,15 @@ function tick(d,kind,id,val){
   ok(visibleBands(d).length===10,'剩余 10 个分类可见');
   ok(visibleBands(d)[0].id==='cat-ev'&&visibleBands(d)[0].querySelector('.no').textContent==='01','隐藏后分类编号重排从 01 开始');
   ok(d.querySelector('#chips .chip[data-f="aero"]').classList.contains('view-hidden'),'导览 chip 同步隐藏');
-  ok(d.querySelector('#chips .chip[data-f="all"] i').textContent===String(63-2),'全部目录计数扣除隐藏卡片');
+  ok(d.querySelector('#chips .chip[data-f="all"] i').textContent===String(64-2),'全部目录计数扣除隐藏卡片');
 
   console.log('== 减法模式：页面级隐藏 ==');
   tick(d,'p','w1',true);
   ok(works(d,'aero').find(w=>w.getAttribute('data-w')==='w1').classList.contains('view-hidden'),'页面级隐藏生效（即便分类已隐藏）');
   tick(d,'p','w32',true);
-  ok(visibleWorks(d,'ev').length===7,'隐藏单卡后该分类剩 7 张卡');
-  ok(d.querySelector('#chips .chip[data-f="ev"] i').textContent==='07','该分类 chip 计数同步更新');
-  ok(d.querySelector('#chips .chip[data-f="all"] i').textContent===String(63-2-1),'全部目录计数再扣可见单卡（w1 已随分类隐藏）');
+  ok(visibleWorks(d,'ev').length===8,'隐藏单卡后该分类剩 8 张卡');
+  ok(d.querySelector('#chips .chip[data-f="ev"] i').textContent==='08','该分类 chip 计数同步更新');
+  ok(d.querySelector('#chips .chip[data-f="all"] i').textContent===String(64-2-1),'全部目录计数再扣可见单卡（w1 已随分类隐藏）');
 
   console.log('== 持久化 ==');
   const saved=dom.window.localStorage.getItem('aegisdelve.view.v1');
@@ -66,7 +66,7 @@ function tick(d,kind,id,val){
   dom=boot(saved);d=dom.window.document;
   await wait();
   ok(band(d,'aero').classList.contains('view-hidden'),'重开页面后隐藏状态保留');
-  ok(visibleWorks(d,'ev').length===7,'重开页面后单卡隐藏保留');
+  ok(visibleWorks(d,'ev').length===8,'重开页面后单卡隐藏保留');
   ok(!!d.getElementById('viewBtn').querySelector('.badge'),'入口显示配置数量角标');
 
   console.log('== 只看所选模式 ==');
@@ -108,11 +108,11 @@ function tick(d,kind,id,val){
   d.body.classList.add('editing');
   await wait();
   ok(visibleBands(d).length===11,'编辑模式下隐藏配置暂不生效，全部可见');
-  ok(visibleWorks(d,'aero').length===2&&visibleWorks(d,'ev').length===8,'编辑模式下所有卡片可见');
+  ok(visibleWorks(d,'aero').length===2&&visibleWorks(d,'ev').length===9,'编辑模式下所有卡片可见');
   ok(d.getElementById('viewBtn').classList.contains('view-btn'),'编辑模式下入口按钮仍保留但 CSS 隐藏');
   d.body.classList.remove('editing');
   await wait();
-  ok(band(d,'aero').classList.contains('view-hidden')&&visibleWorks(d,'ev').length===7,'退出编辑模式后隐藏配置恢复生效');
+  ok(band(d,'aero').classList.contains('view-hidden')&&visibleWorks(d,'ev').length===8,'退出编辑模式后隐藏配置恢复生效');
 
   console.log('\n通过 '+pass+' 项，失败 '+fail+' 项');
   dom.window.close();
