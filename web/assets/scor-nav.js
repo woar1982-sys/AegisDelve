@@ -5,6 +5,7 @@
  'use strict';
  var PAGES={
   'orch-strategy' :{group:'统筹 Orchestrate',coord:'OE1 战略 / OE7 网络设计 · 页面一',name:'战略与网络设计',siblings:[],crosses:[['主线树','/scm/']]},
+  'orch-map'      :{group:'统筹 Orchestrate',coord:'Orchestrate · 页面零（全局地图）',name:'横切地图：主线与辅线怎么编织',siblings:[['战略与网络设计（页面一）','/scm/orchestrate/strategy/'],['绩效度量（页面二）','/scm/orchestrate/performance/']],crosses:[['SCOR 主线树','/scm/'],['资源地图（外部资料）','/scm/resource-map/'],['尺寸链','/scm/fulfill/dimension-chain/'],['提前期链','/scm/order/lead-time/'],['质量成本链','/scm/orchestrate/quality-cost/'],['资金链','/scm/orchestrate/cash-cycle/']]},
   'orch-perf'     :{group:'统筹 Orchestrate',coord:'OE3 绩效与持续改进 · 页面一',name:'绩效度量',siblings:[],crosses:[['主线树','/scm/'],['数字供应链','/scm/orchestrate/digital/']]},
   'orch-risk'     :{group:'统筹 Orchestrate',coord:'OE9 风险 · 页面一',name:'风险与业务连续性',siblings:[],crosses:[['主线树','/scm/'],['物流网络','/scm/fulfill/logistics/']]},
   'orch-green'    :{group:'统筹 Orchestrate + Return',coord:'OE8 合规 / OE10 ESG / OE13 循环 · 页面一 ｜ Return 页面二',name:'绿色供应链与 CBAM',siblings:[['逆向物流','/scm/return/reverse/']],crosses:[['采购与供应商','/scm/source/sourcing/'],['主线树','/scm/']]},
