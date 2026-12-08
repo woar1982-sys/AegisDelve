@@ -142,6 +142,9 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 <text x="40" y="205" font-size="11" fill="#044c45">CBV 共同词汇 = 让"在途 / 已收 / 召回 / 过期"在每个系统里是同一个意思；扩展字段须声明版本，否则跨系统无法自动解释</text>
 </svg><div class="cap">五类事件与 CBV 的关系（示意，不对应真实企业流程）</div></div>
 <div class="note"><b>与 EDI 的分工：</b>EDI/DESADV 说"应该到什么"，EPCIS 事件证明"实际发生了什么"。两者互补：成熟架构让 EPCIS 事件引用 EDI 交易，二者的差异正好驱动异常预警。这条与<a href="/scm/return/reverse/">履约与逆向页</a>的 ATP/CTP 承诺口径相接。</div>
+<div class="panel" style="margin-top:12px"><h3>横切 · 单据链：从订单到 RMA 的一条信息线</h3>
+<p>Perfect Order 的口径是「按时、按质、按量、<b>单证完整准确</b>、无货损」——前三条有物理量可对，第四条错了，货到了也算没交付。订单 → 采购单 → 工单 → 发货单 → RMA 是一条单据链；信息在节点间失真，就是牛鞭效应的源头，EPCIS 事件正是给这条链补上「实际发生了什么」的证据。与 EPCIS 底座重叠最多，所以只做节不单列页。</p>
+<p><b>设计口径：</b>单证的完整准确要在节点生成时就校验，不能靠事后补；单据编号与<a href="/scm/order/management/">订单承诺页</a>的承诺号、<a href="/scm/return/reverse/">逆向页</a>的 RMA 号共用一套主键，否则异常闭环走不到底。</p></div>
 </section>
 
 <section class="sec" id="loop">
