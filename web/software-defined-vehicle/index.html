@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>软件定义汽车 · 当前进展、未来方向与跑偏风险 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/software-defined-vehicle/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:900px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.risk td{background:var(--coralbg);color:var(--ink)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.note.info{border-color:#bcd7ec;background:#f5fafe}
+.note.info b{color:var(--blue)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tri-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+.quote{font-size:13px;color:var(--ink);background:var(--tealbg);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:11px 15px;margin:12px 0}
+.quote.warn{background:var(--coralbg);border-left-color:var(--coral)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.qitem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+.qitem .qn{font:12px/1 ui-monospace,Menlo,monospace;color:var(--coral)}
+.qitem h4{font-size:13.5px;font-weight:500;margin:6px 0}
+.qitem p{font-size:12px;color:var(--muted);margin:4px 0}
+.evtag{font-size:10.5px;border-radius:4px;padding:2px 6px;margin-left:6px;white-space:nowrap}
+.evtag.fact{background:var(--tealbg);color:var(--teal)}
+.evtag.exec{background:var(--amberbg);color:var(--amber)}
+.evtag.test{background:var(--bluebg);color:var(--blue)}
+@media(max-width:900px){.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.duo,.duo,.tri-grid,.qgrid{grid-template-columns:1fr}.hd nav{display:none}}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#conclusion">结论</a><a href="#board">当前牌面</a><a href="#route">技术路线</a><a href="#pits">已踩的坑</a><a href="#future">跑偏方向</a><a href="#frame">判断框架</a><a href="#source">口径</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">汽车架构与平台 · 软件定义汽车专题</div>
+<h1>车没变成电脑，<em>更新权搬到了云端</em></h1>
+<p class="sub">软件定义汽车真正的变革，不是"车变成了电脑"，而是车的更新权从交付那一刻转移到了车企云端。这个转移带来权力、利润与风险的三重再分配——硬件预埋、软件锁权、OTA 常态化都是它的表象。<b>本页按 2026-12-07 最新牌面组织：特斯拉 FSD V15 / AI4 / AI5、华为 ADS 5、方案商格局、七条坑、八条跑偏方向、2027 强标。</b></p>
+<div class="tags"><span>SOFTWARE DEFINED VEHICLE</span><span>事实 / 高管口径 / 厂商自测 / 媒体推演 分级</span><span>数据口径截至 2026-12-07</span><span>本站自建分析 · 非评级</span></div>
+</section>
+
+<section class="sec" id="conclusion">
+  <div class="sec-h"><span class="no">00</span><h2>三句话结论</h2><span class="hint">先给判断，再看证据</span></div>
+  <div class="cards tri">
+    <div class="card"><div class="no">01</div><h3>变革的本质是更新权转移</h3><p>从"交付即定型"到"持续进化"，车的更新权从交付那一刻转移到车企云端。权力、利润、风险三重再分配随之而来。</p></div>
+    <div class="card"><div class="no">02</div><h3>2026 是两条路线的分水岭</h3><p>特斯拉押车端世界模型 + 生成式渲染 + 不要激光雷达；中国阵营押多传感器 + VLA/世界模型融合，要可解释与冗余。但法规先选了边：L3 强标要求多传感器冗余。</p></div>
+    <div class="card"><div class="no">03</div><h3>最大风险是话术跑在责任前面</h3><p>HW3 落空、CARIAD 烧钱、智驾话术崩塌、订阅碰物权——同一类病：营销承诺的边界超出了硬件寿命、组织能力、法律责任和商业合同。</p></div>
+  </div>
+  <div class="quote warn">技术曲线半年翻一倍，责任曲线一年走一步——SDV 的风险藏在两条曲线的剪刀差里。</div>
+</section>
+
+<section class="sec" id="board">
+  <div class="sec-h"><span class="no">01</span><h2>当前牌面（截至 2026-12-07）</h2><span class="hint">特斯拉 / 华为 / 方案商 / 路线</span></div>
+
+  <div class="panel"><h3>1.1 特斯拉：FSD V15 已推送，但 AI5 不进车</h3>
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>项目</th><th>状态</th><th>证据等级</th></tr></thead>
+    <tbody>
+      <tr><td>FSD V15 推送</td><td>2026-11-21 向 EAP 成员首发（v15.0.1 / 固件 2026.38.6.11），12 月随假期更新扩大推送</td><td>已交付事实</td></tr>
+      <tr><td>模型参数</td><td>约 10 亿 → 约 100 亿（马斯克/埃卢斯瓦米口径，未写进官方文件，特斯拉从未公布确切参数）</td><td>高管口径</td></tr>
+      <tr><td>安全提升</td><td>官方称"关键安全场景处理能力提升 25 倍"，未公布基准里程，Electrek 明确质疑不可验证</td><td>厂商自测</td></tr>
+      <tr><td>可视化</td><td>Tesla Reality View：端到端模型一边输出驾驶指令一边实时生成环境视频（"像素进、像素出"），只占 AI4 TRIP 加速器一半算力</td><td>已交付事实</td></tr>
+      <tr><td>软件同源</td><td>V15 与 Robotaxi 共用软件底座；早期版本在美国两州六城无监督行驶超 38 万英里，无重大事故</td><td>厂商披露</td></tr>
+      <tr><td>硬件门槛</td><td>仅 HW4/AI4；HW3 车型停在 v14.3 Lite，荷兰约 7000 名 HW3 车主发起集体索赔，美国个人诉讼进行中</td><td>已交付事实</td></tr>
+      <tr><td>AI4.5</td><td>预计 2027 年，升级 LPDDR5X，容量反而从 32GB 降到 24GB（成本与带宽约束）</td><td>高管口径</td></tr>
+      <tr><td>AI5</td><td>算力约为 AI4 的 12 倍，但马斯克确认给 Optimus，汽车保留 AI4；三星德州厂量产推迟至 2027 下半年</td><td>高管口径</td></tr>
+      <tr><td>Robotaxi 规模</td><td>奥斯汀、达拉斯、休斯顿、旧金山湾区、迈阿密等扩张中；对比 Waymo 约 4000 台车、15 城、每周 50 万+ 全无人付费订单、累计 2.71 亿英里</td><td>公开数据</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><b>关键判断：</b>特斯拉把"下一代芯片不进车"公开讲出来，等于承认 AI4 已经是车载架构的能力天花板，而汽车产品周期追不上芯片迭代周期。38 万英里 vs Waymo 2.71 亿英里，差约 <b>713 倍</b>——软件同源不等于运营规模同源。</div>
+  <div class="note info"><b>中国现状（不能与北美混讲）：</b>2026-12-04 特斯拉中国官网上线 6.4 万元「特斯拉辅助驾驶套件」，定位 <b>L2 级组合驾驶辅助</b>，仅支持 HW4 且需在适配清单内，暂不支持通过高速收费站。V14 监督版此前未获审批，北美 V15 的能力与国内交付不是同一套。欧洲以 "Tesla Assisted Driving" 名义进入 12 国，意大利 2026-11-20 拿到临时型式批准。</div>
+  </div>
+
+  <div class="panel"><h3>1.2 华为：ADS 5 + 引望，规模曲线最陡</h3>
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>指标</th><th>数据</th><th>时间</th></tr></thead>
+    <tbody>
+      <tr><td>ADS 5 量产首发</td><td>启境 GT7（广汽 × 华为），36 个传感器、896 线双光路激光雷达、面向 L3 的八大冗余架构</td><td>2026-06 上市 / 07 交付</td></tr>
+      <tr><td>实测与冗余</td><td>官方称超 30 万公里公开道路实测，安全性较上代 +50%、通行效率与舒适性各 +30%</td><td>2026-07</td></tr>
+      <tr><td>架构</td><td>WEWA 2.0：云端世界引擎 + 车端世界行为模型；官方称云端博弈强度与学习效率提升 10 倍、车端碰撞风险降低 50%</td><td>2026</td></tr>
+      <tr><td>搭载量</td><td>2025 年 97.6 万台 → 2026 年 7 月 190 万台 → 8 月底 200 万台 → 预计全年 300 万台</td><td>2026</td></tr>
+      <tr><td>增速</td><td>第一个 100 万台用时 44 个月，第二个仅 12 个月，提速约 3.7 倍</td><td>2026-09</td></tr>
+      <tr><td>算力投入</td><td>2023→2026 算力增长超 20 倍；规划投入 700–800 亿元；60 EFLOPS 云端算力、约 20 万张昇腾卡、每天超 100 万次虚拟仿真</td><td>2026-07</td></tr>
+      <tr><td>累计里程</td><td>辅助驾驶 173.18 亿公里 / 搭载车辆总行驶 483.72 亿公里</td><td>截至 2026-10-31</td></tr>
+      <tr><td>组织与股权</td><td>车 BU 2024H1 营收 104.35 亿、净利 22.31 亿（扭亏）；引望 1150 亿估值，赛力斯、阿维塔各 115 亿入股 10%</td><td>2024–2025</td></tr>
+      <tr><td>合作面</td><td>超 25 个品牌、超 50 款车型；乾崑智驾、鸿蒙座舱、赤兔平台、智能车载光、智能车云、鲸鳍通信"全家桶"</td><td>2026</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>最关键的新事实：</b>启境 GT7 从<b>车型立项阶段</b>就与华为同步定义，合署办公、导入 IPD/IPMS，省掉量产后单独备案与适配的近 3 个月，实现"上市即交付、提车即用"。这是「软件平台先行于车型立项」从概念变成量产流程的<b>第一个清晰样本</b>——比 SkyOS、集度 SIMU Car 都更扎实。</div>
+  </div>
+
+  <div class="panel"><h3>1.3 第三方方案商："华大地魔"吃掉八成以上</h3>
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>玩家</th><th>位置</th><th>硬数据</th></tr></thead>
+    <tbody>
+      <tr><td>华为乾崑</td><td>城市 NOA 第三方市占 67.9%（含五界）；全场景体系化供应商</td><td>搭载量 200 万+</td></tr>
+      <tr><td>Momenta</td><td>第三方城市 NOA 约 65%（2025.3–2026.2，CIC 灼识咨询）；2026-07 港股上市，市值一度 700 亿港元</td><td>2026H1 营收 16 亿（+76%）、毛利率 75%、经调整净亏损收窄至 1409.7 万；量产车破 100 万台</td></tr>
+      <tr><td>地平线</td><td>10–20 万价格带 30.7%；HSD 是国产首个量产真一段式端到端</td><td>只做到平台层，不交付完整规控——适合想掌握算法定义权的主机厂</td></tr>
+      <tr><td>卓驭（原大疆车载）</td><td>单芯片舱驾一体，高通 8775/8650</td><td>量产 50+ 款、定点 100+ 款；中国一汽 36 亿投资成单一最大股东</td></tr>
+      <tr><td>元戎启行</td><td>黑马，轻量化 VLA，长城/零跑等</td><td>城市 NOA 第三方份额同比 +5.1 个百分点</td></tr>
+      <tr><td>百度 Apollo</td><td>技术开放平台 + 萝卜快跑双轮</td><td>累计订单 2200 万+、自动驾驶总里程 3.3 亿公里（全无人 2.2 亿）、27 城</td></tr>
+      <tr><td>小马智行</td><td>Robotaxi 代表</td><td>车队 1400+ 台，2026 目标上调至 3500+；广深单车盈利转正</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><b>口径提醒：</b>华为 67.9% 与 Momenta 65% <b>不是同一分母</b>——前者含五界自有品牌车企、后者仅第三方独立供应商口径。不要拿两个数做差。</div>
+  </div>
+</section>
+
+<section class="sec" id="route">
+  <div class="sec-h"><span class="no">02</span><h2>技术路线：四个分岔口</h2><span class="hint">谁对未定论，法规先选边</span></div>
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>方案</th><th>传感器</th><th>地图</th><th>范式</th><th>世界模型用法</th><th>车端算力</th></tr></thead>
+    <tbody>
+      <tr><td>特斯拉 FSD V15</td><td>纯视觉</td><td>不用高精图，自建 AI 地图</td><td>单基座端到端（约 10B 参数，高管口径）</td><td>云端训练 + 车端实时生成渲染</td><td>HW4 双 SoC</td></tr>
+      <tr><td>Waymo</td><td>激光雷达 + 视觉 + 毫米波</td><td>高精地图 + 地理围栏</td><td>模块化（感知/预测/规划分离）</td><td>主要用于仿真</td><td>自研平台，超 1000 TOPS</td></tr>
+      <tr><td>华为 ADS 5</td><td>激光雷达 + 视觉</td><td>无图</td><td>WEWA 2.0（云端世界引擎 + 车端世界行为模型）</td><td>云端制造难例、多智能体博弈</td><td>华为 MDC</td></tr>
+      <tr><td>小鹏第二代 VLA</td><td>视觉为主（量产车保留激光雷达）</td><td>无图</td><td>VLA，约 1 亿 clips</td><td>X-World 视频扩散用于训练验证</td><td>图灵芯片 750 TOPS</td></tr>
+      <tr><td>理想 MindVLA</td><td>激光雷达 + 视觉</td><td>无图</td><td>VLA 司机大模型，引入多模态思考</td><td>闭环强化学习</td><td>马赫 M100 1280 TOPS</td></tr>
+      <tr><td>Momenta</td><td>激光雷达 + 视觉</td><td>无图</td><td>一段式端到端飞轮大模型</td><td>R7 世界模型面向 L4</td><td>英伟达 Thor 等</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>三个分岔口：</b>世界模型放云端还是车端？要不要把语言模型接进驾驶网络？要不要激光雷达？V15 在每一个分岔上都选了最激进的答案（车端、不要语言、不要激光雷达）；Waymo 公开说端到端"达不到我们的安全标准"，坚持模块化；华为公开拒绝 VLA。</div>
+  <div class="note"><b>两条路线正在融合：</b>世界模型轻量化并引入语义辅助，VLA 弱化语言层冗余推理、强化物理世界建模，走向"物理推演 + 语义常识"。麦肯锡 2026 调查：只有 22% 专家认为"纯端到端"会成为主流，49% 认为 2035 年大众市场仍以务实 L2+ 为中心。</div>
+  <div class="note warn"><b>法规先选了边：</b>中国 L3 强标要求多传感器冗余备份，纯视觉路线短期无法合规拿到 L3，只能做 L2 辅助。这不是技术裁决，是责任裁决。</div>
+</section>
+
+<section class="sec" id="pits">
+  <div class="sec-h"><span class="no">03</span><h2>已踩的坑：七条，全是同一类病</h2><span class="hint">共同病根：承诺超出边界</span></div>
+  <p class="lead">营销承诺的边界超出了硬件寿命、组织能力、法律责任或商业合同的边界。</p>
+  <div class="qgrid">
+    <div class="qitem"><div class="qn">坑 1</div><h4>硬件预埋变成空头支票（特斯拉 HW3）</h4><p>FSD 是按整车价购买的选装件，V15 只支持 HW4，HW3 老车停在 v14.3 Lite；此前承诺的硬件升级至今无时间表，AI5 又确认不进车。荷兰约 7000 名车主集体索赔。<b>教训：算力预埋是昂贵且可作废的看涨期权，行权期由芯片迭代速度决定，不由车主换车周期决定。</b></p></div>
+    <div class="qitem"><div class="qn">坑 2</div><h4>钱买不来组织（大众 CARIAD）</h4><p>累计经营亏损超 75 亿美元（另一口径 140 亿欧元），2024 单年亏 26.4 亿美元。同一功能重复开发六次，约 60% 研发精力消耗在品牌间内耗；保时捷 Macan Electric、奥迪 Q6 e-tron 因软件延期一年，最终清洗 75% 高管。2026-06 与博世的 L2–L3 联盟解散。<b>教训：软件失败大多是组织失败，不是技术失败。</b></p></div>
+    <div class="qitem"><div class="qn">坑 3</div><h4>跨界者的产品定义幻觉（苹果 Project Titan）</h4><p>十年、超百亿美元、5000+ 研发人员、四次更换负责人，路线反复横跳，2024 年放弃。核心误判：以为汽车像 iPhone——但汽车要在 15 年周期里承受 −40℃ 到 85℃、振动、碰撞、电磁干扰，而 iPhone 设计寿命 3–4 年。<b>教训：3C 的产品哲学在汽车行业不成立。</b></p></div>
+    <div class="qitem"><div class="qn">坑 4</div><h4>话术跑在责任前面（小米 SU7 事故）</h4><p>2025-03-29 一辆小米 SU7 标准版以 NOA 状态行驶遇施工改道，三人遇难。此前"全程零接管""准 L3"充斥全网；2025-04-16 工信部要求近 60 家车企规范术语；2025-09 小米召回 116887 辆 SU7 标准版，通过 OTA 完成。2026-02-13 最高法第 48 批指导性案例（271 号）明确辅助驾驶不能代替驾驶人。<b>教训：宣传按自动驾驶吹、出事按辅助驾驶赔的套利空间正被强标封死。</b></p></div>
+    <div class="qitem"><div class="qn">坑 5</div><h4>订阅触碰物权底线</h4><p>宝马座椅加热订阅在国内迅速下架；奔驰后轮转向 4998 元/年；福特把装好的前备箱锁死收 495 美元。高阶智驾买断 3 万–6.4 万、月租 380–720 元。更狠的数据：车企发布会宣传的"待解锁 OTA 功能"最终落地比例不到 38%，平均晚超过 18 个月。<b>教训：硬件成本已计入车价，再用软件锁闭收租，触碰《民法典》物权底线；"未来 OTA"本质是期票，不是产品。</b></p></div>
+    <div class="qitem"><div class="qn">坑 6</div><h4>越更新越卡（算力冗余不足）</h4><p>第三方调研：车龄 3 年以上智能车，62% 车主反馈 OTA 后新增功能卡顿/闪退/无法启用；算力低于 30 TOPS 的车型新功能加载速度平均下降 72%，超四成新增辅助驾驶功能完全无法开启。<b>教训：预埋不足与预埋过量同样致命——前者让车提前报废，后者让车主为用不上的算力买单。</b></p></div>
+    <div class="qitem"><div class="qn">坑 7</div><h4>软件先行的车企模式活不下来（集度/极越）</h4><p>集度 SIMU Car 方向对——先做软件架构再配车型，但极越暴雷说明纯软件先行的独立车企模式在中国活不下来。活下来的是华为式变体：把软件先行包装成供应商套餐，车企基于套餐定义车型，责任与品牌仍留在整车厂手里。<b>教训：软件可以先行，但商业责任主体不能先行缺位。</b></p></div>
+  </div>
+</section>
+
+<section class="sec" id="future">
+  <div class="sec-h"><span class="no">04</span><h2>未来大概率跑偏的方向</h2><span class="hint">判断，非事实</span></div>
+  <div class="scroll-x"><table class="rt">
+    <thead><tr><th>#</th><th>跑偏方向</th><th>为什么会跑偏</th><th>早期信号</th></tr></thead>
+    <tbody>
+      <tr class="risk"><td>1</td><td>生成式可视化的"虚假安全感"</td><td>Reality View 把 AI 推理补全的角落也画得清清楚楚，屏幕完整 ≠ 摄像头真看到；驾驶员易误判系统掌握了一切</td><td>V15 首次把世界模型下放到车机，360° 拟真画面；摄像头物理盲区仍在</td></tr>
+      <tr><td>2</td><td>车端世界模型的算力军备竞赛</td><td>100 亿参数已逼近 AI4 极限；下一轮必然要求更大算力，但 AI5 不进车</td><td>AI4.5 内存反而 32GB→24GB；三星 AI5 量产推迟至 2027H2</td></tr>
+      <tr class="risk"><td>3</td><td>"L2.999"话术在强标前的最后狂欢</td><td>GB 47955—2026（L2）2027-01 实施、GB 44721—2026（L3/L4）2027-07 实施，中间一年是灰色窗口</td><td>当前数十款车型宣称"准 L3"，仅两款拿到法定 L3 上路许可</td></tr>
+      <tr><td>4</td><td>订阅从智驾蔓延到基础功能</td><td>整车利润率 3.2%（2026Q1），软件是最诱人的利润池：FSD 长期毛利率可达 90% vs 整车最高 32.9%（约 2.7 倍）；特斯拉 2026Q3 FSD 订阅 174 万（+17.6%）</td><td>重庆仲裁、像素大灯/迎宾灯光是否收费成为舆论焦点</td></tr>
+      <tr><td>5</td><td>数据权益失衡反噬</td><td>车主一边付费买智驾，一边无偿提供路况/驾驶数据供算法训练，收益分配空白</td><td>2026-02 工信部等八部门《汽车数据出境安全指引（2026 版）》已出手</td></tr>
+      <tr><td>6</td><td>黑盒不可解释撞上 L3 责任认定</td><td>"模型觉得该变道"不足以成为法律解释；L3 强标要求责任切割客观化</td><td>VLA 用语言链、世界模型用仿真推演，都在给决策装"可追溯把手"；麦肯锡仅 22% 专家押注纯端到端</td></tr>
+      <tr><td>7</td><td>"软件平台先行"被过度包装</td><td>华为套餐模式被误读为"软件定义车型"，实际是国家标准、ISA 冗余、责任主体仍在整车厂</td><td>启境模式成功的前提是广汽与华为合署办公 + IPD 全流程，不是买一套软件</td></tr>
+      <tr><td>8</td><td>规模叙事替代安全叙事</td><td>厂商竞相公布"搭载量 / 里程 / 参数量"，但 25 倍提升、100 亿参数均无第三方基准</td><td>Waymo 2.71 亿英里 vs 特斯拉 Robotaxi 38 万英里，713 倍差距被软件同源叙事掩盖</td></tr>
+    </tbody>
+  </table></div>
+  <div class="quote warn">技术方案的成熟度与责任的成熟度是两条不同的曲线。技术曲线由模型参数、算力、数据量推动，可以半年翻一倍；责任曲线由法规、保险、司法先例、召回体系推动，只能以年计。2026–2027 年最大的风险，就是这两条曲线之间的剪刀差继续扩大。</div>
+</section>
+
+<section class="sec" id="frame">
+  <div class="sec-h"><span class="no">05</span><h2>判断框架与划界句</h2><span class="hint">看 SDV 进展，问四句话</span></div>
+  <div class="qgrid">
+    <div class="qitem"><div class="qn">问题 1</div><h4>谁承担事故责任？</h4><p>L2 在驾驶人 / L3 在车企 / L4 在系统运营方——这一句决定技术能不能落地。</p></div>
+    <div class="qitem"><div class="qn">问题 2</div><h4>硬件寿命覆盖软件生命周期吗？</h4><p>芯片迭代 18 个月 vs 整车 15 年——这一句决定承诺能不能兑现。</p></div>
+    <div class="qitem"><div class="qn">问题 3</div><h4>云端权限与车主物权怎么分？</h4><p>买断 / 订阅 / 随车过户 / 停服补偿——这一句决定商业模式能不能持续。</p></div>
+    <div class="qitem"><div class="qn">问题 4</div><h4>数据是谁的生产资料？</h4><p>车主产生、车企训练、谁收益——这一句决定用户信任能不能维持。</p></div>
+  </div>
+  <div class="panel"><h3>七条划界句</h3>
+    <p>1. 软件没有另立门户，它一直住在 E/E 里——设计权反转了，户口没迁走。</p>
+    <p>2. V15 与 Robotaxi 软件同源，但 38 万英里与 2.71 亿英里不同源——共用大脑不等于共用经验。</p>
+    <p>3. 算力预埋是看涨期权，行权期由芯片迭代决定，不由车主换车周期决定。</p>
+    <p>4. 软件失败大多是组织失败：CARIAD 用造发动机的节奏写软件，140 亿欧元买不到敏捷。</p>
+    <p>5. 宣传时按自动驾驶吹、出事时按辅助驾驶赔——这个套利窗口正被 2027 年强标封死。</p>
+    <p>6. 订阅的边界不在"能不能收费"，在"收的是持续运维的钱，还是已售硬件的开门钱"。</p>
+    <p>7. 技术曲线半年翻一倍，责任曲线一年走一步——SDV 的风险藏在两条曲线的剪刀差里。</p>
+  </div>
+  <div class="note info"><b>与四化方法论的关系：</b>软件没有另立门户。软件归属与方法论骨架见<a href="/four-modernization-score/">四化成熟度评分卡 · 03 软件定义汽车</a>——那里讲的是"为什么软件住在 E/E 里、第四化怎么升维两次"；本页讲的是"这套架构在 2026 年走到了哪、哪里会跑偏"。两份不合并，双向引用。</div>
+</section>
+
+<details class="srcfold sec" id="source">
+  <summary class="sec-h"><span class="no">06</span><h2>口径与来源</h2><span class="hint">点击展开 · 证据分级 · 禁比规则 · 诚实缺口</span></summary>
+  <ul class="srclist">
+    <li><b>证据分级</b>：本页区分已交付事实 / 高管口径 / 厂商自测 / 媒体推演四类；预测部分一律标注为判断而非事实。高管口径（10 亿→100 亿参数、25 倍提升、12 倍算力）均未写进官方文件。</li>
+    <li><b>最高可靠（官方/强制标准/财报）</b>：工信部 GB 44721—2026《智能网联汽车自动驾驶系统安全要求》（2026-07-30 获批，2027-07-01 实施）、GB 47955—2026《组合驾驶辅助系统安全要求》（2027-01 实施）；最高人民法院第 48 批指导性案例（271 号）；工信部/市场监管总局 2025-02 OTA 与召回通知；市场监管总局小米 SU7 召回备案；华为/特斯拉财报与官方发布；Momenta 港股招股与财报。</li>
+    <li><b>高可靠（主流媒体+明确出处）</b>：中国汽车报（路线之争）、中国经济时报/央广网（强标解读）、中证网（华为 ADS 5 量产）、电子工程专辑（V15 技术深拆与路线对照表）、腾讯新闻/虎嗅（监管复盘）、车质网（V15 与芯片规划）。</li>
+    <li><b>中等可靠（口径需标注）</b>：百度百科词条（聚合多方来源，数字需回溯原始出处）；券商与咨询机构市占率（CIC 灼识咨询）；高管口径。</li>
+    <li><b>不可直接比较</b>：华为 67.9% 与 Momenta 65%（分母不同）；特斯拉"关键安全场景提升 25 倍"与 Waymo 里程数据（基准不同）；FSD 中国 L2 与北美 Supervised 版；买断价与月租（服务边界不同）。</li>
+    <li><b>诚实缺口</b>：① 特斯拉从未公布 V15 确切参数量与 25 倍提升基准里程，无法独立验证；② 没有统一的"智驾安全水平"横向指标，只能用里程、接管率、强标符合性三把尺子间接比；③ "待解锁 OTA 落地率 &lt;38%、平均晚 18 个月"来自行业统计转述，未见原始数据集；④ 2026 全年华为搭载量 300 万台为预计值，非最终实绩；⑤ 未来跑偏方向均为基于早期信号的判断，不是已发生事实。</li>
+    <li><b>配套文档</b>：《软件定义汽车当前进展未来方向与跑偏风险调研》（完整版，含逐条来源）；《软件定义汽车对 EE 架构的革新与边界调研》（方法论前作）；《汽车四化调研报告》（6.2 最新修正口径）。</li>
+  </ul>
+</details>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.getElementById('source');
+  if(f)f.removeAttribute('open');
+});
+</script>
+</body></html>

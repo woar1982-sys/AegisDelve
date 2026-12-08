@@ -90,7 +90,7 @@ ok(!!card&&card.getAttribute('href')==='/four-modernization-score/','首页 w66 
 ok(card&&card.getAttribute('data-cat')==='ev','新卡片挂在 ev 分类');
 ok(card&&[].slice.call(card.querySelectorAll('[data-edit]')).every(n=>n.getAttribute('data-edit').startsWith('w66.')),'新卡片可编辑字段均用 w66 前缀');
 ok(home.document.body.textContent.includes('四化成熟度评分卡'),'首页卡片标题可见');
-ok(home.document.querySelectorAll('a.work').length===64,'首页共 64 张工作卡，实际 '+home.document.querySelectorAll('a.work').length);
+ok(home.document.querySelectorAll('a.work').length===65,'首页共 65 张工作卡，实际 '+home.document.querySelectorAll('a.work').length);
 const ov=load('web/auto-architecture-overview/index.html');
 ok(!!ov.document.querySelector('a[href="/four-modernization-score/"]'),'架构总览页有入口链接');
 ok(ov.document.body.textContent.includes('想自己动手打一遍分'),'总览页入口引导语在正文');
