@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>提前期链 · 从客户交期倒推到每一段等待 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/scm/order/lead-time/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
+.note b{color:var(--amber)}
+.tip{background:var(--tealbg);border-left:3px solid var(--teal);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#155e5c}
+.tip b{color:var(--teal)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.icard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.icard .tag{font:11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--teal)}
+.icard h3{font-size:16px;font-weight:500;margin:7px 0}
+.icard p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.icard b{color:var(--ink);font-weight:500}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .sn{flex:0 0 40px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--teal)}
+.step .sb{font-size:12.5px;color:var(--muted)}
+.step .sb b{color:var(--ink);font-weight:500}
+.calc-wrap{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}
+.calcpane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.calcpane h3{font-size:15px;font-weight:500;margin:0 0 12px}
+.calcpane label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.calcpane input,.calcpane select{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.calcpane .hintline{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.btnrow button{font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px}
+.btnrow button:hover{border-color:var(--teal);color:var(--teal)}
+.btnrow button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.resultpane{min-width:0}
+.tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table.mt{width:100%;border-collapse:collapse;font:12.5px/1.5 ui-monospace,Menlo,monospace;min-width:460px}
+table.mt th,table.mt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.mt th:first-child,table.mt td:first-child{text-align:left}
+table.mt th{background:var(--tealbg);font-weight:500;color:var(--ink);font-size:11.5px}
+table.mt tr:last-child td{border-bottom:0}
+table.mt td.hit{color:var(--green);font-weight:600}
+table.mt td.warn{color:var(--coral);font-weight:600}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt tr:last-child td{border-bottom:0}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+.cardlink{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:4px 12px;margin:6px 6px 0 0}
+.cardlink:hover{background:#cdeee5}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav a{display:none}}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#position">定位</a>
+      <a href="#spectrum">时间谱系</a>
+      <a href="#chain">逐级传导</a>
+      <a href="#number">量化账</a>
+      <a href="#design">设计考虑点</a>
+      <a href="#pitfalls">跑偏</a>
+      <a href="#link">接站内</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kick">供应链 · Order 订购 · 横切辅线</div>
+    <h1>提前期链 · <em>从客户交期倒推到每一段等待</em></h1>
+    <p class="sub">一句「交期 25 天」抹掉了等待、排队、在途和确认——它们对应四种完全不同的改法。这条辅线把总周期拆成 SCOR 五段加总，用利特尔法则把在制品和交期连起来：加工只占一小截，等待才是大头。</p>
+  </div>
+
+  <!-- 01 定位 -->
+  <section class="sec" id="position">
+    <div class="sec-h"><span class="no">01</span><h2>定位 · 一条贯穿六段流程的时间链</h2><span class="hint">SCOR 主线画流程，提前期链画等待</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">SCOR 按 Plan / Order / Source / Transform / Fulfill / Return 组织"谁在做什么"。但还有一类问题横切其中——<b>同样一句"交期 25 天"，里面有多少天在等客户确认、等料、等机台排队、在路上？</b> 这四个答案对应四种完全不同的改法，而"25 天"把它们全抹平了。本页就是这条辅线：主挂 Order（承诺端），向下接到 Plan / Source / Transform / Fulfill / Return 每一段。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 430" role="img" aria-label="提前期链逐级传导总图：订单履行周期五段加总与等待时间">
+        <rect x="0" y="0" width="1400" height="430" fill="#ffffff"/>
+        <text x="36" y="42" font-size="15" font-weight="600" fill="#183e3b">一条链、五段加总：加工只占一小截，等待才是大头</text>
+        <rect x="36" y="72" width="1328" height="60" rx="10" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.9"/>
+        <text x="700" y="99" font-size="13" font-weight="600" fill="#5f5e5a" text-anchor="middle">RS.1.1 订单履行周期 = RS.2.1 订购 + RS.2.2 采购 + RS.2.3 转换 + RS.2.4 履约 + RS.2.5 退货（L2 为加总，不是取最长）</text>
+        <text x="700" y="120" font-size="11.5" fill="#88938a" text-anchor="middle">另有「停留时间」= 各流程步骤之间的等待；L2/L3 停留累加 = L1 停留</text>
+        <rect x="36" y="152" width="250" height="92" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="0.9"/>
+        <text x="161" y="180" font-size="13" font-weight="600" fill="#993c1d" text-anchor="middle">① 订购 RS.2.1</text>
+        <text x="161" y="205" font-size="11.5" fill="#5f5e5a" text-anchor="middle">客户确认 · 订单录入 · 信用</text>
+        <text x="161" y="228" font-size="11" fill="#88938a" text-anchor="middle">ATP/CTP 在这里给承诺</text>
+        <rect x="298" y="152" width="250" height="92" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="0.9"/>
+        <text x="423" y="180" font-size="13" font-weight="600" fill="#854f0b" text-anchor="middle">② 采购 RS.2.2</text>
+        <text x="423" y="205" font-size="11.5" fill="#5f5e5a" text-anchor="middle">下单 → 供应商生产 → 收货</text>
+        <text x="423" y="228" font-size="11" fill="#88938a" text-anchor="middle">采购 LT 是最常陈旧的主数据</text>
+        <rect x="560" y="152" width="250" height="92" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.9"/>
+        <text x="685" y="180" font-size="13" font-weight="600" fill="#3b6d11" text-anchor="middle">③ 转换 RS.2.3</text>
+        <text x="685" y="205" font-size="11.5" fill="#5f5e5a" text-anchor="middle">排队 · 加工 · 换型 · 齐套</text>
+        <text x="685" y="228" font-size="11" fill="#88938a" text-anchor="middle">CT = WIP ÷ TH（利特尔法则）</text>
+        <rect x="822" y="152" width="250" height="92" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.9"/>
+        <text x="947" y="180" font-size="13" font-weight="600" fill="#185fa5" text-anchor="middle">④ 履约 RS.2.4</text>
+        <text x="947" y="205" font-size="11.5" fill="#5f5e5a" text-anchor="middle">拣选 · 装运 · 在途 · 签收</text>
+        <text x="947" y="228" font-size="11" fill="#88938a" text-anchor="middle">仓库订单周期 + 运输时间</text>
+        <rect x="1084" y="152" width="280" height="92" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/>
+        <text x="1224" y="180" font-size="13" font-weight="600" fill="#007d7b" text-anchor="middle">⑤ 退货 RS.2.5</text>
+        <text x="1224" y="205" font-size="11.5" fill="#5f5e5a" text-anchor="middle">授权 · 返回 · 检验 · 处置</text>
+        <text x="1224" y="228" font-size="11" fill="#88938a" text-anchor="middle">逆向时效也要计入总周期</text>
+        <rect x="36" y="264" width="645" height="70" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/>
+        <text x="358" y="291" font-size="13" font-weight="600" fill="#007d7b" text-anchor="middle">利特尔法则：WIP = 吞吐量 TH × 周期 CT（MIT John Little，1961）</text>
+        <text x="358" y="316" font-size="11.5" fill="#3b3a70" text-anchor="middle">稳态系统严格成立，与到达分布、服务时间分布、工艺路线无关——压 WIP 是唯一不加产能就能缩交期的杠杆</text>
+        <rect x="695" y="264" width="669" height="70" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="0.9"/>
+        <text x="1029" y="291" font-size="13" font-weight="600" fill="#993c1d" text-anchor="middle">断链的典型症状</text>
+        <text x="1029" y="316" font-size="11.5" fill="#5f5e5a" text-anchor="middle">只报总周期 → 不知道改哪段；拿平均数承诺 → 一半订单必然迟到</text>
+        <rect x="36" y="350" width="1328" height="66" rx="10" fill="#eeedfe" stroke="#5b4ec9" stroke-width="0.9"/>
+        <text x="700" y="376" font-size="13" font-weight="600" fill="#26215c" text-anchor="middle">链的起点在客户承诺，终点在每一段的等待——所以要「从交期倒推」</text>
+        <text x="700" y="400" font-size="11.5" fill="#3b3a70" text-anchor="middle">承诺日 = 现在 + ∑(各段 LT + 停留) + 缓冲；反过来先把每段做到"自己舒服"再报一个日期，缓冲就只能靠救火</text>
+      </svg>
+    </div>
+    <div class="note"><b>口径先纠正一个混淆：</b><b>提前期（Lead Time）</b>是客户从下单到收货感受到的总时长，含排队与等待；<b>周期时间（Cycle Time）</b>是做完一件活的加工时间；<b>节拍（Takt Time）</b>是客户要求的产出速率。三者不是一回事——加工时间通常只占提前期的一小截，价值流图上那道「加工 / 交付」的缝隙，就是等待、库存与运输。</div>
+  </section>
+
+  <!-- 02 时间谱系 -->
+  <section class="sec" id="spectrum">
+    <div class="sec-h"><span class="no">02</span><h2>时间谱系 · 这条链的数字从哪来</h2><span class="hint">SCOR 的 L1/L2/L3 指标树把总周期拆成可相加的段</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">提前期链的数字不是拍脑袋：<b>SCOR 把 RS.1.1 在 L2 层拆成五段加总，还专门定义了「停留时间」来捕捉步骤之间的等待</b>；制造业侧有 1961 年就证明成立的利特尔法则。下面这张表是全页的口径底板。</p>
+    <div class="tbl-wrap">
+      <table class="rt">
+        <thead><tr><th>层级 / 口径</th><th>定义</th><th>怎么用于这条链</th><th>依据</th></tr></thead>
+        <tbody>
+          <tr><td><b>RS.1.1 订单履行周期</b></td><td>客户订单履行总时间，响应性属性的旗舰指标</td><td>链的总长；ASCM 建议记分卡每个绩效属性至少有一项指标</td><td>ASCM SCOR DS · RS.1.1</td></tr>
+          <tr><td>RS.2.1–2.5 五段</td><td>订购 / 采购 / 转换 / 履约 / 退货周期</td><td><b>加总关系</b>，不是取最长；每段基数不同、可压缩空间不同，所以总周期无法直接排优先级</td><td>SCOR DS L2 分解</td></tr>
+          <tr><td>停留时间</td><td>各流程步骤之间的等待时间</td><td>L2/L3 停留累加等于 L1 停留——这是「25 天里到底在等什么」的正式口径</td><td>SCOR DS · Order Fulfillment Idle Time</td></tr>
+          <tr><td>RS.3.44 物流订单周期</td><td>客户订单处理 + 码头到入库 + 拣选到发货 + 运输</td><td>把履约段再拆一层，定位仓内等待还是路上</td><td>SCOR DS L3</td></tr>
+          <tr><td><b>Lead Time vs Cycle Time</b></td><td>LT = 下单→收货总时长；CT = 单件加工时长</td><td>单步：LT = CT + 等待。两步加工时间相同、等待不同，LT 可以差几倍</td><td>精益 / 价值流通用口径</td></tr>
+          <tr><td><b>利特尔法则</b></td><td>WIP = TH × CT，或 CT = WIP ÷ TH</td><td>稳态下严格成立；在制品翻倍，交期就翻倍，产出不变</td><td>John D.C. Little, MIT, 1961</td></tr>
+          <tr><td>累计提前期</td><td>从原材料到成品最长的采购 + 生产链路时长</td><td>MRP 倒排的基准；主数据里这个数陈旧，安全库存、在途、加急费全跟着错</td><td>MRP / 供应链计划通用口径</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g3" style="margin-top:12px">
+      <div class="icard"><div class="tag">BUS 01</div><h3>12.0 天：跨行业中位数</h3><p>APQC 开放标准基准「客户订单周期时间」，11,874 家企业样本中位数 <b>12.0 天</b>（含周末），口径为从下单到交付的平均周期天数。</p></div>
+      <div class="icard"><div class="tag">BUS 02</div><h3>2–4 小时：仓内释放到发货</h3><p>运营良好的电商仓，标准订单从释放到发货 2–4 小时；某 KPI 记分卡基准为接收到发货平均 <b>&lt;6 小时</b>。总周期长不等于仓内慢。</p></div>
+      <div class="icard"><div class="tag">BUS 03</div><h3>别只看平均数</h3><p>少数慢订单会严重扭曲平均值。履行指南建议<b>同时监测中位数与 P95</b>——客户感受到的是那条长尾，不是那个被拉高的均值。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 逐级传导 -->
+  <section class="sec" id="chain">
+    <div class="sec-h"><span class="no">03</span><h2>逐级传导 · 每个环节被什么卡住</h2><span class="hint">同一条链，每段的等待来源与压缩杠杆都不同</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">提前期不是抽象概念，是一串具体的等待。下面这张表是全页骨架——每一行的「断链代价」都来自 SCOR 指标口径、利特尔法则或公开基准，口径见表后说明。</p>
+    <div class="tbl-wrap">
+      <table class="rt">
+        <thead><tr><th>环节</th><th>时间链怎么起作用</th><th>断链的代价</th></tr></thead>
+        <tbody>
+          <tr><td><b>Order 承诺</b></td><td>ATP/CTP 在接单时把各段 LT 与可用量算成承诺日；RS.2.1 含客户确认与订单处理</td><td>答得太满 → 后面全靠救火；超承诺直接打穿可靠性（OTIF）</td></tr>
+          <tr><td><b>Plan 滚动</b></td><td>计划周期决定需求信号多久刷新一次；长周期 = 误差积累更久才被纠正</td><td>滚动不及时 → 预测误差变大 → 安全库存与加急费同时上升</td></tr>
+          <tr><td><b>Source 采购</b></td><td>采购 LT = 下单 → 供应商生产 → 收货；累计 LT 决定 MRP 倒排的起点</td><td>系统值陈旧是最便宜也最见效的修复项；过期数字让安全库存、在途、加急费全错</td></tr>
+          <tr><td><b>Transform 生产</b></td><td>CT = WIP ÷ TH；排队、换型、齐套等待都计入转换周期</td><td>在制品越多交期越长；投入超过产线能力的工单只延长周期，不提高产出</td></tr>
+          <tr><td><b>Fulfill 履约</b></td><td>仓库订单周期（入库→拣选→发货）+ 运输时间；停留时间夹在每个步骤之间</td><td>只盯运输时长，忽略仓内等待与步骤间停留，改善打不到点上</td></tr>
+          <tr><td><b>Return 逆向</b></td><td>授权→返回→检验→处置的时效，计入 RS.2.5 并影响总周期</td><td>退件在路上躺几周 → 残值缩水、现金流占死、客户体验受损</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><b>加总是关键：</b>RS.1.1 的价值不在数值本身，而在<b>被拆成相加的几段</b>。任何一段的改善都会直接反映到总周期上，区别只在各段天数基数与可压缩空间——所以「25 天」这个数本身没有信息量，拆开才有。</div>
+  </section>
+
+  <!-- 04 量化账 -->
+  <section class="sec" id="number">
+    <div class="sec-h"><span class="no">04</span><h2>量化账 · 这条辅线值多少钱</h2><span class="hint">在制品、安全库存、承诺日——三笔账都要算</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">提前期链的效果不是"看起来快"，是能折算成资金和承诺可信度的三笔账。下面是公开口径的量级，跨企业不可直接比较，但足以判断该往哪段投资源。</p>
+    <div class="g3">
+      <div class="icard"><div class="tag">账 01 · 在制品</div><h3>CT = WIP ÷ TH</h3><p>吞吐 25 件/天、在制 600 件 → 周期 24 天；冻结投产、WIP 降到 250 件 → 周期 <b>10 天</b>，而 30 天累计产出都是 750 件。不减产出，只减在制。</p></div>
+      <div class="icard"><div class="tag">账 02 · 安全库存</div><h3>提前期是缓冲的乘数</h3><p>安全库存随提前期及其波动上升。<b>系统里那个陈旧的提前期数字</b>，会同时抬高安全库存、在途量与加急费——所以一号位指南把它列为第一优先修复项。</p></div>
+      <div class="icard"><div class="tag">账 03 · 承诺</div><h3>中位数 + P95</h3><p>只看平均交期，长尾订单必然迟到。同时监控中位数与 P95，把「答应的日子守不守得住」（可靠性）放在「多快」（响应性）之前——<b>交付不准时的加速，只是把错误更快送到客户手上</b>。</p></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3 style="font-size:15px;font-weight:500;margin:0 0 4px">交期倒推测算器 · 自己算一遍就知道该压哪段</h3>
+      <p class="lead" style="margin:2px 0 6px">输入客户给的交期与各段提前期（含等待），看还剩多少缓冲。默认示例：客户要 25 天，五段合计 27 天——<b>答案是负缓冲，承诺从一开始就不成立</b>。再调各段数字，看压哪一段最划算。</p>
+      <div class="calc-wrap">
+        <div class="calcpane">
+          <label>客户要求交期（天）</label><input id="lt-promise" type="number" value="25" min="1" max="365" step="1">
+          <div class="hintline">订单接单日到客户收货日</div>
+          <label>订购 RS.2.1（天）</label><input id="lt-o" type="number" value="2" min="0" max="180" step="0.5">
+          <label>采购 RS.2.2（天）</label><input id="lt-s" type="number" value="12" min="0" max="180" step="0.5">
+          <label>转换 RS.2.3（天）</label><input id="lt-t" type="number" value="6" min="0" max="180" step="0.5">
+          <label>履约 RS.2.4（天）</label><input id="lt-f" type="number" value="4" min="0" max="180" step="0.5">
+          <label>退货 RS.2.5（天，通常计 0）</label><input id="lt-r" type="number" value="3" min="0" max="180" step="0.5">
+          <div class="btnrow">
+            <button data-preset="25,2,12,6,4,3">默认：超承诺</button>
+            <button data-preset="30,2,12,6,4,3">放宽到 30 天</button>
+            <button data-preset="25,1,8,5,3,3">压缩采购+转换</button>
+            <button data-preset="12,0.25,3,2,1,0">电商仓节奏</button>
+          </div>
+          <div class="btnrow"><button class="btn-primary" id="lt-calc">算一遍 →</button></div>
+        </div>
+        <div class="resultpane">
+          <div class="tbl-wrap">
+            <table class="mt">
+              <thead><tr><th>段</th><th>天数</th><th>占总周期</th></tr></thead>
+              <tbody id="lt-out"><tr><td colspan="3">点「算一遍」看结果</td></tr></tbody>
+            </table>
+          </div>
+          <div class="rulebox" id="lt-verdict">默认示例：五段合计 27 天 &gt; 客户要的 25 天，缓冲 −2 天。切换预设看压缩哪一段最有效。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 设计考虑点 -->
+  <section class="sec" id="design">
+    <div class="sec-h"><span class="no">05</span><h2>设计考虑点 · 五条守纪律</h2><span class="hint">从交期倒推，比从各段自己舒服开始更省事</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel">
+      <div class="step"><div class="sn">01</div><div class="sb"><b>先把总周期拆开，再谈提速。</b>「25 天」没有信息量；拆成 RS.2.1–2.5 五段加总，再拆每段的停留时间，才能回答「该改哪一段」。总周期指标只有被拆成相加的几段才可用。</div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><b>承诺日倒推，不从产能正推。</b>先定客户要的日期，再倒推各段时间预算与缓冲；反过来先把每段做到"自己舒服"再报日期，最后只能靠加急和救火兑现。</div></div>
+      <div class="step"><div class="sn">03</div><div class="sb"><b>压 WIP，不是加产能。</b>利特尔法则说 CT = WIP ÷ TH：产能定死后，缩短交期的唯一杠杆是在制品。投入超过产线处理能力的工单只会延长周期，不提高产出。</div></div>
+      <div class="step"><div class="sn">04</div><div class="sb"><b>先修系统里那个陈旧的提前期。</b>用实际收货记录重算采购提前期（收货−下单取均值），别用合同交期。这是最便宜、收益最大的修复——安全库存、在途、加急费全是从一个过期数字算出来的。</div></div>
+      <div class="step"><div class="sn">05</div><div class="sb"><b>同时看中位数与 P95，可靠性先于响应性。</b>少数慢订单会扭曲平均值；交付不准时的加速只是把错误更快送到客户手上。先把答应的日子守住，再提速。</div></div>
+    </div>
+    <div class="note"><b>适用边界：</b>利特尔法则要求系统稳态（平均输入≈平均输出）。产能爬坡、订单骤变、停线期不适用；尾端延迟要排队模型而非均值公式。APQC 12 天是跨行业中位数，汽车、半导体、电商仓差异极大，只可作锚点不可作目标。</div>
+  </section>
+
+  <!-- 06 跑偏 -->
+  <section class="sec" id="pitfalls">
+    <div class="sec-h"><span class="no">06</span><h2>跑偏案例 · 提前期链上的四种常见错法</h2><span class="hint">每种错法都能在经营分析会上找到原话</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="g2">
+      <div class="icard"><div class="tag">错法 01</div><h3>拿平均数承诺交期</h3><p>「我们平均 25 天」——长尾订单被均值抹平，一半客户必然迟到。<b>教训：</b>同时看中位数与 P95，承诺按 P95 的能力给，不按平均值给。</p></div>
+      <div class="icard"><div class="tag">错法 02</div><h3>把加工时间当提前期</h3><p>「这道工序 3 分钟，所以三天肯定交得完」——忽略了排队、齐套、等待与运输。<b>教训：</b>提前期含等待，周期时间才只算加工；画价值流图看那道缝隙。</p></div>
+      <div class="icard"><div class="tag">错法 03</div><h3>各段各自优化，没人管总长</h3><p>采购压价换长交期、生产追求批量效率、仓库压库存——每段都局部最优，总周期却失控。<b>教训：</b>RS.1.1 是加总指标，必须用总周期倒推各段预算。</p></div>
+      <div class="icard"><div class="tag">错法 04</div><h3>用 ERP 里那个没更新过的提前期</h3><p>系统值三年没改，实际收货早缩短了，安全库存还按老数算，资金白压；或反过来实际变长了，计划永远缺料。<b>教训：</b>提前期是主数据，要定期用实际收货记录重算。</p></div>
+    </div>
+  </section>
+
+  <!-- 07 接站内 -->
+  <section class="sec" id="link">
+    <div class="sec-h"><span class="no">07</span><h2>接站内 · 和六页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="g2">
+      <div class="icard"><div class="tag">Order · 页面一</div><h3><a href="/scm/order/management/">订单承诺与排程</a></h3><p>ATP/CTP 是承诺端的动作；本页给承诺端补上「各段时间从哪来、缓冲怎么算」。</p></div>
+      <div class="icard"><div class="tag">Plan · 页面一</div><h3><a href="/scm/plan/forecast-inventory/">预测、计划与库存</a></h3><p>提前期是安全库存的输入；滚动周期决定误差多久被纠正一次。</p></div>
+      <div class="icard"><div class="tag">Source · 页面一</div><h3><a href="/scm/source/sourcing/">采购与供应商</a></h3><p>采购 LT 的定义、TCO 账与本页的 RS.2.2 对应；提前期系统值要回到主数据治理。</p></div>
+      <div class="icard"><div class="tag">Transform · 页面一</div><h3><a href="/scm/transform/mps-mrp/">MPS / MRP 落地</a></h3><p>累计提前期是 MRP 倒排的基准；三区（冻结/柔性/规划）划分依据是改动代价，不是距今天数。</p></div>
+      <div class="icard"><div class="tag">制造侧 · CT 基础</div><h3>节拍 / 工时 / OEE</h3><p><a href="/takt-capacity/">节拍与产能</a> · <a href="/standard-time/">标准工时</a> · <a href="/oee-metrics/">OEE</a>：工位级的 CT、节拍、稼动率是本页「转换 RS.2.3」的微观基础——本页负责把它们串成链条级。</p></div>
+      <div class="icard"><div class="tag">主线树</div><h3><a href="/scm/">SCOR 主线总览 ↑</a></h3><p>回到 Order 树看本页位置；提前期链标为横切辅线，不占新的 SCOR 流程编号。</p></div>
+    </div>
+  </section>
+
+  <!-- 08 口径与来源 -->
+  <details class="srcfold sec" id="source">
+    <summary class="sec-h"><span class="no">08</span><h2>口径与来源</h2><span class="hint">点击展开 · 标准条文与数据口径</span></summary>
+    <div class="panel" style="font-size:12.5px;line-height:1.75">
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">标准与指标（可硬引）：</b>ASCM SCOR DS 开放获取库 RS.1.1 Order Fulfillment Cycle Time（响应性旗舰指标）、RS.2.1–2.5 五段加总结构、Order Fulfillment Idle Time（停留时间）定义、RS.3.44 当前物流订单周期；SCOR DS 绩效属性中可靠性（RL）与响应性（RS）的先后关系。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">方法与定律：</b>John D.C. Little, 1961, MIT Sloan, Little's Law：L = λW，制造业写法 WIP = TH × CT，稳态系统严格成立，不依赖到达/服务时间分布。价值流图（VSM）中加工时间与交付周期的口径区分（Lead Time = Cycle Time + 等待）。</p>
+      <p style="margin:0"><b style="color:var(--teal)">基准数据口径：</b>APQC 开放标准基准「客户订单周期时间（天）」，11,874 家企业跨行业样本中位数 12.0 天（含周末）；仓库层面实践者目标（标准订单释放到发货 2–4 小时、接收到发货均值 &lt;6 小时）来自公开 KPI 记分卡与仓储研究，属实践目标而非行业基准。测算器为教学用的简化加总模型，不含并行段、概率分布与资源约束。</p>
+    </div>
+  </details>
+
+</main>
+<footer>提前期链 · Order 订购横切辅线 ｜ Aegis Delve ｜ 数据口径以 SCOR 指标定义与公开基准为准</footer>
+<a id="backhome" href="/">← 返回首页</a>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var calc=$('lt-calc'); if(!calc) return;
+ function run(){
+  var p=+$('lt-promise').value||0;
+  var segs=[['订购 RS.2.1',+$('lt-o').value||0],['采购 RS.2.2',+$('lt-s').value||0],['转换 RS.2.3',+$('lt-t').value||0],['履约 RS.2.4',+$('lt-f').value||0],['退货 RS.2.5',+$('lt-r').value||0]];
+  var total=segs.reduce(function(s,x){return s+x[1]},0);
+  $('lt-out').innerHTML=segs.map(function(x){
+    var pct=total? (x[1]/total*100).toFixed(0):'0';
+    return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+pct+'%</td></tr>';
+  }).join('')+'<tr><td><b>合计</b></td><td><b>'+total+'</b></td><td>100%</td></tr>';
+  var buf=p-total, largest=segs.slice().sort(function(a,b){return b[1]-a[1]})[0];
+  $('lt-verdict').innerHTML='客户要 <b>'+p+'</b> 天，五段合计 <b>'+total+'</b> 天 → 缓冲 <b>'+buf+'</b> 天。'+
+   (buf<0?'这是<b>负缓冲</b>：承诺从一开始就不成立，只能靠加急救火。':(buf<3?'缓冲不足 3 天，任何一段波动都会打穿承诺。':'缓冲充足，可考虑用更短交期换竞争力。'))+
+   ' 当前最长段是 <b>'+largest[0]+'</b>（'+largest[1]+' 天，占 '+(total?(largest[1]/total*100).toFixed(0):0)+'%）；在产能不变时，压缩它比压别的段更有效。';
+ }
+ calc.addEventListener('click',run);
+ document.querySelectorAll('[data-preset]').forEach(function(b){
+   b.addEventListener('click',function(){
+     var v=this.getAttribute('data-preset').split(',');
+     ['lt-promise','lt-o','lt-s','lt-t','lt-f','lt-r'].forEach(function(id,i){$(id).value=v[i]});
+     run();
+   });
+ });
+ run();
+})();
+</script>
+<script src="/assets/scor-nav.js" data-page="order-p2"></script>
+</body>
+</html>
