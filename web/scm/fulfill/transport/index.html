@@ -150,6 +150,7 @@ table.pt input:invalid{border-color:var(--coral)}
       <a href="#chooser">选型器</a>
       <a href="#def">装载率</a>
       <a href="#lab">实验台</a>
+      <a href="#chain">尺寸链</a>
       <a href="#link">接站内</a>
       <a href="#source">口径</a>
     </nav>
@@ -519,13 +520,35 @@ table.pt input:invalid{border-color:var(--coral)}
 <p>高频、整车、固定线路的货（门店补货、工厂发运）最值得——装载率每提升 5 个点，一年就是几十车。<b>一年发三五票的零星货不值得</b>，交给货代拼车比自己抠摆法便宜。</p>
 </div>
 </div>
+  <!-- NEW 尺寸链 -->
+  <section class="sec" id="chain">
+    <div class="sec-h"><span class="no">13</span><h2>尺寸链设计考虑点 · 托盘排位决定装载率上限</h2><span class="hint">车厢内宽是硬约束，箱型与托盘只是它的函数</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">运输页讲"装多少"，这一节补上"为什么只能装这么多"：同一辆车、不同托盘尺寸，地板排位差一大截。完整模数谱系与测算器见<a href="/scm/fulfill/dimension-chain/">尺寸链辅线页</a>；本页只讲与装载直接相关的四个数。</p>
+    <div class="tbl-wrap">
+      <table class="rt">
+        <thead><tr><th>载体</th><th>内宽</th><th>1200×1000 国标托</th><th>1200×800 欧标托</th><th>规律</th></tr></thead>
+        <tbody>
+          <tr><td>13.6 m 半挂</td><td>约 2450–2480 mm</td><td>26 托/层（覆盖 92.4%）</td><td><b>33 托/层（93.8%）</b></td><td>800 边顺车宽可排 3 列，多 7 个托位</td></tr>
+          <tr><td>20 ft 集装箱</td><td>2330–2352 mm</td><td><b>10 托（86.5%）</b></td><td>11 托（76.1%）</td><td>国标托底面积多 14%（12.0 vs 10.56 m²）</td></tr>
+          <tr><td>40 ft / 40HQ</td><td>2330–2352 mm</td><td>约 21 托（89.0%）</td><td>约 24 托（81.4%）</td><td>海运国标托更划算，公路欧标托更划算</td></tr>
+          <tr><td>53 ft 干厢（北美）</td><td>2590 mm</td><td>26 托（横放 30）</td><td>39 托</td><td>美线 GMA 1219×1016 是另一套体系</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g2" style="margin-top:12px">
+      <div class="icard"><div class="tag">纪律 01</div><h3>装载率不是一个数</h3><p>可装托数 = min(地板排位 × 层数, 载重 ÷ 单托重, 限高 ÷ 单托总高)。13.6 m 挂车载重 24 t、单托 1 t，最多 24 托——地板位 26 或 33 都用不满。</p></div>
+      <div class="icard"><div class="tag">纪律 02</div><h3>倒推箱型</h3><p>纸箱尺寸偏离模数，车厢利用率可不足 65%；模数化改造后常见 82% → 94%。<b>箱型先对齐托盘，托盘再对齐车厢</b>，顺序反了就先天受损。</p></div>
+    </div>
+    <div class="tip"><b>与实验台的分工：</b>本页 08 节讲容积/重量两个饱和点，实验台算的是"两个装载率谁先到 100%"；这一节讲的是地板排位——即便两个装载率都还没饱和，箱子与托盘模数不合也会让地板先浪费掉。</div>
+  </section>
+
   <!-- 13 接站内 -->
   <section class="sec" id="link">
-    <div class="sec-h"><span class="no">13</span><h2>接站内 · 和相关页怎么串</h2><span class="hint">运输不是孤立的：接计划、接仓网、接包装、接逆向</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">14</span><h2>接站内 · 和相关页怎么串</h2><span class="hint">运输不是孤立的：接计划、接仓网、接包装、接逆向</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <p class="lead">本页负责"货走什么通道、装进什么载具"，前后都有衔接页：</p>
     <div class="g2">
       <div class="icard"><div class="tag">← 上游</div><h3>订单承诺与排程 / 物流网络</h3><p>订单答应之后由本页兑现运输段；仓网决定从哪个节点发，本页决定走哪条道。</p></div>
-      <div class="icard"><div class="tag">⇄ 模数</div><h3>包装与单元化</h3><p>600×400 mm 的箱正好铺满 1200×1000 mm 的托盘——包装模数是装载率的先天基因，对不上柜，装载率先天受损。</p></div>
+      <div class="icard"><div class="tag">⇄ 模数</div><h3>包装与单元化</h3><p>箱型与托盘的模数关系决定每层能铺几只——600×400 在 1200×1000 上同向只能铺 4 只（80%），要靠约数箱补位才填得满。包装模数是装载率的先天基因，对不上柜，装载率先天受损。</p></div>
       <div class="icard"><div class="tag">← 计划</div><h3>MPS / MRP 落地</h3><p>计划给出的发运批量，最终都要落到"几个柜、几台车"上——这正是装载实验台回答的问题。</p></div>
       <div class="icard"><div class="tag">↩ 退回</div><h3>逆向物流</h3><p>退件回收与循环容器返程也要走运输通道，尽量搭正向返程运力降低空驶。</p></div>
     </div>
@@ -534,13 +557,14 @@ table.pt input:invalid{border-color:var(--coral)}
       <a class="cardlink" href="/scm/fulfill/logistics/">← 物流网络</a>
       <a class="cardlink" href="/scm/fulfill/packaging/">包装与单元化</a>
       <a class="cardlink" href="/scm/return/reverse/">逆向物流</a>
+      <a class="cardlink" href="/scm/fulfill/dimension-chain/">尺寸链 · 横切辅线</a>
       <a class="cardlink" href="/scm/">SCOR 主线总览 ↑</a>
     </div>
     <div class="tip"><b>读的顺序建议：</b>先看主线总览知道全局，再由物流网络定仓网节点，然后本页看通道与装载，最后风险页看断链怎么办。</div>
   </section>
   <!-- 14 口径与来源 -->
   <details class="srcfold sec" id="source">
-    <summary class="sec-h"><span class="no">14</span><h2>口径与来源</h2><span class="hint">点击展开 · 讲通用做法，不引用企业数据</span><a class="back-top" href="#top">回到顶部 ↑</a></summary>
+    <summary class="sec-h"><span class="no">15</span><h2>口径与来源</h2><span class="hint">点击展开 · 讲通用做法，不引用企业数据</span><a class="back-top" href="#top">回到顶部 ↑</a></summary>
     <div class="panel">
       <p class="lead" style="margin:0">运输各节按公开的物流与供应链管理通用做法整理，箱型尺寸、载重区间、成本与时效等级均为<b>典型示意区间</b>，用于建立量级感和横向比较，不构成选型依据。术语口径参考行业通行用法：TEU、CY/CFS、提单、班轮/租船、多式联运"一次委托、一份单证、一次保险、全程责任"。示意图形为原创绘制。</p>
       <p class="lead" style="margin:8px 0 0"><b>装载实验台口径：</b></p>

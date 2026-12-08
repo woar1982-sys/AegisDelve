@@ -111,6 +111,7 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
       <a href="#position">定位</a>
       <a href="#layers">包装层次</a>
       <a href="#method">规划方法</a>
+      <a href="#chain">尺寸链</a>
       <a href="#link">接站内</a>
       <a href="#benchmark">行业做法</a>
       <a href="#pitfalls">误区</a>
@@ -334,9 +335,22 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
     </div>
   </section>
 
+  <!-- NEW 尺寸链 -->
+  <section class="sec" id="chain">
+    <div class="sec-h"><span class="no">04</span><h2>尺寸链设计考虑点 · 箱型不能先画</h2><span class="hint">从托盘和车厢倒推，别从"顺手的箱子"开始</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">箱型是包装设计的起点，却不是尺寸链的起点——它是被托盘、车厢、货架与线边设备共同约束出来的结果。完整模数谱系与量化账见<a href="/scm/fulfill/dimension-chain/">尺寸链辅线页</a>，这里只讲包装设计这一步要守的纪律。</p>
+    <div class="panel">
+      <div class="step"><div class="sn">01</div><div class="sb"><b>先定托盘，再定箱子。</b>国内主链 1200×1000（欧标 1200×800、日韩 1100×1100）。600×400 是基础模数，400×300 是半模、300×200 是四分之一模——箱子的长宽要落在同一族里，才能整除托盘。</div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><b>别只买一种箱型。</b>600×400 在 1200×1000 上同向整数铺法只有 4 只（80%），余下的条带要靠 GB/T 4892 表里的约数箱（600×200 / 300×200）混排补位。只买一种箱，利用率永远差一截。</div></div>
+      <div class="step"><div class="sn">03</div><div class="sb"><b>算嵌套尺寸，不算公称高。</b>280 mm 高的箱子堆码步距可能只有 264–270 mm（扣 10/13/16 mm 嵌套）。货架层高、线边架层距按堆码步距定，用公称高会高估层数。</div></div>
+      <div class="step"><div class="sn">04</div><div class="sb"><b>公差写进采购规格书。</b>长边 ≤600 mm 平面公差 ±3 mm（GB/T 4892）；GB/T 31150-2025 周转箱外廓只允许负偏差。箱体超差、壁厚不匀，堆五层就歪，AGV 抓取偏位。标签位、把手位要一并预留。</div></div>
+    </div>
+    <div class="note"><b>两套体系不能混：</b>欧系 600×400 + 1200×800/1000，日系 550×366 + 1100×1100，前者约占国内乘用车销量 74%、后者约 9.8%（GB/T 31150-2025 编制调研）。合资厂线边料架不通用的根因在模数，不在架子本身。</div>
+  </section>
+
   <!-- 04 接站内 -->
   <section class="sec" id="link">
-    <div class="sec-h"><span class="no">04</span><h2>接站内 · 和相关页怎么串</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">05</span><h2>接站内 · 和相关页怎么串</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <p class="lead">包装单元处在履约与逆向的交叉位置，和相关专题的边界如下：</p>
     <div class="g2">
       <div class="icard"><div class="tag">材料层 →</div><h3>常用塑料包装选型</h3><p>本页说"用什么形态、多大单元、怎么循环"，材料本身的性能、吨价、防静电等级回到材料选型。<b>本页不替代材料选型</b>。</p></div>
@@ -349,13 +363,14 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
       <a class="cardlink" href="/scm/fulfill/logistics/">物流网络与仓储配送</a>
       <a class="cardlink" href="/scm/transform/mps-mrp/">MPS/MRP 落地</a>
       <a class="cardlink" href="/engine-plant/">四缸内燃机产线</a>
+      <a class="cardlink" href="/scm/fulfill/dimension-chain/">尺寸链 · 横切辅线</a>
       <a class="cardlink" href="/scm/">领域框架总览 ↑</a>
     </div>
   </section>
 
   <!-- 05 行业做法 -->
   <section class="sec" id="benchmark">
-    <div class="sec-h"><span class="no">05</span><h2>行业标杆做法 · 公开实践里的共性</h2><span class="hint">只讲公开的通用做法，不引用企业内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">06</span><h2>行业标杆做法 · 公开实践里的共性</h2><span class="hint">只讲公开的通用做法，不引用企业内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <p class="lead">不同行业的包装形态差别很大，但推进逻辑高度一致：先统一单元、再按模数对齐尺寸、最后把回路和成本算清楚。下面六条是公开资料中反复出现的做法。</p>
     <div class="g3">
       <div class="icard"><div class="tag">汽车 · 单元化</div><h3>标准周转箱 + 看板取料</h3><p>用小规格标准料盒配合看板拉动，零件按固定单元配送到线边；空箱随循环取货回卷，减少一次性包装。</p></div>
@@ -369,7 +384,7 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 
   <!-- 06 误区 -->
   <section class="sec" id="pitfalls">
-    <div class="sec-h"><span class="no">06</span><h2>常见误区 · 为什么包装越省越贵</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">07</span><h2>常见误区 · 为什么包装越省越贵</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <div class="panel">
       <table class="rt">
         <thead><tr><th style="width:230px">误区</th><th>为什么错</th><th>正确口径</th></tr></thead>
@@ -387,7 +402,7 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 
   <!-- 07 口径 -->
   <details class="srcfold sec" id="source">
-    <summary class="sec-h"><span class="no">07</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
+    <summary class="sec-h"><span class="no">08</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
     <div class="panel" style="font-size:12.5px;color:var(--muted)">
       <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>Fulfill / Return 流程取自 ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）；标准原文与许可见 <a href="/scm/resource-map/">模型资源地图 01 节</a>。</p>
       <p style="margin:0 0 10px"><b style="color:var(--teal)">方法口径：</b>包装层次、单元化尺寸链、装载率、循环容器运营与全成本口径为物流与包装工程的通用做法，见常规教材与行业公开资料；只讲通用方法，不引用企业内部数据。</p>

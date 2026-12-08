@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN" data-content-ver="1.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>尺寸链 · 从一只箱子到整车与线边 — Aegis Delve</title>
+<link rel="canonical" href="https://aegisdelve.com/scm/fulfill/dimension-chain/">
+<style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 80px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapsvg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mapsvg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.note{background:var(--amberbg);border-left:3px solid var(--amber);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#5b4a2c}
+.note b{color:var(--amber)}
+.tip{background:var(--tealbg);border-left:3px solid var(--teal);padding:10px 14px;font-size:12.5px;border-radius:6px;margin:14px 0;color:#155e5c}
+.tip b{color:var(--teal)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.icard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.icard .tag{font:11px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--teal)}
+.icard h3{font-size:16px;font-weight:500;margin:7px 0}
+.icard p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.icard b{color:var(--ink);font-weight:500}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .sn{flex:0 0 40px;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--teal)}
+.step .sb{font-size:12.5px;color:var(--muted)}
+.step .sb b{color:var(--ink);font-weight:500}
+.calc-wrap{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}
+.calcpane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.calcpane h3{font-size:15px;font-weight:500;margin:0 0 12px}
+.calcpane label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.calcpane input,.calcpane select{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.calcpane .hintline{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.btnrow button{font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px}
+.btnrow button:hover{border-color:var(--teal);color:var(--teal)}
+.btnrow button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.resultpane{min-width:0}
+.tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table.mt{width:100%;border-collapse:collapse;font:12.5px/1.5 ui-monospace,Menlo,monospace;min-width:460px}
+table.mt th,table.mt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.mt th:first-child,table.mt td:first-child{text-align:left}
+table.mt th{background:var(--tealbg);font-weight:500;color:var(--ink);font-size:11.5px}
+table.mt tr:last-child td{border-bottom:0}
+table.mt td.hit{color:var(--green);font-weight:600}
+table.mt td.warn{color:var(--coral);font-weight:600}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt tr:last-child td{border-bottom:0}
+.back-top{font-size:12px;color:var(--teal);cursor:pointer;float:right;text-decoration:none}
+.cardlink{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid #b7ddd6;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:4px 12px;margin:6px 6px 0 0}
+.cardlink:hover{background:#cdeee5}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--dim);font-size:12.5px}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr}.hero h1{font-size:27px}.hd nav a{display:none}}
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="hd">
+    <a class="brand" href="/">Aegis Delve</a>
+    <nav>
+      <a href="#position">定位</a>
+      <a href="#module">模数谱系</a>
+      <a href="#chain">逐级传导</a>
+      <a href="#number">量化账</a>
+      <a href="#design">设计考虑点</a>
+      <a href="#pitfalls">跑偏</a>
+      <a href="#link">接站内</a>
+      <a href="#source">口径</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kick">供应链 · Fulfill 履约 · 横切辅线</div>
+    <h1>尺寸链 · <em>从一只箱子到整车与线边</em></h1>
+    <p class="sub">运输、仓储、包装、厂内物流看着是四件事，其实被同一条尺寸链串着：包装箱的底面积决定托盘能铺几只，托盘尺寸决定车厢能排几列、货架能放几托，箱高决定线边料架层高与 AGV 能不能抓。这是履约层最容易被忽略的一条辅线——它不出现在流程图里，却决定了流程图里每一步的效率。</p>
+  </div>
+
+  <!-- 01 定位 -->
+  <section class="sec" id="position">
+    <div class="sec-h"><span class="no">01</span><h2>定位 · 一条贯穿四段作业的辅线</h2><span class="hint">SCOR 主线画流程，尺寸链画约束</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">SCOR 主线按 Plan / Order / Source / Transform / Fulfill / Return 组织"谁在做什么"。但还有一类问题横切其中——<b>为什么同样一车货，别人装 33 托你装 26 托？为什么上了 AGV 却总卡滞？</b> 答案往往不在流程，而在尺寸：从包装模数一路传导到执行设备的几何约束。本页就是这条辅线，主挂 Fulfill（运输 / 仓储 / 包装都在此），向下接到 Transform 的厂内物流。</p>
+    <div class="panel">
+      <svg class="mapsvg" viewBox="0 0 1400 400" role="img" aria-label="尺寸链逐级传导总图：包装模数到托盘、车厢、货架、线边与AGV">
+        <rect x="0" y="0" width="1400" height="400" fill="#ffffff"/>
+        <text x="36" y="42" font-size="15" font-weight="600" fill="#183e3b">一条链、五个执行面：任何一个环节非标，损失向下游逐级放大</text>
+        <!-- 上游三模数 -->
+        <rect x="36" y="74" width="330" height="92" rx="10" fill="#faece7" stroke="#993c1d" stroke-width="0.9"/>
+        <text x="201" y="101" font-size="13" font-weight="600" fill="#993c1d" text-anchor="middle">① 包装模数 600×400</text>
+        <text x="201" y="126" font-size="11.5" fill="#5f5e5a" text-anchor="middle">半模 400×300 · 四分之一模 300×200</text>
+        <text x="201" y="150" font-size="11" fill="#88938a" text-anchor="middle">GB/T 4892 · ISO 3394 · VDA 4500</text>
+        <rect x="36" y="180" width="330" height="86" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="0.9"/>
+        <text x="201" y="207" font-size="13" font-weight="600" fill="#854f0b" text-anchor="middle">② 托盘单元 1200×1000（优先）</text>
+        <text x="201" y="232" font-size="11.5" fill="#5f5e5a" text-anchor="middle">欧标 1200×800 · 日韩 1100×1100</text>
+        <text x="201" y="254" font-size="11" fill="#88938a" text-anchor="middle">GB/T 2934 · GB/T 15233</text>
+        <rect x="36" y="280" width="330" height="86" rx="10" fill="#eaf3de" stroke="#3b6d11" stroke-width="0.9"/>
+        <text x="201" y="307" font-size="13" font-weight="600" fill="#3b6d11" text-anchor="middle">③ 高度维：箱高与嵌套尺寸</text>
+        <text x="201" y="332" font-size="11.5" fill="#5f5e5a" text-anchor="middle">公称高 ≠ 堆码步距（要扣嵌套）</text>
+        <text x="201" y="354" font-size="11" fill="#88938a" text-anchor="middle">层高、举升、限高全看它</text>
+        <path d="M372 192 L430 192" stroke="#88938a" stroke-width="1.6" marker-end="url(#ar)"/>
+        <text x="400" y="182" font-size="11" fill="#647770" text-anchor="middle">向上码</text>
+        <!-- 右侧五个执行面 -->
+        <rect x="446" y="74" width="290" height="86" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.9"/>
+        <text x="591" y="101" font-size="13" font-weight="600" fill="#185fa5" text-anchor="middle">④ 运输 · 车厢 / 集装箱</text>
+        <text x="591" y="126" font-size="11.5" fill="#5f5e5a" text-anchor="middle">内宽 2450–2550 / 2330–2352 mm</text>
+        <text x="591" y="148" font-size="11" fill="#88938a" text-anchor="middle">13.6 m 挂：1200×1000 → 26 托</text>
+        <rect x="752" y="74" width="290" height="86" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="0.9"/>
+        <text x="897" y="101" font-size="13" font-weight="600" fill="#185fa5" text-anchor="middle">⑤ 仓储 · 货架 / 立体库</text>
+        <text x="897" y="126" font-size="11.5" fill="#5f5e5a" text-anchor="middle">横梁 2300–2700 · 深 1000–1200 mm</text>
+        <text x="897" y="148" font-size="11" fill="#88938a" text-anchor="middle">箱高按层高 60–70% 选</text>
+        <rect x="1058" y="74" width="306" height="86" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/>
+        <text x="1211" y="101" font-size="13" font-weight="600" fill="#007d7b" text-anchor="middle">⑥ 厂内 · 线边料架 / 叉车</text>
+        <text x="1211" y="126" font-size="11.5" fill="#5f5e5a" text-anchor="middle">流利条 6° · 滚筒 φ25@50 · 立柱 50 节距</text>
+        <text x="1211" y="148" font-size="11" fill="#88938a" text-anchor="middle">400×300 半模数便于单手取料</text>
+        <rect x="446" y="180" width="600" height="86" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/>
+        <text x="746" y="207" font-size="13" font-weight="600" fill="#007d7b" text-anchor="middle">⑦ 自动化 · AGV / AMR / 输送线</text>
+        <text x="746" y="232" font-size="11.5" fill="#5f5e5a" text-anchor="middle">料箱普遍收敛到 600×400（宽 380–405 mm）· 巷道 800–1150 mm · 取放 5–8 s</text>
+        <text x="746" y="254" font-size="11" fill="#88938a" text-anchor="middle">非标箱 → 卡滞停机；标准箱 → 一台机器人跨库跨线复用</text>
+        <rect x="1058" y="180" width="306" height="86" rx="10" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.9"/>
+        <text x="1211" y="207" font-size="13" font-weight="600" fill="#5f5e5a" text-anchor="middle">断链的典型症状</text>
+        <text x="1211" y="232" font-size="11.5" fill="#647770" text-anchor="middle">每托少装 10–20%</text>
+        <text x="1211" y="254" font-size="11.5" fill="#993c1d" text-anchor="middle">倒托、倒箱、二次搬运</text>
+        <rect x="446" y="280" width="918" height="86" rx="10" fill="#eeedfe" stroke="#5b4ec9" stroke-width="0.9"/>
+        <text x="905" y="307" font-size="13" font-weight="600" fill="#26215c" text-anchor="middle">链的起点在包装设计，终点在设备几何——所以要"从终点倒推"</text>
+        <text x="905" y="334" font-size="11.5" fill="#3b3a70" text-anchor="middle">先定车厢内宽与货架 / AGV 约束，再定托盘，最后定箱型；反过来先画箱子再找车，浪费就锁死了</text>
+        <text x="905" y="354" font-size="11" fill="#5b4ec9" text-anchor="middle">政策口径：制造环节 600×400 包装箱 → 流通环节 600×400 周转箱 → 运输环节 2550 mm 车辆（商务部等十部门）</text>
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#88938a"/></marker></defs>
+      </svg>
+    </div>
+    <div class="note"><b>口径先纠正一个常见口误：</b>标准写法是 <b>600×400</b>（长边在前），它是基础模数；<b>400×300</b> 是二分之一模数，<b>300×200</b> 是四分之一模数。业内口语常说"400×600 那一邮箱"，指的是同一个 600×400 欧标箱族，但书面和设计图纸上按长×宽写 600×400，否则和公差表、标准条文对不上。</div>
+  </section>
+
+  <!-- 02 模数谱系 -->
+  <section class="sec" id="module">
+    <div class="sec-h"><span class="no">02</span><h2>模数谱系 · 尺寸链的数字从哪来</h2><span class="hint">不是拍脑袋，是国标与国际标准写死的整数关系</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">整条链的效率来自一件事：<b>每一级尺寸都能被上一级整除</b>。600×400 的模数向上两倍是 1200×800，组合出 1200×1000；向下能拆出 400×300 和 300×200 的约数系列。这套数字体系在 ISO 3394、GB/T 4892、GB/T 15233、GB/T 2934 和 VDA 4500 里都有明文。</p>
+    <div class="tbl-wrap">
+      <table class="rt">
+        <thead><tr><th>层级</th><th>尺寸（mm）</th><th>与上一级关系</th><th>标准依据</th></tr></thead>
+        <tbody>
+          <tr><td>物流基础模数</td><td><b>600×400</b></td><td>链的起点；长边 ≤600 时平面公差 ±3 mm</td><td>ISO 3394:2012 · GB/T 4892-2021 · EN 13199</td></tr>
+          <tr><td>二分之一模数</td><td>400×300</td><td>面积约为 600×400 的一半；两只可拼成一只基础箱</td><td>VDA 4500 · GB/T 31150-2025</td></tr>
+          <tr><td>四分之一模数</td><td>300×200</td><td>面积约为 600×400 的四分之一；小件与紧固件常用</td><td>VDA 4500 · GB/T 31150-2025</td></tr>
+          <tr><td>托盘 / 单元货物</td><td><b>1200×1000（优先）</b> · 1200×800 · 1100×1100</td><td>600×400 的整数组合；1200×800 正好铺 4 只 600×400，利用率 100%</td><td>GB/T 2934-2007 · GB/T 15233 · GB/T 37922-2019</td></tr>
+          <tr><td>箱高系列（不可折叠）</td><td>120 / 148 / 175 / 230 / 280 / 340</td><td>按 GB/T 31150-2025；嵌套尺寸 10 / 13 / 16 mm 另计</td><td>GB/T 31150-2025 表 1</td></tr>
+          <tr><td>运输与设施硬约束</td><td>车厢内宽 2450–2550 · 集装箱内宽 2330–2352 · 货架深 1000–1200 · AGV 巷道 800–1150</td><td>箱体几何必须落进这些窗口，否则卡滞或浪费</td><td>GB 1589 · GB/T 1413 · 厂商技术参数</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g3" style="margin-top:12px">
+      <div class="icard"><div class="tag">BUS 01</div><h3>国内主链：600×400 + 1200×1000</h3><p>商务部口径明确"制造用 600×400 模数包装箱、流通用 600×400 周转箱、运输用 2550 mm 车辆"。<b>国内主链一律 1200×1000</b>；托盘标准化率 2021 年 33.2% → 2025 年 38.5%，目标 2027 年约 40%。</p></div>
+      <div class="icard"><div class="tag">BUS 02</div><h3>汽车行业：20 家车企选 600×400</h3><p>GB/T 31150-2025 编制调研：20 家车企用 600×400 系列，合计约占国内乘用车销量 <b>74%</b>；日产、本田用 550×366 + 1100×1100，约占 9.8%；北京现代 480×380 约 1.2%。</p></div>
+      <div class="icard"><div class="tag">BUS 03</div><h3>两套体系不能混堆</h3><p>欧系 600×400 + 1200×800/1000；日系 550×366 + 1100×1100。合资车企线边料架不能通用的根因就在这里——<b>模数不同，接口不同，堆不到一起</b>。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 逐级传导 -->
+  <section class="sec" id="chain">
+    <div class="sec-h"><span class="no">03</span><h2>逐级传导 · 每个环节被什么卡住</h2><span class="hint">尺寸链不是抽象概念，是一串具体的几何约束</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">同一个 600×400 的箱子，走到不同环节，被不同的数字卡住。下面这张表是全页的骨架——每一行的"断链代价"都来自公开标准解读、厂商参数或项目案例，口径见表后说明。</p>
+    <div class="tbl-wrap">
+      <table class="rt">
+        <thead><tr><th>环节</th><th>尺寸链怎么起作用</th><th>断链的代价</th></tr></thead>
+        <tbody>
+          <tr><td><b>包装 / 周转箱</b></td><td>外廓平面尺寸 ±3 mm（长边 ≤600）；GB/T 31150 周转箱只允许负偏差 −1%~0；堆叠要扣嵌套尺寸</td><td>公差超限 → 堆码错位 → 整托利用率下降 5%–8%</td></tr>
+          <tr><td><b>托盘</b></td><td>1200×800 正好铺 4 只 600×400；1200×1000 国标优先；平面公差 ±3 mm</td><td>非标托盘每托少装 10%–20%（行业经验值）</td></tr>
+          <tr><td><b>车厢 / 集装箱</b></td><td>13.6 m 挂车内宽约 2480 mm：1200×1000 排 26 托，1200×800 排 33 托；20 ft 箱 1200×1000 排 10 托</td><td>纸箱尺寸偏离模数，车厢利用率可不足 65%</td></tr>
+          <tr><td><b>仓储货架</b></td><td>横梁 2300–2700 mm、深 1000–1200 mm；1200 边进叉时一跨放 2 托；取放余隙 80–100 mm</td><td>深度/层高不匹配，单层浪费 100–150 mm；非标箱仓储空间浪费 12%–18%</td></tr>
+          <tr><td><b>线边料架</b></td><td>流利条倾角 6°（5–7°）、滚筒 φ25@50 mm（适配 600×400 的通用解）、立柱 50 mm 节距</td><td>对的时候取料 3–5 s；箱型不合则上不了架，退回堆托盘</td></tr>
+          <tr><td><b>AGV / AMR</b></td><td>料箱普遍 ≤600×400（宽 380–405 mm），巷道 800–1150 mm，取放 5–8 s，定位 ±10 mm</td><td>非标箱卡滞停机；标准箱可跨库跨线复用，库容可增 30%–50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><b>装载率不是一个数：</b>一辆车能装多少托 = min(地板排位 × 层数, 载重 ÷ 单托重, 限高 ÷ 单托总高)。尺寸链只解决第一个约束；13.6 m 挂车若载重 24 t、单托 1 t，最多也只能装 24 托——地板位有 26 或 33 个也用不满。这与<a href="/scm/fulfill/transport/">运输与装载页</a>"容积装载率 × 重量装载率"是同一件事的两种说法。</div>
+  </section>
+
+  <!-- 04 量化账 -->
+  <section class="sec" id="number">
+    <div class="sec-h"><span class="no">04</span><h2>量化账 · 这条辅线值多少钱</h2><span class="hint">装载率、仓储密度、拣选人效——三笔账都要算</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">尺寸链的效果不是"看起来整齐"，是能折算成成本的三笔账。下面是公开案例的口径，跨厂商不可直接横向比较，但量级足以判断值不值得动手。</p>
+    <div class="g3">
+      <div class="icard"><div class="tag">账 01 · 运输</div><h3>82% → 94%</h3><p>珠三角制造企业纸箱尺寸偏离模数时，车厢利用率不足 65%；模数化改造后常见结果是装载率 82% → 94%。行业换算：<b>装载率每提升 1 个百分点，单趟运输成本约下降 0.8%</b>。</p></div>
+      <div class="icard"><div class="tag">账 02 · 仓储</div><h3>68% → 85%</h3><p>某电商仓统一箱型后仓储利用率 68% → 85%；600×400 EU 箱 ±0.5 mm 精度的 STU 货架项目，空间利用率提升 35%。行业经验：非标箱导致仓储空间浪费 12%–18%。</p></div>
+      <div class="icard"><div class="tag">账 03 · 拣选</div><h3>60 → 140 件/小时</h3><p>3C 电子仓料箱机器人改造：人均拣选 60 → 140 件/小时，单票行走 800 m → &lt;50 m，错拣率 0.8% → 0.1%；医药拆零仓人均效率提升约 2.4 倍。前提是料箱几何落在标准区间。</p></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3 style="font-size:15px;font-weight:500;margin:0 0 4px">托盘铺箱测算器 · 自己算一遍就知道差多少</h3>
+      <p class="lead" style="margin:2px 0 6px">输入箱型与托盘平面尺寸，按两种旋转方向分别求整数铺法，取箱数较多者；余隙面积就是被浪费的地板。注意：这是<b>同一箱型的纯整数铺法</b>——实测会发现 600×400 在 1200×1000 上只能铺 4 只（80%），剩下的条带要靠 GB/T 4892 表里的约数箱（600×200 / 300×200）混排补位才能填满，这正是"只买一种箱型利用率永远差一截"的来历。不含堆码层数、嵌套高度与载重约束。</p>
+      <div class="calc-wrap">
+        <div class="calcpane">
+          <label>箱长（mm，长边）</label><input id="bl" type="number" value="600" min="50" max="3000" step="10">
+          <label>箱宽（mm，短边）</label><input id="bw" type="number" value="400" min="50" max="3000" step="10">
+          <div class="hintline">标准箱：600×400 / 400×300 / 300×200</div>
+          <label>托盘长（mm）</label><input id="pl" type="number" value="1200" min="100" max="3000" step="10">
+          <label>托盘宽（mm）</label><input id="pw" type="number" value="1000" min="100" max="3000" step="10">
+          <div class="hintline">国内优先 1200×1000 · 欧标 1200×800</div>
+          <div class="btnrow">
+            <button data-preset="600,400,1200,1000">600×400 / 国标托</button>
+            <button data-preset="400,300,1200,1000">400×300 / 国标托</button>
+            <button data-preset="400,300,1200,800">400×300 / 欧标托</button>
+            <button data-preset="550,366,1100,1100">日系 550×366</button>
+          </div>
+          <div class="btnrow"><button class="btn-primary" id="calc">算一层 →</button></div>
+        </div>
+        <div class="resultpane">
+          <div class="tbl-wrap">
+            <table class="mt">
+              <thead><tr><th>铺法</th><th>沿长 × 沿宽</th><th>箱内/层</th><th>占用面积</th><th>利用率</th></tr></thead>
+              <tbody id="out"><tr><td colspan="5">点"算一层"看结果</td></tr></tbody>
+            </table>
+          </div>
+          <div class="rulebox" id="verdict">默认示例：600×400 箱在 1200×1000 托盘上，同向整数铺法 4 只、80%——缺的那一截要用约数箱补。切换预设对比"400×300 / 欧标托"和"日系 550×366"看差异。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 设计考虑点 -->
+  <section class="sec" id="design">
+    <div class="sec-h"><span class="no">05</span><h2>设计考虑点 · 五条守纪律</h2><span class="hint">从终点倒推，比从箱子开始设计更省事</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="panel">
+      <div class="step"><div class="sn">01</div><div class="sb"><b>从终点倒推，不从箱子开始。</b>先锁定车厢内宽、货架横梁与进深、AGV 巷道与承载能力，再定托盘，最后定箱型。反过来"先做一只顺手的箱子再找车装"，浪费在设计的那一刻就锁死了。</div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><b>统一到 600×400 模数族，但别只买一种箱。</b>400×300 用于线边高频小件（宽度 ≤400 便于单手抓握、高度小不挡视线），300×200 用于小件，600×400 用于主物流链。只有一种尺寸时，托盘条带的余量补不上，利用率永远差 3%–8%。</div></div>
+      <div class="step"><div class="sn">03</div><div class="sb"><b>算嵌套尺寸，不算公称高度。</b>280 mm 高的箱子堆码步距可能只有 264–270 mm（扣 10/13/16 mm 嵌套）。货架层高、AGV 举升上限、集装箱限高都按堆码步距算，用公称高会高估层数、现场蹭轨道报警。</div></div>
+      <div class="step"><div class="sn">04</div><div class="sb"><b>公差是硬约束，不是供应商自由裁量。</b>长边 ≤600 mm 时平面公差 ±3 mm（GB/T 4892）；GB/T 31150-2025 外廓只允许负偏差。箱体超差、壁厚不均，堆五层就歪，AGV 抓偏位。采购规格书要把公差和标签位、把手位一起写进去。</div></div>
+      <div class="step"><div class="sn">05</div><div class="sb"><b>先做 SKU 尺寸分析，再谈自动化。</b>能装进 600×400 料箱的 SKU 占比低于约 70% 时，料箱机器人的 ROI 会明显恶化——箱子不统一，机器人就只能定制，标准箱的效率红利全部抵消。</div></div>
+    </div>
+    <div class="note"><b>适用边界：</b>国内主链 1200×1000；欧线公路保留 1200×800+EPAL（13.6 m 挂车可排 33 托），海运 20 ft 箱 1200×1000 虽只排 10 托但底面积多 14%（12.0 m² vs 10.56 m²）；美线 1219×1016（GMA）；日韩线 1100×1100。出口市场按目标体系保留，不要拿一套标准硬套全球。</div>
+  </section>
+
+  <!-- 06 跑偏 -->
+  <section class="sec" id="pitfalls">
+    <div class="sec-h"><span class="no">06</span><h2>跑偏案例 · 尺寸链上的四种常见错法</h2><span class="hint">每种错法都能在车间和仓库里找到实物</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="g2">
+      <div class="icard"><div class="tag">错法 01</div><h3>只统一箱型，不统一上游尺寸</h3><p>箱子换了 600×400，产品内包装还是按老尺寸做，结果每只箱里塞不满、空隙靠缓冲材料填。<b>教训：</b>尺寸链要从 SKU 内包装一路反推，不是换个箱子就完事。</p></div>
+      <div class="icard"><div class="tag">错法 02</div><h3>为省钱买非标托盘</h3><p>非标托盘单价便宜，但每托少装 10%–20%，叉车载荷中心距对不上（标准平衡重叉车额定载荷中心距 500 mm），货架进深也不匹配。<b>教训：</b>托盘省下的钱，几个月的运费就吃回去了。</p></div>
+      <div class="icard"><div class="tag">错法 03</div><h3>日欧两套体系混用</h3><p>日系 550×366 + 1100×1100 与欧系 600×400 + 1200×1000 混在一个库里，箱子堆不到一起、料架上不去、托盘换装要倒箱。<b>教训：</b>合资厂线边料架不通用，根因在模数，不在架子设计。</p></div>
+      <div class="icard"><div class="tag">错法 04</div><h3>按公称高定货架层高</h3><p>按 280 mm 公称高排层高，实际嵌套后步距只有 264–270 mm，看似多留了余量，实则举升机构按公称高设计、堆到高层就蹭轨道。<b>教训：</b>查 GB/T 31150 的嵌套尺寸列，别看外形高度。</p></div>
+    </div>
+  </section>
+
+  <!-- 07 接站内 -->
+  <section class="sec" id="link">
+    <div class="sec-h"><span class="no">07</span><h2>接站内 · 和四页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="g2">
+      <div class="icard"><div class="tag">Fulfill · 页面三</div><h3><a href="/scm/fulfill/packaging/">包装与单元化</a></h3><p>本页讲尺寸链的几何约束，包装页讲包装层次、循环容器成本与规划方法——箱型从哪来、回路怎么算，在那页。</p></div>
+      <div class="icard"><div class="tag">Fulfill · 页面二</div><h3><a href="/scm/fulfill/transport/">运输与装载</a></h3><p>车厢内宽与托盘排位决定装载率；3D 实验台算的是容积/重量双饱和，本页的测算器算的是托盘平面的整数铺法。</p></div>
+      <div class="icard"><div class="tag">Fulfill · 页面一</div><h3><a href="/scm/fulfill/logistics/">物流网络与仓储配送</a></h3><p>仓网决定仓数与位置，货架几何决定单仓密度——尺寸链是仓网规划里的"物理层约束"，不是选址问题。</p></div>
+      <div class="icard"><div class="tag">Transform · 页面二</div><h3><a href="/engine-plant/">内燃机产线（厂内物流实证）</a></h3><p>线边 AGV、SPS、重力料架的实物形态，是尺寸链在厂内的落点；顺序计划定了，零件消耗曲线才平稳，箱型才有用武之地。</p></div>
+      <div class="icard"><div class="tag">材料分类</div><h3><a href="/plastic-packaging/">常用塑料包装选型</a></h3><p>PP / HDPE / EPP 等材料怎么按性能选；本页只管几何与模数，不管材料牌号。</p></div>
+      <div class="icard"><div class="tag">主线树</div><h3><a href="/scm/">SCOR 主线总览 ↑</a></h3><p>回到 Fulfill 树看本页位置；尺寸链标为横切辅线，不占新的 SCOR 流程编号。</p></div>
+    </div>
+  </section>
+
+  <!-- 08 口径与来源 -->
+  <details class="srcfold sec" id="source">
+    <summary class="sec-h"><span class="no">08</span><h2>口径与来源</h2><span class="hint">点击展开 · 标准条文与数据口径</span></summary>
+    <div class="panel" style="font-size:12.5px;line-height:1.75">
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">标准与政策（可硬引）：</b>ISO 3394:2012《刚性直方体运输包装尺寸系列》；ISO 3676:2012《包装 单元货物尺寸》；GB/T 4892-2021《硬质直方体运输包装尺寸系列》（修改采用 ISO 3394:2012）；GB/T 15233《包装 单元货物尺寸》（首选 1200×1000）；GB/T 2934-2007《联运通用平托盘 主要尺寸及公差》（优先推荐 1200×1000）；GB/T 37922-2019《托盘单元化物流系统 通用技术条件》；GB/T 37106-2018《托盘单元化物流系统 托盘设计准则》；GB/T 31150-2025《汽车零部件物流 塑料周转箱尺寸系列及技术要求》（2025-10-31 实施）；EN 13199（小装载容器）；VDA 4500 v3.1（德系 KLT，2025-12）；商务部等十部门《关于推广标准托盘发展单元化物流的意见》；市场监管总局等六部门《现代物流标准化重点工作计划（2025—2027 年）》。</p>
+      <p style="margin:0 0 10px"><b style="color:var(--teal)">行业调研数据：</b>GB/T 31150-2025 编制说明披露 20 家车企模数调研（600×400 系列约 74% 销量、550×366 约 9.8%、北京现代 480×380 约 1.2%，18 家完全采纳国标）。托盘标准化率 2021 年 33.2% → 2025 年 38.5%（商务部公开数据）。</p>
+      <p style="margin:0"><b style="color:var(--teal)">效率数据口径：</b>装载率、仓储利用率、AGV 节拍数字来自厂商技术参数与项目案例披露（海康 TP1-50DC-A 通道 840 mm / 额定 50 kg；捷兔料箱货到人 300×400 巷道 800 mm、单车 300 箱/时；3C 与医药仓改造案例）。口径为"单机理论效率"或"项目实测"，跨厂商不可直接横向比较；车厢与集装箱实际装载数按实车实测内尺寸重算。测算器为纯几何整数铺法，不含公差、嵌套、载重与堆码层数。</p>
+    </div>
+  </details>
+</main>
+<footer>尺寸链 · Fulfill 履约横切辅线 ｜ Aegis Delve ｜ 数据口径以标准条文与现场实测为准</footer>
+<a id="backhome" href="/">← 返回首页</a>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var calc=$('calc'); if(!calc) return;
+ function one(caseL,caseW,pall,paw){
+   var a=Math.floor(pall/caseL)*Math.floor(paw/caseW);
+   var b=Math.floor(pall/caseW)*Math.floor(paw/caseL);
+   var best=Math.max(a,b), orient=a>=b?'不旋转':'旋转 90°';
+   var used=best*caseL*caseW, rate=pall*paw?used/(pall*paw)*100:0;
+   return {a:a,b:b,used:used,rate:rate,n:best,orient:orient,
+     nx:a>=b?Math.floor(pall/caseL):Math.floor(pall/caseW),
+     ny:a>=b?Math.floor(paw/caseW):Math.floor(paw/caseL)};
+ }
+ function run(){
+   var bl=+$('bl').value||0,bw=+$('bw').value||0,pl=+$('pl').value||0,pw=+$('pw').value||0;
+   if(bl<=0||bw<=0||pl<=0||pw<=0){$('out').innerHTML='<tr><td colspan="5">请输入正数</td></tr>';return;}
+   var r=one(bl,bw,pl,pw), cls=r.rate>=95?'hit':(r.rate<85?'warn':'');
+   $('out').innerHTML=
+     '<tr><td>正放</td><td>'+Math.floor(pl/bl)+' × '+Math.floor(pw/bw)+'</td><td>'+r.a+'</td><td>'+(r.a*bl*bw/1e6).toFixed(2)+' m²</td><td>'+(pl*pw?(r.a*bl*bw/(pl*pw)*100).toFixed(1):'0')+'%</td></tr>'+
+     '<tr><td>旋转 90°</td><td>'+Math.floor(pl/bw)+' × '+Math.floor(pw/bl)+'</td><td>'+r.b+'</td><td>'+(r.b*bl*bw/1e6).toFixed(2)+' m²</td><td>'+(pl*pw?(r.b*bl*bw/(pl*pw)*100).toFixed(1):'0')+'%</td></tr>'+
+     '<tr><td><b>最优</b></td><td>'+r.nx+' × '+r.ny+'（'+r.orient+'）</td><td><b>'+r.n+'</b></td><td><b>'+(r.used/1e6).toFixed(2)+' m²</b></td><td class="'+cls+'"><b>'+r.rate.toFixed(1)+'%</b></td></tr>';
+   $('verdict').innerHTML='最优每层 <b>'+r.n+'</b> 只，占用 <b>'+r.rate.toFixed(1)+'%</b> 托盘平面'+
+     (r.rate>=95?'——整数关系基本对齐，余隙可忽略':(r.rate>=85?'——还有改进空间，试试把箱长宽做成托盘尺寸的约数':'——浪费明显，箱型与托盘模数没对齐，先改箱型再谈自动化'))+
+     '。注意：不含箱高、嵌套尺寸与载重约束。';
+ }
+ calc.addEventListener('click',run);
+ document.querySelectorAll('.btnrow [data-preset]').forEach(function(b){
+   b.addEventListener('click',function(){
+     var v=this.getAttribute('data-preset').split(',');
+     $('bl').value=v[0];$('bw').value=v[1];$('pl').value=v[2];$('pw').value=v[3];run();
+   });
+ });
+ run();
+})();
+</script>
+<script src="/assets/scor-nav.js" data-page="fulfill-p4"></script>
+</body>
+</html>

@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
       <a href="#network">网络结构</a>
       <a href="#method">规划方法</a>
       <a href="#exec">履约执行</a>
+      <a href="#chain">尺寸链</a>
       <a href="#link">接站内</a>
       <a href="#benchmark">行业做法</a>
       <a href="#pitfalls">误区</a>
@@ -336,9 +337,22 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
     <div class="tip" style="margin-bottom:0"><b>一句话：</b>订单承诺（Order）答"能不能、何时交"，本页这四步负责把答案兑现——比的就是准时、齐套、完好。</div>
   </section>
 
+  <!-- NEW 尺寸链 -->
+  <section class="sec" id="chain">
+    <div class="sec-h"><span class="no">05</span><h2>尺寸链设计考虑点 · 仓网之下的物理约束</h2><span class="hint">仓网定"放哪"，尺寸链定"放得下多少"</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <p class="lead">前面讲的是仓网结构、选址与配送路径——那是网络层。这一节往下沉一层，讲仓库内部的几何约束：托盘尺寸、箱高和 nesting 一起决定货架能放几托、每平方米能存几箱。完整模数谱系与测算器见<a href="/scm/fulfill/dimension-chain/">尺寸链辅线页</a>。</p>
+    <div class="g2">
+      <div class="icard"><div class="tag">货架 01</div><h3>横梁与进深</h3><p>横梁长 2300–2700 mm、深度 1000–1200 mm。1200×1000 托盘以 1200 边进叉时一跨放 2 托；以 1000 边进叉只能放 1 托，横梁白白浪费。取放还要留 80–100 mm 余隙。</p></div>
+      <div class="icard"><div class="tag">货架 02</div><h3>箱高按层高 60–70% 选</h3><p>层高 500 mm 放 350 mm 箱，单层浪费 150 mm。且要用<b>堆码步距</b>（公称高扣嵌套 10/13/16 mm）核算，不是标称高度——否则高层蹭轨道报警。</p></div>
+      <div class="icard"><div class="tag">自动化 03</div><h3>AGV 巷道被箱型锁死</h3><p>料箱机器人普遍收敛到 600×400（宽 380–405 mm），巷道 800–1150 mm、取放 5–8 s。非标箱直接卡滞，标准箱才能跨库跨线复用，库容可增 30%–50%。</p></div>
+      <div class="icard"><div class="tag">线边 04</div><h3>线边料架的几何</h3><p>流利条倾角 6°、滚筒 φ25@50 mm（适配 600×400 的通用解）、立柱 50 mm 节距。400×300 半模数宽度 ≤400 便于单手取料、高度 ≤230 不遮挡视线。</p></div>
+    </div>
+    <div class="note"><b>量化口径：</b>非标箱导致仓储空间浪费 12%–18%；统一 600×400 箱型后仓储利用率 68% → 85%（电商仓案例）。效率数字来自厂商与项目案例披露，跨厂商不可直接横向比较，规划时以现场实测内尺寸为准。</div>
+  </section>
+
   <!-- 05 接站内 -->
   <section class="sec" id="link">
-    <div class="sec-h"><span class="no">05</span><h2>接站内 · 和已有关联页怎么串</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">06</span><h2>接站内 · 和已有关联页怎么串</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <p class="lead">仓网与配送处在履约层，与上下游计划、制造及包装专题的边界与接口如下：</p>
     <div class="g2">
       <div class="icard"><div class="tag">← 上游</div><h3>MPS/MRP 落地页</h3><p>计划页算出"该生产什么、订什么料"，产出计划订单；本页接住成品之后的仓网与配送。<b>计划→制造→履约</b>三段首尾相接。</p></div>
@@ -353,13 +367,14 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
       <a class="cardlink" href="/engine-plant/">四缸内燃机产线</a>
       <a class="cardlink" href="/motor-production/">电机产线</a>
       <a class="cardlink" href="/plastic-packaging/">塑料包装选型</a>
+      <a class="cardlink" href="/scm/fulfill/dimension-chain/">尺寸链 · 横切辅线</a>
       <a class="cardlink" href="/scm/">领域框架总览 ↑</a>
     </div>
   </section>
 
   <!-- 05 行业做法 -->
   <section class="sec" id="benchmark">
-    <div class="sec-h"><span class="no">06</span><h2>行业标杆做法 · 公开实践里共性规律</h2><span class="hint">只讲公开的通用做法，不引用企业内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">07</span><h2>行业标杆做法 · 公开实践里共性规律</h2><span class="hint">只讲公开的通用做法，不引用企业内部数据</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <p class="lead">不同行业的仓网形态差别很大，但背后的方法高度一致：先用层级换时效，再用数据驱动选址，最后靠闭环不断校准。下面六条是公开报道中反复出现的做法。</p>
     <div class="g3">
       <div class="icard"><div class="tag">电商 · 仓网下沉</div><h3>多层级仓网 + 时效分层</h3><p>用区域仓覆盖大区、前置仓贴近城市，把库存按需求密度分布，以时效承诺倒推节点数量，而不是先铺仓再找货。</p></div>
@@ -373,7 +388,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 
   <!-- 06 误区 -->
   <section class="sec" id="pitfalls">
-    <div class="sec-h"><span class="no">07</span><h2>常见误区 · 为什么仓网越调越乱</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">08</span><h2>常见误区 · 为什么仓网越调越乱</h2><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <div class="panel">
       <table class="rt">
         <thead><tr><th style="width:230px">误区</th><th>为什么错</th><th>正确口径</th></tr></thead>
@@ -391,7 +406,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 
   <!-- 07 口径 -->
   <details class="srcfold sec" id="source">
-    <summary class="sec-h"><span class="no">08</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
+    <summary class="sec-h"><span class="no">09</span><h2>口径与来源</h2><a class="back-top" href="#top">回到顶部 ↑</a><span class="hint">点击展开 · 资料口径与引用来源</span></summary>
     <div class="panel" style="font-size:12.5px;color:var(--muted)">
       <p style="margin:0 0 10px"><b style="color:var(--teal)">骨架来源：</b>Fulfill 履约流程取自 ASCM SCOR DS 开放获取库（CC BY-NC-ND 4.0）；标准原文与许可见 <a href="/scm/resource-map/">模型资源地图 01 节</a>。</p>
       <p style="margin:0 0 10px"><b style="color:var(--teal)">方法口径：</b>网络层级、重心法、节约法、越库与 Milk Run 为物流与供应链规划的通用方法，见常规教材与行业公开资料；本页用描述性语言讲决策逻辑，不引用任何企业内部数据。</p>
