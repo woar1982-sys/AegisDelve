@@ -84,6 +84,27 @@ details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
 details.srcfold[open]>summary .hint:after{content:" ▴"}
 details.srcfold[open]>summary{margin-bottom:10px}
 details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+
+.mapsvg .hit{cursor:pointer}
+.mapsvg .hit:hover rect{stroke-width:2.4;filter:brightness(0.97)}
+.mapsvg .hit:focus{outline:none}
+.mapsvg .hit:focus rect{stroke-width:2.4}
+.quick{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.quick-h{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.quick-h .no{font:11px/1 ui-monospace,monospace;letter-spacing:.1em;color:var(--teal)}
+.quick-h h3{font-size:16px;font-weight:500;margin:0}
+.quick .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:10px 0}
+.quick .row label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.quick .row input{font:13px/1.5 ui-monospace,Menlo,monospace;width:112px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.quick .row button{font-size:12px;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:7px 16px}
+.quick .hintline{font-size:11.5px;color:var(--dim);line-height:1.6;margin:6px 0 0}
+.quick .verdict{font-size:13px;line-height:1.7;margin-top:10px;padding:10px 12px;background:var(--tealbg);border-left:3px solid var(--teal);border-radius:6px;color:#155e5c}
+.quick .verdict b{color:var(--teal)}
+.quick .srcline{font-size:11.5px;color:var(--dim);margin:8px 0 0}
+.quick .gotop{font-size:12.5px;color:var(--teal);text-decoration:none;display:inline-block;margin-top:10px}
+.quick .gotop:hover{text-decoration:underline}
+.quick .chip{display:inline-block;font-size:11.5px;color:var(--teal);background:var(--tealbg);border:1px solid #b7ddd6;border-radius:999px;padding:2px 10px;margin-right:6px}
+.quick .chip.g{color:var(--dim);background:var(--graybg);border-color:var(--line)}
 </style>
 </head>
 <body id="top">
@@ -135,19 +156,21 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 <text x="497" y="73" font-size="11" fill="#3a6b9f" text-anchor="middle">Fulfill</text><text x="497" y="91" font-size="12" font-weight="600" fill="#123a63" text-anchor="middle">履约</text>
 <text x="592" y="73" font-size="11" fill="#3a6b9f" text-anchor="middle">Return</text><text x="592" y="91" font-size="12" font-weight="600" fill="#123a63" text-anchor="middle">退货</text>
 <text x="70" y="137" font-size="14" font-weight="600" fill="#183e3b">辅线 · 四条横切量纲（独立页，不占流程编号）</text>
-<rect x="70" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/><rect x="220" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/><rect x="370" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/><rect x="520" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/>
-<text x="139" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">尺寸链</text><text x="139" y="190" font-size="11" fill="#307a72" text-anchor="middle">箱→托盘→整车</text>
-<text x="289" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">提前期链</text><text x="289" y="190" font-size="11" fill="#307a72" text-anchor="middle">交期倒推各段</text>
-<text x="439" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">质量成本链</text><text x="439" y="190" font-size="11" fill="#307a72" text-anchor="middle">缺陷代价放大</text>
-<text x="589" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">资金链</text><text x="589" y="190" font-size="11" fill="#307a72" text-anchor="middle">C2C 占款</text>
+<g class="hit" data-line="dim"><rect x="70" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/><text x="139" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">尺寸链</text><text x="139" y="190" font-size="11" fill="#307a72" text-anchor="middle">箱→托盘→整车</text></g>
+<g class="hit" data-line="lead"><rect x="220" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/><text x="289" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">提前期链</text><text x="289" y="190" font-size="11" fill="#307a72" text-anchor="middle">交期倒推各段</text></g>
+<g class="hit" data-line="quality"><rect x="370" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/><text x="439" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">质量成本链</text><text x="439" y="190" font-size="11" fill="#307a72" text-anchor="middle">缺陷代价放大</text></g>
+<g class="hit" data-line="cash"><rect x="520" y="150" width="138" height="56" rx="8" fill="#e1f5ee" stroke="#007d7b" stroke-width="0.9"/><text x="589" y="170" font-size="12" font-weight="600" fill="#044c45" text-anchor="middle">资金链</text><text x="589" y="190" font-size="11" fill="#307a72" text-anchor="middle">C2C 占款</text></g>
 <text x="70" y="225" font-size="14" font-weight="600" fill="#183e3b">次辅线 · 三条挂节（依附现有页，不单列页）</text>
-<rect x="70" y="238" width="185" height="56" rx="8" fill="#f0f2f1" stroke="#88938a" stroke-width="0.9"/><rect x="265" y="238" width="185" height="56" rx="8" fill="#f0f2f1" stroke="#88938a" stroke-width="0.9"/><rect x="460" y="238" width="185" height="56" rx="8" fill="#f0f2f1" stroke="#88938a" stroke-width="0.9"/>
-<text x="162" y="258" font-size="12" font-weight="600" fill="#3c4541" text-anchor="middle">变更代价链</text><text x="162" y="278" font-size="11" fill="#6b7570" text-anchor="middle">三区 = 三种改动代价</text>
-<text x="357" y="258" font-size="12" font-weight="600" fill="#3c4541" text-anchor="middle">追溯批次链</text><text x="357" y="278" font-size="11" fill="#6b7570" text-anchor="middle">召回半径倒推粒度</text>
-<text x="552" y="258" font-size="12" font-weight="600" fill="#3c4541" text-anchor="middle">单据链</text><text x="552" y="278" font-size="11" fill="#6b7570" text-anchor="middle">订单到 RMA 一条线</text>
+<g class="hit" data-line="change"><rect x="70" y="238" width="185" height="56" rx="8" fill="#f0f2f1" stroke="#88938a" stroke-width="0.9"/><text x="162" y="258" font-size="12" font-weight="600" fill="#3c4541" text-anchor="middle">变更代价链</text><text x="162" y="278" font-size="11" fill="#6b7570" text-anchor="middle">三区 = 三种改动代价</text></g>
+<g class="hit" data-line="trace"><rect x="265" y="238" width="185" height="56" rx="8" fill="#f0f2f1" stroke="#88938a" stroke-width="0.9"/><text x="357" y="258" font-size="12" font-weight="600" fill="#3c4541" text-anchor="middle">追溯批次链</text><text x="357" y="278" font-size="11" fill="#6b7570" text-anchor="middle">召回半径倒推粒度</text></g>
+<g class="hit" data-line="doc"><rect x="460" y="238" width="185" height="56" rx="8" fill="#f0f2f1" stroke="#88938a" stroke-width="0.9"/><text x="552" y="258" font-size="12" font-weight="600" fill="#3c4541" text-anchor="middle">单据链</text><text x="552" y="278" font-size="11" fill="#6b7570" text-anchor="middle">订单到 RMA 一条线</text></g>
 <text x="70" y="316" font-size="12" fill="#647770">平衡顺序：主线 → 辅线 → 次辅线；冲突先保 OTIF / 占款 / 质量底线</text>
 </svg>
-    <div class="tip"><b>读图顺序：</b>先从上往下看主线——这是流程；再看中层——四条线各自横切全部六段，不是第六、第七个流程；最后看底层——三条次辅线只落在相关页的某一节里。<b>层级不同，不是并列关系。</b></div>
+    <div class="tip"><b>读图顺序：</b>先从上往下看主线——这是流程；再看中层——四条线各自横切全部六段，不是第六、第七个流程；最后看底层——三条次辅线只落在相关页的某一节里。<b>层级不同，不是并列关系。</b> <b>点任意一条辅线或次辅线，下面展开它的量化账。</b></div>
+    <div class="quick" id="quick">
+      <div class="quick-h"><span class="no">QUICK LOOK</span><h3 id="q-title">点图上一条线，看它的账</h3><a class="back-top" href="#weave">收起 ↑</a></div>
+      <div id="q-body"><p style="font-size:12.5px;color:var(--muted);margin:0">四条辅线这里放极简版测算器——只算最关键的那一步，完整口径与边界回各页看；三条次辅线没有独立测算器，这里只给口径与落点。</p></div>
+    </div>
   </section>
 
   <section class="sec" id="relation">
@@ -215,6 +238,82 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 </main>
 <a id="backhome" href="/">← 返回首页</a>
 <footer>© Aegis Delve · 供应链 · Orchestrate 统筹</footer>
+<script>
+(function(){
+ var DATA={
+  dim:{title:'尺寸链 · 这一只箱在托盘上铺几只',kind:'calc',
+   inputs:[['L','箱长 mm',600],['W','箱宽 mm',400]],
+   hint:'托盘固定 1200×1000；只算同向整数铺法，混排可达的 96% 回尺寸链页看。',
+   calc:function(v){
+    var L=+v.L||600,W=+v.W||400,nx=Math.floor(1200/L),ny=Math.floor(1000/W),n=nx*ny;
+    var use=(n*L*W/1200000*100);
+    return {rows:'<tr><td>同向铺法</td><td>'+nx+' × '+ny+' = <b>'+n+' 只</b></td></tr><tr><td>托盘利用率</td><td class="'+(use<85?'warn':(use>94?'hit':''))+'"><b>'+use.toFixed(1)+'%</b></td></tr>',
+     verdict:'600×400 同向铺 4 只 = <b>80%</b>，想上 96% 得约数箱混排。<b>看不见的（托盘、模数）往死里统一，看得见的留差异。</b>'};
+   },
+   href:'/scm/fulfill/dimension-chain/'},
+  lead:{title:'提前期链 · 交期倒推还剩多少缓冲',kind:'calc',
+   inputs:[['cust','客户交期（天）',21],['src','采购 LT',7],['mfg','生产 LT',5],['ful','在途 + 履约 LT',4],['ord','订单处理 LT',1]],
+   hint:'SCOR RS.1.1 五段加总；安全库存随 LT 及其波动上升，慢一天要在多处付账。',
+   calc:function(v){
+    var sum=(+v.src||0)+(+v.mfg||0)+(+v.ful||0)+(+v.ord||0),gap=(+v.cust||0)-sum;
+    return {rows:'<tr><td>各段 LT 加总</td><td><b>'+sum+' 天</b></td></tr><tr><td>剩余缓冲</td><td class="'+(gap<0?'warn':'hit')+'"><b>'+gap+' 天</b></td></tr>',
+     verdict:gap<0?'<b>负缓冲：交期根本兜不住。</b>先拆各段 LT 看哪段是历史遗留值，别拿加急费填系统的坑。':'缓冲 ' + gap + ' 天：<b>交期不是拍出来的，是算出来的</b>——先核系统 LT 与实测的差。'};
+   },
+   href:'/scm/order/lead-time/'},
+  quality:{title:'质量成本链 · 工序连乘后还剩多少直通率',kind:'calc',
+   inputs:[['n','工序数',50],['f','单工序 FPY %',99]],
+   hint:'RTY = ∏FPY；1:10:100 是量级示意，不是精算。完整 PAF 口径回质量成本链页。',
+   calc:function(v){
+    var n=+v.n||1,f=+v.f||100,q=Math.pow(f/100,n),bad=(1-q)*100;
+    return {rows:'<tr><td>整机 RTY</td><td class="'+(q<0.7?'warn':(q>0.95?'hit':''))+'"><b>'+(q*100).toFixed(2)+'%</b></td></tr><tr><td>需返工比例</td><td>'+bad.toFixed(2)+'%</td></tr>',
+     verdict:q<0.7?'<b>隐性工厂已经形成：</b>终检合格率靠返工撑得住，过程能力其实很差。每道 99% 看着都好，连乘 ' + n + ' 道就塌了。':'直通率健康。<b>把 FPY 提 0.1 个点，比终检多加一道人有效得多。</b>'};
+   },
+   href:'/scm/orchestrate/quality-cost/'},
+  cash:{title:'资金链 · 现金被压了多少天',kind:'calc',
+   inputs:[['doi','库存天数 DOI',45],['dso','应收天数 DSO',38],['dpo','应付天数 DPO',30]],
+   hint:'SCOR AM.1.1：C2C = DOI + DSO − DPO；三段里只有 DPO 做减法，压账期从来不是免费的。',
+   calc:function(v){
+    var doi=+v.doi||0,dso=+v.dso||0,dpo=+v.dpo||0,c=doi+dso-dpo;
+    return {rows:'<tr><td>DOI + DSO − DPO</td><td>'+doi+' + '+dso+' − '+dpo+'</td></tr><tr><td>现金周转期</td><td class="'+(c>60?'warn':'hit')+'"><b>'+c+' 天</b></td></tr>',
+     verdict:'压 WIP 一个动作，同时缩交期和占款——<b>库存是现金的物化</b>。压 DPO 换来的天数，供应商迟早从价格里拿回去。'};
+   },
+   href:'/scm/orchestrate/cash-cycle/'},
+  change:{title:'变更代价链 · 挂节，无独立测算器',kind:'note',
+   text:'<p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">三区不是三种排产优先级，是三种<b>改动代价的分区</b>：冻结区改一次要停线、柔性区改一次要换模、规划区改一次只改数字。量纲是「改一次的代价」，时间/钱混用，所以只做节不单列页。</p><p style="font-size:12.5px;color:var(--muted);margin:0"><span class="chip">口径</span>插单、换型、改单走同一条账　<span class="chip">落点</span>计划页第 08 节 · MPS/MRP 三区 · 线平衡 SMED</p>',
+   href:'/scm/plan/forecast-inventory/'},
+  trace:{title:'追溯批次链 · 挂节，无独立测算器',kind:'note',
+   text:'<p style="font-size:12.5px;color:var(--muted);margin:0 0 8px"><b>召回半径是设计出来的，不是事故后划出来的。</b>从客户端可接受的召回范围倒推，才知道原料批次、生产批次、发运单要挂到多细——唯一识别码不只是合规字段，它决定追溯粒度。</p><p style="font-size:12.5px;color:var(--muted);margin:0"><span class="chip">口径</span>EU 2023/1542 · 2027-02-18　<span class="chip">落点</span>绿色页（政策端） + 质量成本页（成本端）</p>',
+   href:'/scm/orchestrate/green/'},
+  doc:{title:'单据链 · 挂节，无独立测算器',kind:'note',
+   text:'<p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Perfect Order 要求按时、按质、按量、<b>单证完整准确</b>、无货损。订单 → 采购单 → 工单 → 发货单 → RMA 是一条单据链；信息在节点间失真就是牛鞭，EPCIS 事件给它补上「实际发生了什么」的证据。</p><p style="font-size:12.5px;color:var(--muted);margin:0"><span class="chip">口径</span>单证在节点生成时校验，不靠事后补　<span class="chip">落点</span>数字页数据底座 · 订单承诺页 · 逆向页</p>',
+   href:'/scm/orchestrate/digital/'}
+ };
+ var box=document.getElementById('quick'),ttl=document.getElementById('q-title'),body=document.getElementById('q-body');
+ function table(rows){return '<div class="tbl-wrap" style="margin-top:10px"><table class="mt"><tbody>'+rows+'</tbody></table></div>';}
+ function open(key){
+  var d=DATA[key];if(!d)return;
+  ttl.textContent=d.title;
+  if(d.kind==='calc'){
+   var ins=d.inputs.map(function(a){return '<div><label>'+a[1]+'</label><input id="q-'+a[0]+'" type="number" value="'+a[2]+'"></div>';}).join('');
+   body.innerHTML='<div class="row">'+ins+'<button id="q-run">算一遍</button></div>'+
+    '<p class="hintline">'+d.hint+'</p><div id="q-out"></div><a class="gotop" href="'+d.href+'">完整口径与测算器边界 →</a>';
+   function run(){var v={};d.inputs.forEach(function(a){v[a[0]]=document.getElementById('q-'+a[0]).value;});var r=d.calc(v);
+    document.getElementById('q-out').innerHTML=table(r.rows)+'<div class="verdict">'+r.verdict+'</div>';}
+   document.getElementById('q-run').addEventListener('click',run);
+   d.inputs.forEach(function(a){document.getElementById('q-'+a[0]).addEventListener('keydown',function(e){if(e.key==='Enter')run();});});
+   run();
+  }else{
+   body.innerHTML=d.text+'<a class="gotop" href="'+d.href+'">回宿主页看细节 →</a>';
+  }
+  if(box.scrollIntoView)box.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ document.querySelectorAll('.mapsvg .hit').forEach(function(g){
+  g.setAttribute('tabindex','0');g.setAttribute('role','button');
+  g.addEventListener('click',function(){open(this.getAttribute('data-line'));});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(this.getAttribute('data-line'));}});
+ });
+})();
+</script>
 <script src="/assets/scor-nav.js" data-page="orch-map"></script>
 </body>
 </html>
