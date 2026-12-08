@@ -97,7 +97,7 @@ LT_SECTIONS = '''
         <text x="700" y="400" font-size="11.5" fill="#3b3a70" text-anchor="middle">承诺日 = 现在 + ∑(各段 LT + 停留) + 缓冲；反过来先把每段做到"自己舒服"再报一个日期，缓冲就只能靠救火</text>
       </svg>
     </div>
-    <div class="note"><b>口径先纠正一个混淆：</b><b>提前期（Lead Time）</b>是客户从下单到收货感受到的总时长，含排队与等待；<b>周期时间（Cycle Time）</b>是做完一件活的加工时间；<b>节拍（Takt Time）</b>是客户要求的产出速率。三者不是一回事——加工时间通常只占提前期的一小截，价值流图上那道「加工 / 交付」的缝隙，就是等待、库存与运输。</div>
+    <div class="note"><b>口径：</b><b>提前期（Lead Time）</b>是客户从下单到收货感受到的总时长，含排队与等待；<b>周期时间（Cycle Time）</b>是做完一件活的加工时间；<b>节拍（Takt Time）</b>是客户要求的产出速率。三者不同——加工时间通常只占提前期的一小截，价值流图上那道「加工 / 交付」的缝隙，就是等待、库存与运输。</div>
   </section>
 
   <!-- 02 时间谱系 -->
@@ -319,7 +319,7 @@ QC_SECTIONS = '''
         <defs><marker id="qar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#88938a"/></marker></defs>
       </svg>
     </div>
-    <div class="note"><b>口径先纠正一个误用：</b>1:10:100 最常被误读成「多加检验就便宜」。它说的是<b>问题越早处理代价越小，而最早的处理方式是让问题不发生</b>——把防错做进工装和流程。多加几道检验是下游动作，问题照样发生，只是被筛出来，该花的成本照样花。另外这三个数是<b>量级示意，不是测量结果</b>；拿它去算「投 1 省 100」的 ROI，方向对、数字经不起推敲。</div>
+    <div class="note"><b>口径：</b>1:10:100 说的是<b>问题越早处理代价越小，而最早的处理方式是让问题不发生</b>——把防错做进工装和流程。三个数是<b>量级示意，不是实测值</b>；可讲方向，不宜据此算 ROI。</div>
   </section>
 
   <!-- 02 质量谱系 -->
@@ -533,7 +533,7 @@ CA_SECTIONS = '''
         <text x="700" y="406" font-size="11.5" fill="#155e5c" text-anchor="middle">口径比数值重要：先统一 DIO / DSO / DPO 的算法，再谈数字；BI 看板要等数据稳了再上</text>
       </svg>
     </div>
-    <div class="note"><b>口径先纠正一个混淆：</b><b>Cash-to-Cash Cycle Time</b>（ASCM SCOR DS AM.1.1）与常见的 <b>Cash Conversion Cycle</b> 基本同义，都描述从付出现金到收到现金的平均时间。三段里只有 DPO 做减法——<b>压供应商账期看似免费，其实只是把资金占用转移给了链条伙伴</b>，代价会以交期、质量、响应度的形式回到你头上。</div>
+    <div class="note"><b>口径：</b><b>Cash-to-Cash Cycle Time</b>（ASCM SCOR DS AM.1.1）与常见的 <b>Cash Conversion Cycle</b> 同义，都描述从付出现金到收到现金的平均时间。三段里只有 DPO 做减法——<b>压供应商账期看似免费，其实只是把资金占用转移给了链条伙伴</b>，代价会以交期、质量、响应度的形式回到你头上。</div>
   </section>
 
   <!-- 02 资金谱系 -->
