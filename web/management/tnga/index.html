@@ -1,0 +1,322 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TNGA 架构 · 把看不见的部分统一 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/management/tnga/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+
+.hero h1 em{color:#993c1d}
+.tl{position:relative;margin:18px 0 6px;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .yr{position:relative;margin:0 0 12px;padding:9px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.tl .yr:before{content:"";position:absolute;left:-24px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper)}
+.tl .yr b{color:var(--amber);font:600 12.5px/1 ui-monospace,Menlo,monospace;margin-right:10px}
+.tl .yr span{font-size:12.5px;color:var(--muted)}
+.tl .yr.key{background:#faeeda;border-color:#dfc491}
+.tl .yr.key span{color:var(--ink)}
+.layer{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:stretch;margin:8px 0}
+.layer .lb{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-radius:9px;padding:8px;text-align:center}
+.layer .lc{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--muted)}
+.layer .lc b{color:var(--ink);font-weight:500}
+.l1{background:#e1f5ee;color:#044c45}.l2{background:#e6f1fb;color:#154a7c}.l3{background:#faeeda;color:#854f0b}.l4{background:#f1efe8;color:#5f5e5a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.two .pane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.two .pane h3{font-size:15px;font-weight:500;margin:0 0 8px}
+.two .pane.money{border-top:3px solid var(--teal)}
+.two .pane.tech{border-top:3px solid var(--blue)}
+.two .pane .big{font-size:13px;font-weight:500;color:var(--ink);margin:8px 0}
+.two .pane ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.two .pane li{margin:5px 0}
+.quote{font-size:15px;line-height:1.8;color:var(--ink);background:#faeeda;border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0}
+.quote small{display:block;font-size:11.5px;color:var(--amber);letter-spacing:.12em;margin-bottom:6px}
+.bad{color:#993c1d;font-weight:500}.good{color:#0b6b52;font-weight:500}
+.scroll-x table.wide{min-width:1180px}
+table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
+.chip{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--tealbg);color:#044c45;border:1px solid #9fd2bd}
+.chip.g{background:#f1efe8;color:#5f5e5a;border-color:#d5d0bf}
+@media(max-width:900px){.two{grid-template-columns:1fr}.layer{grid-template-columns:70px 1fr}}
+</style></head>
+
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#place">定位</a><a href="#time">时间线</a><a href="#three">三领域</a><a href="#arch">谱系</a><a href="#ce">CE 一分为二</a><a href="#data">量化账</a><a href="#edge">边界</a><a href="#rel">三页关系</a><a href="#ref">来源</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">管理方法 · 架构驱动专题</div>
+<h1>"TNGA 不是一个平台"：<em>它把 CE 制度一分为二，让看得见的归主工程师、看不见的归架构</em></h1>
+<p class="sub">这一页讲清 TNGA 从 2008 年危机反思到 2015 年正式发布的真实时间线、商品/生产/采购三领域改革、六个平台分组与 CE 一分为二的机制，以及最容易被误传的量化口径。最后写它的边界——燃油时代的架构红利，如何变成纯电时代的枷锁。</p>
+<div class="tags"><span>MANAGEMENT · 管理方法</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="place">
+<div class="sec-h"><span class="no">01</span><h2>定位 · 不是平台，是结构改革</h2><span class="hint">先正本清源</span></div>
+<p class="lead">丰田官网原文说得很直白：TNGA 是一项"结构改革项目（program of structural innovation）"，从改变汽车基础架构开始，重做动力总成与底盘。把 TNGA 说成一个平台，等于把 IPD 说成一套表单。</p>
+<div class="quote"><small>官方原文</small>"TNGA is a program of structural innovation, starting with changing the basic architecture of vehicles. Through TNGA, we are completely remaking the powertrain unit (engine, transmission, HEV unit) and basic frames (chassis)."</div>
+<div class="two">
+<div class="pane"><h3>它是什么</h3><ul><li>全公司结构改革项目，覆盖研发、设计、生产、采购</li><li>重做动力总成（发动机/变速器/HEV 单元）与底盘</li><li>一体化产品开发，提升"行驶、转向、停止"基本性能</li><li>省下的开发资源再投回质量与商品力（TNGA 循环）</li></ul></div>
+<div class="pane"><h3>它不是什么</h3><ul><li><span class="bad">不是</span>单一平台——平台只是它的技术底座那一层</li><li><span class="bad">不是</span>1998/2010/2012 年"创立"——四年说的是四件事</li><li><span class="bad">不是</span>只管研发——生产与采购是它的一半</li><li><span class="bad">不是</span>取消 CE 制度——是把它一分为二</li></ul></div>
+</div>
+<div class="note"><b>中文名口径：</b>丰田中国官方写「<b>丰巢概念</b>」（蜂的谐音 + 家），部分媒体写成"蜂巢概念"。页面按官方写法——这跟"长×宽"那类口误同类。</div>
+</section>
+
+<section class="sec" id="time">
+<div class="sec-h"><span class="no">02</span><h2>时间线 · 四个年份说的是四件事</h2><span class="hint">不要写"某年创立"</span></div>
+<p class="lead">丰田自己也没有给过一个"创立日"。写时间线比写创立年更诚实。</p>
+<div class="tl">
+<div class="yr"><b>2008</b><span>雷曼危机后，执行副社长加藤光久追溯为思想起点："公司必须改变方向。"（丰田英国杂志访谈）</span></div>
+<div class="yr"><b>2009—2011</b><span>平台与动力总成的重构设计过程。</span></div>
+<div class="yr key"><b>2015-04-15</b><span>丰田北美新闻稿首次以 TNGA 名义公布制造重组（墨西哥 10 亿美元卡罗拉工厂）。<b>官方文本中的首次公开。</b></span></div>
+<div class="yr key"><b>2015 秋</b><span>法兰克福车展 Press Kit 系统对外阐释；第四代普锐斯成为首款 TNGA 车。</span></div>
+<div class="yr"><b>2016-04</b><span>导入产品别内部公司制度，原 CE 被重新分配到各内部公司。</span></div>
+<div class="yr"><b>2017-04</b><span>中国发布中文名"丰巢概念"（上海车展前"TNGA 丰巢之夜"）。</span></div>
+<div class="yr"><b>2023</b><span>第五代普锐斯采用第二代 TNGA 平台；官方现称已应用于 40+ 车型。</span></div>
+</div>
+<div class="note"><b>页面口径：</b>写"2015 年正式对外发布、第四代普锐斯首款落地"，不写"某年创立"。</div>
+</section>
+
+<section class="sec" id="three">
+<div class="sec-h"><span class="no">03</span><h2>三领域 · 商品、生产、采购一起改</h2><span class="hint">只讲研发就少了一半</span></div>
+<p class="lead">TNGA 之所以叫"结构改革"，是因为它同时动了三处：商品怎么定、车怎么造、供应商怎么合作。丰田英国媒体中心称其为"TPS 自 1948 年以来最根本的改进"。</p>
+<div class="cards">
+<div class="card"><h3>① 商品 <span class="en">看得见的部分</span></h3><p>主 CE 继续负责外形、内饰、科技配置，保证每款车的个性。共享只发生在视线以下——设计师保留外观自由。</p><div class="k"><b>关键：</b>差异化与共性分开管理</div></div>
+<div class="card"><h3>② 生产 <span class="en">TPS 的最大改进</span></h3><p>地板式装配线替代吊装线，工厂更小更灵活，同一条线混产多车型；设计变更与规格调整更容易、更快。</p><div class="k"><b>关键：</b>工厂跟着架构走，不是架构迁就工厂</div></div>
+<div class="card"><h3>③ 采购 <span class="en">供应商极早期介入</span></h3><p>供应商在架构与部件布局阶段就进入；零件种类大幅压缩，省下的成本回投商品力，形成 TNGA 循环。</p><div class="k"><b>关键：</b>省下来的钱不是利润，是下一款车的质感</div></div>
+</div>
+<div class="note"><b>TNGA 循环：</b>提高基本性能 → 零部件通用化 → 与供应商协同提效 → 提升产品竞争力 → 省下的资源再投回产品。这是一条闭环，不是一次降本。</div>
+</section>
+
+<section class="sec" id="arch">
+<div class="sec-h"><span class="no">04</span><h2>架构谱系 · 一组架构，不是一个平台</h2><span class="hint">共享在视线以下</span></div>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:130px">架构</th><th style="width:250px">覆盖车型</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="k">GA-B</td><td>A/B 段小型车</td><td>Yaris、Aygo X、雷克萨斯 LBX</td></tr>
+<tr><td class="k">GA-C</td><td>C 段紧凑车</td><td>卡罗拉、C-HR</td></tr>
+<tr><td class="k">GA-K</td><td>中型车</td><td>凯美瑞、RAV4、亚洲龙</td></tr>
+<tr><td class="k">GA-L</td><td>后驱豪华</td><td>雷克萨斯 LS / LC</td></tr>
+<tr><td class="k">GA-F</td><td>越野与皮卡</td><td>Land Cruiser、Tacoma</td></tr>
+<tr><td class="k">e-TNGA</td><td>电动化延伸</td><td>从 TNGA 衍生，非原生纯电平台——见"边界"节</td></tr>
+</tbody></table></div>
+<div class="panel" style="margin-top:14px">
+<p><b>统一规则：</b>按座高分组，转向、换挡、踏板、座椅骨架、气囊等看不见的部件共用。</p>
+<p><b>五种驾驶舱布局：</b>从紧凑跑车到 SUV，踏板、转向柱、驾驶座位置归纳为五种——过去每款车都要做毫米级调整，现在架构先给一个符合人体工学的组合，再做细节微调。</p>
+</div>
+<div class="quote"><small>划界句</small>TNGA 让"同平台不同脸"成立——外观自由留给设计师，共享只发生在视线以下。</div>
+</section>
+
+<section class="sec" id="ce">
+<div class="sec-h"><span class="no">05</span><h2>CE 一分为二 · 这是 TNGA 真正的组织刀口</h2><span class="hint">比平台叙事更值得学的一节</span></div>
+<p class="lead">改革前，一位 CE 对一款车从企划、设计到动力总成匹配全流程负责。车型一多，每个 CE 各自为政——100 多个平台、800 种发动机、部门间协调成本爆炸。</p>
+
+<div class="scroll-x" style="margin-top:18px">
+<svg viewBox="0 0 1200 400" width="1200" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TNGA 把 CE 制度一分为二：看得见的归主工程师，看不见的归架构">
+<rect width="1200" height="400" fill="#ffffff"/>
+<text x="30" y="34" font-size="17" font-weight="600" fill="#183e3b">TNGA 的核心一刀：看得见的归 CE，看不见的归架构</text>
+<text x="30" y="58" font-size="12" fill="#647770">不是取消主工程师制度，而是把它一分为二——差异化留给车，重复劳动交给架构</text>
+<!-- 改革前 -->
+<text x="30" y="92" font-size="13" font-weight="600" fill="#993c1d">改革前 · 一位 CE 扛一台车</text>
+<rect x="30" y="104" width="180" height="52" rx="9" fill="#faeeda" stroke="#854f0b"/>
+<text x="120" y="126" font-size="13" font-weight="600" fill="#854f0b" text-anchor="middle">CE 主工程师</text>
+<text x="120" y="145" font-size="11" fill="#996b28" text-anchor="middle">企划 → 设计 → 动力 → 匹配</text>
+<g font-size="11.5" fill="#5f5e5a">
+<rect x="250" y="104" width="112" height="52" rx="8" fill="#f1efe8" stroke="#a8a49a"/><text x="306" y="134" text-anchor="middle">车型 A</text>
+<rect x="374" y="104" width="112" height="52" rx="8" fill="#f1efe8" stroke="#a8a49a"/><text x="430" y="134" text-anchor="middle">车型 B</text>
+<rect x="498" y="104" width="112" height="52" rx="8" fill="#f1efe8" stroke="#a8a49a"/><text x="554" y="134" text-anchor="middle">车型 C</text>
+<rect x="622" y="104" width="112" height="52" rx="8" fill="#f1efe8" stroke="#a8a49a"/><text x="678" y="134" text-anchor="middle">…</text>
+</g>
+<text x="770" y="126" font-size="12" fill="#993c1d">≈100 个平台 · 800 种发动机</text>
+<text x="770" y="145" font-size="11.5" fill="#647770">各自为政，协调成本爆炸</text>
+<line x1="30" y1="174" x2="1170" y2="174" stroke="#d5dfd5"/>
+<!-- 改革后 -->
+<text x="30" y="202" font-size="13" font-weight="600" fill="#044c45">改革后 · 一只车轮管个性，一只车轮管共性</text>
+<rect x="30" y="216" width="530" height="96" rx="10" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>
+<text x="50" y="240" font-size="13" font-weight="600" fill="#044c45">看得见的部分 · 主 CE 负责</text>
+<text x="50" y="262" font-size="11.5" fill="#307a72">外形 · 内饰 · 科技配置 · 品牌性格</text>
+<text x="50" y="288" font-size="11.5" fill="#307a72">保证每款车"不一样"——差异化的源头</text>
+<rect x="580" y="216" width="590" height="96" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>
+<text x="600" y="240" font-size="13" font-weight="600" fill="#154a7c">看不见的部分 · TNGA 架构统一</text>
+<text x="600" y="262" font-size="11.5" fill="#3a6f9e">底盘 · 发动机 · 变速器 · 座高与五种驾驶舱布局</text>
+<text x="600" y="288" font-size="11.5" fill="#3a6f9e">按车型大小分组匹配——共性从设计源头统一</text>
+<g font-size="11.5" text-anchor="middle">
+<rect x="30" y="330" width="168" height="34" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="114" y="352" fill="#154a7c">GA-B 小型</text>
+<rect x="212" y="330" width="168" height="34" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="296" y="352" fill="#154a7c">GA-C 紧凑</text>
+<rect x="394" y="330" width="168" height="34" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="478" y="352" fill="#154a7c">GA-K 中型</text>
+<rect x="576" y="330" width="168" height="34" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="660" y="352" fill="#154a7c">GA-L 豪华后驱</text>
+<rect x="758" y="330" width="168" height="34" rx="7" fill="#ffffff" stroke="#185fa5"/><text x="842" y="352" fill="#154a7c">GA-F 越野</text>
+<rect x="940" y="330" width="230" height="34" rx="7" fill="#faeeda" stroke="#854f0b"/><text x="1055" y="352" fill="#854f0b">e-TNGA · 燃油逻辑的延伸</text>
+</g>
+<text x="30" y="388" font-size="12.5" font-weight="600" fill="#993c1d">动力总成与底盘从一开始就合并研发——不为了某一项性能牺牲另一项，打破二律背反</text>
+</svg>
+</div>
+<div class="cap">TNGA 架构示意 · CE 一分为二与六个平台分组（白底矢量，可放大）</div>
+
+<div class="two" style="margin-top:16px">
+<div class="pane money"><h3>看得见的 · 仍由主 CE 负责</h3><div class="big">外形 / 内饰 / 科技配置</div><ul><li>保证差异化，每款车有自己的性格</li><li>直接面对市场与用户需求</li><li>组织载体：产品别内部公司制（2016-04）</li></ul></div>
+<div class="pane tech"><h3>看不见的 · 由 TNGA 架构统一</h3><div class="big">底盘 / 发动机 / 变速器</div><ul><li>按车型大小分组匹配，从源头砍冗余</li><li>动力总成与底盘从一开始合并研发</li><li>小野雅重："不为了某一项性能牺牲另一项"</li></ul></div>
+</div>
+<div class="note"><b>关系：</b>TNGA 负责车辆核心技术的开发和应用（自上而下），CE 负责让每款车与众不同（自下而上）——丰田内部把两者称为"制造更好汽车的两只车轮"。</div>
+</section>
+
+<section class="sec" id="data">
+<div class="sec-h"><span class="no">06</span><h2>量化账 · 哪些数字能用，哪些要标"行业口径"</h2><span class="hint">官方只给方向，媒体给了百分比</span></div>
+<p class="lead">丰田官方通篇只说"减少开发资源并再投回质量与产品力"，<b>没有给出具体百分比</b>。所有具体数字都来自媒体与行业转述，页面必须标口径。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:200px">数字</th><th style="width:360px">出处</th><th style="width:110px">级别</th><th>页面可用度</th></tr></thead>
+<tbody>
+<tr><td class="k">100 → 5 平台</td><td>加藤光久访谈确认"100 platforms and sub-platforms"，收敛为 5 个 TNGA 平台</td><td>A + B</td><td><span class="good">✓ 可用</span>，注明"丰田高管口径"</td></tr>
+<tr><td class="k">800 → 9 款 17 版发动机</td><td>维基、易车等多方一致</td><td>B</td><td><span class="good">✓ 可用</span>，标 B</td></tr>
+<tr><td class="k">通用率 20–30% → 70–80%</td><td>小野雅重在元町工厂现场说明</td><td>B</td><td><span class="good">✓ 可用</span>，注明"目标值"</td></tr>
+<tr><td class="k">开发时间缩短 20%+</td><td>多家媒体转述丰田口径</td><td>B</td><td>⚠ 可用，写"丰田口径"</td></tr>
+<tr><td class="k">车身刚性 +60%</td><td>丰田英国官方对新普锐斯的表述</td><td>A</td><td><span class="good">✓ 用官方值更稳</span>（另有 30–65% 的媒体口径）</td></tr>
+<tr><td class="k">燃效 +20%、动力 +10%</td><td>2.5L+8AT 与 2.5L 混动组合，伊势清贵现场说明</td><td>B</td><td><span class="good">✓ 可用</span></td></tr>
+<tr><td class="k">成本降低 20% / 投入降低 40%</td><td>二手文章互相抄，无官方对应表述</td><td>C</td><td><span class="bad">✗ 不进硬口径</span></td></tr>
+</tbody></table></div>
+<div class="note"><b>口径纪律：</b>讲机制可以肯定，讲数字必须带主语。"丰田高管口径的平台收敛" ≠ "丰田官方公布的开发成本下降"。</div>
+</section>
+
+<section class="sec" id="edge">
+<div class="sec-h"><span class="no">07</span><h2>边界 · 架构越成功，转身越重</h2><span class="hint">成功孕育下一次变革的阻力</span></div>
+<p class="lead">TNGA 是燃油与 HEV 时代的架构红利：共享逻辑、发动机舱布局、平台分组，都围绕燃油动力总成优化。它的成功，恰恰是它在纯电时代的枷锁。</p>
+<div class="two">
+<div class="pane tech"><h3>架构锁定</h3><div class="big">e-TNGA 不是原生纯电平台</div><ul><li>行业批评：bZ3 / bZ4X "从架构那一刻起，天花板已被定死"</li><li>丰田工程师承认：e-TNGA 能同线生产燃油与混动，但限制了工厂创新</li><li>丰田章男：电动车"需要独立于现有车型之外"来造</li></ul></div>
+<div class="pane money"><h3>放权来得太晚</h3><div class="big">2025 年才有 RCE 中国首席工程师</div><ul><li>中国工程师获得车型定义、技术路线与预算自主权</li><li>铂智 3X、bZ5 由 RCE 主导</li><li>但全球研发资源仍压在 HEV 上——架构层面的本地化更晚一步</li></ul></div>
+</div>
+<div class="quote"><small>划界句</small>架构越成功，转身越重。TNGA 把看不见的部分统一了，也把看不见的退路一起统一掉了。</div>
+<div class="note"><b>与 IPD 页对照：</b>IPD 的失败模式是"评审走过场、从不砍项目"；TNGA 的失败模式是"架构太成功，路径依赖锁死转身"。前者是治理失效，后者是成功本身的代价。</div>
+</section>
+
+<section class="sec" id="rel">
+<div class="sec-h"><span class="no">08</span><h2>三页关系 · IPD、NPDS、TNGA 不在同一层</h2><span class="hint">不能比高低</span></div>
+<p class="lead">上一页讲 IPD（投资治理），本页讲 TNGA（技术底座），下一页讲 NPDS（流程执行）。三者回答三个不同问题。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:110px">体系</th><th style="width:210px">回答什么问题</th><th style="width:130px">层级</th><th style="width:250px">核心机制</th><th>失败模式</th></tr></thead>
+<tbody>
+<tr><td class="k">IPD</td><td>造不造、投多少</td><td>投资治理层</td><td>六阶段 + DCP 管钱 / TR 管技术</td><td>从不砍项目，评审走过场</td></tr>
+<tr><td class="k">NPDS</td><td>按什么路径造</td><td>流程执行层</td><td>四阶段 + 里程碑门 + 三层流程定义</td><td>重技术轻市场，瀑布式拉长周期</td></tr>
+<tr><td class="k">TNGA</td><td>用什么底座造</td><td>技术底座层</td><td>架构共享 + CE 一分为二 + TNGA 循环</td><td>架构锁定，燃油红利变纯电枷锁</td></tr>
+</tbody></table></div>
+<div class="quote"><small>一句话</small>IPD 决定资源往哪流，NPDS 保证流过去之后能造出来，TNGA 决定造出来的东西天花板在哪。</div>
+<div class="panel" style="margin-top:14px">
+<b>接另两页：</b>
+<a href="/management/ipd/">IPD 集成产品开发 · 投资决策</a> ｜
+<a href="/management/npds/">NPDS 新产品开发体系 · 流程执行</a>
+</div>
+</section>
+
+<section class="sec" id="ref">
+<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<div class="srclist">
+<div class="src"><b>A 级 · 官方 / 一手</b><br>丰田全球官网 TNGA 专题（structural innovation、40+ 车型）｜Toyota Frankfurt Press Kit 2015（五种驾驶舱布局、新普锐斯车身刚性 +60%、地板式装配线）｜Toyota USA Pressroom 2015-04-15（TNGA 名义首次公开）｜丰田中国媒体中心 2017-06-03（中文名"丰巢概念"）｜丰田英国媒体中心与 Toyota UK Magazine 加藤光久访谈（2008 起点、100 平台、800 动力总成）</div>
+<div class="src"><b>B 级 · 主流媒体现场报道</b><br>国际在线 2017《三个场景还原 TNGA 这场全产业链变革》（CE 一分为二、小野雅重原话）｜中国产业经济信息网（通用率 20–30%→70–80%、开发时间 −20%）｜界面新闻（内部公司制与 CE 协作）｜中国青年报 2017-04-25｜每日经济新闻（丰田章男纯电平台表态与路透社转述）</div>
+<div class="src"><b>C 级 · 仅作线索</b><br>"成本降低 20% / 投入降低 40%"等二手数字未找到丰田官方对应表述，未采信；e-TNGA 与本地平台替换的报道仅作边界节背景。</div>
+</div>
+<div class="note warn"><b>待核实：</b>丰田官方是否曾逐项公布开发资源下降的百分比｜CEVT 成立月份（2013-02 / 03 两说）｜"成本降低 20%"的原始出处。</div>
+<div class="panel" style="margin-top:16px">
+<b>接站内：</b>
+<a href="/management/ipd/">IPD · 管投资流向</a> ｜
+<a href="/management/npds/">NPDS · 管开发路径</a> ｜
+<a href="/four-modernization-score/">汽车四化 · 通用率与规模效应</a> ｜
+<a href="/auto-architecture-overview/">汽车架构总览 · 平台与硬点</a> ｜
+<a href="/scm/orchestrate/map/">横切地图 · 主线与辅线</a>
+</div>
+</section>
+
+</main>
+<footer>© Aegis Delve · 管理方法 · TNGA 架构</footer>
+</body></html>

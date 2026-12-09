@@ -1,0 +1,313 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NPDS 流程 · 从沃尔沃搬来的开发体系 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/management/npds/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+
+.hero h1 em{color:#993c1d}
+.tl{position:relative;margin:18px 0 6px;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .yr{position:relative;margin:0 0 12px;padding:9px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.tl .yr:before{content:"";position:absolute;left:-24px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper)}
+.tl .yr b{color:var(--amber);font:600 12.5px/1 ui-monospace,Menlo,monospace;margin-right:10px}
+.tl .yr span{font-size:12.5px;color:var(--muted)}
+.tl .yr.key{background:#faeeda;border-color:#dfc491}
+.tl .yr.key span{color:var(--ink)}
+.layer{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:stretch;margin:8px 0}
+.layer .lb{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-radius:9px;padding:8px;text-align:center}
+.layer .lc{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--muted)}
+.layer .lc b{color:var(--ink);font-weight:500}
+.l1{background:#e1f5ee;color:#044c45}.l2{background:#e6f1fb;color:#154a7c}.l3{background:#faeeda;color:#854f0b}.l4{background:#f1efe8;color:#5f5e5a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.two .pane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.two .pane h3{font-size:15px;font-weight:500;margin:0 0 8px}
+.two .pane.money{border-top:3px solid var(--teal)}
+.two .pane.tech{border-top:3px solid var(--blue)}
+.two .pane .big{font-size:13px;font-weight:500;color:var(--ink);margin:8px 0}
+.two .pane ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.two .pane li{margin:5px 0}
+.quote{font-size:15px;line-height:1.8;color:var(--ink);background:#faeeda;border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0}
+.quote small{display:block;font-size:11.5px;color:var(--amber);letter-spacing:.12em;margin-bottom:6px}
+.bad{color:#993c1d;font-weight:500}.good{color:#0b6b52;font-weight:500}
+.scroll-x table.wide{min-width:1180px}
+table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
+.chip{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--tealbg);color:#044c45;border:1px solid #9fd2bd}
+.chip.g{background:#f1efe8;color:#5f5e5a;border-color:#d5d0bf}
+@media(max-width:900px){.two{grid-template-columns:1fr}.layer{grid-template-columns:70px 1fr}}
+</style></head>
+
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#place">定位</a><a href="#time">来源链</a><a href="#voice">一手口述</a><a href="#frame">流程骨架</a><a href="#gate">机制</a><a href="#data">量化账</a><a href="#edge">边界</a><a href="#rel">三页关系</a><a href="#ref">来源</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">管理方法 · 流程驱动专题</div>
+<h1>"NPDS 不是中国式 IPD"：<em>它是从沃尔沃搬回来的 VPDS，再由 IPD 补上市场那一课</em></h1>
+<p class="sub">这一页讲清 NPDS 从并购沃尔沃、CEVT 到 2018 年正式导入的来源链，四阶段主线与里程碑门的流程骨架，李传海与杨学良的一手口述，以及"重技术、轻市场"的短板如何引出 2025—2026 年的 IPD 补强。数字全部标口径。</p>
+<div class="tags"><span>MANAGEMENT · 管理方法</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
+</section>
+
+<section class="sec" id="place">
+<div class="sec-h"><span class="no">01</span><h2>定位 · 源头是 VPDS，不是 IPD</h2><span class="hint">顺序不能倒</span></div>
+<p class="lead">NPDS（New Product Development System，新产品开发体系）是吉利覆盖产品全生命周期的正向开发流程。它的出身是沃尔沃 VPDS，IPD 是后来补上的一课——不是反过来。</p>
+<div class="quote"><small>吉利研究院院长李传海原话</small>"整个体系的来源应该说还是基于<b>沃尔沃 VPDS</b> 的整个开发体系。那我们结合中国国内的整个实际情况，我们做了一定的转化。"</div>
+<div class="two">
+<div class="pane"><h3>它是什么</h3><ul><li>覆盖产品全生命周期的正向开发流程</li><li>四阶段主线 + 项目级里程碑门</li><li>每阶段交付物与标准都明确定义</li><li>支撑吉利承接沃尔沃、极星、smart 的整车开发任务</li></ul></div>
+<div class="pane"><h3>它不是什么</h3><ul><li><span class="bad">不是</span>吉利原创的"中国式 IPD"</li><li><span class="bad">不是</span>华为 IPD 的翻版——源头是 VPDS</li><li><span class="bad">不是</span>能让周期缩短 X 个月的魔法——无一手支撑</li><li><span class="bad">不是</span>已定型——2025—2026 年正被 IPD 补强</li></ul></div>
+</div>
+<div class="note"><b>拼写口径：</b>标准写法是 New Product <b>Development</b> System。部分文章写成 "Develop System"（少了 t），页面按标准拼写。</div>
+</section>
+
+<section class="sec" id="time">
+<div class="sec-h"><span class="no">02</span><h2>来源链 · 从并购到导入再到补强</h2><span class="hint">一条学习→消化→再学习的链</span></div>
+<div class="tl">
+<div class="yr"><b>2010-08</b><span>吉利收购沃尔沃 100% 股权与知识产权，得到的是"造血能力"而非单纯技术。</span></div>
+<div class="yr key"><b>2013</b><span>与沃尔沃在哥德堡成立 CEVT（中欧汽车技术中心），构建 CMA 架构；吉利与沃尔沃建立"一对一结成对子"的学习机制。</span></div>
+<div class="yr"><b>2013—2018</b><span>CEVT 三项成果：领克 01/02/03、NPDS 体系、2000 余名人才。</span></div>
+<div class="yr"><b>2014</b><span>博瑞项目形成强项目组织，把研发、制造、销售、质量、采购编成完整作战单元，为 NPDS 打底。</span></div>
+<div class="yr key"><b>2018</b><span>NPDS 正式导入；李书福在《吉利控股集团社会责任报告》中写"采用行业领先的 NPDS 研发体系，自主研发 BMA 模块化架构"。</span></div>
+<div class="yr"><b>2023</b><span>李传海公开确认 NPDS 源自 VPDS 并完成本地化，进入"反向输出"阶段。</span></div>
+<div class="yr key"><b>2025—2026</b><span>据报道：借鉴华为 IPD 优化 NPDS，引入 NPMS 补市场端；领克 900、极氪 9X、银河 M9 三车试跑，2026 年全面推广。</span></div>
+</div>
+<div class="note"><b>口径：</b>2025—2026 的 IPD 补强目前只有行业媒体报道，页面写"据报道"，不作吉利官方口径。</div>
+</section>
+
+<section class="sec" id="voice">
+<div class="sec-h"><span class="no">03</span><h2>一手口述 · 体系到底管什么</h2><span class="hint">比流程图更有价值</span></div>
+<p class="lead">三段一手表述，把 NPDS 的机制说得比任何流程图都清楚。</p>
+<div class="quote"><small>李传海 · 吉利研究院院长</small>"NPDS 这套理念的基本逻辑就是告诉你<b>什么阶段，把事情做到什么程度</b>，同时它是一个大体系的协同，每个专业领域不同的业务模块，在各个阶段你应该做什么、<b>相互之间怎么握手</b>，同时各个阶段你的交付物到底是什么、<b>交付物的标准是什么</b>，这些非常清晰。按照这一套体系去开发，最后开发出的产品你想让它差都不行。"</div>
+<div class="quote"><small>杨学良 · 吉利新闻发言人</small>"与沃尔沃合作最大的收获是 NPDS……打造一款爆款车容易，打造一系列的爆款车很难，我们要有一个体系化的支撑。一个新车开发系统有几百个步骤、上千个检查的节点。"</div>
+<div class="quote"><small>魏刚 · 吉利欧洲创新中心 CEO</small>CEVT 成立时的三项任务：<b>开发一个产品、打造一个体系、培养一批人才</b>。对应成果是领克 01/02/03、NPDS 体系与 2000 余名人才。</div>
+<div class="note"><b>划界句：</b>NPDS 把车造对，IPD 决定造哪辆车。吉利补的那一课，不在工程，在市场。</div>
+</section>
+
+<section class="sec" id="frame">
+<div class="sec-h"><span class="no">04</span><h2>流程骨架 · 四阶段与三层定义</h2><span class="hint">11 里程碑是公开口径</span></div>
+
+<div class="scroll-x" style="margin-top:18px">
+<svg viewBox="0 0 1200 400" width="1200" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NPDS 四阶段主线、里程碑门与三层流程结构">
+<rect width="1200" height="400" fill="#ffffff"/>
+<text x="30" y="34" font-size="17" font-weight="600" fill="#183e3b">NPDS 流程骨架：四阶段 · 里程碑门 · 三层流程定义</text>
+<text x="30" y="58" font-size="12" fill="#647770">主线从 PSI 到 FSR；每个阶段回答"做到什么程度"，交付物有标准——这是李传海口中体系的核心</text>
+<!-- 四阶段 -->
+<g font-size="12" text-anchor="middle">
+<rect x="30" y="84" width="262" height="60" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>
+<text x="161" y="108" font-size="14" font-weight="600" fill="#044c45">① 策略 / 概念</text><text x="161" y="130" fill="#307a72">PSI → PTR → PSF · 先分析平台化策略</text>
+<rect x="312" y="84" width="262" height="60" rx="9" fill="#e1f5ee" stroke="#007d7b" stroke-width="1.2"/>
+<text x="443" y="108" font-size="14" font-weight="600" fill="#044c45">② 工程</text><text x="443" y="130" fill="#307a72">MR → PS → PC → PA · 设计/验证/样车</text>
+<rect x="594" y="84" width="262" height="60" rx="9" fill="#e6f1fb" stroke="#185fa5" stroke-width="1.2"/>
+<text x="725" y="108" font-size="14" font-weight="600" fill="#154a7c">③ 工业化</text><text x="725" y="130" fill="#3a6f9e">LR → LS → J1 · 投产准备 / 量产批准</text>
+<rect x="876" y="84" width="294" height="60" rx="9" fill="#f1efe8" stroke="#5f5e5a" stroke-width="1.2"/>
+<text x="1023" y="108" font-size="14" font-weight="600" fill="#5f5e5a">④ 项目收口</text><text x="1023" y="130" fill="#7d7b74">OKtB → FSR · 最终状态报告</text>
+</g>
+<g stroke="#88938a" stroke-width="1.5" marker-end="url(#arn)">
+<defs><marker id="arn" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#88938a"/></marker></defs>
+<line x1="292" y1="114" x2="310" y2="114"/><line x1="574" y1="114" x2="592" y2="114"/><line x1="856" y1="114" x2="874" y2="114"/>
+</g>
+<!-- 里程碑门 -->
+<text x="30" y="182" font-size="13" font-weight="600" fill="#044c45">项目级里程碑门 · 吉利公开口径：11 个里程碑 + 16 个业务职能流程框架</text>
+<g font-size="11" text-anchor="middle">
+<rect x="30" y="196" width="180" height="40" rx="7" fill="#ffffff" stroke="#007d7b"/><text x="120" y="221" fill="#044c45">PSI 项目策略意图</text>
+<rect x="224" y="196" width="180" height="40" rx="7" fill="#ffffff" stroke="#007d7b"/><text x="314" y="221" fill="#044c45">MR 管理评审</text>
+<rect x="418" y="196" width="180" height="40" rx="7" fill="#ffffff" stroke="#007d7b"/><text x="508" y="221" fill="#044c45">PA 项目批准</text>
+<rect x="612" y="196" width="180" height="40" rx="7" fill="#ffffff" stroke="#007d7b"/><text x="702" y="221" fill="#044c45">LR 投产验收</text>
+<rect x="806" y="196" width="180" height="40" rx="7" fill="#ffffff" stroke="#007d7b"/><text x="896" y="221" fill="#044c45">J1 量产批准</text>
+<rect x="1000" y="196" width="170" height="40" rx="7" fill="#ffffff" stroke="#007d7b"/><text x="1085" y="221" fill="#044c45">FSR 最终状态</text>
+</g>
+<!-- 三层 -->
+<text x="30" y="272" font-size="13" font-weight="600" fill="#154a7c">三层流程定义 · 越往下越细</text>
+<rect x="30" y="286" width="1140" height="30" rx="7" fill="#e1f5ee" stroke="#007d7b"/>
+<text x="48" y="306" font-size="11.5" fill="#044c45">L1 业务层级 · 里程碑与时间节点（"什么时候到什么状态"）</text>
+<rect x="30" y="322" width="1140" height="30" rx="7" fill="#e6f1fb" stroke="#185fa5"/>
+<text x="48" y="342" font-size="11.5" fill="#154a7c">L2 职能层级 · 各业务模块间怎么握手、交付物标准是什么</text>
+<rect x="30" y="358" width="1140" height="30" rx="7" fill="#faeeda" stroke="#854f0b"/>
+<text x="48" y="378" font-size="11.5" fill="#854f0b">L3 方法工具层 · 具体流程、方法、模板与检查项</text>
+</svg>
+</div>
+<div class="cap">NPDS 流程骨架示意 · 四阶段与三层定义（白底矢量，可放大）</div>
+
+<div class="scroll-x" style="margin-top:16px"><table class="rt wide">
+<thead><tr><th style="width:180px">项</th><th style="width:250px">公开口径</th><th>页面处理</th></tr></thead>
+<tbody>
+<tr><td class="k">项目级里程碑</td><td>11 个（社会责任报告转述）</td><td><span class="good">✓ 写这个</span>，标"吉利公开口径"</td></tr>
+<tr><td class="k">业务职能框架</td><td>16 个</td><td><span class="good">✓ 写这个</span></td></tr>
+<tr><td class="k">里程碑序列</td><td>PSI → PTR → PSF → MR → PS → PC → PA → LR → LS → J1 → OKtB → FSR（12 个节点）</td><td>⚠ 来源为流传图，作示意不写死数量</td></tr>
+<tr><td class="k">L1 / L2 / L3</td><td>19 / 51 / 2000+（一张流传图）</td><td><span class="bad">✗ 不写</span>，无法回溯正式文件</td></tr>
+</tbody></table></div>
+<div class="note"><b>为什么砍掉一组数字：</b>12/19/51/2000 这组数字只有一张行业流传图，找不到吉利正式流程文件。宁可少写，不写无法回溯的精确值。</div>
+</section>
+
+<section class="sec" id="gate">
+<div class="sec-h"><span class="no">05</span><h2>机制 · 阶段门与交付物标准</h2><span class="hint">流程能约束节奏，不能替代判断</span></div>
+<div class="two">
+<div class="pane money"><h3>GATE 管什么</h3><div class="big">"该不该进下一阶段"</div><ul><li>每阶段设门，门上评审项目状态与交付物</li><li>立项前先做充分分析：平台化/模块化策略、产品群规划</li><li>车型线管理实现市场、造型、采购、制造协同</li></ul></div>
+<div class="pane tech"><h3>GATE 管不了什么</h3><div class="big">"这一阶段做得好不好"</div><ul><li>门的开关仍由人判断，能力不同结论不同</li><li>过了门但风险没被发现的情况会发生</li><li>每阶段信息收集耗时，周期被拉长</li></ul></div>
+</div>
+<div class="quote"><small>划界句</small>GATE 管的是"该不该进下一阶段"，管不了"这一阶段做得好不好"。流程能约束节奏，不能替代判断。</div>
+<div class="note"><b>与敏捷的张力：</b>NPDS 的渊源是 1970 年代系统开发生命周期模型（瀑布式），每进一阶段要过 GATE；敏捷要短迭代、欢迎变更。两者共存的关键是把 GATE 当"资源投放决策点"，而不是"不可回头的水坝"。</div>
+</section>
+
+<section class="sec" id="data">
+<div class="sec-h"><span class="no">06</span><h2>量化账 · 只写能追溯的</h2><span class="hint">打架的数字比 TNGA 还多</span></div>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:260px">说法</th><th style="width:240px">来源</th><th>页面处理</th></tr></thead>
+<tbody>
+<tr><td class="k">开发周期 36 → 24 个月 / 40 个月</td><td>知识库整理、头条问答等</td><td><span class="bad">✗ 不写</span>——无一手支撑，且互相打架</td></tr>
+<tr><td class="k">新平台车标配两冬两夏验证</td><td>博主反驳 36氪报道</td><td>⚠ 行业惯例线索，不作硬口径</td></tr>
+<tr><td class="k">行政费用率 −17.1%<br>研发投入比 −13.5%<br>销售费用率 −0.7%</td><td>吉利 2025 年报 / 中国青年报、新浪财经</td><td><span class="good">✓ 可用</span>，必须写准科目</td></tr>
+<tr><td class="k">研发投入 218.7 亿元（+8.3%）<br>研发费用化率 31% → 36%</td><td>吉利 2025 年报 / 业绩会</td><td><span class="good">✓ 可用</span></td></tr>
+<tr><td class="k">2025 销量 302.5 万辆 / 营收 3452 亿元</td><td>吉利 2025 年报</td><td><span class="good">✓ 背景数据</span></td></tr>
+</tbody></table></div>
+<div class="note warn"><b>重要更正：</b>此前四化调研曾把"费用率 −17.1% / −13.5%"写得像整体费用率下降。准确口径是：<b>行政费用率降 17.1%、研发投入比降 13.5%、销售费用率降 0.7%</b>，三项各自下降，且研发投入总额仍增长 8.3%。</div>
+<div class="note"><b>归因纪律：</b>2025 年报的费用率改善是"一个吉利"整合的协同结果，<b>不是 NPDS 单项功劳</b>。可写的是"NPDS 支撑多品牌整车开发任务"这一可验证的能力事实。</div>
+</section>
+
+<section class="sec" id="edge">
+<div class="sec-h"><span class="no">07</span><h2>边界 · 工程品质保得住，市场声音补不上</h2><span class="hint">这才引出 IPD 那一课</span></div>
+<div class="two">
+<div class="pane tech"><h3>短板一 · 重技术、轻市场</h3><div class="big">技术先进 ≠ 市场买账</div><ul><li>VPDS 底子保障工程品质，但对用户需求捕捉不足</li><li>部分技术先进的产品市场反响不及预期</li><li>补法：引入 NPMS（新产品商业开发流程）</li></ul></div>
+<div class="pane money"><h3>短板二 · 瀑布式 GATE</h3><div class="big">阶段门天然拉长周期</div><ul><li>每阶段长时间收集整理信息，引入更多不确定性</li><li>门由人判断，过闸不等于风险被排净</li><li>行业质疑：NPDS 与敏捷能否共存</li></ul></div>
+</div>
+<div class="quote"><small>划界句</small>流程能守住下限，守不住上限。NPDS 保证车不会太差，但"造哪辆车"是另一个问题。</div>
+<div class="note"><b>来源级别：</b>上述短板与 IPD 补强说法目前为 C 级行业报道（腾讯云/禅道转载、电子工程专辑），页面已标"据报道"，不作吉利官方口径。</div>
+</section>
+
+<section class="sec" id="rel">
+<div class="sec-h"><span class="no">08</span><h2>三页关系 · IPD 补的是 NPDS 缺的那一半</h2><span class="hint">三层分工，不是三套 KPI</span></div>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:110px">体系</th><th style="width:210px">回答什么问题</th><th style="width:130px">层级</th><th style="width:260px">核心机制</th><th>失败模式</th></tr></thead>
+<tbody>
+<tr><td class="k">IPD</td><td>造不造、投多少</td><td>投资治理层</td><td>DCP 管钱 / TR 管技术，敢在决策点上喊停</td><td>从不砍项目</td></tr>
+<tr><td class="k">NPDS</td><td>按什么路径造</td><td>流程执行层</td><td>四阶段 + 里程碑门 + 交付物标准</td><td>重技术轻市场</td></tr>
+<tr><td class="k">TNGA</td><td>用什么底座造</td><td>技术底座层</td><td>架构共享 + CE 一分为二</td><td>架构锁定</td></tr>
+</tbody></table></div>
+<div class="panel" style="margin-top:14px">
+<p><b>2025—2026 的演进：</b>据报道，吉利借鉴 IPD 逻辑优化 NPDS、引入 NPMS 补用户市场声音，领克 900、极氪 9X、银河 M9 三车试跑，2026 年全面推广。</p>
+<p><b>这件事的意义：</b>它证明"做什么 / 怎么做 / 能力水位"三层不是静态分类，而是会互相渗透——流程执行层缺了投资治理层的输入，就得回头补。</p>
+</div>
+<div class="quote"><small>一句话</small>IPD 决定资源往哪流，NPDS 保证流过去之后能造出来，TNGA 决定造出来的东西天花板在哪。</div>
+<div class="panel" style="margin-top:14px">
+<b>接另两页：</b>
+<a href="/management/ipd/">IPD 集成产品开发 · 投资决策</a> ｜
+<a href="/management/tnga/">TNGA 架构 · 技术底座</a>
+</div>
+</section>
+
+<section class="sec" id="ref">
+<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<div class="srclist">
+<div class="src"><b>A 级 · 官方 / 一手</b><br>程里对话李传海（腾讯新闻 2023-08-28，NPDS 源自 VPDS 与机制描述）｜36氪 AUTO 对魏刚访谈（CEVT 三任务）｜吉利《2018 年吉利控股集团社会责任报告》（李书福点名 NPDS、11 里程碑 / 16 职能框架）｜吉利 2025 年报与中国青年报、新浪财经业绩会实录（销量、营收、三项费用率、研发投入）｜新浪财经吉利全球化专访（杨学良"最大收获是 NPDS"）</div>
+<div class="src"><b>B 级 · 主流媒体报道</b><br>电子工程专辑《NPDS 与敏捷开发能共存吗？》（瀑布式 GATE 批评）｜凤凰网汽车 2019 中国老汽车人座谈会（吉利研究院 NPDS 经理李烨宇发言）｜易车《构建爆款体系》（CEVT、CMA 与博瑞项目）</div>
+<div class="src"><b>C 级 · 仅作线索</b><br>腾讯云/禅道转载的 IPD 补强与 NPMS 说法、微信公众号流传的 12/19/51/2000 数字、开发周期 24/36/40 个月的说法——均未进硬口径。</div>
+</div>
+<div class="note warn"><b>待核实：</b>NPDS 准确里程碑数（11 还是 12）｜"周期 36→24 个月"是否有吉利官方出处｜NPDS + NPMS 全面推广的官方通稿｜CEVT 成立月份（2013-02 / 03 两说）。</div>
+<div class="panel" style="margin-top:16px">
+<b>接站内：</b>
+<a href="/management/ipd/">IPD · 管投资流向</a> ｜
+<a href="/management/tnga/">TNGA · 管技术底座</a> ｜
+<a href="/four-modernization-score/">汽车四化 · 通用率与费用率口径</a> ｜
+<a href="/auto-architecture-overview/">汽车架构总览 · CMA 与平台化</a> ｜
+<a href="/scm/orchestrate/map/">横切地图 · 主线与辅线</a>
+</div>
+</section>
+
+</main>
+<footer>© Aegis Delve · 管理方法 · NPDS 新产品开发体系</footer>
+</body></html>
