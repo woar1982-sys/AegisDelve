@@ -1,0 +1,281 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GTDS + GPDS · 新技术先毕业，车型项目只做集成 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/management/gtds/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+
+.hero h1 em{color:#993c1d}
+.tl{position:relative;margin:18px 0 6px;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .yr{position:relative;margin:0 0 12px;padding:9px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.tl .yr:before{content:"";position:absolute;left:-24px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper)}
+.tl .yr b{color:var(--amber);font:600 12.5px/1 ui-monospace,Menlo,monospace;margin-right:10px}
+.tl .yr span{font-size:12.5px;color:var(--muted)}
+.tl .yr.key{background:#faeeda;border-color:#dfc491}
+.tl .yr.key span{color:var(--ink)}
+.layer{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:stretch;margin:8px 0}
+.layer .lb{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-radius:9px;padding:8px;text-align:center}
+.layer .lc{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--muted)}
+.layer .lc b{color:var(--ink);font-weight:500}
+.l1{background:#e1f5ee;color:#044c45}.l2{background:#e6f1fb;color:#154a7c}.l3{background:#faeeda;color:#854f0b}.l4{background:#f1efe8;color:#5f5e5a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.two .pane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.two .pane h3{font-size:15px;font-weight:500;margin:0 0 8px}
+.two .pane.money{border-top:3px solid var(--teal)}
+.two .pane.tech{border-top:3px solid var(--blue)}
+.two .pane .big{font-size:13px;font-weight:500;color:var(--ink);margin:8px 0}
+.two .pane ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.two .pane li{margin:5px 0}
+.quote{font-size:15px;line-height:1.8;color:var(--ink);background:#faeeda;border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0}
+.quote small{display:block;font-size:11.5px;color:var(--amber);letter-spacing:.12em;margin-bottom:6px}
+.bad{color:#993c1d;font-weight:500}.good{color:#0b6b52;font-weight:500}
+.scroll-x table.wide{min-width:1180px}
+table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
+.chip{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--tealbg);color:#044c45;border:1px solid #9fd2bd}
+.chip.g{background:#f1efe8;color:#5f5e5a;border-color:#d5d0bf}
+@media(max-width:900px){.two{grid-template-columns:1fr}.layer{grid-template-columns:70px 1fr}}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#rule">规矩</a><a href="#dual">双轨</a><a href="#gpds">GPDS</a><a href="#data">硬数据</a><a href="#cut">压缩</a><a href="#compare">对照</a><a href="#line">划界</a><a href="#land">落地</a><a href="#ref">来源</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">管理方法 · 技术成熟度门禁专题</div>
+<h1>"新技术不许在车型项目里做验证"：<em>福特最该被抄走的一条规矩</em></h1>
+<p class="sub">这一页讲清福特 GTDS（全球技术开发体系）的四步技术毕业流程、AR 必须早于 PSC 的硬规矩、GPDS 的四个阶段与投产五步，以及三种"省时间"为什么性质完全不同。后半段把它和 IPD 的异步开发、丰田的 SBCE 放一起——同一个道理的三种表达。</p>
+<div class="tags"><span>管理方法 · 技术成熟度门禁专题</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
+</section>
+<section class="sec" id="rule">
+<div class="sec-h"><span class="no">01</span><h2>规矩 · AR 必须早于 PSC</h2><span class="hint">整套体系最贵的一条</span></div>
+<p class="lead">福特这套体系里最值得抄走的不是某个节点编号，而是一条看起来很"慢"的规矩：新技术不许在车型项目里做验证。</p>
+<div class="quote"><small>原文转述</small>GTDS 四步 TKO → RCS → CR → AR。<b>AR（应用就绪）必须在车型项目的 PSC（项目战略确认）之前完成。</b>这条要求同样适用于供应商开发的技术。</div>
+<div class="two">
+<div class="pane money"><h3>翻译成人话</h3><div class="big">车型项目只集成已经成熟的技术</div>
+<ul><li>任何"对福特而言全新"的技术，先在 GTDS 走完四步</li><li>CR 阶段就要确定第一个搭载它的车型项目</li><li>AR 阶段验证它对那个具体车型需求的稳健性</li><li>过了 AR，才允许进入车型项目的 PSC</li></ul></div>
+<div class="pane tech"><h3>为什么反直觉</h3><div class="big">现在车企普遍把"新技术首发"当卖点</div>
+<ul><li>新电池化学 + 新域控芯片 + 新线控底盘 + 新压铸工艺同步开发</li><li class="bad">车型的节点于是变成了技术验证的节点</li><li class="bad">本该在技术流程暴露的问题，被推到车型流程</li><li class="bad">本该在车型流程暴露的问题，被推到用户手里</li></ul></div>
+</div>
+<div class="note"><b>代价：</b>这套规矩意味着新技术不能靠"首发"抢市场窗口，必须提前一到两年开始技术培育。在"什么都等首发"的竞争环境里，多数企业做不到——但这不意味着规矩错了，只意味着风险被转移了。</div>
+</section>
+<section class="sec" id="dual">
+<div class="sec-h"><span class="no">02</span><h2>双轨 · 技术线与产品线分开跑</h2><span class="hint">两个体系，两个 Job#1</span></div>
+<p class="lead">福特把"技术开发"和"产品开发"拆成两套独立体系，各自有节点、各自有放行门。这是理解 AR<PSC 的前提。</p>
+<div class="scroll-x">
+<svg viewBox="0 0 1200 430" width="1200" height="430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="福特 GTDS 技术线与 GPDS 产品线的双轨关系">
+<rect width="1200" height="430" fill="#ffffff"/>
+<text x="30" y="34" font-size="17" font-weight="600" fill="#183e3b">福特双轨 · 技术先毕业（GTDS），车型项目只做集成（GPDS）</text>
+<text x="30" y="58" font-size="12" fill="#647770">两条线各自跑，交汇点是一条硬规矩：应用就绪 AR 必须早于项目战略确认 PSC</text>
+<text x="30" y="98" font-size="13" font-weight="600" fill="#154a7c">上轨 · GTDS 全球技术开发体系</text>
+<g font-size="11.5" text-anchor="middle">
+<rect x="30" y="112" width="250" height="54" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="155" y="134" font-weight="600" fill="#154a7c">TKO 技术启动</text><text x="155" y="153" fill="#3a6f9e">批准时间 · 资源 · 战略对齐</text>
+<rect x="310" y="112" width="250" height="54" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="435" y="134" font-weight="600" fill="#154a7c">RCS 需求与概念选定</text><text x="435" y="153" fill="#3a6f9e">定义通用需求 · 选唯一概念</text>
+<rect x="590" y="112" width="250" height="54" rx="8" fill="#e6f1fb" stroke="#185fa5"/><text x="715" y="134" font-weight="600" fill="#154a7c">CR 概念就绪</text><text x="715" y="153" fill="#3a6f9e">验稳健性 · 定第一个搭载车型</text>
+<rect x="870" y="112" width="250" height="54" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="2"/><text x="995" y="134" font-weight="600" fill="#854f0b">AR 应用就绪</text><text x="995" y="153" fill="#996b28">对具体车型验稳 · 评成熟度风险</text>
+</g>
+<g stroke="#88938a" stroke-width="1.3" marker-end="url(#a3)">
+<defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#88938a"/></marker></defs>
+<line x1="280" y1="139" x2="308" y2="139"/><line x1="560" y1="139" x2="588" y2="139"/><line x1="840" y1="139" x2="868" y2="139"/>
+</g>
+<line x1="995" y1="168" x2="995" y2="228" stroke="#993c1d" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1008" y="204" font-size="12" font-weight="600" fill="#993c1d">AR &lt; PSC</text>
+<text x="30" y="256" font-size="13" font-weight="600" fill="#044c45">下轨 · GPDS 全球产品开发体系</text>
+<g font-size="11.5" text-anchor="middle">
+<rect x="30" y="270" width="266" height="52" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="163" y="292" font-weight="600" fill="#044c45">Planning 策划</text><text x="163" y="311" fill="#307a72">消费者需求 → 产品规格</text>
+<rect x="316" y="270" width="266" height="52" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="449" y="292" font-weight="600" fill="#044c45">Development 开发</text><text x="449" y="311" fill="#307a72">DPA / CAE 虚拟工程</text>
+<rect x="602" y="270" width="266" height="52" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="735" y="292" font-weight="600" fill="#044c45">Validation 验证</text><text x="735" y="311" fill="#307a72">实车 + 耐久 + 极端气候</text>
+<rect x="888" y="270" width="266" height="52" rx="8" fill="#e1f5ee" stroke="#007d7b"/><text x="1021" y="292" font-weight="600" fill="#044c45">Launch 投产</text><text x="1021" y="311" fill="#307a72">LR → TT → LS → PP → J1</text>
+</g>
+<g stroke="#88938a" stroke-width="1.3" marker-end="url(#a3)">
+<line x1="296" y1="296" x2="314" y2="296"/><line x1="582" y1="296" x2="600" y2="296"/><line x1="868" y1="296" x2="886" y2="296"/>
+</g>
+<line x1="30" y1="348" x2="1170" y2="348" stroke="#d5dfd5"/>
+<text x="30" y="375" font-size="13" font-weight="600" fill="#993c1d">硬规矩：新技术不许在车型项目里做验证；车型项目只集成已经成熟的技术。供应商技术同样适用。</text>
+<text x="30" y="404" font-size="12" fill="#647770">技术不成熟的账不会消失，只会换个人付 —— 本该在技术流程暴露的问题，被推到车型流程、再推到用户手里</text>
+</svg>
+<div class="cap">福特 GTDS 技术线 · GPDS 产品线 · AR&lt;PSC 硬约束</div></div>
+</section>
+<section class="sec" id="gpds">
+<div class="sec-h"><span class="no">03</span><h2>GPDS · 四段与投产五步</h2><span class="hint">从策划到 J1</span></div>
+<p class="lead">GPDS 把整车开发分成 Planning / Development / Validation / Launch 四段，投产段再细成五个节点。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:130px">阶段/节点</th><th style="width:170px">时点（相对 J1）</th><th>核心内容</th></tr></thead>
+<tbody>
+<tr><td class="k">Planning</td><td>—</td><td>分析消费者需求、定义产品规格、完成设计</td></tr>
+<tr><td class="k">Development</td><td>—</td><td>DPA / CAE 虚拟工程，预测并解决潜在生产问题</td></tr>
+<tr><td class="k">Validation</td><td>—</td><td>制造实车，做发动机、耐久等各类测试</td></tr>
+<tr><td class="k">LR 投产准备就绪</td><td>J1 − 24 周</td><td>制造工装与设施就绪，跨职能确认可进入车身合拼和总装工装试制</td></tr>
+<tr><td class="k">TT 工装试制</td><td>J1 − 21 周</td><td>批准开始工装试制，成本目标签署，厂房设施改造完成</td></tr>
+<tr><td class="k">LS 投产签署</td><td>J1 − 12 周</td><td>确认颜色、纹理、光泽、材质，确认工装试制完成</td></tr>
+<tr><td class="k">PP 试生产</td><td>J1 − 10 周</td><td>用硬工装零件验证产品工装、设备、设施、系统和工艺的能力</td></tr>
+<tr class="trend"><td>J1 量产第一台</td><td>0 周</td><td>正式量产</td></tr>
+</tbody></table></div>
+<div class="note"><b>动力总成另有一条线：</b>uMR、uPS、uPSC、uPTC、uPA、uDC、uTD、uLR、uLS、uJ1——起点在整车 Job#1 前 <b>208 周</b>，自己的 Job#1 在整车 J1 前 <b>9 周</b>。发动机得先量产，才有东西装车。</div>
+</section>
+<section class="sec" id="data">
+<div class="sec-h"><span class="no">04</span><h2>硬数据 · 哪些时间真的省不掉</h2><span class="hint">38 周净减，28 周修模</span></div>
+<p class="lead">这套体系的时间账最有价值——它把"可以压缩的"和"压缩不了的"分得很清楚。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:230px">数字</th><th style="width:230px">是什么</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="k">253 周 ≈ 4 年 10 个月</td><td>福特 GPDS 古法全周期</td><td>动力总成线 199 周；造型线 111 周；二者与整车线并行</td></tr>
+<tr><td class="k">199 周 ≈ 3.8 年</td><td>动力总成立项到可装车</td><td>纯电省掉大部分燃烧标定、排放与 OBD 认证</td></tr>
+<tr><td class="k">111 周 ≈ 2 年 3 个月</td><td>造型从项目启动到最终外观批准</td><td>FC0–FC5 六道可行性关 + AA / FAA 两道外观批准</td></tr>
+<tr><td class="k">28 周</td><td>模具质量循环</td><td>首件上检具→首批合格冲压件 12 周；→工装试制物料需求日 16 周。纯用来修模、调间隙、验回弹</td></tr>
+<tr><td class="k">6 周</td><td>改完重验窗口</td><td>设计验证全部完成签署与下一节点之间，专门留给"改完再验一遍"</td></tr>
+<tr class="trend"><td>净减 38 周</td><td>GPDS 3.0 相对 2.5 版目标</td><td>方式是删掉 61 项交付物、一个管理里程碑降级为检查点，<b>前提是不压缩"给工程的时间"</b></td></tr>
+</tbody></table></div>
+<div class="note"><b>口径：</b>以上数字来自 2026-09 行业深度拆解（B 级），不是福特官方发布的流程手册。可作机制分析与量级参考，不宜当作正式承诺值。</div>
+</section>
+<section class="sec" id="cut">
+<div class="sec-h"><span class="no">05</span><h2>压缩 · 三种"省时间"性质完全不同</h2><span class="hint">最可直接用的分析框架</span></div>
+<p class="lead">把"周期变短了"这句话拆开，至少有三种完全不同的原因。混在一起谈，就会把效率当成赌博。</p>
+<div class="cards tri">
+<div class="card"><h3>① 合理压缩 <span class="en">协调成本</span></h3><p>组织扁平、决策链短。福特要 48 周走完的三道会，是因为要在 83 个团队之间对齐；能让老板一个下午拍板的公司，不需要 48 周。</p><div class="k"><b>省的是：</b>开会和协调，不是工程</div></div>
+<div class="card"><h3>② 危险压缩 <span class="en">算账时间</span></h3><p>跳过 QCWF 闭合，先定售价和上市日期再反推目标。典型死循环：重量超标→续航不达标→加电池→更重→再加电池。</p><div class="k"><b>省的是：</b>可行性算账，后面靠减配找回来</div></div>
+<div class="card"><h3>③ 假压缩 <span class="en">问题转移</span></h3><p>抄造型、找供应链拼起来就卖。DV/PV 并行跑、样车台数砍掉、改完不重验。</p><div class="k"><b>省的是：</b>什么都没省，只是把验证推给用户</div></div>
+</div>
+<div class="quote"><small>划界句</small>省下来的如果是开会时间，那叫效率；省下来的如果是算账时间，那叫赌博。</div>
+<div class="note"><b>不可压缩项：</b>耐久里程要真跑；−40℃ 到 +50℃ 极端气候要等季节、去现场；高原试验要上高原；盐雾腐蚀要待够小时数；NVH 老化要开到几万公里再测一遍。<b>一辆车在盐雾箱里该待多久就是多久，这件事不会因为你有算力而变快。</b></div>
+</section>
+<section class="sec" id="compare">
+<div class="sec-h"><span class="no">06</span><h2>对照 · 同一个道理的三种表达</h2><span class="hint">GTDS vs 异步开发 vs SBCE</span></div>
+<p class="lead">福特 GTDS、华为 IPD 的异步开发、丰田的 SBCE，看起来是三套术语，其实在解决同一个问题：别让不成熟的技术污染产品开发。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:150px">体系</th><th style="width:260px">机制</th><th style="width:240px">怎么"切开"</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td class="k">福特 GTDS</td><td>技术四步毕业 TKO→RCS→CR→AR</td><td>硬规矩：<b>AR 必须早于 PSC</b>，技术线 separate 于产品线</td><td>新技术不能靠首发抢窗口</td></tr>
+<tr><td class="k">IPD 异步开发</td><td>技术开发与产品开发分离、软硬件解耦并行</td><td>用 CBB 三级货架复用已验证的技术与模块</td><td>前期要投入建货架</td></tr>
+<tr><td class="k">丰田 SBCE</td><td>集合式并行工程，同时保留多方案逐步收窄</td><td>用延迟决策与大量样件把方案空间探索透</td><td>前期慢、样件多、看起来"笨"</td></tr>
+<tr class="trend"><td>共同点</td><td colspan="3">都拒绝"在产品项目里边做边试技术"——区别只是切法：福特切<b>时间顺序</b>，IPD 切<b>组织与复用</b>，丰田切<b>方案空间</b></td></tr>
+</tbody></table></div>
+<div class="note"><b>划界：</b>GTDS 是准入门（技术没毕业不许进）；CBB 是货架（毕业的技术放哪）；SBCE 是探索法（怎么让技术更快毕业）。三者互补，不互相替代。</div>
+</section>
+<section class="sec" id="line">
+<div class="sec-h"><span class="no">07</span><h2>划界 · 技术不成熟的账不会消失</h2><span class="hint">只会换个人付</span></div>
+<p class="lead">这一节只有一句话，但它是整套体系的理论内核。</p>
+<div class="quote"><small>主讲级划界句</small>技术不成熟的账不会消失，只会换个人付。<br>本该在技术流程里暴露的问题，被推到了车型流程里；本该在车型流程里暴露的问题，被推到了用户手里。</div>
+<div class="note"><b>为什么现在的中国车企很难照做：</b>市场节奏要求"什么都等首发"，新电池、新芯片、新底盘同步开发几乎是常态。福特这条规矩的价值不在于"照抄"，而在于让你看清楚：压缩周期的收益是确定的，而跳过技术成熟的代价只是被延后、被转移——转移到量产爬坡、转移到售后、转移到品牌。</div>
+</section>
+<section class="sec" id="land">
+<div class="sec-h"><span class="no">08</span><h2>落地 · 技术门禁怎么设</h2><span class="hint">给四类企业各一条建议</span></div>
+<p class="lead">不是每家公司都需要完整的 GTDS。按技术复杂度选切入方式。</p>
+<div class="panel">
+<p><b>做整车/复杂硬件：</b>给每项新技术建独立的技术成熟度档案，明确 TKO/CR/AR 三道门，设"未完成 AR 不许进项目 PSC"的硬规矩。</p>
+<p><b>做消费电子硬件：</b>把 GTDS 的 CR/AR 对应到 EVT/DVT——新器件、新工艺先在 EVT 验稳，DVT 只做集成验证，不要把器件验证压到 PVT。</p>
+<p><b>做零部件供应：</b>把顾客的 APQP 要求和自己的技术门禁对齐：DFMEA 识别的新技术风险，必须在 PPAP 前有验证证据。</p>
+<p><b>小团队：</b>至少做一件事——把"新技术"和"新项目"分开记账。哪怕没有正式流程，也要能回答"这个技术是在哪个项目里被验证成熟的"。</p>
+</div>
+<div class="note warn"><b>四个最常见的坑：</b>把技术验证塞进车型节点（车型节点变技术节点）｜供应商技术不走自家门禁（"客户指定"不是免检牌）｜AR 通过后技术需求还在变｜为了首发把 AR 和 PSC 倒过来。</div>
+</section>
+<section class="sec" id="ref">
+<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<p class="lead">GTDS 的框架来自福特体系，但公开细节多为行业深度拆解。口径要写清。</p>
+<div class="srclist">
+<div class="src"><b>A 级 · 一手 / 官方</b><br>本页暂无可公开引用的福特官方 GTDS / GPDS 流程手册。术语与节点编号来自业内公开使用的体系名称，不作为官方文件引用。</div>
+<div class="src"><b>B 级 · 二手但结构可信</b><br>OFweek 新能源汽车网 / 腾讯新闻 / 与非网《古法造车要 4 年 10 个月：今天的"速成车"，到底速成在哪一段？》系列深度拆解（2026-09）：GTDS 四步 TKO/RCS/CR/AR、AR<PSC、动力总成 199 周、造型 111 周、FC0–FC5、投产 LR/TT/LS/PP/J1、GPDS 3.0 删 61 项交付物与净减 38 周｜国立台湾大学 BIME 福特六和总工程师演讲纪要（GPDS 四阶段 Planning/Development/Validation/Launch）。</div>
+<div class="src"><b>C 级 · 仅作线索</b><br>各类"福特内部流程文件"转述与截图，未见官方来源，未采信其独有数字。</div>
+</div>
+<div class="note warn"><b>待核实：</b>"QCWF 闭合"的原始术语出处｜GTDS 四步的官方全称与缩写定义｜GPDS 3.0 删除 61 项交付物的原始清单｜福特是否公开发布过 GTDS 流程框架图。</div>
+<div class="panel" style="margin-top:16px"><b>接站内：</b><br><a href="/management/ipd/">IPD · 管投资</a> ｜ <a href="/management/tnga/">TNGA · 管架构</a> ｜ <a href="/management/npds/">NPDS · 管路径</a> ｜ <a href="/management/apqp/">APQP · 管放行</a> ｜ <a href="/management/npi/">NPI · 管验证</a> ｜ <a href="/management/gtds/">GTDS · 管技术成熟度</a>
+</div>
+</section>
+</main>
+<footer>© Aegis Delve · 管理方法 · GTDS 技术成熟度门禁</footer>
+</body></html>

@@ -1,0 +1,286 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>APQP 先期产品质量策划 · 把变更挡在量产之前 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/management/apqp/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+
+.hero h1 em{color:#993c1d}
+.tl{position:relative;margin:18px 0 6px;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .yr{position:relative;margin:0 0 12px;padding:9px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.tl .yr:before{content:"";position:absolute;left:-24px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper)}
+.tl .yr b{color:var(--amber);font:600 12.5px/1 ui-monospace,Menlo,monospace;margin-right:10px}
+.tl .yr span{font-size:12.5px;color:var(--muted)}
+.tl .yr.key{background:#faeeda;border-color:#dfc491}
+.tl .yr.key span{color:var(--ink)}
+.layer{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:stretch;margin:8px 0}
+.layer .lb{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-radius:9px;padding:8px;text-align:center}
+.layer .lc{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--muted)}
+.layer .lc b{color:var(--ink);font-weight:500}
+.l1{background:#e1f5ee;color:#044c45}.l2{background:#e6f1fb;color:#154a7c}.l3{background:#faeeda;color:#854f0b}.l4{background:#f1efe8;color:#5f5e5a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.two .pane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.two .pane h3{font-size:15px;font-weight:500;margin:0 0 8px}
+.two .pane.money{border-top:3px solid var(--teal)}
+.two .pane.tech{border-top:3px solid var(--blue)}
+.two .pane .big{font-size:13px;font-weight:500;color:var(--ink);margin:8px 0}
+.two .pane ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.two .pane li{margin:5px 0}
+.quote{font-size:15px;line-height:1.8;color:var(--ink);background:#faeeda;border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0}
+.quote small{display:block;font-size:11.5px;color:var(--amber);letter-spacing:.12em;margin-bottom:6px}
+.bad{color:#993c1d;font-weight:500}.good{color:#0b6b52;font-weight:500}
+.scroll-x table.wide{min-width:1180px}
+table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
+.chip{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--tealbg);color:#044c45;border:1px solid #9fd2bd}
+.chip.g{background:#f1efe8;color:#5f5e5a;border-color:#d5d0bf}
+@media(max-width:900px){.two{grid-template-columns:1fr}.layer{grid-template-columns:70px 1fr}}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#source">源流</a><a href="#frame">五阶段</a><a href="#gate">PPAP</a><a href="#evidence">证据链</a><a href="#v3">第三版</a><a href="#pos">位置</a><a href="#link">联动</a><a href="#land">落地</a><a href="#ref">来源</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">管理方法 · 投产放行专题</div>
+<h1>"APQP 不是质量部的表格"：<em>判断它有没有落地，只看 PPAP 是不是真的拦住过量产</em></h1>
+<p class="sub">这一页讲清 APQP 从福特 AQP 到 AIAG 三版的源流、五阶段与三大控制计划、PPAP 放行机制，以及 2024 第三版改了什么。后半段把它和 VDA 6.3/6.5、IATF 16949、GVDP 放进一张表——它们不是竞争关系，是同一个证据链的不同层。</p>
+<div class="tags"><span>管理方法 · 投产放行专题</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
+</section>
+<section class="sec" id="source">
+<div class="sec-h"><span class="no">01</span><h2>源流 · 从福特 AQP 到 AIAG 三版</h2><span class="hint">先正本清源</span></div>
+<p class="lead">APQP 不是某一家车企的内控流程。它的雏形是福特的 AQP，后来被三大车企联合标准化，成为整个北美乃至全球汽车供应链的通用语言。</p>
+<div class="tl">
+<div class="yr"><b>1980s初</b><span>福特汽车使用 <b>AQP</b>（Advanced Quality Planning）帮助供应商提高产品开发质量，效果不错。</span></div>
+<div class="yr key"><b>1988</b><span>AIAG 提出 APQP。通用、福特、克莱斯勒专家组成任务组，联合 ASQC 汽车部门，花<b>五年</b>分析美国、欧洲、日本的设计与制造，尤其关注当时打入美国市场的日本车企。</span></div>
+<div class="yr key"><b>1994</b><span>第一版 APQP 手册发布，成为 <b>QS-9000</b> 体系的主方法。同年上海通用成立，APQP 由此进入中国汽车工业。</span></div>
+<div class="yr"><b>2006</b><span>ISO/TS 16949 替代 QS-9000，APQP 成为供应链强制要求。</span></div>
+<div class="yr"><b>2008</b><span>APQP 第二版发布，沿用十余年。</span></div>
+<div class="yr key"><b>2024-03-01</b><span>AIAG 发布<b>第三版</b>，同时把控制计划拆出为独立的 CP-1 手册——这是一个信号：控制计划本身已经复杂到需要单独成册。</span></div>
+</div>
+<div class="note"><b>为什么是它而不是某家 OEM 流程：</b>一家 Tier1 同时供大众、丰田、通用，不可能给每家走一套开发流程。APQP 就是那个最大公约数——主机厂要求往下传，供应商证据往上传，一套语言走完。</div>
+</section>
+<section class="sec" id="frame">
+<div class="sec-h"><span class="no">02</span><h2>框架 · 五阶段相互重叠</h2><span class="hint">不是接力赛</span></div>
+<p class="lead">APQP 的五个阶段常被画成串行的瀑布，但手册的原意是重叠推进：第一阶段就为第二阶段铺路。理解这一点，才不会把它做成五张签字表。</p>
+<div class="scroll-x">
+<svg viewBox="0 0 1200 420" width="1200" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="APQP 五阶段与三大控制计划">
+<rect width="1200" height="420" fill="#ffffff"/>
+<text x="30" y="34" font-size="17" font-weight="600" fill="#183e3b">APQP 五阶段 · 相互重叠，不是串行交接</text>
+<text x="30" y="58" font-size="12" fill="#647770">每一阶段的输出是下一阶段的输入；三大控制计划随成熟度切换，最终以 PPAP 批准放行量产</text>
+<g font-size="12" text-anchor="middle">
+<rect x="30" y="82" width="212" height="58" rx="9" fill="#e1f5ee" stroke="#007d7b"/><text x="136" y="106" font-size="13" font-weight="600" fill="#044c45">1 计划和定义</text><text x="136" y="128" fill="#307a72">顾客需求 · 可行性 · 多方论证</text>
+<rect x="258" y="82" width="212" height="58" rx="9" fill="#e1f5ee" stroke="#007d7b"/><text x="364" y="106" font-size="13" font-weight="600" fill="#044c45">2 产品设计和开发</text><text x="364" y="128" fill="#307a72">DFMEA · 设计评审 · 样件</text>
+<rect x="486" y="82" width="212" height="58" rx="9" fill="#e6f1fb" stroke="#185fa5"/><text x="592" y="106" font-size="13" font-weight="600" fill="#154a7c">3 过程设计和开发</text><text x="592" y="128" fill="#3a6f9e">PFMEA · MSA · 包装规范</text>
+<rect x="714" y="82" width="212" height="58" rx="9" fill="#faeeda" stroke="#854f0b"/><text x="820" y="106" font-size="13" font-weight="600" fill="#854f0b">4 产品和过程确认</text><text x="820" y="128" fill="#996b28">试生产 · Cpk/Ppk · PPAP</text>
+<rect x="942" y="82" width="212" height="58" rx="9" fill="#f1efe8" stroke="#5f5e5a"/><text x="1048" y="106" font-size="13" font-weight="600" fill="#5f5e5a">5 反馈评定和纠正</text><text x="1048" y="128" fill="#7d7b74">减变差 · FMEA 回写</text>
+</g>
+<g stroke="#88938a" stroke-width="1.5" marker-end="url(#a1)">
+<defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#88938a"/></marker></defs>
+<line x1="242" y1="111" x2="256" y2="111"/><line x1="470" y1="111" x2="484" y2="111"/><line x1="698" y1="111" x2="712" y2="111"/><line x1="926" y1="111" x2="940" y2="111"/>
+</g>
+<text x="30" y="184" font-size="13" font-weight="600" fill="#044c45">三大控制计划 · 同一份产品，三种成熟度</text>
+<g font-size="11.5" text-anchor="middle">
+<rect x="80" y="198" width="300" height="44" rx="7" fill="#ffffff" stroke="#007d7b" stroke-width="1.3"/><text x="230" y="216" font-weight="600" fill="#044c45">样件控制计划</text><text x="230" y="233" fill="#307a72">原型阶段 · 尺寸/材料初验</text>
+<rect x="450" y="198" width="300" height="44" rx="7" fill="#ffffff" stroke="#185fa5" stroke-width="1.3"/><text x="600" y="216" font-weight="600" fill="#154a7c">试生产控制计划</text><text x="600" y="233" fill="#3a6f9e">试生产 · 全尺寸全特性检验</text>
+<rect x="820" y="198" width="300" height="44" rx="7" fill="#ffffff" stroke="#854f0b" stroke-width="2"/><text x="970" y="216" font-weight="600" fill="#854f0b">生产控制计划</text><text x="970" y="233" fill="#996b28">量产 · 抽样频率与反应计划</text>
+</g>
+<line x1="30" y1="276" x2="1170" y2="276" stroke="#d5dfd5"/>
+<text x="30" y="304" font-size="13" font-weight="600" fill="#993c1d">放行门 · PPAP 生产件批准程序</text>
+<rect x="30" y="318" width="1140" height="52" rx="9" fill="#fdf8f5" stroke="#e6c9be"/>
+<text x="50" y="340" font-size="12" fill="#993c1d">提交等级 1–5 由顾客指定｜全尺寸报告 · 材料报告 · PFMEA · 控制计划 · MSA · 过程能力 · 样件保证书</text>
+<text x="50" y="360" font-size="12" font-weight="600" fill="#993c1d">批准的不是"这个零件合格"，而是"这个过程有能力持续做出合格件"</text>
+<text x="30" y="398" font-size="12.5" font-weight="600" fill="#044c45">核心纪律：预防优于纠正 —— 把变更挡在量产之前，而不是量产后靠 8D 追</text>
+</svg>
+<div class="cap">APQP 五阶段 · 三大控制计划 · PPAP 放行门</div></div>
+</section>
+<section class="sec" id="gate">
+<div class="sec-h"><span class="no">03</span><h2>放行门 · PPAP 批准的不是零件</h2><span class="hint">是过程能力</span></div>
+<p class="lead">PPAP（生产件批准程序）是 APQP 第五阶段前的最后一道闸。它决定供应商能不能正式供货——但判断对象常被搞错。</p>
+<div class="two">
+<div class="pane money"><h3>顾客要的是什么 <span class="en">What</span></h3><div class="big">证据齐全、过程稳定、风险可控</div>
+<ul><li>提交等级 1–5，由顾客指定</li><li>全尺寸检验报告、材料/性能试验报告</li><li>PFMEA、控制计划、MSA、过程能力研究</li><li>样件保证书、包装与标签确认</li></ul></div>
+<div class="pane tech"><h3>常见误解 <span class="en">Misread</span></h3><div class="big">"样品合格就可以供货了"</div>
+<ul><li class="bad">样品合格 ≠ 过程有能力</li><li class="bad">一次合格 ≠ 持续合格</li><li class="bad">把 PPAP 当交资料，不做过程能力验证</li><li>真正的判断：Cpk/Ppk 达标、测量系统可信、反应计划可执行</li></ul></div>
+</div>
+<div class="quote"><small>划界句</small>PPAP 批准的不是零件，是过程有能力稳定做出合格件。</div>
+<div class="note"><b>和 IPD 的DCP 对比：</b>DCP 问"值不值得继续投钱"，PPAP 问"有没有资格开始供货"。一个管投资流向，一个管供应资格——都是闸门，但闸的是完全不同的东西。</div>
+</section>
+<section class="sec" id="evidence">
+<div class="sec-h"><span class="no">04</span><h2>证据链 · 三大控制计划与五大工具</h2><span class="hint">结构化的证据，不是表格</span></div>
+<p class="lead">APQP 本质是一条证据链：要求从顾客往下传，证据从过程往上传。核心工具是五大手册，控制计划在 2024 年独立成册。</p>
+<div class="layer"><div class="lb l1">策划</div><div class="lc"><b>APQP</b> 规定步骤与节奏 —— 哪一步交什么、谁负责、什么时候完成</div></div>
+<div class="layer"><div class="lb l2">分析</div><div class="lc"><b>DFMEA / PFMEA</b> 预先识别失效模式；<b>MSA</b> 证明测量系统可信；<b>SPC</b> 监控过程是否受控</div></div>
+<div class="layer"><div class="lb l3">放行</div><div class="lc"><b>PPAP</b> 把前面所有证据打包提交，由顾客批准量产资格</div></div>
+<div class="layer"><div class="lb l4">载体</div><div class="lc"><b>控制计划</b>（样件 / 试生产 / 生产三阶段）把 FMEA 的结论落成可执行的检验频率与反应计划</div></div>
+<div class="cards tri" style="margin-top:16px">
+<div class="card"><h3>① 多方论证小组 <span class="en">CFT</span></h3><p>研发、工程、质量、制造、采购、材料、销售、顾客、供方共同参与。成员不是代表所在部门，而是代表一项职能。</p><div class="k"><b>作用：</b>把部门墙拆成职能网</div></div>
+<div class="card"><h3>② 同步工程 <span class="en">CE</span></h3><p>产品设计与过程设计并行推进，第一阶段就为第二阶段铺路，用重叠换周期。</p><div class="k"><b>作用：</b>缩短开发周期、避免晚期更改</div></div>
+<div class="card"><h3>③  feedback 闭环 <span class="en">PDCA</span></h3><p>第五阶段把量产反馈回写 FMEA 与控制计划，减变差、减报废、沉淀经验。</p><div class="k"><b>作用：</b>让第 N+1 个项目站在第 N 个项目肩上</div></div>
+</div>
+<div class="note"><b>划界：</b>APQP 管"步骤和证据"，FMEA 管"风险识别"，控制计划管"日常怎么控"。一棵树上的三个部位，不是三套体系。</div>
+</section>
+<section class="sec" id="v3">
+<div class="sec-h"><span class="no">05</span><h2>第三版 · 2024 年改了什么</h2><span class="hint">手册不是一成不变</span></div>
+<p class="lead">APQP 第三版是一次结构性扩容：控制计划独立成册，同时把采购、供应商风险、产能和变更管理正式纳入。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:220px">变化</th><th style="width:300px">第二版（2008）</th><th>第三版（2024）</th></tr></thead>
+<tbody>
+<tr><td class="k">控制计划</td><td>包含在 APQP 手册内</td><td><b>独立为 CP-1 手册</b>，内容大幅扩充</td></tr>
+<tr><td class="k">采购与供应商</td><td>作为过程设计的背景</td><td>新增<b>采购</b>章节、<b>高风险供应商评估</b></td></tr>
+<tr><td class="k">产能</td><td>隐含在过程能力里</td><td>新增<b>产能规划</b>要求</td></tr>
+<tr><td class="k">变更</td><td>散见于各阶段</td><td>新增<b>变更管理</b>章节</td></tr>
+<tr><td class="k">项目度量</td><td>无独立章节</td><td>新增<b>项目指标</b>与<b>风险评估缓解计划</b></td></tr>
+<tr class="trend"><td>方向</td><td colspan="2">从"产品质量策划"扩展为<b>端到端项目质量治理</b>——APQP 不再只管工程部门的事</td></tr>
+</tbody></table></div>
+<div class="note"><b>口径提醒：</b>第三版的英文原名仍为 APQP，中文常译"产品质量先期策划"。网络上"APQP 第四版"等说法未见 AIAG 官方确认，不采信。</div>
+</section>
+<section class="sec" id="pos">
+<div class="sec-h"><span class="no">06</span><h2>位置 · 和 VDA / IATF / GVDP 不是竞争关系</h2><span class="hint">同一个证据链的不同层</span></div>
+<p class="lead">把 APQP、VDA 6.3、IATF 16949 和 GVDP 放一张表比高低，是选型时最常见的错位。它们回答的是不同问题。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:130px">体系</th><th style="width:230px">回答什么问题</th><th style="width:190px">谁强制</th><th>和 APQP 的关系</th></tr></thead>
+<tbody>
+<tr><td class="k">APQP</td><td>开发到投产要交哪些证据</td><td>AIAG 手册 / 顾客特殊要求</td><td>本页主体 —— 证据链本身</td></tr>
+<tr><td class="k">PPAP</td><td>有没有资格开始供货</td><td>顾客批准</td><td>APQP 第四/五阶段的放行门</td></tr>
+<tr><td class="k">IATF 16949</td><td>质量体系有没有建立</td><td>第三方认证</td><td>顶层框架，APQP 是其核心工具之一</td></tr>
+<tr><td class="k">VDA 6.3</td><td>过程受不受控（审"因"）</td><td>德系 OEM 的 CSR 强制</td><td>横向验证 APQP 落没落地</td></tr>
+<tr><td class="k">VDA 6.5</td><td>实物合不合格（验"果"）</td><td>德系 OEM 的 CSR 强制</td><td>反向验证过程审核有没有真落地</td></tr>
+<tr><td class="k">GVDP</td><td>整车项目分几段、在哪放行</td><td>通用内部 / 上汽本地化</td><td>主机厂内部流程，向供应商输出 APQP 要求</td></tr>
+</tbody></table></div>
+<div class="note"><b>VDA 6.3 硬数据：</b>2023 版 P2–P7 共 <b>59 个提问</b>，其中 P6 生产过程占 <b>26 个</b>（权重最高）；P1 潜在供方分析用红黄绿灯，不计入 A/B/C 定级。缺陷在 VDA 6.5 中分 A（安全法规）/B（功能）/C（外观）三级，算 QKZ 质量指数。<b>以 VDA 官方文本为准</b>，培训机构的条款整理只作索引。</div>
+</section>
+<section class="sec" id="link">
+<div class="sec-h"><span class="no">07</span><h2>联动 · 和诊断工具包接起来</h2><span class="hint">证据链 = 数据 Owner + Baseline</span></div>
+<p class="lead">你做的 SCOR 诊断模板 V1.0 里那三个设计点——数据 Owner 署名、Baseline V1.0 标记、流程文档清单——本质和 APQP 是同一个思路。</p>
+<div class="cards tri">
+<div class="card"><h3>① Owner 署名</h3><p>每张表标数据 Owner / 填表人 / 审核人。责任落到具体岗位，而不是"相关部门"。</p><div class="k"><b>对应 APQP：</b>多方论证小组的职能分工</div></div>
+<div class="card"><h3>② Baseline V1.0</h3><p>诊断数据打版本标记，后续变化可追溯、可对比。</p><div class="k"><b>对应 APQP：</b>三大控制计划随成熟度切换版本</div></div>
+<div class="card"><h3>③ 流程文档清单</h3><p>T09 预设 25 项流程，把"有没有文档"变成可核对项。</p><div class="k"><b>对应 APQP：</b>「交付物齐全才放行」的闸门逻辑</div></div>
+</div>
+<div class="quote"><small>划界句</small>APQP 不是质量部的表格，是主机厂和供应商之间的通用语言。</div>
+<div class="note"><b>一个可以直接用的判断：</b>看一家供应商的 APQP 是真是假，别数表格有多少份——问三个问题：① DFMEA 的结论有没有落进 PFMEA 和控制计划？② 控制计划的检验频率有没有随试生产数据调整过？③ PPAP 之后发生过设计变更，有没有重新提交？三问答不上来，资料再漂亮也是补的。</div>
+</section>
+<section class="sec" id="land">
+<div class="sec-h"><span class="no">08</span><h2>落地 · 供应链上怎么用</h2><span class="hint">六步，从立项到量产</span></div>
+<p class="lead">APQP 的落地顺序可以浓缩成六步。关键不是第一步做得多细，而是第五步有没有真的拦住过一次量产。</p>
+<div class="panel">
+<p><b>第 1 步</b> 立项时组多方论证小组，把顾客要求转成可验证的特性清单。</p>
+<p><b>第 2 步</b> 产品设计与开发阶段做 DFMEA，识别设计失效模式，输出样件控制计划。</p>
+<p><b>第 3 步</b> 过程设计与开发阶段做 PFMEA、MSA、过程流程图，输出试生产控制计划。</p>
+<p><b>第 4 步</b> 试生产跑够批量，做 Cpk/Ppk 能力研究和全尺寸全特性检验。</p>
+<p><b>第 5 步</b> 提交 PPAP，由顾客批准。<b>这一步必须保留"不批准"的权力</b>——从没退回过任何供应商，说明闸门没装。</p>
+<p><b>第 6 步</b> 量产后把反馈回写 FMEA 与控制计划，进入下一轮改进。</p>
+</div>
+<div class="note warn"><b>四个最常见的坑：</b>把 APQP 当质量部独角戏（研发采购不进来）｜FMEA 与控制计划两张皮（风险识别了但没落进检验频率）｜PPAP 只交资料不验过程能力｜变更发生后不重新提交。</div>
+</section>
+<section class="sec" id="ref">
+<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<p class="lead">APQP 有 AIAG 官方手册，但网上大量"解读"混入了各车企的本地变体。按来源分级用。</p>
+<div class="srclist">
+<div class="src"><b>A 级 · 一手 / 官方</b><br>AIAG《Advanced Product Quality Planning and Control Plan》第一版 1994 / 第二版 2008 / <b>第三版 2024-03-01</b>；AIAG《Control Plan CP-1》独立手册；AIAG FMEA / MSA / SPC / PPAP 系列手册；IATF 16949:2016 标准；VDA 6.3:2023 官方提问表；VDA 6.5 产品审核。</div>
+<div class="src"><b>B 级 · 二手但结构可信</b><br>Wikiwand / 百度百科 APQP 词条用于交叉验证年份与阶段划分（1988 起源、1994 首版、2024 三版）｜ipdwiki APQP 起源与五大工具整理｜禅道图书馆 GVDP 解读｜中质捷 VDA 6.3 2023 条款证据对照表（明确声明以官方文本为准）｜泛亚 VDA 6.1/6.3/6.5 标准说明。</div>
+<div class="src"><b>C 级 · 仅作线索</b><br>各类培训机构"APQP 第四版"及独有数字未见 AIAG 官方确认，未采信；具体企业的 APQP 实施细节多为二手转述，未作为机制依据。</div>
+</div>
+<div class="note warn"><b>待核实：</b>APQP 第三版五阶段的官方中文译名｜Ford AQP 原始文档（1980s）是否可公开获取｜"上海通用 1996 年引入 APQP"的一手佐证｜VDA 6.3 2023 版 59 问的官方计数。</div>
+<div class="panel" style="margin-top:16px"><b>接站内：</b><br><a href="/management/ipd/">IPD · 管投资</a> ｜ <a href="/management/tnga/">TNGA · 管架构</a> ｜ <a href="/management/npds/">NPDS · 管路径</a> ｜ <a href="/management/apqp/">APQP · 管放行</a> ｜ <a href="/management/npi/">NPI · 管验证</a> ｜ <a href="/management/gtds/">GTDS · 管技术成熟度</a>
+</div>
+</section>
+</main>
+<footer>© Aegis Delve · 管理方法 · APQP 先期产品质量策划</footer>
+</body></html>

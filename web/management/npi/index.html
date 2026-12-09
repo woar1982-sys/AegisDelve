@@ -1,0 +1,286 @@
+<!doctype html><html lang="zh-CN" data-content-ver="1.0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NPI 新产品导入 · EVT/DVT/PVT 三道门 — Aegis Delve</title><link rel="canonical" href="https://aegisdelve.com/management/npi/"><style>
+:root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--gray:#5f5e5a;--graybg:#f1efe8;--coral:#993c1d;--coralbg:#faece7;--wide:min(1760px,calc(100vw - 40px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}button,select,input{font:inherit}button,select{cursor:pointer}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{max-width:var(--wide);margin:0 auto;padding:12px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:500;letter-spacing:.03em;color:var(--teal);text-decoration:none}
+.hd nav{margin-left:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--teal)}
+main{max-width:var(--wide);margin:0 auto;padding:0 8px 60px}
+.hero{padding:44px 0 18px}
+.hero .kick{font-size:12px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:500;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:15px;color:var(--muted);margin:8px 0;max-width:100%}
+.hero .sub b{color:var(--ink);font-weight:500}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{font-size:11.5px;border:1px solid #dfc491;background:var(--amberbg);color:var(--amber);border-radius:999px;padding:3px 11px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;scroll-margin-top:70px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:500;margin:0}
+.sec-h .hint{font-size:12.5px;color:var(--dim)}
+.sec-h .no{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);letter-spacing:.08em}
+.lead{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.card h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.card .en{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-left:6px;font-weight:400}
+.card p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.card .no{font:12px/1 ui-monospace,Menlo,monospace;color:var(--amber)}
+.card .k{font-size:11.5px;color:var(--gray);border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+.card .k b{color:var(--ink);font-weight:500}
+.cards.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+.scroll-x table{min-width:960px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt th,table.rt td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink)}
+table.rt td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+table.rt tr.trend td{background:var(--tealbg);color:var(--ink);line-height:1.8}
+table.rt tr.trend td b{color:var(--teal)}
+.note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:14px}
+.note b{color:var(--ink);font-weight:500}
+.note.warn{border-color:#e6c9be;background:#fdf8f5}
+.note.warn b{color:var(--coral)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-top:14px}
+.panel h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.panel p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.panel b{color:var(--ink);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fml{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:var(--gray)}
+.fml b{color:var(--teal)}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.lab-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-h h3{font-size:16px;font-weight:500;margin:0}
+.lab-h .bd{font-size:11.5px;color:var(--dim)}
+.lab-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:1180px){.lab-grid{grid-template-columns:1fr 1fr}.lab-grid .lab-out{grid-column:1/-1}}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.hd nav{display:none}}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl .grp{margin-bottom:14px}
+.ctl .grp:last-child{margin-bottom:0}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.04em}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl .rv{font-size:12px;color:var(--ink);font-weight:500}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qbtns button{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.qbtns button:hover{border-color:var(--amber);color:var(--amber)}
+.qbtns button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
+.seg button.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:500}
+.lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
+.lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .mn{font-size:12px;color:var(--muted)}
+.metric .mv{font-size:16px;font-weight:500;color:var(--ink)}
+.metric .mv small{font-size:11px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric.hi .mv{color:var(--amber)}
+.metric.lo .mv{color:var(--coral)}
+.lab-find{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px}
+.lab-find b{color:var(--amber);font-weight:500}
+.src{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.8}
+.srclist{font-size:12px;color:var(--muted);line-height:1.9}
+.srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
+.srclist li{margin:4px 0}
+details.srcfold>summary{list-style:none;cursor:pointer}
+details.srcfold>summary::-webkit-details-marker{display:none}
+details.srcfold>summary .hint:after{content:" ▾";color:var(--teal,#007d7b)}
+details.srcfold[open]>summary .hint:after{content:" ▴"}
+details.srcfold[open]>summary{margin-bottom:10px}
+details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
+
+.hero h1 em{color:#993c1d}
+.tl{position:relative;margin:18px 0 6px;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .yr{position:relative;margin:0 0 12px;padding:9px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.tl .yr:before{content:"";position:absolute;left:-24px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper)}
+.tl .yr b{color:var(--amber);font:600 12.5px/1 ui-monospace,Menlo,monospace;margin-right:10px}
+.tl .yr span{font-size:12.5px;color:var(--muted)}
+.tl .yr.key{background:#faeeda;border-color:#dfc491}
+.tl .yr.key span{color:var(--ink)}
+.layer{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:stretch;margin:8px 0}
+.layer .lb{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-radius:9px;padding:8px;text-align:center}
+.layer .lc{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--muted)}
+.layer .lc b{color:var(--ink);font-weight:500}
+.l1{background:#e1f5ee;color:#044c45}.l2{background:#e6f1fb;color:#154a7c}.l3{background:#faeeda;color:#854f0b}.l4{background:#f1efe8;color:#5f5e5a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.two .pane{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.two .pane h3{font-size:15px;font-weight:500;margin:0 0 8px}
+.two .pane.money{border-top:3px solid var(--teal)}
+.two .pane.tech{border-top:3px solid var(--blue)}
+.two .pane .big{font-size:13px;font-weight:500;color:var(--ink);margin:8px 0}
+.two .pane ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.two .pane li{margin:5px 0}
+.quote{font-size:15px;line-height:1.8;color:var(--ink);background:#faeeda;border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0}
+.quote small{display:block;font-size:11.5px;color:var(--amber);letter-spacing:.12em;margin-bottom:6px}
+.bad{color:#993c1d;font-weight:500}.good{color:#0b6b52;font-weight:500}
+.scroll-x table.wide{min-width:1180px}
+table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
+.chip{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;background:var(--tealbg);color:#044c45;border:1px solid #9fd2bd}
+.chip.g{background:#f1efe8;color:#5f5e5a;border-color:#d5d0bf}
+@media(max-width:900px){.two{grid-template-columns:1fr}.layer{grid-template-columns:70px 1fr}}
+</style></head>
+<body>
+<header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
+<a href="#axi">公理</a><a href="#frame">九阶段</a><a href="#gate">三道门</a><a href="#exit">放行</a><a href="#samsung">三星对照</a><a href="#scope">口径</a><a href="#auto">对照汽车</a><a href="#land">落地</a><a href="#ref">来源</a>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="kick">管理方法 · 消费电子硬件专题</div>
+<h1>"NPI 不是一套流程"：<em>判断它有没有落地，只看 DVT 有没有真的冻过 BOM</em></h1>
+<p class="sub">这一页讲清消费电子硬件从 POC 到 EOL 的九阶段、EVT/DVT/PVT 三道门各自验什么、变更成本指数上升的公理，以及三星官方 PLC 的对照。后半段把消费电子和汽车的验证哲学放在一起——一个靠分层放行，一个靠长周期重验证。</p>
+<div class="tags"><span>管理方法 · 消费电子硬件专题</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
+</section>
+<section class="sec" id="axi">
+<div class="sec-h"><span class="no">01</span><h2>公理 · 变更成本随时间指数上升</h2><span class="hint">整套体系的地基</span></div>
+<p class="lead">NPI 的所有门都建立在同一个判断上：问题发现得越晚，代价越大。这不是经验之谈，是可以画成曲线的成本结构。</p>
+<div class="layer"><div class="lb l1">早期</div><div class="lc">改电路、改结构，代价是<b>几张图纸和几天时间</b>——POC / PROTO 阶段</div></div>
+<div class="layer"><div class="lb l2">中期</div><div class="lc">改模具、改器件，代价是<b>几十万到几百万的 tooling 与重新验证</b>——EVT / DVT 阶段</div></div>
+<div class="layer"><div class="lb l3">量产</div><div class="lc">改已出货产品，代价是<b>返修 + 召回 + 品牌损失</b>，无法用钱精确计量</div></div>
+<div class="layer"><div class="lb l4">公理</div><div class="lc"><b>把变更挡在成本爆炸之前</b>——这就是所有验证门存在的唯一理由</div></div>
+<div class="quote"><small>划界句</small>NPI 的门不是为了"多一次评审"，是为了让最贵的错误在最便宜的时候被发现。</div>
+<div class="note"><b>和汽车体系的对照：</b>汽车用长周期（39 个月）+ 大量实车验证来压低晚期变更概率；消费电子用快速迭代 + 严格分层放行来压低晚期变更代价。目标相同，路径相反。</div>
+</section>
+<section class="sec" id="frame">
+<div class="sec-h"><span class="no">02</span><h2>框架 · 九阶段从 POC 到 EOL</h2><span class="hint">产品全生命周期，不止到量产</span></div>
+<p class="lead">大多数"NPI 流程"只画到量产，但完整的硬件生命周期有九个阶段，后面还有停产、售后和退役——这几段恰恰最影响总拥有成本。</p>
+<div class="scroll-x">
+<svg viewBox="0 0 1200 440" width="1200" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="消费电子硬件 NPI 九阶段与三道验证门">
+<rect width="1200" height="440" fill="#ffffff"/>
+<text x="30" y="34" font-size="17" font-weight="600" fill="#183e3b">NPI 九阶段 · 从概念验证到生命周期终结</text>
+<text x="30" y="58" font-size="12" fill="#647770">业内通行重构（苹果从未公开官方流程手册）；变更成本随阶段推进指数上升</text>
+<g font-size="11.5" text-anchor="middle">
+<rect x="30" y="82" width="122" height="46" rx="7" fill="#f1efe8" stroke="#5f5e5a"/><text x="91" y="102" font-weight="600" fill="#5f5e5a">POC</text><text x="91" y="119" fill="#7d7b74">概念验证</text>
+<rect x="162" y="82" width="122" height="46" rx="7" fill="#f1efe8" stroke="#5f5e5a"/><text x="223" y="102" font-weight="600" fill="#5f5e5a">PROTO</text><text x="223" y="119" fill="#7d7b74">整机原型</text>
+<rect x="294" y="82" width="122" height="46" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/><text x="355" y="102" font-weight="600" fill="#154a7c">EVT</text><text x="355" y="119" fill="#3a6f9e">工程验证</text>
+<rect x="426" y="82" width="122" height="46" rx="7" fill="#faeeda" stroke="#854f0b" stroke-width="2"/><text x="487" y="102" font-weight="600" fill="#854f0b">DVT</text><text x="487" y="119" fill="#996b28">设计验证</text>
+<rect x="558" y="82" width="122" height="46" rx="7" fill="#e1f5ee" stroke="#007d7b" stroke-width="2"/><text x="619" y="102" font-weight="600" fill="#044c45">PVT</text><text x="619" y="119" fill="#307a72">生产验证</text>
+<rect x="690" y="82" width="122" height="46" rx="7" fill="#e1f5ee" stroke="#007d7b"/><text x="751" y="102" font-weight="600" fill="#044c45">MP</text><text x="751" y="119" fill="#307a72">量产</text>
+<rect x="822" y="82" width="122" height="46" rx="7" fill="#f1efe8" stroke="#5f5e5a"/><text x="883" y="102" font-weight="600" fill="#5f5e5a">EOP</text><text x="883" y="119" fill="#7d7b74">停产</text>
+<rect x="954" y="82" width="122" height="46" rx="7" fill="#f1efe8" stroke="#5f5e5a"/><text x="1015" y="102" font-weight="600" fill="#5f5e5a">Service</text><text x="1015" y="119" fill="#7d7b74">售后支持</text>
+<rect x="1086" y="82" width="84" height="46" rx="7" fill="#f1efe8" stroke="#5f5e5a"/><text x="1128" y="102" font-weight="600" fill="#5f5e5a">EOL</text><text x="1128" y="119" fill="#7d7b74">退役</text>
+</g>
+<g stroke="#88938a" stroke-width="1.3" marker-end="url(#a2)">
+<defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#88938a"/></marker></defs>
+<line x1="152" y1="105" x2="160" y2="105"/><line x1="284" y1="105" x2="292" y2="105"/><line x1="416" y1="105" x2="424" y2="105"/><line x1="548" y1="105" x2="556" y2="105"/><line x1="680" y1="105" x2="688" y2="105"/><line x1="812" y1="105" x2="820" y2="105"/><line x1="944" y1="105" x2="952" y2="105"/><line x1="1076" y1="105" x2="1084" y2="105"/>
+</g>
+<text x="30" y="172" font-size="13" font-weight="600" fill="#993c1d">三道门 · 验的不是同一件事</text>
+<g font-size="11.5" text-anchor="middle">
+<rect x="250" y="186" width="210" height="60" rx="8" fill="#ffffff" stroke="#185fa5" stroke-width="1.5"/><text x="355" y="206" font-weight="600" fill="#154a7c">EVT · 设计能不能跑</text><text x="355" y="224" fill="#3a6f9e">工程样机 · 电气/结构/热/EMI</text><text x="355" y="240" fill="#3a6f9e">建 Issue→ECN→Re-test 闭环</text>
+<rect x="490" y="186" width="210" height="60" rx="8" fill="#ffffff" stroke="#854f0b" stroke-width="2"/><text x="595" y="206" font-weight="600" fill="#854f0b">DVT · 设计能不能造</text><text x="595" y="224" fill="#996b28">量产材料工艺 · 法规与可靠性</text><text x="595" y="240" fill="#993c1d">冻 M-BOM · FAI 通过</text>
+<rect x="730" y="186" width="210" height="60" rx="8" fill="#ffffff" stroke="#007d7b" stroke-width="1.5"/><text x="835" y="206" font-weight="600" fill="#044c45">PVT · 工厂能不能稳定造</text><text x="835" y="224" fill="#307a72">量产方式小规模跑一遍</text><text x="835" y="240" fill="#307a72">节拍 · FPY · 物料到位率</text>
+</g>
+<line x1="30" y1="278" x2="1170" y2="278" stroke="#d5dfd5"/>
+<text x="30" y="306" font-size="13" font-weight="600" fill="#044c45">贯穿全程的公理 · 变更成本随时间指数上升</text>
+<rect x="30" y="320" width="1140" height="46" rx="9" fill="#fdf8f5" stroke="#e6c9be"/>
+<text x="50" y="348" font-size="12.5" fill="#993c1d">早期改电路便宜；量产后一个设计失误 = 返修 + 模具报废 + 品牌损失。所有门都是为在成本爆炸前把问题拦住。</text>
+<text x="30" y="395" font-size="12.5" font-weight="600" fill="#044c45">判断落地：DVT 有没有真的冻过 BOM、PVT 有没有真的卡过节拍——从没卡过，说明门只是形式</text>
+</svg>
+<div class="cap">消费电子硬件 NPI 九阶段 · EVT/DVT/PVT 三道门（业内通行重构）</div></div>
+</section>
+<section class="sec" id="gate">
+<div class="sec-h"><span class="no">03</span><h2>三道门 · EVT / DVT / PVT 验的不是同一件事</h2><span class="hint">最容易混为一谈</span></div>
+<p class="lead">EVT、DVT、PVT 三个缩写到处都在用，但很少有人说清它们的分工。一句话：验设计能不能跑、验设计能不能造、验工厂能不能稳定造。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:110px">门</th><th style="width:220px">验什么</th><th style="width:220px">样机状态</th><th>核心放行条件</th></tr></thead>
+<tbody>
+<tr><td class="k">EVT 工程验证</td><td>电气/结构/热/EMI 等系统性问题</td><td>接近量产材料与工艺的工程样机，一定批量</td><td>建立 Issue→Root-Cause→ECN→Re-test 闭环；关键缺陷有修复计划并回归验证</td></tr>
+<tr><td class="k">DVT 设计验证</td><td>法规合规与可靠性，锁定量产设计</td><td>量产材料与工艺，模具试制 + 首件检验</td><td><b>M-BOM 冻结</b>、FAI 通过、法规/可靠性通过或有批准整改方案</td></tr>
+<tr><td class="k">PVT 生产验证</td><td>人、机、料、法、环是否全部稳定</td><td>用最终 SOP、测试站、人员配置跑第一批量</td><td>连续批次良率稳定、节拍达标、测试稳定、物料到位率满足量产</td></tr>
+<tr><td class="k">MP 量产</td><td>转入运营常态</td><td>规模化生产</td><td>关注 Ramp-up、OEE、FPY/DPPM/RMA、ECO 持续降本</td></tr>
+</tbody></table></div>
+<div class="quote"><small>划界句</small>EVT 验设计能不能跑，DVT 验设计能不能造，PVT 验工厂能不能稳定造。</div>
+<div class="note"><b>一个典型踩坑：</b>EVT 样机由人工装配替代生产工艺，会掩盖真实工艺缺陷；EMI/热问题拖到 DVT/PVT 再解，代价翻几倍。反过来，DVT 过早冻结设计，后续修模成本飙升。门的节奏本身就是权衡。</div>
+</section>
+<section class="sec" id="exit">
+<div class="sec-h"><span class="no">04</span><h2>放行 · 门靠证据过，不靠汇报过</h2><span class="hint">Exit Criteria 比阶段名重要</span></div>
+<p class="lead">阶段名称谁都会写，真正决定流程有没有 teeth 的，是每道门的量化放行标准。</p>
+<div class="cards">
+<div class="card"><h3>POC → PROTO</h3><p>关键假设验证通过（或明确不可行并列出替代）；关键路径可重复复现（常见要求 ≥3 次）；至少有一条技术与供应链路径可进入工程原型。</p><div class="k"><b>常见坑：</b>把一次性可演示的 POC 当可复制的工程方案</div></div>
+<div class="card"><h3>PROTO → EVT</h3><p>核心用户流程在原型上可重复复现；关键缺陷可定位并定义修复优先级；关键器件至少有一条替代或长期供货评估。</p><div class="k"><b>常见坑：</b>原型太手工，掩盖真实装配与公差问题</div></div>
+<div class="card"><h3>EVT → DVT</h3><p>关键功能通过率达项目目标（常见 ≥90%+）；关键缺陷定位并有 ECN 修复计划且回归验证通过；关键物料有明确供货路径或第二源。</p><div class="k"><b>常见坑：</b>热/EMI 问题后移，在 DVT/PVT 引爆</div></div>
+<div class="card"><h3>DVT → PVT</h3><p>法规与可靠性通过或有批准整改方案；模具首件 FAI 通过；M-BOM 冻结；关键供应商通过资格审核。</p><div class="k"><b>常见坑：</b>低估法规失败的时间与成本</div></div>
+<div class="card"><h3>PVT → MP</h3><p>连续若干批次良率稳定达标；产线节拍与测试稳定；物料到位率满足量产需求。</p><div class="k"><b>常见坑：</b>用人工兜底掩盖工艺或自动化问题</div></div>
+<div class="card"><h3>MP → EOP/EOL</h3><p>执行 Last Time Buy、确认供应商 EOL Notice；备件库存与维修网络就位；发布终止公告、归档设计与测试资料、关闭支持系统。</p><div class="k"><b>常见坑：</b>量产后不考虑备件，售后成本失控</div></div>
+</div>
+<div class="note"><b>口径：</b>上面的百分比与次数来自行业通行重构（见来源页），不是苹果官方公布的阈值。落项目时应按产品风险等级自行标定。</div>
+</section>
+<section class="sec" id="samsung">
+<div class="sec-h"><span class="no">05</span><h2>三星对照 · 唯一有官方文件的消费电子 PLC</h2><span class="hint">民间版 vs 官方版</span></div>
+<p class="lead">苹果的 NPI 流程从来不是公开文件，所有细节都是业内重构。三星半导体则把产品生命周期写进了官方质量手册——这是唯一 A 级出处。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:140px">维度</th><th style="width:330px">苹果 NPI（业内重构）</th><th>三星 PLC（官方 Quality Handbook）</th></tr></thead>
+<tbody>
+<tr><td class="k">阶段数</td><td>九阶段：POC/PROTO/EVT/DVT/PVT/MP/EOP/Service/EOL</td><td>四阶段：Concept / Plan / Development / Production</td></tr>
+<tr><td class="k">里程碑</td><td>每道门有 Exit Criteria，Go/No-Go 决策</td><td><b>PKA、DIA 两个里程碑</b>门禁</td></tr>
+<tr><td class="k">产出</td><td>原型/EVT 报告/法规可靠性报告/FAI/M-BOM/PVT 批次报告</td><td>资格计划/设计评审记录/工程样品验证评审/资格报告/控制计划/开发完成报告</td></tr>
+<tr><td class="k">理念</td><td>变更成本指数上升，门为拦变更</td><td>漏斗图：概念计划段尽量多收想法，开发生产段把问题最小化</td></tr>
+<tr><td class="k">来源级别</td><td><span class="bad">B 级</span> 供应链媒体 + 业内重构</td><td><span class="good">A 级</span> 三星半导体官网 PDF</td></tr>
+</tbody></table></div>
+<div class="quote"><small>划界句</small>苹果给了行业一套事实标准，三星给了行业一份可引用的文件——别把前者当官方，也别把后者当全部。</div>
+</section>
+<section class="sec" id="scope">
+<div class="sec-h"><span class="no">06</span><h2>口径 · 苹果没有官方 NPI 手册</h2><span class="hint">必须写清楚</span></div>
+<p class="lead">这一点直接影响资料的可信度分层，也是这一页最需要诚实的地方。</p>
+<div class="note warn"><b>硬事实：</b>苹果公司从未公开发布名为"NPI 流程手册"的文件。EVT/DVT/PVT 及其放行标准是消费电子行业多年形成的通行做法，经供应链媒体、代工厂工程师、第三方培训机构整理重构。<b>可以直接引用机制，不可以直接引用为"苹果官方规定"。</b></div>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:250px">说法</th><th style="width:330px">实际状态</th><th>用法</th></tr></thead>
+<tbody>
+<tr><td class="k">"苹果 NPI 分 EVT/DVT/PVT 三段"</td><td>行业通行重构，与供应链报道一致</td><td><span class="good">可用</span>，标注"业内通行"</td></tr>
+<tr><td class="k">"苹果规定 EVT 通过率必须 ≥90%"</td><td>具体阈值无官方来源</td><td><span class="bad">不可引用</span>，作为项目自定义示例</td></tr>
+<tr><td class="k">"iPhone 17 Air 已进入富士康 NPI 阶段"</td><td>DigiTimes / 9to5Mac / IT之家等媒体报道</td><td><span class="good">可用</span>，作为阶段存在性的旁证</td></tr>
+<tr><td class="k">"苹果 NPI 手册（某某版）"</td><td>未见官方发布</td><td><span class="bad">不采信</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="sec" id="auto">
+<div class="sec-h"><span class="no">07</span><h2>对照汽车 · 两种验证哲学</h2><span class="hint">分层放行 vs 长周期重验证</span></div>
+<p class="lead">消费电子和汽车面对同一个矛盾——前期想清楚的代价 vs 后期返工的代价——但给出了几乎相反的答案。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:150px">维度</th><th style="width:430px">消费电子 NPI</th><th>汽车 GVDP / GPDS</th></tr></thead>
+<tbody>
+<tr><td class="k">典型周期</td><td>一年一代，快速迭代</td><td>全新车约 39 个月（公开解读）；福特 GPDS 古法 253 周</td></tr>
+<tr><td class="k">验证策略</td><td>分层放行：EVT/DVT/PVT 各验一件事，快速收敛</td><td>长周期重验证：多路样车、真实耐久、极端气候、盐雾腐蚀</td></tr>
+<tr><td class="k">设计冻结</td><td>DVT 冻 M-BOM，晚冻代价高但周期短</td><td>造型 FC0–FC5 八道关；数据按节点分级发布</td></tr>
+<tr><td class="k">量产放行</td><td>PVT 验节拍 + 良率稳定</td><td>PPAP 零件批准 + LR/TT/LS/PP/J1 投产五步</td></tr>
+<tr><td class="k">不可压缩项</td><td>法规与可靠性测试</td><td>耐久里程、季节等待、盐雾小时数——<b>纯粹用时间换</b>，算法替代不了</td></tr>
+<tr class="trend"><td>根本差异</td><td>产品是<b>快速迭代的耐用品</b>，错误代价主要落在舆论与召回</td><td>产品是<b>长寿命安全件</b>，错误代价主要落在人命与召回</td></tr>
+</tbody></table></div>
+<div class="note"><b>一句话：</b>消费电子可以"先上再改"，汽车不行。把消费电子的迭代节奏硬套到汽车上，省下来的那几周，最后会让第一批用户替你做耐久试验。</div>
+</section>
+<section class="sec" id="land">
+<div class="sec-h"><span class="no">08</span><h2>落地 · 硬件团队怎么用</h2><span class="hint">从三件事开始</span></div>
+<p class="lead">不需要一上来就建九阶段完整体系。先做三件最有杠杆的事。</p>
+<div class="panel">
+<p><b>第一件：给每道门写 Exit Criteria。</b>不要写"设计评审通过"，写"关键功能通过率 ≥X%、关键缺陷 100% 有 ECN 且回归验证通过"。没有量化标准的门，一定变汇报会。</p>
+<p><b>第二件：把 DVT 的 BOM 冻结当成硬约束。</b>从 DVT 开始，任何 BOM 变更必须走 ECN 并评估模具/法规/可靠性影响。这一条做到位，就能挡掉大部分晚期返工。</p>
+<p><b>第三件：PVT 用真正的量产方式跑。</b>最终 SOP、正式测试站、正式人员配置。任何"人工兜底"都会掩盖工艺缺陷，把问题推给量产。</p>
+</div>
+<div class="quote"><small>判断落地</small>DVT 有没有真的冻过 BOM、PVT 有没有真的卡过节拍——从没卡过，说明门只是墙上的字。</div>
+<div class="note warn"><b>四个最常见的坑：</b>把 POC 演示当工程方案｜EVT 用手工装配掩盖工艺问题｜DVT 过早冻结导致修模成本飙升｜PVT 用人工兜底让良率虚高。</div>
+</section>
+<section class="sec" id="ref">
+<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<p class="lead">苹果侧全为 B 级，三星侧有 A 级官方文件。分级写清楚，别混用。</p>
+<div class="srclist">
+<div class="src"><b>A 级 · 一手 / 官方</b><br>Samsung Semiconductor《Quality Handbook》Rev.05（Product Life Cycle 四阶段 + PKA/DIA 里程碑 + 资格计划/控制计划输出）｜Samsung Semiconductor《Quality Handbook》2005 版佐证四阶段一致性。</div>
+<div class="src"><b>B 级 · 二手但结构可信</b><br>「3C 供应链」公众号《苹果硬件开发全流程拆解：POC、PROTO、EVT、DVT、PVT、MP、EOP、Service、EOL》（2026）｜DigiTimes / 9to5Mac / IT之家关于 iPhone 17 Air 在富士康进入 NPI（EVT/DVT/PVT）阶段的连续报道｜电子发烧友、与非网关于 EVT/DVT/PVT/MP 术语的系列整理｜百度百科「工程验证测试阶段」词条交叉验证。</div>
+<div class="src"><b>C 级 · 仅作线索</b><br>各类"苹果官方 NPI 手册"及未署名的门槛数值，未采信为官方规定，仅作项目自定义示例。</div>
+</div>
+<div class="note warn"><b>待核实：</b>EVT/DVT/PVT 放行量化阈值（FPY/DPPM 具体值）是否有可引用一手来源｜三星 PKA/DIA 缩写的官方全称｜EOP 与 Service 阶段的时间边界在官方文件中的定义。</div>
+<div class="panel" style="margin-top:16px"><b>接站内：</b><br><a href="/management/ipd/">IPD · 管投资</a> ｜ <a href="/management/tnga/">TNGA · 管架构</a> ｜ <a href="/management/npds/">NPDS · 管路径</a> ｜ <a href="/management/apqp/">APQP · 管放行</a> ｜ <a href="/management/npi/">NPI · 管验证</a> ｜ <a href="/management/gtds/">GTDS · 管技术成熟度</a>
+</div>
+</section>
+</main>
+<footer>© Aegis Delve · 管理方法 · NPI 新产品导入</footer>
+</body></html>
