@@ -14,10 +14,10 @@ def make_head(title, canon):
 
 NAV_TNGA = ('<a href="#place">定位</a><a href="#time">时间线</a><a href="#three">三领域</a>'
             '<a href="#arch">谱系</a><a href="#ce">CE 一分为二</a><a href="#data">量化账</a>'
-            '<a href="#edge">边界</a><a href="#rel">三页关系</a><a href="#ref">来源</a>')
+            '<a href="#edge">边界</a><a href="#tpds">TPDS 方法</a><a href="#rel">三页关系</a><a href="#ref">来源</a>')
 NAV_NPDS = ('<a href="#place">定位</a><a href="#time">来源链</a><a href="#voice">一手口述</a>'
             '<a href="#frame">流程骨架</a><a href="#gate">机制</a><a href="#data">量化账</a>'
-            '<a href="#edge">边界</a><a href="#rel">三页关系</a><a href="#ref">来源</a>')
+            '<a href="#edge">边界</a><a href="#gvdp">GVDP 对照</a><a href="#rel">三页关系</a><a href="#ref">来源</a>')
 
 TNGA_SVG = '''
 <div class="scroll-x" style="margin-top:18px">
@@ -116,7 +116,7 @@ TNGA_BODY = '''
 <section class="hero">
 <div class="kick">管理方法 · 架构驱动专题</div>
 <h1>"TNGA 不是一个平台"：<em>它把 CE 制度一分为二，让看得见的归主工程师、看不见的归架构</em></h1>
-<p class="sub">这一页讲清 TNGA 从 2008 年危机反思到 2015 年正式发布的真实时间线、商品/生产/采购三领域改革、六个平台分组与 CE 一分为二的机制，以及最容易被误传的量化口径。最后写它的边界——燃油时代的架构红利，如何变成纯电时代的枷锁。</p>
+<p class="sub">这一页讲清 TNGA 从 2008 年危机反思到 2015 年正式发布的真实时间线、商品/生产/采购三领域改革、六个平台分组与 CE 一分为二的机制，以及最容易被误传的量化口径。最后写它的边界——燃油时代的架构红利，如何变成纯电时代的枷锁，并补上底层的 TPDS 开发方法。</p>
 <div class="tags"><span>MANAGEMENT · 管理方法</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
 </section>
 
@@ -215,8 +215,26 @@ TNGA_BODY = '''
 <div class="note"><b>与 IPD 页对照：</b>IPD 的失败模式是"评审走过场、从不砍项目"；TNGA 的失败模式是"架构太成功，路径依赖锁死转身"。前者是治理失效，后者是成功本身的代价。</div>
 </section>
 
+<section class="sec" id="tpds">
+<div class="sec-h"><span class="no">08</span><h2>方法 · TNGA 是架构，TPDS 是怎么把车造出来</h2><span class="hint">架构定天花板，方法定效率</span></div>
+<p class="lead">TNGA 回答"用什么底座造"，TPDS（丰田产品开发体系）回答"怎么组织人去造"。只学架构不学方法，共享出来的共性也没人用得好。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:110px">体系</th><th style="width:190px">回答什么问题</th><th style="width:280px">核心机制</th><th>失败模式</th></tr></thead>
+<tbody>
+<tr><td class="k">TNGA</td><td>用什么底座造</td><td>看得见的归主 CE，看不见的归架构；底盘与动力总成合并研发</td><td>架构锁定，燃油红利变纯电枷锁</td></tr>
+<tr><td class="k">TPDS</td><td>怎么组织开发</td><td>主查制度 + obeya 大部屋 + 集合式并行工程</td><td>决策慢、样件多，吃不了"先干再说"的急活</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="pane tech"><h3>主查 + obeya · 把决策搬进同一个房间</h3><div class="big">至少每两天全队碰一次</div><ul><li>主查（chief engineer）对整车负责，横向调动职能资源</li><li>普锐斯项目把主查、设计、评价、制造放进同一间大部屋，CAD 终端进屋</li><li>内山田武说法：obeya 是作战室，不是会议室</li></ul></div>
+<div class="pane money"><h3>集合式并行工程 · 反直觉的笨办法</h3><div class="big">同时推进一组方案，不是单点迭代</div><ul><li>设计师同时考虑一组方案（set），逐步淘汰劣解，收窄到最终方案</li><li>看起来笨：延迟决策、模糊沟通、大量样件</li><li>实际更快更便宜——论文转述开发生产率约为对手 4 倍（B 级转述，需回原文核对）</li></ul></div>
+</div>
+<div class="quote"><small>划界句</small>TNGA 统一了看不见的部分，TPDS 决定了这些共性怎么被用起来。架构定天花板，方法定效率。</div>
+<div class="note"><b>硬出处（A 级 · 三篇原始论文）：</b>Ward, Liker, Cristiano, Sobek, <i>The Second Toyota Paradox: How Delaying Decisions Can Make Better Cars Faster</i>, Sloan Management Review 36(3), 1995 ｜ Sobek, Liker, Ward, <i>Another Look at Toyota's Integrated Product Development</i>, HBR 76, 1998 ｜ Sobek, Ward, Liker, <i>Toyota's Principles of Set-Based Concurrent Engineering</i>, SMR 40, 1999。</div>
+<div class="note warn"><b>口径提醒：</b>"开发生产率约为对手 4 倍"是论文概括转述，不是丰田官方口径；"衍生车开发周期 ≤12 个月"来自内山田武访谈转述（B 级）。两者都不作硬数字。</div>
+</section>
+
 <section class="sec" id="rel">
-<div class="sec-h"><span class="no">08</span><h2>三页关系 · IPD、NPDS、TNGA 不在同一层</h2><span class="hint">不能比高低</span></div>
+<div class="sec-h"><span class="no">09</span><h2>三页关系 · IPD、NPDS、TNGA 不在同一层</h2><span class="hint">不能比高低</span></div>
 <p class="lead">上一页讲 IPD（投资治理），本页讲 TNGA（技术底座），下一页讲 NPDS（流程执行）。三者回答三个不同问题。</p>
 <div class="scroll-x"><table class="rt wide">
 <thead><tr><th style="width:110px">体系</th><th style="width:210px">回答什么问题</th><th style="width:130px">层级</th><th style="width:250px">核心机制</th><th>失败模式</th></tr></thead>
@@ -234,9 +252,9 @@ TNGA_BODY = '''
 </section>
 
 <section class="sec" id="ref">
-<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<div class="sec-h"><span class="no">10</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
 <div class="srclist">
-<div class="src"><b>A 级 · 官方 / 一手</b><br>丰田全球官网 TNGA 专题（structural innovation、40+ 车型）｜Toyota Frankfurt Press Kit 2015（五种驾驶舱布局、新普锐斯车身刚性 +60%、地板式装配线）｜Toyota USA Pressroom 2015-04-15（TNGA 名义首次公开）｜丰田中国媒体中心 2017-06-03（中文名"丰巢概念"）｜丰田英国媒体中心与 Toyota UK Magazine 加藤光久访谈（2008 起点、100 平台、800 动力总成）</div>
+<div class="src"><b>A 级 · 官方 / 一手</b><br>丰田全球官网 TNGA 专题（structural innovation、40+ 车型）｜Toyota Frankfurt Press Kit 2015（五种驾驶舱布局、新普锐斯车身刚性 +60%、地板式装配线）｜Toyota USA Pressroom 2015-04-15（TNGA 名义首次公开）｜丰田中国媒体中心 2017-06-03（中文名"丰巢概念"）｜丰田英国媒体中心与 Toyota UK Magazine 加藤光久访谈（2008 起点、100 平台、800 动力总成）｜丰田 TPDS 三篇原始论文（1995 SMR / 1998 HBR / 1999 SMR，见第 08 节）</div>
 <div class="src"><b>B 级 · 主流媒体现场报道</b><br>国际在线 2017《三个场景还原 TNGA 这场全产业链变革》（CE 一分为二、小野雅重原话）｜中国产业经济信息网（通用率 20–30%→70–80%、开发时间 −20%）｜界面新闻（内部公司制与 CE 协作）｜中国青年报 2017-04-25｜每日经济新闻（丰田章男纯电平台表态与路透社转述）</div>
 <div class="src"><b>C 级 · 仅作线索</b><br>"成本降低 20% / 投入降低 40%"等二手数字未找到丰田官方对应表述，未采信；e-TNGA 与本地平台替换的报道仅作边界节背景。</div>
 </div>
@@ -245,6 +263,9 @@ TNGA_BODY = '''
 <b>接站内：</b>
 <a href="/management/ipd/">IPD · 管投资流向</a> ｜
 <a href="/management/npds/">NPDS · 管开发路径</a> ｜
+<a href="/management/apqp/">APQP · 管投产放行</a> ｜
+<a href="/management/npi/">NPI · 管消费电子硬件验证</a> ｜
+<a href="/management/gtds/">GTDS · 管技术成熟度门禁</a> ｜
 <a href="/four-modernization-score/">汽车四化 · 通用率与规模效应</a> ｜
 <a href="/auto-architecture-overview/">汽车架构总览 · 平台与硬点</a> ｜
 <a href="/scm/orchestrate/map/">横切地图 · 主线与辅线</a>
@@ -265,7 +286,7 @@ NPDS_BODY = '''
 <section class="hero">
 <div class="kick">管理方法 · 流程驱动专题</div>
 <h1>"NPDS 不是中国式 IPD"：<em>它是从沃尔沃搬回来的 VPDS，再由 IPD 补上市场那一课</em></h1>
-<p class="sub">这一页讲清 NPDS 从并购沃尔沃、CEVT 到 2018 年正式导入的来源链，四阶段主线与里程碑门的流程骨架，李传海与杨学良的一手口述，以及"重技术、轻市场"的短板如何引出 2025—2026 年的 IPD 补强。数字全部标口径。</p>
+<p class="sub">这一页讲清 NPDS 从并购沃尔沃、CEVT 到 2018 年正式导入的来源链，四阶段主线与里程碑门的流程骨架，李传海与杨学良的一手口述，以及"重技术、轻市场"的短板如何引出 2025—2026 年的 IPD 补强。数字全部标口径，并加一段 GVDP 对照讲清阶段门到底砍了什么。</p>
 <div class="tags"><span>MANAGEMENT · 管理方法</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
 </section>
 
@@ -352,8 +373,28 @@ NPDS_BODY = '''
 <div class="note"><b>来源级别：</b>上述短板与 IPD 补强说法目前为 C 级行业报道（腾讯云/禅道转载、电子工程专辑），页面已标"据报道"，不作吉利官方口径。</div>
 </section>
 
+<section class="sec" id="gvdp">
+<div class="sec-h"><span class="no">08</span><h2>对照 · GVDP：同样是阶段门，中国车企砍了什么</h2><span class="hint">阶段门不是中国车企发明的</span></div>
+<p class="lead">通用 GVDP 是阶段门方法的源头样本：5 阶段 / 15 里程碑，全新车典型 39 个月。NPDS 走的是同一套"关口 + 交付物"逻辑，只是把节奏压缩到了中国市场的速度。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:120px">对照项</th><th style="width:320px">GM GVDP</th><th>吉利 NPDS</th></tr></thead>
+<tbody>
+<tr><td class="k">阶段 / 关口</td><td>5 阶段 / 15 里程碑：A4-A1 → G10-G8 → G8-G7 → G7-G5 → G5-G1，延伸 G0 上市、GC 关闭</td><td>四阶段主线 + 里程碑门 + 交付物标准</td></tr>
+<tr><td class="k">架构前置</td><td>A4-A1 架构开发先导约 18 个月，与整车项目并行</td><td>CEVT 先建 CMA 架构，NPDS 才导入（2018）</td></tr>
+<tr><td class="k">典型周期</td><td>全新车约 39 个月（公开解读，非官方承诺）</td><td>"24 / 36 / 40 个月"说法互相打架，页面不采信</td></tr>
+<tr><td class="k">关口依据</td><td>核对交付物是否齐全、风险是否可控，不靠口头汇报</td><td>同构——门上评审项目状态与交付物</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="pane tech"><h3>保留了什么</h3><div class="big">关口 + 交付物标准</div><ul><li>阶段门本身没被砍——它仍是资源投放决策点</li><li>架构先行、与整车项目并行的逻辑保留</li><li>门上核对交付物，不靠口头汇报</li></ul></div>
+<div class="pane money"><h3>砍掉了什么</h3><div class="big">长周期重验证的时间预算</div><ul><li>39 个月的验证余量，被压到中国市场的迭代节奏</li><li>每阶段信息收集的耗时被压缩——也带来瀑布式门控的老问题</li><li>砍掉的是时间，不是关口；这正是 NPDS 与敏捷张力的来源</li></ul></div>
+</div>
+<div class="quote"><small>划界句</small>阶段门不是中国车企发明的。NPDS 是把 GVDP 那套"关口 + 交付物"压缩进中国节奏，砍掉的是时间预算，不是关口。</div>
+<div class="note"><b>与 TNGA 页的呼应：</b>GVDP 的 A4-A1 架构先导约 18 个月、与整车项目并行，和 TNGA"技术底座先行"是同一个逻辑——先定看不见的部分，再让车型项目往里填。</div>
+<div class="note warn"><b>口径提醒：</b>GVDP 五阶段 / 15 里程碑 / 39 个月来自禅道图书馆、百度百科、车研网等公开解读（B 级），非通用官方承诺；GVDP 7.0 在软件定义时代的节点变化待核实。</div>
+</section>
+
 <section class="sec" id="rel">
-<div class="sec-h"><span class="no">08</span><h2>三页关系 · IPD 补的是 NPDS 缺的那一半</h2><span class="hint">三层分工，不是三套 KPI</span></div>
+<div class="sec-h"><span class="no">09</span><h2>三页关系 · IPD 补的是 NPDS 缺的那一半</h2><span class="hint">三层分工，不是三套 KPI</span></div>
 <div class="scroll-x"><table class="rt wide">
 <thead><tr><th style="width:110px">体系</th><th style="width:210px">回答什么问题</th><th style="width:130px">层级</th><th style="width:260px">核心机制</th><th>失败模式</th></tr></thead>
 <tbody>
@@ -374,10 +415,10 @@ NPDS_BODY = '''
 </section>
 
 <section class="sec" id="ref">
-<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<div class="sec-h"><span class="no">10</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
 <div class="srclist">
 <div class="src"><b>A 级 · 官方 / 一手</b><br>程里对话李传海（腾讯新闻 2023-08-28，NPDS 源自 VPDS 与机制描述）｜36氪 AUTO 对魏刚访谈（CEVT 三任务）｜吉利《2018 年吉利控股集团社会责任报告》（李书福点名 NPDS、11 里程碑 / 16 职能框架）｜吉利 2025 年报与中国青年报、新浪财经业绩会实录（销量、营收、三项费用率、研发投入）｜新浪财经吉利全球化专访（杨学良"最大收获是 NPDS"）</div>
-<div class="src"><b>B 级 · 主流媒体报道</b><br>电子工程专辑《NPDS 与敏捷开发能共存吗？》（瀑布式 GATE 批评）｜凤凰网汽车 2019 中国老汽车人座谈会（吉利研究院 NPDS 经理李烨宇发言）｜易车《构建爆款体系》（CEVT、CMA 与博瑞项目）</div>
+<div class="src"><b>B 级 · 主流媒体报道</b><br>电子工程专辑《NPDS 与敏捷开发能共存吗？》（瀑布式 GATE 批评）｜凤凰网汽车 2019 中国老汽车人座谈会（吉利研究院 NPDS 经理李烨宇发言）｜易车《构建爆款体系》（CEVT、CMA 与博瑞项目）｜GVDP 五阶段 / 15 里程碑 / 39 个月（禅道图书馆、百度百科、车研网公开解读，见第 08 节）</div>
 <div class="src"><b>C 级 · 仅作线索</b><br>腾讯云/禅道转载的 IPD 补强与 NPMS 说法、微信公众号流传的 12/19/51/2000 数字、开发周期 24/36/40 个月的说法——均未进硬口径。</div>
 </div>
 <div class="note warn"><b>待核实：</b>NPDS 准确里程碑数（11 还是 12）｜"周期 36→24 个月"是否有吉利官方出处｜NPDS + NPMS 全面推广的官方通稿｜CEVT 成立月份（2013-02 / 03 两说）。</div>
@@ -385,6 +426,9 @@ NPDS_BODY = '''
 <b>接站内：</b>
 <a href="/management/ipd/">IPD · 管投资流向</a> ｜
 <a href="/management/tnga/">TNGA · 管技术底座</a> ｜
+<a href="/management/apqp/">APQP · 管投产放行</a> ｜
+<a href="/management/npi/">NPI · 管消费电子硬件验证</a> ｜
+<a href="/management/gtds/">GTDS · 管技术成熟度门禁</a> ｜
 <a href="/four-modernization-score/">汽车四化 · 通用率与费用率口径</a> ｜
 <a href="/auto-architecture-overview/">汽车架构总览 · CMA 与平台化</a> ｜
 <a href="/scm/orchestrate/map/">横切地图 · 主线与辅线</a>

@@ -134,13 +134,13 @@ table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
 
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
-<a href="#place">定位</a><a href="#time">时间线</a><a href="#three">三领域</a><a href="#arch">谱系</a><a href="#ce">CE 一分为二</a><a href="#data">量化账</a><a href="#edge">边界</a><a href="#rel">三页关系</a><a href="#ref">来源</a>
+<a href="#place">定位</a><a href="#time">时间线</a><a href="#three">三领域</a><a href="#arch">谱系</a><a href="#ce">CE 一分为二</a><a href="#data">量化账</a><a href="#edge">边界</a><a href="#tpds">TPDS 方法</a><a href="#rel">三页关系</a><a href="#ref">来源</a>
 </nav></div></header>
 <main>
 <section class="hero">
 <div class="kick">管理方法 · 架构驱动专题</div>
 <h1>"TNGA 不是一个平台"：<em>它把 CE 制度一分为二，让看得见的归主工程师、看不见的归架构</em></h1>
-<p class="sub">这一页讲清 TNGA 从 2008 年危机反思到 2015 年正式发布的真实时间线、商品/生产/采购三领域改革、六个平台分组与 CE 一分为二的机制，以及最容易被误传的量化口径。最后写它的边界——燃油时代的架构红利，如何变成纯电时代的枷锁。</p>
+<p class="sub">这一页讲清 TNGA 从 2008 年危机反思到 2015 年正式发布的真实时间线、商品/生产/采购三领域改革、六个平台分组与 CE 一分为二的机制，以及最容易被误传的量化口径。最后写它的边界——燃油时代的架构红利，如何变成纯电时代的枷锁，并补上底层的 TPDS 开发方法。</p>
 <div class="tags"><span>MANAGEMENT · 管理方法</span><span>数据口径截至 2026-12-09</span><span>单文件离线可运行</span></div>
 </section>
 
@@ -281,8 +281,26 @@ table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
 <div class="note"><b>与 IPD 页对照：</b>IPD 的失败模式是"评审走过场、从不砍项目"；TNGA 的失败模式是"架构太成功，路径依赖锁死转身"。前者是治理失效，后者是成功本身的代价。</div>
 </section>
 
+<section class="sec" id="tpds">
+<div class="sec-h"><span class="no">08</span><h2>方法 · TNGA 是架构，TPDS 是怎么把车造出来</h2><span class="hint">架构定天花板，方法定效率</span></div>
+<p class="lead">TNGA 回答"用什么底座造"，TPDS（丰田产品开发体系）回答"怎么组织人去造"。只学架构不学方法，共享出来的共性也没人用得好。</p>
+<div class="scroll-x"><table class="rt wide">
+<thead><tr><th style="width:110px">体系</th><th style="width:190px">回答什么问题</th><th style="width:280px">核心机制</th><th>失败模式</th></tr></thead>
+<tbody>
+<tr><td class="k">TNGA</td><td>用什么底座造</td><td>看得见的归主 CE，看不见的归架构；底盘与动力总成合并研发</td><td>架构锁定，燃油红利变纯电枷锁</td></tr>
+<tr><td class="k">TPDS</td><td>怎么组织开发</td><td>主查制度 + obeya 大部屋 + 集合式并行工程</td><td>决策慢、样件多，吃不了"先干再说"的急活</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="pane tech"><h3>主查 + obeya · 把决策搬进同一个房间</h3><div class="big">至少每两天全队碰一次</div><ul><li>主查（chief engineer）对整车负责，横向调动职能资源</li><li>普锐斯项目把主查、设计、评价、制造放进同一间大部屋，CAD 终端进屋</li><li>内山田武说法：obeya 是作战室，不是会议室</li></ul></div>
+<div class="pane money"><h3>集合式并行工程 · 反直觉的笨办法</h3><div class="big">同时推进一组方案，不是单点迭代</div><ul><li>设计师同时考虑一组方案（set），逐步淘汰劣解，收窄到最终方案</li><li>看起来笨：延迟决策、模糊沟通、大量样件</li><li>实际更快更便宜——论文转述开发生产率约为对手 4 倍（B 级转述，需回原文核对）</li></ul></div>
+</div>
+<div class="quote"><small>划界句</small>TNGA 统一了看不见的部分，TPDS 决定了这些共性怎么被用起来。架构定天花板，方法定效率。</div>
+<div class="note"><b>硬出处（A 级 · 三篇原始论文）：</b>Ward, Liker, Cristiano, Sobek, <i>The Second Toyota Paradox: How Delaying Decisions Can Make Better Cars Faster</i>, Sloan Management Review 36(3), 1995 ｜ Sobek, Liker, Ward, <i>Another Look at Toyota's Integrated Product Development</i>, HBR 76, 1998 ｜ Sobek, Ward, Liker, <i>Toyota's Principles of Set-Based Concurrent Engineering</i>, SMR 40, 1999。</div>
+<div class="note warn"><b>口径提醒：</b>"开发生产率约为对手 4 倍"是论文概括转述，不是丰田官方口径；"衍生车开发周期 ≤12 个月"来自内山田武访谈转述（B 级）。两者都不作硬数字。</div>
+</section>
+
 <section class="sec" id="rel">
-<div class="sec-h"><span class="no">08</span><h2>三页关系 · IPD、NPDS、TNGA 不在同一层</h2><span class="hint">不能比高低</span></div>
+<div class="sec-h"><span class="no">09</span><h2>三页关系 · IPD、NPDS、TNGA 不在同一层</h2><span class="hint">不能比高低</span></div>
 <p class="lead">上一页讲 IPD（投资治理），本页讲 TNGA（技术底座），下一页讲 NPDS（流程执行）。三者回答三个不同问题。</p>
 <div class="scroll-x"><table class="rt wide">
 <thead><tr><th style="width:110px">体系</th><th style="width:210px">回答什么问题</th><th style="width:130px">层级</th><th style="width:250px">核心机制</th><th>失败模式</th></tr></thead>
@@ -300,9 +318,9 @@ table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
 </section>
 
 <section class="sec" id="ref">
-<div class="sec-h"><span class="no">09</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
+<div class="sec-h"><span class="no">10</span><h2>来源与边界</h2><span class="hint">按可靠度分级</span></div>
 <div class="srclist">
-<div class="src"><b>A 级 · 官方 / 一手</b><br>丰田全球官网 TNGA 专题（structural innovation、40+ 车型）｜Toyota Frankfurt Press Kit 2015（五种驾驶舱布局、新普锐斯车身刚性 +60%、地板式装配线）｜Toyota USA Pressroom 2015-04-15（TNGA 名义首次公开）｜丰田中国媒体中心 2017-06-03（中文名"丰巢概念"）｜丰田英国媒体中心与 Toyota UK Magazine 加藤光久访谈（2008 起点、100 平台、800 动力总成）</div>
+<div class="src"><b>A 级 · 官方 / 一手</b><br>丰田全球官网 TNGA 专题（structural innovation、40+ 车型）｜Toyota Frankfurt Press Kit 2015（五种驾驶舱布局、新普锐斯车身刚性 +60%、地板式装配线）｜Toyota USA Pressroom 2015-04-15（TNGA 名义首次公开）｜丰田中国媒体中心 2017-06-03（中文名"丰巢概念"）｜丰田英国媒体中心与 Toyota UK Magazine 加藤光久访谈（2008 起点、100 平台、800 动力总成）｜丰田 TPDS 三篇原始论文（1995 SMR / 1998 HBR / 1999 SMR，见第 08 节）</div>
 <div class="src"><b>B 级 · 主流媒体现场报道</b><br>国际在线 2017《三个场景还原 TNGA 这场全产业链变革》（CE 一分为二、小野雅重原话）｜中国产业经济信息网（通用率 20–30%→70–80%、开发时间 −20%）｜界面新闻（内部公司制与 CE 协作）｜中国青年报 2017-04-25｜每日经济新闻（丰田章男纯电平台表态与路透社转述）</div>
 <div class="src"><b>C 级 · 仅作线索</b><br>"成本降低 20% / 投入降低 40%"等二手数字未找到丰田官方对应表述，未采信；e-TNGA 与本地平台替换的报道仅作边界节背景。</div>
 </div>
