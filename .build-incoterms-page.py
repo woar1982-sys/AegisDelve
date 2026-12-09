@@ -29,8 +29,9 @@ def make_head(title, canon):
 
 NAV = ('<a href="#position">定位</a><a href="#all">11 术语</a><a href="#risk">风险定位</a>'
        '<a href="#title">物权</a><a href="#fca">FCA</a><a href="#myth">误区</a>'
-       '<a href="#dgroup">D 组</a><a href="#customs">报关</a><a href="#usage">写法</a>'
-       '<a href="#source">口径</a>')
+       '<a href="#dgroup">D 组</a><a href="#insurance">保险</a><a href="#lc">信用证</a>'
+       '<a href="#docs">单据货权</a><a href="#clearance">清关两端</a><a href="#cost">费用账</a>'
+       '<a href="#customs">报关</a><a href="#usage">写法</a><a href="#source">口径</a>')
 
 MAIN_SVG = '''
 <div class="scroll-x" style="margin-top:18px">
@@ -92,7 +93,7 @@ BODY = '''
     <div class="kick">供应链 · Fulfill 履约 · 国际贸易条款</div>
     <h1>贸易术语：风险转移<em>不等于</em>物权转移</h1>
     <p class="sub">Incoterms® 2020 的十一个术语，讲的是同一件事的三本账：风险什么时候过界、费用和责任谁扛、货运到哪儿算交货。它明确<b>不管</b>第四件事——货到底是谁的。</p>
-    <p class="sub">这一页按"权威口径 → 风险节点 → 物权边界 → 常见误区"的顺序写。所有带年份、带地名、带条号的口径都标了级别，不把行业解读当官方文件。</p>
+    <p class="sub">这一页按"权威口径 → 风险节点 → 物权边界 → 保险/信用证/单据 → 清关与费用 → 常见误区"的顺序写。所有带年份、带地名、带条号的口径都标了级别，不把行业解读当官方文件。</p>
   </div>
 
   <!-- 01 -->
@@ -207,9 +208,111 @@ BODY = '''
     <div class="quote"><small>划界句</small>D 组不是"送到家门口"四个字，是"谁把最后一公里和海关那道门扛下来"。</div>
   </section>
 
-  <!-- 08 -->
+  <!-- 08 保险 -->
+  <section class="sec" id="insurance">
+    <div class="sec-h"><span class="no">08</span><h2>保险 · 谁买、保什么、保多少</h2><span class="hint">十一个术语里，只有两个带投保义务</span></div>
+    <p class="lead">先破一个最常见的想当然：不是所有术语都要求买保险。十一个术语里，只有 <b>CIF 和 CIP</b> 强制卖方投保，其余九个版本都不带投保义务——想要保障，自己买。</p>
+    <div class="scroll-x"><table class="rt wide">
+      <thead><tr><th style="width:120px">术语</th><th style="width:130px">卖方有投保义务？</th><th style="width:180px">最低险别</th><th>谁索赔</th></tr></thead>
+      <tbody>
+      <tr><td class="k">CIF</td><td>有</td><td>协会货物条款 ICC(C) 或同等（2020 版未提高）</td><td>风险装船时已转买方，买方拿保单索赔</td></tr>
+      <tr><td class="k">CIP</td><td>有</td><td><b>ICC(A) 一切险</b>（2020 版从最低险大幅提高）</td><td>风险货交承运人时已转，买方索赔</td></tr>
+      <tr><td class="k">其余九个</td><td>无</td><td>无强制险别</td><td>谁投保谁索赔；FOB/CFR/FCA/CPT 下买方需自行安排</td></tr>
+      </tbody></table></div>
+    <div class="two" style="margin-top:12px">
+      <div class="icard"><div class="tag">110% 规则</div><h3>保额不低于合同价的 110%</h3><p>多出的 10% 覆盖买方预期利润、开证与融资成本。Incoterms 2020 与 UCP 600 第 28 条口径一致：信用证没写明投保金额时，至少按 CIF/CIP 价的 110% 投保。</p></div>
+      <div class="icard"><div class="tag">保费怎么算</div><h3>保费 = 保额 × 费率</h3><p>例：CIF 货值 5 万美元，ICC(A) 示例费率 0.15% → 保额 55,000，保费 <b>82.5 美元</b>。只有 CFR 价时先反推：CIF = CFR ÷ (1 − 1.1 × 费率)。</p></div>
+    </div>
+    <div class="quote"><small>划界句</small>CIF 是卖方买保险、买方拿保单索赔——付钱的和索赔的不是同一个人。条款只保证"买了最低险"，不保证"赔得够"。</div>
+    <div class="note warn"><b>别把"一切险"当万能：</b>ICC(A) 不保战争与罢工（需另附战争险、罢工险），也不保包装不良、正常损耗、货物固有缺陷、延迟交货和市场跌价。真实案例：按 CIF 只投了 ICC(C) 的玻璃制品出现破碎，破碎属 A 险范围，C 险不赔，买方只能自己吞。</div>
+    <div class="note"><b>FOB 卖方也别裸奔：</b>海运段风险在装船后转买方，但装船前从工厂到码头的拖车、仓库阶段风险还在卖方，买方保单通常赔不到。这段要单独投内陆运输险或装船前风险。</div>
+  </section>
+
+  <!-- 09 信用证 -->
+  <section class="sec" id="lc">
+    <div class="sec-h"><span class="no">09</span><h2>信用证 · 贸易术语和 UCP 600 各管一段</h2><span class="hint">一套是买卖双方的义务，一套是银行审单的规则</span></div>
+    <p class="lead">很多争议来自把两套规则混着用：<b>Incoterms 定谁投保、谁租船、谁报关</b>；<b>UCP 600 定单据长什么样银行才肯收</b>。银行审的是单，不是货。</p>
+    <div class="g2">
+      <div class="icard"><div class="tag">UCP 600 · 第 28 条</div><h3>保险单据怎么才合格</h3><p>须由保险公司、承保人或其具名代理出具并签署（保险经纪的暂保单不收）；日期不得晚于发运日；币种与信用证一致；保额未规定时至少 CIF/CIP 的 110%；风险区间要覆盖从接管地/发运地到卸货地/最终目的地。</p></div>
+      <div class="icard"><div class="tag">UCP 600 · 第 20 / 27 条</div><h3>提单要"清洁 + 已装船"</h3><p>海运提单须有承运人签署、装船批注与日期、装卸港、全套正本；"清洁"指单据上没有明确宣称货物或包装有缺陷的批注——"清洁"二字不必真写出来。</p></div>
+    </div>
+    <div class="scroll-x"><table class="rt wide" style="margin-top:12px">
+      <thead><tr><th style="width:150px">常见单据</th><th style="width:110px">UCP 600</th><th>和贸易术语的关系</th></tr></thead>
+      <tbody>
+      <tr><td class="k">商业发票</td><td>第 18 条</td><td>货描须与信用证一致；金额不超信用证</td></tr>
+      <tr><td class="k">运输单据</td><td>第 20 条等</td><td>CIF/CFR 要已装船提单；FCA 可用 2020 新增的已装船批注机制</td></tr>
+      <tr><td class="k">保险单据</td><td>第 28 条</td><td>只有 CIF/CIP 下卖方有义务提供——术语直接决定单据清单</td></tr>
+      <tr><td class="k">原产地证 / 装箱单 / 检验证</td><td>按信用证规定</td><td>影响关税待遇与清关，不属于 Incoterms</td></tr>
+      </tbody></table></div>
+    <div class="tip"><b>FCA 与信用证的衔接：</b>信用证业务常要"已装船提单"，而 FCA 在堆场就交货，卖方拿不到。Incoterms 2020 允许双方约定由买方指示承运人在装船后给卖方签发带"已装船"批注的提单——解决单据问题，风险点仍在货交承运人时。</div>
+    <div class="quote"><small>划界句</small>信用证看的是单据对不对，不是货好不好。Incoterms 定谁去办保险，UCP 600 定保单长什么样银行才收得下。</div>
+    <div class="note warn"><b>不符点：</b>银行有 5 个银行工作日审单；发现不符点须一次性列全并声明拒付/持有/退单（第 16 条）。不符点不取消买卖，但买方有权不接受——改单的成本和延误通常落在卖方。</div>
+  </section>
+
+  <!-- 10 单据与货权 -->
+  <section class="sec" id="docs">
+    <div class="sec-h"><span class="no">10</span><h2>单据与货权 · 提单到底控的是什么</h2><span class="hint">接第 04 节：物权那道题的另一半</span></div>
+    <p class="lead">第 04 节讲清了"所有权归买卖合同和准据法管"。那为什么外贸里又说"提单是物权凭证"？因为提单控制的是<b>提货权</b>——谁能到码头把货提走，和货法律上归谁，是两件事。</p>
+    <div class="scroll-x"><table class="rt wide">
+      <thead><tr><th style="width:150px">单据</th><th style="width:150px">是物权凭证？</th><th style="width:130px">能否转让</th><th>凭什么提货</th></tr></thead>
+      <tbody>
+      <tr><td class="k">海运提单 B/L</td><td><b>是</b>（可转让的指示提单）</td><td>可背书转让</td><td>凭正本提单，一套三份，提一份其余失效</td></tr>
+      <tr><td class="k">海运单 Sea Waybill</td><td>不是</td><td>不可转让</td><td>收货人凭身份证明</td></tr>
+      <tr><td class="k">空运单 AWB</td><td>不是</td><td>不可转让</td><td>收货人凭身份证明</td></tr>
+      <tr><td class="k">铁路 / 公路运单</td><td>不是</td><td>不可转让</td><td>凭到货通知与身份证明</td></tr>
+      </tbody></table></div>
+    <div class="quote"><small>划界句</small>提单不是所有权证，是提货控制权。它决定谁能把货提走，不决定货法律上归谁——前者看单据，后者看合同。</div>
+    <div class="note"><b>这解释了一个老问题：</b>为什么卖方迟迟不放正本提单能卡住买方？因为买方即使已经付了款、合同上货已归他，拿不到正本提单也提不了货。控制权与所有权可以分离，这正是贸易融资能做货押的原因。</div>
+    <div class="note warn"><b>口径提醒：</b>2025 年联合国通过了《可转让货物单证公约》，试图把提单式的可转让功能推广到所有运输方式；该公约的生效与适用状态以联合国官方文本为准，本页仅作线索，不作现行规则写。</div>
+  </section>
+
+  <!-- 11 清关两端 -->
+  <section class="sec" id="clearance">
+    <div class="sec-h"><span class="no">11</span><h2>清关 · 发运地和目的地，谁负责</h2><span class="hint">十一个术语其实只有三种分配</span></div>
+    <p class="lead">清关这件事拆成两端看，规律很干净：<b>出口清关</b>只有 EXW 归买方，其余十个归卖方；<b>进口清关</b>只有 DDP 归卖方，其余十个归买方。两句就能记住。</p>
+    <div class="scroll-x"><table class="rt wide">
+      <thead><tr><th style="width:160px">术语</th><th style="width:180px">出口清关（发运地）</th><th style="width:180px">进口清关（目的地）</th><th>关税税费</th></tr></thead>
+      <tbody>
+      <tr><td class="k">EXW</td><td>买方</td><td>买方</td><td>买方</td></tr>
+      <tr><td class="k">FCA / FAS / FOB / CFR / CIF / CPT / CIP</td><td>卖方</td><td>买方</td><td>买方</td></tr>
+      <tr><td class="k">DAP / DPU</td><td>卖方</td><td>买方</td><td>买方</td></tr>
+      <tr><td class="k">DDP</td><td>卖方</td><td><b>卖方</b></td><td><b>卖方</b></td></tr>
+      </tbody></table></div>
+    <div class="two" style="margin-top:12px">
+      <div class="icard"><div class="tag">DDP 的硬约束</div><h3>合同不能指定海关认谁</h3><p>ICC 2025 年《Using Incoterms® 2020 to Manage Tariff Risk》讲得很直白：Incoterms 不改变税率、不改海关程序，只在买卖双方之间分配"谁承担关税成本"。谁有资格作为进口人、谁能抵扣进口 VAT，由目的国法律说了算。</p></div>
+      <div class="icard"><div class="tag">过境</div><h3>第三国过境也算进去</h3><p>需要时从他国过境的手续与费用，按各术语 A6/B6 分摊；D 组卖方扛到目的地，过境段通常也在卖方账上。做中欧班列或多段联运时尤其要写清。</p></div>
+    </div>
+    <div class="quote"><small>划界句</small>Incoterms 决定谁付关税，不决定海关认谁当进口人。合同的分配管不到海关的门槛。</div>
+    <div class="note warn"><b>DDP 报价前先问三句：</b>谁能作为进口方申报？VAT 文件开给谁？卖方在目的国有没有税务注册？答不上来就别报 DDP——货卡在港口产生的滞期费和处置损失，按规则全在卖方。</div>
+  </section>
+
+  <!-- 12 费用账 -->
+  <section class="sec" id="cost">
+    <div class="sec-h"><span class="no">12</span><h2>费用账 · 一票货的成本怎么拆</h2><span class="hint">风险点和费用点，经常不在同一处</span></div>
+    <p class="lead">C 组是费用与风险分离的典型：CIF 卖方付到目的港的运费和保险，风险却在装运港装船时就转了。报价时把每一行费用放到术语里对一遍，才不会漏算或重复算。</p>
+    <div class="scroll-x"><table class="rt wide">
+      <thead><tr><th style="width:160px">费用项</th><th style="width:150px">FOB</th><th style="width:150px">CIF</th><th>DDP</th></tr></thead>
+      <tbody>
+      <tr><td class="k">出口报关 / 商检</td><td>卖方</td><td>卖方</td><td>卖方</td></tr>
+      <tr><td class="k">起运港 THC</td><td>卖方</td><td>卖方</td><td>卖方</td></tr>
+      <tr><td class="k">海运主运费</td><td>买方</td><td>卖方</td><td>卖方</td></tr>
+      <tr><td class="k">运输保险</td><td>买方自办</td><td>卖方（最低险）</td><td>无强制义务</td></tr>
+      <tr><td class="k">目的港 THC / 文件费</td><td>买方</td><td>买方</td><td>卖方</td></tr>
+      <tr><td class="k">进口清关 / 关税税费</td><td>买方</td><td>买方</td><td>卖方</td></tr>
+      <tr><td class="k">滞箱 / 滞港费</td><td>买方</td><td>买方</td><td>卖方控提柜时归卖方</td></tr>
+      </tbody></table></div>
+    <div class="quote"><small>划界句</small>报价单上每一行费用，都要问一句"这个术语下该谁付"。承运人按运输单据上的名字收费，不会替你读买卖合同。</div>
+    <div class="two" style="margin-top:12px">
+      <div class="icard"><div class="tag">两个算式</div><h3>保费与 CIF 反推</h3><p>保费 = CIF 货值 × 1.1 × 费率。只有 CFR 价时：<b>CIF = CFR ÷ (1 − 1.1 × 费率)</b>。费率按货物、包装、航线、免赔额由保险公司报，不是固定数。</p></div>
+      <div class="icard"><div class="tag">完税价格</div><h3>运费保费可能要计入</h3><p>进口完税价格通常以成交价为基础，运抵输入口岸的运费、装卸搬运费、保险费、买方负担的佣金手续费、包装费、权利金等可能需计入。具体加成项以进口地海关现行规定为准。</p></div>
+    </div>
+    <div class="note warn"><b>最常见的重复计算：</b>报价 B 把运费含进总价（1,100 美元）后，采购又在估算时另加 100 美元运费——同一笔运费算了两遍。拿报价做比较前，先确认它已经包含了哪些费用段。</div>
+    <div class="note"><b>口径声明：</b>本节的 THC、滞期费归属是行业通行做法，不是 Incoterms 逐项写明的条文；合同可另行约定且约定优先。具体费率、税则与完税价格规则以承运人和进口地海关为准。</div>
+  </section>
+
+  <!-- 13 -->
   <section class="sec" id="customs">
-    <div class="sec-h"><span class="no">08</span><h2>报关 · 成交方式不是贸易术语</h2><span class="hint">供应链实操里最容易混的一张表</span></div>
+    <div class="sec-h"><span class="no">13</span><h2>报关 · 成交方式不是贸易术语</h2><span class="hint">供应链实操里最容易混的一张表</span></div>
     <p class="lead">海关报关单的"成交方式"按《中华人民共和国海关进出口货物报关单填制规范》填代码，代码表是海关口径；Incoterms 是 ICC 的贸易惯例。两者有关联，但不是一套东西。</p>
     <div class="two">
       <div class="icard"><div class="tag">报关单</div><h3>成交方式代码表</h3><p>按报关单填制规范选填成交方式代码，并按规则填"运费""保费"栏。成交价格含运费/保费的才填对应栏。</p></div>
@@ -220,7 +323,7 @@ BODY = '''
 
   <!-- 09 -->
   <section class="sec" id="usage">
-    <div class="sec-h"><span class="no">09</span><h2>写法 · 三个字母后面还得有两样东西</h2><span class="hint">名字、年份、具体地点</span></div>
+    <div class="sec-h"><span class="no">14</span><h2>写法 · 三个字母后面还得有两样东西</h2><span class="hint">名字、年份、具体地点</span></div>
     <div class="panel">
       <p><b>正确写法：</b>FCA Shanghai Incoterms® 2020 ｜ CIF Los Angeles Incoterms® 2020 ｜ DAP No. 123, ABC Street, Importland Incoterms® 2020。</p>
       <p><b>三件事缺一不可：</b>① 术语三个字母；② 具体地名（越具体越好，写到码头、仓库、街道门牌）；③ 版本年份——不写年份，将来法官或仲裁员不知道适用哪一版。</p>
@@ -231,13 +334,13 @@ BODY = '''
 
   <!-- 10 -->
   <section class="sec" id="source">
-    <div class="sec-h"><span class="no">10</span><h2>来源与边界</h2><span class="hint">ICC 原文与国内解读分级</span></div>
+    <div class="sec-h"><span class="no">15</span><h2>来源与边界</h2><span class="hint">ICC 原文与国内解读分级</span></div>
     <div class="srclist">
-      <div class="src"><b>A 级 · 官方 / 原始规则</b><br>ICC Switzerland, <i>Introduction to Incoterms® 2020</i>（第 8/9/12/17/19 段：不涉及所有权、合同的 incorporation、C 组地名、A2/A3 风险定位）｜ICC <i>Incoterms® 2020</i> 规则正文｜中国国际经济贸易仲裁委员会（CIETAC）《国际贸易术语解释通则2020》十一术语对照表｜《中华人民共和国民法典》第 224、604 条｜《联合国国际货物销售合同公约》(CISG) 第 4 条</div>
-      <div class="src"><b>B 级 · 权威机构解读</b><br>道可特律师事务所《国际贸易的基石与暗礁——Incoterms 2020 风险转移节点与法律适用争议》（FCA 已装船提单、CIP 保险升级、D 组目的地争议）｜中国贸促会泰安/浙江/宁夏分会贸易术语详解（FCA 交货两情形、报关单成交方式）｜17TRACK、Conveyco、Cambridge China Bridge 的 Incoterms 2020 实务解读</div>
+      <div class="src"><b>A 级 · 官方 / 原始规则</b><br>ICC Switzerland, <i>Introduction to Incoterms® 2020</i>（第 8/9/12/17/19 段：不涉及所有权、合同的 incorporation、C 组地名、A2/A3 风险定位）｜ICC <i>Incoterms® 2020</i> 规则正文｜ICC <i>Using the Incoterms® 2020 Rules to Manage Tariff Risk in International Trade</i>（2025-04：规则不改税率与海关程序，只分配关税成本）｜ICC <i>Uniform Rules for a Documentary Credit (UCP 600)</i> 第 18/20/27/28 条｜Institute Cargo Clauses (A)/(C) 2009｜CIETAC《国际贸易术语解释通则2020》十一术语对照表与《ICC 跟单信用证统一惯例 UCP600》中文本｜《中华人民共和国民法典》第 224、604 条｜CISG 第 4 条</div>
+      <div class="src"><b>B 级 · 权威机构解读</b><br>中国海关《Incoterms2020 有关卖方保险义务的最新规定与案例解析》（CIF 最低险别、110% 投保案例）｜中国台湾地区关务署进口完税价格应加费用说明（运费、保费、佣金、包装费、权利金计入）｜道可特律师事务所（风险转移争议、DAP/DDP 选用）｜中国贸促会泰安/浙江/宁夏分会贸易术语详解｜17TRACK、Conveyco、Cambridge China Bridge、Traqo 的 Incoterms 2020 实务解读</div>
       <div class="src"><b>C 级 · 仅作线索，未入正文</b><br>"CIF 风险越过船舷转移"属 2000 版及更早的旧表述，本页统一用 2020 口径"装上船（on board）"——不写"船舷"。</div>
     </div>
-    <div class="note warn"><b>待核实：</b>海关成交方式代码表现行版本的具体代码对照｜CISG 中文作准文本中所有权条款的翻译措辞｜ICC 官方对"交付"与各国物权法交付概念关系的具体说明。</div>
+    <div class="note warn"><b>待核实：</b>海关成交方式代码表现行版本的具体代码对照｜CISG 中文作准文本中所有权条款的翻译措辞｜ICC 官方对"交付"与各国物权法交付概念关系的具体说明｜《联合国可转让货物单证公约》的生效与缔约状态｜各国进口 VAT 抵扣主体与 DDP 税务注册要求的国别差异。</div>
     <div class="panel" style="margin-top:16px">
       <b>接站内：</b>
       <a href="/scm/fulfill/transport/">运输与装载 · 货怎么走</a> ｜
