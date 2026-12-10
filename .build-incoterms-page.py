@@ -31,7 +31,8 @@ NAV = ('<a href="#position">定位</a><a href="#all">11 术语</a><a href="#risk
        '<a href="#title">物权</a><a href="#fca">FCA</a><a href="#myth">误区</a>'
        '<a href="#dgroup">D 组</a><a href="#insurance">保险</a><a href="#lc">信用证</a>'
        '<a href="#docs">单据货权</a><a href="#clearance">清关两端</a><a href="#cost">费用账</a>'
-       '<a href="#customs">报关</a><a href="#usage">写法</a><a href="#source">口径</a>')
+       '<a href="#customs">报关</a><a href="#usage">写法</a><a href="#source">口径</a>'
+       '<a href="/scm/fulfill/incoterms/history/">历史 ↗</a>')
 
 MAIN_SVG = '''
 <div class="scroll-x" style="margin-top:18px">
@@ -94,6 +95,7 @@ BODY = '''
     <h1>贸易术语：风险转移<em>不等于</em>物权转移</h1>
     <p class="sub">Incoterms® 2020 的十一个术语，讲的是同一件事的三本账：风险什么时候过界、费用和责任谁扛、货运到哪儿算交货。它明确<b>不管</b>第四件事——货到底是谁的。</p>
     <p class="sub">这一页按"权威口径 → 风险节点 → 物权边界 → 保险/信用证/单据 → 清关与费用 → 常见误区"的顺序写。所有带年份、带地名、带条号的口径都标了级别，不把行业解读当官方文件。</p>
+    <div class="tip"><b>想知道这些规则是怎么来的？</b><a href="/scm/fulfill/incoterms/history/">贸易条款史 · 一张纸、一船货，一百年的信任工程 →</a> 从 1390 年提单、1927 年香草荚案讲到 1956 年集装箱和 2020 年 FCA 补丁，每个节点背后都有一件真实的事。</div>
   </div>
 
   <!-- 01 -->
@@ -348,6 +350,7 @@ BODY = '''
       <a href="/scm/fulfill/packaging/">包装与单元化 · 货怎么装</a> ｜
       <a href="/scm/fulfill/dimension-chain/">尺寸链 · 箱型到整车</a> ｜
       <a href="/scm/fulfill/customs-history/">海关制度史 · 一道门三次扩容</a> ｜
+      <a href="/scm/fulfill/incoterms/history/">本页历史 · 条款是怎么长出来的</a> ｜
       <a href="/scm/">SCOR 主线树 · Fulfill 履约</a>
     </div>
   </section>
