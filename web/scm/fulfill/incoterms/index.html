@@ -139,7 +139,15 @@ table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
 .note.warn{background:#faece7;border-left-color:var(--coral);color:#7d3a22}
 .note.warn b{color:var(--coral)}
 .srclist{font-size:12px;color:var(--muted);line-height:1.9}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
+.trinav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.trinav a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);transition:.18s}
+.trinav a:hover{border-color:var(--teal);background:var(--tealbg)}
+.trinav a.on{border-color:var(--amber);background:#faeeda;cursor:default}
+.trinav .t{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.trinav a.on .t{color:var(--amber)}
+.trinav .n{display:block;font-size:14px;color:var(--ink);font-weight:500}
+.trinav .d{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.trinav{grid-template-columns:1fr}}
 </style></head>
 
 <header>
@@ -153,6 +161,11 @@ table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
     <h1>贸易术语：风险转移<em>不等于</em>物权转移</h1>
     <p class="sub">Incoterms® 2020 的十一个术语，讲的是同一件事的三本账：风险什么时候过界、费用和责任谁扛、货运到哪儿算交货。它明确<b>不管</b>第四件事——货到底是谁的。</p>
     <p class="sub">这一页按"权威口径 → 风险节点 → 物权边界 → 保险/信用证/单据 → 清关与费用 → 常见误区"的顺序写。所有带年份、带地名、带条号的口径都标了级别，不把行业解读当官方文件。</p>
+    <div class="trinav">
+      <a class="on" href="/scm/fulfill/incoterms/"><span class="t">01 · 规则层</span><span class="n">贸易术语主页面</span><span class="d">风险 / 费用 / 物权三本账 · 当前页</span></a>
+      <a href="/scm/fulfill/incoterms/history/"><span class="t">02 · 来路层</span><span class="n">贸易条款史</span><span class="d">一张纸、一船货，一百年的信任工程</span></a>
+      <a href="/scm/fulfill/customs-history/"><span class="t">03 · 国门层</span><span class="n">海关制度史</span><span class="d">一道门三次扩容：收税 → 管货 → 守门</span></a>
+    </div>
     <div class="tip"><b>想知道这些规则是怎么来的？</b><a href="/scm/fulfill/incoterms/history/">贸易条款史 · 一张纸、一船货，一百年的信任工程 →</a> 从 1390 年提单、1927 年香草荚案讲到 1956 年集装箱和 2020 年 FCA 补丁，每个节点背后都有一件真实的事。</div>
   </div>
 
@@ -462,5 +475,6 @@ table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
 
 </main>
 <footer>© Aegis Delve · 供应链管理 · 国际贸易条款</footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <script src="/assets/scor-nav.js" data-page="fulfill-p5"></script>
 </body></html>

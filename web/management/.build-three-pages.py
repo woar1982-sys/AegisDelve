@@ -41,7 +41,7 @@ def make_head(title, canonical, h1, sub, tags):
 NAV = {}
 
 def make_page(canonical, content, footer):
-    return content + '</main>\n<footer>© Aegis Delve · ' + footer + '</footer>\n</body></html>\n'
+    return content + '</main>\n<footer>© Aegis Delve · ' + footer + '</footer>\n<a id="backhome" href="/" title="返回作品目录">← 目录</a>\n</body></html>\n'
 
 def write(slug, html):
     d = ROOT / slug

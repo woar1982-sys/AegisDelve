@@ -274,6 +274,7 @@ TNGA_BODY = '''
 
 </main>
 <footer>© Aegis Delve · 管理方法 · TNGA 架构</footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
 '''
 
@@ -437,6 +438,7 @@ NPDS_BODY = '''
 
 </main>
 <footer>© Aegis Delve · 管理方法 · NPDS 新产品开发体系</footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>
 '''
 

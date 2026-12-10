@@ -371,6 +371,7 @@ BODY = '''
 
 </main>
 <footer>© Aegis Delve · 供应链管理 · 贸易条款史</footer>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
 <script src="/assets/scor-nav.js" data-page="fulfill-p5h"></script>
 </body></html>
 '''
