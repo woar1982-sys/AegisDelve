@@ -347,6 +347,7 @@ BODY = '''
       <a href="/scm/fulfill/logistics/">物流网络 · 仓网与履约执行</a> ｜
       <a href="/scm/fulfill/packaging/">包装与单元化 · 货怎么装</a> ｜
       <a href="/scm/fulfill/dimension-chain/">尺寸链 · 箱型到整车</a> ｜
+      <a href="/scm/fulfill/customs-history/">海关制度史 · 一道门三次扩容</a> ｜
       <a href="/scm/">SCOR 主线树 · Fulfill 履约</a>
     </div>
   </section>
