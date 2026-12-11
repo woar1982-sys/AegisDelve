@@ -17,7 +17,8 @@ OTHER = (
     '<a href="/management/npds/">NPDS · 管路径</a> ｜ '
     '<a href="/management/apqp/">APQP · 管放行</a> ｜ '
     '<a href="/management/npi/">NPI · 管验证</a> ｜ '
-    '<a href="/management/gtds/">GTDS · 管技术成熟度</a>'
+    '<a href="/management/gtds/">GTDS · 管技术成熟度</a> ｜ '
+    '<a href="/management/iso9001/">ISO9001 · 管质量体系</a>'
 )
 
 # ---------- 通用工具 ----------
