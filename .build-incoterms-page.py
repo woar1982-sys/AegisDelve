@@ -10,7 +10,8 @@ EXTRA_CSS = '''
 .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
 .scroll-x table{min-width:960px}
 .scroll-x table.wide{min-width:1180px}
-table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+table.rt th,table.rt td{font-size:12.5px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 table.rt td.k{font-weight:500;color:var(--ink);white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 .quote{font-size:15px;line-height:1.8;color:var(--ink);background:#faeeda;border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 10px 10px 0;margin:14px 0}

@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#f4f6f2;--paper:#fafbf6;--ink:#183e3b;--muted:#647770;--dim:#88938a;--line:#d5dfd5;--teal:#007d7b;--tealbg:#e1f5ee;--blue:#185fa5;--bluebg:#e6f1fb;--amber:#854f0b;--amberbg:#faeeda;--coral:#993c1d;--coralbg:#faece7;--green:#3b6d11;--greenbg:#eaf3de;--gray:#5f5e5a;--graybg:#f1efe8;--wide:min(1760px,calc(100vw - 40px))}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}button{font:inherit;cursor:pointer}
 header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
@@ -64,8 +64,8 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 .spec dd{margin:0;color:var(--ink)}
 /* 对比表 */
 .tbl-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
-table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);min-width:720px}
-table.rt th,table.rt td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--paper);min-width:720px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+table.rt th,table.rt td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:12.5px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 table.rt th{background:var(--tealbg);font-weight:500;color:var(--ink);white-space:nowrap}
 table.rt tr:last-child td{border-bottom:0}
 table.rt td b{color:var(--ink);font-weight:500}
