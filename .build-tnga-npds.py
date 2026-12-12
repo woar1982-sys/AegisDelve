@@ -128,7 +128,7 @@ TNGA_BODY = '''
 <div class="pane"><h3>它是什么</h3><ul><li>全公司结构改革项目，覆盖研发、设计、生产、采购</li><li>重做动力总成（发动机/变速器/HEV 单元）与底盘</li><li>一体化产品开发，提升"行驶、转向、停止"基本性能</li><li>省下的开发资源再投回质量与商品力（TNGA 循环）</li></ul></div>
 <div class="pane"><h3>它不是什么</h3><ul><li><span class="bad">不是</span>单一平台——平台只是它的技术底座那一层</li><li><span class="bad">不是</span>1998/2010/2012 年"创立"——四年说的是四件事</li><li><span class="bad">不是</span>只管研发——生产与采购是它的一半</li><li><span class="bad">不是</span>取消 CE 制度——是把它一分为二</li></ul></div>
 </div>
-<div class="note"><b>中文名口径：</b>丰田中国官方写「<b>丰巢概念</b>」（蜂的谐音 + 家），部分媒体写成"蜂巢概念"。页面按官方写法——这跟"长×宽"那类口误同类。</div>
+<div class="note"><b>中文名口径：</b>丰田中国官方写「<b>丰巢概念</b>」（蜂的谐音 + 家），部分媒体写成"蜂巢概念"。这里采用官方写法——这跟"长×宽"那类口误同类。</div>
 </section>
 
 <section class="sec" id="time">
@@ -143,7 +143,7 @@ TNGA_BODY = '''
 <div class="yr"><b>2017-04</b><span>中国发布中文名"丰巢概念"（上海车展前"TNGA 丰巢之夜"）。</span></div>
 <div class="yr"><b>2023</b><span>第五代普锐斯采用第二代 TNGA 平台；官方现称已应用于 40+ 车型。</span></div>
 </div>
-<div class="note"><b>页面口径：</b>写"2015 年正式对外发布、第四代普锐斯首款落地"，不写"某年创立"。</div>
+<div class="note"><b>怎么讲这段时间：</b>说"2015 年正式对外发布、第四代普锐斯首款落地"，不说"某年创立"。</div>
 </section>
 
 <section class="sec" id="three">
@@ -189,17 +189,17 @@ TNGA_BODY = '''
 
 <section class="sec" id="data">
 <div class="sec-h"><span class="no">06</span><h2>量化账 · 哪些数字能用，哪些要标"行业口径"</h2><span class="hint">官方只给方向，媒体给了百分比</span></div>
-<p class="lead">丰田官方通篇只说"减少开发资源并再投回质量与产品力"，<b>没有给出具体百分比</b>。所有具体数字都来自媒体与行业转述，页面必须标口径。</p>
+<p class="lead">丰田官方通篇只说"减少开发资源并再投回质量与产品力"，<b>没有给出具体百分比</b>。所有具体数字都来自媒体与行业转述，引用时都要标口径。</p>
 <div class="scroll-x"><table class="rt wide">
-<thead><tr><th style="width:200px">数字</th><th style="width:360px">出处</th><th style="width:110px">级别</th><th>页面可用度</th></tr></thead>
+<thead><tr><th style="width:200px">数字</th><th style="width:360px">出处</th><th style="width:110px">级别</th><th>怎么用这个数</th></tr></thead>
 <tbody>
-<tr><td class="k">100 → 5 平台</td><td>加藤光久访谈确认"100 platforms and sub-platforms"，收敛为 5 个 TNGA 平台</td><td>A + B</td><td><span class="good">✓ 可用</span>，注明"丰田高管口径"</td></tr>
-<tr><td class="k">800 → 9 款 17 版发动机</td><td>维基、易车等多方一致</td><td>B</td><td><span class="good">✓ 可用</span>，标 B</td></tr>
-<tr><td class="k">通用率 20–30% → 70–80%</td><td>小野雅重在元町工厂现场说明</td><td>B</td><td><span class="good">✓ 可用</span>，注明"目标值"</td></tr>
-<tr><td class="k">开发时间缩短 20%+</td><td>多家媒体转述丰田口径</td><td>B</td><td>⚠ 可用，写"丰田口径"</td></tr>
+<tr><td class="k">100 → 5 平台</td><td>加藤光久访谈确认"100 platforms and sub-platforms"，收敛为 5 个 TNGA 平台</td><td>A + B</td><td><span class="good">✓ 可引用</span>，注明"丰田高管口径"</td></tr>
+<tr><td class="k">800 → 9 款 17 版发动机</td><td>维基、易车等多方一致</td><td>B</td><td><span class="good">✓ 可引用</span>，标 B</td></tr>
+<tr><td class="k">通用率 20–30% → 70–80%</td><td>小野雅重在元町工厂现场说明</td><td>B</td><td><span class="good">✓ 可引用</span>，注明"目标值"</td></tr>
+<tr><td class="k">开发时间缩短 20%+</td><td>多家媒体转述丰田口径</td><td>B</td><td>⚠ 可作丰田口径引用</td></tr>
 <tr><td class="k">车身刚性 +60%</td><td>丰田英国官方对新普锐斯的表述</td><td>A</td><td><span class="good">✓ 用官方值更稳</span>（另有 30–65% 的媒体口径）</td></tr>
-<tr><td class="k">燃效 +20%、动力 +10%</td><td>2.5L+8AT 与 2.5L 混动组合，伊势清贵现场说明</td><td>B</td><td><span class="good">✓ 可用</span></td></tr>
-<tr><td class="k">成本降低 20% / 投入降低 40%</td><td>二手文章互相抄，无官方对应表述</td><td>C</td><td><span class="bad">✗ 不进硬口径</span></td></tr>
+<tr><td class="k">燃效 +20%、动力 +10%</td><td>2.5L+8AT 与 2.5L 混动组合，伊势清贵现场说明</td><td>B</td><td><span class="good">✓ 可引用</span></td></tr>
+<tr><td class="k">成本降低 20% / 投入降低 40%</td><td>二手文章互相抄，无官方对应表述</td><td>C</td><td><span class="bad">✗ 不采信</span></td></tr>
 </tbody></table></div>
 <div class="note"><b>口径纪律：</b>讲机制可以肯定，讲数字必须带主语。"丰田高管口径的平台收敛" ≠ "丰田官方公布的开发成本下降"。</div>
 </section>
@@ -260,7 +260,7 @@ TNGA_BODY = '''
 </div>
 <div class="note warn"><b>待核实：</b>丰田官方是否曾逐项公布开发资源下降的百分比｜CEVT 成立月份（2013-02 / 03 两说）｜"成本降低 20%"的原始出处。</div>
 <div class="panel" style="margin-top:16px">
-<b>接站内：</b>
+<b>相关页面：</b>
 <a href="/management/ipd/">IPD · 管投资流向</a> ｜
 <a href="/management/npds/">NPDS · 管开发路径</a> ｜
 <a href="/management/apqp/">APQP · 管投产放行</a> ｜
@@ -314,7 +314,7 @@ NPDS_BODY = '''
 <div class="yr"><b>2023</b><span>李传海公开确认 NPDS 源自 VPDS 并完成本地化，进入"反向输出"阶段。</span></div>
 <div class="yr key"><b>2025—2026</b><span>据报道：借鉴华为 IPD 优化 NPDS，引入 NPMS 补市场端；领克 900、极氪 9X、银河 M9 三车试跑，2026 年全面推广。</span></div>
 </div>
-<div class="note"><b>口径：</b>2025—2026 的 IPD 补强目前只有行业媒体报道，页面写"据报道"，不作吉利官方口径。</div>
+<div class="note"><b>口径：</b>2025—2026 的 IPD 补强目前只有行业媒体报道，按"据报道"处理，不作吉利官方口径。</div>
 </section>
 
 <section class="sec" id="voice">
@@ -330,12 +330,12 @@ NPDS_BODY = '''
 <div class="sec-h"><span class="no">04</span><h2>流程骨架 · 四阶段与三层定义</h2><span class="hint">11 里程碑是公开口径</span></div>
 ''' + NPDS_SVG + '''
 <div class="scroll-x" style="margin-top:16px"><table class="rt wide">
-<thead><tr><th style="width:180px">项</th><th style="width:250px">公开口径</th><th>页面处理</th></tr></thead>
+<thead><tr><th style="width:180px">项</th><th style="width:250px">公开口径</th><th>怎么用这个数</th></tr></thead>
 <tbody>
-<tr><td class="k">项目级里程碑</td><td>11 个（社会责任报告转述）</td><td><span class="good">✓ 写这个</span>，标"吉利公开口径"</td></tr>
-<tr><td class="k">业务职能框架</td><td>16 个</td><td><span class="good">✓ 写这个</span></td></tr>
-<tr><td class="k">里程碑序列</td><td>PSI → PTR → PSF → MR → PS → PC → PA → LR → LS → J1 → OKtB → FSR（12 个节点）</td><td>⚠ 来源为流传图，作示意不写死数量</td></tr>
-<tr><td class="k">L1 / L2 / L3</td><td>19 / 51 / 2000+（一张流传图）</td><td><span class="bad">✗ 不写</span>，无法回溯正式文件</td></tr>
+<tr><td class="k">项目级里程碑</td><td>11 个（社会责任报告转述）</td><td><span class="good">✓ 采用</span>，标"吉利公开口径"</td></tr>
+<tr><td class="k">业务职能框架</td><td>16 个</td><td><span class="good">✓ 采用</span></td></tr>
+<tr><td class="k">里程碑序列</td><td>PSI → PTR → PSF → MR → PS → PC → PA → LR → LS → J1 → OKtB → FSR（12 个节点）</td><td>⚠ 来源为流传图，只作示意</td></tr>
+<tr><td class="k">L1 / L2 / L3</td><td>19 / 51 / 2000+（一张流传图）</td><td><span class="bad">✗ 不采信</span>，无法回溯正式文件</td></tr>
 </tbody></table></div>
 <div class="note"><b>为什么砍掉一组数字：</b>12/19/51/2000 这组数字只有一张行业流传图，找不到吉利正式流程文件。宁可少写，不写无法回溯的精确值。</div>
 </section>
@@ -353,15 +353,15 @@ NPDS_BODY = '''
 <section class="sec" id="data">
 <div class="sec-h"><span class="no">06</span><h2>量化账 · 只写能追溯的</h2><span class="hint">打架的数字比 TNGA 还多</span></div>
 <div class="scroll-x"><table class="rt wide">
-<thead><tr><th style="width:260px">说法</th><th style="width:240px">来源</th><th>页面处理</th></tr></thead>
+<thead><tr><th style="width:260px">说法</th><th style="width:240px">来源</th><th>怎么用这个数</th></tr></thead>
 <tbody>
-<tr><td class="k">开发周期 36 → 24 个月 / 40 个月</td><td>知识库整理、头条问答等</td><td><span class="bad">✗ 不写</span>——无一手支撑，且互相打架</td></tr>
+<tr><td class="k">开发周期 36 → 24 个月 / 40 个月</td><td>知识库整理、头条问答等</td><td><span class="bad">✗ 不采信</span>——无一手支撑，且互相打架</td></tr>
 <tr><td class="k">新平台车标配两冬两夏验证</td><td>博主反驳 36氪报道</td><td>⚠ 行业惯例线索，不作硬口径</td></tr>
-<tr><td class="k">行政费用率 −17.1%<br>研发投入比 −13.5%<br>销售费用率 −0.7%</td><td>吉利 2025 年报 / 中国青年报、新浪财经</td><td><span class="good">✓ 可用</span>，必须写准科目</td></tr>
-<tr><td class="k">研发投入 218.7 亿元（+8.3%）<br>研发费用化率 31% → 36%</td><td>吉利 2025 年报 / 业绩会</td><td><span class="good">✓ 可用</span></td></tr>
+<tr><td class="k">行政费用率 −17.1%<br>研发投入比 −13.5%<br>销售费用率 −0.7%</td><td>吉利 2025 年报 / 中国青年报、新浪财经</td><td><span class="good">✓ 可引用</span>，须写准科目</td></tr>
+<tr><td class="k">研发投入 218.7 亿元（+8.3%）<br>研发费用化率 31% → 36%</td><td>吉利 2025 年报 / 业绩会</td><td><span class="good">✓ 可引用</span></td></tr>
 <tr><td class="k">2025 销量 302.5 万辆 / 营收 3452 亿元</td><td>吉利 2025 年报</td><td><span class="good">✓ 背景数据</span></td></tr>
 </tbody></table></div>
-<div class="note warn"><b>重要更正：</b>此前四化调研曾把"费用率 −17.1% / −13.5%"写得像整体费用率下降。准确口径是：<b>行政费用率降 17.1%、研发投入比降 13.5%、销售费用率降 0.7%</b>，三项各自下降，且研发投入总额仍增长 8.3%。</div>
+<div class="note warn"><b>别读错：</b>"费用率 −17.1% / −13.5%"容易被读成整体费用率下降。准确口径是：<b>行政费用率降 17.1%、研发投入比降 13.5%、销售费用率降 0.7%</b>，三项各自下降，且研发投入总额仍增长 8.3%。</div>
 <div class="note"><b>归因纪律：</b>2025 年报的费用率改善是"一个吉利"整合的协同结果，<b>不是 NPDS 单项功劳</b>。可写的是"NPDS 支撑多品牌整车开发任务"这一可验证的能力事实。</div>
 </section>
 
@@ -425,7 +425,7 @@ NPDS_BODY = '''
 </div>
 <div class="note warn"><b>待核实：</b>NPDS 准确里程碑数（11 还是 12）｜"周期 36→24 个月"是否有吉利官方出处｜NPDS + NPMS 全面推广的官方通稿｜CEVT 成立月份（2013-02 / 03 两说）。</div>
 <div class="panel" style="margin-top:16px">
-<b>接站内：</b>
+<b>相关页面：</b>
 <a href="/management/ipd/">IPD · 管投资流向</a> ｜
 <a href="/management/tnga/">TNGA · 管技术底座</a> ｜
 <a href="/management/apqp/">APQP · 管投产放行</a> ｜
