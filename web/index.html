@@ -3057,7 +3057,7 @@
 var AegisOrder=(function(){
   var KEY='__order';
   var DEF={
-    cats:['aero','ev','veh','fuel','mfg','mech','theory','mat','chip','supply','water'],
+    cats:['aero','ev','veh','fuel','mfg','mech','theory','mat','chip','supply','water','methods'],
     cards:{
       aero:['w1','w65'],
       ev:['w32','w66','w67','w34','w35','w36','w33','w37','w38','w50'],
@@ -3155,6 +3155,8 @@ var AegisOrder=(function(){
       [].slice.call(box.children).forEach(function(c){var f=c.getAttribute&&c.getAttribute('data-f');if(f)cm[f]=c;});
       if(cm.all)box.appendChild(cm.all);
       for(i=0;i<o.cats.length;i++){if(cm[o.cats[i]])box.appendChild(cm[o.cats[i]]);}
+      /* 兜底：任何未列入 cats 的 chip（如新增分类漏进默认表）统一排到末尾，避免它顶到「全部目录」前面 */
+      for(var fk in cm){if(!cm.hasOwnProperty(fk))continue;if(fk==='all'||o.cats.indexOf(fk)>=0)continue;box.appendChild(cm[fk]);}
       for(i=0;i<o.cats.length;i++){
         var c=cm[o.cats[i]];if(!c)continue;
         var gr=grids[o.cats[i]],n=gr?gr.querySelectorAll('.work').length:0;
