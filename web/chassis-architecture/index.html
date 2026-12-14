@@ -77,7 +77,7 @@ table.rt tr.trend td b{color:var(--teal)}
 .seg button{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted)}
 .seg button.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber);font-weight:500}
 .lab-vis{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.lab-vis svg{display:block;width:100%;height:auto}
+.lab-vis svg{display:block;width:100%;height:auto;aspect-ratio:620/300;min-height:200px}
 .lab-vis .cap{font-size:11px;color:var(--dim);margin-top:4px;text-align:center}
 .lab-out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
@@ -877,6 +877,7 @@ return {create:create,solve:solve,sweep:sweep,HP_META:HP_META,PRESETS:PRESETS,
         metrics:function(c){return metrics(c.M,'front');}};
 })();
 
+try{
 (function(){
 function $(id){return document.getElementById(id)}
 var HPK=window.HPK, arch='dwb', travel=0, pick='LBJ';
@@ -989,6 +990,11 @@ $('hpTravel').addEventListener('input',function(){travel=+this.value;$('hpTrVal'
 $('hpReset').addEventListener('click',function(){resetOffsets();$('hpAdjX').value=0;$('hpAdjZ').value=0;applyHP();draw();});
 draw();
 })();
+}catch(err){
+  var box=document.getElementById('hpSvg');
+  if(box){box.innerHTML='<div style="padding:18px;color:#b03a2e;font-size:12.5px;line-height:1.7">⚠ 实验台初始化失败（请截图发给站长）<br>'+String(err&&err.message||err).replace(/</g,'&lt;')+'</div>';}
+  if(window.console&&console.error)console.error('lab3 init:',err);
+}
 
 
 </script>
