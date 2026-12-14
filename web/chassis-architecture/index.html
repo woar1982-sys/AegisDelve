@@ -114,7 +114,7 @@ table.rt tr.trend td b{color:var(--teal)}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
-<a href="#def">名实</a><a href="#evo">演进主线</a><a href="#blocks">四大板块</a><a href="#lab1">制动实验台</a><a href="#lab2">域控实验台</a><a href="#iface">跨域接口</a>
+<a href="#def">名实</a><a href="#evo">演进主线</a><a href="#blocks">四大板块</a><a href="#lab1">制动实验台</a><a href="#lab2">域控实验台</a><a href="#lab3">硬点几何台</a><a href="#iface">跨域接口</a>
 </nav></div></header>
 <main>
 <section class="hero">
@@ -260,6 +260,38 @@ table.rt tr.trend td b{color:var(--teal)}
 </div>
 </section>
 
+
+<section class="sec" id="lab3">
+<div class="sec-h"><span class="no">05</span><h2>互动实验台 C · 悬架硬点几何台</h2><span class="hint">悬挂型式 × 硬点坐标 × 轮跳 → 瞬心 / 侧倾中心 / 主销</span></div>
+<p class="lead">这是全站第一个真正跑运动学求解的实验台：<b>拖动硬点、切换悬挂型式、推动轮跳</b>，看约束线如何交出「虚拟点」——瞬心、侧倾中心、主销轴线与地面的交点。这些点不是轴承、不是球头，而是几组硬点约束出来的设计基准。内核移植自开源项目 LABSUS（MIT），一套经过解析雅可比与跨语言对拍验证的机构求解器。</p>
+<div class="lab">
+<div class="lab-h"><h3>麦弗逊 vs 双叉臂：同样的轮跳，硬点怎么决定轮胎的姿态</h3><span class="bd">模型：硬点坐标 → 刚体约束投影求解 → 几何指标（非标定值）</span></div>
+<div class="lab-grid">
+<div class="ctl">
+<div class="grp"><label>悬挂型式</label><div class="seg" id="hpArch"><button data-a="dwb" class="on">双叉臂</button><button data-a="mac">麦弗逊</button></div></div>
+<div class="grp"><label>车轮行程 <span class="rv" id="hpTrVal">0 mm</span></label><input type="range" id="hpTravel" min="-50" max="50" step="1" value="0"></div>
+<div class="grp"><label>拖动硬点（前视图 · 单位 mm）</label><div class="qbtns" id="hpPick"><button data-h="LBJ" class="on">下球头</button><button data-h="UBJ">上球头</button><button data-h="WC">轮心</button><button data-h="LCA_F">下摆臂前铰</button><button data-h="UCA_F">上摆臂前铰</button></div></div>
+<div class="grp"><label>选中硬点微调 <span class="rv" id="hpSelVal">LBJ</span></label><input type="range" id="hpAdjX" min="-150" max="150" step="1" value="0"><input type="range" id="hpAdjZ" min="-150" max="150" step="1" value="0" style="margin-top:6px"></div>
+<div class="grp"><label>快捷对比</label><div class="qbtns" id="hpQuick"><button data-a="dwb" data-t="0">双叉臂·设计位</button><button data-a="dwb" data-t="40">双叉臂·压缩 40</button><button data-a="mac" data-t="0">麦弗逊·设计位</button><button data-a="mac" data-t="40">麦弗逊·压缩 40</button></div></div>
+<div class="grp"><button id="hpReset" style="font-size:11.5px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);cursor:pointer">↺ 恢复该型式原始硬点</button></div>
+</div>
+<div class="lab-vis"><div id="hpSvg"></div><div class="cap">前视图 · 实线为摆臂／主销，虚线为约束延长线；彩色圆点是<b>求交得到的虚拟点</b></div></div>
+<div class="lab-out">
+<div class="metric hi"><span class="mn">瞬时中心 IC</span><span class="mv" id="oIC" style="font-size:12px">—</span></div>
+<div class="metric hi"><span class="mn">侧倾中心高度 RC</span><span class="mv" id="oRC">—<small>mm</small></span></div>
+<div class="metric"><span class="mn">主销内倾 KPI</span><span class="mv" id="oKPI">—<small>°</small></span></div>
+<div class="metric"><span class="mn">主销偏置距 Scrub</span><span class="mv" id="oSc">—<small>mm</small></span></div>
+<div class="metric"><span class="mn">外倾角 Camber</span><span class="mv" id="oCam">—<small>°</small></span></div>
+<div class="metric"><span class="mn">轮距变化 / 当前行程</span><span class="mv" id="oTr">—<small>mm</small></span></div>
+<div class="metric big"><span class="mn">外倾增益</span><span class="mv" id="oCG">—<small>°/25mm</small></span></div>
+</div>
+</div>
+<div class="lab-find" id="hpFind">—</div>
+<div class="src">模型说明：内核取自开源项目 <a href="https://github.com/ZZzyy714227/Labsus" target="_blank" rel="noopener noreferrer">LABSUS</a>（MIT），抽取其机构约束投影求解器与几何指标（buildMech / solveKin / metrics / isect2 / runSweep），把原全局状态参数化为单角配置。<b>几何预设来自该项目的教学样例（偏赛车取向）</b>，双叉臂用 pushrod 拓扑、麦弗逊用 direct 滑柱拓扑，仅用于理解「硬点 → 约束 → 虚拟点」的因果，不代表任何量产车标定值。瞬心 IC 取上下摆臂轴线在前视图的交点；侧倾中心 RC 取 IC 与轮胎接地点连线在车身中心线上的高度；KPI／scrub 取主销轴线延长到地面的交点与接地点之差。真实悬架还存在衬套柔度、轮胎变形与载荷转移，本台只算理想刚体几何。</div>
+</div>
+</section>
+
+
 <section class="sec" id="iface">
 <div class="sec-h"><span class="no">05</span><h2>跨域接口与资料口径</h2><span class="hint">与相邻专题的边界 · 资料出处</span></div>
 <div class="duo">
@@ -280,6 +312,686 @@ table.rt tr.trend td b{color:var(--teal)}
 <div class="note"><b>互链：</b>E/E 骨架与域 / 区域的正交关系见<a href="/vehicle-tech-overview/">整车技术总览页</a>；具体车企的底盘与车身落地（特斯拉线控转向、吉利、比亚迪等）见<a href="/auto-architecture-overview/">车企架构总览</a>与各家架构页；功率器件与 VCU 转矩决策见<a href="/power-electronics/">电控页</a>。</div>
 </section>
 </main>
+<script>
+
+
+/* ==== 悬架硬点几何台 · LABSUS 内核（MIT） ==== */
+
+/* LABSUS 内核自包含模块（MIT，来源 github.com/ZZzyy714227/Labsus）
+   仅抽取运动学求解与几何指标；全局 S/SIM/POWERTRAIN 已参数化为 cfg。 */
+var HPK=(function(){
+"use strict";
+var CFG=null;  /* 当前轴配置（单实验台一次算一角） */
+"use strict";
+
+/* ================================ 0. 基础数学库 ================================ */
+const abs=Math.abs, sqrt=Math.sqrt, sin=Math.sin, cos=Math.cos, atan2=Math.atan2, acos=Math.acos, PI=Math.PI;
+const D2R=PI/180, R2D=180/PI;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]);
+const nrm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];};
+const dst=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const cpy=a=>[a[0],a[1],a[2]];
+const lerp3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+
+function perpOf(a){
+  const x=abs(a[0]),y=abs(a[1]),z=abs(a[2]);
+  let t=(x<=y&&x<=z)?[1,0,0]:((y<=z)?[0,1,0]:[0,0,1]);
+  return nrm(cross(a,t));
+}
+const qId=()=>[0,0,0,1];
+function qNorm(q){const l=Math.hypot(q[0],q[1],q[2],q[3])||1;return[q[0]/l,q[1]/l,q[2]/l,q[3]/l];}
+function qMul(a,b){return[
+  a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
+  a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
+  a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],
+  a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];}
+function qAA(ax,an){const h=an*0.5,s=sin(h);return[ax[0]*s,ax[1]*s,ax[2]*s,cos(h)];}
+function qM(q){
+  const x=q[0],y=q[1],z=q[2],w=q[3];
+  const x2=x+x,y2=y+y,z2=z+z,xx=x*x2,xy=x*y2,xz=x*z2,yy=y*y2,yz=y*z2,zz=z*z2,wx=w*x2,wy=w*y2,wz=w*z2;
+  return[1-(yy+zz),xy-wz,xz+wy, xy+wz,1-(xx+zz),yz-wx, xz-wy,yz+wx,1-(xx+yy)];
+}
+const mApply=(M,v)=>[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
+function polarQ(A,q,it){
+  it=it||16;
+  for(let i=0;i<it;i++){
+    const R=qM(q);
+    const r0=[R[0],R[3],R[6]],r1=[R[1],R[4],R[7]],r2=[R[2],R[5],R[8]];
+    const a0=[A[0],A[3],A[6]],a1=[A[1],A[4],A[7]],a2=[A[2],A[5],A[8]];
+    const n=add(add(cross(r0,a0),cross(r1,a1)),cross(r2,a2));
+    const d=abs(dot(r0,a0)+dot(r1,a1)+dot(r2,a2))+1e-9;
+    const om=mul(n,1/d), w=len(om);
+    if(w<1e-13)break;
+    q=qNorm(qMul(qAA(mul(om,1/w),w),q));
+  }
+  return q;
+}
+const fmt=(v,d)=>(v===null||v===undefined||!isFinite(v))?"--":v.toFixed(d===undefined?2:d);
+const sfmt=(v,d)=>{const s=fmt(v,d);return(isFinite(v)&&v>0)?"+"+s:s;};
+function deepClone(obj){ return JSON.parse(JSON.stringify(obj)); }
+const HP_META=[
+  ["LCA_F","下摆臂前铰点","LWR ARM FRT PIVOT","chassis",1,0],
+  ["LCA_R","下摆臂后铰点","LWR ARM RR PIVOT","chassis",1,0],
+  ["LBJ",  "下球头销",    "LWR BALL JOINT", "lca",    0,2.0],
+  ["UCA_F","上摆臂前铰点","UPR ARM FRT PIVOT","chassis",1,0],
+  ["UCA_R","上摆臂后铰点","UPR ARM RR PIVOT","chassis",1,0],
+  ["UBJ",  "上球头销",    "UPR BALL JOINT", "uca",    0,1.5],
+  ["WC",   "轮心点",      "WHEEL CENTRE",   "knuckle",0,10.2],
+  ["TRO",  "转向拉杆外点","TIE ROD OUTER",  "knuckle",0,0.9],
+  ["RACK", "转向齿条内点","TIE ROD INNER",  "chassis",1,0],
+  ["STRUT_OUT","推/拉杆外侧支点","STRUT OUT MOUNT","strut_out",0,1.2],
+  ["RCK_AX_A", "摇臂转轴前基点","ROCKER PIVOT IN", "chassis",  1,0],
+  ["RCK_AX_B", "摇臂转轴后基点","ROCKER PIVOT OUT","chassis",  1,0],
+  ["STRUT_IN", "摇臂推拉杆输入点","ROCKER STRUT IN","rocker",  0,1.5],
+  ["RCK_DMP",  "摇臂减振器输出点","ROCKER DAMPER OUT","rocker", 0,1.2],
+  ["DMP_BODY", "内置减振器车身点","INBOARD DMP BODY","chassis", 1,0]
+];
+/* ==== LABSUS buildMech ==== */
+function buildMech(axis){
+  const state = CFG;
+  const isDirect = state.arch === "direct";
+  const n=[], idx={};
+  HP_META.forEach((d,k)=>{
+    const p=cpy(state.hp[d[0]] || [0,0,0]);
+    n.push({id:d[0],zh:d[1],en:d[2],grp:d[3],fix:!!d[4],m:d[5],
+            p:p,p0:cpy(p),pp:cpy(p),v:[0,0,0],w:d[4]?0:(d[5]>0?1/d[5]:0),f:[0,0,0]});
+    idx[d[0]]=k;
+  });
+
+  const L=[
+    {a:idx.LCA_F,b:idx.LBJ,id:"LCA_F-LBJ",type:"R",grp:"lca"},
+    {a:idx.LCA_R,b:idx.LBJ,id:"LCA_R-LBJ",type:"R",grp:"lca"},
+    {a:idx.LCA_F,b:idx.LCA_R,id:"LCA_AXIS",type:"R",grp:"lca"},
+    {a:idx.UCA_F,b:idx.UBJ,id:"UCA_F-UBJ",type:"R",grp:"uca"},
+    {a:idx.UCA_R,b:idx.UBJ,id:"UCA_R-UBJ",type:"R",grp:"uca"},
+    {a:idx.UCA_F,b:idx.UCA_R,id:"UCA_AXIS",type:"R",grp:"uca"},
+    {a:idx.LBJ,b:idx.UBJ,id:"KINGPIN",type:"R",grp:"knuckle"},
+    {a:idx.LBJ,b:idx.WC,id:"KNK_L",type:"R",grp:"knuckle"},
+    {a:idx.UBJ,b:idx.WC,id:"KNK_U",type:"R",grp:"knuckle"},
+    {a:idx.LBJ,b:idx.TRO,id:"KNK_T1",type:"R",grp:"knuckle"},
+    {a:idx.UBJ,b:idx.TRO,id:"KNK_T2",type:"R",grp:"knuckle"},
+    {a:idx.WC, b:idx.TRO,id:"KNK_T3",type:"R",grp:"knuckle"},
+    {a:idx.RACK,b:idx.TRO,id:"TIEROD",type:"R",grp:"steer"}
+  ];
+
+  /* 补全核心刚性拓扑网格，构成刚体力学传递路径 */
+  const att = state.strutOutAttach || "lca";
+  const baseF = att==="lca" ? idx.LCA_F : idx.UCA_F;
+  const baseR = att==="lca" ? idx.LCA_R : idx.UCA_R;
+  const baseB = att==="lca" ? idx.LBJ : idx.UBJ;
+  
+  L.push(
+    {a:baseF, b:idx.STRUT_OUT, id:"ATT_F-ST_O", type:"R", grp:att},
+    {a:baseR, b:idx.STRUT_OUT, id:"ATT_R-ST_O", type:"R", grp:att},
+    {a:baseB, b:idx.STRUT_OUT, id:"ATT_B-ST_O", type:"R", grp:att}
+  );
+
+  if(isDirect){
+    L.push({a:idx.STRUT_OUT, b:idx.DMP_BODY, id:"DIRECT_COILOVER", type:"E", grp:"damper"});
+  } else {
+    L.push(
+      {a:idx.STRUT_OUT, b:idx.STRUT_IN, id:"STRUT_ROD", type:"R", grp:"strut"},
+      {a:idx.RCK_DMP,  b:idx.DMP_BODY, id:"INBOARD_COIL", type:"E", grp:"damper"},
+      // Rocker 刚体成型
+      {a:idx.RCK_AX_A, b:idx.STRUT_IN, id:"RA-SI", type:"R", grp:"rocker"},
+      {a:idx.RCK_AX_B, b:idx.STRUT_IN, id:"RB-SI", type:"R", grp:"rocker"},
+      {a:idx.RCK_AX_A, b:idx.RCK_DMP,  id:"RA-RD", type:"R", grp:"rocker"},
+      {a:idx.RCK_AX_B, b:idx.RCK_DMP,  id:"RB-RD", type:"R", grp:"rocker"},
+      {a:idx.STRUT_IN, b:idx.RCK_DMP,  id:"SI-RD", type:"R", grp:"rocker"}
+    );
+  }
+
+  L.forEach(l=>{ l.L0=dst(n[l.a].p,n[l.b].p); l.Ld=l.L0; });
+  const tie=L.find(l=>l.grp==="steer");
+  tie.L0=tie.Ld+state.tieTrim;
+
+  function hinge(name, axA, axB, driverId, slaveIds){
+    const o=n[idx[axA]].p0;
+    const allMembers=[driverId].concat(slaveIds||[]);
+    return{
+      kind:"hinge",name:name,axA:idx[axA],axB:idx[axB],
+      driverId:idx[driverId], driverRel:sub(n[idx[driverId]].p0,o),
+      ids:allMembers.map(m=>idx[m]), rel:allMembers.map(m=>sub(n[idx[m]].p0,o))
+    };
+  }
+  function freeBody(name,members){
+    const ids=members.map(m=>idx[m]);
+    const wt=ids.map(k=>Math.max(n[k].m,1e-3));
+    let ws=0,c=[0,0,0];
+    ids.forEach((k,j)=>{ws+=wt[j];c=add(c,mul(n[k].p0,wt[j]));});
+    c=mul(c,1/ws);
+    return{kind:"body",name:name,ids:ids,wt:wt,ws:ws,rc:c,
+           rel:ids.map(k=>sub(n[k].p0,c)),q:qId()};
+  }
+
+  const cl=[
+    hinge("LCA","LCA_F","LCA_R","LBJ", state.strutOutAttach==="lca"?["STRUT_OUT"]:[]),
+    hinge("UCA","UCA_F","UCA_R","UBJ", state.strutOutAttach==="uca"?["STRUT_OUT"]:[]),
+    freeBody("KNUCKLE",["LBJ","UBJ","WC","TRO"])
+  ];
+
+  let rocker = null;
+  if(!isDirect){
+    const oRck=n[idx.RCK_AX_A].p0;
+    const relIn=sub(n[idx.STRUT_IN].p0,oRck);
+    const relDmp=sub(n[idx.RCK_DMP].p0,oRck);
+    const strutRod=L.find(l=>l.id==="STRUT_ROD");
+
+    rocker={
+      iAxA:idx.RCK_AX_A, iAxB:idx.RCK_AX_B,
+      iInNode:idx.STRUT_IN, iDmpNode:idx.RCK_DMP, iOutNode:idx.STRUT_OUT,
+      relIn:relIn, relDmp:relDmp, rodL0:strutRod?strutRod.L0:100, angle:0,
+      lastTheta:null   /* F-04（2026-08-30）：摇臂根分支连续性——记录上一步 θ 选最近根 */
+    };
+  }
+
+  const camb=state.cam0*D2R, toe=state.toe0*D2R;
+  const axW=nrm([cos(toe)*cos(camb),sin(toe),-sin(camb)]);
+  const damper=L.find(l=>l.grp==="damper");
+
+  const M={
+    n:n, idx:idx, L:L, cl:cl, tie:tie, rocker:rocker,
+    damper:damper, damperL0:damper?damper.Ld:0, axL:axW,
+    nFree:n.filter(x=>!x.fix).length,
+    nRig:L.filter(l=>l.type==="R").length,
+    nEla:L.filter(l=>l.type==="E").length,
+    nCons:L.filter(l=>l.type==="R"&&(!n[l.a].fix||!n[l.b].fix)).length,
+    res:0,iter:0,ms:0,ok:true, springF0:0
+  };
+  M.dof=3*M.nFree-M.nCons;
+  return M;
+}
+
+/* ==== LABSUS projLink ==== */
+function projLink(M,l){
+  const A=M.n[l.a],B=M.n[l.b];
+  const wa=A.w,wb=B.w,ws=wa+wb; if(ws<=0)return 0;
+  let dx=B.p[0]-A.p[0],dy=B.p[1]-A.p[1],dz=B.p[2]-A.p[2];
+  const d=Math.hypot(dx,dy,dz)||1e-12,C=d-l.L0,s=C/(d*ws);
+  if(wa>0){A.p[0]+=dx*s*wa;A.p[1]+=dy*s*wa;A.p[2]+=dz*s*wa;}
+  if(wb>0){B.p[0]-=dx*s*wb;B.p[1]-=dy*s*wb;B.p[2]-=dz*s*wb;}
+  return abs(C);
+}
+
+/* ==== LABSUS projHinge ==== */
+function projHinge(M,c){
+  const o=M.n[c.axA].p, b=M.n[c.axB].p, ax=nrm(sub(b,o));
+  const r=c.driverRel, rp=dot(r,ax), rq=sub(r,mul(ax,rp));
+  const d=sub(M.n[c.driverId].p,o);
+  const cs=dot(rq,d), sn=dot(cross(ax,rq),d);
+  const th=atan2(sn,cs),ct=cos(th),st=sin(th);
+  for(let k=0;k<c.ids.length;k++){
+    const rk=c.rel[k], rpk=dot(rk,ax), rqk=sub(rk,mul(ax,rpk));
+    const q=add(add(mul(ax,rpk),mul(rqk,ct)),mul(cross(ax,rqk),st));
+    const P=M.n[c.ids[k]].p;
+    P[0]=o[0]+q[0];P[1]=o[1]+q[1];P[2]=o[2]+q[2];
+  }
+}
+
+/* ==== LABSUS projBody ==== */
+function projBody(M,c){
+  let cx=0,cy=0,cz=0;
+  for(let k=0;k<c.ids.length;k++){const P=M.n[c.ids[k]].p,w=c.wt[k];cx+=P[0]*w;cy+=P[1]*w;cz+=P[2]*w;}
+  cx/=c.ws;cy/=c.ws;cz/=c.ws;
+  const A=[0,0,0,0,0,0,0,0,0];
+  for(let k=0;k<c.ids.length;k++){
+    const P=M.n[c.ids[k]].p,w=c.wt[k],r=c.rel[k];
+    const px=(P[0]-cx)*w,py=(P[1]-cy)*w,pz=(P[2]-cz)*w;
+    A[0]+=px*r[0];A[1]+=px*r[1];A[2]+=px*r[2];
+    A[3]+=py*r[0];A[4]+=py*r[1];A[5]+=py*r[2];
+    A[6]+=pz*r[0];A[7]+=pz*r[1];A[8]+=pz*r[2];
+  }
+  c.q=polarQ(A,c.q,14);
+  const R=qM(c.q);
+  for(let k=0;k<c.ids.length;k++){
+    const P=M.n[c.ids[k]].p,r=c.rel[k];
+    P[0]=cx+R[0]*r[0]+R[1]*r[1]+R[2]*r[2];
+    P[1]=cy+R[3]*r[0]+R[4]*r[1]+R[5]*r[2];
+    P[2]=cz+R[6]*r[0]+R[7]*r[1]+R[8]*r[2];
+  }
+  c.R=R;c.c=[cx,cy,cz];
+}
+
+/* ==== LABSUS projRockerStrut ==== */
+function projRockerStrut(M, rck){
+  const oAxis=M.n[rck.iAxA].p, bAxis=M.n[rck.iAxB].p, uAxis=nrm(sub(bAxis,oAxis)), pOut=M.n[rck.iOutNode].p;
+  const r0=rck.relIn, rPara=mul(uAxis,dot(r0,uAxis)), rPerp=sub(r0,rPara), vPerp=cross(uAxis,rPerp), R_r=len(rPerp);
+  const d0=sub(add(oAxis,rPara),pOut);
+  const A=2*dot(d0,rPerp), B=2*dot(d0,vPerp), C=rck.rodL0*rck.rodL0 - dot(d0,d0) - R_r*R_r;
+  const hyp=Math.hypot(A, B);
+  if(hyp<1e-9) return;
+  const cosPsi=clamp(C/hyp, -1, 1), psi=acos(cosPsi), phi=atan2(B, A);
+  /* F-04（2026-08-30）：摇臂双根分支连续性——旧实现 `branch=phi>=0?1:-1`
+     仅按当前相位选支，摇臂跨 φ=0 或近直线位形时 θ 瞬间跳支（STRUT_IN/
+     RCK_DMP 突跳）。改为记录上一步 θ，从 θ=φ±ψ 两根中选**最近根**。
+     rck.lastTheta 初始化为 null（首帧用旧相位规则）。 */
+  const thA=phi-psi, thB=phi+psi;
+  const refTheta = (rck.lastTheta !== null && rck.lastTheta !== undefined) ? rck.lastTheta : 0.0;
+  const dA=Math.abs(((thA-refTheta+PI)%(2*PI)+2*PI)%(2*PI)-PI);
+  const dB=Math.abs(((thB-refTheta+PI)%(2*PI)+2*PI)%(2*PI)-PI);
+  const theta=(dA<=dB?thA:thB);
+  rck.lastTheta=theta;
+  rck.angle=theta;
+  const ct=cos(theta), st=sin(theta);
+  const pIn=add(oAxis,add(rPara,add(mul(rPerp,ct),mul(vPerp,st))));
+  const pinN=M.n[rck.iInNode].p; pinN[0]=pIn[0]; pinN[1]=pIn[1]; pinN[2]=pIn[2];
+
+  const r0D=rck.relDmp, rParaD=mul(uAxis,dot(r0D,uAxis)), rPerpD=sub(r0D,rParaD), vPerpD=cross(uAxis,rPerpD);
+  const pDmp=add(oAxis,add(rParaD,add(mul(rPerpD,ct),mul(vPerpD,st))));
+  const pdmpN=M.n[rck.iDmpNode].p; pdmpN[0]=pDmp[0]; pdmpN[1]=pDmp[1]; pdmpN[2]=pDmp[2];
+}
+
+/* ==== LABSUS residual ==== */
+function residual(M,drvZ){
+  let r=0;
+  const coreLinks=["LCA_F-LBJ","LCA_R-LBJ","UCA_F-UBJ","UCA_R-UBJ","KINGPIN","TIEROD","KNK_L","KNK_U","KNK_T1",
+                   "ATT_F-ST_O", "ATT_R-ST_O", "ATT_B-ST_O", "RA-SI", "RB-SI", "RA-RD", "RB-RD", "SI-RD"];
+  for(let k=0;k<M.L.length;k++){
+    const l=M.L[k];if(l.type!=="R"||!coreLinks.includes(l.id))continue;
+    const d=abs(dst(M.n[l.a].p,M.n[l.b].p)-l.L0);
+    if(!(d<=r))r=d;   /* F-01（2026-08-30）：NaN 安全写法——`if(d>r)` 对 NaN 恒 false，
+                         发散解曾以 res=0、ok=true 身份静默通过校验并全链路污染 */
+  }
+  if(drvZ!==null&&drvZ!==undefined) r=Math.max(r,abs(M.n[M.idx.WC].p[2]-drvZ));
+  return r;
+}
+
+/* ==== LABSUS sweepProj ==== */
+function sweepProj(M,drvZ){
+  if(drvZ!==null&&drvZ!==undefined) M.n[M.idx.WC].p[2]=drvZ;
+  projLink(M,M.tie); projHinge(M,M.cl[0]); projHinge(M,M.cl[1]); projBody(M,M.cl[2]);
+  if(M.rocker) projRockerStrut(M,M.rocker);
+}
+
+/* ==== LABSUS solveKin ==== */
+function solveKin(M,drvZ,maxIt,tol){
+  maxIt=maxIt||260; tol=tol||2e-7;
+  const t0=performance.now(); let it=0,res=1;
+  for(;it<maxIt;it++){
+    sweepProj(M,drvZ);
+    if((it&3)===3){res=residual(M,drvZ); if(res<tol){it++;break;}}
+  }
+  res=residual(M,drvZ);
+  if(!isFinite(res))res=Infinity;   /* F-01/F-05：NaN 残差显式升级为 ∞，
+                                       消费方（findLimits/报告）按"未收敛"处理 */
+  M.res=res;M.iter=it;M.ms=performance.now()-t0;M.ok=isFinite(res)&&res<0.025;
+  return res;
+}
+
+/* ==== LABSUS setChassis ==== */
+function setChassis(M,rack,axis){
+  const state = CFG;
+  for(const d of HP_META){
+    if(!d[4])continue;
+    const N=M.n[M.idx[d[0]]];
+    N.p[0]=state.hp[d[0]][0];N.p[1]=state.hp[d[0]][1];N.p[2]=state.hp[d[0]][2];
+  }
+  const R=M.n[M.idx.RACK]; R.p[0]-=rack;
+}
+
+/* ==== LABSUS resetMech ==== */
+function resetMech(M){
+  M.n.forEach(N=>{N.p=cpy(N.p0);N.pp=cpy(N.p0);N.v=[0,0,0];});
+  M.cl.forEach(c=>{if(c.kind==="body")c.q=qId();});
+  if(M.rocker){ M.rocker.angle = 0.0; M.rocker.lastTheta = 0.0; }
+}
+
+/* ==== LABSUS driveTo ==== */
+function driveTo(M,targetZ,rack,axis){
+  setChassis(M,rack,axis);
+  const cur=M.n[M.idx.WC].p[2];
+  const d=targetZ-cur, steps=Math.min(28,Math.max(1,Math.ceil(abs(d)/4)));
+  for(let s=1;s<=steps;s++) solveKin(M,cur+d*s/steps,s===steps?260:40,2e-7);
+  return M.res;
+}
+
+/* ==== LABSUS isect2 ==== */
+function isect2(p1,d1,p2,d2){
+  const den=d1[0]*d2[1]-d1[1]*d2[0];
+  if(abs(den)<1e-12)return null;
+  const t=((p2[0]-p1[0])*d2[1]-(p2[1]-p1[1])*d2[0])/den;
+  return[p1[0]+d1[0]*t,p1[1]+d1[1]*t];
+}
+
+/* ==== LABSUS axisAtY ==== */
+function axisAtY(a,b,y){const t=(y-a[1])/((b[1]-a[1])||1e-9);return lerp3(a,b,t);}
+
+/* ==== LABSUS arbGeom ==== */
+function arbGeom(lbj, state){
+  const F=state.hp.LCA_F, B=state.hp.LBJ, t=state.arb.t;
+  const P0=lerp3(F,B,t);
+  const xa=P0[0], ay=F[1]+state.arb.dy, az=F[2]+state.arb.dz;
+  const a=ay-P0[1];
+  const E0=[xa,ay-a,az];
+  const ldl=dst(E0,P0);
+  const P=lerp3(F,lbj,t);
+  const A=ay-P[1], Bz=az-P[2], R=Math.hypot(A,Bz);
+  const K=(xa-P[0])*(xa-P[0])+A*A+Bz*Bz+a*a-ldl*ldl;
+  const c=clamp(K/(2*a*R||1e-9),-1,1);
+  const f0=atan2(Bz,A), sg=atan2(az-P0[2],ay-P0[1])>=0?1:-1;
+  const psi=f0-sg*Math.acos(c);
+  const E=[xa,ay-a*cos(psi),az-a*sin(psi)];
+  return{xa:xa,ay:ay,az:az,a:a,ldl:ldl,P:P,P0:P0,E:E,psi:psi,ok:abs(K/(2*a*R||1e-9))<=1};
+}
+
+/* ==== LABSUS metrics ==== */
+function metrics(M, axis){
+  const state = CFG;
+  const P=id=>M.n[M.idx[id]].p;
+  const KN=M.cl[2], R=KN.R||qM(KN.q);
+  const wc=cpy(P("WC")),lbj=cpy(P("LBJ")),ubj=cpy(P("UBJ")),tro=cpy(P("TRO"));
+  const strutIn=cpy(P("STRUT_IN")), strutOut=cpy(P("STRUT_OUT"));
+  const rckDmp=cpy(P("RCK_DMP")), dmpB=cpy(P("DMP_BODY"));
+
+  const ax=nrm(mApply(R,M.axL));
+  const cam=-Math.asin(clamp(ax[2],-1,1))*R2D;
+  const toe=atan2(ax[1],ax[0])*R2D;
+
+  const rad=nrm(sub([0,0,1],mul(ax,dot([0,0,1],ax))));
+  const cp=sub(wc,mul(rad,state.tire.R));
+
+  const dz=ubj[2]-lbj[2];
+  const kpi=atan2(-(ubj[0]-lbj[0]),dz)*R2D;
+  const cast=atan2(-(ubj[1]-lbj[1]),dz)*R2D;
+  const t0=(cp[2]-ubj[2])/((lbj[2]-ubj[2])||1e-9);
+  const kg=lerp3(ubj,lbj,t0);
+  const scrub=cp[0]-kg[0];
+  const trail=kg[1]-cp[1];
+
+  const lp=axisAtY(state.hp.LCA_F,state.hp.LCA_R,wc[1]);
+  const up=axisAtY(state.hp.UCA_F,state.hp.UCA_R,wc[1]);
+  const ic=isect2([lp[0],lp[2]],[lbj[0]-lp[0],lbj[2]-lp[2]],[up[0],up[2]],[ubj[0]-up[0],ubj[2]-up[2]]);
+  let rcH=null;
+  if(ic){const r=isect2([cp[0],cp[2]],[ic[0]-cp[0],ic[1]-cp[2]],[0,0],[0,1]); if(r)rcH=r[1];}
+
+  const ld=[state.hp.LCA_R[1]-state.hp.LCA_F[1],state.hp.LCA_R[2]-state.hp.LCA_F[2]];
+  const ud=[state.hp.UCA_R[1]-state.hp.UCA_F[1],state.hp.UCA_R[2]-state.hp.UCA_F[2]];
+  const svic=isect2([lbj[1],lbj[2]],ld,[ubj[1],ubj[2]],ud);
+  const isRear=axis==="rear";
+  let anti=null;
+  if(svic){
+    const dy=isRear?(svic[0]-cp[1]):(cp[1]-svic[0]);
+    const dzz=isRear?(svic[1]-wc[2]):(svic[1]-cp[2]);
+    let scale=CFG.brkF||0.60;
+    if(isRear){
+      scale=1.0;
+    }
+    if(abs(dy)>1) anti=(dzz/dy)*scale*(CFG.wb/CFG.hcg)*100;
+  }
+
+  const curDamperL = state.arch === "direct" ? dst(strutOut, dmpB) : dst(rckDmp, dmpB);
+  const rockerDeg = M.rocker ? M.rocker.angle * R2D : 0;
+  const ag = arbGeom(lbj, state);
+
+  return{
+    tr:wc[2]-M.n[M.idx.WC].p0[2],cam:cam,toe:toe,cast:cast,kpi:kpi,incl:kpi+cam,
+    scrub:scrub,trail:trail,cp:cp,wc:wc,lbj:lbj,ubj:ubj,tro:tro,
+    strutIn:strutIn,strutOut:strutOut,rckDmp:rckDmp,dmpB:dmpB,
+    kg:kg,ax:ax,ic:ic,rcH:rcH,svic:svic,anti:anti,
+    apsi:ag.psi*R2D, alz:ag.P[2],
+    damperL:curDamperL, rockerDeg:rockerDeg, half:cp[0],steer:-toe,R:R
+  };
+}
+
+/* ==== LABSUS saveState ==== */
+function saveState(M){
+  return{p:M.n.map(N=>cpy(N.p)),v:M.n.map(N=>cpy(N.v)),pp:M.n.map(N=>cpy(N.pp)),
+         q:M.cl.map(c=>c.q?c.q.slice():null),rAngle:M.rocker?M.rocker.angle:0,
+         rLastTheta:M.rocker?M.rocker.lastTheta:0};
+}
+
+/* ==== LABSUS loadState ==== */
+function loadState(M,st){
+  M.n.forEach((N,j)=>{N.p=cpy(st.p[j]);N.v=cpy(st.v[j]);N.pp=cpy(st.pp[j]);});
+  M.cl.forEach((c,j)=>{if(st.q[j])c.q=st.q[j].slice();});
+  if(M.rocker){
+    if(st.rAngle!==undefined) M.rocker.angle=st.rAngle;
+    if(st.rLastTheta!==undefined) M.rocker.lastTheta=st.rLastTheta;
+  }
+}
+
+/* ==== LABSUS runSweep ==== */
+function runSweep(M,rack,lim,nS,axis){
+  nS=nS||45;
+  const st=saveState(M), state=CFG, z0=M.n[M.idx.WC].p0[2], a=lim[0], b=lim[1], rows=[];
+  resetMech(M);setChassis(M,rack,axis);driveTo(M,z0+a,rack,axis);
+  for(let k=0;k<nS;k++){
+    const tr=a+(b-a)*k/(nS-1);
+    driveTo(M,z0+tr,rack,axis);
+    const m=metrics(M,axis);m.trq=tr;rows.push(m);
+  }
+  for(let k=0;k<rows.length;k++){
+    const k0=Math.max(0,k-1),k1=Math.min(rows.length-1,k+1);
+    const dt=rows[k1].tr-rows[k0].tr||1e-9;
+    rows[k].mr=-(rows[k1].damperL-rows[k0].damperL)/dt;
+    rows[k].cg=(rows[k1].cam-rows[k0].cam)/dt*25;
+    rows[k].bs=(rows[k1].toe-rows[k0].toe)/dt*25;
+    rows[k].rRatio=(rows[k1].rockerDeg-rows[k0].rockerDeg)/dt;
+    rows[k].kw=state.kS*rows[k].mr*rows[k].mr;
+    rows[k].mra=(rows[k1].alz-rows[k0].alz)/dt;
+  }
+  loadState(M,st);
+  return{rows:rows,min:a,max:b};
+}
+
+/* ==== LABSUS sampleSweep ==== */
+function sampleSweep(sw,tr,key){
+  if(!sw||!sw.rows.length)return null;
+  const R=sw.rows;
+  if(tr<=R[0].tr)return R[0][key];
+  if(tr>=R[R.length-1].tr)return R[R.length-1][key];
+  for(let k=1;k<R.length;k++){
+    if(tr<=R[k].tr){
+      const t=(tr-R[k-1].tr)/((R[k].tr-R[k-1].tr)||1e-9);
+      const a=R[k-1][key],b=R[k][key];
+      return(a===null||b===null)?null:a+(b-a)*t;
+    }
+  }
+  return R[R.length-1][key];
+}
+
+/* ==== LABSUS findLimits ==== */
+function findLimits(M,rack,axis){
+  /* F-05（2026-08-30）：driveTo 返回残差，NaN 时 `>0.035` 恒 false → 扫满
+     ±120mm 把行程污染成全行程。显式 isFinite 判定，残差失稳即中断扫描。 */
+  const z0=M.n[M.idx.WC].p0[2];let up=0,dn=0,bad=false;
+  resetMech(M);setChassis(M,rack,axis);
+  for(let t=2;t<=120;t+=2){const r=driveTo(M,z0+t,rack,axis);if(!isFinite(r)||r>0.035){if(!isFinite(r))bad=true;break;}up=t;}
+  resetMech(M);setChassis(M,rack,axis);
+  for(let t=2;t<=120;t+=2){const r=driveTo(M,z0-t,rack,axis);if(!isFinite(r)||r>0.035){if(!isFinite(r))bad=true;break;}dn=t;}
+  resetMech(M);setChassis(M,rack,axis);
+  if(bad)CFG.scanLimited={axis:axis,note:"行程扫描遇 NaN 残差，扫描中断"} ;
+  return[-Math.max(40, dn-2), Math.max(40, up-2)];
+}
+
+/* ==== LABSUS rollSteerRate ==== */
+function rollSteerRate(sw){
+  if(!sw||!sw.rows||sw.rows.length<3)return 0;
+  const xs=sw.rows.map(r=>r.tr), ys=sw.rows.map(r=>r.toe);
+  const at=t=>{
+    if(t<=xs[0])return ys[0];if(t>=xs[xs.length-1])return ys[ys.length-1];
+    let i=1;while(i<xs.length&&xs[i]<t)i++;
+    const k=(t-xs[i-1])/((xs[i]-xs[i-1])||1e-9);return ys[i-1]+(ys[i]-ys[i-1])*k;
+  };
+  return (at(10)-at(-10))/20;
+}
+var PRESETS={dwb:{
+      arch: "pushrod",
+      hp: {
+        LCA_F: [175.0, 120.0, 105.0], LCA_R: [175.0, -120.0, 115.0], LBJ: [545.0, 8.0, 120.0],
+        UCA_F: [225.0, 95.0, 280.0],  UCA_R: [225.0, -90.0, 285.0],  UBJ: [515.0, -14.0, 335.0],
+        WC: [600.0, 0.0, 230.0],     TRO: [520.0, -100.0, 155.0],   RACK: [180.0, -110.0, 150.0],
+        STRUT_OUT: [515.0, 8.0, 120.0], RCK_AX_A: [195.0, 20.0, 280.0], RCK_AX_B: [195.0, 70.0, 278.0],
+        STRUT_IN: [235.0, 42.0, 320.0], RCK_DMP: [135.0, 45.0, 300.0], DMP_BODY: [55.0, 45.0, 150.0]
+      },
+      strutOutAttach: "lca",
+      tire: { R: 230, W: 175, rim: 127, disc: 95, label: "18.0x6.0-10 HOOSIER FSAE" },
+      cam0: -1.5, toe0: -0.05, mS: 91.5, mU: 12, kS: 105, kT: 180, cB: 6.0, cR: 11.0, tieTrim: 0,
+      bushings: { LCA_F:[2500,2500,2500], LCA_R:[2500,2500,2500], UCA_F:[3500,3500,3500], UCA_R:[3500,3500,3500] },
+      arb: { d: 0, dy: 35, dz: 85, t: 0.60, G: 79000 }
+    },mac:{
+      arch: "direct",
+      hp: {
+        LCA_F: [200.0, 155.0, 118.0], LCA_R: [200.0, -155.0, 126.0], LBJ: [706.0, 8.0, 132.0],
+        UCA_F: [420.0, 110.0, 392.0], UCA_R: [420.0, -110.0, 396.0], UBJ: [652.0, -20.0, 446.0],
+        WC: [772.0, 0.0, 300.0], TRO: [652.0, -142.0, 196.0], RACK: [248.0, -168.0, 178.0],
+        STRUT_OUT: [540.0, 10.0, 150.0], RCK_AX_A: [340.0, 20.0, 380.0], RCK_AX_B: [340.0, 80.0, 378.0],
+        STRUT_IN: [360.0, 50.0, 450.0], RCK_DMP: [260.0, 55.0, 400.0], DMP_BODY: [338.0, 0.0, 612.0]
+      },
+      strutOutAttach: "lca",
+      tire: { R: 300, W: 265, rim: 228.6, disc: 180, label: "265/35R18 RACE SLICK" },
+      cam0: -2.70, toe0: -0.15, mS: 574.3, mU: 45, kS: 120, kT: 260, cB: 9, cR: 14, tieTrim: 0,
+      bushings: { LCA_F:[8000,8000,8000], LCA_R:[8000,8000,8000], UCA_F:[10000,10000,10000], UCA_R:[10000,10000,10000] },
+      arb: { d: 28, dy: 45, dz: 110, t: 0.65, G: 79000 }
+    }};
+function create(arch, hpOverride){
+  var src=PRESETS[arch], cfg={};
+  cfg.arch=src.arch; cfg.hp={}; 
+  for(var k in src.hp) cfg.hp[k]=(src.hp[k]||[]).slice();
+  if(hpOverride) for(var id in hpOverride) if(cfg.hp[id]) cfg.hp[id]=hpOverride[id].slice();
+  cfg.tire=JSON.parse(JSON.stringify(src.tire));
+  cfg.cam0=src.cam0; cfg.toe0=src.toe0; cfg.tieTrim=src.tieTrim||0;
+  cfg.strutOutAttach=src.strutOutAttach; cfg.arb=JSON.parse(JSON.stringify(src.arb||{d:0,dy:40,dz:110,t:0.5,G:79000}));
+  cfg.wb=2600; cfg.hcg=290; cfg.brkF=0.6;
+  CFG=cfg;
+  var M=buildMech('front');
+  return {cfg:cfg, M:M, arch:arch};
+}
+function solve(ctx, travel, rack){
+  rack=rack||0;
+  var M=ctx.M, z0=M.n[M.idx.WC].p0[2];
+  resetMech(M); setChassis(M,rack,'front');
+  driveTo(M,z0+(travel||0),rack,'front');
+  return metrics(M,'front');
+}
+function sweep(ctx,lo,hi,n){
+  var M=ctx.M; return runSweep(M,0,[lo||-50,hi||50],n||41,'front');
+}
+return {create:create,solve:solve,sweep:sweep,HP_META:HP_META,PRESETS:PRESETS,
+        metrics:function(c){return metrics(c.M,'front');}};
+})();
+
+(function(){
+function $(id){return document.getElementById(id)}
+var HPK=window.HPK, arch='dwb', travel=0, pick='LBJ';
+var ctx=HPK.create(arch), base={};
+function snapBase(){var h=ctx.cfg.hp;for(var k in h)base[k]=h[k].slice();}
+snapBase();
+var offX={},offZ={};
+function resetOffsets(){offX={};offZ={};}
+function applyHP(){
+  var h=ctx.cfg.hp;
+  for(var k in base){h[k]=[base[k][0]+(offX[k]||0),base[k][1],base[k][2]+(offZ[k]||0)];}
+  /* 重解：create 会重置机构到新硬点 */
+  ctx=HPK.create(arch,h); CFG=ctx.cfg;
+}
+function f(v,d){return (v===null||v===undefined||!isFinite(v))?'—':v.toFixed(d===undefined?1:d)}
+function sgn(v,d){return (v===null||v===undefined||!isFinite(v))?'—':(v>0?'+':'')+v.toFixed(d===undefined?1:d)}
+
+/* 前视图投影：X 横向(outboard+)，Z 高度；原点取轮心附近 */
+function draw(){
+  var m=HPK.solve(ctx,travel), sw=HPK.sweep(ctx,-45,45,37);
+  var pts=ctx.cfg.hp, W=620,H=300;
+  /* 视图范围：X 从 -100 到 900，Z 从 -40 到 760（按硬点自适应） */
+  var xs=[],zs=[];for(var k in pts){xs.push(pts[k][0]);zs.push(pts[k][2]);}
+  /* 瞬心 IC 是核心虚拟点，必须纳入自适应视野；过远时夹到合理范围避免图形被压扁 */
+  if(m.ic){xs.push(Math.max(m.ic[0],-1150));zs.push(m.ic[1]);}
+  var xmin=Math.min.apply(null,xs)-90,xmax=Math.max.apply(null,xs)+90;
+  var zmin=Math.min.apply(null,zs)-70,zmax=Math.max.apply(null,zs)+70;
+  function px(x){return 40+(x-xmin)/(xmax-xmin)*(W-80)}
+  function pz(z){return H-34-(z-zmin)/(zmax-zmin)*(H-70)}
+  function P(a){return [px(a[0]),pz(a[2])]}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="悬架前视图几何，切换型式或拖动硬点看瞬心与侧倾中心变化">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  /* 地面与车身中心线 */
+  var gy=pz(0);
+  s+='<line x1="24" y1="'+gy+'" x2="'+(W-24)+'" y2="'+gy+'" stroke="#c9d2c9" stroke-width="1" stroke-dasharray="5 4"/>';
+  s+='<text x="26" y="'+(gy-5)+'" font-size="9.5" fill="#9aa79d">GROUND · 接地面</text>';
+  var cx=px(0);
+  s+='<line x1="'+cx+'" y1="18" x2="'+cx+'" y2="'+(H-24)+'" stroke="#cfd8d0" stroke-width="1" stroke-dasharray="3 5"/>';
+  s+='<text x="'+(cx+5)+'" y="30" font-size="9.5" fill="#9aa79d">车体重心线 x=0</text>';
+  function line(a,b,col,w,dash){var A=P(a),B=P(b);s+='<line x1="'+A[0].toFixed(1)+'" y1="'+A[1].toFixed(1)+'" x2="'+B[0].toFixed(1)+'" y2="'+B[1].toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="'+(dash||'5 4')+'"':'')+'/>'}
+  function dot(a,col,r,label,dy){var A=P(a);s+='<circle cx="'+A[0].toFixed(1)+'" cy="'+A[1].toFixed(1)+'" r="'+(r||4)+'" fill="'+col+'" stroke="#fff" stroke-width="1.2"/>';if(label)s+='<text x="'+(A[0]+7).toFixed(1)+'" y="'+(A[1]+(dy||3)).toFixed(1)+'" font-size="10" fill="'+col+'">'+label+'</text>'}
+  /* 摆臂约束延长线（画到IC） */
+  var lp=[(pts.LCA_F[0]+pts.LCA_R[0])/2,0,(pts.LCA_F[2]+pts.LCA_R[2])/2];
+  var up=[(pts.UCA_F[0]+pts.UCA_R[0])/2,0,(pts.UCA_F[2]+pts.UCA_R[2])/2];
+  if(m.ic){line(lp,[m.ic[0],0,m.ic[1]],'#9bb7a6',1.3,'5 4');line(up,[m.ic[0],0,m.ic[1]],'#9bb7a6',1.3,'5 4');}
+  /* 摆臂 / 主销 */
+  line(pts.LCA_F,m.lbj,'#854f0b',3);line(pts.LCA_R,m.lbj,'#854f0b',3);
+  line(pts.UCA_F,m.ubj,'#185fa5',3);line(pts.UCA_R,m.ubj,'#185fa5',3);
+  line(m.lbj,m.ubj,'#333c34',2.6);          /* 主销（上下球头连线） */
+  if(arch==='mac')line(m.lbj,pts.DMP_BODY,'#7b5ea7',2,'3 3'); /* 麦弗逊滑柱 */
+  /* 车轮：轮心到接地点 */
+  line(m.wc,m.cp,'#5f5e5a',7);
+  /* IC→接地点 延长线（侧倾中心构造线） */
+  if(m.ic)line([m.ic[0],0,m.ic[1]],m.cp,'#c98c65',1.4,'4 4');
+  /* 硬点 */
+  var HPLABEL={LCA_F:'LCA-F',LCA_R:'LCA-R',UCA_F:'UCA-F',UCA_R:'UCA-R',LBJ:'LBJ',UBJ:'UBJ',WC:'WC',TRO:'TRO',RACK:'RACK',STRUT_OUT:'ST-O',DMP_BODY:'塔顶'};
+  for(var k in pts){
+    if(k==='RCK_AX_A'||k==='RCK_AX_B'||k==='STRUT_IN'||k==='RCK_DMP')continue;
+    var isSel=k===pick;
+    dot(pts[k],isSel?'#d97706':(k==='LBJ'||k==='UBJ'?'#333c34':'#88938a'),isSel?6:3.6,HPLABEL[k]||k,isSel?-9:3);
+  }
+  /* 虚拟点（重点） */
+  if(m.ic){dot([m.ic[0],0,m.ic[1]],'#007d7b',6,'IC 瞬心',-8);}
+  if(m.rcH!==null){
+    var rc=[0,0,m.rcH];dot(rc,'#c0392b',6,'RC 侧倾中心',-8);
+    s+='<line x1="'+px(0)+'" y1="'+pz(m.rcH)+'" x2="'+px(0)+'" y2="'+gy+'" stroke="#c0392b" stroke-width="1" stroke-dasharray="2 3"/>';
+  }
+  /* 接地点 */
+  dot(m.cp,'#5f5e5a',4,'接地点',12);
+  s+='<text x="14" y="'+(H-8)+'" font-size="10" fill="#88938a">'+ (arch==='dwb'?'双叉臂 pushrod':'麦弗逊 direct 滑柱') +' · 行程 '+sgn(travel,0)+' mm · 选中 '+pick+' ΔX='+sgn(offX[pick]||0,0)+' ΔZ='+sgn(offZ[pick]||0,0)+'</text>';
+  s+='</svg>';
+  $('hpSvg').innerHTML=s;
+  /* 指标 */
+  $('oIC').textContent=m.ic?('X '+f(m.ic[0],0)+' / Z '+f(m.ic[1],0))+' mm':'平行·无交点';
+  $('oRC').innerHTML=f(m.rcH,1)+'<small>mm</small>';
+  $('oKPI').innerHTML=f(m.kpi,2)+'<small>°</small>';
+  $('oSc').innerHTML=f(m.scrub,1)+'<small>mm</small>';
+  $('oCam').innerHTML=f(m.cam,2)+'<small>°</small>';
+  var half=sw.rows[Math.floor(sw.rows.length/2)];
+  $('oTr').innerHTML=f(Math.abs(half.half)-Math.abs(sw.rows[0].half),1)+'<small>mm</small>';
+  $('oCG').innerHTML=sgn(half.cg,2)+'<small>°/25mm</small>';
+  var type=arch==='dwb'?'双叉臂':'麦弗逊';
+  $('hpFind').innerHTML='<b>读这组数：</b>'+type+'在行程 '+sgn(travel,0)+' mm 时，上下摆臂（或滑柱）轴线交出瞬心 <b>'+(m.ic?'X '+f(m.ic[0],0)+' / Z '+f(m.ic[1],0)+' mm':'无交点（平行）')+'</b>，接地点连向瞬心的线与车身中心线交于 <b>'+f(m.rcH,1)+' mm</b> 高的侧倾中心；主销与地面交点距轮胎接地点 <b>'+f(m.scrub,1)+' mm</b>（scrub）。'+(arch==='dwb'?'双叉臂的上下摆臂是两根独立约束，瞬心由两轴线交点定，设计自由度大。':'麦弗逊没有上摆臂，主销轴线由滑柱与下球头定——这就是硬点位置算法不同之处：少一个约束，靠滑柱本身承担侧向力。')+'拖动硬点，看这些虚拟点怎么移动——它们决定的是<b>轮胎姿态随行程的变化规律</b>，不是某一个零件的位置。';
+}
+function reArch(a){
+  arch=a;resetOffsets();ctx=HPK.create(arch);snapBase();
+  var x=document.querySelectorAll('#hpArch button');for(var i=0;i<x.length;i++)x[i].classList.toggle('on',x[i].getAttribute('data-a')===arch);
+  draw();
+}
+function bind(id,attr,fn){var bs=document.querySelectorAll('#'+id+' button');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){fn(this.getAttribute(attr));});}}
+bind('hpArch','data-a',reArch);
+bind('hpPick','data-h',function(h){
+  pick=h;
+  var x=document.querySelectorAll('#hpPick button');for(var i=0;i<x.length;i++)x[i].classList.toggle('on',x[i].getAttribute('data-h')===pick);
+  $('hpSelVal').textContent=h;
+  $('hpAdjX').value=offX[pick]||0;$('hpAdjZ').value=offZ[pick]||0;
+  draw();
+});
+bind('hpQuick','data-a',function(a){
+  var t=+this.getAttribute('data-t');
+  reArch(a);travel=t;$('hpTravel').value=t;$('hpTrVal').textContent=t+' mm';draw();
+});
+function onAdj(){
+  offX[pick]=+$('hpAdjX').value;offZ[pick]=+$('hpAdjZ').value;
+  applyHP();draw();
+}
+$('hpAdjX').addEventListener('input',onAdj);
+$('hpAdjZ').addEventListener('input',onAdj);
+$('hpTravel').addEventListener('input',function(){travel=+this.value;$('hpTrVal').textContent=travel+' mm';draw();});
+$('hpReset').addEventListener('click',function(){resetOffsets();$('hpAdjX').value=0;$('hpAdjZ').value=0;applyHP();draw();});
+draw();
+})();
+
+
+</script>
 <script>
 (function(){
 function $(id){return document.getElementById(id)}

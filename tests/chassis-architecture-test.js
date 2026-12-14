@@ -14,7 +14,7 @@ ok(d.title.includes('底盘')&&d.title.includes('Aegis Delve'),'页标题正确'
 ok(d.querySelector('link[rel=canonical]').getAttribute('href')==='https://aegisdelve.com/chassis-architecture/','canonical 路径为 /chassis-architecture/');
 ok(d.documentElement.getAttribute('data-content-ver')==='1.0','内容版本号 1.0');
 ['def','evo','blocks','lab1','lab2','iface'].forEach(id=>ok(!!d.getElementById(id),'章节 #'+id+' 存在'));
-ok(d.querySelectorAll('main section.sec').length===6,'共 6 个章节，实际 '+d.querySelectorAll('main section.sec').length);
+ok(d.querySelectorAll('main section.sec').length===7,'共 7 个章节，实际 '+d.querySelectorAll('main section.sec').length);
 ok(d.querySelectorAll('table.rt').length===1,'共 1 张代际对照表，实际 '+d.querySelectorAll('table.rt').length);
 const txt=d.body.textContent;
 ['机械底盘','线控底盘','智能底盘','底盘域控','EHB','EMB','SBW','BWA','Two-box','One-box','EPS','ASIL-D','FIT','GB 21670—2025','GB 17675—2025','ISO 26262','X-Y-Z','六自由度','VMC','小脑','脊髓','轮胎力圆','以太网','TSN','4.5 FIT','2.62','四重冗余'].forEach(t=>ok(txt.includes(t),'正文含关键内容 '+t));
@@ -85,6 +85,35 @@ ok(!!wc&&wc.getAttribute('href')==='/chassis-architecture/','w44 卡片指向底
 ok(!!wc.querySelector('[data-edit="w44.title"]'),'w44 卡片含内容编辑字段');
 ok(hd.querySelector('#cat-fuel .no').textContent==='04','动力系统分类带仍为 04');
 ok(hd.querySelector('#cat-water .no').textContent==='11','中国地理分类带顺延为 11');
+
+console.log('== 实验台 C：悬架硬点几何台 ==');
+ok(!!d.getElementById('lab3'),'新增 #lab3 章节');
+ok(typeof w.HPK==='object','LABSUS 运动学内核已加载');
+ok(!!d.querySelector('#hpSvg svg'),'前视图 SVG 已渲染');
+const hpSvg=d.querySelector('#hpSvg svg');
+ok(hpSvg&&hpSvg.textContent.includes('IC 瞬心'),'标注瞬心 IC（几何求交虚拟点）');
+ok(hpSvg&&hpSvg.textContent.includes('RC 侧倾中心'),'标注侧倾中心 RC');
+ok(hpSvg&&hpSvg.textContent.includes('接地点'),'标注轮胎接地点');
+ok(hpSvg&&hpSvg.querySelectorAll('circle').length>=8,'渲染硬点与虚拟点圆标记');
+ok(/\d/.test(d.getElementById('oRC').textContent),'侧倾中心有读数 '+d.getElementById('oRC').textContent);
+ok(/\d/.test(d.getElementById('oKPI').textContent),'主销内倾有读数 '+d.getElementById('oKPI').textContent);
+ok(/[+-]?\d/.test(d.getElementById('oCG').textContent),'外倾增益有读数 '+d.getElementById('oCG').textContent);
+const cam0=d.getElementById('oCam').textContent;
+seg('#hpArch','data-a','mac');
+ok(Array.from(d.querySelectorAll('#hpArch button')).find(x=>x.getAttribute('data-a')==='mac').classList.contains('on'),'切换到麦弗逊');
+ok(d.getElementById('oCam').textContent!==cam0,'型式切换改变外倾读数 '+cam0+' → '+d.getElementById('oCam').textContent);
+ok(!!d.querySelector('#hpSvg svg').textContent.includes('滑柱'),'麦弗逊视图标注滑柱');
+slide('hpTravel',40);
+ok(d.getElementById('hpTrVal').textContent.includes('40'),'轮跳滑块联动行程显示');
+seg('#hpPick','data-h','UBJ');
+ok(d.getElementById('hpSelVal').textContent==='UBJ','硬点选择切换');
+slide('hpAdjX',30);
+ok(d.querySelector('#hpSvg svg').textContent.includes('ΔX=+30'),'拖动硬点实时更新视图');
+d.getElementById('hpReset').dispatchEvent(new w.Event('click',{bubbles:true}));
+ok(d.getElementById('hpAdjX').value==='0','恢复原始硬点');
+const txt3=d.getElementById('lab3').textContent;
+['虚拟点','瞬心','侧倾中心','主销','LABSUS','MIT','麦弗逊','双叉臂'].forEach(t=>ok(txt3.includes(t),'实验台说明含 '+t));
+ok(!!d.querySelector('#lab3 a[href*="github.com/ZZzyy714227/Labsus"]'),'标注内核来源与许可');
 
 console.log('\n结果：'+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

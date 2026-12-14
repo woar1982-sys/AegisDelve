@@ -40,6 +40,12 @@ ok(ov.document.body.textContent.includes('设计硬点')&&ov.document.body.textC
 ok(!ov.document.body.textContent.includes('资料待收集')&&!ov.document.body.textContent.includes('PENDING'),'总览页无开发中占位描述');
 ok(!ge.document.body.textContent.includes('五家集团总览'),'吉利页无五家旧链接');
 ok(ov.document.querySelectorAll('#concepts .clayer').length===3,'概念章节硬点三层次');
+ok(ov.document.body.textContent.includes('瞬心')&&ov.document.body.textContent.includes('侧倾中心'),'补入硬点派生虚拟点本质（瞬心/侧倾中心）');
+ok(ov.document.body.textContent.includes('虚拟主销轴线'),'点明虚拟主销是求交虚拟点');
+ok(ov.document.body.textContent.includes('求交')&&ov.document.body.textContent.includes('以偏概全'),'口径收紧：不把硬点全说成虚拟点');
+ok(ov.document.body.textContent.includes('麦弗逊没有上摆臂')&&ov.document.body.textContent.includes('滑柱'),'补入不同悬挂硬点算法差异');
+ok(!!ov.document.querySelector('#concepts a[href="/chassis-architecture/#lab3"]'),'互链到悬架硬点几何台');
+
 ok(ov.document.querySelectorAll('#concepts .ctable tbody tr').length===5,'概念章节油电对照 5 个维度');
 ok(!ov.document.body.textContent.includes('视频里的对应解释'),'概念章节已删除视频对应解释块');
 ok(!ov.document.body.textContent.includes('本节来源'),'概念章节已删除本节来源块');

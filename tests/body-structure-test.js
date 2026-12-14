@@ -21,6 +21,10 @@ const txt=d.body.textContent;
 ok(txt.includes('不构成选购或投资建议'),'使用声明存在');
 ok(!txt.includes('待建')&&!txt.includes('TODO'),'无开发残留文案');
 
+console.log('== 硬点桥接注记 ==');
+ok(d.body.textContent.includes('桥接到底盘'),'承载路径章节补入硬点桥接注记');
+ok(d.body.textContent.includes('安装装配硬点')&&d.body.textContent.includes('运动硬点'),'桥接区分 ASH 与 MTH 两套视角');
+ok(!!d.querySelector('#path a[href="/chassis-architecture/#lab3"]'),'桥接互链到悬架硬点几何台');
 console.log('== 核心互动实验台 ==');
 const svg=d.getElementById('flowSvg');
 ok(!!svg&&svg.querySelector('svg'),'实验台 SVG 已渲染');
