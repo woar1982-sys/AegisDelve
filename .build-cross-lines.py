@@ -52,7 +52,7 @@ def make(path, title, canonical, kick, h1, sub, nav, sections, calcjs, pageid, f
 # ============================================================
 # 页面一：提前期链
 # ============================================================
-LT_NAV = [('position','定位'),('spectrum','时间谱系'),('chain','逐级传导'),('number','量化账'),('design','设计考虑点'),('pitfalls','跑偏'),('link','接站内'),('source','口径')]
+LT_NAV = [('position','定位'),('spectrum','时间谱系'),('chain','逐级传导'),('number','量化账'),('design','设计考虑点'),('pitfalls','跑偏'),('link','相关页面'),('source','口径')]
 
 LT_SECTIONS = '''
   <!-- 01 定位 -->
@@ -211,9 +211,9 @@ LT_SECTIONS = '''
     </div>
   </section>
 
-  <!-- 07 接站内 -->
+  <!-- 07 相关页面 -->
   <section class="sec" id="link">
-    <div class="sec-h"><span class="no">07</span><h2>接站内 · 和六页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">07</span><h2>相关页面 · 和六页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <div class="g2">
       <div class="icard"><div class="tag">Order · 页面一</div><h3><a href="/scm/order/management/">订单承诺与排程</a></h3><p>ATP/CTP 是承诺端的动作；本页给承诺端补上「各段时间从哪来、缓冲怎么算」。</p></div>
       <div class="icard"><div class="tag">Plan · 页面一</div><h3><a href="/scm/plan/forecast-inventory/">预测、计划与库存</a></h3><p>提前期是安全库存的输入；滚动周期决定误差多久被纠正一次。</p></div>
@@ -274,7 +274,7 @@ make('scm/order/lead-time/index.html',
 # ============================================================
 # 页面二：质量成本链
 # ============================================================
-QC_NAV = [('position','定位'),('spectrum','质量谱系'),('chain','逐级传导'),('number','量化账'),('design','设计考虑点'),('pitfalls','跑偏'),('link','接站内'),('source','口径')]
+QC_NAV = [('position','定位'),('spectrum','质量谱系'),('chain','逐级传导'),('number','量化账'),('design','设计考虑点'),('pitfalls','跑偏'),('link','相关页面'),('source','口径')]
 
 QC_SECTIONS = '''
   <!-- 01 定位 -->
@@ -430,9 +430,9 @@ QC_SECTIONS = '''
     </div>
   </section>
 
-  <!-- 07 接站内 -->
+  <!-- 07 相关页面 -->
   <section class="sec" id="link">
-    <div class="sec-h"><span class="no">07</span><h2>接站内 · 和五页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">07</span><h2>相关页面 · 和五页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <div class="g2">
       <div class="icard"><div class="tag">Source · 页面一</div><h3><a href="/scm/source/sourcing/">采购与供应商</a></h3><p>来料检验费是鉴定成本，源头把控是预防成本——前者永远便宜于后者；供应商评估与首件确认在本页。</p></div>
       <div class="icard"><div class="tag">Return · 页面一</div><h3><a href="/scm/return/reverse/">逆向物流</a></h3><p>退货五步与净回收价值是外部失败成本的兑现；批次谱系决定召回半径。</p></div>
@@ -492,7 +492,7 @@ make('scm/orchestrate/quality-cost/index.html',
 # ============================================================
 # 页面三：资金链
 # ============================================================
-CA_NAV = [('position','定位'),('spectrum','资金谱系'),('chain','逐级传导'),('number','量化账'),('design','设计考虑点'),('pitfalls','跑偏'),('link','接站内'),('source','口径')]
+CA_NAV = [('position','定位'),('spectrum','资金谱系'),('chain','逐级传导'),('number','量化账'),('design','设计考虑点'),('pitfalls','跑偏'),('link','相关页面'),('source','口径')]
 
 CA_SECTIONS = '''
   <!-- 01 定位 -->
@@ -645,9 +645,9 @@ CA_SECTIONS = '''
     </div>
   </section>
 
-  <!-- 07 接站内 -->
+  <!-- 07 相关页面 -->
   <section class="sec" id="link">
-    <div class="sec-h"><span class="no">07</span><h2>接站内 · 和五页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
+    <div class="sec-h"><span class="no">07</span><h2>相关页面 · 和五页怎么串</h2><span class="hint">这条辅线本身不单独成立，要回到各页看具体动作</span><a class="back-top" href="#top">回到顶部 ↑</a></div>
     <div class="g2">
       <div class="icard"><div class="tag">Orchestrate · 页面一</div><h3><a href="/scm/orchestrate/performance/">绩效度量</a></h3><p>AM.1.1 属于资产管理属性；指标树把「症状」拆到 L2/L3 根因，本页给资金类指标补上链条视角。</p></div>
       <div class="icard"><div class="tag">Source · 页面一</div><h3><a href="/scm/source/sourcing/">采购与供应商</a></h3><p>TCO 账与账期谈判是 Source 段的资金动作；DPO 只是公式里的减项，不是免费的午餐。</p></div>

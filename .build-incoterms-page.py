@@ -358,14 +358,13 @@ BODY = '''
     </div>
     <div class="note warn"><b>待核实：</b>海关成交方式代码表现行版本的具体代码对照｜CISG 中文作准文本中所有权条款的翻译措辞｜ICC 官方对"交付"与各国物权法交付概念关系的具体说明｜《联合国可转让货物单证公约》的生效与缔约状态｜各国进口 VAT 抵扣主体与 DDP 税务注册要求的国别差异。</div>
     <div class="panel" style="margin-top:16px">
-      <b>接站内：</b>
-      <a href="/scm/fulfill/transport/">运输与装载 · 货怎么走</a> ｜
-      <a href="/scm/fulfill/logistics/">物流网络 · 仓网与履约执行</a> ｜
-      <a href="/scm/fulfill/packaging/">包装与单元化 · 货怎么装</a> ｜
-      <a href="/scm/fulfill/dimension-chain/">尺寸链 · 箱型到整车</a> ｜
-      <a href="/scm/fulfill/customs-history/">海关制度史 · 一道门三次扩容</a> ｜
-      <a href="/scm/fulfill/incoterms/history/">本页历史 · 条款是怎么长出来的</a> ｜
-      <a href="/scm/">SCOR 主线树 · Fulfill 履约</a>
+      <b>相关页面：</b>
+      <p><a href="/scm/fulfill/incoterms/history/">贸易条款史 · 条款是怎么长出来的</a> —— 本页讲规则现在怎么分，那页讲这些规则为什么长成这样。</p>
+      <p><a href="/scm/fulfill/payment/">付款方式与信用证 · 谁替谁担保</a> —— 本页划的是货的责任，那页划的是钱的信用；两本账分开看。</p>
+      <p><a href="/scm/fulfill/customs-history/">海关制度史 · 一道门三次扩容</a> —— 本页说清哪些费用该谁出，那页说清国门凭什么收税放行。</p>
+      <p><a href="/scm/fulfill/transport/">运输与装载 · 货怎么走</a> —— 本页定责任边界，那页讲货实际怎么移动、怎么装。</p>
+      <p><a href="/scm/fulfill/logistics/">物流网络 · 仓网与履约执行</a> —— 本页管一次交付的规则，那页管整张网如何履约。</p>
+      <p><a href="/scm/">SCOR 主线树 · 看本页在履约链上的位置</a></p>
     </div>
   </section>
 

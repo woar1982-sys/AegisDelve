@@ -74,6 +74,9 @@ details.srcfold>summary:hover h2{color:var(--teal,#007d7b)}
 .evtag.exec{background:var(--amberbg);color:var(--amber)}
 .evtag.test{background:var(--bluebg);color:var(--blue)}
 @media(max-width:900px){.cards,.cards.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.duo,.duo,.tri-grid,.qgrid{grid-template-columns:1fr}.hd nav{display:none}}
+
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
@@ -243,4 +246,5 @@ document.addEventListener('DOMContentLoaded',function(){
   if(f)f.removeAttribute('open');
 });
 </script>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>

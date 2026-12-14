@@ -101,6 +101,9 @@ table.rt tr.trend td b{color:var(--teal)}
 .srclist{font-size:12px;color:var(--muted);line-height:1.9}
 .srclist a{color:var(--teal);text-decoration:none;border-bottom:1px solid #a9c9bf}
 .srclist li{margin:4px 0}
+
+#backhome{position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;font:12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;text-decoration:none;color:#243b33;background:rgba(255,255,255,.94);border:1px solid #dce5df;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#backhome:hover{border-color:#15715c;color:#15715c}
 </style></head>
 <body>
 <header><div class="hd"><a class="brand" href="/">Aegis Delve</a><nav>
@@ -378,4 +381,5 @@ var qs=document.querySelectorAll('#adQuick button');for(var i=0;i<qs.length;i++)
 calc();
 })();
 </script>
+<a id="backhome" href="/" title="返回作品目录">← 目录</a>
 </body></html>

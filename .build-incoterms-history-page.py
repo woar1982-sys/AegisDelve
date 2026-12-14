@@ -361,12 +361,12 @@ BODY = '''
     </div>
     <div class="note warn"><b>待核实（页面不写死）：</b>① 1936 版术语数：ICC 官网 6 个 vs 第 92 号出版物 11 项；② 空运修订 1974/1976；③ FOB 首次司法记录 1812 来自 B/C 教材，未核到原始卷宗；④ CIF 出现 1862/1895 两说；⑤ ISO 集装箱标准 1961/1964/1968 三说，本页只写"1960 年代"；⑥ 出口信用机构成立年份不给硬数字；⑦ UCP 第 1 版按"1929 通过 → 1930 实施 → 1933 更名定型"叙述。</div>
     <div class="panel" style="margin-top:16px">
-      <b>接站内：</b>
-      <a href="/scm/fulfill/incoterms/">贸易术语主页面 · 风险与物权分层</a> ｜
-      <a href="/scm/fulfill/customs-history/">海关制度史 · 一道门三次扩容</a> ｜
-      <a href="/scm/fulfill/transport/">运输与装载 · 货怎么走</a> ｜
-      <a href="/scm/fulfill/logistics/">物流网络 · 仓网与履约执行</a> ｜
-      <a href="/scm/">SCOR 主线树 · Fulfill 履约</a>
+      <b>相关页面：</b>
+      <p><a href="/scm/fulfill/incoterms/">贸易术语主页面 · 风险与物权分层</a> —— 本页讲规则怎么长出来的，那页讲现行十一个术语怎么分层。</p>
+      <p><a href="/scm/fulfill/payment/">付款方式与信用证 · 谁替谁担保</a> —— 本页讲银行怎么被塞进陌生人之间，那页讲今天这套担保怎么用、坑在哪。</p>
+      <p><a href="/scm/fulfill/customs-history/">海关制度史 · 一道门三次扩容</a> —— 同是贸易史，那页讲国门这条线，本页讲单据与信用这条线。</p>
+      <p><a href="/scm/fulfill/transport/">运输与装载 · 货怎么走</a> —— 本页讲"船舷挪到堆场"的物流倒逼，那页讲集装箱怎么改变装载。</p>
+      <p><a href="/scm/">SCOR 主线树 · 看本页在履约链上的位置</a></p>
     </div>
   </section>
 
