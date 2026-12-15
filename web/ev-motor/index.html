@@ -92,6 +92,15 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 .note{font-size:12px;line-height:1.7;color:var(--muted);background:#fbfcfa;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;margin-top:12px}
 .note b{color:var(--ink)}
 @media(max-width:900px){.cards,.lab-grid,.duo{grid-template-columns:1fr}.hero h1{font-size:26px}}
+</style><style>
+.ev-callout{position:absolute;font-size:12px;font-weight:600;letter-spacing:.045em;white-space:nowrap;text-shadow:0 1px 4px #000;transform:translate(calc(var(--dx) - 50%),var(--dy))}
+.ev-callout:after{content:"";position:absolute;top:100%;left:50%;width:1px;height:var(--len);transform-origin:top;transform:rotate(var(--angle));background:linear-gradient(currentColor,#f1ffff99)}
+#scene .scene-wrap{background:radial-gradient(ellipse at 49% 42%,#41576a,#1c2b3a 55%,#0e1824);height:clamp(330px,45vw,610px);border:0}
+#scene .scene-tag,#scene .scene-help,#scene .scene-legend{background:none;color:#d6e5f4;border:0;font-size:12px}
+.ev-views{position:absolute;right:16px;top:14px;display:flex;border-radius:7px;background:#0a142280;border:1px solid #ffffff29;padding:3px}
+.ev-views button{color:#d1deed;background:none;border:0;font-size:12px;padding:6px 14px;border-radius:4px;cursor:pointer}
+.ev-views button:hover,.ev-views button[aria-pressed=true]{background:#ffffff26;color:white}
+@media(max-width:630px){#scene .scene-help{display:none}#scene .scene-tag{font-size:11px;top:4px;left:4px}.ev-views{top:38px;right:50%;transform:translateX(50%);white-space:nowrap}#scene .scene-legend{left:0;right:0;justify-content:center;font-size:10px;bottom:5px}}
 </style></head><body>
 <header class="hd"><div class="hd-in"><a class="brand" href="/">Aegis Delve</a><nav>
 <a href="#def">名实</a><a href="#scene">整车 3D</a><a href="#compare">两种电机</a><a href="#combo">动力组合</a><a href="#lab">实验台</a><a href="#source">边界</a>
@@ -109,14 +118,14 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 </div>
 <div class="note"><b>一句话结论：</b>城市低速中载，永磁同步的高效区更贴合；高速巡航，感应异步"不上电时"几乎零拖曳。这也是为什么主驱常用永磁、辅驱倾向异步——异步赢在"歇着时不吃电"，不是赢在高速全力输出；上电硬拼高速，异步转差发热反而是短板——<b>是分工，不是替代</b>。</div>
 </section>
-<section class="sec" id="scene"><div class="sec-h"><span class="no">02</span><h2>看整车 · 半透明车身里的前后驱动电机</h2><span class="hint">拖拽旋转，看电机装在哪</span></div><div class="scene-wrap"><canvas id="gl" aria-label="可拖拽旋转的三维电动车，半透明车身内显示前后电机"></canvas><div class="scene-overlay"><div class="scene-tag" id="scene-tag">前轴 PMSM · 后轴 PMSM</div><div class="scene-legend"><span><i style="background:#15715c"></i>永磁同步 PMSM</span><span><i style="background:#8271a1"></i>感应异步 IM</span><span><i style="background:#cb7136"></i>动力流</span></div><div class="scene-help">拖拽旋转 · 滚轮缩放 · 双指捏合</div><div class="scene-err" id="scene-err">当前浏览器或设备未能启用 WebGL，3D 视图不可用。<br>下方文字与曲线对比仍可正常阅读。</div></div></div>
+<section class="sec" id="scene"><div class="sec-h"><span class="no">02</span><h2>看整车 · 半透明车身里的前后驱动电机</h2><span class="hint">拖拽旋转，看电机装在哪</span></div><div class="scene-wrap"><canvas id="gl" aria-label="可拖拽旋转的三维电动车，半透明车身内显示前后电机"></canvas><div class="ev-views"><button id="view-cut">透视</button><button id="view-deck">底盘</button><button id="view-body">外观</button></div><div class="scene-overlay"><div class="scene-tag" id="scene-tag">前轴 PMSM · 后轴 PMSM</div><div class="scene-legend"><span><i style="background:#16dbb6"></i>永磁同步 PMSM</span><span><i style="background:#b08bff"></i>感应异步 IM</span><span><i style="background:#ff852a"></i>动力流</span></div><div class="scene-help">拖拽旋转 · 滚轮缩放 · 双指捏合</div><div class="scene-err" id="scene-err">当前浏览器或设备未能启用 WebGL，3D 视图不可用。<br>下方文字与曲线对比仍可正常阅读。</div></div></div>
 <div class="controls">
-<div class="ctl"><label>车身透明度 <output id="opa-out" style="float:right;color:var(--ink);font-weight:700">0.28</output></label><input id="opa" type="range" min="0.05" max="1" step="0.01" value="0.28"><div class="rangehead"><span>越透明越能看清电机</span><span>实体</span></div></div>
+<div class="ctl"><label>车身不透明度 <output id="opa-out" style="float:right;color:var(--ink);font-weight:700">0.28</output></label><input id="opa" type="range" min="0" max="1" step="0.01" value="0.28"><div class="rangehead"><span>越透明越能看清电机</span><span>实体</span></div></div>
 <div class="ctl"><label>前轴电机</label><div class="seg" id="front-seg"><button data-axle="front" data-type="none">无</button><button data-axle="front" data-type="pmsm" class="active">PMSM</button><button data-axle="front" data-type="im">IM</button></div><div class="hint" style="margin-top:6px">车头在 +Z 方向（前灯一侧）</div></div>
 <div class="ctl"><label>后轴电机</label><div class="seg" id="rear-seg"><button data-axle="rear" data-type="none">无</button><button data-axle="rear" data-type="pmsm" class="active">PMSM</button><button data-axle="rear" data-type="im">IM</button></div><div class="hint" style="margin-top:6px">车尾在 −Z 方向（尾灯一侧）</div></div>
-<div class="ctl"><label>显示与视角</label><div class="row"><button id="spin" class="ghost">⏸ 暂停旋转</button><button id="flow" class="ghost">⏸ 暂停动力流</button><button id="resetview" class="ghost">复位视角</button></div></div>
+<div class="ctl"><label>显示与视角</label><div class="row"><button id="spin" class="ghost">▶ 自动旋转</button><button id="flow" class="ghost">⏸ 暂停动力流</button><button id="resetview" class="ghost">复位视角</button></div></div>
 </div>
-<p class="hint" style="margin-top:10px">车身侧影素材来自 <a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo · car side view silhouette</a>（SVG Repo License，免费商用可改无需署名），本页将侧视轮廓采样后三维挤出，仅作几何载体；前后电机、半透明与动力流为本页程序化生成，不代表任何量产车的真实布置。</p>
+<p class="hint" style="margin-top:10px">切换到「底盘」可沿橙色高压线查看电池包与前后电驱的连接。电驱外壳颜色表示电机类型，部件比例与走线仅作教学示意。</p>
 </section>
 
 <section class="sec" id="compare"><div class="sec-h"><span class="no">03</span><h2>两种电机 · 原理、剖面与特性</h2><span class="hint">剖面 / 转子特写 / 效率曲线 / 动作链条</span></div>
@@ -318,7 +327,7 @@ footer{max-width:1500px;margin:auto;padding:0 26px 70px;color:var(--muted);font-
 <li>装机占比：产业在线等公开行业数据（2024 年中国新能源驱动电机永磁同步占比约 96%）。数值为行业口径，非某型号保证值。</li>
 <li>电机效率与功率密度区间参考：公开行业资料与百科条目（PMSM 峰值效率常见 97–98.5%、乘用车装机占比约 8 成；IM 无稀土、高速区间表现好）。数值为典型范围，非某型号保证值。</li>
 <li>结构原理参考：<a href="https://zh.wikipedia.org/wiki/%E6%B0%B8%E7%A3%81%E5%90%8C%E6%AD%A5%E7%94%B5%E5%8A%A8%E6%9C%BA" target="_blank" rel="noopener noreferrer">永磁同步电机</a>、<a href="https://zh.wikipedia.org/wiki/%E6%84%9F%E5%BA%94%E7%94%B5%E5%8A%A8%E6%9C%BA" target="_blank" rel="noopener noreferrer">感应异步电机</a> 的原理条目，以及同步转速 <span class="formula">n = 60f/p</span>、转差率 <span class="formula">s = (nₛ − n)/nₛ</span> 的通用定义。</li>
-<li>车身几何：侧影素材来自 <a href="https://www.svgrepo.com/svg/97247/commercial-car-side-view-silhouette" target="_blank" rel="noopener noreferrer">SVG Repo · car side view silhouette</a>（SVG Repo License，免费商用可改无需署名），本页采样后三维挤出；3D 引擎为 <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">three.js r160</a>（MIT）。</li>
+<li>整车采用本站原创参数化模型，造型参考 <a href="https://newsroom.porsche.com/en_US/products/taycan/exterior-design-18551.html">Taycan 外观设计</a>与 <a href="https://newsroom.porsche.com/en/press-kits/panamera/exterior-design.html">Panamera 车尾设计</a>，布局参考现代汽车集团的 <a href="https://www.hyundaimotorgroup.com/en/story/CONT0000000000089104" target="_blank" rel="noopener noreferrer">E-GMP 平台</a>与<a href="https://www.hyundaimotorgroup.com/en/story/CONT0000000000031487" target="_blank" rel="noopener noreferrer">前后电驱总成</a>示意图。渲染使用 <a href="https://threejs.org/">Three.js r160</a>（MIT）。</li>
 <li>转子特写照片：<a href="https://commons.wikimedia.org/wiki/File:Squirrel-motor.jpg" target="_blank" rel="noopener noreferrer">Squirrel-motor</a>（Joe pharos, CC BY-SA 3.0）与 <a href="https://commons.wikimedia.org/wiki/File:Wirnik_by_Zureks.jpg" target="_blank" rel="noopener noreferrer">Wirnik by Zureks</a>（Zureks, CC BY-SA 3.0），经缩放压缩后内嵌；两图仅作结构对照，非本文示意图对应型号。V 型磁钢与鼠笼示意均为本页按教材拓扑教学重绘。</li>
 <li>转子机理与转矩方程出处：汤蕴璆《电机学》、《变频器应用基础》（第 2 版）、MIT 6.061 感应电机讲义（转差定义与转差功率）；《车用电机原理及应用》8.3.3、西莫电子期刊第 15 期（永磁/磁阻转矩方程）；《多相永磁同步电机及其驱动》图 1.7/1.8（转子拓扑）。</li>
 </ul>
@@ -609,107 +618,449 @@ $('combo-btn').addEventListener('click',safe(function(){renderCombo();toast('已
 
 /* ===== 3D 整车 ===== */
 (function init3D(){
-  var canvas=$('gl');var renderer,scene,camera,car=null,ready=false;
-  var frontMotor=null,rearMotor=null,frontFlow=[],rearFlow=[],battery=null;
-  var yaw=0.6,pitch=0.22,dist=8.2,spin=true,flowOn=true,t0=performance.now(),raf=0;
-  
-  var COL={pmsm:0x15715c,im:0x8271a1};
-  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});}catch(e){$('scene-err').style.display='flex';return}
-  if(!renderer||!renderer.getContext()){$('scene-err').style.display='flex';return}
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.setClearColor(0xe8f0ea,1);
-  scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe8f0ea,12,26);
-  camera=new THREE.PerspectiveCamera(42,1,0.1,100);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xb8ccc0,2.1));
-  var d1=new THREE.DirectionalLight(0xffffff,2.0);d1.position.set(5,9,7);scene.add(d1);
-  var d2=new THREE.DirectionalLight(0xcfe4d8,0.8);d2.position.set(-6,4,-5);scene.add(d2);
-  var grid=new THREE.GridHelper(24,24,0xb9cfc2,0xd7e5dc);grid.position.y=-0.01;scene.add(grid);
-  var ground=new THREE.Mesh(new THREE.CircleGeometry(11,64),new THREE.MeshStandardMaterial({color:0xdfeae1,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-0.02;scene.add(ground);
-  function makeMotor(color,isPMSM){
-    var g=new THREE.Group();
-    var housing=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.44,32),new THREE.MeshStandardMaterial({color:color,metalness:.55,roughness:.35,transparent:true,opacity:.92}));
-    housing.rotation.z=Math.PI/2;g.add(housing);
-    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.30,0.045,10,30),new THREE.MeshStandardMaterial({color:0xf4f8f4,metalness:.6,roughness:.3}));ring.rotation.y=Math.PI/2;ring.position.x=.23;g.add(ring);
-    var shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.78,16),new THREE.MeshStandardMaterial({color:0x708278,metalness:.7,roughness:.3}));shaft.rotation.z=Math.PI/2;g.add(shaft);
-    if(isPMSM){for(var i=0;i<8;i++){var a=i*Math.PI/4;var m=new THREE.Mesh(new THREE.BoxGeometry(.3,.1,.14),new THREE.MeshStandardMaterial({color:i%2?0xcb7136:0xf0d9a8,metalness:.4,roughness:.45}));m.position.set(0,.24*Math.cos(a),.24*Math.sin(a));m.rotation.x=a;g.add(m)}}
-    else{for(var j=0;j<12;j++){var b=j*Math.PI/6;var bar=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.34,8),new THREE.MeshStandardMaterial({color:0xe9dff3,metalness:.6,roughness:.35}));bar.rotation.z=Math.PI/2;bar.position.set(0,.25*Math.cos(b),.25*Math.sin(b));g.add(bar)}}
-    return g;
+  const canvas=$('gl'), T=window.THREE, pi=Math.PI, V=T.Vector3;
+  let renderer;
+  try { renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true}); }
+  catch(e){ $('scene-err').style.display='flex'; return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new T.Scene(), camera=new T.PerspectiveCamera(26,1,.025,50);
+  function add(parent,obj,x=0,y=0,z=0){
+    parent.add(obj); obj.position.set(x,y,z); return obj;
   }
-  function makeFlow(color){
-    var g=new THREE.Group(),dots=[];
-    for(var i=0;i<7;i++){var s=new THREE.Mesh(new THREE.SphereGeometry(.055,10,10),new THREE.MeshBasicMaterial({color:color}));g.add(s);dots.push(s)}
-    var line=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.2,8),new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:.45}));
-    line.rotation.x=Math.PI/2;g.add(line);g.userData.dots=dots;return g;
+  const group=(p,...xyz)=>add(p,new T.Group(),...xyz);
+  const mesh=(p,g,m,...xyz)=>add(p,new T.Mesh(g,m),...xyz);
+  const metal=(color,metalness=.66,roughness=.29)=>new T.MeshStandardMaterial({color,metalness,roughness});
+  const flat=color=>new T.MeshBasicMaterial({color});
+  const box=(p,m,x,y,z,w,h,d)=>mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z);
+  function drum(p,m,x,y,z,r,l,n=48){
+    const a=mesh(p,new T.CylinderGeometry(r,r,l,n),m,x,y,z);
+    a.rotation.z=pi/2; return a;
   }
-  function loadCar(){
-    /* 车身侧影：SVG Repo #97247 家用三厢剪影（CC0 级开放许可），采样挤出；车头 +Z */
-    var PTS=[[1.075,1.007],[1.073,1.008],[1.064,1.015],[1.048,1.026],[1.024,1.041],[0.995,1.06],[0.959,1.083],[0.917,1.107],[0.871,1.134],[0.819,1.162],[0.764,1.191],[0.704,1.221],[0.641,1.25],[0.576,1.278],[0.507,1.304],[0.437,1.329],[0.364,1.351],[0.291,1.37],[0.239,1.381],[0.154,1.394],[0.059,1.404],[-0.041,1.412],[-0.147,1.417],[-0.257,1.42],[-0.368,1.42],[-0.479,1.419],[-0.589,1.417],[-0.696,1.413],[-0.799,1.408],[-0.895,1.402],[-0.983,1.396],[-1.061,1.389],[-1.128,1.383],[-1.182,1.376],[-1.222,1.37],[-1.246,1.365],[-1.287,1.354],[-1.336,1.34],[-1.39,1.324],[-1.448,1.304],[-1.509,1.284],[-1.572,1.262],[-1.634,1.239],[-1.696,1.216],[-1.756,1.194],[-1.812,1.173],[-1.862,1.154],[-1.907,1.137],[-1.944,1.123],[-1.972,1.112],[-1.99,1.105],[-1.996,1.102],[-1.998,1.103],[-2.011,1.104],[-2.033,1.107],[-2.062,1.11],[-2.098,1.113],[-2.138,1.115],[-2.182,1.117],[-2.228,1.118],[-2.273,1.117],[-2.318,1.113],[-2.36,1.108],[-2.398,1.099],[-2.43,1.087],[-2.455,1.072],[-2.471,1.052],[-2.477,1.028],[-2.472,0.998],[-2.465,0.978],[-2.457,0.951],[-2.452,0.928],[-2.45,0.908],[-2.45,0.891],[-2.453,0.875],[-2.457,0.861],[-2.463,0.848],[-2.47,0.836],[-2.478,0.822],[-2.487,0.808],[-2.496,0.792],[-2.506,0.774],[-2.515,0.753],[-2.524,0.729],[-2.533,0.701],[-2.54,0.668],[-2.544,0.645],[-2.547,0.612],[-2.547,0.581],[-2.545,0.552],[-2.541,0.525],[-2.535,0.5],[-2.527,0.478],[-2.519,0.457],[-2.51,0.438],[-2.501,0.422],[-2.492,0.408],[-2.483,0.396],[-2.475,0.386],[-2.468,0.378],[-2.463,0.372],[-2.459,0.369],[-2.458,0.368],[-2.342,0.311],[-2.315,0.31],[-2.29,0.31],[-2.265,0.31],[-2.24,0.31],[-2.216,0.309],[-2.192,0.309],[-2.168,0.308],[-2.146,0.307],[-2.123,0.306],[-2.101,0.305],[-2.079,0.304],[-2.058,0.303],[-2.038,0.302],[-2.017,0.301],[-1.998,0.299],[-1.978,0.298],[-1.965,0.297],[-1.966,0.298],[-1.966,0.299],[-1.966,0.301],[-1.966,0.302],[-1.966,0.303],[-1.966,0.304],[-1.966,0.305],[-1.966,0.307],[-1.966,0.308],[-1.966,0.309],[-1.966,0.31],[-1.966,0.312],[-1.967,0.313],[-1.967,0.314],[-1.967,0.315],[-1.967,0.316],[-1.967,0.317],[-1.965,0.355],[-1.958,0.392],[-1.948,0.428],[-1.934,0.463],[-1.917,0.495],[-1.896,0.527],[-1.872,0.556],[-1.845,0.583],[-1.816,0.608],[-1.784,0.63],[-1.749,0.65],[-1.713,0.667],[-1.674,0.681],[-1.634,0.692],[-1.592,0.7],[-1.549,0.704],[-1.52,0.705],[-1.476,0.703],[-1.433,0.698],[-1.392,0.689],[-1.353,0.677],[-1.315,0.662],[-1.279,0.644],[-1.245,0.623],[-1.214,0.6],[-1.185,0.574],[-1.159,0.546],[-1.137,0.516],[-1.117,0.485],[-1.101,0.451],[-1.088,0.416],[-1.079,0.38],[-1.074,0.343],[-1.073,0.317],[-1.073,0.312],[-1.073,0.307],[-1.073,0.302],[-1.074,0.297],[-1.074,0.292],[-1.075,0.287],[-1.075,0.282],[-1.076,0.277],[-1.076,0.272],[-1.077,0.267],[-1.078,0.262],[-1.079,0.257],[-1.08,0.252],[-1.081,0.247],[-1.082,0.242],[-1.083,0.237],[1.084,0.234],[1.083,0.237],[1.082,0.242],[1.081,0.247],[1.08,0.252],[1.079,0.257],[1.078,0.262],[1.077,0.267],[1.077,0.272],[1.076,0.277],[1.075,0.282],[1.075,0.287],[1.075,0.292],[1.074,0.297],[1.074,0.302],[1.074,0.307],[1.074,0.312],[1.074,0.317],[1.074,0.343],[1.079,0.38],[1.088,0.416],[1.101,0.451],[1.117,0.485],[1.137,0.516],[1.16,0.546],[1.186,0.574],[1.214,0.6],[1.246,0.623],[1.279,0.644],[1.315,0.662],[1.353,0.677],[1.393,0.689],[1.434,0.698],[1.476,0.703],[1.52,0.705],[1.55,0.704],[1.593,0.7],[1.634,0.692],[1.675,0.681],[1.713,0.667],[1.75,0.65],[1.784,0.63],[1.816,0.608],[1.846,0.583],[1.872,0.556],[1.896,0.527],[1.917,0.495],[1.935,0.463],[1.949,0.428],[1.959,0.392],[1.965,0.355],[1.967,0.317],[1.967,0.314],[1.967,0.309],[1.967,0.304],[1.967,0.298],[1.966,0.293],[1.966,0.288],[1.965,0.283],[1.965,0.278],[1.964,0.273],[1.963,0.268],[1.963,0.263],[1.962,0.258],[1.961,0.253],[1.96,0.249],[1.959,0.244],[1.958,0.239],[1.957,0.234],[2.279,0.237],[2.287,0.246],[2.295,0.254],[2.304,0.26],[2.313,0.266],[2.323,0.271],[2.332,0.276],[2.342,0.279],[2.351,0.282],[2.36,0.285],[2.368,0.287],[2.376,0.288],[2.382,0.289],[2.388,0.29],[2.392,0.29],[2.395,0.29],[2.397,0.29],[2.402,0.294],[2.416,0.306],[2.428,0.321],[2.438,0.339],[2.448,0.358],[2.455,0.379],[2.462,0.401],[2.467,0.424],[2.471,0.447],[2.474,0.47],[2.477,0.493],[2.478,0.514],[2.479,0.534],[2.48,0.553],[2.48,0.569],[2.48,0.583],[2.479,0.594],[2.479,0.6],[2.476,0.609],[2.471,0.619],[2.465,0.629],[2.457,0.641],[2.448,0.653],[2.439,0.664],[2.428,0.676],[2.418,0.688],[2.407,0.699],[2.397,0.709],[2.387,0.719],[2.379,0.727],[2.371,0.734],[2.365,0.74],[2.361,0.744],[2.359,0.745],[2.34,0.755],[2.274,0.784],[2.197,0.811],[2.11,0.837],[2.015,0.86],[1.915,0.883],[1.812,0.903],[1.707,0.922],[1.604,0.939],[1.504,0.954],[1.409,0.967],[1.322,0.979],[1.245,0.988],[1.18,0.996],[1.128,1.002],[1.093,1.005],[1.076,1.007]];
-    var paint=new THREE.MeshStandardMaterial({color:0xd8e4da,metalness:.28,roughness:.5,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide});paint.name='paint';
-    var tireM=new THREE.MeshStandardMaterial({color:0x253129,roughness:.92});tireM.name='tire';
-    var hubM=new THREE.MeshStandardMaterial({color:0xcfd9d2,metalness:.75,roughness:.3});hubM.name='hub';
-    var headlampM=new THREE.MeshStandardMaterial({color:0xf7faf3,emissive:0xf2f7ea,emissiveIntensity:.85,roughness:.3});headlampM.name='lamp';
-    var tailM=new THREE.MeshStandardMaterial({color:0xd05a48,emissive:0xc0392b,emissiveIntensity:.75,roughness:.35});tailM.name='lamp';
-    car=new THREE.Group();
-    var sh=new THREE.Shape();sh.moveTo(PTS[0][0],PTS[0][1]);
-    for(var i=1;i<PTS.length;i++)sh.lineTo(PTS[i][0],PTS[i][1]);
-    sh.closePath();
-    var bodyGeo=new THREE.ExtrudeGeometry(sh,{depth:1.84,bevelEnabled:true,bevelThickness:.045,bevelSize:.04,bevelSegments:2,curveSegments:1});
-    bodyGeo.translate(0,0,-.92);bodyGeo.rotateY(-Math.PI/2);
-    var body=new THREE.Mesh(bodyGeo,paint);body.name='body';car.add(body);
-    function wheel(x,z){var w=new THREE.Group();
-      var t=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.26,28),tireM);t.rotation.z=Math.PI/2;w.add(t);
-      var h=new THREE.Mesh(new THREE.CylinderGeometry(.21,.21,.27,20),hubM);h.rotation.z=Math.PI/2;w.add(h);
-      var c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.28,12),tireM);c.rotation.z=Math.PI/2;w.add(c);
-      w.position.set(x,.36,z);return w}
-    car.add(wheel(-.78,1.52));car.add(wheel(.78,1.52));car.add(wheel(-.78,-1.52));car.add(wheel(.78,-1.52));
-    /* 车头 +Z 日行灯 / 车尾 -Z 贯穿尾灯 */
-    var hl=new THREE.Mesh(new THREE.BoxGeometry(.34,.07,.06),headlampM);hl.position.set(-.56,.62,2.42);car.add(hl);
-    var hr=hl.clone();hr.position.x=.56;car.add(hr);
-    var tl=new THREE.Mesh(new THREE.BoxGeometry(1.30,.06,.05),tailM);tl.position.set(0,.70,-2.50);car.add(tl);
-    scene.add(car);
-    // 电机放在前后轴（车头 +Z）
-    frontMotor=makeMotor(COL.pmsm,true);frontMotor.position.set(0,.42,1.52);scene.add(frontMotor);
-    rearMotor=makeMotor(COL.pmsm,true);rearMotor.position.set(0,.42,-1.52);scene.add(rearMotor);
-    frontFlow=makeFlow(0xcb7136);frontFlow.position.set(0,.42,1.52);scene.add(frontFlow);
-    rearFlow=makeFlow(0xcb7136);rearFlow.position.set(0,.42,-1.52);scene.add(rearFlow);
-    battery=new THREE.Mesh(new THREE.BoxGeometry(1.1,.08,1.7),new THREE.MeshStandardMaterial({color:0xcb7136,transparent:true,opacity:.55,emissive:0x7a3d12,emissiveIntensity:.35}));battery.position.set(0,.25,0);scene.add(battery);
-    ready=true;window.EV3D.api.setMotors(state.front,state.rear);
+  function tube(p,m,pts,r){
+    const path=new T.CatmullRomCurve3(pts.map(a=>new V(...a)));
+    return mesh(p,new T.TubeGeometry(path,Math.max(16,pts.length*2),r,6),m);
   }
-  window.EV3D={api:{setMotors:function(f,r){
-    if(!ready)return;
-    function apply(type,m,flow){
-      var isOn=type!=='none';m.visible=isOn;flow.visible=isOn;
-      if(!isOn)return;
-      var isP=type==='pmsm';
-      var col=isP?COL.pmsm:COL.im;
-      m.clear();
-      var nm=makeMotor(col,isP);for(var i=nm.children.length-1;i>=0;i--){var ch=nm.children[i];m.add(ch)}
-      var dots=flow.userData.dots;dots.forEach(function(d){d.material.color.setHex(col)});
+  const sides=[-1,1], axle=1.49;
+  const alloy=metal(0xc4d4de), graphite=metal(0x344353), rubber=metal(0x151a22,.08,.68),
+    chrome=metal(0xe3efff,.86,.17), black=metal(0x10161e), copper=metal(0xff8128,.34),
+    led=flat(0xf2ffff), red=flat(0xff3843), amber=flat(0xff852a);
+  // 环境反射来自本地绘制的棚灯和地平线。
+  const studio=document.createElement('canvas');
+  studio.width=512; studio.height=256;
+  const ctx=studio.getContext('2d'), gradient=ctx.createLinearGradient(0,0,0,256);
+  ['#b6cbe1','#354b62','#f7fdff','#152232','#607289','#111827'].forEach((c,i)=>gradient.addColorStop([0,.29,.42,.5,.66,1][i],c));
+  ctx.fillStyle=gradient; ctx.fillRect(0,0,512,256);
+  ctx.fillStyle='#fff'; for(let i=0;i<4;i++)ctx.fillRect(i*128,45,92,27);
+  scene.environment=new T.CanvasTexture(studio);
+  scene.environment.mapping=T.EquirectangularReflectionMapping;
+  scene.environment.colorSpace=T.SRGBColorSpace;
+  add(scene,new T.DirectionalLight(0xe0f6ff,2.6),4,7,2);
+  add(scene,new T.DirectionalLight(0xc1d9ff,3.2),-4,3,-3);
+  scene.add(new T.HemisphereLight(0xe1eeff,0x546276,1.1));
+  function shadow(x,z,w,d){
+    const c=document.createElement('canvas');c.width=c.height=128;
+    const a=c.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'#000d');g.addColorStop(.52,'#0009');g.addColorStop(1,'#0000');
+    a.fillStyle=g;a.fillRect(0,0,128,128);
+    mesh(scene,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}),x,0,z).rotation.x=-pi/2;
+  }
+  shadow(0,0,3.6,6.7);
+  // 车身截面依次为纵坐标、半宽、肩线高度、顶面高度和顶面半宽。
+  const shell=group(scene), skins=[];
+  function skin(color,base,solid=1){
+    const m=metal(color,.49,.22);
+    m.transparent=true; m.side=T.DoubleSide; m.forceSinglePass=true;
+    skins.push({m,base,solid});return m;
+  }
+  const liner=skin(0x0d141d,.08),paint=skin(0xadc7de,.245), glass=skin(0x20354a,.32,1),
+    trim=skin(0x18283a,.56), edge=skin(0xc4e6ff,.56), seam=skin(0x233548,.47);
+  const stations=[
+    [-2.44,.886,.776,.801,.60],[-2.388,.921,.799,.811,.614],[-2.24,.966,.841,.838,.635],
+    [-2.04,1.003,.886,.91,.636],[-1.74,1.021,.929,1.016,.605],[-1.49,1.011,.937,1.107,.588],
+    [-1.16,.97,.903,1.222,.595],[-.81,.94,.874,1.311,.608],[-.44,.926,.852,1.363,.615],
+    [-.12,.921,.837,1.361,.613],[.16,.928,.829,1.308,.622],[.48,.937,.822,1.162,.647],
+    [.79,.951,.824,.983,.678],[1.04,.973,.837,.847,.66],[1.48,.998,.843,.776,.61],
+    [1.78,.99,.791,.713,.576],[2.01,.963,.69,.62,.546],[2.22,.912,.558,.524,.485],
+    [2.34,.87,.49,.491,.413],[2.4,.804,.457,.469,.36]
+  ];
+  function section(z){
+    let i=0;while(i<stations.length-2&&stations[i+1][0]<z)i++;
+    const a=stations[Math.max(i-1,0)],b=stations[i],c=stations[i+1],d=stations[Math.min(i+2,stations.length-1)];
+    const h=c[0]-b[0],t=(z-b[0])/h;
+    return b.map((v,k)=>v+(c[k]-v)*t*t*(3-2*t)+h*t*(1-t)*((1-t)*(c[k]-a[k])/(c[0]-a[0])-t*(d[k]-v)/(d[0]-b[0])));
+  }
+  // 尾部纵剖面，按后窗下沿、扰流唇、灯槽、保险杠和扩散器分层。
+  // 每层依次为中心高度、向后偏移、外缘半宽和外缘高度。
+  const tail=[
+    [.801,0,.758,.783],[.782,.026,.794,.77],[.76,.022,.835,.753],
+    [.73,-.004,.861,.739],[.674,-.018,.876,.707],[.615,-.024,.887,.647],
+    [.493,-.039,.888,.532],[.425,.005,.878,.435],[.374,.011,.862,.361],
+    [.324,-.009,.837,.299],[.249,-.062,.79,.246],[.211,-.115,.768,.208]
+  ];
+  function profile(z,s){
+    const [,w,b,h,u]=section(z), dz=Math.abs(Math.abs(z)-axle);
+    const arch=dz<.399?.36+Math.sqrt(.399**2-dz**2):.36-(dz-.399)*6;
+    const low=Math.max(arch,.128+.092*Math.max(0,-z-1.9));
+    const cabin=Math.max(0,Math.min(1,(h-b)*4));
+    const shoulder=b+.015;
+    const points=[[0,h],[u*.8,h-.014],[u,h-.043*cabin],[u+.052,h-.082*cabin],
+      [w-.128,b+.02*cabin],[w-.079,shoulder],[w-.036,b+.002],[w-.009,b-.027],
+      [w,b-.065],[w-.008,b-.104],[w-.032,b-.175],[w-.07,.408],[w-.063,.265],
+      [w-.021,.198],[w-.023,.158],[w-.061,low]];
+    return points.map(([x,y],i)=>{
+      // 轮眉沿胎面向外扩，车头和车尾的包角向两侧回收。
+      if(i>=8){
+        const nose=Math.min(1,Math.max(0,(z-1.94)/.46));
+        y=y*(1-nose)+nose*[.387,.364,.328,.295,.228,.189,.157,.128][i-8];
+        const flare=Math.min(1,Math.max(0,(.62-dz)*5));
+        x+=(w-x-.006)*flare;y=Math.max(low,y);
+      }
+      const end=Math.max(0,(Math.abs(z)-1.93)/.51);
+      const wrap=Math.sign(z)*end**2*((z>0?.184:.145)*(x/w)**3+Math.max(0,.4-y)*.44);
+      const t=Math.min(1,Math.max(0,(-z-1.91)/.53));
+      if(t>0&&i>=4){
+        const [,d,width,height]=tail[i-4], f=t*t;
+        // 沿后悬单调收窄，避免车身末端折返。
+        const along=t*(1.31-.31*t);
+        const from=[.892,.941,.984,1.011,1.02,1.015,1.012,1.009,1.006,1.003,1.001,.994][i-4];
+        const start=[.912,.926,.913,.886,.848,.809,.738,.408,.265,.198,.158,.13][i-4];
+        const sideWidth=from+(width-from)*f;
+        const fade=Math.min(1,t*6);
+        return [s*(x+(sideWidth-x)*fade),y+(start+(height-start)*along-y)*fade,z+t*(.178-d*.43)];
+      }
+      return [s*x,y,z-wrap];
+    });
+  }
+  // 沿车长放样。左右轮拱直接裁在车身下缘。
+  function panel(rows,m){
+    const geo=new T.BufferGeometry(),n=rows[0].length,idx=[];
+    for(let j=1;j<rows.length;j++)for(let k=1;k<n;k++){
+      const i=j*n+k;idx.push(i-n-1,i-n,i,i-n-1,i,i-1);
     }
-    apply(f,frontMotor,frontFlow);apply(r,rearMotor,rearFlow);
-  }},setMotors:function(f,r){window.EV3D.api.setMotors(f,r)}};
-  function resize(){var w=canvas.clientWidth||600,h=canvas.clientHeight||400;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-  window.addEventListener('resize',resize);resize();loadCar();
-  // 交互
-  var drag=false,lx=0,ly=0;
-  canvas.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',function(e){if(!drag)return;yaw+=(e.clientX-lx)*.008;pitch=Math.max(-.35,Math.min(.9,pitch+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY});
-  canvas.addEventListener('pointerup',function(){drag=false});
-  canvas.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(5,Math.min(14,dist+e.deltaY*.008))},{passive:false});
-  $('opa').addEventListener('input',safe(function(){var v=parseFloat(this.value);$('opa-out').textContent=v.toFixed(2);if(!car)return;car.traverse(function(o){if(!o.isMesh)return;var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){if(m&&m.transparent)m.opacity=v})})}));
-  function toggleSpin(){spin=!spin;$('spin').textContent=spin?'⏸ 暂停旋转':'▶ 自动旋转'}
-  $('spin').addEventListener('click',safe(toggleSpin));
-  $('flow').addEventListener('click',safe(function(){flowOn=!flowOn;$('flow').textContent=flowOn?'⏸ 暂停动力流':'▶ 播放动力流'}));
-  $('resetview').addEventListener('click',safe(function(){yaw=.6;pitch=.22;dist=8.2}));
-  function frame(now){
-    raf=requestAnimationFrame(frame);var t=(now-t0)/1000;
-    if(spin&&!drag)yaw+=.0025;
-    camera.position.set(dist*Math.sin(yaw)*Math.cos(pitch),1.3+dist*Math.sin(pitch),dist*Math.cos(yaw)*Math.cos(pitch));
-    camera.lookAt(0,.65,0);
-    if(ready&&flowOn){[[frontFlow,1.52],[rearFlow,-1.52]].forEach(function(pair){var f=pair[0],zz=pair[1];if(!f.visible)return;f.userData.dots.forEach(function(d,i){var u=((t*.55+i/7)%1);d.position.set(0,.42-u*.03,(1-u)*zz*0.55)})})}
-    renderer.render(scene,camera);
+    geo.setAttribute('position',new T.Float32BufferAttribute(rows.flat(2),3));
+    geo.setIndex(idx);geo.computeVertexNormals();mesh(shell,geo,m);
   }
-  raf=requestAnimationFrame(frame);
+  const range=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+  for(const s of sides){
+    const line=(a,b,k,m,r=.003)=>tube(shell,m,range(a,b,60).map(z=>profile(z,s)[k]),r);
+    const rows=range(-2.44,2.4,320).map(z=>profile(z,s));
+    panel(rows.map(r=>r.slice(4)),paint);
+    for(const [a,b,m] of [[-2.44,-2.036,paint],[-2.036,.94,glass],[.94,2.4,paint]]){
+      const top=range(a,b,100).map(z=>profile(z,s));
+      if(s===1)panel(top.map(r=>[...r.slice(1,3).reverse().map(([x,y,z])=>[-x,y,z]),...r.slice(0,3)]),m);
+      panel(top.map(r=>r.slice(2,4)),paint);
+    }
+    // 侧窗上下沿在 C 柱前收尖，独立控制前后三角窗与立柱。
+    const paneAt=(z,t)=>{
+      const r=profile(z,s), a=r[4],b=r[3];
+      return a.map((v,i)=>v+(b[i]-v)*t+(i===0?s*.016*t*(1-t):0));
+    };
+    const bounds=z=>{
+      const t=Math.max(0,Math.min(1,(z+1.50)/2.33));
+      return [.04+.64*(1-t)**7+.12*t**12,.94-.26*(1-t)**14-.78*t**12];
+    };
+    for(const [a,b,m] of [[-2.44,-1.50,paint],[-1.50,-.322,glass],[-.322,-.264,trim],[-.264,.83,glass],[.83,2.4,paint]]){
+      const zs=range(a,b,90);
+      if(m===paint){panel(zs.map(z=>[paneAt(z,0),paneAt(z,1)]),m);continue}
+      for(let i=0;i<3;i++)panel(zs.map(z=>{
+        const t=[0,...bounds(z),1];return [paneAt(z,t[i]),paneAt(z,t[i+1])];
+      }),i===1?m:paint);
+    }
+    for(let i=0;i<2;i++)tube(shell,edge,range(-1.50,.83,84).map(z=>paneAt(z,bounds(z)[i])),.005);
+    line(-2.036,1.02,2,edge,.005);
+    line(-2.39,2.35,6,edge,.003);
+    line(-1.06,1.06,13,trim,.021);
+    for(const sign of sides)line(sign*axle-.43,sign*axle+.43,15,edge,.007);
+    for(const sign of sides){
+      const arch=range(-.43,.43,90).map(t=>profile(sign*axle+t,s)[15]);
+      panel(arch.map(([x,y,z])=>[[x,y,z],[s*.69,y,z],[s*.69,.14,z]]),liner);
+    }
+    for(const z of [-1.29,-.3,.84]){
+      const path=profile(z,s).slice(4,9);
+      for(let k=9;k<=13;k++){
+        const t=(k-8)/5;
+        path.push(profile(z+(z<-1?.247:-.033)*Math.sin(t*pi/2),s)[k]);
+      }
+      tube(shell,seam,path.map(([x,y,z])=>[x+s*.003,y,z]),.003);
+    }
+    for(const z of [-.925,-.146]){
+      const [x,y]=profile(z,s)[8];box(shell,trim,x,y,z,.016,.021,.147);
+    }
+    tube(shell,trim,[[s*.84,.855,.676],[s*1.008,.918,.619]],.018);
+    const mirror=mesh(shell,new T.SphereGeometry(1,24,12),paint,s*1.046,.931,.617);
+    mirror.scale.set(.116,.046,.075);
+    for(const z of [-2.036,.94])tube(shell,edge,profile(z,s).slice(0,3),.004);
+    tube(shell,edge,range(1,2.25,45).map(z=>profile(z,s)[2]),.003);
+    // 沿翼子板布置分体灯组。
+    const lamp=[[s*.495,.521,2.204],[s*.624,.551,2.169],[s*.769,.588,2.114],[s*.86,.638,2.029]];
+    tube(shell,trim,lamp,.048);
+    for(const offset of [-.015,.016])tube(shell,led,lamp.map(([x,y,z])=>[x*1.009,y+.035+offset,z+.03-offset]),.007);
+    tube(shell,trim,[[s*.86,.52,2.084],[s*.865,.404,2.117],[s*.826,.225,2.162]],.034);
+  }
+  // 横向包覆至两侧轮肩。尾灯与饰板共用表面坐标，随曲面收窄。
+  function tailPoint(t,k,out=0){
+    const i=Math.min(10,Math.floor(k)),u=k-i;
+    function point(j){
+      const [h,d,w,y]=tail[j],v=Math.abs(t);
+      if(j===0){
+        const row=profile(-2.44,1),x=v*w;
+        let n=0;while(n<3&&x>row[n+1][0])n++;
+        const a=row[n],b=row[n+1],q=(x-a[0])/(b[0]-a[0]);
+        return [t*w,a[1]+q*(b[1]-a[1]),a[2]+q*(b[2]-a[2])-out];
+      }
+      return [t*w,h+(y-h)*v**3,-2.44-d+(.178+.57*d)*(.32*v*v+.68*v**6)-out];
+    }
+    const a=point(i),b=point(i+1);
+    return a.map((v,j)=>v+(b[j]-v)*u);
+  }
+  const across=range(-1,1,128);
+  panel(across.map(t=>tail.map((_,k)=>tailPoint(t,k))),paint);
+  tube(shell,seam,across.map(t=>tailPoint(t,2,.004)),.004);
+  const lens=across.map(t=>{
+    const v=Math.abs(t), lift=Math.max(0,(v-.48)/.52);
+    const mid=4.09-.49*lift**2, span=(.64+.35*lift)*(1-.92*v**22);
+    return [tailPoint(t,mid-span,.005),tailPoint(t,mid,.01),tailPoint(t,mid+span,.005)];
+  });
+  panel(lens,trim);
+  for(const f of [-.53,.53]){
+    tube(shell,red,lens.map(row=>row[1].map((v,i)=>v+Math.abs(f)*(row[f<0?0:2][i]-v)-(i===2?.003:0))),.006);
+  }
+  // 内凹的牌照区与下部深色扩散器。
+  panel(range(-.36,.36,40).map(t=>[tailPoint(t,5.26,.006),tailPoint(t*.93,6.37,.006)]),trim);
+  panel(range(-.32,.32,40).map(t=>[tailPoint(t,5.39,.01),tailPoint(t,6.22,.01)]),seam);
+  panel(across.map(t=>[tailPoint(t,8.35+.87*t**4,.009),tailPoint(t,9.4,.01),tailPoint(t,10,.012),tailPoint(t,11,.012)]),trim);
+  tube(shell,trim,across.map(t=>tailPoint(t,11,.014)),.014);
+  for(const side of sides){
+    const flank=range(-2.44,-1.944,48).map(z=>profile(z,side));
+    panel(flank.map((row,i)=>{
+      const [x,y,z]=row[15];
+      return [[x,y,z],[x+side*.003,y+.067*(1-i/47),z]];
+    }),trim);
+    const reflector=range(.64,.955,26);
+    tube(shell,trim,reflector.map(t=>tailPoint(side*t,7.98-.84*t**5,.004)),.016);
+    tube(shell,red,reflector.map(t=>tailPoint(side*t,7.98-.84*t**5,.02)),.005);
+    for(const t of [.27,.49,.67])panel(range(9,11,8).map(k=>[tailPoint(side*t,k,.012),tailPoint(side*t,k,.012+.043*(k-9))]),trim);
+  }
+  {
+    const z=2.4,sign=1,rim=s=>profile(z,s);
+    const shape=[[.457,0],[.432,.021],[.396,.039],[.356,.042],[.325,.033],[.299,.021],[.224,.008],[.164,.004],[.128,.018]];
+    const bumper=range(-1,1,100).map(t=>{
+      const r=rim(1);
+      const top=r.slice(0,5);
+      const x=Math.abs(t)*r[4][0];
+      let k=0;while(k<3&&x>top[k+1][0])k++;
+      const u=(x-top[k][0])/(top[k+1][0]-top[k][0]);
+      const first=top[k].map((v,i)=>v+(top[k+1][i]-v)*u);
+      first[0]*=Math.sign(t);
+      return [first,...shape.slice(1).map(([h,d],i)=>{
+        const point=r[[5,6,7,8,10,12,14,15][i]], blend=t**4;
+        return [t*point[0],h+(point[1]-h)*blend,z+sign*d+(point[2]-z-sign*d)*blend];
+      })];
+    });
+    panel(bumper,paint);
+    for(const s of sides){
+      const r=rim(s).slice(4);
+      const end=s>0?bumper.at(-1):bumper[0];
+      panel([r,[0,1,2,3,4,4,5,5,6,6,7,8].map(i=>end[i])],paint);
+    }
+    const strip=(k,offset,span=0)=>bumper.slice(span,bumper.length-span).map(r=>[r[k][0],r[k][1],r[k][2]+offset*sign]);
+    tube(shell,trim,strip(8,.008),.021);
+    const intake=bumper.slice(11,-11).map(row=>row.slice(5,8).map(([x,y,l])=>[x,y,l+.009]));
+    panel(intake,trim);
+    tube(shell,trim,strip(5,.012,11),.012);
+    tube(shell,trim,strip(7,.012,11),.012);
+  }
+  function wheel(s,z){
+    const w=group(scene,s*.855,.36,z);
+    if(s<0)w.rotation.y=pi;
+    const cross=[[.267,-.117],[.311,-.128],[.342,-.12],[.36,-.094]];
+    for(const x of [-.07,-.023,.023,.07])cross.push([.36,x-.005],[.352,x],[.36,x+.005]);
+    cross.push([.36,.094],[.342,.12],[.306,.13],[.267,.118],[.267,-.117]);
+    mesh(w,new T.LatheGeometry(cross.map(a=>new T.Vector2(...a)),80),rubber).rotation.z=-pi/2;
+    drum(w,black,0,0,0,.27,.208);
+    drum(w,alloy,.105,0,0,.205,.012);
+    drum(w,graphite,.115,0,0,.106,.017);
+    box(w,copper,.121,0,.164,.031,.174,.063);
+    for(const r of [.263,.254,.064]){
+      mesh(w,new T.TorusGeometry(r,.006,8,72),chrome,.133).rotation.y=pi/2;
+    }
+    for(let i=0;i<10;i++){
+      const spoke=group(w);spoke.rotation.x=i*pi/5;
+      box(spoke,graphite,.13,.15,.016,.019,.21,.038).rotation.x=.18;
+      box(spoke,chrome,.141,.158,.031,.007,.217,.013).rotation.x=.18;
+      box(spoke,alloy,.134,.211,-.003,.009,.105,.012).rotation.x=-.27;
+      if(i%2===0)drum(spoke,chrome,.151,.049,0,.009,.012,6);
+    }
+    drum(w,graphite,.134,0,0,.065,.027);
+    drum(w,chrome,.151,0,0,.031,.009);
+    shadow(s*.855,z,.68,.91);
+  }
+  const deck=group(scene),lid=metal(0x627b8e,.54,.52);
+  box(deck,graphite,0,.194,0,1.59,.092,2.064);
+  for(const s of sides){
+    box(deck,alloy,s*.775,.26,0,.058,.126,2.075);
+    box(deck,graphite,s*.78,.321,0,.032,.014,2.058);
+    for(let j=0;j<8;j++){
+      const z=(j-3.5)*.25;
+      box(deck,graphite,s*.395,.281,z,.667,.089,.234);
+      box(deck,lid,s*.395,.33,z,.644,.012,.212);
+      for(let k=-3;k<=3;k++)box(deck,graphite,s*.395+k*.081,.338,z,.004,.004,.188);
+    }
+    for(const x of sides){
+      wheel(x,s*axle);
+      const frame=group(deck,x*.563,.32,s*axle);
+      box(frame,graphite,0,0,0,.076,.109,.994);
+      for(const d of sides)tube(frame,alloy,[[0,0,d*.25],[x*.095,-.084,d*.156],[x*.223,-.084,0]],.024);
+      box(frame,alloy,x*.087,-.063,-s*.482,.225,.088,.071);
+    }
+    box(deck,graphite,0,.315,s*1.961,1.166,.091,.074);
+  }
+  const units=sides.map(s=>{
+    const unit=group(scene,0,.405,s*axle), enamel=metal(0x00cfa6,.29,.26);
+    enamel.emissiveIntensity=.26;
+    drum(unit,alloy,0,-.045,0,.032,1.62);
+    for(const x of sides){
+      for(let i=0;i<5;i++)drum(unit,rubber,x*(.63+i*.024),-.045,0,.072-i*.006,.018);
+      drum(unit,graphite,x*.349,0,0,.185,.121);
+      drum(unit,alloy,x*.415,0,0,.142,.031);
+      drum(unit,enamel,x*.437,0,0,.106,.019);
+      for(let i=0;i<10;i++)drum(unit,chrome,x*.435,.126*Math.cos(i*pi/5),.126*Math.sin(i*pi/5),.013,.016,6);
+    }
+    drum(unit,enamel,0,0,0,.223,.61);
+    for(const x of sides){
+      drum(unit,alloy,x*.293,0,0,.238,.028);
+      drum(unit,graphite,x*.251,0,0,.228,.009);
+      drum(unit,copper,x*.229,0,0,.228,.018);
+    }
+    for(let i=0;i<24;i++){
+      const fin=group(unit);fin.rotation.x=i*pi/12;
+      box(fin,enamel,0,.227,0,.419,.018,.013);
+    }
+    box(unit,graphite,0,.199,0,.502,.096,.297);
+    box(unit,enamel,0,.258,0,.52,.04,.305);
+    for(let i=-6;i<=6;i++)box(unit,alloy,i*.034,.281,0,.01,.015,.25);
+    const pulses=[], cables=group(scene);
+    for(const x of sides){
+      const points=[[x*.026,.351,0],[x*.026,.351,s*.91],[x*.049,.387,s*1.062],[x*.144,.594,s*1.219],[x*.144,.623,s*1.344]];
+      const cable=tube(cables,amber,points,.017);
+      box(unit,black,x*.144,.218,-s*.16,.072,.067,.07);
+      const path=cable.geometry.parameters.path;
+      for(let i=0;i<3;i++){
+        const pulse=mesh(scene,new T.SphereGeometry(.021,10,8),led);
+        pulse.scale.z=2.4;pulses.push({pulse,path,i});
+      }
+    }
+    const label=document.createElement('div');
+    label.className='ev-callout';
+    canvas.parentNode.querySelector('.scene-overlay').appendChild(label);
+    return {unit,enamel,pulses,label,cables};
+  });
+  // 同材质的重复零件批量绘制，轴总成仍可独立切换。
+  function batchBoxes(root){
+    root.updateWorldMatrix(true,true);
+    const inverse=root.matrixWorld.clone().invert(), batches=new Map();
+    root.traverse(o=>{
+      if(o.geometry?.type!=='BoxGeometry'||o.material.transparent)return;
+      if(!batches.has(o.material))batches.set(o.material,[]);
+      batches.get(o.material).push(o);
+    });
+    for(const [material,parts] of batches){
+      if(parts.length<3)continue;
+      const batch=new T.InstancedMesh(new T.BoxGeometry(),material,parts.length);
+      parts.forEach((part,i)=>{
+        const {width,height,depth}=part.geometry.parameters;
+        batch.setMatrixAt(i,inverse.clone().multiply(part.matrixWorld).scale(new V(width,height,depth)));
+        part.removeFromParent();part.geometry.dispose();
+      });
+      root.add(batch);
+    }
+  }
+  units.forEach(({unit})=>batchBoxes(unit));
+  batchBoxes(deck);
+  function setMotors(front,rear){
+    units.forEach(({unit,enamel,pulses,label,cables},i)=>{
+      const type=i?front:rear;
+      cables.visible=unit.visible=type!=='none';
+      label.textContent=(i?'前轴 ':'后轴 ')+type.toUpperCase();
+      label.style.color=type==='im'?'#cfb9ff':'#72f7d9';
+      enamel.color.setHex(type==='im'?0xa67aff:0x00cfa6);
+      enamel.emissive.copy(enamel.color);
+      pulses.forEach(({pulse})=>pulse.visible=unit.visible);
+    });
+  }
+  window.EV3D={api:{setMotors},setMotors};
+  setMotors(state.front,state.rear);
+  let yaw,pitch,zoom,spin=false,flow=true,phase=0;
+  function opacity(value){
+    for(const id of ['cut','body','deck'])$('view-'+id).setAttribute('aria-pressed',id===(value===0?'deck':value===1?'body':'cut'));
+    shell.visible=value>0;
+    $('opa').value=value;$('opa-out').textContent=value.toFixed(2);
+    skins.forEach(({m,base,solid})=>{
+      m.opacity=value<=.28?base*value/.28:base+(solid-base)*(value-.28)/.72;
+      m.depthWrite=value>.75;
+    });
+  }
+  function rotate(on){
+    spin=on;$('spin').textContent=spin?'⏸ 暂停旋转':'▶ 自动旋转';
+  }
+  function preset(mode){
+    rotate(false); yaw=mode==='deck'?pi/2:mode==='body'?1.18:1.09;
+    pitch=mode==='deck'?1.22:mode==='body'?.155:.39;zoom=1;
+    opacity(mode==='deck'?0:mode==='body'?1:.28);
+  }
+  preset('cut');
+  for(const id of ['cut','body','deck'])$('view-'+id).onclick=()=>preset(id);
+  $('resetview').onclick=()=>preset('cut');
+  $('spin').onclick=()=>rotate(!spin);
+  $('flow').onclick=()=>{flow=!flow;$('flow').textContent=flow?'⏸ 暂停动力流':'▶ 播放动力流'};
+  $('opa').oninput=e=>opacity(+e.target.value);
+  const pointers=new Map(), clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  function span(){const [a,b]=pointers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1}
+  canvas.onpointerdown=e=>{rotate(false);canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)};
+  canvas.onpointermove=e=>{
+    const prev=pointers.get(e.pointerId);if(!prev)return;
+    const width=pointers.size===2?span():0;pointers.set(e.pointerId,e);
+    if(width)zoom=clamp(zoom*width/span(),.47,1.75);
+    else {yaw+=(e.clientX-prev.clientX)*.008;pitch=clamp(pitch+(e.clientY-prev.clientY)*.006,.035,1.56)}
+  };
+  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>pointers.delete(e.pointerId);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.001),.47,1.75)},{passive:false});
+  function resize(){
+    const w=canvas.clientWidth||600,h=canvas.clientHeight||400;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(canvas);resize();
+  let last=0,visible=true;
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe(canvas);
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!visible)return;
+    if(spin)yaw+=dt*.19;
+    if(flow)phase=(phase+dt*.49)%1;
+    for(const {pulses,unit} of units)if(unit.visible)for(const {pulse,path,i} of pulses){
+      const t=(phase+i/3)%1;
+      pulse.position.copy(path.getPointAt(t));pulse.lookAt(path.getPointAt(Math.min(1,t+.01)));
+    }
+    const dist=zoom*(shell.visible?1:.797)*Math.max(6.86,(shell.visible?12.95:15.2)/camera.aspect,5.76+4.1*Math.sin(pitch)*Math.abs(Math.cos(yaw)),5.5+4*Math.sin(pitch));
+    const target=shell.visible?.538:.29;
+    camera.position.set(dist*Math.sin(yaw)*Math.cos(pitch),target+dist*Math.sin(pitch),dist*Math.cos(yaw)*Math.cos(pitch));
+    camera.lookAt(0,target,0);
+    renderer.render(scene,camera);
+    for(const {unit,label} of units){
+      const pt=unit.localToWorld(new V(0,.31,0)).project(camera);
+      const side=pt.x>0?1:-1, x=(1+pt.x)*canvas.clientWidth/2, y=(1-pt.y)*canvas.clientHeight/2;
+      const offset=Math.min(122,canvas.clientWidth*.09), height=Math.min(y-80,147);
+      label.hidden=!unit.visible||canvas.clientWidth<820||skins[0].m.opacity>.45||Math.abs(pt.x)<.23||Math.abs(pt.x)>.77||y<115||y>canvas.clientHeight-48;
+      if(label.hidden)continue;
+      label.style.left=x+'px'; label.style.top=y+'px';
+      label.style.setProperty('--dx',side*offset+'px');
+      label.style.setProperty('--dy',-height+'px');
+      label.style.setProperty('--len',Math.hypot(offset,height-20)+'px');
+      label.style.setProperty('--angle',Math.atan2(side*offset,height-20)+'rad');
+    }
+  }
+  requestAnimationFrame(frame);
 })();
 
 bindAxle('sel-front','front');bindAxle('sel-rear','rear');
